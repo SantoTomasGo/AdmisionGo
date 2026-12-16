@@ -72,14 +72,41 @@ async function porEnlaceInterno(numero) {
   return Boolean(await esperar(() => esElChat(numero), 5000));
 }
 
-function pegar(texto) {
-  const caja = cajaMensaje();
-  if (!caja) return false;
+// Deja el mensaje escrito en la caja del chat apenas se abre. Prueba pegar (conserva saltos de línea)
+// y, si WhatsApp no lo tomó, lo escribe; reintenta hasta confirmar que el texto quedó en la caja.
+const compacto = (t) => String(t ?? '').replace(/\s+/g, '');
+function quedoEscrito(caja, texto) {
+  const inicio = compacto(texto).slice(0, 25);
+  return compacto(caja.innerText).includes(inicio);
+}
+function vaciar(caja) {
   caja.focus();
-  const dt = new DataTransfer();
-  dt.setData('text/plain', texto);
-  caja.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
-  return true;
+  document.execCommand('selectAll', false, null);
+  document.execCommand('delete', false, null);
+}
+async function pegar(texto) {
+  for (let intento = 0; intento < 12; intento++) {
+    const caja = cajaMensaje();
+    if (caja) {
+      if (quedoEscrito(caja, texto)) return true;
+      if (caja.innerText.trim()) vaciar(caja);
+      caja.focus();
+      if (intento % 2 === 0) {
+        const dt = new DataTransfer();
+        dt.setData('text/plain', texto);
+        caja.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+      } else {
+        texto.split('\n').forEach((linea, i) => {
+          if (i > 0) document.execCommand('insertLineBreak', false, null);
+          if (linea) document.execCommand('insertText', false, linea);
+        });
+      }
+      await pausa(120);
+      if (quedoEscrito(caja, texto)) return true;
+    }
+    await pausa(150);
+  }
+  return false;
 }
 
 async function abrirChat({ telefono, texto }) {
@@ -89,9 +116,10 @@ async function abrirChat({ telefono, texto }) {
   if (!esElChat(numero) && !(await porBuscador(numero)) && !(await porEnlaceInterno(numero))) {
     return { ok: false, motivo: 'No se encontró el chat de ese número en WhatsApp' };
   }
-  await esperar(cajaMensaje, 3000);
-  await pausa(150);
-  return { ok: pegar(texto), motivo: 'Chat abierto, pero no se pudo escribir: pega con Ctrl+V' };
+  await esperar(cajaMensaje, 4000, 50);
+  return (await pegar(texto))
+    ? { ok: true, motivo: 'Mensaje escrito en el chat. Revísalo y presiona Enter para enviarlo.' }
+    : { ok: false, motivo: 'Se abrió el chat, pero WhatsApp no dejó escribir: pega con Ctrl+V' };
 }
 
 chrome.runtime.onMessage.addListener((m, _s, responder) => {
