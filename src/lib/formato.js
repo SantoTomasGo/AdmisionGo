@@ -1,0 +1,42 @@
+export const INSTITUCIONES = {
+  UST: 'Universidad Santo Tomás',
+  IP: 'Instituto Profesional Santo Tomás',
+  CFT: 'Centro de Formación Técnica Santo Tomás',
+};
+
+export const ESTADOS_DATO = {
+  verificado: { etiqueta: 'Verificado oficial', clase: 'ok' },
+  secundario: { etiqueta: 'Fuente secundaria', clase: 'warn' },
+  pendiente: { etiqueta: 'Pendiente de verificación', clase: 'pend' },
+  desactualizado: { etiqueta: 'Desactualizado', clase: 'bad' },
+};
+
+export const ESTADOS_POSTULANTE = {
+  nuevo: 'Nuevo',
+  contactado: 'Contactado',
+  interesado: 'Interesado',
+  cotizado: 'Cotizado',
+  postulando: 'Postulando',
+  documentacion: 'Documentación',
+  matriculado: 'Matriculado',
+  sin_respuesta: 'Sin respuesta',
+  descartado: 'Descartado',
+};
+
+const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+export const pesos = (n) => (n === null || n === undefined || n === '' ? null : clp.format(Number(n)));
+
+export const fecha = (d) => (d ? new Date(d).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
+export const fechaHora = (d) => (d ? new Date(d).toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
+
+export const primerNombre = (n) => String(n ?? '').trim().split(/\s+/)[0] ?? '';
+
+export function normalizarTexto(s) {
+  return String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+export function telefonoWhatsApp(t) {
+  let d = String(t ?? '').replace(/\D/g, '');
+  if (d.length === 9 && d.startsWith('9')) d = `56${d}`;
+  return d || null;
+}

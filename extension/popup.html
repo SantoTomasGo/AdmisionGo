@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+  <header><b>Admisión ST</b><span id="usuario" class="suave"></span></header>
+  <section id="login" hidden>
+    <input id="email" type="email" placeholder="Tu correo">
+    <button id="enviar" class="pri">Enviar código</button>
+    <input id="codigo" placeholder="Código recibido" hidden>
+    <button id="verificar" class="pri" hidden>Entrar</button>
+  </section>
+  <section id="app" hidden>
+    <nav><button data-tab="carreras" class="on">Carreras</button><button data-tab="plantillas">Plantillas</button><button data-tab="registrar">Registrar</button></nav>
+    <div id="tab-carreras"><input id="q" placeholder="Buscar carrera"><ul id="res"></ul></div>
+    <div id="tab-plantillas" hidden>
+      <select id="canal"><option value="whatsapp">WhatsApp</option><option value="outlook">Outlook</option></select>
+      <input id="nombreP" placeholder="Nombre del postulante (opcional)">
+      <ul id="tpls"></ul>
+    </div>
+    <div id="tab-registrar" hidden>
+      <textarea id="pegar" placeholder="Pega aquí datos copiados del CRM o de un mensaje: se detectan RUT, correo y teléfono"></textarea>
+      <input id="r-nombre" placeholder="Nombre"><input id="r-rut" placeholder="RUT"><input id="r-tel" placeholder="Teléfono"><input id="r-email" placeholder="Correo">
+      <div class="fila"><button id="r-guardar" class="pri">Guardar</button><button id="r-abrir">Abrir en plataforma</button></div>
+    </div>
+  </section>
+  <section id="sinconfig" hidden><p>Falta configurar la extensión.</p><button id="ir-opciones" class="pri">Configurar</button></section>
+  <footer><a id="abrir" href="#">Abrir plataforma</a> · <a id="salir" href="#">Salir</a></footer>
+  <p id="msg"></p>
+  <script type="module" src="popup.js"></script>
+</body></html>

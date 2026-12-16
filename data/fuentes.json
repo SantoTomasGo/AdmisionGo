@@ -1,0 +1,6 @@
+[
+ {"clave":"tupuedes","nombre":"tupuedes.cl – Portal de Admisión Santo Tomás","url":"https://www.tupuedes.cl/","tipo":"sitio_oficial","oficial":true},
+ {"clave":"santotomas","nombre":"santotomas.cl – Sitio institucional","url":"https://www.santotomas.cl/","tipo":"sitio_oficial","oficial":true},
+ {"clave":"cned-indices","nombre":"CNED – INDICES Oferta (valores informados por cada institución)","url":"https://cned.cl/wp-content/uploads/2026/01/Esquema_Registro_Oferta2026_INDICES.pdf","tipo":"regulador","oficial":true,"notas":"Valores de matrícula y arancel por programa; año 2026. No reemplaza la lista 2027 de Santo Tomás."},
+ {"clave":"mimir","nombre":"MÍMIR (herramienta no oficial, uso interno declarado)","url":"https://mimir-stol.victoracosta83.workers.dev/","tipo":"secundaria","oficial":false,"notas":"Se declara 'No es un sitio oficial publicado'. Cualquier dato tomado de aquí queda como 'secundario'. Sin extracción automática."}
+]

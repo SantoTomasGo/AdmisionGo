@@ -1,0 +1,37 @@
+name: Respaldo diario de la base
+on:
+  schedule:
+    - cron: '0 7 * * *'    # diario 04:00 hora de Chile; también mantiene activo el proyecto Supabase
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    environment: produccion
+    steps:
+      - name: Instalar cliente PostgreSQL 17
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+      - name: Volcado cifrado
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          f="respaldo-$(date -u +%Y%m%d-%H%M).sql.gz"
+          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges --schema=public --schema=auth | gzip > "$f"
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$BACKUP_PASSPHRASE" -c "$f"
+          rm "$f"
+          ls -lh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: respaldo-${{ github.run_id }}
+          path: respaldo-*.gpg
+          retention-days: 30
+      - name: Mantener activo Supabase (consulta liviana)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: curl -fsS "$SUPABASE_URL/rest/v1/fuentes?select=id&limit=1" -H "apikey: $SUPABASE_ANON_KEY" -o /dev/null || true

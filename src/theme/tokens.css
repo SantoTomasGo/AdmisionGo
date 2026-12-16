@@ -1,0 +1,33 @@
+/*
+ * TOKENS DE IDENTIDAD VISUAL
+ * ------------------------------------------------------------------
+ * ESTADO: PROVISIONAL. Los colores y tipografías oficiales de Santo Tomás
+ * aún no están documentados (deben extraerse del CSS y SVG oficiales).
+ * Mientras tanto se usa una paleta NEUTRA que no pretende ser institucional.
+ * Al confirmar los valores oficiales, solo se reemplazan las variables
+ * --marca-* y --fuente-* en este archivo; el resto de la app las hereda.
+ * Ver docs/identidad-visual.md.
+ */
+:root {
+  --marca-primario: #2b3440;      /* PROVISIONAL neutro – reemplazar por color oficial */
+  --marca-primario-texto: #ffffff;
+  --marca-acento: #4a5a6e;        /* PROVISIONAL neutro – reemplazar por color oficial */
+  --fuente-titulos: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; /* PROVISIONAL */
+  --fuente-texto: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;   /* PROVISIONAL */
+
+  --fondo: #f5f6f8;
+  --superficie: #ffffff;
+  --borde: #dfe3e8;
+  --texto: #1d232b;
+  --texto-suave: #5b6673;
+  --ok: #1f7a4d;
+  --ok-fondo: #e6f4ec;
+  --warn: #8a5a00;
+  --warn-fondo: #fdf3dc;
+  --pend: #3d5a80;
+  --pend-fondo: #e8eef6;
+  --bad: #a12c2c;
+  --bad-fondo: #fbe9e9;
+  --radio: 10px;
+  --sombra: 0 1px 2px rgba(16, 24, 40, 0.06);
+}

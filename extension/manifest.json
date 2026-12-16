@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Admisión ST – Asistente",
+  "version": "0.1.0",
+  "description": "Acceso rápido a la plataforma de gestión de admisión: carreras, plantillas, registro de postulantes y traspaso de datos.",
+  "action": { "default_popup": "popup.html", "default_title": "Admisión ST" },
+  "options_page": "opciones.html",
+  "background": { "service_worker": "fondo.js", "type": "module" },
+  "permissions": ["storage", "contextMenus", "clipboardWrite"],
+  "optional_host_permissions": ["https://*.supabase.co/*"],
+  "minimum_chrome_version": "116"
+}

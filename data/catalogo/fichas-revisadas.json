@@ -1,0 +1,6 @@
+{
+ "_nota":"Fichas cuyos campos ya fueron leídos desde la página oficial. Estado 'pendiente' hasta que el ejecutivo las marque como verificadas en la plataforma.",
+ "carreras":[
+  {"institucion":"UST","slug":"ingenieria-civil-industrial","nombre":"Ingeniería Civil Industrial","area":"Facultad de Ingeniería y Negocios","titulo":"Ingeniero/a Civil Industrial","grado":"Licenciado/a en Ciencias de la Ingeniería","duracion_semestres":11,"modalidades":["Presencial"],"jornadas":["Diurna"],"sedes":["Santiago","Concepción"],"requisitos":"Cédula de identidad, licencia de enseñanza media, concentración de notas NEM, puntaje mínimo de ingreso a la carrera y PAES Matemática M2 (obligatoria).","vias_admision":"Admisión Centralizada (Mineduc) y Admisión Especial sujeta a cupos.","malla_url":"https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Ingenieria-Civil-Industrial_st.pdf","ficha_url":"https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-industrial/","fuente_url":"https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-industrial/","fecha_consulta":"2026-12-16","estado":"pendiente","notas":"La ruta del PDF de malla indica 2015: verificar vigencia."}
+ ]
+}

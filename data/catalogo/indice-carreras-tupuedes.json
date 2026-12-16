@@ -1,0 +1,1384 @@
+{
+ "_procedencia": {
+  "fuente": "Sitemap oficial de carreras de tupuedes.cl",
+  "url": "https://www.tupuedes.cl/carrera-sitemap.xml",
+  "fecha_consulta": "2026-12-16",
+  "estado": "pendiente",
+  "nota": "Índice oficial de fichas. Nombre, modalidad y tipo de programa son PROVISIONALES (derivados de la URL) hasta que la sincronización lea cada ficha y se aprueben en la cola de revisión."
+ },
+ "total": 144,
+ "carreras": [
+  {
+   "institucion": "UST",
+   "slug": "agronomia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/agronomia/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Agronomia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "biotecnologia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/biotecnologia/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Biotecnologia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "ciencias-del-deporte-y-actividad-fisica",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/ciencias-del-deporte-y-actividad-fisica/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Ciencias del deporte y actividad fisica",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "contador-publico-y-auditor",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/contador-publico-y-auditor/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Contador publico y auditor",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "enfermeria",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/enfermeria/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Enfermeria",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "fonoaudiologia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/fonoaudiologia/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Fonoaudiologia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "geologia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/geologia/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Geologia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "ingenieria-civil-industrial",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-industrial/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Ingenieria civil industrial",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "ingenieria-comercial",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-comercial/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Ingenieria comercial",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "kinesiologia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/kinesiologia/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Kinesiologia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "medicina-veterinaria",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/medicina-veterinaria/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Medicina veterinaria",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "nutricion-y-dietetica",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/nutricion-y-dietetica/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Nutricion y dietetica",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "pedagogia-en-educacion-fisica",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/pedagogia-en-educacion-fisica/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Pedagogia en educacion fisica",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "psicologia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/psicologia/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Psicologia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "derecho",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/derecho/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Derecho",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "terapia-ocupacional",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/terapia-ocupacional/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Terapia ocupacional",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "trabajo-social",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/trabajo-social/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Trabajo social",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "analista-programador",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Analista programador",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "comunicacion-audiovisual-digital",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/comunicacion-audiovisual-digital/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Comunicacion audiovisual digital",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "construccion-civil",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/construccion-civil/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Construccion civil",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "contador-auditor",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Contador auditor",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "diseno-grafico",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/diseno-grafico/",
+   "sitemap_lastmod": "2026-10-09",
+   "nombre_provisional": "Diseno grafico",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-administracion-de-empresas",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-de-empresas/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Ingenieria administracion de empresas",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-administracion-de-recursos-humanos",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-recursos-humanos/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Ingenieria en administracion de recursos humanos",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-automatizacion-e-instrumentacion-industrial",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-automatizacion-e-instrumentacion-industrial/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Ingenieria en automatizacion e instrumentacion industrial",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-comercio-exterior",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Ingenieria en comercio exterior",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-electricidad-y-electronica-industrial",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-electricidad-y-electronica-industrial/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Ingenieria en electricidad y electronica industrial",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-informatica",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Ingenieria en informatica",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-mantenimiento-industrial",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-mantenimiento-industrial/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Ingenieria en mantenimiento industrial",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-quimica-industrial",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-quimica-industrial/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Ingenieria quimica industrial",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-sonido",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-sonido/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Ingenieria en sonido",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "operacion-y-gestion-de-equipos-moviles-mineros",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/operacion-y-gestion-de-equipos-moviles-mineros/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Operacion y gestion de equipos moviles mineros",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "publicidad",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/publicidad/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Publicidad",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "servicio-social",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Servicio social",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "tecnico-electricidad-electronica-industrial",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-electricidad-electronica-industrial/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Tecnico electricidad electronica industrial",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "tecnico-en-mineria-y-metalurgia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-mineria-y-metalurgia/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Tecnico en mineria y metalurgia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "tecnico-trabajo-social",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-trabajo-social/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Tecnico trabajo social",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "contabilidad-general",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/contabilidad-general/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Contabilidad general",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "gastronomia-internacional-tradicional-chilena",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/gastronomia-internacional-tradicional-chilena/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Gastronomia internacional tradicional chilena",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "laboratorista-dental",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/laboratorista-dental/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Laboratorista dental",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "preparador-fisico",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/preparador-fisico/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Preparador fisico",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "servicios-aerocomerciales-transportes-turisticos",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/servicios-aerocomerciales-transportes-turisticos/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Servicios aerocomerciales transportes turisticos",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-agricola",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-agricola/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Tecnico agricola",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-agricola-ganadero",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-agricola-ganadero/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Tecnico agricola ganadero",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-administracion",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-administracion/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Tecnico en administracion",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-administracion-recursos-humanos",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-administracion-recursos-humanos/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Tecnico administracion recursos humanos",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-administracion-logistica",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-administracion-logistica/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Tecnico administracion logistica",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-comercio-exterior",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-comercio-exterior/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Tecnico en comercio exterior",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "tecnico-comunicacion-audiovisual-digital",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-comunicacion-audiovisual-digital/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Tecnico comunicacion audiovisual digital",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "animacion-digital-y-multimedia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/animacion-digital-y-multimedia/",
+   "sitemap_lastmod": "2026-10-14",
+   "nombre_provisional": "Animacion digital y multimedia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-enfermeria",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-enfermeria/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en enfermeria",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-farmacia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-farmacia/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en farmacia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-hoteleria-turismo",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-hoteleria-turismo/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico hoteleria turismo",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-odontologia-mencion-higienista-dental",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-odontologia-mencion-higienista-dental/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico odontologia mencion higienista dental",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-podologia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-podologia/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en podologia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-produccion-acuicola",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-produccion-acuicola/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico produccion acuicola",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-registros-e-informacion-biomedica",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-registros-e-informacion-biomedica/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en registros e informacion biomedica",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-veterinaria-produccion-pecuaria",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-veterinaria-produccion-pecuaria/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico veterinaria produccion pecuaria",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-juridico",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-juridico/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico juridico",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-laboratorio-clinico-banco-de-sangre-e-imagenologia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-laboratorio-clinico-banco-de-sangre-e-imagenologia/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en laboratorio clinico banco de sangre e imagenologia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-enfermeria-gineco-obstetrica-y-neonatal",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-enfermeria-gineco-obstetrica-y-neonatal/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en enfermeria gineco obstetrica y neonatal",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-enfermeria-mencion-terapias-complementarias",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-enfermeria-mencion-terapias-complementarias/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en enfermeria mencion terapias complementarias",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-enfermeria-y-procedimientos-de-apoyo-a-la-rehabilitacion",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-enfermeria-y-procedimientos-de-apoyo-a-la-rehabilitacion/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en enfermeria y procedimientos de apoyo a la rehabilitacion",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "topografia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/topografia/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Topografia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-deportes",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-deportes/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en deportes",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "ingenieria-civil-industrial-advance",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-industrial-advance/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria civil industrial advance",
+   "tipo_programa_inferido": "Advance",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "ingenieria-comercial-advance",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-comercial-advance/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria comercial advance",
+   "tipo_programa_inferido": "Advance",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-energia-solar",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-energia-solar/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico energia solar",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-geomensura-programa-continuidad-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-geomensura-programa-continuidad-estudios/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria geomensura programa continuidad estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "ciencias-del-deporte-actividad-fisica-programa-continuidad-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/ciencias-del-deporte-actividad-fisica-programa-continuidad-estudios/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ciencias del deporte actividad fisica programa continuidad estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "tecnico-en-trabajo-social-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-trabajo-social-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en trabajo social carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-prevencion-de-riesgos-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-prevencion-de-riesgos-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria en prevencion de riesgos carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-administracion-de-empresas-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-empresas-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria en administracion de empresas carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "contador-auditor-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Contador auditor carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-comercio-exterior-plan-continuidad-de-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior-plan-continuidad-de-estudios/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria en comercio exterior plan continuidad de estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "educacion-parvularia-plan-prosecucion-de-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/educacion-parvularia-plan-prosecucion-de-estudios/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Educacion parvularia plan prosecucion de estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "pedagogia-en-educacion-fisica-plan-prosecucion-de-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/pedagogia-en-educacion-fisica-plan-prosecucion-de-estudios/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Pedagogia en educacion fisica plan prosecucion de estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "tecnologia-medica",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/tecnologia-medica/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnologia medica",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-administracion-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-administracion-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en administracion carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "CFT",
+   "slug": "contabilidad-general-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/contabilidad-general-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Contabilidad general carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "UST",
+   "slug": "ingenieria-civil-informatica-y-sistemas-inteligentes",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-informatica-y-sistemas-inteligentes/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria civil informatica y sistemas inteligentes",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-logistica-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-logistica-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria en logistica carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-administracion-de-recursos-humanos-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-recursos-humanos-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria en administracion de recursos humanos carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "administracion-publica-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/administracion-publica-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Administracion publica carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "administracion-publica",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/administracion-publica/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Administracion publica",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "pedagogia-en-educacion-parvularia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/pedagogia-en-educacion-parvularia/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Pedagogia en educacion parvularia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-administracion-recursos-humanos-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-administracion-recursos-humanos-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico administracion recursos humanos carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "analista-programador-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Analista programador carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-informatica-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria en informatica carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-marketing-digital-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-marketing-digital-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria en marketing digital carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "tecnico-en-automatizacion-e-instrumentacion-industrial-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-automatizacion-e-instrumentacion-industrial-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en automatizacion e instrumentacion industrial carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "tecnico-en-diseno-grafico",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-diseno-grafico/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Tecnico en diseno grafico",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-logistica-plan-continuidad-de-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-logistica-plan-continuidad-de-estudios/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria en logistica plan continuidad de estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "contador-auditor-pce-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor-pce-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Contador auditor pce carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-administracion-de-empresas-pce-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-de-empresas-pce-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria administracion de empresas pce carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-administracion-recursos-humanos-pce-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-recursos-humanos-pce-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria administracion recursos humanos pce carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-logistica-pce-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-logistica-pce-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria logistica pce carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-prevencion-riesgos-pce-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-prevencion-riesgos-pce-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria prevencion riesgos pce carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "servicio-social-continuidad-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-continuidad-estudios-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Servicio social continuidad estudios carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-comercio-exterior-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior-carrera-online/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria en comercio exterior carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-geomensura",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-geomensura/",
+   "sitemap_lastmod": "2026-10-15",
+   "nombre_provisional": "Ingenieria geomensura",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "psicopedagogia",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/psicopedagogia/",
+   "sitemap_lastmod": "2026-10-19",
+   "nombre_provisional": "Psicopedagogia",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "psicopedagogia-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/psicopedagogia-carrera-online/",
+   "sitemap_lastmod": "2026-10-19",
+   "nombre_provisional": "Psicopedagogia carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "servicio-social-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-carrera-online/",
+   "sitemap_lastmod": "2026-10-19",
+   "nombre_provisional": "Servicio social carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-educacion-parvularia-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-educacion-parvularia-carrera-online/",
+   "sitemap_lastmod": "2026-10-19",
+   "nombre_provisional": "Tecnico educacion parvularia carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-geomensura-programa-continuidad-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-geomensura-programa-continuidad-estudios-carrera-online/",
+   "sitemap_lastmod": "2026-10-20",
+   "nombre_provisional": "Ingenieria geomensura programa continuidad estudios carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-agricola",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-agricola/",
+   "sitemap_lastmod": "2026-10-22",
+   "nombre_provisional": "Ingenieria agricola",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "direccion-y-gestion-de-empresas-gastronomicas-plan-continuidad-de-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/direccion-y-gestion-de-empresas-gastronomicas-plan-continuidad-de-estudios-carrera-online/",
+   "sitemap_lastmod": "2026-10-26",
+   "nombre_provisional": "Direccion y gestion de empresas gastronomicas plan continuidad de estudios carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-ciberseguridad-plan-continuidad-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-ciberseguridad-plan-continuidad-estudios-carrera-online/",
+   "sitemap_lastmod": "2026-10-26",
+   "nombre_provisional": "Ingenieria en ciberseguridad plan continuidad estudios carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-inteligencia-artificial-aplicada-plan-continuidad-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-inteligencia-artificial-aplicada-plan-continuidad-estudios-carrera-online/",
+   "sitemap_lastmod": "2026-10-26",
+   "nombre_provisional": "Ingenieria en inteligencia artificial aplicada plan continuidad estudios carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-finanzas-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-finanzas-carrera-online/",
+   "sitemap_lastmod": "2026-10-26",
+   "nombre_provisional": "Ingenieria en finanzas carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-industrial-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-industrial-carrera-online/",
+   "sitemap_lastmod": "2026-10-26",
+   "nombre_provisional": "Ingenieria industrial carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "tecnico-en-mineria-y-metalurgia-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-mineria-y-metalurgia-carrera-online/",
+   "sitemap_lastmod": "2026-10-26",
+   "nombre_provisional": "Tecnico en mineria y metalurgia carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-informatica-plan-continuidad-de-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica-plan-continuidad-de-estudios-carrera-online/",
+   "sitemap_lastmod": "2026-10-26",
+   "nombre_provisional": "Ingenieria en informatica plan continuidad de estudios carrera online",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-administracion-publica-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-administracion-publica-carrera-online/",
+   "sitemap_lastmod": "2026-10-26",
+   "nombre_provisional": "Tecnico en administracion publica carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-gestion-de-medio-ambiente-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-gestion-de-medio-ambiente-carrera-online/",
+   "sitemap_lastmod": "2026-10-26",
+   "nombre_provisional": "Ingenieria en gestion de medio ambiente carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-inteligencia-artificial-aplicada",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-inteligencia-artificial-aplicada/",
+   "sitemap_lastmod": "2026-10-26",
+   "nombre_provisional": "Ingenieria en inteligencia artificial aplicada",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-educacion-inclusiva-y-diversidad-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-educacion-inclusiva-y-diversidad-online/",
+   "sitemap_lastmod": "2026-10-27",
+   "nombre_provisional": "Tecnico en educacion inclusiva y diversidad online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "tecnico-sonido",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-sonido/",
+   "sitemap_lastmod": "2026-10-28",
+   "nombre_provisional": "Tecnico sonido",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-administracion-logistica-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-administracion-logistica-carrera-online/",
+   "sitemap_lastmod": "2026-11-02",
+   "nombre_provisional": "Tecnico administracion logistica carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-industrial",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-industrial/",
+   "sitemap_lastmod": "2026-11-03",
+   "nombre_provisional": "Ingenieria industrial",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "agronomia-advance",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/agronomia-advance/",
+   "sitemap_lastmod": "2026-11-05",
+   "nombre_provisional": "Agronomia advance",
+   "tipo_programa_inferido": "Advance",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-gestion-turistica",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-gestion-turistica/",
+   "sitemap_lastmod": "2026-11-10",
+   "nombre_provisional": "Tecnico en gestion turistica",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-mantenimiento-industrial",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-mantenimiento-industrial/",
+   "sitemap_lastmod": "2026-11-18",
+   "nombre_provisional": "Tecnico mantenimiento industrial",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "psicologia-advance",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/psicologia-advance/",
+   "sitemap_lastmod": "2026-11-18",
+   "nombre_provisional": "Psicologia advance",
+   "tipo_programa_inferido": "Advance",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-construcciones-civiles",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-construcciones-civiles/",
+   "sitemap_lastmod": "2026-11-18",
+   "nombre_provisional": "Tecnico construcciones civiles",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "licenciatura-de-trabajo-social-advance",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/licenciatura-de-trabajo-social-advance/",
+   "sitemap_lastmod": "2026-11-18",
+   "nombre_provisional": "Licenciatura de trabajo social advance",
+   "tipo_programa_inferido": "Advance",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-ciberseguridad",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-ciberseguridad/",
+   "sitemap_lastmod": "2026-11-18",
+   "nombre_provisional": "Ingenieria en ciberseguridad",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-en-comercio-exterior-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-comercio-exterior-carrera-online/",
+   "sitemap_lastmod": "2026-11-18",
+   "nombre_provisional": "Tecnico en comercio exterior carrera online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-educacion-parvularia-y-basica",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-educacion-parvularia-y-basica/",
+   "sitemap_lastmod": "2026-11-24",
+   "nombre_provisional": "Tecnico educacion parvularia y basica",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "licenciatura-en-ciencias-de-la-salud-advance",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/licenciatura-en-ciencias-de-la-salud-advance/",
+   "sitemap_lastmod": "2026-11-24",
+   "nombre_provisional": "Licenciatura en ciencias de la salud advance",
+   "tipo_programa_inferido": "Advance",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "construccion-civil-programa-continuidad-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/construccion-civil-programa-continuidad-estudios/",
+   "sitemap_lastmod": "2026-11-24",
+   "nombre_provisional": "Construccion civil programa continuidad estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "contador-auditor-programa-continuidad-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor-programa-continuidad-estudios/",
+   "sitemap_lastmod": "2026-11-24",
+   "nombre_provisional": "Contador auditor programa continuidad estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-agricola-programa-continuidad-de-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-agricola-programa-continuidad-de-estudios/",
+   "sitemap_lastmod": "2026-11-24",
+   "nombre_provisional": "Ingenieria agricola programa continuidad de estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-administracion-de-empresas-plan-continuidad-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-de-empresas-plan-continuidad-estudios/",
+   "sitemap_lastmod": "2026-11-24",
+   "nombre_provisional": "Ingenieria administracion de empresas plan continuidad estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-administracion-recursos-humanos-plan-continuidad-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-recursos-humanos-plan-continuidad-estudios/",
+   "sitemap_lastmod": "2026-11-24",
+   "nombre_provisional": "Ingenieria administracion recursos humanos plan continuidad estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios/",
+   "sitemap_lastmod": "2026-11-24",
+   "nombre_provisional": "Ingenieria electricidad electronica industrial plan continuidad estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-mantenimiento-industrial-plan-continuidad-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-mantenimiento-industrial-plan-continuidad-estudios/",
+   "sitemap_lastmod": "2026-11-24",
+   "nombre_provisional": "Ingenieria mantenimiento industrial plan continuidad estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "servicio-social-programa-continuidad-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-programa-continuidad-estudios/",
+   "sitemap_lastmod": "2026-11-24",
+   "nombre_provisional": "Servicio social programa continuidad estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-automatizacion-y-control-industrial-plan-continuidad-de-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-automatizacion-y-control-industrial-plan-continuidad-de-estudios/",
+   "sitemap_lastmod": "2026-11-27",
+   "nombre_provisional": "Ingenieria en automatizacion y control industrial plan continuidad de estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-informatica-plan-continuidad-estudios",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-informatica-plan-continuidad-estudios/",
+   "sitemap_lastmod": "2026-11-27",
+   "nombre_provisional": "Ingenieria informatica plan continuidad estudios",
+   "tipo_programa_inferido": "Continuidad de estudios",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "CFT",
+   "slug": "tecnico-educacion-inclusiva-y-diversidad",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-educacion-inclusiva-y-diversidad/",
+   "sitemap_lastmod": "2026-12-11",
+   "nombre_provisional": "Tecnico educacion inclusiva y diversidad",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "UST",
+   "slug": "ingenieria-civil-minas",
+   "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-minas/",
+   "sitemap_lastmod": "2026-12-14",
+   "nombre_provisional": "Ingenieria civil minas",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": []
+  },
+  {
+   "institucion": "IP",
+   "slug": "ingenieria-en-automatizacion-e-instrumentacion-industrial-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-automatizacion-e-instrumentacion-industrial-online/",
+   "sitemap_lastmod": "2026-12-16",
+   "nombre_provisional": "Ingenieria en automatizacion e instrumentacion industrial online",
+   "tipo_programa_inferido": "Regular",
+   "modalidad_inferida": [
+    "Online"
+   ]
+  }
+ ]
+}
