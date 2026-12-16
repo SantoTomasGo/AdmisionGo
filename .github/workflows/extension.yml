@@ -3,6 +3,11 @@ on:
   push:
     tags: ['ext-v*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión (ej. 1.0.0). Crea la release ext-vX.Y.Z'
+        required: true
+        default: '1.0.0'
 permissions:
   contents: write
 jobs:
@@ -13,7 +18,8 @@ jobs:
       - run: node scripts/build-extension.mjs
       - uses: actions/upload-artifact@v4
         with: { name: extension, path: dist-ext/extension.zip }
-      - name: Adjuntar a la release (solo en tags)
-        if: startsWith(github.ref, 'refs/tags/')
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "$GITHUB_REF_NAME" dist-ext/extension.zip --title "Extensión $GITHUB_REF_NAME" --notes "Descarga extension.zip y cárgala en chrome://extensions o edge://extensions (modo desarrollador)."
+      - name: Crear release con el zip
+        env:
+          GH_TOKEN: '${{ github.token }}'
+          ETIQUETA: "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('ext-v{0}', inputs.version) }}"
+        run: gh release create "$ETIQUETA" dist-ext/extension.zip --target "$GITHUB_SHA" --title "Extensión $ETIQUETA" --notes "Descarga extension.zip y descomprímelo y cárgalo en edge://extensions (Modo de desarrollador → Cargar desempaquetada). En Opciones escribe la dirección de GitHub Pages y deja vacíos los campos de Supabase."
