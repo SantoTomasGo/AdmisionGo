@@ -54,9 +54,17 @@ function bloqueValores(v, corto = false) {
   const lineas = [];
   if (v.matricula != null) lineas.push(`${corto ? '• ' : '- '}Matrícula ${v.anio}: ${pesos(v.matricula)}`);
   if (v.arancel_anual != null) lineas.push(`${corto ? '• ' : '- '}Arancel anual ${v.anio}: ${pesos(v.arancel_anual)}`);
+  if (v.cuotas && v.arancel_anual != null) lineas.push(`${corto ? '• ' : '- '}Arancel en ${v.cuotas} cuotas de ${pesos(Math.round(v.arancel_anual / v.cuotas))} aprox.`);
   if (v.sede || v.jornada) lineas.push(`${corto ? '• ' : '- '}${[v.sede, v.jornada].filter(Boolean).join(' · ')}`);
   lineas.push(corto ? `_${avisoValor(v)}_` : `(${avisoValor(v)})`);
   return lineas.join('\n');
+}
+
+export function duracionTexto(c) {
+  if (!c) return null;
+  if (c.duracion_bimestres) return `${c.duracion_bimestres} bimestres`;
+  if (c.duracion_semestres) return `${c.duracion_semestres} semestres`;
+  return null;
 }
 
 function fichaCarrera(c, corto = false) {
@@ -66,7 +74,7 @@ function fichaCarrera(c, corto = false) {
     c.institucion && `${p}Institución: ${INSTITUCIONES[c.institucion]}`,
     c.titulo && `${p}Título: ${c.titulo}`,
     c.grado && !corto && `${p}Grado: ${c.grado}`,
-    c.duracion_semestres && `${p}Duración: ${c.duracion_semestres} semestres`,
+    duracionTexto(c) && `${p}Duración: ${duracionTexto(c)}`,
     c.modalidades?.length && `${p}Modalidad: ${c.modalidades.join(', ')}`,
     c.jornadas?.length && `${p}Jornada: ${c.jornadas.join(', ')}`,
     c.sedes?.length && !corto && `${p}Sedes: ${c.sedes.join(', ')}`,
@@ -104,7 +112,7 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
     modalidad: postulante.modalidad,
     titulo: carrera?.titulo,
     grado: carrera?.grado,
-    duracion: carrera?.duracion_semestres ? `${carrera.duracion_semestres} semestres` : null,
+    duracion: duracionTexto(carrera),
     malla_url: carrera?.malla_url,
     ficha_url: carrera?.ficha_url,
     objeciones: postulante.objeciones,

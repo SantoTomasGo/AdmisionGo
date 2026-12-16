@@ -53,7 +53,7 @@ export default function Catalogo() {
             <tr key={c.id} className="clic" onClick={() => nav(`/catalogo/${c.id}`)}>
               <td><span className="badge">{c.institucion}</span></td>
               <td><b>{c.nombre}</b>{c.titulo && <div className="suave peq">{c.titulo}</div>}</td>
-              <td className="peq">{c.duracion_semestres ? `${c.duracion_semestres} sem.` : '—'}</td>
+              <td className="peq">{c.duracion_bimestres ? `${c.duracion_bimestres} bim.` : c.duracion_semestres ? `${c.duracion_semestres} sem.` : '—'}</td>
               <td className="peq">{[...(c.modalidades ?? []), ...(c.jornadas ?? [])].join(' · ') || '—'}</td>
               <td className="peq">{conValor[c.id] ? `${conValor[c.id]} registro(s)` : <span className="suave">Sin valores</span>}</td>
               <td><EstadoDato estado={c.estado} /></td>

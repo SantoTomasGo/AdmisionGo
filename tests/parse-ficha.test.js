@@ -11,6 +11,25 @@ const html = `<html><body><main><h1>Ingeniería Civil Industrial</h1>
 <a href="/web/wp-content/uploads/UST_Ingenieria-Civil-Industrial_st.pdf">Descarga malla</a>
 </main></body></html>`;
 
+// Estructura observada en la ficha real (Analista Programador online, 16-12-2026)
+const htmlOnline = `<html><body><main><p>Instituto Profesional</p><p>Área de Informática</p><h1>Analista Programador – Carrera Online</h1>
+<div>Duración</div><div>11 Bimestres</div><div>Modalidad</div><div>Online</div><div>Título</div><div>Técnico de Nivel Superior Analista Programador</div>
+<a href="http://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/06/Perfil-de-Egreso-Analista-Programador.pdf">Ver perfil de egreso</a>
+<a href="https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_Analista-Programador_online_st.pdf">Descargar Malla Curricular</a></main></body></html>`;
+
+describe('parseFicha online', () => {
+  it('lee bimestres, modalidad, área, título, malla y perfil', () => {
+    const { datos } = parseFicha(htmlOnline, 'https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador-carrera-online/');
+    expect(datos.institucion).toBe('IP');
+    expect(datos.duracion_bimestres).toBe(11);
+    expect(datos.modalidades).toEqual(['Online']);
+    expect(datos.area).toBe('Área de Informática');
+    expect(datos.titulo).toBe('Técnico de Nivel Superior Analista Programador');
+    expect(datos.malla_url).toMatch(/IP_Analista-Programador_online_st\.pdf$/);
+    expect(datos.perfil_egreso_url).toMatch(/Perfil-de-Egreso/);
+  });
+});
+
 describe('parseFicha', () => {
   it('extrae campos básicos y la institución desde la URL', () => {
     const { datos, huella } = parseFicha(html, 'https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-industrial/');

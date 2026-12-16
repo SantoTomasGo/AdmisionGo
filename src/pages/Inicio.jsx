@@ -22,10 +22,10 @@ export default function Inicio() {
         return (
           <>
             <div className="grid g4">
-              <div className="card"><div className="suave peq">Postulantes activos</div><div className="kpi">{activos.length}</div></div>
-              <div className="card"><div className="suave peq">Seguimientos para hoy o atrasados</div><div className="kpi">{seguir.length}</div></div>
-              <div className="card"><div className="suave peq">Matriculados</div><div className="kpi">{ps.filter((p) => p.estado === 'matriculado').length}</div></div>
-              <div className="card"><div className="suave peq">Carreras en catálogo</div><div className="kpi">{carreras.length}</div>{pendientes > 0 && <Link className="peq" to="/revision">{pendientes} cambios por revisar</Link>}</div>
+              <div className="card kpi-card"><div className="suave peq">Postulantes activos</div><div className="kpi">{activos.length}</div></div>
+              <div className="card kpi-card"><div className="suave peq">Seguimientos para hoy o atrasados</div><div className="kpi">{seguir.length}</div></div>
+              <div className="card kpi-card"><div className="suave peq">Matriculados</div><div className="kpi">{ps.filter((p) => p.estado === 'matriculado').length}</div></div>
+              <div className="card kpi-card"><div className="suave peq">Carreras en catálogo</div><div className="kpi">{carreras.length}</div>{pendientes > 0 && <Link className="peq" to="/revision">{pendientes} cambios por revisar</Link>}</div>
             </div>
             <div className="grid g2">
               <div className="card">

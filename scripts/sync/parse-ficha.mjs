@@ -40,6 +40,9 @@ export function parseFicha(html, url) {
   const nombre = limpiar($('h1').first().text()) || limpiar($('meta[property="og:title"]').attr('content'));
   const durTxt = campo(texto, ['Duración', 'Duracion']);
   const durNum = durTxt?.match(/(\d{1,2})\s*semestres?/i);
+  const durBim = durTxt?.match(/(\d{1,2})\s*bimestres?/i);
+  const perfil = $('a[href$=".pdf"]').filter((_, a) => /perfil/i.test($(a).text() + $(a).attr('href'))).first().attr('href') ?? null;
+  const areaLinea = texto.match(/\n\s*(Área de [^\n]{2,80})\n/);
   const malla = $('a[href$=".pdf"]').filter((_, a) => /malla|plan de estudio|_st\.pdf/i.test($(a).text() + $(a).attr('href'))).first().attr('href') ?? null;
 
   const ids = institucionDesdeUrl(url) ?? {};
@@ -47,10 +50,12 @@ export function parseFicha(html, url) {
     institucion: ids.institucion,
     slug: ids.slug,
     nombre,
-    area: campo(texto, ['Facultad', 'Área', 'Area']),
+    area: limpiar(areaLinea?.[1]) ?? campo(texto, ['Facultad', 'Área', 'Area']),
     titulo: campo(texto, ['Título profesional', 'Título técnico', 'Título', 'Titulo']),
     grado: campo(texto, ['Grado académico', 'Grado']),
     duracion_semestres: durNum ? Number(durNum[1]) : null,
+    duracion_bimestres: durBim ? Number(durBim[1]) : null,
+    perfil_egreso_url: perfil ? new URL(perfil, url).href : null,
     modalidades: lista(campo(texto, ['Modalidad'])),
     jornadas: lista(campo(texto, ['Jornada', 'Jornadas'])),
     sedes: lista(campo(texto, ['Sedes', 'Sede'], 400)),

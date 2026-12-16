@@ -1,33 +1,40 @@
 /*
  * TOKENS DE IDENTIDAD VISUAL
  * ------------------------------------------------------------------
- * ESTADO: PROVISIONAL. Los colores y tipografías oficiales de Santo Tomás
- * aún no están documentados (deben extraerse del CSS y SVG oficiales).
- * Mientras tanto se usa una paleta NEUTRA que no pretende ser institucional.
- * Al confirmar los valores oficiales, solo se reemplazan las variables
- * --marca-* y --fuente-* en este archivo; el resto de la app las hereda.
- * Ver docs/identidad-visual.md.
+ * Fuente: hojas de estilo públicas de santotomas.cl (tema "institucional",
+ * main.css) y tupuedes.cl, inspeccionadas el 16-12-2026. Ver docs/identidad-visual.md.
+ * Colores = los más usados en esas hojas; tipografías = Google Fonts declaradas
+ * por los sitios (licencias libres: Roboto/Roboto Condensed Apache 2.0, Oswald OFL).
+ * Las tipografías comerciales detectadas en tupuedes.cl (DIN Next LT Pro, Gotham)
+ * NO se usan ni redistribuyen.
  */
-:root {
-  --marca-primario: #2b3440;      /* PROVISIONAL neutro – reemplazar por color oficial */
-  --marca-primario-texto: #ffffff;
-  --marca-acento: #4a5a6e;        /* PROVISIONAL neutro – reemplazar por color oficial */
-  --fuente-titulos: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; /* PROVISIONAL */
-  --fuente-texto: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;   /* PROVISIONAL */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Roboto+Condensed:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap');
 
-  --fondo: #f5f6f8;
+:root {
+  --marca-primario: #004f45;        /* verde institucional: color de títulos h2/h3 en santotomas.cl (72 usos) y tupuedes.cl (165) */
+  --marca-primario-oscuro: #00362f; /* santotomas.cl main.css */
+  --marca-primario-texto: #ffffff;
+  --marca-acento: #008272;          /* botones santotomas.cl */
+  --marca-acento-2: #009c88;        /* santotomas.cl main.css */
+  --marca-turquesa: #008b83;        /* h1 tupuedes.cl */
+  --marca-calido: #f26549;          /* acento cálido santotomas.cl main.css */
+  --fuente-titulos: 'Oswald', 'Roboto Condensed', sans-serif;
+  --fuente-condensada: 'Roboto Condensed', 'Roboto', sans-serif;
+  --fuente-texto: 'Roboto', system-ui, sans-serif;
+
+  --fondo: #f3f5f4;
   --superficie: #ffffff;
-  --borde: #dfe3e8;
-  --texto: #1d232b;
-  --texto-suave: #5b6673;
+  --borde: #dce6dd;                 /* tupuedes.cl */
+  --texto: #222222;                 /* body santotomas.cl */
+  --texto-suave: #5c666f;           /* texto secundario tupuedes.cl */
   --ok: #1f7a4d;
   --ok-fondo: #e6f4ec;
   --warn: #8a5a00;
   --warn-fondo: #fdf3dc;
-  --pend: #3d5a80;
-  --pend-fondo: #e8eef6;
+  --pend: #2f5d7c;
+  --pend-fondo: #e6eff5;
   --bad: #a12c2c;
   --bad-fondo: #fbe9e9;
   --radio: 10px;
-  --sombra: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --sombra: 0 1px 2px rgba(0, 54, 47, 0.06), 0 4px 14px rgba(0, 54, 47, 0.05);
 }

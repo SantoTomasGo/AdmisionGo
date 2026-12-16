@@ -16,6 +16,7 @@ import Biblioteca from './pages/Biblioteca.jsx';
 import Revision from './pages/Revision.jsx';
 import Perfil from './pages/Perfil.jsx';
 import SinConfigurar from './pages/SinConfigurar.jsx';
+import GuiaFuentes from './pages/GuiaFuentes.jsx';
 
 export default function App() {
   const [sesion, setSesion] = useState(undefined);
@@ -62,6 +63,7 @@ function Plataforma({ sesion }) {
           <NavLink to="/propuesta">Propuestas</NavLink>
           <NavLink to="/catalogo">Carreras</NavLink>
           <NavLink to="/biblioteca">Biblioteca</NavLink>
+          <NavLink to="/fuentes">Guía de fuentes</NavLink>
           <NavLink to="/plantillas">Plantillas</NavLink>
           <NavLink to="/revision">Revisión {pendientes > 0 && <span className="badge warn">{pendientes}</span>}</NavLink>
           <div className="grow" />
@@ -84,6 +86,7 @@ function Plataforma({ sesion }) {
             <Route path="/biblioteca" element={<Biblioteca />} />
             <Route path="/revision" element={<Revision />} />
             <Route path="/perfil" element={<Perfil />} />
+            <Route path="/fuentes" element={<GuiaFuentes />} />
           </Routes>
         </main>
       </div>

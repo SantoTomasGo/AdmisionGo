@@ -48,6 +48,35 @@ async function main() {
     }), 'propuesta ficha');
   }
 
+  // Sede Online 2027: ficha (pendiente) + valores como FUENTE SECUNDARIA (MÍMIR).
+  const online = await leer('data/catalogo/sede-online-2027-mimir.json');
+  const proc = online._procedencia;
+  let nValores = 0;
+  for (const p of online.programas) {
+    if (!p.slug_tupuedes) continue;
+    let c = ok(await sb.from('carreras').select('*').eq('institucion', p.institucion).eq('slug', p.slug_tupuedes).maybeSingle(), 'online');
+    if (!c) continue;
+    if (c.estado !== 'verificado') {
+      c = ok(await sb.from('carreras').update({
+        nombre: c.nombre.startsWith(c.slug.slice(0, 5)) || c.notas?.startsWith('Nombre provisional') ? p.nombre : c.nombre,
+        titulo: c.titulo ?? p.titulo, duracion_bimestres: c.duracion_bimestres ?? p.duracion_bimestres,
+        modalidades: c.modalidades?.length ? c.modalidades : ['Online'], sedes: c.sedes?.length ? c.sedes : ['Sede Online'],
+        continuidad_estudios: p.continuidad_estudios,
+        notas: 'Nombre, título y duración tomados de MÍMIR (que cita las mallas oficiales). Confirmar con la ficha oficial.',
+      }).eq('id', c.id).select().single(), 'update online');
+    }
+    const ya = ok(await sb.from('valores').select('id').eq('carrera_id', c.id).eq('anio', 2027).eq('fuente_id', idFuente.mimir), 'valores');
+    if (ya.length) continue;
+    ok(await sb.from('valores').insert({
+      carrera_id: c.id, sede: 'Sede Online', jornada: null, anio: 2027,
+      matricula: p.valor_2027.matricula, arancel_anual: p.valor_2027.arancel_anual, cuotas: p.valor_2027.cuotas,
+      fuente_id: idFuente.mimir, fuente_url: proc.url, fecha_consulta: proc.fecha_consulta, estado: 'secundario',
+      notas: `Sin descuento. MÍMIR declara como origen: ${proc.origen_declarado_por_mimir.join(', ')}. Contrastar con el archivo oficial.`,
+    }), 'insert valor');
+    nValores++;
+  }
+  console.log(`Valores Sede Online (secundarios) nuevos: ${nValores}`);
+
   // Biblioteca
   const con = await leer('data/conocimiento/admision-2027.json');
   const titulos = new Set(ok(await sb.from('conocimiento').select('titulo'), 'conocimiento').map((x) => x.titulo));

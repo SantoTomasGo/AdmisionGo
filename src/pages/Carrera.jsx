@@ -73,6 +73,7 @@ export default function Carrera() {
           <Campo label="Nombre" ancho={2}><input value={c.nombre} onChange={set('nombre')} /></Campo>
           <Campo label="Área / facultad"><input value={c.area ?? ''} onChange={set('area')} /></Campo>
           <Campo label="Duración (semestres)"><input type="number" value={c.duracion_semestres ?? ''} onChange={(e) => setC({ ...c, duracion_semestres: e.target.value ? Number(e.target.value) : null })} /></Campo>
+          <Campo label="Duración (bimestres, online)"><input type="number" value={c.duracion_bimestres ?? ''} onChange={(e) => setC({ ...c, duracion_bimestres: e.target.value ? Number(e.target.value) : null })} /></Campo>
           <Campo label="Título"><input value={c.titulo ?? ''} onChange={set('titulo')} /></Campo>
           <Campo label="Grado"><input value={c.grado ?? ''} onChange={set('grado')} /></Campo>
           <Campo label="Modalidades (separadas por coma)"><input value={c._mod ?? c.modalidades.join(', ')} onChange={(e) => setC({ ...c, _mod: e.target.value })} /></Campo>
@@ -92,9 +93,9 @@ export default function Carrera() {
           <div className="card">
             <h2>Ficha</h2>
             <table><tbody>
-              {[['Área', c.area], ['Título', c.titulo], ['Grado', c.grado], ['Duración', c.duracion_semestres && `${c.duracion_semestres} semestres`], ['Modalidad', c.modalidades?.join(', ')], ['Jornada', c.jornadas?.join(', ')], ['Sedes', c.sedes?.join(', ')], ['Vías de admisión', c.vias_admision]].map(([k, v]) => <tr key={k}><th style={{ width: 140 }}>{k}</th><td>{v || <span className="suave">Sin dato</span>}</td></tr>)}
+              {[['Área', c.area], ['Título', c.titulo], ['Grado', c.grado], ['Duración', c.duracion_bimestres ? `${c.duracion_bimestres} bimestres` : c.duracion_semestres && `${c.duracion_semestres} semestres`], ['Modalidad', c.modalidades?.join(', ')], ['Jornada', c.jornadas?.join(', ')], ['Sedes', c.sedes?.join(', ')], ['Vías de admisión', c.vias_admision]].map(([k, v]) => <tr key={k}><th style={{ width: 140 }}>{k}</th><td>{v || <span className="suave">Sin dato</span>}</td></tr>)}
             </tbody></table>
-            {c.malla_url && <p><a href={c.malla_url} target="_blank" rel="noreferrer">Malla curricular (PDF)</a></p>}
+            <p className="fila">{c.malla_url && <a href={c.malla_url} target="_blank" rel="noreferrer">Malla curricular (PDF)</a>}{c.perfil_egreso_url && <a href={c.perfil_egreso_url} target="_blank" rel="noreferrer">Perfil de egreso (PDF)</a>}</p>
           </div>
           <div className="card"><h2>Requisitos</h2><div className="preview">{c.requisitos || 'Sin dato registrado.'}</div></div>
         </div>
@@ -119,13 +120,13 @@ export default function Carrera() {
           </form>
         )}
         {vals.length ? (
-          <table><thead><tr><th>Año</th><th>Sede / jornada</th><th>Matrícula</th><th>Arancel anual</th><th>Estado</th><th>Fuente</th><th /></tr></thead>
+          <table><thead><tr><th>Año</th><th>Sede / jornada</th><th>Matrícula</th><th>Arancel anual</th><th>Cuotas</th><th>Estado</th><th>Fuente</th><th /></tr></thead>
             <tbody>{vals.map((v) => {
               const conflicto = vals.some((o) => o.id !== v.id && o.anio === v.anio && (o.sede ?? '') === (v.sede ?? '') && (o.jornada ?? '') === (v.jornada ?? '') && o.estado !== 'desactualizado' && v.estado !== 'desactualizado' && (o.matricula !== v.matricula || o.arancel_anual !== v.arancel_anual));
               return (
                 <tr key={v.id}>
                   <td>{v.anio}</td><td className="peq">{[v.sede, v.jornada].filter(Boolean).join(' · ') || 'General'}</td>
-                  <td>{pesos(v.matricula) ?? '—'}</td><td>{pesos(v.arancel_anual) ?? '—'}</td>
+                  <td>{pesos(v.matricula) ?? '—'}</td><td>{pesos(v.arancel_anual) ?? '—'}</td><td className="peq">{v.cuotas ? `${v.cuotas} × ${pesos(Math.round(v.arancel_anual / v.cuotas))}` : '—'}</td>
                   <td><EstadoDato estado={v.estado} />{conflicto && <div><span className="badge bad">Discrepancia entre fuentes</span></div>}</td>
                   <td className="peq">{/^https?:/.test(v.fuente_url ?? '') ? <a href={v.fuente_url} target="_blank" rel="noreferrer">Ver fuente</a> : v.fuente_url}<div className="suave">{v.fecha_consulta}</div></td>
                   <td>{esEditor && <div className="fila">

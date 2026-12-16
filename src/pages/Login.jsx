@@ -24,7 +24,7 @@ export default function Login() {
   return (
     <div style={{ maxWidth: 400, margin: '10vh auto', padding: 16 }}>
       <div className="card col">
-        <img src={LOGO_ST} alt="Santo Tomás" style={{ height: 40, alignSelf: 'flex-start' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+        <div className="marca-banda"><img src={LOGO_ST} alt="Santo Tomás" onError={(e) => { e.currentTarget.style.display = 'none'; }} /></div>
         <h1>Centro de gestión de admisión</h1>
         {paso === 'email' ? (
           <form className="col" onSubmit={enviar}>

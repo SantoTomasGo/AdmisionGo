@@ -1,0 +1,627 @@
+{
+ "_procedencia": {
+  "fuente": "MÍMIR – cotizador comercial (herramienta no oficial, uso interno declarado)",
+  "url": "https://mimir-stol.victoracosta83.workers.dev/cotizador",
+  "fecha_consulta": "2026-12-16",
+  "fecha_corte_mimir": "2026-12-01",
+  "estado": "secundario",
+  "origen_declarado_por_mimir": [
+   "Aranceles 2027.xlsx",
+   "Cotizador_Resumido_Santo_Tomas_2027.xlsx",
+   "tabla de campañas de diciembre",
+   "Periodo 202732"
+  ],
+  "nota": "Valores SIN descuento, Sede Online. Quedan como 'fuente secundaria' hasta contrastarlos con los archivos oficiales de los que MÍMIR dice provenir. Títulos y duraciones vienen de las mallas PDF oficiales de tupuedes.cl (mismos nombres de archivo que cita MÍMIR). Condiciones informadas: 11 mensualidades, inicio de clases 15/03/2027, primera mensualidad 25/04/2027; descuentos de arancel ofrecidos 5% a 40% y 50% de matrícula al contado (solo los autorizados para la carrera y periodo)."
+ },
+ "total": 38,
+ "programas": [
+  {
+   "nombre": "Administración Pública",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Administrador/a Público/a",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "administracion-publica-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/administracion-publica-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2360000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Analista Programador",
+   "institucion": "IP",
+   "duracion_bimestres": 11,
+   "titulo": "Técnico de Nivel Superior Analista Programador",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "analista-programador-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2249000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Contabilidad General",
+   "institucion": "CFT",
+   "duracion_bimestres": 11,
+   "titulo": "Contador General de Nivel Superior",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "contabilidad-general-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/contabilidad-general-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2248000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Contador Auditor",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Contador Auditor",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "contador-auditor-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2382000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Contador Auditor P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": "Contador Auditor",
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "contador-auditor-pce-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor-pce-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2600000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Administración de Empresas",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Ingeniero/a en Administración de Empresas",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-en-administracion-de-empresas-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-empresas-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2549000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Administración de Empresas P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": "Ingeniero/a en Administración de Empresas",
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "ingenieria-administracion-de-empresas-pce-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-de-empresas-pce-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2601000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Administración de Recursos Humanos",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Ingeniero/a en Administración de Recursos Humanos",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-en-administracion-de-recursos-humanos-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-recursos-humanos-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2383000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Administración de Recursos Humanos P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": "Ingeniero/a en Administración de Recursos Humanos",
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "ingenieria-administracion-recursos-humanos-pce-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-recursos-humanos-pce-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2551000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Automatización e Instrumentación Industrial",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Ingeniero/a en Automatización e Instrumentación Industrial",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-en-automatizacion-e-instrumentacion-industrial-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-automatizacion-e-instrumentacion-industrial-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2496000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Comercio Exterior",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Ingeniero/a en Comercio Exterior",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-en-comercio-exterior-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2561000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Geomensura P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": "Ingeniero/a en Geomensura",
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "ingenieria-geomensura-programa-continuidad-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-geomensura-programa-continuidad-estudios-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2509000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Informática",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Ingeniero/a en Informática",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-en-informatica-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2569000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Informática P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": "Ingeniero/a en Informática",
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "ingenieria-en-informatica-plan-continuidad-de-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica-plan-continuidad-de-estudios-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2488000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Logística",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Ingeniero/a en Logística",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-en-logistica-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-logistica-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2501000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Logística P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": "Ingeniero/a en Logística",
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "ingenieria-logistica-pce-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-logistica-pce-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2651000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Marketing Digital",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Ingeniero/a en Marketing Digital",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-en-marketing-digital-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-marketing-digital-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2577000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Prevención de Riesgos",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Ingeniero/a en Prevención de Riesgos",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-en-prevencion-de-riesgos-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-prevencion-de-riesgos-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2446000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Prevención de Riesgos P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": "Ingeniero/a en Prevención de Riesgos",
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "ingenieria-prevencion-riesgos-pce-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-prevencion-riesgos-pce-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2593000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Psicopedagogía",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Psicopedagogo/a",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "psicopedagogia-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/psicopedagogia-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2421000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Servicio Social",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Asistente Social",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "servicio-social-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2394000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Servicio Social P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": "Asistente Social",
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "servicio-social-continuidad-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-continuidad-estudios-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2575000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Técnico en Administración",
+   "institucion": "CFT",
+   "duracion_bimestres": 11,
+   "titulo": "Técnico de Nivel Superior en Administración",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "tecnico-en-administracion-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-administracion-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2129000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Técnico en Administración de Recursos Humanos",
+   "institucion": "CFT",
+   "duracion_bimestres": 11,
+   "titulo": "Técnico de Nivel Superior en Administración de Recursos Humanos",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "tecnico-administracion-recursos-humanos-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-administracion-recursos-humanos-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2292000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Técnico en Administración Logística",
+   "institucion": "CFT",
+   "duracion_bimestres": 11,
+   "titulo": "Técnico de Nivel Superior en Administración Logística",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "tecnico-administracion-logistica-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-administracion-logistica-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2271000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Técnico en Automatización e Instrumentación Industrial",
+   "institucion": "IP",
+   "duracion_bimestres": 11,
+   "titulo": "Técnico de Nivel Superior en Automatización e Instrumentación Industrial",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "tecnico-en-automatizacion-e-instrumentacion-industrial-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-automatizacion-e-instrumentacion-industrial-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2314000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Técnico en Comercio Exterior",
+   "institucion": "CFT",
+   "duracion_bimestres": 11,
+   "titulo": "Técnico de Nivel Superior en Comercio Exterior",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "tecnico-en-comercio-exterior-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-comercio-exterior-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2070000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Técnico en Educación Inclusiva y Diversidad",
+   "institucion": "CFT",
+   "duracion_bimestres": 12,
+   "titulo": "Técnico de Nivel Superior en Educación Inclusiva y Diversidad",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "tecnico-en-educacion-inclusiva-y-diversidad-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-educacion-inclusiva-y-diversidad-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2129000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Técnico en Educación Parvularia y Básica",
+   "institucion": "CFT",
+   "duracion_bimestres": 12,
+   "titulo": "Técnico de Nivel Superior en Educación Parvularia y Básica",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "tecnico-educacion-parvularia-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-educacion-parvularia-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2129000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Técnico en Trabajo Social",
+   "institucion": "IP",
+   "duracion_bimestres": 11,
+   "titulo": "Técnico de Nivel Superior en Trabajo Social",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "tecnico-en-trabajo-social-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-trabajo-social-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2086000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Técnico en Minería y Metalurgia",
+   "institucion": "IP",
+   "duracion_bimestres": 11,
+   "titulo": "Técnico de Nivel Superior en Minería y Metalurgia",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "tecnico-en-mineria-y-metalurgia-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-mineria-y-metalurgia-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2456000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Técnico en Administración Pública",
+   "institucion": "CFT",
+   "duracion_bimestres": 11,
+   "titulo": "Técnico de Nivel Superior en Administración Pública",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "tecnico-en-administracion-publica-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-administracion-publica-carrera-online/",
+   "valor_2027": {
+    "matricula": 75000,
+    "arancel_anual": 2080000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Inteligencia Artificial Aplicada P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": "Ingeniero/a en Inteligencia Artificial Aplicada",
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "ingenieria-en-inteligencia-artificial-aplicada-plan-continuidad-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-inteligencia-artificial-aplicada-plan-continuidad-estudios-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2488000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Gestión de Medio Ambiente",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": "Ingeniero/a en Gestión de Medio Ambiente",
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-en-gestion-de-medio-ambiente-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-gestion-de-medio-ambiente-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2352000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Ciberseguridad P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": "Ingeniero/a en Ciberseguridad",
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "ingenieria-en-ciberseguridad-plan-continuidad-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-ciberseguridad-plan-continuidad-estudios-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2488000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Dirección y Gestión de Empresas Gastronómicas P/C",
+   "institucion": "IP",
+   "duracion_bimestres": 10,
+   "titulo": null,
+   "modalidad": "Online",
+   "continuidad_estudios": true,
+   "slug_tupuedes": "direccion-y-gestion-de-empresas-gastronomicas-plan-continuidad-de-estudios-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/direccion-y-gestion-de-empresas-gastronomicas-plan-continuidad-de-estudios-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2352000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería en Finanzas",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": null,
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-en-finanzas-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-finanzas-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2603000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  },
+  {
+   "nombre": "Ingeniería Industrial",
+   "institucion": "IP",
+   "duracion_bimestres": 20,
+   "titulo": null,
+   "modalidad": "Online",
+   "continuidad_estudios": false,
+   "slug_tupuedes": "ingenieria-industrial-carrera-online",
+   "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-industrial-carrera-online/",
+   "valor_2027": {
+    "matricula": 111000,
+    "arancel_anual": 2603000,
+    "cuotas": 11,
+    "anio": 2027
+   }
+  }
+ ]
+}

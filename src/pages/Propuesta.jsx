@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import { postulantes, catalogo, propuestas, interacciones } from '../lib/datos.js';
 import { useApp, LOGO_ST, EstadoDato } from '../components/comunes.jsx';
-import { elegirValor, avisoValor } from '../lib/plantillas.js';
+import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { INSTITUCIONES, pesos, fecha, fechaHora } from '../lib/formato.js';
 import { formatearRut } from '../lib/rut.js';
 import SelectorCarrera from '../components/SelectorCarrera.jsx';
@@ -122,9 +122,10 @@ function Documento({ d }) {
           <h2>{d.items.length > 1 ? `Alternativa ${i + 1}: ` : ''}{c.nombre}</h2>
           <div className="suave">{INSTITUCIONES[c.institucion]}</div>
           <table className="mt"><tbody>
-            {[['Título', c.titulo], ['Grado', c.grado], ['Duración', c.duracion_semestres && `${c.duracion_semestres} semestres`], ['Modalidad', c.modalidades?.join(', ')], ['Jornada', d.postulante?.jornada || c.jornadas?.join(', ')], ['Sede', d.postulante?.sede || c.sedes?.join(', ')]].filter(([, x]) => x).map(([k, x]) => <tr key={k}><th style={{ width: 160 }}>{k}</th><td>{x}</td></tr>)}
+            {[['Título', c.titulo], ['Grado', c.grado], ['Duración', duracionTexto(c)], ['Modalidad', c.modalidades?.join(', ')], ['Jornada', d.postulante?.jornada || c.jornadas?.join(', ')], ['Sede', d.postulante?.sede || c.sedes?.join(', ')]].filter(([, x]) => x).map(([k, x]) => <tr key={k}><th style={{ width: 160 }}>{k}</th><td>{x}</td></tr>)}
             <tr><th>Matrícula {v?.anio ?? ''}</th><td>{v?.matricula != null ? pesos(v.matricula) : 'Por confirmar'}</td></tr>
             <tr><th>Arancel anual {v?.anio ?? ''}</th><td>{v?.arancel_anual != null ? pesos(v.arancel_anual) : 'Por confirmar'}</td></tr>
+            {v?.cuotas && v?.arancel_anual != null && <tr><th>Cuotas</th><td>{v.cuotas} mensualidades de {pesos(Math.round(v.arancel_anual / v.cuotas))} aprox.</td></tr>}
           </tbody></table>
           <div className="nota">{aviso}{c.malla_url ? <> · Malla: {c.malla_url}</> : null}</div>
         </section>
@@ -132,7 +133,7 @@ function Documento({ d }) {
       {d.items.length > 1 && (
         <section className="bloque"><h2>Comparación</h2>
           <table><thead><tr><th /> {d.items.map((it, i) => <th key={i}>{it.carrera.nombre} ({it.carrera.institucion})</th>)}</tr></thead><tbody>
-            <tr><th>Duración</th>{d.items.map((it, i) => <td key={i}>{it.carrera.duracion_semestres ? `${it.carrera.duracion_semestres} sem.` : '—'}</td>)}</tr>
+            <tr><th>Duración</th>{d.items.map((it, i) => <td key={i}>{duracionTexto(it.carrera) ?? '—'}</td>)}</tr>
             <tr><th>Matrícula</th>{d.items.map((it, i) => <td key={i}>{pesos(it.valor?.matricula) ?? 'Por confirmar'}</td>)}</tr>
             <tr><th>Arancel anual</th>{d.items.map((it, i) => <td key={i}>{pesos(it.valor?.arancel_anual) ?? 'Por confirmar'}</td>)}</tr>
           </tbody></table>
