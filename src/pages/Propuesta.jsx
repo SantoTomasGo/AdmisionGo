@@ -125,6 +125,7 @@ function Documento({ d }) {
             {[['Título', c.titulo], ['Grado', c.grado], ['Duración', duracionTexto(c)], ['Modalidad', c.modalidades?.join(', ')], ['Jornada', d.postulante?.jornada || c.jornadas?.join(', ')], ['Sede', d.postulante?.sede || c.sedes?.join(', ')]].filter(([, x]) => x).map(([k, x]) => <tr key={k}><th style={{ width: 160 }}>{k}</th><td>{x}</td></tr>)}
             <tr><th>Matrícula {v?.anio ?? ''}</th><td>{v?.matricula != null ? pesos(v.matricula) : 'Por confirmar'}</td></tr>
             <tr><th>Arancel anual {v?.anio ?? ''}</th><td>{v?.arancel_anual != null ? pesos(v.arancel_anual) : 'Por confirmar'}</td></tr>
+            {d.items[i].descuento && <tr><th>Descuento aplicado</th><td>{[d.items[i].descuento.arancel ? `${d.items[i].descuento.arancel}% en arancel (antes ${pesos(d.items[i].descuento.arancel_original)})` : null, d.items[i].descuento.matricula ? `${d.items[i].descuento.matricula}% en matrícula (antes ${pesos(d.items[i].descuento.matricula_original)})` : null].filter(Boolean).join(' · ')}</td></tr>}
             {v?.cuotas && v?.arancel_anual != null && <tr><th>Cuotas</th><td>{v.cuotas} mensualidades de {pesos(Math.round(v.arancel_anual / v.cuotas))} aprox.</td></tr>}
           </tbody></table>
           <div className="nota">{aviso}{c.malla_url ? <> · Malla: {c.malla_url}</> : null}</div>

@@ -17,6 +17,7 @@ import Revision from './pages/Revision.jsx';
 import Perfil from './pages/Perfil.jsx';
 import GuiaFuentes from './pages/GuiaFuentes.jsx';
 import Respaldo from './pages/Respaldo.jsx';
+import PropuestaRapida from './pages/PropuestaRapida.jsx';
 
 export default function App() {
   const [sesion, setSesion] = useState(undefined);
@@ -60,10 +61,11 @@ function Plataforma({ sesion }) {
       <div className="shell">
         <nav className="side">
           <div className="logo"><img src={LOGO_ST} alt="Santo Tomás" onError={(e) => { e.currentTarget.style.display = 'none'; }} /><div className="logo-sub">Plataforma de Admisión</div></div>
-          <NavLink to="/" end>Inicio</NavLink>
+          <NavLink to="/" end>Propuesta rápida</NavLink>
+          <NavLink to="/panel">Panel</NavLink>
           <NavLink to="/postulantes">Postulantes</NavLink>
           <NavLink to="/generador">Comunicaciones</NavLink>
-          <NavLink to="/propuesta">Propuestas</NavLink>
+          <NavLink to="/propuesta">Comparar programas</NavLink>
           <NavLink to="/catalogo">Carreras</NavLink>
           <NavLink to="/biblioteca">Biblioteca</NavLink>
           <NavLink to="/fuentes">Guía de fuentes</NavLink>
@@ -79,7 +81,8 @@ function Plataforma({ sesion }) {
         <main className="main">
           <BarraSuperior />
           <Routes>
-            <Route path="/" element={<Inicio />} />
+            <Route path="/" element={<PropuestaRapida />} />
+            <Route path="/panel" element={<Inicio />} />
             <Route path="/postulantes" element={<Postulantes />} />
             <Route path="/postulantes/:id" element={<Postulante />} />
             <Route path="/catalogo" element={<Catalogo />} />
