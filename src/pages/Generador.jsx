@@ -5,6 +5,7 @@ import { useApp, EstadoDato } from '../components/comunes.jsx';
 import { renderizar, construirContexto, textoAHtml, paraWhatsApp } from '../lib/plantillas.js';
 import { copiarTexto, copiarHtml } from '../lib/portapapeles.js';
 import { telefonoWhatsApp } from '../lib/formato.js';
+import { enviarWhatsApp } from '../lib/whatsapp.js';
 import SelectorCarrera from '../components/SelectorCarrera.jsx';
 
 const CATEGORIAS = { primer_contacto: 'Primer contacto', presentacion_carrera: 'Presentación de carrera', propuesta: 'Propuesta', cotizacion: 'Cotización', matricula: 'Matrícula', beneficios: 'Beneficios', consultas: 'Consultas', objeciones: 'Objeciones', seguimiento: 'Seguimiento', reactivacion: 'Reactivación', recordatorio: 'Recordatorio', cierre: 'Cierre' };
@@ -115,7 +116,7 @@ export default function Generador() {
           <div className="fila">
             {canal === 'whatsapp' ? <>
               <button className="btn pri" onClick={async () => { await copiarTexto(paraWhatsApp(cuerpo)); await registrar('WhatsApp'); }}>Copiar para WhatsApp</button>
-              {wa && <a className="btn" href={`https://wa.me/${wa}?text=${encodeURIComponent(paraWhatsApp(cuerpo))}`} target="_blank" rel="noreferrer" onClick={() => registrar('WhatsApp')}>Abrir en WhatsApp</a>}
+              {wa && <button className="btn wsp" onClick={async () => { await registrar('WhatsApp'); avisar((await enviarWhatsApp(post.telefono, paraWhatsApp(cuerpo))).motivo); }}>Enviar a WhatsApp Web</button>}
             </> : <>
               <button className="btn pri" onClick={copiarOutlook}>Copiar correo con formato</button>
               <button className="btn" onClick={() => copiarTexto(asunto).then(() => avisar('Asunto copiado'))}>Copiar asunto</button>

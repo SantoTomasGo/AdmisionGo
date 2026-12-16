@@ -81,3 +81,29 @@ ${destacado}
 ${firma}
 </div>`;
 }
+
+// Versión nativa para WhatsApp: párrafos cortos, *negrita*, _cursiva_, ~tachado~ y pocos íconos.
+export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaje, ejecutivo }) {
+  const k = calcular(valor, condiciones);
+  const nombre = primerNombre(cliente?.nombre);
+  const l = [`Hola${nombre ? ` ${nombre}` : ''} 👋`, ''];
+  if (mensaje?.trim()) l.push(mensaje.trim(), '');
+  l.push('Te comparto tu *propuesta personalizada* para estudiar:', `🎓 *${carrera.nombre}*`);
+  l.push(`_${[INSTITUCIONES[carrera.institucion], carrera.modalidades?.join(', ')].filter(Boolean).join(' · ')}_`, '');
+  if (carrera.titulo) l.push(`📜 Título: ${carrera.titulo}`);
+  const dur = duracionTexto(carrera);
+  if (dur) l.push(`⏱️ Duración: ${dur}`);
+  l.push('');
+  if (k) {
+    l.push(`💳 *Valores ${k.anio}*`);
+    if (k.matricula != null) l.push(`• Matrícula: ${k.dm ? `*${pesos(k.matriculaFinal)}* ~${pesos(k.matricula)}~ (-${k.dm}%)` : pesos(k.matricula)}`);
+    if (k.arancel != null) l.push(`• Arancel anual: ${k.da ? `*${pesos(k.arancelFinal)}* ~${pesos(k.arancel)}~ (-${k.da}%)` : pesos(k.arancel)}`);
+    if (k.cuota) l.push(`• *Mensualidad: ${k.cuotas} cuotas de ${pesos(k.cuota)}* aprox.`);
+    if (k.ahorro > 0) l.push(`✅ Ahorras *${pesos(k.ahorro)}* con tus descuentos`);
+  } else l.push('💳 Valores: por confirmar con la lista oficial vigente.');
+  l.push('', `_${avisoValor(valor)}_`);
+  if (carrera.ficha_url) l.push('', `Más información: ${carrera.ficha_url}`);
+  l.push('', '¿Te ayudo a reservar tu cupo? 🙌');
+  if (ejecutivo?.nombre) l.push('', `*${ejecutivo.nombre}*`, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
+  return l.join('\n');
+}

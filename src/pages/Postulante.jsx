@@ -3,6 +3,7 @@ import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom'
 import { postulantes, interacciones, propuestas } from '../lib/datos.js';
 import { useApp, Campo } from '../components/comunes.jsx';
 import { ESTADOS_POSTULANTE, INSTITUCIONES, fechaHora, telefonoWhatsApp } from '../lib/formato.js';
+import { enviarWhatsApp } from '../lib/whatsapp.js';
 import { validarRut, formatearRut } from '../lib/rut.js';
 import { copiarTexto } from '../lib/portapapeles.js';
 import SelectorCarrera from '../components/SelectorCarrera.jsx';
@@ -95,7 +96,7 @@ export default function Postulante() {
             <button type="button" className="btn" onClick={() => nav(`/generador?p=${id}&canal=whatsapp`)}>WhatsApp</button>
             <button type="button" className="btn" onClick={() => nav(`/generador?p=${id}&canal=outlook`)}>Correo</button>
             <button type="button" className="btn" onClick={() => nav(`/propuesta?p=${id}`)}>Propuesta</button>
-            {wa && <a className="btn" href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer">Abrir chat</a>}
+            {wa && <button className="btn wsp" onClick={async () => avisar((await enviarWhatsApp(p.telefono, `Hola ${p.nombre?.split(' ')[0] ?? ''}`)).motivo)}>Abrir chat</button>}
             <button type="button" className="btn" onClick={() => copiarTexto(fichaCrm()).then(() => avisar('Ficha copiada para el CRM'))}>Copiar ficha</button>
           </>}
           <button className="btn pri" disabled={guardando}>{guardando ? 'Guardando…' : 'Guardar'}</button>

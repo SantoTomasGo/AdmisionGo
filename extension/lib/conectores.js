@@ -22,8 +22,11 @@ export const portapapeles = {
     const rut = (t.match(/\b\d{1,2}\.?\d{3}\.?\d{3}-?[\dkK]\b/) ?? [])[0];
     const email = (t.match(/[\w.+-]+@[\w-]+\.[\w.-]+/) ?? [])[0];
     const telefono = (t.match(/(\+?56\s?)?9[\s-]?\d{4}[\s-]?\d{4}/) ?? [])[0];
-    const resto = t.replace(rut ?? '', '').replace(email ?? '', '').replace(telefono ?? '', '').replace(/\s+/g, ' ').trim();
-    const nombre = /^[A-Za-zÁÉÍÓÚÑáéíóúñ' ]{5,60}$/.test(resto) ? resto : undefined;
+    // Nombre: línea con etiqueta (Nombre/Cliente/Postulante) o la primera línea que solo tenga letras.
+    const etiquetado = t.match(/(?:nombre(?: completo)?|cliente|postulante|prospecto)\s*[:\-]\s*([^\n\r]+)/i)?.[1];
+    const lineas = t.split(/\r?\n/).map((l) => l.replace(rut ?? '\u0000', '').replace(email ?? '\u0000', '').replace(telefono ?? '\u0000', '').replace(/^\s*\w+\s*:\s*$/, '').trim());
+    const candidato = (etiquetado ?? lineas.find((l) => /^[A-Za-zÁÉÍÓÚÑÜáéíóúñü' ]{5,60}$/.test(l)) ?? '').trim();
+    const nombre = /^[A-Za-zÁÉÍÓÚÑÜáéíóúñü' ]{5,60}$/.test(candidato) ? candidato : undefined;
     return { nombre, rut: rut && validarRut(rut) ? normalizarRut(rut) : undefined, email, telefono: telefono?.replace(/[\s-]/g, '') };
   },
 };

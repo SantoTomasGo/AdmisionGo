@@ -131,3 +131,5 @@ tr.clic { cursor: pointer; } tr.clic:hover { background: #fafbfc; }
 .vacio.grande { padding: 80px 20px; background: #fff; border: 1px dashed var(--borde); border-radius: 12px; }
 @media (max-width: 900px) { .rapida { grid-template-columns: 1fr; } .rapida-vista { position: static; } }
 a.btn { text-decoration: none; }
+.btn.wsp { background: #1f7a4d; color: #fff; border-color: #1f7a4d; }
+.btn.wsp:hover { filter: brightness(1.08); }

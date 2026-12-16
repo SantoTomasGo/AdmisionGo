@@ -1,12 +1,55 @@
 {
   "manifest_version": 3,
-  "name": "Admisión ST – Asistente",
-  "version": "0.1.0",
-  "description": "Acceso rápido a la plataforma de gestión de admisión: carreras, plantillas, registro de postulantes y traspaso de datos.",
-  "action": { "default_popup": "popup.html", "default_title": "Admisión ST" },
-  "options_page": "opciones.html",
-  "background": { "service_worker": "fondo.js", "type": "module" },
-  "permissions": ["storage", "contextMenus", "clipboardWrite"],
-  "optional_host_permissions": ["https://*.supabase.co/*"],
-  "minimum_chrome_version": "116"
+  "name": "Admisión Santo Tomás",
+  "version": "1.2.0",
+  "description": "Crea propuestas en un clic y envíalas por WhatsApp Web sin abrir pestañas nuevas.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Admisión Santo Tomás",
+    "default_icon": {
+      "16": "iconos/st-16.png",
+      "32": "iconos/st-32.png",
+      "48": "iconos/st-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "fondo.js",
+    "type": "module"
+  },
+  "permissions": [
+    "contextMenus",
+    "scripting"
+  ],
+  "minimum_chrome_version": "116",
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://santotomasgo.github.io/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "whatsapp.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://santotomasgo.github.io/AdmisionGo/*",
+        "http://localhost/*"
+      ],
+      "js": [
+        "puente.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "iconos/st-16.png",
+    "32": "iconos/st-32.png",
+    "48": "iconos/st-48.png",
+    "128": "iconos/st-128.png"
+  }
 }

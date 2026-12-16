@@ -1,36 +1,27 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css"></head>
 <body>
-  <header><b>Admisión ST</b><span id="usuario" class="suave"></span></header>
-  <section id="login" hidden>
-    <input id="email" type="email" placeholder="Tu correo">
-    <button id="enviar" class="pri">Enviar código</button>
-    <input id="codigo" placeholder="Código recibido" hidden>
-    <button id="verificar" class="pri" hidden>Entrar</button>
-  </section>
-  <section id="app" hidden>
-    <nav><button data-tab="carreras" class="on">Carreras</button><button data-tab="plantillas">Plantillas</button><button data-tab="registrar">Registrar</button></nav>
-    <div id="tab-carreras"><input id="q" placeholder="Buscar carrera"><ul id="res"></ul></div>
-    <div id="tab-plantillas" hidden>
-      <select id="canal"><option value="whatsapp">WhatsApp</option><option value="outlook">Outlook</option></select>
-      <input id="nombreP" placeholder="Nombre del postulante (opcional)">
-      <ul id="tpls"></ul>
-    </div>
-    <div id="tab-registrar" hidden>
-      <textarea id="pegar" placeholder="Pega aquí datos copiados del CRM o de un mensaje: se detectan RUT, correo y teléfono"></textarea>
-      <input id="r-nombre" placeholder="Nombre"><input id="r-rut" placeholder="RUT"><input id="r-tel" placeholder="Teléfono"><input id="r-email" placeholder="Correo">
-      <div class="fila"><button id="r-guardar" class="pri">Guardar</button><button id="r-abrir">Abrir en plataforma</button></div>
-    </div>
-  </section>
-  <section id="local" hidden>
-    <p class="suave">Modo local: los datos se guardan en la plataforma abierta en este navegador.</p>
-    <input id="l-q" placeholder="Buscar carrera (Enter)">
-    <textarea id="l-pegar" placeholder="Pega aquí datos copiados del CRM o de un mensaje: se detectan nombre, RUT, correo y teléfono"></textarea>
-    <input id="l-nombre" placeholder="Nombre"><input id="l-rut" placeholder="RUT"><input id="l-tel" placeholder="Teléfono"><input id="l-email" placeholder="Correo">
-    <div class="fila"><button id="l-registrar" class="pri">Registrar en la plataforma</button></div>
-  </section>
-  <section id="sinconfig" hidden><p>Falta configurar la extensión.</p><button id="ir-opciones" class="pri">Configurar</button></section>
-  <footer><a id="abrir" href="#">Abrir plataforma</a> · <a id="salir" href="#">Salir</a></footer>
+  <header>
+    <img src="iconos/st-48.png" alt="">
+    <div><b>Admisión Santo Tomás</b><span>Propuestas en un clic</span></div>
+  </header>
+  <main>
+    <button id="abrir" class="pri grande">Abrir plataforma</button>
+
+    <section>
+      <h2>Propuesta con datos del cliente</h2>
+      <textarea id="pegar" placeholder="Pega aquí lo que copiaste del CRM, correo o WhatsApp"></textarea>
+      <div id="detectado" class="chips"></div>
+      <button id="propuesta" class="pri">Crear propuesta</button>
+    </section>
+
+    <section>
+      <h2>Buscar programa</h2>
+      <input id="q" placeholder="Ej.: enfermería, analista… (Enter)">
+    </section>
+
+    <p id="wsp" class="estado"></p>
+  </main>
   <p id="msg"></p>
   <script type="module" src="popup.js"></script>
 </body></html>

@@ -31,3 +31,15 @@ describe('propuesta rápida', () => {
     expect(h).not.toContain('<b>Ana');
   });
 });
+
+import { propuestaWhatsApp } from '../src/lib/propuesta.js';
+describe('propuesta para WhatsApp', () => {
+  it('usa formato nativo de WhatsApp y no inventa montos sin valores', () => {
+    const t = propuestaWhatsApp({ cliente: { nombre: 'Ana Soto' }, carrera, valor, condiciones: { descArancel: 20 } });
+    expect(t).toContain('🎓 *Analista Programador*');
+    expect(t).toMatch(/~\$\s?2\.249\.000~/);
+    expect(t).not.toContain('**');
+    const s = propuestaWhatsApp({ cliente: { nombre: 'Ana' }, carrera, valor: null });
+    expect(s).not.toMatch(/\$\s?\d/);
+  });
+});

@@ -20,6 +20,22 @@ Supabase queda como opción futura si varios ejecutivos deben compartir postulan
 
 Detalle en [docs/arquitectura.md](docs/arquitectura.md). Puesta en marcha paso a paso: [docs/puesta-en-marcha.md](docs/puesta-en-marcha.md).
 
+## Extensión para Edge y Chrome
+
+**Descargar (siempre la última versión):** https://github.com/SantoTomasGo/AdmisionGo/releases/latest/download/extension.zip
+
+1. Descarga el ZIP y descomprímelo en una carpeta fija (por ejemplo `Documentos/admision-st`). `manifest.json` debe quedar en la raíz de esa carpeta.
+2. Abre `edge://extensions` (o `chrome://extensions`).
+3. Activa **Modo de desarrollador** (Edge: interruptor abajo a la izquierda).
+4. Clic en **Cargar desempaquetada** y elige la carpeta.
+
+No requiere configuración. Qué hace:
+- **Crear propuesta con datos pegados:** pega lo copiado del CRM, correo o WhatsApp; detecta nombre, RUT, teléfono y correo y abre la Propuesta rápida ya llenada.
+- **WhatsApp Web sin pestañas nuevas:** el botón *Enviar a WhatsApp Web* busca el número en el buscador de tu pestaña de WhatsApp Web ya abierta, abre el chat sin recargar y deja el mensaje escrito. Tú revisas y presionas Enter.
+- Clic derecho sobre texto seleccionado: *Crear propuesta con lo seleccionado* o *Buscar programa*.
+
+**Actualizar:** descarga de nuevo el mismo enlace, reemplaza los archivos de la carpeta y presiona *Recargar* en la extensión.
+
 ## Reglas de datos
 
 - Cada dato institucional tiene **fuente, fecha de consulta y estado**: verificado oficial, fuente secundaria, pendiente o desactualizado.

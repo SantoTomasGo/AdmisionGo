@@ -25,9 +25,7 @@ No requiere secretos. Se puede lanzar a mano en **Actions → Sincronizar catál
 Los postulantes viven en el navegador. En la app: **Respaldo de mis datos → Descargar respaldo** al cierre de cada jornada, y guardar el archivo en OneDrive institucional. Para cambiar de equipo: **Restaurar** con ese archivo.
 
 ## 4. Extensión
-1. Crea una etiqueta: `git tag ext-v1.0.0 && git push --tags` (o Actions → Publicar extensión → Run workflow).
-2. Descarga `extension.zip` de la Release, descomprímelo y en `edge://extensions` activa *Modo de desarrollador* → *Cargar desempaquetada*.
-3. En *Opciones* de la extensión escribe la dirección de GitHub Pages y deja vacíos los campos de Supabase.
+Ver la sección *Extensión para Edge y Chrome* del README. Para publicar una versión nueva: sube `version` en `extension/manifest.json` y ejecuta **Actions → Publicar extensión → Run workflow** con esa versión. El enlace `releases/latest/download/extension.zip` siempre entrega la última.
 
 ## Opcional: varios ejecutivos compartiendo datos
 Si más adelante varios ejecutivos necesitan ver los mismos postulantes, la app ya trae el modo Supabase (esquema, seguridad por fila, respaldos). Ver `docs/opcional-supabase/`.

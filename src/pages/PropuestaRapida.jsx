@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { catalogo, postulantes, propuestas, interacciones } from '../lib/datos.js';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
-import { calcular, propuestaHtml, propuestaTexto } from '../lib/propuesta.js';
+import { calcular, propuestaHtml, propuestaTexto, propuestaWhatsApp } from '../lib/propuesta.js';
+import { enviarWhatsApp } from '../lib/whatsapp.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { copiarHtml, copiarTexto } from '../lib/portapapeles.js';
 import { normalizarTexto, pesos, telefonoWhatsApp } from '../lib/formato.js';
@@ -14,12 +15,14 @@ const CLIENTE = { nombre: '', telefono: '', email: '', rut: '' };
 export default function PropuestaRapida() {
   const { carreras, perfil, avisar } = useApp();
   const nav = useNavigate();
-  const [cliente, setCliente] = useState(CLIENTE);
+  const [params] = useSearchParams();
+  // Datos enviados por la extensión (?nombre=&telefono=&email=&rut=&programa=)
+  const [cliente, setCliente] = useState(() => ({ ...CLIENTE, ...Object.fromEntries(Object.keys(CLIENTE).map((k) => [k, params.get(k) ?? ''])) }));
   const [existente, setExistente] = useState(null);
   const [lista, setLista] = useState([]);
   const [conValores, setConValores] = useState(new Set());
-  const [q, setQ] = useState('');
-  const [soloOnline, setSoloOnline] = useState(true);
+  const [q, setQ] = useState(params.get('programa') ?? '');
+  const [soloOnline, setSoloOnline] = useState(!params.get('programa'));
   const [inst, setInst] = useState('');
   const [carreraId, setCarreraId] = useState(null);
   const [valores, setValores] = useState([]);
@@ -94,10 +97,15 @@ export default function PropuestaRapida() {
     if (ok && await guardar('outlook')) avisar('Correo copiado: pégalo en Outlook (Ctrl+V)');
   }
   async function copiarWsp() {
-    const ok = await copiarTexto(propuestaTexto(datos));
+    const ok = await copiarTexto(propuestaWhatsApp(datos));
     if (ok && await guardar('whatsapp')) avisar('Mensaje copiado para WhatsApp');
   }
   const wa = telefonoWhatsApp(cliente.telefono);
+  async function abrirWsp() {
+    if (!(await guardar('whatsapp'))) return;
+    const r = await enviarWhatsApp(cliente.telefono, propuestaWhatsApp(datos));
+    avisar(r.motivo);
+  }
 
   return (
     <div className="rapida">
@@ -155,7 +163,7 @@ export default function PropuestaRapida() {
           <div className="acciones">
             <button className="btn pri" disabled={!listos} onClick={copiarOutlook}>Copiar para Outlook</button>
             <button className="btn" disabled={!listos} onClick={copiarWsp}>Copiar para WhatsApp</button>
-            {wa && listos && <a className="btn" href={`https://wa.me/${wa}?text=${encodeURIComponent(propuestaTexto(datos))}`} target="_blank" rel="noreferrer" onClick={() => guardar('whatsapp')}>Abrir WhatsApp</a>}
+            {wa && <button className="btn wsp" disabled={!listos} onClick={abrirWsp}>Enviar a WhatsApp Web</button>}
             <button className="btn" disabled={!listos} onClick={async () => { const g = await guardar('sistema'); if (g) nav(`/propuesta/${g.prop.id}`); }}>PDF</button>
           </div>
           {!cliente.nombre.trim() && <div className="aviso">Escribe el nombre del cliente para copiar o guardar.</div>}

@@ -72,6 +72,7 @@ function Plataforma({ sesion }) {
           <NavLink to="/plantillas">Plantillas</NavLink>
           <NavLink to="/revision">Revisión {pendientes > 0 && <span className="badge warn">{pendientes}</span>}</NavLink>
           <div className="grow" />
+          {!document.documentElement.dataset.admisionExt && <a href="https://github.com/SantoTomasGo/AdmisionGo#extensión-para-edge-y-chrome" target="_blank" rel="noreferrer">Instalar extensión</a>}
           <NavLink to="/perfil">Mi perfil y firma</NavLink>
           {modoLocal
             ? <NavLink to="/respaldo">Respaldo de mis datos</NavLink>
