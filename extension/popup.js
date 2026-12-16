@@ -12,7 +12,8 @@ $('abrir').onclick = (e) => { e.preventDefault(); if (cfg.plataformaUrl) chrome.
 $('ir-opciones').onclick = () => chrome.runtime.openOptionsPage();
 $('salir').onclick = async (e) => { e.preventDefault(); await cerrarSesion(); location.reload(); };
 
-if (!cfg.supabaseUrl || !cfg.supabaseAnon) { $('sinconfig').hidden = false; }
+if (!cfg.plataformaUrl) { $('sinconfig').hidden = false; }
+else if (!cfg.supabaseUrl || !cfg.supabaseAnon) { $('local').hidden = false; $('salir').hidden = true; iniciarLocal(); }
 else if (!(await usuario())) { $('login').hidden = false; }
 else { $('usuario').textContent = await usuario(); $('app').hidden = false; iniciar(); }
 
@@ -110,4 +111,23 @@ async function guardarPostulante() {
     msg('Postulante guardado');
     for (const id of ['pegar', 'r-nombre', 'r-rut', 'r-tel', 'r-email']) $(id).value = '';
   } catch (e) { msg(e.message); }
+}
+
+// Modo local (solo GitHub Pages): la extensión abre la plataforma con los datos precargados.
+function iniciarLocal() {
+  $('l-q').focus();
+  $('l-q').onkeydown = (e) => { if (e.key === 'Enter') chrome.tabs.create({ url: `${cfg.plataformaUrl}/#/catalogo?q=${encodeURIComponent($('l-q').value)}` }); };
+  $('l-pegar').oninput = () => {
+    const d = portapapeles.extraerDeTexto($('l-pegar').value);
+    if (d.nombre) $('l-nombre').value = d.nombre;
+    if (d.rut) $('l-rut').value = d.rut;
+    if (d.telefono) $('l-tel').value = d.telefono;
+    if (d.email) $('l-email').value = d.email;
+  };
+  $('l-registrar').onclick = () => {
+    const rut = $('l-rut').value.trim();
+    if (rut && !validarRut(rut)) return msg('RUT no válido');
+    const q = new URLSearchParams(Object.entries({ nombre: $('l-nombre').value.trim(), rut: rut ? normalizarRut(rut) : '', telefono: $('l-tel').value.trim(), email: $('l-email').value.trim(), origen: 'Extensión' }).filter(([, v]) => v));
+    chrome.tabs.create({ url: `${cfg.plataformaUrl}/#/postulantes/nuevo?${q}` });
+  };
 }

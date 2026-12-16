@@ -100,3 +100,7 @@ tr.clic { cursor: pointer; } tr.clic:hover { background: #fafbfc; }
   .main { padding: 0; max-width: none; }
   .doc { border: 0; padding: 0; max-width: none; }
 }
+
+/* Marca en barra lateral (texto bajo el logo oficial; si el logo no carga, queda el texto) */
+.side .logo { flex-direction: column; align-items: flex-start; }
+.side .logo-sub { font-family: var(--fuente-titulos, 'Oswald'), sans-serif; font-size: 17px; font-weight: 500; letter-spacing: .2px; color: #fff; }

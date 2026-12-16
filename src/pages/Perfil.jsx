@@ -12,7 +12,7 @@ export default function Perfil() {
 
   function firmaSugerida() {
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    return `<table cellpadding="0" cellspacing="0" style="font-family:Calibri,Arial,sans-serif;font-size:10.5pt;color:#222;margin-top:12px"><tr><td style="border-left:3px solid #888;padding-left:10px"><b>${esc(p.nombre)}</b><br>${esc(p.cargo)}${p.institucion_firma ? `<br>${esc(p.institucion_firma)}` : ''}${p.sede ? ` · Sede ${esc(p.sede)}` : ''}<br>${[p.telefono, p.correo].filter(Boolean).map(esc).join(' · ')}</td></tr></table>`;
+    return `<table cellpadding="0" cellspacing="0" style="font-family:Calibri,Arial,sans-serif;font-size:10.5pt;color:#222;margin-top:12px"><tr><td style="border-left:3px solid #004F45;padding-left:10px"><b style="color:#004F45;font-size:11.5pt">${esc(p.nombre)}</b><br>${esc(p.cargo)}${p.institucion_firma ? `<br>${esc(p.institucion_firma)}` : ''}${p.sede ? ` · Sede ${esc(p.sede)}` : ''}<br>${[p.telefono, p.correo].filter(Boolean).map(esc).join(' · ')}</td></tr></table>`;
   }
 
   return (

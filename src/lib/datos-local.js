@@ -1,0 +1,218 @@
+// Modo "solo GitHub": misma API que datos-supabase.js, guardada en este navegador.
+// - Catálogo, fuentes, biblioteca y plantillas base vienen de los JSON del repositorio
+//   (los actualiza la sincronización semanal de GitHub Actions y se publican con GitHub Pages).
+// - Postulantes, interacciones, propuestas y firma quedan SOLO en este equipo (nunca en el repositorio).
+// - Al publicarse un catálogo nuevo se mezcla sin perder lo registrado ni lo editado aquí.
+import { normalizarRut } from './rut.js';
+import fuentesJson from '../../data/fuentes.json';
+import indice from '../../data/catalogo/indice-carreras-tupuedes.json';
+import fichas from '../../data/catalogo/fichas-revisadas.json';
+import online from '../../data/catalogo/sede-online-2027-mimir.json';
+import con from '../../data/conocimiento/admision-2027.json';
+import pl from '../../data/plantillas.json';
+import sync from '../../data/sync/propuestas.json';
+
+const CLAVE = 'st-admision-local-v1';
+const ahora = () => new Date().toISOString();
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
+const copia = (x) => JSON.parse(JSON.stringify(x));
+
+function semilla() {
+  const fuentes = fuentesJson.map((f) => ({ id: `f:${f.clave}`, nombre: f.nombre, url: f.url, tipo: f.tipo, oficial: f.oficial, notas: f.notas ?? null, clave: f.clave }));
+  const idF = Object.fromEntries(fuentes.map((f) => [f.clave, f.id]));
+  const carreras = indice.carreras.map((c) => ({
+    id: `${c.institucion}/${c.slug}`, institucion: c.institucion, slug: c.slug, nombre: c.nombre_provisional, modalidades: c.modalidad_inferida ?? [],
+    sedes: [], jornadas: [], ficha_url: c.ficha_url, fuente_url: indice._procedencia.url, fuente_id: idF.tupuedes,
+    fecha_consulta: indice._procedencia.fecha_consulta, estado: 'pendiente', activo: true, continuidad_estudios: false,
+    notas: `Nombre provisional derivado de la URL. Tipo inferido: ${c.tipo_programa_inferido}. Pendiente de lectura de ficha.`,
+  }));
+  const valores = [];
+  const proc = online._procedencia;
+  for (const p of online.programas) {
+    const c = carreras.find((x) => x.institucion === p.institucion && x.slug === p.slug_tupuedes);
+    if (!c) continue;
+    Object.assign(c, {
+      nombre: p.nombre, titulo: p.titulo, duracion_bimestres: p.duracion_bimestres, modalidades: ['Online'], sedes: ['Sede Online'],
+      continuidad_estudios: p.continuidad_estudios,
+      notas: 'Nombre, título y duración tomados de MÍMIR (que cita las mallas oficiales). Confirmar con la ficha oficial.',
+    });
+    valores.push({
+      id: `v:${c.id}:2027:mimir`, carrera_id: c.id, sede: 'Sede Online', jornada: null, anio: 2027, matricula: p.valor_2027.matricula,
+      arancel_anual: p.valor_2027.arancel_anual, cuotas: p.valor_2027.cuotas, fuente_id: idF.mimir, fuente_url: proc.url,
+      fecha_consulta: proc.fecha_consulta, estado: 'secundario',
+      notas: `Sin descuento. MÍMIR declara como origen: ${proc.origen_declarado_por_mimir.join(', ')}. Contrastar con el archivo oficial.`,
+    });
+  }
+  const cambios = [...fichas.carreras.map((f) => ({ id: `carga:${f.institucion}/${f.slug}`, clave: `${f.institucion}/${f.slug}`, datos: f, fuente_url: f.fuente_url, origen: 'carga_inicial' })),
+    ...sync.map((x) => ({ id: x.id, clave: x.clave, datos: x.datos_propuestos, fuente_url: x.fuente_url, origen: x.origen, detectado_at: x.detectado_at }))].map((x) => {
+    const actual = carreras.find((c) => c.id === x.clave) ?? null;
+    const f = x.datos;
+    return { id: x.id, entidad: 'carreras', entidad_id: actual?.id ?? null, clave: x.clave, datos_propuestos: { ...f, fuente_id: idF.tupuedes },
+      datos_actuales: actual ? copia(actual) : null, origen: x.origen, fuente_url: x.fuente_url, estado: 'pendiente', detectado_at: x.detectado_at ?? ahora() };
+  });
+  const conocimiento = con.articulos.map((a, i) => ({ id: `k:${i}:${a.titulo}`, ...a, fuente_url: con._procedencia.url, fecha_consulta: con._procedencia.fecha_consulta, estado: 'pendiente' }));
+  const plantillas = pl.plantillas.map((p) => ({ id: `t:${p.canal}/${p.nombre}`, owner: null, favorita: false, ...p }));
+  return { version: VERSION, fuentes, carreras, valores, beneficios: [], conocimiento, cambios, registro: [], postulantes: [], interacciones: [], propuestas: [], plantillas,
+    perfil: { id: 'local', rol: 'editor', nombre: '', cargo: 'Ejecutivo de Admisión', institucion_firma: 'Santo Tomás', sede: '', telefono: '', whatsapp: '', correo: '', firma_html: '' } };
+}
+
+// Cambia cuando el repositorio publica datos nuevos.
+const VERSION = [indice.carreras.length, online._procedencia.fecha_consulta, fichas.carreras.length, sync.length, sync.at(-1)?.id ?? '', con.articulos.length, pl.plantillas.length].join('|');
+
+// Mezcla el catálogo nuevo del repositorio con lo local: conserva lo editado aquí (local: true),
+// los postulantes y las decisiones de revisión ya tomadas.
+function mezclar(viejo) {
+  const nuevo = semilla();
+  for (const t of ['carreras', 'valores', 'beneficios', 'conocimiento', 'plantillas']) {
+    const locales = (viejo[t] ?? []).filter((x) => x.local);
+    const ids = new Set(locales.map((x) => x.id));
+    nuevo[t] = [...nuevo[t].filter((x) => !ids.has(x.id)), ...locales];
+  }
+  const resueltos = new Set((viejo.cambios ?? []).filter((c) => c.estado !== 'pendiente').map((c) => c.id));
+  nuevo.cambios = [...(viejo.cambios ?? []).filter((c) => c.estado !== 'pendiente'), ...nuevo.cambios.filter((c) => !resueltos.has(c.id))];
+  for (const k of ['postulantes', 'interacciones', 'propuestas', 'registro', 'perfil']) if (viejo[k]) nuevo[k] = viejo[k];
+  return nuevo;
+}
+
+let db;
+function cargar() {
+  if (db) return db;
+  try { db = JSON.parse(localStorage.getItem(CLAVE)); } catch { db = null; }
+  if (!db) { db = semilla(); guardar(); }
+  else if (db.version !== VERSION) { db = mezclar(db); guardar(); }
+  return db;
+}
+
+// Respaldo: el usuario descarga o carga su información local como archivo JSON.
+export function exportarRespaldo() { return JSON.stringify({ tipo: 'st-admision-respaldo', fecha: ahora(), datos: cargar() }); }
+export function importarRespaldo(texto) {
+  const j = JSON.parse(texto);
+  if (j?.tipo !== 'st-admision-respaldo' || !j.datos?.postulantes) throw new Error('El archivo no es un respaldo de esta plataforma.');
+  db = mezclar(j.datos);
+  guardar();
+  return db.postulantes.length;
+}
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(db)); } catch { /* sin almacenamiento: queda en memoria */ } }
+
+const r = (x) => Promise.resolve(copia(x));
+const porTexto = (k) => (a, b) => String(a[k] ?? '').localeCompare(String(b[k] ?? ''), 'es');
+const CATALOGO = ['carreras', 'valores', 'beneficios', 'conocimiento', 'plantillas'];
+function upsert(tabla, fila, extra = {}) {
+  const d = cargar();
+  if (CATALOGO.includes(tabla)) extra = { ...extra, local: true };
+  const t = d[tabla];
+  if (fila.id) {
+    const i = t.findIndex((x) => x.id === fila.id);
+    if (i < 0) throw new Error('Registro no encontrado');
+    t[i] = { ...t[i], ...fila, ...extra, updated_at: ahora() };
+    registrar(tabla, fila.id, 'update');
+    guardar();
+    return r(t[i]);
+  }
+  const nueva = { ...fila, id: uid(), created_at: ahora(), updated_at: ahora(), ...extra };
+  t.push(nueva);
+  registrar(tabla, nueva.id, 'insert');
+  guardar();
+  return r(nueva);
+}
+function borrar(tabla, id) { const d = cargar(); d[tabla] = d[tabla].filter((x) => x.id !== id); registrar(tabla, id, 'delete'); guardar(); return r(null); }
+function registrar(tabla, id, op) {
+  if (!['carreras', 'valores', 'beneficios', 'conocimiento'].includes(tabla)) return;
+  const d = cargar();
+  d.registro.unshift({ id: d.registro.length + 1, tabla, registro_id: id, operacion: op, usuario: 'local', created_at: ahora() });
+  d.registro = d.registro.slice(0, 200);
+}
+const carreraDe = (id, campos) => {
+  const c = cargar().carreras.find((x) => x.id === id);
+  if (!c) return null;
+  return campos ? Object.fromEntries(campos.map((k) => [k, c[k]])) : c;
+};
+
+export const catalogo = {
+  carreras: () => r(cargar().carreras.filter((c) => c.activo).sort((a, b) => porTexto('institucion')(a, b) || porTexto('nombre')(a, b))),
+  carrera: (id) => r(carreraDe(id)),
+  valores: (cid) => r(cargar().valores.filter((v) => v.carrera_id === cid).sort((a, b) => b.anio - a.anio)),
+  todosValores: () => r(cargar().valores.map(({ carrera_id, anio, estado }) => ({ carrera_id, anio, estado }))),
+  beneficios: () => r([...cargar().beneficios].sort(porTexto('nombre'))),
+  fuentes: () => r([...cargar().fuentes].sort(porTexto('nombre'))),
+  conocimiento: () => r([...cargar().conocimiento].sort((a, b) => porTexto('categoria')(a, b) || porTexto('titulo')(a, b))),
+  guardarCarrera: (c) => upsert('carreras', c),
+  guardarValor: (v) => upsert('valores', v),
+  borrarValor: (id) => borrar('valores', id),
+  guardarBeneficio: (b) => upsert('beneficios', b),
+  guardarArticulo: (a) => upsert('conocimiento', a),
+};
+
+export const revision = {
+  pendientes: () => r(cargar().cambios.filter((c) => c.estado === 'pendiente')),
+  aprobar: (id, forzar = false, comentario = null) => {
+    const d = cargar();
+    const c = d.cambios.find((x) => x.id === id);
+    if (!c) return Promise.reject(new Error('Cambio no encontrado'));
+    const tabla = c.entidad;
+    const actual = c.entidad_id ? d[tabla].find((x) => x.id === c.entidad_id) : null;
+    const nuevoEstado = c.datos_propuestos.estado ?? 'pendiente';
+    if (actual?.estado === 'verificado' && nuevoEstado !== 'verificado' && !forzar) {
+      return Promise.reject(new Error('El dato actual está verificado: un dato no verificado no lo reemplaza sin forzar.'));
+    }
+    const datos = { ...c.datos_propuestos };
+    if (actual) Object.assign(actual, datos, { updated_at: ahora(), local: true });
+    else d[tabla].push({ id: c.clave ?? uid(), local: true, activo: true, modalidades: [], sedes: [], jornadas: [], ...datos, created_at: ahora() });
+    Object.assign(c, { estado: 'aprobado', revisado_at: ahora(), comentario });
+    registrar(tabla, c.entidad_id, actual ? 'update' : 'insert');
+    guardar();
+    return r(true);
+  },
+  rechazar: (id, comentario) => { const c = cargar().cambios.find((x) => x.id === id); Object.assign(c, { estado: 'rechazado', revisado_at: ahora(), comentario }); guardar(); return r(null); },
+  proponer: (c) => { cargar().cambios.unshift({ id: uid(), estado: 'pendiente', detectado_at: ahora(), ...c }); guardar(); return r(null); },
+  registro: () => r(cargar().registro),
+};
+
+const conCarrera = (p, campos) => ({ ...p, carreras: p.carrera_id ? carreraDe(p.carrera_id, campos) : null });
+export const postulantes = {
+  lista: () => r(cargar().postulantes.map((p) => conCarrera(p, ['nombre', 'institucion'])).sort((a, b) => String(b.updated_at).localeCompare(a.updated_at))),
+  uno: (id) => { const p = cargar().postulantes.find((x) => x.id === id); return p ? r(conCarrera(p)) : Promise.reject(new Error('Postulante no encontrado')); },
+  buscarDuplicado: ({ id, rut, email, telefono }) => {
+    const rr = normalizarRut(rut);
+    const e = email?.trim().toLowerCase();
+    const t = telefono?.trim();
+    if (!rr && !e && !t) return r([]);
+    return r(cargar().postulantes.filter((p) => p.id !== id && ((rr && p.rut === rr) || (e && p.email?.toLowerCase() === e) || (t && p.telefono === t)))
+      .map(({ id: i, nombre, rut: ru, email: em, telefono: te }) => ({ id: i, nombre, rut: ru, email: em, telefono: te })));
+  },
+  guardar: (p) => {
+    const fila = { ...p, rut: normalizarRut(p.rut) };
+    delete fila.carreras;
+    for (const k of Object.keys(fila)) if (fila[k] === '') fila[k] = null;
+    return upsert('postulantes', fila, fila.id ? {} : { owner: 'local' });
+  },
+  borrar: (id) => borrar('postulantes', id),
+};
+
+const nombreDe = (pid) => ({ nombre: cargar().postulantes.find((x) => x.id === pid)?.nombre ?? '(eliminado)' });
+export const interacciones = {
+  de: (pid) => r(cargar().interacciones.filter((i) => i.postulante_id === pid).sort((a, b) => b.created_at.localeCompare(a.created_at))),
+  recientes: () => r([...cargar().interacciones].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 15).map((i) => ({ ...i, postulantes: nombreDe(i.postulante_id) }))),
+  registrar: (i) => upsert('interacciones', i, { owner: 'local' }),
+};
+
+export const propuestas = {
+  de: (pid) => r(cargar().propuestas.filter((p) => p.postulante_id === pid).sort((a, b) => b.created_at.localeCompare(a.created_at))),
+  todas: () => r([...cargar().propuestas].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 100).map((p) => ({ ...p, postulantes: nombreDe(p.postulante_id) }))),
+  una: (id) => { const p = cargar().propuestas.find((x) => x.id === id); return p ? r({ ...p, postulantes: cargar().postulantes.find((x) => x.id === p.postulante_id) ?? null }) : Promise.reject(new Error('Propuesta no encontrada')); },
+  guardar: (p) => upsert('propuestas', p, { owner: 'local' }),
+};
+
+export const plantillas = {
+  lista: () => r([...cargar().plantillas].sort((a, b) => porTexto('canal')(a, b) || porTexto('categoria')(a, b) || porTexto('nombre')(a, b))),
+  guardar: (p) => upsert('plantillas', p, p.id ? {} : { owner: 'local' }),
+  borrar: (id) => borrar('plantillas', id),
+};
+
+export const perfil = {
+  mio: () => r(cargar().perfil),
+  guardar: (p) => { const d = cargar(); d.perfil = { ...d.perfil, ...p, rol: d.perfil.rol, id: d.perfil.id }; guardar(); return r(d.perfil); },
+};
+
+const sinNube = () => Promise.reject(new Error('Subir archivos requiere almacenamiento en la nube. En esta versión guárdalos en tu OneDrive y enlázalos desde un artículo de la Biblioteca.'));
+export const documentos = { lista: () => r([]), subir: sinNube, url: sinNube };

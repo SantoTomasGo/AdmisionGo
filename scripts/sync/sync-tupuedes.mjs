@@ -7,7 +7,7 @@
 // Variables: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (solo como secreto de GitHub Actions).
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createClient } from '@supabase/supabase-js';
-import { parseFicha, diferencias } from './parse-ficha.mjs';
+import { parseFicha, diferencias, institucionDesdeUrl } from './parse-ficha.mjs';
 
 const SITEMAP = 'https://www.tupuedes.cl/carrera-sitemap.xml';
 const HUELLAS = 'data/sync/huellas-tupuedes.json';
@@ -35,7 +35,9 @@ async function main() {
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()).filter((u) => u.includes('/carreras/'));
   const previas = JSON.parse(await readFile(HUELLAS, 'utf8').catch(() => '{}'));
   const nuevas = {};
-  const informe = { fecha: new Date().toISOString(), total_sitemap: urls.length, nuevas: [], modificadas: [], retiradas: [], errores: [], propuestas: 0, modo: sb ? 'supabase' : 'prueba' };
+  const PROPUESTAS = 'data/sync/propuestas.json';
+  const propuestasArchivo = JSON.parse(await readFile(PROPUESTAS, 'utf8').catch(() => '[]'));
+  const informe = { fecha: new Date().toISOString(), total_sitemap: urls.length, nuevas: [], modificadas: [], retiradas: [], errores: [], propuestas: 0, modo: sb ? 'supabase' : 'github' };
 
   for (const url of urls.slice(0, limite)) {
     try {
@@ -61,12 +63,23 @@ async function main() {
   await mkdir('data/sync', { recursive: true });
   await writeFile(HUELLAS, JSON.stringify({ ...previas, ...nuevas }, null, 1));
   await writeFile(INFORME, JSON.stringify(informe, null, 1));
+  if (!sb) {
+    // Deja solo la última propuesta por carrera (las anteriores quedan en el historial de git).
+    const ultima = new Map();
+    for (const x of propuestasArchivo) ultima.set(x.clave, x);
+    await writeFile(PROPUESTAS, JSON.stringify([...ultima.values()], null, 1));
+  }
   console.log(`Sitemap: ${informe.total_sitemap} · nuevas: ${informe.nuevas.length} · modificadas: ${informe.modificadas.length} · retiradas: ${informe.retiradas.length} · errores: ${informe.errores.length} · propuestas: ${informe.propuestas}`);
 
   async function proponer(datos) {
     if (!datos.institucion || !datos.slug) return;
     const clave = `${datos.institucion}/${datos.slug}`;
-    if (!sb) { informe.propuestas++; return; }
+    if (!sb) {
+      // Modo solo GitHub: la propuesta queda en data/sync/propuestas.json y la app la muestra en Revisión.
+      propuestasArchivo.push({ id: `${clave}@${hoy}`, entidad: 'carreras', clave, datos_propuestos: { ...datos, fecha_consulta: hoy, estado: 'pendiente' }, origen: 'sync:tupuedes', fuente_url: datos.fuente_url, detectado_at: new Date().toISOString() });
+      informe.propuestas++;
+      return;
+    }
     const { data: actual } = await sb.from('carreras').select('*').eq('institucion', datos.institucion).eq('slug', datos.slug).maybeSingle();
     const cambios = diferencias(actual, datos);
     if (!Object.keys(cambios).length) return;
@@ -87,15 +100,18 @@ async function main() {
   }
 
   async function proponerRetiro(url) {
-    if (!sb) return;
-    const slug = url.replace(/\/$/, '').split('/').pop();
-    const { data: actual } = await sb.from('carreras').select('*').eq('ficha_url', url).maybeSingle();
+    const { institucion, slug } = institucionDesdeUrl(url) ?? {};
+    if (!institucion) return;
+    const clave = `${institucion}/${slug}`;
+    const datos_propuestos = { activo: false, estado: 'desactualizado', notas: `Ficha ya no aparece en el sitemap oficial (${hoy}).` };
+    if (!sb) {
+      propuestasArchivo.push({ id: `${clave}@${hoy}`, entidad: 'carreras', clave, datos_propuestos, origen: 'sync:tupuedes', fuente_url: SITEMAP, detectado_at: new Date().toISOString() });
+      informe.propuestas++;
+      return;
+    }
+    const { data: actual } = await sb.from('carreras').select('*').eq('institucion', institucion).eq('slug', slug).maybeSingle();
     if (!actual) return;
-    await sb.from('cambios_propuestos').insert({
-      entidad: 'carreras', entidad_id: actual.id, clave: `${actual.institucion}/${slug}`,
-      datos_propuestos: { activo: false, estado: 'desactualizado', notas: `Ficha ya no aparece en el sitemap oficial (${hoy}).` },
-      datos_actuales: actual, origen: 'sync:tupuedes', fuente_url: SITEMAP,
-    });
+    await sb.from('cambios_propuestos').insert({ entidad: 'carreras', entidad_id: actual.id, clave, datos_propuestos, datos_actuales: actual, origen: 'sync:tupuedes', fuente_url: SITEMAP });
     informe.propuestas++;
   }
 }

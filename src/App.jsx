@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
-import { HashRouter, Routes, Route, NavLink, useNavigate } from 'react-router-dom';
+import { HashRouter, MemoryRouter, Routes, Route, NavLink, useNavigate } from 'react-router-dom';
 import { supabase, configurado } from './lib/supabase.js';
-import { catalogo, perfil as perfilApi, revision } from './lib/datos.js';
+import { catalogo, perfil as perfilApi, revision, modoLocal } from './lib/datos.js';
 import { AppCtx, LOGO_ST } from './components/comunes.jsx';
 import Login from './pages/Login.jsx';
 import Inicio from './pages/Inicio.jsx';
@@ -15,8 +15,8 @@ import Plantillas from './pages/Plantillas.jsx';
 import Biblioteca from './pages/Biblioteca.jsx';
 import Revision from './pages/Revision.jsx';
 import Perfil from './pages/Perfil.jsx';
-import SinConfigurar from './pages/SinConfigurar.jsx';
 import GuiaFuentes from './pages/GuiaFuentes.jsx';
+import Respaldo from './pages/Respaldo.jsx';
 
 export default function App() {
   const [sesion, setSesion] = useState(undefined);
@@ -28,7 +28,10 @@ export default function App() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  if (!configurado) return <SinConfigurar />;
+  // Sin Supabase: modo local (solo GitHub). Los datos de postulantes quedan en este navegador.
+  // Dentro de un marco (vista previa) la URL no se puede usar: se navega en memoria.
+  const Router = window.self !== window.top ? MemoryRouter : HashRouter;
+  if (!configurado) return <Router><Plataforma sesion={{ user: { email: 'Datos guardados en este equipo' } }} /></Router>;
   if (sesion === undefined) return <div className="vacio">Cargando…</div>;
   if (!sesion) return <Login />;
   return <HashRouter><Plataforma sesion={sesion} /></HashRouter>;
@@ -56,7 +59,7 @@ function Plataforma({ sesion }) {
     <AppCtx.Provider value={ctx}>
       <div className="shell">
         <nav className="side">
-          <div className="logo"><img src={LOGO_ST} alt="Santo Tomás" onError={(e) => { e.currentTarget.style.display = 'none'; }} /></div>
+          <div className="logo"><img src={LOGO_ST} alt="Santo Tomás" onError={(e) => { e.currentTarget.style.display = 'none'; }} /><div className="logo-sub">Plataforma de Admisión</div></div>
           <NavLink to="/" end>Inicio</NavLink>
           <NavLink to="/postulantes">Postulantes</NavLink>
           <NavLink to="/generador">Comunicaciones</NavLink>
@@ -68,7 +71,9 @@ function Plataforma({ sesion }) {
           <NavLink to="/revision">Revisión {pendientes > 0 && <span className="badge warn">{pendientes}</span>}</NavLink>
           <div className="grow" />
           <NavLink to="/perfil">Mi perfil y firma</NavLink>
-          <a href="#" onClick={(e) => { e.preventDefault(); supabase.auth.signOut(); }}>Cerrar sesión</a>
+          {modoLocal
+            ? <NavLink to="/respaldo">Respaldo de mis datos</NavLink>
+            : <a href="#" onClick={(e) => { e.preventDefault(); supabase.auth.signOut(); }}>Cerrar sesión</a>}
           <div className="pie">{sesion.user.email}</div>
         </nav>
         <main className="main">
@@ -87,6 +92,7 @@ function Plataforma({ sesion }) {
             <Route path="/revision" element={<Revision />} />
             <Route path="/perfil" element={<Perfil />} />
             <Route path="/fuentes" element={<GuiaFuentes />} />
+            <Route path="/respaldo" element={<Respaldo />} />
           </Routes>
         </main>
       </div>

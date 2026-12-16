@@ -1,56 +1,33 @@
-# Puesta en marcha (una sola vez, ~20 minutos)
+# Puesta en marcha (solo GitHub)
 
-Nada de esto requiere tu computador encendido después. Las claves secretas se pegan **solo** en GitHub o Supabase, nunca en el chat ni en el código.
+La plataforma funciona solo con GitHub. No requiere Supabase ni Cloudflare.
 
-## 1. Supabase (base de datos y login)
+| Pieza | Dónde vive |
+|---|---|
+| Aplicación web | GitHub Pages (`.github/workflows/pages.yml`, se publica con cada cambio en `main`) |
+| Catálogo, fuentes, biblioteca y plantillas base | Archivos JSON en `data/` del repositorio |
+| Actualización del catálogo | GitHub Actions, cada lunes (`sync.yml`). Deja propuestas en `data/sync/propuestas.json`; la app las muestra en **Revisión** |
+| Postulantes, seguimientos, propuestas y firma | **Solo en el navegador del ejecutivo** (localStorage). Nunca se suben al repositorio |
+| Extensión Chrome/Edge | GitHub Releases (`extension.yml`, al crear una etiqueta `ext-vX.Y.Z`) |
 
-1. Entra a https://supabase.com y crea una cuenta (puedes usar "Continue with GitHub").
-2. **New project** → nombre `admision-st-prod`, región **South America (São Paulo)**, genera una contraseña de base de datos y guárdala.
-3. En **SQL Editor → New query**, pega el contenido de `supabase/migrations/0001_esquema_inicial.sql` y presiona **Run**.
-4. En **Authentication → Sign In / Providers → Email**: deja activado Email, y en **Authentication → URL Configuration** agrega la URL de Cloudflare Pages (paso 2) en *Site URL* y *Redirect URLs*.
-5. En **Authentication → Email Templates → Magic Link**, agrega la línea `Código: {{ .Token }}` para poder entrar también con código (lo usa la extensión).
-6. Regístrate tú primero desde la app: **el primer usuario queda como editor**. Luego, si no quieres más registros, desactiva *Allow new users to sign up* en Authentication → Sign In / Providers.
-7. Copia de **Project Settings → API**: `Project URL`, la clave `anon` (pública) y la `service_role` (secreta). De **Connect → Session pooler** copia la cadena de conexión (URI) para respaldos.
+## 1. Activar GitHub Pages
+1. Repositorio → **Settings → Pages** → *Source*: **GitHub Actions**.
+2. Ejecuta **Actions → Publicar en GitHub Pages → Run workflow** (o haz un commit en `main`).
+3. La dirección queda en Settings → Pages (por ejemplo `https://santotomasgo.github.io/AdmisionGo/`).
 
-> Desarrollo separado de producción: repite el paso 1 con un segundo proyecto `admision-st-dev` (el plan gratis permite 2).
+> En un repositorio **privado**, GitHub Pages requiere un plan pagado de la cuenta (GitHub Pro, Team o Enterprise). Con plan gratuito, el repositorio debe ser público.
+> Si se hace público: no contiene datos de postulantes, pero sí los aranceles 2027 de Sede Online tomados de MÍMIR (fuente secundaria, de origen interno). Antes de publicar, decide si esos valores pueden quedar visibles; si no, borra `data/catalogo/sede-online-2027-mimir.json` del repositorio y cárgalos solo localmente.
 
-## 2. Cloudflare Pages (la app en internet)
+## 2. Sincronización semanal
+No requiere secretos. Se puede lanzar a mano en **Actions → Sincronizar catálogo → Run workflow** (con un límite de fichas para probar). Al terminar, Pages se vuelve a publicar.
 
-1. Entra a https://dash.cloudflare.com, crea cuenta gratis.
-2. **Workers & Pages → Create → Pages → Connect to Git** → elige `santo-tomas-admision`.
-3. Framework preset: **Vite** · Build command: `npm run build` · Output: `dist`.
-4. **Environment variables** (Production): `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (la clave *anon*, nunca la service_role). En *Preview* puedes poner las del proyecto de desarrollo.
-5. Deploy. Tu URL será del tipo `https://santo-tomas-admision.pages.dev`. Cada rama distinta de `main` genera una URL de prueba.
+## 3. Respaldo de los datos del ejecutivo
+Los postulantes viven en el navegador. En la app: **Respaldo de mis datos → Descargar respaldo** al cierre de cada jornada, y guardar el archivo en OneDrive institucional. Para cambiar de equipo: **Restaurar** con ese archivo.
 
-## 3. Secretos de GitHub (para sincronización y respaldos)
+## 4. Extensión
+1. Crea una etiqueta: `git tag ext-v1.0.0 && git push --tags` (o Actions → Publicar extensión → Run workflow).
+2. Descarga `extension.zip` de la Release, descomprímelo y en `edge://extensions` activa *Modo de desarrollador* → *Cargar desempaquetada*.
+3. En *Opciones* de la extensión escribe la dirección de GitHub Pages y deja vacíos los campos de Supabase.
 
-En el repositorio: **Settings → Environments → New environment** `produccion`, y dentro agrega estos *secrets*:
-
-| Secreto | Valor |
-| --- | --- |
-| `SUPABASE_URL` | Project URL |
-| `SUPABASE_ANON_KEY` | clave anon |
-| `SUPABASE_SERVICE_ROLE_KEY` | clave service_role (secreta) |
-| `SUPABASE_DB_URL` | cadena de conexión del Session pooler, con tu contraseña |
-| `BACKUP_PASSPHRASE` | una frase larga que inventes y guardes (sirve para descifrar respaldos) |
-
-## 4. Carga inicial de datos
-
-En **Actions → Carga inicial (manual) → Run workflow**. Carga fuentes, las 144 carreras del índice oficial (como *pendientes*), la biblioteca de admisión 2027 y las plantillas base. Luego **Actions → Sincronizar catálogo → Run workflow** para leer cada ficha; los resultados llegan a *Revisión* en la app.
-
-## 5. Extensión Chrome / Edge
-
-1. Descarga `extension.zip` desde la última release (o del artefacto del workflow *Publicar extensión*), descomprime.
-2. `chrome://extensions` o `edge://extensions` → activa *Modo de desarrollador* → *Cargar descomprimida* → elige la carpeta.
-3. En la configuración de la extensión pega la URL de la app, la URL de Supabase y la clave anon.
-
-Para que se actualice sola en todos tus equipos, publícala como **no listada** en Chrome Web Store (pago único de US$5) y en Edge Add-ons (gratis).
-
-## Restaurar un respaldo
-
-Descarga el artefacto `respaldo-*` desde Actions → *Respaldo diario*, y:
-
-```bash
-gpg -d respaldo-AAAAMMDD-HHMM.sql.gz.gpg | gunzip > respaldo.sql
-psql "$SUPABASE_DB_URL" -f respaldo.sql   # idealmente sobre un proyecto nuevo/vacío
-```
+## Opcional: varios ejecutivos compartiendo datos
+Si más adelante varios ejecutivos necesitan ver los mismos postulantes, la app ya trae el modo Supabase (esquema, seguridad por fila, respaldos). Ver `docs/opcional-supabase/`.

@@ -22,6 +22,13 @@
       <div class="fila"><button id="r-guardar" class="pri">Guardar</button><button id="r-abrir">Abrir en plataforma</button></div>
     </div>
   </section>
+  <section id="local" hidden>
+    <p class="suave">Modo local: los datos se guardan en la plataforma abierta en este navegador.</p>
+    <input id="l-q" placeholder="Buscar carrera (Enter)">
+    <textarea id="l-pegar" placeholder="Pega aquí datos copiados del CRM o de un mensaje: se detectan nombre, RUT, correo y teléfono"></textarea>
+    <input id="l-nombre" placeholder="Nombre"><input id="l-rut" placeholder="RUT"><input id="l-tel" placeholder="Teléfono"><input id="l-email" placeholder="Correo">
+    <div class="fila"><button id="l-registrar" class="pri">Registrar en la plataforma</button></div>
+  </section>
   <section id="sinconfig" hidden><p>Falta configurar la extensión.</p><button id="ir-opciones" class="pri">Configurar</button></section>
   <footer><a id="abrir" href="#">Abrir plataforma</a> · <a id="salir" href="#">Salir</a></footer>
   <p id="msg"></p>
