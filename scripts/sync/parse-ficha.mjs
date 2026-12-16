@@ -70,7 +70,7 @@ export function parseFicha(html, url) {
 
 function lista(v) {
   if (!v) return [];
-  return v.split(/,|\/|\sy\s|·|\|/).map((s) => s.trim()).filter(Boolean);
+  return v.split(/,|\/|\sy\s|·|\|/).map((s) => s.trim()).filter((s) => s && !/selecciona|^sedes?$/i.test(s));
 }
 
 // Compara datos actuales vs. propuestos y devuelve solo campos con diferencia real.

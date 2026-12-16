@@ -8,10 +8,10 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.contextMenus.onClicked.addListener((info) => {
   const sel = info.selectionText ?? '';
-  if (info.menuItemId === 'programa') abrirPlataforma(`?programa=${encodeURIComponent(sel)}`);
+  if (info.menuItemId === 'programa') abrirPlataforma(`atender?programa=${encodeURIComponent(sel)}`);
   if (info.menuItemId === 'propuesta') {
     const d = portapapeles.extraerDeTexto(sel);
-    abrirPlataforma(`?${new URLSearchParams(Object.entries(d).filter(([, v]) => v))}`);
+    abrirPlataforma(`atender?${new URLSearchParams(Object.entries(d).filter(([, v]) => v))}`);
   }
 });
 

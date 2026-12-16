@@ -1,6 +1,6 @@
 # Plataforma de Admisión Santo Tomás
 
-Centro de gestión comercial para el Ejecutivo de Admisión: postulantes e historial, catálogo de carreras con procedencia de datos, comunicaciones para Outlook y WhatsApp, propuestas en PDF, biblioteca institucional y extensión para Chrome/Edge.
+Centro de gestión comercial para el Ejecutivo de Admisión: postulantes e historial, catálogo de carreras con procedencia de datos, comunicaciones para Outlook y WhatsApp, propuestas en PDF y extensión de acceso rápido para Edge/Chrome.
 
 > Herramienta de trabajo personal. No es un sitio oficial de Santo Tomás.
 
@@ -14,7 +14,7 @@ Funciona **solo con GitHub**:
 | App web | GitHub Pages | Se publica sola con cada cambio en `main` |
 | Tareas programadas | GitHub Actions | Sincronización semanal del catálogo, pruebas, publicación |
 | Datos de postulantes | Navegador del ejecutivo | Nunca salen del equipo; respaldo descargable en JSON |
-| Extensión | Chrome / Edge (MV3), por GitHub Releases | Búsqueda rápida y registro con datos pegados |
+| Extensión | Chrome / Edge (MV3), por GitHub Releases | Buscar postulantes y carreras, enviar por WhatsApp Web, copiar correos para Outlook y registrar gestiones |
 
 Supabase queda como opción futura si varios ejecutivos deben compartir postulantes (`docs/opcional-supabase/`).
 

@@ -82,7 +82,7 @@ function fichaCarrera(c, corto = false) {
   return l.join('\n');
 }
 
-const DOCUMENTOS_BASE = [
+export const DOCUMENTOS_BASE = [
   'Cédula de identidad o pasaporte (fotocopia)',
   'Licencia de Enseñanza Media (original o descargada desde el sitio del MINEDUC)',
   'Concentración de Notas de Enseñanza Media',

@@ -3,25 +3,12 @@
 <body>
   <header>
     <img src="iconos/st-48.png" alt="">
-    <div><b>Admisión Santo Tomás</b><span>Propuestas en un clic</span></div>
+    <div class="titulo"><b>Admisión Santo Tomás</b><span id="hola">Tu acceso rápido</span></div>
+    <button id="abrir" class="cab" title="Abrir la plataforma completa">Plataforma</button>
   </header>
-  <main>
-    <button id="abrir" class="pri grande">Abrir plataforma</button>
-
-    <section>
-      <h2>Propuesta con datos del cliente</h2>
-      <textarea id="pegar" placeholder="Pega aquí lo que copiaste del CRM, correo o WhatsApp"></textarea>
-      <div id="detectado" class="chips"></div>
-      <button id="propuesta" class="pri">Crear propuesta</button>
-    </section>
-
-    <section>
-      <h2>Buscar programa</h2>
-      <input id="q" placeholder="Ej.: enfermería, analista… (Enter)">
-    </section>
-
-    <p id="wsp" class="estado"></p>
-  </main>
-  <p id="msg"></p>
+  <div class="buscador"><input id="q" placeholder="Buscar postulante o carrera" autocomplete="off"></div>
+  <main id="vista"></main>
+  <footer><span id="wsp" class="estado"></span></footer>
+  <div id="msg" role="status"></div>
   <script type="module" src="popup.js"></script>
 </body></html>

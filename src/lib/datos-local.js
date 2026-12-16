@@ -43,8 +43,19 @@ function semilla() {
       notas: `Sin descuento. MÍMIR declara como origen: ${proc.origen_declarado_por_mimir.join(', ')}. Contrastar con el archivo oficial.`,
     });
   }
+  // Datos leídos de las fichas oficiales de tupuedes.cl por la sincronización semanal:
+  // se aplican directo (fuente oficial). Nunca tocan valores ni lo editado en este equipo.
+  for (const x of sync) {
+    const c = carreras.find((k) => k.id === x.clave);
+    if (!c) continue;
+    const d = Object.fromEntries(Object.entries(x.datos_propuestos).filter(([k, v]) => v !== null && v !== '' && !(Array.isArray(v) && !v.length) && !['institucion', 'slug', 'estado'].includes(k)));
+    for (const k of ['sedes', 'jornadas', 'modalidades']) if (d[k]) { d[k] = d[k].filter((v) => !/selecciona|^sedes?$/i.test(v)); if (!d[k].length) delete d[k]; }
+    if (d.area && !/^Área /.test(d.area)) delete d.area;
+    if (d.nombre) d.nombre = d.nombre.replace(/\s*[–-]\s*carrera online$/i, '');
+    Object.assign(c, d, { fuente_id: idF.tupuedes, estado: x.datos_propuestos.estado === 'desactualizado' ? 'desactualizado' : 'verificado', notas: 'Datos de la ficha oficial en tupuedes.cl.' });
+  }
   const cambios = [...fichas.carreras.map((f) => ({ id: `carga:${f.institucion}/${f.slug}`, clave: `${f.institucion}/${f.slug}`, datos: f, fuente_url: f.fuente_url, origen: 'carga_inicial' })),
-    ...sync.map((x) => ({ id: x.id, clave: x.clave, datos: x.datos_propuestos, fuente_url: x.fuente_url, origen: x.origen, detectado_at: x.detectado_at }))].map((x) => {
+    ].map((x) => {
     const actual = carreras.find((c) => c.id === x.clave) ?? null;
     const f = x.datos;
     return { id: x.id, entidad: 'carreras', entidad_id: actual?.id ?? null, clave: x.clave, datos_propuestos: { ...f, fuente_id: idF.tupuedes },
@@ -57,7 +68,8 @@ function semilla() {
 }
 
 // Cambia cuando el repositorio publica datos nuevos.
-const VERSION = [indice.carreras.length, online._procedencia.fecha_consulta, fichas.carreras.length, sync.length, sync.at(-1)?.id ?? '', con.articulos.length, pl.plantillas.length].join('|');
+const VERSION = [indice.carreras.length, online._procedencia.fecha_consulta, fichas.carreras.length, sync.length, sync.at(-1)?.id ?? '', con.articulos.length, pl.plantillas.length, huella(JSON.stringify(pl.plantillas))].join('|');
+function huella(t) { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; }
 
 // Mezcla el catálogo nuevo del repositorio con lo local: conserva lo editado aquí (local: true),
 // los postulantes y las decisiones de revisión ya tomadas.
@@ -75,9 +87,14 @@ function mezclar(viejo) {
 }
 
 let db;
+let crudo = null;
 function cargar() {
-  if (db) return db;
-  try { db = JSON.parse(localStorage.getItem(CLAVE)); } catch { db = null; }
+  // Se vuelve a leer si otra pestaña o la extensión cambió los datos.
+  let actual = null;
+  try { actual = localStorage.getItem(CLAVE); } catch { /* sin almacenamiento */ }
+  if (db && actual === crudo) return db;
+  try { db = JSON.parse(actual); } catch { db = null; }
+  crudo = actual;
   if (!db) { db = semilla(); guardar(); }
   else if (db.version !== VERSION) { db = mezclar(db); guardar(); }
   return db;
@@ -92,7 +109,7 @@ export function importarRespaldo(texto) {
   guardar();
   return db.postulantes.length;
 }
-function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(db)); } catch { /* sin almacenamiento: queda en memoria */ } }
+function guardar() { try { crudo = JSON.stringify(db); localStorage.setItem(CLAVE, crudo); } catch { /* sin almacenamiento: queda en memoria */ } }
 
 const r = (x) => Promise.resolve(copia(x));
 const porTexto = (k) => (a, b) => String(a[k] ?? '').localeCompare(String(b[k] ?? ''), 'es');
@@ -214,5 +231,5 @@ export const perfil = {
   guardar: (p) => { const d = cargar(); d.perfil = { ...d.perfil, ...p, rol: d.perfil.rol, id: d.perfil.id }; guardar(); return r(d.perfil); },
 };
 
-const sinNube = () => Promise.reject(new Error('Subir archivos requiere almacenamiento en la nube. En esta versión guárdalos en tu OneDrive y enlázalos desde un artículo de la Biblioteca.'));
+const sinNube = () => Promise.reject(new Error('Subir archivos requiere almacenamiento en la nube. En esta versión guárdalos en tu OneDrive.'));
 export const documentos = { lista: () => r([]), subir: sinNube, url: sinNube };

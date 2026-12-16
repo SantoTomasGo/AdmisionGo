@@ -1,0 +1,237 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { catalogo, postulantes, propuestas, interacciones } from '../lib/datos.js';
+import { useApp, EstadoDato } from '../components/comunes.jsx';
+import Icono from '../components/Icono.jsx';
+import { TIPOS, generar } from '../lib/mensajes.js';
+import { calcular } from '../lib/propuesta.js';
+import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
+import { copiarHtml, copiarTexto } from '../lib/portapapeles.js';
+import { enviarWhatsApp } from '../lib/whatsapp.js';
+import { normalizarTexto, pesos, telefonoWhatsApp } from '../lib/formato.js';
+import { validarRut, normalizarRut } from '../lib/rut.js';
+
+const NUEVO = { nombre: '', telefono: '', email: '', rut: '' };
+const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Vista previa con el formato que WhatsApp muestra (*negrita*, _cursiva_, ~tachado~).
+const vistaWsp = (t) => escHtml(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g, '$1<i>$2</i>').replace(/~([^~\n]+)~/g, '<s>$1</s>').replace(/(https?:\/\/\S+)/g, '<u>$1</u>');
+
+export default function Atender() {
+  const { carreras, perfil, plantillas, avisar } = useApp();
+  const nav = useNavigate();
+  const [params] = useSearchParams();
+  const [lista, setLista] = useState([]);
+  const [post, setPost] = useState(null); // postulante existente
+  const [cli, setCli] = useState(() => ({ ...NUEVO, ...Object.fromEntries(Object.keys(NUEVO).map((k) => [k, params.get(k) ?? ''])) }));
+  const [buscaP, setBuscaP] = useState('');
+  const [q, setQ] = useState(params.get('programa') ?? '');
+  const [carreraId, setCarreraId] = useState(params.get('c'));
+  const [valores, setValores] = useState([]);
+  const [conValores, setConValores] = useState(new Set());
+  const [canal, setCanal] = useState(params.get('canal') === 'outlook' ? 'outlook' : 'whatsapp');
+  const [tipo, setTipo] = useState(() => { const t = params.get('tipo') ?? 'propuesta'; return t === 'cotizacion' ? 'propuesta' : t; });
+  const [cond, setCond] = useState({ descArancel: '', descMatricula: '' });
+  const [frase, setFrase] = useState('');
+  const [extra, setExtra] = useState({});
+  const [editado, setEditado] = useState(null);
+  const [listo, setListo] = useState(null); // { post } tras enviar
+
+  useEffect(() => {
+    postulantes.lista().then((l) => {
+      setLista(l);
+      const p = l.find((x) => x.id === params.get('p'));
+      if (p) elegirPost(p);
+    });
+    catalogo.todosValores().then((v) => setConValores(new Set(v.map((x) => x.carrera_id))));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (carreraId) catalogo.valores(carreraId).then(setValores); else setValores([]); }, [carreraId]);
+  useEffect(() => { setEditado(null); setListo(null); }, [carreraId, canal, tipo, cond, frase, cli, extra]);
+
+  function elegirPost(p) {
+    setPost(p);
+    setCli({ nombre: p.nombre ?? '', telefono: p.telefono ?? '', email: p.email ?? '', rut: p.rut ?? '' });
+    if (p.carrera_id) setCarreraId(p.carrera_id);
+    setBuscaP('');
+  }
+
+  const carrera = carreras.find((c) => c.id === carreraId) ?? null;
+  const valor = elegirValor(valores, {});
+  const k = calcular(valor, cond);
+  const tipoInfo = TIPOS.find((t) => t.id === tipo);
+  const opciones = useMemo(() => {
+    const n = normalizarTexto(q);
+    return carreras.filter((c) => !n || normalizarTexto(`${c.nombre} ${c.titulo ?? ''} ${c.institucion}`).includes(n))
+      .sort((a, b) => Number(conValores.has(b.id)) - Number(conValores.has(a.id)) || a.nombre.localeCompare(b.nombre, 'es')).slice(0, 60);
+  }, [carreras, q, conValores]);
+  const coinciden = buscaP.length > 1 ? lista.filter((p) => normalizarTexto(`${p.nombre} ${p.rut ?? ''} ${p.telefono ?? ''}`).includes(normalizarTexto(buscaP))).slice(0, 6) : [];
+
+  const postulante = { ...(post ?? {}), ...cli };
+  const falta = !cli.nombre.trim() ? 'el nombre del postulante' : (tipoInfo?.necesitaCarrera && !carrera) ? 'la carrera' : null;
+  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: cond, mensaje: frase, extra });
+  const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
+  const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
+  const bloqueo = pendientes.length && editado === null ? `Completa en el paso 3: ${pendientes.map((x) => x.label.toLowerCase()).join(', ')}.` : '';
+  const texto = editado ?? gen?.texto ?? '';
+
+  async function registrar(medio) {
+    if (cli.rut && !validarRut(cli.rut)) { avisar('El RUT no es válido'); return null; }
+    let p = post;
+    if (!p) {
+      const dup = await postulantes.buscarDuplicado({ rut: cli.rut, email: cli.email, telefono: cli.telefono });
+      p = dup[0] ? await postulantes.uno(dup[0].id) : null;
+    }
+    const base = { nombre: cli.nombre.trim(), telefono: cli.telefono, email: cli.email, rut: cli.rut ? normalizarRut(cli.rut) : '' };
+    if (carrera) Object.assign(base, { carrera_id: carrera.id, institucion: carrera.institucion, modalidad: carrera.modalidades?.[0] ?? '' });
+    const avanza = tipo === 'propuesta' ? 'cotizado' : 'contactado';
+    p = p
+      ? await postulantes.guardar({ ...p, ...base, estado: ['nuevo', 'contactado'].includes(p.estado) || !p.estado ? avanza : p.estado })
+      : await postulantes.guardar({ ...base, estado: avanza, origen: 'Plataforma' });
+    if (tipo === 'propuesta' && carrera) {
+      const item = { carrera, aviso: avisoValor(valor), valor: valor && k ? { ...valor, matricula: k.matriculaFinal, arancel_anual: k.arancelFinal } : valor,
+        descuento: k && (k.da || k.dm) ? { arancel: k.da, matricula: k.dm, arancel_original: k.arancel, matricula_original: k.matricula } : null };
+      await propuestas.guardar({ postulante_id: p.id, titulo: `Propuesta ${carrera.nombre}`, datos: { fecha: new Date().toISOString(), postulante: { nombre: p.nombre, rut: p.rut, email: p.email, telefono: p.telefono }, items: [item], beneficios: [], mensaje: frase, ejecutivo: { nombre: perfil.nombre, cargo: perfil.cargo, telefono: perfil.telefono, correo: perfil.correo, sede: perfil.sede } } });
+    }
+    await interacciones.registrar({ postulante_id: p.id, canal: medio, tipo, asunto: gen.asunto || tipoInfo?.nombre, contenido: texto });
+    setPost(p);
+    setListo({ post: p });
+    postulantes.lista().then(setLista);
+    return p;
+  }
+
+  async function enviarWsp() {
+    const r = await enviarWhatsApp(cli.telefono, texto);
+    avisar(r.motivo);
+    await registrar('whatsapp');
+  }
+  async function copiar() {
+    const ok = canal === 'outlook' ? await copiarHtml(editado ? textoComoHtml(editado) : gen.html, texto) : await copiarTexto(texto);
+    if (!ok) return avisar('No se pudo copiar');
+    await registrar(canal);
+    avisar(canal === 'outlook' ? 'Correo copiado. En Outlook: Nuevo correo → Ctrl+V' : 'Mensaje copiado');
+  }
+  async function pdf() {
+    const p = await registrar('sistema');
+    if (!p) return;
+    const [ultima] = await propuestas.de(p.id);
+    if (ultima) nav(`/propuesta/${ultima.id}`);
+  }
+  async function proximo(dias) {
+    const d = new Date(); d.setDate(d.getDate() + dias); d.setHours(10, 0, 0, 0);
+    await postulantes.guardar({ ...listo.post, proximo_seguimiento: d.toISOString() });
+    avisar(`Te lo recordaré en Inicio el ${d.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' })}`);
+    setListo(null);
+  }
+
+  return (
+    <div className="atender">
+      <div className="pasos">
+        <section className="paso">
+          <h2><span>1</span> Postulante</h2>
+          {post ? (
+            <div className="elegido"><b>{post.nombre}</b><button className="link" onClick={() => { setPost(null); setCli(NUEVO); }}>Cambiar</button></div>
+          ) : (
+            <div className="buscar-p">
+              <input value={buscaP} onChange={(e) => setBuscaP(e.target.value)} placeholder="Buscar postulante ya registrado" />
+              {coinciden.length > 0 && <div className="desplegable">{coinciden.map((p) => <button key={p.id} onClick={() => elegirPost(p)}><b>{p.nombre}</b><span>{p.carreras?.nombre ?? p.telefono ?? ''}</span></button>)}</div>}
+              <div className="o">o escribe sus datos</div>
+            </div>
+          )}
+          <input value={cli.nombre} onChange={(e) => setCli({ ...cli, nombre: e.target.value })} placeholder="Nombre y apellido" />
+          <div className="dos">
+            <input value={cli.telefono} onChange={(e) => setCli({ ...cli, telefono: e.target.value })} placeholder="Teléfono (WhatsApp)" inputMode="tel" />
+            <input value={cli.email} onChange={(e) => setCli({ ...cli, email: e.target.value })} placeholder="Correo" type="email" />
+          </div>
+        </section>
+
+        <section className="paso">
+          <h2><span>2</span> Carrera</h2>
+          {carrera ? (
+            <div className="elegido"><span className="badge">{carrera.institucion}</span><b>{carrera.nombre}</b><button className="link" onClick={() => setCarreraId(null)}>Cambiar</button></div>
+          ) : <>
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Escribe la carrera" />
+            <div className="programas">
+              {opciones.map((c) => (
+                <button key={c.id} className="programa" onClick={() => setCarreraId(c.id)}>
+                  <span className="badge">{c.institucion}</span>
+                  <span className="p-nombre">{c.nombre}</span>
+                  <span className="p-meta">{[duracionTexto(c), c.modalidades?.join(', ')].filter(Boolean).join(' · ')}{conValores.has(c.id) ? ' · con valores' : ''}</span>
+                </button>
+              ))}
+            </div>
+          </>}
+        </section>
+
+        <section className="paso">
+          <h2><span>3</span> ¿Qué quieres enviar?</h2>
+          <div className="canales">
+            <button className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" /> WhatsApp</button>
+            <button className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" /> Correo Outlook</button>
+          </div>
+          <div className="chips">{TIPOS.map((t) => <button key={t.id} className={`chip ${tipo === t.id ? 'on' : ''}`} onClick={() => setTipo(t.id)}>{t.nombre}</button>)}</div>
+          {tipo === 'propuesta' && valor && (
+            <div className="dos">
+              <label>Descuento en arancel (%)<input type="number" min="0" max="100" value={cond.descArancel} onChange={(e) => setCond({ ...cond, descArancel: e.target.value })} placeholder="0" /></label>
+              <label>Descuento en matrícula (%)<input type="number" min="0" max="100" value={cond.descMatricula} onChange={(e) => setCond({ ...cond, descMatricula: e.target.value })} placeholder="0" /></label>
+            </div>
+          )}
+          {(gen?.pide ?? []).map((x) => (
+            <div key={x.id} className="pregunta">
+              <span>{x.label}</span>
+              {x.opciones ? (
+                <div className="opciones">{x.opciones.map((o) => {
+                  const sel = Array.isArray(x.valor) ? x.valor : [];
+                  return <label key={o} className="opcion"><input type="checkbox" checked={sel.includes(o)} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.checked ? [...sel, o] : sel.filter((d) => d !== o) })} /> {o}</label>;
+                })}</div>
+              ) : x.largo
+                ? <textarea rows={3} value={x.valor} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.value })} placeholder={x.ejemplo} />
+                : <input value={x.valor} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.value })} placeholder={x.ejemplo} />}
+            </div>
+          ))}
+          <textarea rows={2} value={frase} onChange={(e) => setFrase(e.target.value)} placeholder="Frase personal para este postulante (opcional)" />
+        </section>
+      </div>
+
+      <section className="revisar">
+        <h2><span>4</span> Revisa y envía</h2>
+        {falta ? <div className="espera"><Icono n="flecha" t={28} /><p>Falta {falta}.</p></div> : <>
+          {tipo === 'propuesta' && carrera && (
+            <div className="totales">
+              <div><span>Matrícula</span><b>{k?.matricula != null ? pesos(k.matriculaFinal) : 'Por confirmar'}</b></div>
+              <div><span>Arancel anual</span><b>{k?.arancel != null ? pesos(k.arancelFinal) : 'Por confirmar'}</b></div>
+              <div className="dest"><span>Mensualidad</span><b>{k?.cuota ? `${pesos(k.cuota)} x ${k.cuotas}` : 'Por confirmar'}</b></div>
+              {valor && <EstadoDato estado={valor.estado} />}
+            </div>
+          )}
+          {canal === 'outlook' && gen.asunto && <div className="asunto"><span>Asunto</span><b>{gen.asunto}</b><button className="btn peq" onClick={() => copiarTexto(gen.asunto).then(() => avisar('Asunto copiado'))}><Icono n="copiar" t={14} /> Copiar asunto</button></div>}
+          {editado !== null
+            ? <textarea className="editor" value={editado} onChange={(e) => setEditado(e.target.value)} />
+            : canal === 'whatsapp'
+              ? <div className="wsp-fondo"><div className="burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} /></div>
+              : <div className="correo" dangerouslySetInnerHTML={{ __html: gen.html }} />}
+          <div className="acciones">
+            {canal === 'whatsapp' ? <>
+              <button className="btn wsp grande" disabled={!telefonoWhatsApp(cli.telefono) || Boolean(bloqueo)} onClick={enviarWsp} title={telefonoWhatsApp(cli.telefono) ? '' : 'Agrega el teléfono en el paso 1'}><Icono n="whatsapp" /> Enviar por WhatsApp</button>
+              <button className="btn" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="copiar" t={16} /> Copiar mensaje</button>
+            </> : <>
+              <button className="btn pri grande" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="correo" /> Copiar correo para Outlook</button>
+            </>}
+            {tipo === 'propuesta' && carrera && <button className="btn" onClick={pdf}><Icono n="documento" t={16} /> Propuesta en PDF</button>}
+            {editado === null ? <button className="btn" onClick={() => setEditado(texto)}><Icono n="editar" t={16} /> Editar texto</button> : <button className="btn" onClick={() => setEditado(null)}>Volver al texto original</button>}
+          </div>
+          {bloqueo && <p className="nota-p">{bloqueo}</p>}
+          {canal === 'whatsapp' && !telefonoWhatsApp(cli.telefono) && <p className="nota-p">Para enviar por WhatsApp agrega el teléfono en el paso 1.</p>}
+          {listo && (
+            <div className="hecho">
+              <Icono n="check" /> <span>Guardado en el historial de <Link to={`/postulantes/${listo.post.id}`}>{listo.post.nombre}</Link>. ¿Cuándo lo vuelves a contactar?</span>
+              <div className="fila">{[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} className="btn peq" onClick={() => proximo(d)}>{t}</button>)}</div>
+            </div>
+          )}
+        </>}
+      </section>
+    </div>
+  );
+}
+
+function textoComoHtml(t) {
+  return `<div style="font-family:Arial,sans-serif;font-size:10.5pt;color:#222">${escHtml(t).split(/\n{2,}/).map((b) => `<p style="margin:0 0 10px">${b.replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+}

@@ -1,120 +1,98 @@
 import { useEffect, useState, useCallback } from 'react';
-import { HashRouter, MemoryRouter, Routes, Route, NavLink, useNavigate } from 'react-router-dom';
+import { HashRouter, MemoryRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom';
 import { supabase, configurado } from './lib/supabase.js';
-import { catalogo, perfil as perfilApi, revision, modoLocal } from './lib/datos.js';
+import { catalogo, perfil as perfilApi, plantillas as plApi } from './lib/datos.js';
 import { AppCtx, LOGO_ST } from './components/comunes.jsx';
+import Icono from './components/Icono.jsx';
 import Login from './pages/Login.jsx';
 import Inicio from './pages/Inicio.jsx';
+import Atender from './pages/Atender.jsx';
 import Postulantes from './pages/Postulantes.jsx';
 import Postulante from './pages/Postulante.jsx';
 import Catalogo from './pages/Catalogo.jsx';
-import Carrera from './pages/Carrera.jsx';
-import Generador from './pages/Generador.jsx';
-import Propuesta from './pages/Propuesta.jsx';
 import Plantillas from './pages/Plantillas.jsx';
-import Biblioteca from './pages/Biblioteca.jsx';
-import Revision from './pages/Revision.jsx';
-import Perfil from './pages/Perfil.jsx';
+import Propuesta from './pages/Propuesta.jsx';
+import MiCuenta from './pages/MiCuenta.jsx';
 import GuiaFuentes from './pages/GuiaFuentes.jsx';
-import Respaldo from './pages/Respaldo.jsx';
-import PropuestaRapida from './pages/PropuestaRapida.jsx';
+import Bienvenida from './pages/Bienvenida.jsx';
 
 export default function App() {
   const [sesion, setSesion] = useState(undefined);
-
   useEffect(() => {
     if (!configurado) return;
     supabase.auth.getSession().then(({ data }) => setSesion(data.session));
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSesion(s));
     return () => data.subscription.unsubscribe();
   }, []);
-
-  // Sin Supabase: modo local (solo GitHub). Los datos de postulantes quedan en este navegador.
-  // Dentro de un marco (vista previa) la URL no se puede usar: se navega en memoria.
+  // Dentro de un marco (vista previa) la dirección no se puede usar: se navega en memoria.
   const Router = window.self !== window.top ? MemoryRouter : HashRouter;
-  if (!configurado) return <Router><Plataforma sesion={{ user: { email: 'Datos guardados en este equipo' } }} /></Router>;
+  if (!configurado) return <Router><Plataforma /></Router>;
   if (sesion === undefined) return <div className="vacio">Cargando…</div>;
   if (!sesion) return <Login />;
-  return <HashRouter><Plataforma sesion={sesion} /></HashRouter>;
+  return <HashRouter><Plataforma /></HashRouter>;
 }
 
-function Plataforma({ sesion }) {
+const MENU = [
+  ['/', 'inicio', 'Inicio'],
+  ['/atender', 'enviar', 'Enviar información'],
+  ['/postulantes', 'personas', 'Postulantes'],
+  ['/carreras', 'birrete', 'Carreras y valores'],
+  ['/mensajes', 'mensajes', 'Mensajes listos'],
+];
+
+function Plataforma() {
   const [perfil, setPerfil] = useState(null);
   const [carreras, setCarreras] = useState([]);
-  const [pendientes, setPendientes] = useState(0);
+  const [plantillas, setPlantillas] = useState([]);
   const [toast, setToast] = useState(null);
 
-  const avisar = useCallback((m) => { setToast(m); setTimeout(() => setToast(null), 2200); }, []);
+  const avisar = useCallback((m) => { setToast(m); setTimeout(() => setToast(null), 3200); }, []);
   const recargarCatalogo = useCallback(() => catalogo.carreras().then(setCarreras).catch((e) => avisar(e.message)), [avisar]);
-  const recargarPendientes = useCallback(() => revision.pendientes().then((p) => setPendientes(p.length)).catch(() => {}), []);
+  const recargarPlantillas = useCallback(() => plApi.lista().then(setPlantillas).catch(() => {}), []);
 
   useEffect(() => {
     perfilApi.mio().then(setPerfil).catch((e) => avisar(e.message));
     recargarCatalogo();
-    recargarPendientes();
-  }, [recargarCatalogo, recargarPendientes, avisar]);
+    recargarPlantillas();
+  }, [recargarCatalogo, recargarPlantillas, avisar]);
 
-  const ctx = { sesion, perfil, setPerfil, carreras, recargarCatalogo, avisar, esEditor: perfil?.rol === 'editor', pendientes, recargarPendientes };
+  const ctx = { perfil, setPerfil, carreras, recargarCatalogo, plantillas, recargarPlantillas, avisar, esEditor: perfil?.rol === 'editor' };
+  // Lo registrado desde la extensión aparece sin recargar (salvo en medio de un envío).
+  const [rev, setRev] = useState(0);
+  useEffect(() => {
+    const f = () => { if (!window.location.hash.startsWith('#/atender')) setRev((r) => r + 1); };
+    window.addEventListener('st-datos-externos', f);
+    return () => window.removeEventListener('st-datos-externos', f);
+  }, []);
+
+  if (!perfil) return <div className="vacio">Cargando…</div>;
 
   return (
     <AppCtx.Provider value={ctx}>
-      <div className="shell">
-        <nav className="side">
-          <div className="logo"><img src={LOGO_ST} alt="Santo Tomás" onError={(e) => { e.currentTarget.style.display = 'none'; }} /><div className="logo-sub">Plataforma de Admisión</div></div>
-          <NavLink to="/" end>Propuesta rápida</NavLink>
-          <NavLink to="/panel">Panel</NavLink>
-          <NavLink to="/postulantes">Postulantes</NavLink>
-          <NavLink to="/generador">Comunicaciones</NavLink>
-          <NavLink to="/propuesta">Comparar programas</NavLink>
-          <NavLink to="/catalogo">Carreras</NavLink>
-          <NavLink to="/biblioteca">Biblioteca</NavLink>
-          <NavLink to="/fuentes">Guía de fuentes</NavLink>
-          <NavLink to="/plantillas">Plantillas</NavLink>
-          <NavLink to="/revision">Revisión {pendientes > 0 && <span className="badge warn">{pendientes}</span>}</NavLink>
-          <div className="grow" />
-          {!document.documentElement.dataset.admisionExt && <a href="https://github.com/SantoTomasGo/AdmisionGo#extensión-para-edge-y-chrome" target="_blank" rel="noreferrer">Instalar extensión</a>}
-          <NavLink to="/perfil">Mi perfil y firma</NavLink>
-          {modoLocal
-            ? <NavLink to="/respaldo">Respaldo de mis datos</NavLink>
-            : <a href="#" onClick={(e) => { e.preventDefault(); supabase.auth.signOut(); }}>Cerrar sesión</a>}
-          <div className="pie">{sesion.user.email}</div>
-        </nav>
-        <main className="main">
-          <BarraSuperior />
+      <header className="barra no-print">
+        <div className="barra-in">
+          <NavLink to="/" className="marca"><img src={LOGO_ST} alt="Santo Tomás" onError={(e) => { e.currentTarget.style.display = 'none'; }} /><span>Admisión</span></NavLink>
+          <nav>{MENU.map(([to, ic, t]) => <NavLink key={to} to={to} end={to === '/'}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
+          <NavLink to="/mi-cuenta" className="cuenta" title="Mi cuenta"><Icono n="usuario" t={18} /><span>{perfil.nombre?.split(' ')[0] || 'Mi cuenta'}</span></NavLink>
+        </div>
+      </header>
+      <main className="pagina" key={rev}>
+        {!perfil.nombre ? <Bienvenida /> : (
           <Routes>
-            <Route path="/" element={<PropuestaRapida />} />
-            <Route path="/panel" element={<Inicio />} />
+            <Route path="/" element={<Inicio />} />
+            <Route path="/atender" element={<Atender />} />
             <Route path="/postulantes" element={<Postulantes />} />
             <Route path="/postulantes/:id" element={<Postulante />} />
-            <Route path="/catalogo" element={<Catalogo />} />
-            <Route path="/catalogo/:id" element={<Carrera />} />
-            <Route path="/generador" element={<Generador />} />
-            <Route path="/propuesta" element={<Propuesta />} />
+            <Route path="/carreras" element={<Catalogo />} />
+            <Route path="/mensajes" element={<Plantillas />} />
             <Route path="/propuesta/:id" element={<Propuesta />} />
-            <Route path="/plantillas" element={<Plantillas />} />
-            <Route path="/biblioteca" element={<Biblioteca />} />
-            <Route path="/revision" element={<Revision />} />
-            <Route path="/perfil" element={<Perfil />} />
+            <Route path="/mi-cuenta" element={<MiCuenta />} />
             <Route path="/fuentes" element={<GuiaFuentes />} />
-            <Route path="/respaldo" element={<Respaldo />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </main>
-      </div>
+        )}
+      </main>
       {toast && <div className="toast">{toast}</div>}
     </AppCtx.Provider>
-  );
-}
-
-function BarraSuperior() {
-  const nav = useNavigate();
-  const [t, setT] = useState('');
-  return (
-    <div className="topbar no-print">
-      <form className="buscar" onSubmit={(e) => { e.preventDefault(); nav(`/catalogo?q=${encodeURIComponent(t)}`); }}>
-        <input value={t} onChange={(e) => setT(e.target.value)} placeholder="Buscar carrera… (Enter)" />
-      </form>
-      <button className="btn pri" onClick={() => nav('/postulantes/nuevo')}>+ Postulante</button>
-      <button className="btn" onClick={() => nav('/generador')}>Redactar</button>
-    </div>
   );
 }
