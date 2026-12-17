@@ -52,7 +52,6 @@ export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, 
   if (k) { l.push(''); for (const [a, b] of filasValores(k)) l.push(`• ${a}: ${b}`); }
   else l.push('', '• Valores: por confirmar con la lista oficial vigente.');
   l.push('', `_${avisoValor(valor)}_`);
-  if (carrera.ficha_url) l.push('', `Más información: ${carrera.ficha_url}`);
   l.push('', '¿Te ayudo a reservar tu cupo?');
   if (ejecutivo?.nombre) l.push('', ejecutivo.nombre, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
   return l.join('\n');
@@ -75,7 +74,7 @@ export function propuestaHtml({ cliente, carrera, valor, condiciones, mensaje, e
 ${filasFicha(carrera).map(fila).join('')}
 ${k ? filasValores(k).map(fila).join('') : fila(['Valores', 'Por confirmar con la lista oficial vigente'])}
 ${destacado}
-<tr><td colspan="2" style="padding:8px 10px;font-family:Arial,sans-serif;font-size:8.5pt;color:#5C666F">${esc(avisoValor(valor))}${carrera.ficha_url ? ` · <a href="${esc(carrera.ficha_url)}" style="color:${ACENTO}">Ver ficha de la carrera</a>` : ''}</td></tr>
+<tr><td colspan="2" style="padding:8px 10px;font-family:Arial,sans-serif;font-size:8.5pt;color:#5C666F">${esc(avisoValor(valor))}</td></tr>
 </table>
 <p style="margin:14px 0 0">¿Te ayudo a reservar tu cupo? Respondo este correo o por WhatsApp.</p>
 ${firma}
@@ -102,7 +101,6 @@ export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaj
     if (k.ahorro > 0) l.push(`✅ Ahorras *${pesos(k.ahorro)}* con tus descuentos`);
   } else l.push('💳 Valores: por confirmar con la lista oficial vigente.');
   l.push('', `_${avisoValor(valor)}_`);
-  if (carrera.ficha_url) l.push('', `Más información: ${carrera.ficha_url}`);
   l.push('', '¿Te ayudo a reservar tu cupo? 🙌');
   if (ejecutivo?.nombre) l.push('', `*${ejecutivo.nombre}*`, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
   return l.join('\n');

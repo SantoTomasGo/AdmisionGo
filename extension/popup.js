@@ -151,7 +151,7 @@ function verCarrera(id) {
   const v = elegirValor(valoresDe(id), {});
   const k = calcular(v, {});
   const datos = [['Institución', INSTITUCIONES[c.institucion] ?? c.institucion], ['Título', c.titulo], ['Duración', duracionTexto(c)], ['Modalidad', c.modalidades?.join(', ')], ['Jornada', c.jornadas?.join(', ')]].filter(([, x]) => x);
-  const resumen = [c.nombre, ...datos.map(([a, b]) => `${a}: ${b}`), v && k && `Matrícula: ${pesos(v.matricula)}`, v && k && `Arancel anual: ${pesos(v.arancel_anual)}`, k?.cuota && `Mensualidad: ${pesos(k.cuota)} x ${k.cuotas}`, c.ficha_url && `Ficha: ${c.ficha_url}`].filter(Boolean).join('\n');
+  const resumen = [c.nombre, ...datos.map(([a, b]) => `${a}: ${b}`), v && k && `Matrícula: ${pesos(v.matricula)}`, v && k && `Arancel anual: ${pesos(v.arancel_anual)}`, k?.cuota && `Mensualidad: ${pesos(k.cuota)} x ${k.cuotas}`].filter(Boolean).join('\n');
   poner(vista, volver(), h('section', { class: 'tarjeta' },
     h('h1', {}, c.nombre),
     h('dl', { class: 'datos' }, datos.map(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])),
@@ -281,14 +281,27 @@ $('q').disabled = !db;
 inicio();
 $('q').focus();
 
-// Versión nueva publicada: aviso arriba con un botón (baja y se activa sola).
+// Versión nueva publicada: solo un aviso. La instala Windows en segundo plano y la extensión la activa
+// cuando el ejecutivo no está atendiendo: nunca abre pestañas ni recarga WhatsApp o la plataforma.
 const mayor = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
 chrome.runtime.sendMessage({ tipo: 'st-revisar-version' }).catch(() => {});
-const { version_web: vweb } = await chrome.storage.local.get('version_web');
-if (vweb && mayor(vweb, chrome.runtime.getManifest().version)) {
+const gestionada = await fetch(chrome.runtime.getURL('actualizador.json')).then((r) => r.ok).catch(() => false);
+const { version_web: vweb, version_lista: lista } = await chrome.storage.local.get(['version_web', 'version_lista']);
+if (!gestionada) {
+  // Copia cargada desde otra carpeta (por ejemplo, un .zip antiguo): no se puede actualizar sola.
   $('nueva').hidden = false;
-  $('nueva-t').textContent = `Hay una versión nueva (${vweb}).`;
-  $('nueva-b').onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL('actualizar.html') }).then(() => window.close());
+  $('nueva-t').textContent = 'Esta copia no se actualiza sola. Instálala una vez con el instalador (2 minutos).';
+  $('nueva-b').hidden = false;
+  $('nueva-b').textContent = 'Ver cómo';
+  $('nueva-b').onclick = async () => {
+    const [t] = await chrome.tabs.query({ url: `${PLATAFORMA}ext/*` });
+    if (t) { await chrome.tabs.update(t.id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); } else await chrome.tabs.create({ url: `${PLATAFORMA}ext/` });
+    window.close();
+  };
+} else if (lista || (vweb && mayor(vweb, chrome.runtime.getManifest().version))) {
+  $('nueva').hidden = false;
+  $('nueva-t').textContent = `Versión ${vweb ?? 'nueva'} en camino: se activa sola cuando no estés atendiendo.`;
+  $('nueva-b').hidden = true;
 }
 
 const [wa] = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });

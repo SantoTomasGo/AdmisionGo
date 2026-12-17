@@ -58,10 +58,11 @@ function Plataforma() {
   }, [recargarCatalogo, recargarPlantillas, avisar]);
 
   const ctx = { perfil, setPerfil, carreras, recargarCatalogo, plantillas, recargarPlantillas, avisar, esEditor: perfil?.rol === 'editor' };
-  // Lo registrado desde la extensión aparece sin recargar (salvo en medio de un envío).
+  // Lo registrado desde la extensión aparece sin recargar, solo en pantallas de consulta
+  // (inicio y planilla): nunca mientras se escribe un mensaje o se editan datos de un postulante.
   const [rev, setRev] = useState(0);
   useEffect(() => {
-    const f = () => { if (!window.location.hash.startsWith('#/atender')) setRev((r) => r + 1); };
+    const f = () => { const h = window.location.hash.split('?')[0]; if (['', '#', '#/', '#/postulantes'].includes(h) && !document.activeElement?.matches('input, textarea, select, [contenteditable]')) setRev((r) => r + 1); };
     window.addEventListener('st-datos-externos', f);
     return () => window.removeEventListener('st-datos-externos', f);
   }, []);

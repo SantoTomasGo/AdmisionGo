@@ -5,7 +5,7 @@ rem Extension Admision Santo Tomas: la instala o la actualiza (sin permisos de a
 rem 1. Baja la version mas nueva publicada y reemplaza todo en Documentos\Santo Tomas (con tilde)\Extension Admision.
 rem    Los programas de actualizacion quedan aparte, en AppData\Local\AdmisionST (ruta sin tildes).
 rem 2. Deja en el escritorio el acceso "Actualizar Admision ST", que siempre baja este mismo instalador al dia.
-rem 3. Programa en Windows la tarea "Admision ST actualizar": cada 2 horas, sin abrir ventanas, baja la version nueva.
+rem 3. Programa en Windows la tarea "Admision ST actualizar": cada 30 minutos, sin abrir ventanas, baja la version nueva.
 rem    La extension detecta la version nueva en la carpeta y se activa sola.
 rem 4. Registra el enlace admisionst:// para que la extension pueda pedir una actualizacion con un clic.
 rem Con "/silencioso" (asi la llama la tarea) no muestra mensajes ni crea accesos.
@@ -43,10 +43,12 @@ del /q "%ZIP%" 2>nul
 if not exist "%NUEVO%\manifest.json" goto error
 if not exist "%NUEVO%\fondo.js" goto error
 if not exist "%DEST%" mkdir "%DEST%"
-robocopy "%NUEVO%" "%DEST%" /MIR /NFL /NDL /NJH /NJS /NP >nul
+robocopy "%NUEVO%" "%DEST%" /MIR /XF actualizador.json /NFL /NDL /NJH /NJS /NP >nul
 if errorlevel 8 goto error
 rmdir /s /q "%NUEVO%" 2>nul
 if not exist "%DEST%\manifest.json" goto error
+rem Marca para la extension: esta carpeta la mantiene al dia el actualizador de Windows
+>"%DEST%\actualizador.json" echo {"gestionada":true}
 
 rem Actualizador local: baja siempre el instalador mas nuevo y lo ejecuta (pasa "/silencioso" si viene de la tarea)
 set "ACT=%BASE%\actualizar-admision.bat"
@@ -68,7 +70,7 @@ if defined SIL goto fin
 rem Lanzador silencioso para la tarea programada (sin abrir ninguna ventana)
 set "VBS=%BASE%\admision-silencioso.vbs"
 echo CreateObject("WScript.Shell").Run """%ACT%"" /silencioso", 0, False> "%VBS%"
-schtasks /create /tn "%TAREA%" /tr "wscript.exe \"%VBS%\"" /sc hourly /mo 2 /f >nul 2>&1
+schtasks /create /tn "%TAREA%" /tr "wscript.exe \"%VBS%\"" /sc minute /mo 30 /f >nul 2>&1
 
 rem Enlace admisionst:// solo para este usuario: la extension lo usa para actualizarse con un clic
 reg add "HKCU\Software\Classes\admisionst" /ve /d "URL:Admision ST" /f >nul 2>&1

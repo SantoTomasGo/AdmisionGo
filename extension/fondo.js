@@ -21,6 +21,7 @@ chrome.contextMenus.onClicked.addListener((info) => {
 // WhatsApp: reutiliza la pestaña de WhatsApp Web (sin recargarla). Solo si no hay ninguna abre una.
 chrome.runtime.onMessage.addListener((m, _s, responder) => {
   if (m?.tipo !== 'st-whatsapp') return false;
+  marcarOcupado();
   abrirEnWhatsApp(m).then(responder).catch((e) => responder({ ok: false, motivo: String(e?.message ?? e) }));
   return true;
 });
@@ -64,31 +65,56 @@ async function abrirEnWhatsApp({ telefono, texto, imagen }) {
 
 // ---------- Actualización automática y centralizada ----------
 // El instalador (ext/instalar-admision.bat, publicado en la plataforma) programa en Windows una tarea
-// que cada 2 horas deja la versión nueva en la carpeta de la extensión. Aquí se detecta y se activa sola
+// que cada 30 minutos deja la versión nueva en la carpeta de la extensión. Aquí se detecta y se activa sola
 // (si la ventanita no está abierta). Si en internet hay una más nueva que en la carpeta, se avisa en la ventanita.
 const mayor = (a, b) => {
   const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0);
   return false;
 };
-async function revisarVersion() {
-  const usada = chrome.runtime.getManifest().version;
+// La versión nueva se activa SOLO cuando no interrumpe: al abrir el navegador, o cuando el equipo
+// lleva 3 minutos sin uso (o con la sesión bloqueada), sin la ventanita abierta y sin un envío a
+// WhatsApp en curso. Nunca se recarga la plataforma ni WhatsApp Web: los scripts nuevos se
+// inyectan en las pestañas abiertas y lo que esté escrito en ellas queda intacto.
+const INACTIVO_SEG = 180;
+chrome.idle?.setDetectionInterval(INACTIVO_SEG);
+function marcarOcupado() { chrome.storage.session?.set({ ocupado_hasta: Date.now() + 3 * 60 * 1000 }).catch(() => {}); }
+async function hayVersionNueva() {
   try {
     const disco = await fetch(chrome.runtime.getURL('manifest.json') + '?v=' + Date.now(), { cache: 'no-store' }).then((r) => r.json());
-    if (disco.version && mayor(disco.version, usada)) {
-      const abiertas = await chrome.runtime.getContexts({ contextTypes: ['POPUP'] }).catch(() => []);
-      if (!abiertas.length) { chrome.runtime.reload(); return; }
-    }
-  } catch { /* sigue con la revisión en internet */ }
+    return Boolean(disco.version && mayor(disco.version, chrome.runtime.getManifest().version));
+  } catch { return false; }
+}
+async function puedeActivarse(alIniciar = false) {
+  const abiertas = await chrome.runtime.getContexts({ contextTypes: ['POPUP'] }).catch(() => []);
+  if (abiertas.length) return false;
+  const { ocupado_hasta: o = 0 } = (await chrome.storage.session?.get('ocupado_hasta').catch(() => ({}))) ?? {};
+  if (o > Date.now()) return false;
+  if (alIniciar) return true;
+  const estado = await new Promise((res) => (chrome.idle ? chrome.idle.queryState(INACTIVO_SEG, res) : res('active')));
+  return estado !== 'active';
+}
+async function activarSiCorresponde(alIniciar = false) {
+  if (!(await hayVersionNueva())) return false;
+  await chrome.storage.local.set({ version_lista: true });
+  if (!(await puedeActivarse(alIniciar))) return false;
+  await chrome.storage.local.set({ version_lista: false });
+  chrome.runtime.reload();
+  return true;
+}
+async function revisarVersion(alIniciar = false) {
+  if (await activarSiCorresponde(alIniciar)) return;
   try {
     const web = await fetch(`${PLATAFORMA}ext/version.json?v=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json());
     await chrome.storage.local.set({ version_web: web.version ?? null });
   } catch { /* sin internet: se revisa en el próximo ciclo */ }
 }
 chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'version') revisarVersion(); });
-chrome.runtime.onStartup.addListener(() => { chrome.alarms.create('version', { periodInMinutes: 30 }); setTimeout(revisarVersion, 15000); });
+chrome.idle?.onStateChanged.addListener((estado) => { if (estado !== 'active') activarSiCorresponde(); });
+chrome.runtime.onStartup.addListener(() => { chrome.alarms.create('version', { periodInMinutes: 30 }); setTimeout(() => revisarVersion(true), 15000); });
 chrome.runtime.onMessage.addListener((m) => {
   if (m?.tipo === 'st-revisar-version') revisarVersion();
+  // "Actualizar ahora" lo pide el propio ejecutivo: se aplica de inmediato.
   if (m?.tipo === 'st-activar') setTimeout(() => chrome.runtime.reload(), 300);
   return false;
 });

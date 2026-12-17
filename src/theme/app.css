@@ -232,9 +232,55 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .tarjeta-p .crece { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .tarjeta-p .der { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 .estado { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: #eef2ef; color: var(--marca-primario); }
-.e-cotizado, .e-postulando, .e-documentacion { background: #fff0ea; color: #b4421f; }
-.e-matriculado { background: #e3f5ea; color: #1f7a4d; }
-.e-descartado, .e-sin_respuesta { background: #f1f1f1; color: #777; }
+.e-nuevo { background: #eef1f4; color: #5b6b7a; }
+.e-contactado { background: #e6effa; color: #1d5fa8; }
+.e-interesado { background: #dff3ef; color: #00766a; }
+.e-cotizado { background: #fdebe4; color: #b4421f; }
+.e-postulando { background: #f0e9f8; color: #6b3fa0; }
+.e-documentacion { background: #fbf1d9; color: #946200; }
+.e-matriculado { background: #dcf3e3; color: #1f7a3d; }
+.e-sin_respuesta { background: #ededed; color: #6f6f6f; }
+.e-descartado { background: #f9e3e6; color: #a3263a; }
+
+/* Planilla de seguimiento */
+.resumen-seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.kpi { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: #fff; border: 1px solid var(--borde); border-left: 5px solid var(--k, #004F45); border-radius: 12px; padding: 10px 14px; cursor: pointer; font: inherit; text-align: left; }
+.kpi b { font-family: Oswald, sans-serif; font-size: 26px; line-height: 1.1; color: var(--k, #004F45); }
+.kpi span { font-size: 13px; color: var(--texto-suave); }
+.kpi.on { background: #f3f8f6; box-shadow: 0 0 0 2px var(--k, #004F45) inset; }
+.k-vencido { --k: #c0392b; } .k-hoy { --k: #F26549; } .k-semana { --k: #008272; } .k-mat { --k: #1f7a3d; }
+.barra-seg { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.barra-seg .buscador { flex: 1; min-width: 260px; }
+.barra-seg select { width: auto; flex: 0 0 auto; border: 1px solid var(--borde); border-radius: 10px; padding: 8px 10px; background: #fff; font: inherit; }
+.chip small { opacity: .7; margin-left: 2px; }
+.etapa-chip { display: inline-flex; align-items: center; gap: 5px; }
+.etapa-chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); display: inline-block; }
+.etapa-chip.on { background: var(--f); color: var(--c); border-color: var(--c); }
+.planilla-envoltura { background: #fff; border: 1px solid var(--borde); border-radius: 14px; overflow-x: auto; }
+.planilla { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.planilla th { position: sticky; top: 0; background: #004F45; color: #fff; text-align: left; font-weight: 500; padding: 9px 10px; white-space: nowrap; }
+.planilla td { padding: 8px 10px; border-bottom: 1px solid #eef2ef; vertical-align: middle; }
+.planilla td > span { display: block; }
+.planilla td > span.inst { display: inline-block; }
+.planilla tbody tr { box-shadow: inset 4px 0 0 var(--c); }
+.planilla tbody tr:nth-child(even) { background: #fafcfb; }
+.planilla tbody tr:hover { background: #f1f7f5; }
+.planilla tr.u-vencido { background: #fff4f2; }
+.planilla tr.u-cerrado { opacity: .78; }
+.col-nombre { cursor: pointer; min-width: 170px; }
+.col-nombre b { display: block; }
+.col-nombre:hover b { text-decoration: underline; }
+.inst { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-right: 4px; background: #e8f0ee; color: #004F45; }
+.i-IP { background: #e6effa; color: #1d5fa8; } .i-CFT { background: #fdebe4; color: #b4421f; }
+.sel-etapa { font: inherit; font-weight: 600; font-size: 12.5px; border: 1px solid; border-radius: 99px; padding: 3px 8px; cursor: pointer; }
+.sel-tip { font: inherit; font-size: 12.5px; border: 1px dashed var(--borde); border-radius: 8px; padding: 4px 6px; background: #fff; max-width: 190px; cursor: pointer; }
+.fecha-seg { font: inherit; font-size: 12.5px; border: 1px solid var(--borde); border-radius: 8px; padding: 3px 6px; }
+.fecha-seg.f-vencido { border-color: #c0392b; color: #c0392b; font-weight: 600; }
+.fecha-seg.f-hoy { border-color: #F26549; color: #b4421f; font-weight: 600; }
+.marca-urg { display: inline-block !important; margin-left: 6px; font-size: 11px; font-weight: 700; color: #fff; background: #c0392b; border-radius: 5px; padding: 1px 6px; }
+.marca-urg.hoy { background: #F26549; }
+.centro { text-align: center; padding: 18px; }
+@media (max-width: 800px) { .resumen-seg { grid-template-columns: repeat(2, 1fr); } }
 .ficha { display: flex; flex-direction: column; gap: 18px; }
 .ficha-cab { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: #fff; border: 1px solid var(--borde); border-left: 6px solid var(--marca-acento); border-radius: 14px; padding: 18px 20px; }
 .ficha-cab h1 { margin: 0 0 4px; }
@@ -288,8 +334,8 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .opcion input { width: auto; margin-top: 2px; }
 .versiones { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 11px; line-height: 1.2; opacity: .9; margin-left: auto; }
 .versiones span { color: rgba(255,255,255,.75); }
-.versiones a { color: #fff; text-decoration: none; border-radius: 99px; padding: 1px 7px; background: rgba(255,255,255,.12); }
-.versiones a.atrasada { background: #F26549; }
+.versiones a, .versiones span.ok, .versiones span.atrasada { color: #fff; text-decoration: none; border-radius: 99px; padding: 1px 7px; background: rgba(255,255,255,.12); }
+.versiones a.atrasada, .versiones span.atrasada { background: #F26549; }
 @media (max-width: 900px) { .versiones { display: none; } }
 .ficha-img { display: block; width: 260px; max-width: 70%; margin: 0 0 8px auto; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.15); border: 4px solid #d9fdd3; }
 .trato { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: #5c666f; margin: -2px 0 2px; }

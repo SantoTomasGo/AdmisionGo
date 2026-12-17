@@ -1,61 +1,171 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { postulantes } from '../lib/datos.js';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { postulantes, interacciones } from '../lib/datos.js';
+import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { ESTADOS_POSTULANTE, normalizarTexto, fecha } from '../lib/formato.js';
+import { normalizarTexto, fecha, fechaHora } from '../lib/formato.js';
 import { formatearRut } from '../lib/rut.js';
+import { ETAPAS, ETAPA, TIPIFICACIONES, TIPIFICACION, aplicarTipificacion, urgencia, planillaCSV } from '../lib/seguimiento.js';
 
-const GRUPOS = [
-  ['todos', 'Todos', () => true],
-  ['hoy', 'Contactar hoy', (p) => p.proximo_seguimiento && new Date(p.proximo_seguimiento) <= finDeHoy() && !['matriculado', 'descartado'].includes(p.estado)],
-  ['proceso', 'En proceso', (p) => !['matriculado', 'descartado'].includes(p.estado)],
-  ['matriculado', 'Matriculados', (p) => p.estado === 'matriculado'],
+// Planilla de seguimiento: una fila por postulante, etapa con color, tipificación de cada
+// gestión (queda en su historial), próximo contacto, búsqueda, filtros y descarga a Excel.
+const AGENDA = [
+  ['todos', 'Todos'],
+  ['vencido', 'Atrasados'],
+  ['hoy', 'Para hoy'],
+  ['semana', 'Próximos 7 días'],
+  ['sin_fecha', 'Sin fecha'],
 ];
-function finDeHoy() { const d = new Date(); d.setHours(23, 59, 59); return d; }
+const ORDEN = [
+  ['agenda', 'Próximo contacto'],
+  ['reciente', 'Último movimiento'],
+  ['nombre', 'Nombre'],
+];
+const aLocal = (iso) => (iso ? new Date(new Date(iso).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) : '');
 
 export default function Postulantes() {
   const nav = useNavigate();
-  const [params] = useSearchParams();
+  const { avisar } = useApp();
+  const [params, setParams] = useSearchParams();
   const [lista, setLista] = useState(null);
+  const [ultimas, setUltimas] = useState({});
   const [q, setQ] = useState('');
-  const [grupo, setGrupo] = useState('todos');
-  const estado = params.get('estado');
-  useEffect(() => { postulantes.lista().then(setLista); }, []);
+  const agenda = params.get('agenda') ?? 'todos';
+  const etapa = params.get('estado') ?? '';
+  const inst = params.get('inst') ?? '';
+  const orden = params.get('orden') ?? 'agenda';
+  const fijar = (k, v) => { const n = new URLSearchParams(params); if (v) n.set(k, v); else n.delete(k); setParams(n, { replace: true }); };
+
+  const cargar = () => Promise.all([postulantes.lista(), interacciones.ultimas()]).then(([l, u]) => { setLista(l); setUltimas(u); });
+  useEffect(() => { cargar(); }, []);
+
+  const filas = useMemo(() => (lista ?? []).map((p) => ({ ...p, ultima: ultimas[p.id] ?? null, urg: urgencia(p) })), [lista, ultimas]);
+  const cuenta = useMemo(() => {
+    const c = { todos: filas.length };
+    for (const p of filas) { c[p.urg] = (c[p.urg] ?? 0) + 1; c[`e:${p.estado ?? 'nuevo'}`] = (c[`e:${p.estado ?? 'nuevo'}`] ?? 0) + 1; }
+    c.semana = (c.semana ?? 0) + (c.hoy ?? 0);
+    return c;
+  }, [filas]);
 
   const filtrados = useMemo(() => {
-    if (!lista) return [];
     const n = normalizarTexto(q).trim();
     const d = n.replace(/\D/g, '');
-    const f = GRUPOS.find((g) => g[0] === grupo)[2];
-    return lista.filter((p) => f(p) && (!estado || p.estado === estado) && (!n || normalizarTexto(`${p.nombre} ${p.email ?? ''} ${p.carreras?.nombre ?? ''}`).includes(n) || (d.length > 3 && `${p.rut ?? ''}${p.telefono ?? ''}`.replace(/\D/g, '').includes(d))));
-  }, [lista, q, grupo, estado]);
+    const ok = filas.filter((p) => (agenda === 'todos' || p.urg === agenda || (agenda === 'semana' && p.urg === 'hoy'))
+      && (!etapa || (p.estado ?? 'nuevo') === etapa)
+      && (!inst || p.carreras?.institucion === inst)
+      && (!n || normalizarTexto(`${p.nombre} ${p.email ?? ''} ${p.carreras?.nombre ?? ''} ${p.observaciones ?? ''} ${p.ultima?.asunto ?? ''}`).includes(n) || (d.length > 3 && `${p.rut ?? ''}${p.telefono ?? ''}`.replace(/\D/g, '').includes(d))));
+    const prio = { vencido: 0, hoy: 1, semana: 2, futuro: 3, sin_fecha: 4, cerrado: 5 };
+    const cmp = {
+      agenda: (a, b) => prio[a.urg] - prio[b.urg] || String(a.proximo_seguimiento ?? '').localeCompare(String(b.proximo_seguimiento ?? '')),
+      reciente: (a, b) => String(b.ultima?.created_at ?? b.updated_at).localeCompare(String(a.ultima?.created_at ?? a.updated_at)),
+      nombre: (a, b) => a.nombre.localeCompare(b.nombre, 'es'),
+    }[orden];
+    return ok.sort(cmp);
+  }, [filas, q, agenda, etapa, inst, orden]);
+
+  async function cambiar(p, cambios, aviso) {
+    await postulantes.guardar({ id: p.id, ...cambios });
+    await cargar();
+    if (aviso) avisar(aviso);
+  }
+  async function tipificar(p, tipId) {
+    const t = TIPIFICACION[tipId];
+    if (!t) return;
+    const cambios = aplicarTipificacion(p, tipId);
+    await interacciones.registrar({ postulante_id: p.id, canal: 'llamada', tipo: 'tipificacion', asunto: t.nombre, contenido: 'Registrado en la planilla de seguimiento.' });
+    await cambiar(p, cambios, cambios.proximo_seguimiento ? `${t.nombre}: próximo contacto ${fecha(cambios.proximo_seguimiento)}` : `${t.nombre}: registrado`);
+  }
+  function descargar() {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([planillaCSV(filtrados)], { type: 'text/csv;charset=utf-8' }));
+    a.download = `seguimiento-postulantes-${new Date().toLocaleDateString('sv-SE')}.csv`;
+    a.click();
+  }
 
   if (!lista) return <div className="vacio">Cargando…</div>;
   return (
     <div className="col">
       <div className="titulo-fila">
-        <h1>Postulantes</h1>
-        <button className="btn pri" onClick={() => nav('/atender')}><Icono n="mas" t={16} /> Atender postulante nuevo</button>
+        <h1>Seguimiento de postulantes</h1>
+        <div className="fila">
+          {lista.length > 0 && <button className="btn" onClick={descargar}><Icono n="guardar" t={16} /> Descargar a Excel</button>}
+          <button className="btn pri" onClick={() => nav('/atender')}><Icono n="mas" t={16} /> Atender postulante nuevo</button>
+        </div>
       </div>
-      <div className="buscador chico"><Icono n="buscar" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nombre, RUT, teléfono, correo o carrera" /></div>
-      <div className="chips">
-        {GRUPOS.map(([id, t]) => <button key={id} className={`chip ${grupo === id ? 'on' : ''}`} onClick={() => setGrupo(id)}>{t}</button>)}
-        {estado && <Link className="chip on" to="/postulantes">{ESTADOS_POSTULANTE[estado]} ✕</Link>}
-      </div>
+
       {lista.length === 0 ? (
         <div className="invita"><p>Aún no tienes postulantes. Se registran solos cuando les envías información.</p><button className="btn pri" onClick={() => nav('/atender')}>Atender al primero</button></div>
-      ) : (
-        <div className="tarjetas">
-          {filtrados.map((p) => (
-            <div key={p.id} className="tarjeta-p" onClick={() => nav(`/postulantes/${p.id}`)}>
-              <div className="crece"><b>{p.nombre}</b><span>{p.carreras?.nombre ?? 'Sin carrera elegida'}</span><span className="suave peq">{[p.telefono, p.rut && formatearRut(p.rut)].filter(Boolean).join(' · ')}</span></div>
-              <div className="der"><span className={`estado e-${p.estado}`}>{ESTADOS_POSTULANTE[p.estado] ?? 'Nuevo'}</span>{p.proximo_seguimiento && <span className="suave peq">Contactar: {fecha(p.proximo_seguimiento)}</span>}</div>
-              <button className="btn peq" onClick={(e) => { e.stopPropagation(); nav(`/atender?p=${p.id}`); }}><Icono n="enviar" t={14} /> Enviar</button>
-            </div>
+      ) : (<>
+        <div className="resumen-seg">
+          {AGENDA.slice(1, 4).map(([id, t]) => (
+            <button key={id} className={`kpi k-${id} ${agenda === id ? 'on' : ''}`} onClick={() => fijar('agenda', agenda === id ? '' : id)}><b>{cuenta[id] ?? 0}</b><span>{t}</span></button>
           ))}
-          {!filtrados.length && <p className="suave">Nadie coincide con la búsqueda.</p>}
+          <button className={`kpi k-mat ${etapa === 'matriculado' ? 'on' : ''}`} onClick={() => fijar('estado', etapa === 'matriculado' ? '' : 'matriculado')}><b>{cuenta['e:matriculado'] ?? 0}</b><span>Matriculados</span></button>
         </div>
-      )}
+
+        <div className="barra-seg">
+          <div className="buscador chico"><Icono n="buscar" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por nombre, RUT, teléfono, correo, carrera o nota" /></div>
+          <select value={inst} onChange={(e) => fijar('inst', e.target.value)} aria-label="Institución">
+            <option value="">UST, IP y CFT</option><option value="UST">Universidad (UST)</option><option value="IP">Instituto Profesional (IP)</option><option value="CFT">CFT</option>
+          </select>
+          <select value={orden} onChange={(e) => fijar('orden', e.target.value === 'agenda' ? '' : e.target.value)} aria-label="Ordenar">
+            {ORDEN.map(([id, t]) => <option key={id} value={id}>Ordenar: {t}</option>)}
+          </select>
+        </div>
+        <div className="chips">
+          {AGENDA.map(([id, t]) => <button key={id} className={`chip ${agenda === id ? 'on' : ''}`} onClick={() => fijar('agenda', id === 'todos' ? '' : id)}>{t} <small>{cuenta[id] ?? 0}</small></button>)}
+        </div>
+        <div className="chips etapas-seg">
+          <button className={`chip ${!etapa ? 'on' : ''}`} onClick={() => fijar('estado', '')}>Todas las etapas</button>
+          {ETAPAS.map((e) => (
+            <button key={e.id} className={`chip etapa-chip ${etapa === e.id ? 'on' : ''}`} style={{ '--c': e.color, '--f': e.fondo }} onClick={() => fijar('estado', etapa === e.id ? '' : e.id)}>
+              <i /> {e.nombre} <small>{cuenta[`e:${e.id}`] ?? 0}</small>
+            </button>
+          ))}
+        </div>
+
+        <div className="planilla-envoltura">
+          <table className="planilla">
+            <thead><tr><th>Postulante</th><th>Carrera</th><th>Etapa</th><th>Última gestión</th><th>Registrar gestión</th><th>Próximo contacto</th><th /></tr></thead>
+            <tbody>
+              {filtrados.map((p) => {
+                const e = ETAPA[p.estado ?? 'nuevo'] ?? ETAPAS[0];
+                return (
+                  <tr key={p.id} className={`u-${p.urg}`} style={{ '--c': e.color }}>
+                    <td className="col-nombre" onClick={() => nav(`/postulantes/${p.id}`)}>
+                      <b>{p.nombre}</b>
+                      <span className="suave peq">{[p.telefono, p.rut && formatearRut(p.rut)].filter(Boolean).join(' · ') || p.email}</span>
+                    </td>
+                    <td>{p.carreras ? <><span className={`inst i-${p.carreras.institucion}`}>{p.carreras.institucion}</span> {p.carreras.nombre}</> : <span className="suave">Sin carrera</span>}</td>
+                    <td>
+                      <select className="sel-etapa" style={{ color: e.color, background: e.fondo, borderColor: e.color }} value={p.estado ?? 'nuevo'}
+                        onChange={(ev) => cambiar(p, { estado: ev.target.value }, `Etapa: ${ETAPA[ev.target.value].nombre}`)} aria-label="Etapa">
+                        {ETAPAS.map((x) => <option key={x.id} value={x.id}>{x.nombre}</option>)}
+                      </select>
+                    </td>
+                    <td>{p.ultima ? <><span>{p.ultima.asunto ?? 'Gestión'}</span><span className="suave peq">{fechaHora(p.ultima.created_at)}</span></> : <span className="suave">Sin gestiones</span>}</td>
+                    <td>
+                      <select className="sel-tip" value="" onChange={(ev) => tipificar(p, ev.target.value)} aria-label="Registrar gestión">
+                        <option value="">Elegir resultado…</option>
+                        {TIPIFICACIONES.map((t) => <option key={t.id} value={t.id}>{t.nombre}</option>)}
+                      </select>
+                    </td>
+                    <td>
+                      <input type="date" className={`fecha-seg f-${p.urg}`} value={aLocal(p.proximo_seguimiento)}
+                        onChange={(ev) => cambiar(p, { proximo_seguimiento: ev.target.value ? new Date(`${ev.target.value}T10:00`).toISOString() : null }, ev.target.value ? `Próximo contacto: ${fecha(new Date(`${ev.target.value}T10:00`))}` : 'Sin fecha de contacto')} />
+                      {p.urg === 'vencido' && <span className="marca-urg">Atrasado</span>}
+                      {p.urg === 'hoy' && <span className="marca-urg hoy">Hoy</span>}
+                    </td>
+                    <td><button className="btn peq" onClick={() => nav(`/atender?p=${p.id}`)}><Icono n="enviar" t={14} /> Enviar</button></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {!filtrados.length && <p className="suave centro">Nadie coincide con la búsqueda o los filtros.</p>}
+        </div>
+        <p className="suave peq">Al elegir un resultado se guarda en el historial del postulante, se ajusta la etapa y se agenda el próximo contacto (días hábiles). Puedes cambiar la fecha cuando quieras.</p>
+      </>)}
     </div>
   );
 }

@@ -211,6 +211,8 @@ const nombreDe = (pid) => ({ nombre: cargar().postulantes.find((x) => x.id === p
 export const interacciones = {
   de: (pid) => r(cargar().interacciones.filter((i) => i.postulante_id === pid).sort((a, b) => b.created_at.localeCompare(a.created_at))),
   recientes: () => r([...cargar().interacciones].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 15).map((i) => ({ ...i, postulantes: nombreDe(i.postulante_id) }))),
+  // Última gestión de cada postulante (para la planilla de seguimiento).
+  ultimas: () => { const m = {}; for (const i of cargar().interacciones) if (!m[i.postulante_id] || i.created_at > m[i.postulante_id].created_at) m[i.postulante_id] = i; return r(m); },
   registrar: (i) => upsert('interacciones', i, { owner: 'local' }),
 };
 

@@ -21,8 +21,8 @@ export const ESTADOS_POSTULANTE = {
   postulando: 'Postulando',
   documentacion: 'Documentación',
   matriculado: 'Matriculado',
-  sin_respuesta: 'Sin respuesta',
-  descartado: 'Descartado',
+  sin_respuesta: 'No contesta',
+  descartado: 'Desiste',
 };
 
 const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });

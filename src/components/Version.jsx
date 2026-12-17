@@ -17,7 +17,9 @@ export default function Version() {
     <div className="versiones" title="Versiones en uso">
       <span>Web {__VERSION_WEB__}</span>
       {ext
-        ? <a href="ext/" target="_blank" rel="noreferrer" className={atrasada ? 'atrasada' : 'ok'}>{atrasada ? `Extensión ${ext} · hay ${publicada}` : `Extensión ${ext} ✓`}</a>
+        ? (atrasada
+          ? <span className="atrasada" title="Se instala sola en segundo plano y se activa cuando no estés atendiendo. No tienes que hacer nada.">Extensión {ext} · llega la {publicada}</span>
+          : <span className="ok">Extensión {ext} ✓</span>)
         : <a href="ext/" target="_blank" rel="noreferrer" className="atrasada">Instalar extensión</a>}
     </div>
   );

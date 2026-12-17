@@ -24,7 +24,7 @@ Detalle en [docs/arquitectura.md](docs/arquitectura.md). Puesta en marcha paso a
 
 Se instala y se actualiza como Claro Go, desde **https://santotomasgo.github.io/AdmisionGo/ext/**:
 
-1. Descarga el instalador y ábrelo con doble clic. No necesita administrador ni claves. Deja la extensión en `Documentos\Santo Tomás\Extension Admision`, crea el acceso **Actualizar Admision ST** en el escritorio y programa una tarea de Windows que cada 2 horas baja la versión nueva.
+1. Descarga el instalador y ábrelo con doble clic. No necesita administrador ni claves. Deja la extensión en `Documentos\Santo Tomás\Extension Admision`, crea el acceso **Actualizar Admision ST** en el escritorio y programa una tarea de Windows que cada 30 minutos baja la versión nueva en segundo plano; la extensión la activa cuando el ejecutivo no está atendiendo.
 2. Solo la primera vez: en `edge://extensions`, con **Modo de desarrollador**, presiona **Cargar desempaquetada** y pega la ruta (el instalador ya la dejó copiada).
 
 Después no hay que hacer nada: la extensión detecta la versión nueva en su carpeta y se activa sola. Si en internet hay una más nueva, la ventanita muestra **Actualizar ahora**. La versión se ve siempre en la ventanita y en la barra de la plataforma.

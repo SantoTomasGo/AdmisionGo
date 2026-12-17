@@ -33,7 +33,6 @@ export default function Catalogo() {
     sel.titulo && `Título: ${sel.titulo}`, duracionTexto(sel) && `Duración: ${duracionTexto(sel)}`,
     sel.modalidades?.length && `Modalidad: ${sel.modalidades.join(', ')}`,
     ...valores.filter((v) => v.estado !== 'desactualizado').slice(0, 1).flatMap((v) => [v.matricula != null && `Matrícula ${v.anio}: ${pesos(v.matricula)}`, v.arancel_anual != null && `Arancel anual ${v.anio}: ${pesos(v.arancel_anual)}`, v.cuotas && v.arancel_anual != null && `${v.cuotas} cuotas de ${pesos(Math.round(v.arancel_anual / v.cuotas))} aprox.`]),
-    sel.ficha_url && `Más información: ${sel.ficha_url}`,
   ].filter(Boolean).join('\n');
 
   return (
