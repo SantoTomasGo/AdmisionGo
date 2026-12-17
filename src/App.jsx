@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { HashRouter, MemoryRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom';
 import { supabase, configurado } from './lib/supabase.js';
 import { catalogo, perfil as perfilApi, plantillas as plApi } from './lib/datos.js';
-import { AppCtx, LOGO_ST } from './components/comunes.jsx';
+import { AppCtx } from './components/comunes.jsx';
 import Icono from './components/Icono.jsx';
 import Version from './components/Version.jsx';
 import Login from './pages/Login.jsx';
@@ -73,7 +73,7 @@ function Plataforma() {
     <AppCtx.Provider value={ctx}>
       <header className="barra no-print">
         <div className="barra-in">
-          <NavLink to="/" className="marca"><img src={LOGO_ST} alt="Santo Tomás" onError={(e) => { e.currentTarget.style.display = 'none'; }} /><span>Admisión</span></NavLink>
+          <NavLink to="/" className="marca"><span className="marca-icon">AG</span><span className="marca-nombre">AdmisiónGo!</span></NavLink>
           <nav>{MENU.map(([to, ic, t]) => <NavLink key={to} to={to} end={to === '/'}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
           <Version />
           <NavLink to="/mi-cuenta" className="cuenta" title="Mi cuenta"><Icono n="usuario" t={18} /><span>{perfil.nombre?.split(' ')[0] || 'Mi cuenta'}</span></NavLink>
