@@ -54,7 +54,7 @@ const ESCENAS = [
 
 export function escenaCarrera(c) {
   const t = `${c.nombre ?? ''} ${c.titulo ?? ''}`;
-  const base = ESCENAS.find(([re]) => re.test(t))?.[1] ?? 'estudiante adulto concentrado estudiando en un entorno moderno y luminoso';
+  const base = ESCENAS.find(([re]) => re.test(t))?.[1] ?? 'adulto que trabaja, concentrado estudiando en un entorno moderno y luminoso';
   return base;
 }
 
@@ -105,7 +105,7 @@ export function promptImagen(c) {
     `- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).`,
     ``,
     `ESTILO`,
-    `- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).`,
+    `- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.`,
     `- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.`,
     `- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.`,
     `- Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.`,

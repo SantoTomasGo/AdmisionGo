@@ -168,7 +168,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -209,7 +209,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -250,7 +250,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -291,7 +291,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -332,7 +332,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -373,7 +373,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -414,7 +414,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -455,7 +455,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -496,7 +496,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -537,7 +537,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -578,7 +578,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -619,7 +619,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -660,7 +660,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -701,7 +701,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -742,7 +742,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -783,7 +783,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -824,7 +824,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -865,7 +865,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -906,7 +906,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -947,7 +947,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -988,7 +988,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1029,7 +1029,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1070,7 +1070,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1111,7 +1111,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1152,7 +1152,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1193,7 +1193,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1234,7 +1234,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1275,7 +1275,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1316,7 +1316,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1357,7 +1357,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1398,7 +1398,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1439,7 +1439,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1480,7 +1480,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1521,7 +1521,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1562,7 +1562,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1603,7 +1603,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1644,7 +1644,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1685,7 +1685,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1726,7 +1726,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1768,7 +1768,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1809,7 +1809,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1851,7 +1851,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1893,7 +1893,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1935,7 +1935,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -1977,7 +1977,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2019,7 +2019,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2061,7 +2061,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2103,7 +2103,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2145,7 +2145,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2187,7 +2187,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2229,7 +2229,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2270,7 +2270,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2312,7 +2312,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2354,7 +2354,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2395,7 +2395,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2437,7 +2437,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2478,7 +2478,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2518,7 +2518,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2560,7 +2560,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2602,7 +2602,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2644,7 +2644,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2686,7 +2686,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2728,7 +2728,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2770,7 +2770,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2812,7 +2812,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2852,7 +2852,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2894,7 +2894,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2936,7 +2936,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -2978,7 +2978,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3020,7 +3020,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3062,7 +3062,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3104,7 +3104,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3146,7 +3146,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3188,7 +3188,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3230,7 +3230,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3272,7 +3272,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3314,7 +3314,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3356,7 +3356,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3398,7 +3398,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3440,7 +3440,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3482,7 +3482,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3524,7 +3524,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3566,7 +3566,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3608,7 +3608,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3650,7 +3650,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3691,7 +3691,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3733,7 +3733,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3775,7 +3775,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3817,7 +3817,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3859,7 +3859,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3901,7 +3901,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3943,7 +3943,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -3985,7 +3985,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4027,7 +4027,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4069,7 +4069,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4111,7 +4111,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4153,7 +4153,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4195,7 +4195,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4237,7 +4237,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4279,7 +4279,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4321,7 +4321,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4363,7 +4363,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4405,7 +4405,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4447,7 +4447,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4489,7 +4489,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4531,7 +4531,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4573,7 +4573,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4615,7 +4615,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4657,7 +4657,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4699,7 +4699,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4741,7 +4741,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4783,7 +4783,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4825,7 +4825,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4867,7 +4867,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4909,7 +4909,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4951,7 +4951,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -4993,7 +4993,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5035,7 +5035,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5077,7 +5077,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5119,7 +5119,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5161,7 +5161,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5203,7 +5203,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5245,7 +5245,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5287,7 +5287,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5329,7 +5329,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5371,7 +5371,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5413,7 +5413,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5455,7 +5455,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5497,7 +5497,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5539,7 +5539,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5581,7 +5581,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5623,7 +5623,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5665,7 +5665,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5707,13 +5707,13 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
 - No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA: estudiante adulto concentrado estudiando en un entorno moderno y luminoso.
+ESCENA FOTOGRÁFICA: adulto que trabaja, concentrado estudiando en un entorno moderno y luminoso.
 
 FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
 - La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
@@ -5749,7 +5749,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5791,7 +5791,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5833,7 +5833,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5875,7 +5875,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5917,7 +5917,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -5959,7 +5959,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -6001,7 +6001,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -6043,7 +6043,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -6085,7 +6085,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
@@ -6127,7 +6127,7 @@ REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
 - Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
-- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
+- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.
 - Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
 - Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
