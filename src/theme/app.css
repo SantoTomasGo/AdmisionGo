@@ -387,3 +387,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .envio-wsp { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: #eef5f4; color: #00362F; font-size: 14px; }
 .envio-wsp.ok { background: #e3f4ef; border-left: 4px solid #008272; }
 .envio-wsp.error { background: #fdece8; border-left: 4px solid #F26549; color: #7a2412; }
+/* Adjuntos elegidos para este envío */
+.adjuntos { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; padding: 10px 12px; border: 1px solid #DCE6DD; border-radius: 8px; background: #F7FAF9; }
+.adjuntos .check { display: flex; flex-direction: row; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; }
+.adjuntos .check input { width: auto; }

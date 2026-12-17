@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi } from '../lib/datos.js';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { TIPOS, generar, llevaFicha } from '../lib/mensajes.js';
+import { TIPOS, generar } from '../lib/mensajes.js';
 import { componerFicha, blobABase64, ESTILOS_FICHA } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
@@ -59,16 +59,22 @@ export default function Atender() {
   // Ficha de la carrera (imagen base + logo + valores con descuento), compuesta en el momento.
   // Con trato femenino se usa la foto con una mujer, si la carrera la tiene.
   const generoFicha = cli.nombre.trim() ? (generoPostulante(cli) ?? 'n') : 'n';
+  // Adjuntos elegidos por el ejecutivo, solo para este envío. Ficha marcada por defecto únicamente en
+  // una propuesta inicial (postulante nuevo o recién contactado); malla marcada por defecto.
+  const [conFicha, setConFicha] = useState(false);
+  const [conMalla, setConMalla] = useState(true);
+  const inicial = !post || ['nuevo', 'contactado', '', undefined, null].includes(post.estado);
+  useEffect(() => { setConFicha(tipo === 'propuesta' && inicial); setConMalla(true); }, [tipo, canal, carreraId, post?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     let vivo = true;
     const car = carreras.find((c) => c.id === carreraId);
-    if (!llevaFicha(car, tipo)) { setFicha(null); return undefined; }
+    if (!car || !conFicha) { setFicha(null); return undefined; }
     const v = elegirValor(valores, {});
     componerFicha({ carrera: car, valor: tipo === 'propuesta' ? v : null, condiciones: cond, estilo, genero: generoFicha })
       .then((blob) => { if (vivo) setFicha((prev) => { if (prev) URL.revokeObjectURL(prev.url); return { blob, url: URL.createObjectURL(blob) }; }); })
       .catch(() => { if (vivo) setFicha(null); });
     return () => { vivo = false; };
-  }, [carreras, carreraId, tipo, cond, valores, estilo, generoFicha]);
+  }, [carreras, carreraId, tipo, cond, valores, estilo, generoFicha, conFicha]);
   // Malla curricular oficial (PDF): se adjunta siempre que la carrera la tenga.
   const [malla, setMalla] = useState(null);
   useEffect(() => { let vivo = true; setMalla(null); const car = carreras.find((c) => c.id === carreraId); if (car) cargarMalla(car).then((m) => { if (vivo) setMalla(m); }); return () => { vivo = false; }; }, [carreras, carreraId]);
@@ -129,13 +135,13 @@ export default function Atender() {
 
   async function enviarWsp() {
     if (celular) {
-      const archivos = [ficha && new File([ficha.blob], `${carrera.nombre}.png`, { type: 'image/png' }), malla && new File([malla.blob], malla.nombre, { type: 'application/pdf' })];
+      const archivos = [conFicha && ficha && new File([ficha.blob], `${carrera.nombre}.png`, { type: 'image/png' }), conMalla && malla && new File([malla.blob], malla.nombre, { type: 'application/pdf' })];
       avisar((await compartirEnCelular(texto, archivos)).motivo);
       await registrar('whatsapp');
       return;
     }
-    const imagen = ficha ? { datos: await blobABase64(ficha.blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` } : null;
-    const documento = malla ? { datos: await blobABase64(malla.blob), tipo: 'application/pdf', nombre: malla.nombre } : null;
+    const imagen = conFicha && ficha ? { datos: await blobABase64(ficha.blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` } : null;
+    const documento = conMalla && malla ? { datos: await blobABase64(malla.blob), tipo: 'application/pdf', nombre: malla.nombre } : null;
     setEnvio({ ok: null, motivo: 'Abriendo el chat en tu WhatsApp…' });
     const r = await enviarWhatsApp(cli.telefono, texto, imagen, documento);
     setEnvio(r);
@@ -152,7 +158,7 @@ export default function Atender() {
   const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
-    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: ficha ? await aJpeg(ficha.blob) : null, adjuntos: malla ? [malla] : [] });
+    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: conFicha && ficha ? await aJpeg(ficha.blob) : null, adjuntos: conMalla && malla ? [malla] : [] });
     const r = await abrirEnOutlook(eml, nombreEml(asunto));
     avisar(r.motivo);
     await registrar('outlook');
@@ -265,7 +271,7 @@ export default function Atender() {
               ? <div className="wsp-fondo">{ficha && <div className="estilos-ficha"><span>Estilo de la ficha:</span>{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" className={`chip ${estilo === id ? 'on' : ''}`} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t}</button>)}</div>}{ficha && <img className="ficha-img" src={ficha.url} alt={`Ficha de ${carrera?.nombre ?? 'la carrera'}`} />}<div className="burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} /></div>
               : <div className="correo-vista">{ficha && <div className="estilos-ficha"><span>Estilo de la ficha:</span>{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" className={`chip ${estilo === id ? 'on' : ''}`} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t}</button>)}</div>}
                   <div className="para"><span>Para</span><b>{cli.email?.trim() || 'Sin correo: agrégalo en el paso 1 o escríbelo en Outlook'}</b></div>
-                  <iframe title="Vista previa del correo" className="correo-marco" srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, ficha: ficha?.url })} onLoad={(e) => { const d = e.target.contentDocument; if (d) e.target.style.height = `${d.documentElement.scrollHeight + 4}px`; }} /></div>}
+                  <iframe title="Vista previa del correo" className="correo-marco" srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, ficha: conFicha ? ficha?.url : null, malla: conMalla && Boolean(malla) })} onLoad={(e) => { const d = e.target.contentDocument; if (d) e.target.style.height = `${d.documentElement.scrollHeight + 4}px`; }} /></div>}
           <div className="acciones">
             {canal === 'whatsapp' ? <>
               <button className="btn wsp grande" disabled={(!celular && !telefonoWhatsApp(cli.telefono)) || Boolean(bloqueo)} onClick={enviarWsp} title={celular || telefonoWhatsApp(cli.telefono) ? '' : 'Agrega el teléfono en el paso 1'}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : 'Enviar por WhatsApp'}</button>
@@ -278,7 +284,12 @@ export default function Atender() {
             {tipo === 'propuesta' && carrera && <button className="btn" onClick={pdf}><Icono n="documento" t={16} /> Propuesta en PDF</button>}
             {editado === null ? <button className="btn" onClick={() => setEditado(texto)}><Icono n="editar" t={16} /> Editar texto</button> : <button className="btn" onClick={() => setEditado(null)}>Volver al texto original</button>}
           </div>
-          {carrera && <p className={`adjunto ${malla ? 'ok' : ''}`}><Icono n="documento" t={15} /> {malla ? `Se adjunta la malla curricular oficial (${malla.nombre})` : 'Esta carrera aún no tiene la malla oficial copiada: se envía sin adjunto.'}</p>}
+          {carrera && (
+            <div className="adjuntos">
+              <label className="check"><input type="checkbox" checked={conFicha} onChange={(e) => setConFicha(e.target.checked)} /> Incluir ficha gráfica</label>
+              <label className="check"><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => setConMalla(e.target.checked)} /> Adjuntar malla PDF{malla ? ` (${malla.nombre})` : ' · esta carrera aún no tiene la malla oficial copiada'}</label>
+            </div>
+          )}
           {bloqueo && <p className="nota-p">{bloqueo}</p>}
           {canal === 'whatsapp' && !telefonoWhatsApp(cli.telefono) && <p className="nota-p">Para enviar por WhatsApp agrega el teléfono en el paso 1.</p>}
           {envio && canal === 'whatsapp' && <p className={`envio-wsp ${envio.ok === false ? 'error' : envio.ok ? 'ok' : ''}`}>{envio.ok === false ? 'WhatsApp: ' : ''}{envio.motivo}</p>}
