@@ -3,7 +3,8 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { catalogo, postulantes, propuestas, interacciones } from '../lib/datos.js';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { TIPOS, generar, rutaImagen } from '../lib/mensajes.js';
+import { TIPOS, generar, llevaFicha } from '../lib/mensajes.js';
+import { componerFicha, blobABase64 } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { copiarHtml, copiarTexto } from '../lib/portapapeles.js';
@@ -35,6 +36,7 @@ export default function Atender() {
   const [extra, setExtra] = useState({});
   const [editado, setEditado] = useState(null);
   const [listo, setListo] = useState(null); // { post } tras enviar
+  const [ficha, setFicha] = useState(null); // { blob, url } imagen de la carrera para WhatsApp
 
   useEffect(() => {
     postulantes.lista().then((l) => {
@@ -46,6 +48,18 @@ export default function Atender() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (carreraId) catalogo.valores(carreraId).then(setValores); else setValores([]); }, [carreraId]);
   useEffect(() => { setEditado(null); setListo(null); }, [carreraId, canal, tipo, cond, frase, cli, extra]);
+
+  // Ficha de la carrera (imagen base + logo + valores con descuento), compuesta en el momento.
+  useEffect(() => {
+    let vivo = true;
+    const car = carreras.find((c) => c.id === carreraId);
+    if (canal !== 'whatsapp' || !llevaFicha(car, tipo)) { setFicha(null); return undefined; }
+    const v = elegirValor(valores, {});
+    componerFicha({ carrera: car, valor: tipo === 'propuesta' ? v : null, condiciones: cond })
+      .then((blob) => { if (vivo) setFicha((prev) => { if (prev) URL.revokeObjectURL(prev.url); return { blob, url: URL.createObjectURL(blob) }; }); })
+      .catch(() => { if (vivo) setFicha(null); });
+    return () => { vivo = false; };
+  }, [carreras, carreraId, canal, tipo, cond, valores]);
 
   function elegirPost(p) {
     setPost(p);
@@ -99,7 +113,8 @@ export default function Atender() {
   }
 
   async function enviarWsp() {
-    const r = await enviarWhatsApp(cli.telefono, texto, rutaImagen(carrera, tipo));
+    const imagen = ficha ? { datos: await blobABase64(ficha.blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` } : null;
+    const r = await enviarWhatsApp(cli.telefono, texto, imagen);
     avisar(r.motivo);
     await registrar('whatsapp');
   }
@@ -206,12 +221,13 @@ export default function Atender() {
           {editado !== null
             ? <textarea className="editor" value={editado} onChange={(e) => setEditado(e.target.value)} />
             : canal === 'whatsapp'
-              ? <div className="wsp-fondo"><div className="burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} /></div>
+              ? <div className="wsp-fondo">{ficha && <img className="ficha-img" src={ficha.url} alt={`Ficha de ${carrera?.nombre ?? 'la carrera'}`} />}<div className="burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} /></div>
               : <div className="correo" dangerouslySetInnerHTML={{ __html: gen.html }} />}
           <div className="acciones">
             {canal === 'whatsapp' ? <>
               <button className="btn wsp grande" disabled={!telefonoWhatsApp(cli.telefono) || Boolean(bloqueo)} onClick={enviarWsp} title={telefonoWhatsApp(cli.telefono) ? '' : 'Agrega el teléfono en el paso 1'}><Icono n="whatsapp" /> Enviar por WhatsApp</button>
               <button className="btn" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="copiar" t={16} /> Copiar mensaje</button>
+              {ficha && <a className="btn" href={ficha.url} download={`${carrera.nombre}.png`}><Icono n="documento" t={16} /> Descargar ficha</a>}
             </> : <>
               <button className="btn pri grande" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="correo" /> Copiar correo para Outlook</button>
             </>}

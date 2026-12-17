@@ -22,19 +22,17 @@ Detalle en [docs/arquitectura.md](docs/arquitectura.md). Puesta en marcha paso a
 
 ## Extensión para Edge y Chrome
 
-**Descargar (siempre la última versión):** https://github.com/SantoTomasGo/AdmisionGo/releases/latest/download/extension.zip
+Se instala y se actualiza como Claro Go, desde **https://santotomasgo.github.io/AdmisionGo/ext/**:
 
-1. Descarga el ZIP y descomprímelo en una carpeta fija (por ejemplo `Documentos/admision-st`). `manifest.json` debe quedar en la raíz de esa carpeta.
-2. Abre `edge://extensions` (o `chrome://extensions`).
-3. Activa **Modo de desarrollador** (Edge: interruptor abajo a la izquierda).
-4. Clic en **Cargar desempaquetada** y elige la carpeta.
+1. Descarga el instalador y ábrelo con doble clic. No necesita administrador ni claves. Deja la extensión en `Documentos\AdmisionST\extension`, crea el acceso **Actualizar Admision ST** en el escritorio y programa una tarea de Windows que cada 2 horas baja la versión nueva.
+2. Solo la primera vez: en `edge://extensions`, con **Modo de desarrollador**, presiona **Cargar desempaquetada** y pega la ruta (el instalador ya la dejó copiada).
 
-No requiere configuración. Qué hace:
-- **Crear propuesta con datos pegados:** pega lo copiado del CRM, correo o WhatsApp; detecta nombre, RUT, teléfono y correo y abre la Propuesta rápida ya llenada.
-- **WhatsApp Web sin pestañas nuevas:** el botón *Enviar a WhatsApp Web* busca el número en el buscador de tu pestaña de WhatsApp Web ya abierta, abre el chat sin recargar y deja el mensaje escrito. Tú revisas y presionas Enter.
-- Clic derecho sobre texto seleccionado: *Crear propuesta con lo seleccionado* o *Buscar programa*.
+Después no hay que hacer nada: la extensión detecta la versión nueva en su carpeta y se activa sola. Si en internet hay una más nueva, la ventanita muestra **Actualizar ahora**. La versión se ve siempre en la ventanita y en la barra de la plataforma.
 
-**Actualizar:** descarga de nuevo el mismo enlace, reemplaza los archivos de la carpeta y presiona *Recargar* en la extensión.
+Qué hace:
+- Busca postulantes y carreras, muestra los últimos movimientos y a quién contactar hoy, y registra llamadas y notas.
+- **WhatsApp Web sin pestañas nuevas:** abre el chat en tu pestaña de WhatsApp Web, pega la **ficha de la carrera** (imagen con logo oficial y valores vigentes, compuesta al momento) y escribe el mensaje como comentario. Tú revisas y presionas Enter.
+- Copia correos listos para Outlook.
 
 ## Reglas de datos
 

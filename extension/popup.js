@@ -4,7 +4,8 @@
 import { abrirPlataforma } from './lib/plataforma.js';
 import { portapapeles } from './lib/conectores.js';
 import { normalizarRut, validarRut } from './lib/rut.js';
-import { TIPOS, generar, rutaImagen } from './lib/mensajes.js';
+import { TIPOS, generar, llevaFicha } from './lib/mensajes.js';
+import { componerFicha, blobABase64 } from './lib/ficha.js';
 import { PLATAFORMA } from './lib/plataforma.js';
 import { calcular } from './lib/propuesta.js';
 import { elegirValor, duracionTexto } from './lib/plantillas.js';
@@ -216,8 +217,13 @@ function verPostulante(id) {
               await registrarEnvio('whatsapp', gen);
               await copiarTexto(gen.texto);
               aviso('Abriendo el chat en WhatsApp Web…');
-              const img = rutaImagen(carrera, est.tipo);
-              chrome.runtime.sendMessage({ tipo: 'st-whatsapp', telefono: p.telefono, texto: gen.texto, imagen: img ? PLATAFORMA + img : null }, (r) => aviso(r?.motivo ?? 'Mensaje copiado'));
+              let imagen = null;
+              if (llevaFicha(carrera, est.tipo)) {
+                aviso('Preparando la ficha de la carrera…');
+                const blob = await componerFicha({ carrera, valor: est.tipo === 'propuesta' ? elegirValor(valores, {}) : null, condiciones: est.cond, base: PLATAFORMA }).catch(() => null);
+                if (blob) imagen = { datos: await blobABase64(blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` };
+              }
+              chrome.runtime.sendMessage({ tipo: 'st-whatsapp', telefono: p.telefono, texto: gen.texto, imagen }, (r) => aviso(r?.motivo ?? 'Mensaje copiado'));
             } }, 'Enviar por WhatsApp'),
             h('button', { disabled: falta.length > 0, onclick: async () => { if (await copiarTexto(gen.texto)) { await registrarEnvio('whatsapp', gen); aviso('Mensaje copiado'); verPostulante(p.id); } } }, 'Copiar mensaje'),
           ]

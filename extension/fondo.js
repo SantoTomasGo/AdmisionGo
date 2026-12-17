@@ -26,7 +26,8 @@ chrome.runtime.onMessage.addListener((m, _s, responder) => {
 
 // Descarga la imagen de la carrera (publicada en la plataforma). Si no existe, se sigue solo con texto.
 async function traerImagen(url) {
-  if (!url || !url.startsWith(PLATAFORMA)) return null;
+  if (url?.datos) return url; // ficha ya compuesta (base64)
+  if (typeof url !== 'string' || !url.startsWith(PLATAFORMA)) return null;
   try {
     const r = await fetch(url, { cache: 'no-cache' });
     const tipo = r.headers.get('content-type') ?? '';

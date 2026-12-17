@@ -6,7 +6,8 @@ import { telefonoWhatsApp } from './formato.js';
 
 export const hayExtension = () => Boolean(document.documentElement.dataset.admisionExt);
 
-export async function enviarWhatsApp(telefono, texto, rutaImagen = null) {
+// imagen: { datos (base64), tipo, nombre } de la ficha de la carrera, o null para enviar solo texto.
+export async function enviarWhatsApp(telefono, texto, imagen = null) {
   const numero = telefonoWhatsApp(telefono);
   await copiarTexto(texto); // respaldo: si algo falla, basta Ctrl+V
   if (!numero) return { ok: false, motivo: 'Mensaje copiado. Falta un teléfono válido para abrir el chat.' };
@@ -23,7 +24,6 @@ export async function enviarWhatsApp(telefono, texto, rutaImagen = null) {
       ok(e.data.ok ? { ok: true, motivo: e.data.motivo ?? 'Chat abierto con el mensaje listo: revisa y presiona Enter.' } : { ok: false, motivo: `${e.data.motivo ?? 'No se pudo abrir el chat'}. El mensaje está copiado.` });
     }
     addEventListener('message', fn);
-    const imagen = rutaImagen ? new URL(rutaImagen, document.baseURI).href : null;
     window.postMessage({ fuente: 'admision-st', tipo: 'whatsapp', id, telefono: numero, texto, imagen }, '*');
   });
 }
