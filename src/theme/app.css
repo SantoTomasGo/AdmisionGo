@@ -397,6 +397,23 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 @media (min-width: 1450px) { .boton-cache span { display: inline; } }
 @media (max-width: 1180px) { .barra-in { gap: 12px; padding: 0 16px; } .barra nav a span { display: none; } .barra nav a { padding: 10px 9px; } .versiones { display: none; } }
 @media (max-width: 760px) { .barra-in { height: 68px; gap: 8px; padding: 0 10px; } .marca img { width: 145px; height: 34px; } .barra nav { justify-content: flex-start; } .barra nav a { padding: 9px 10px; } .barra .cuenta span:not(.avatar-cuenta) { display: none; } .barra-acciones { padding-left: 0; border-left: 0; } }
+
+/* Cabecera profesional: zonas estables, sin solapamientos ni desplazamiento horizontal. */
+.barra { height: 88px; }
+.barra-in { height: 84px; max-width: 1480px; display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; gap: 24px; padding: 0 32px; }
+.marca { width: 186px; height: 52px; padding: 6px 12px; border-radius: 12px; background: #fff; }
+.marca img { width: 162px; height: 38px; object-fit: contain; }
+.barra nav { justify-content: center; width: 100%; }
+.barra-acciones { min-width: 310px; padding-left: 18px; gap: 10px; }
+.barra-acciones .versiones { min-width: 94px; }
+.boton-cache { width: auto; min-width: 42px; padding: 0 11px; }
+.barra .cuenta { min-width: 118px; }
+@media (max-width: 1240px) {
+  .barra-in { grid-template-columns: 178px minmax(0, 1fr) auto; gap: 12px; padding: 0 18px; }
+  .marca { width: 174px; }
+  .barra-acciones { min-width: 52px; padding-left: 10px; }
+  .barra-acciones .versiones { display: none; }
+}
 /* Resultado real del envío a WhatsApp (lo que respondió la extensión) */
 .envio-wsp { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: #eef5f4; color: #00362F; font-size: 14px; }
 .envio-wsp.ok { background: #e3f4ef; border-left: 4px solid #008272; }
