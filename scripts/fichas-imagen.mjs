@@ -32,7 +32,7 @@ const fichas = ordenarParaPrompts(carreras).map((c, i) => {
     n: i + 1, id: c.id, archivo: `${String(i + 1).padStart(2, '0')} ${d.nombre} - ${c.institucion}${d.online ? ' Online' : ''}${d.continuidad ? ' Continuidad' : ''}.png`,
     nombre: d.nombre, institucion: d.institucion, etiqueta: d.etiqueta, titulo: d.titulo ?? d.nombre, datos, valores,
     titulo_valores: v ? `VALORES ${v.anio} · SIN DESCUENTO` : null,
-    nota: v ? `*Valor aproximado. Valores ${v.anio} referenciales de la Sede Online, sujetos a confirmación. Pregúntame por los descuentos y beneficios vigentes para tu caso.` : null,
+    nota: v ? `*Valor aproximado. Valores ${v.anio} sin descuento, referenciales de la Sede Online, sujetos a confirmación. Pregúntame por los descuentos y beneficios vigentes para tu caso.` : null,
   };
 });
 writeFileSync(process.argv[2] ?? 'fichas-imagen.json', JSON.stringify(fichas, null, 1));
