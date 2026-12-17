@@ -138,6 +138,8 @@ a.btn { text-decoration: none; }
 body { background: #f2f5f3; }
 .barra { position: sticky; top: 0; z-index: 30; background: linear-gradient(100deg, var(--marca-primario) 0%, var(--marca-primario-oscuro) 100%); border-bottom: 4px solid var(--marca-calido); box-shadow: 0 2px 14px rgba(0, 54, 47, .25); }
 .barra-in { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; gap: 20px; padding: 0 24px; height: 70px; }
+.boton-cache { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 8px 10px; background: transparent; color: #fff; font: inherit; cursor: pointer; white-space: nowrap; }
+.boton-cache:hover { background: rgba(255,255,255,.14); }
 .barra a { color: #fff; text-decoration: none; }
 .marca { display: flex; align-items: center; gap: 9px; font-family: var(--fuente-titulos); font-size: 21px; letter-spacing: .02em; flex: none; }
 .marca-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px 10px 10px 3px; background: linear-gradient(135deg, var(--marca-calido), #FF9B63); color: #fff; font-family: var(--fuente-condensada); font-size: 13px; font-weight: 700; letter-spacing: -.04em; box-shadow: 0 4px 10px rgba(255, 107, 74, .3); }
@@ -387,6 +389,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
   .acciones .btn.grande { width: 100%; justify-content: center; }
 }
 @media (max-width: 760px) { .versiones a { display: none; } }
+@media (max-width: 1100px) { .boton-cache span { display: none; } .boton-cache { padding: 8px; } }
 @media (max-width: 520px) { .barra-in { gap: 6px; padding: 0 10px; } .barra nav a { padding: 9px 9px; } .barra .cuenta span { display: none; } }
 /* Resultado real del envío a WhatsApp (lo que respondió la extensión) */
 .envio-wsp { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: #eef5f4; color: #00362F; font-size: 14px; }

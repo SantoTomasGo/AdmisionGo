@@ -50,6 +50,24 @@ function Plataforma() {
   const avisar = useCallback((m) => { setToast(m); setTimeout(() => setToast(null), 3200); }, []);
   const recargarCatalogo = useCallback(() => catalogo.carreras().then(setCarreras).catch((e) => avisar(e.message)), [avisar]);
   const recargarPlantillas = useCallback(() => plApi.lista().then(setPlantillas).catch(() => {}), []);
+  const limpiarCacheAplicacion = useCallback(async () => {
+    // Solo elimina cachés técnicas del navegador. No toca localStorage,
+    // IndexedDB ni ningún dato de Supabase (historial, postulantes, perfiles
+    // o usuarios), que deben conservarse siempre.
+    try {
+      if ('caches' in window) {
+        const nombres = await window.caches.keys();
+        await Promise.all(nombres.map((n) => window.caches.delete(n)));
+      }
+      if (navigator.serviceWorker) {
+        const registros = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registros.map((r) => r.unregister()));
+      }
+      window.location.reload();
+    } catch {
+      window.location.reload();
+    }
+  }, []);
 
   useEffect(() => {
     perfilApi.mio().then(setPerfil).catch((e) => avisar(e.message));
@@ -76,6 +94,9 @@ function Plataforma() {
           <NavLink to="/" className="marca"><span className="marca-icon">AG</span><span className="marca-nombre">AdmisiónGo!</span></NavLink>
           <nav>{MENU.map(([to, ic, t]) => <NavLink key={to} to={to} end={to === '/'}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
           <Version />
+          <button className="boton-cache" type="button" onClick={limpiarCacheAplicacion} title="Actualiza solo los archivos de la aplicación; conserva todos los datos">
+            <Icono n="actualizar" t={16} /> <span>Actualizar aplicación</span>
+          </button>
           <NavLink to="/mi-cuenta" className="cuenta" title="Mi cuenta"><Icono n="usuario" t={18} /><span>{perfil.nombre?.split(' ')[0] || 'Mi cuenta'}</span></NavLink>
         </div>
       </header>

@@ -22,6 +22,7 @@ const P = {
   calendario: 'M3 6h18v15H3zM3 10h18M8 3v5M16 3v5',
   tendencia: 'M3 17l6-6 4 4 8-8M15 7h6v6',
   guardar: 'M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM17 21v-8H7v8M7 3v5h8',
+  actualizar: 'M20 11a8 8 0 0 0-14.7-4L3 10M3 5v5h5M4 13a8 8 0 0 0 14.7 4L21 14M21 19v-5h-5',
 };
 export default function Icono({ n, t = 20 }) {
   return (
