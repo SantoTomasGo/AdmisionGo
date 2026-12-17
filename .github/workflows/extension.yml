@@ -22,4 +22,4 @@ jobs:
         env:
           GH_TOKEN: '${{ github.token }}'
           ETIQUETA: "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('ext-v{0}', inputs.version) }}"
-        run: gh release create "$ETIQUETA" dist-ext/extension.zip --target "$GITHUB_SHA" --title "Extensión $ETIQUETA" --notes "Instalación con actualización automática: https://santotomasgo.github.io/AdmisionGo/ext/ (descarga el instalador y ábrelo). Este .zip es solo para instalar a mano."
+        run: gh release create "$ETIQUETA" dist-ext/extension.zip --target "$GITHUB_SHA" --title "Extensión $ETIQUETA" --notes "Instalación con actualización automática en https://santotomasgo.github.io/AdmisionGo/ext/ (descarga el instalador y ábrelo). Este .zip es solo para instalar a mano."
