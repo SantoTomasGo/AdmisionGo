@@ -51,25 +51,26 @@ rem Marca para la extension: esta carpeta la mantiene al dia el actualizador de 
 >"%DEST%\actualizador.json" echo {"gestionada":true}
 
 rem Actualizador local: baja siempre el instalador mas nuevo y lo ejecuta (pasa "/silencioso" si viene de la tarea)
+rem La redireccion va AL PRINCIPIO (>>"%ACT%" echo ...): al final, "1>>" o "2>>" se leen como redireccion y se pierde el texto.
 set "ACT=%BASE%\actualizar-admision.bat"
-echo @echo off> "%ACT%"
-echo title Admision Santo Tomas>> "%ACT%"
-echo del /q "%%TEMP%%\instalar-admision.bat" 2^>nul>> "%ACT%"
-echo curl.exe -fsSL --ssl-no-revoke "%WEB%/instalar-admision.bat?v=%%RANDOM%%%%RANDOM%%" -o "%%TEMP%%\instalar-admision.bat">> "%ACT%"
-echo if errorlevel 1 powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing -Uri '%WEB%/instalar-admision.bat' -OutFile '%%TEMP%%\instalar-admision.bat'" ^>nul 2^>^&1>> "%ACT%"
-echo if not exist "%%TEMP%%\instalar-admision.bat" goto sinred>> "%ACT%"
-echo call "%%TEMP%%\instalar-admision.bat" %%* ^& exit /b>> "%ACT%"
-echo :sinred>> "%ACT%"
-echo if /i "%%~1"=="/silencioso" exit /b 1>> "%ACT%"
-echo echo.>> "%ACT%"
-echo echo   No se pudo descargar desde santotomasgo.github.io. Vuelve a intentarlo en unos minutos.>> "%ACT%"
-echo timeout /t 8 ^>nul>> "%ACT%"
+>"%ACT%" echo @echo off
+>>"%ACT%" echo title Admision Santo Tomas
+>>"%ACT%" echo del /q "%%TEMP%%\instalar-admision.bat" 2^>nul
+>>"%ACT%" echo curl.exe -fsSL --ssl-no-revoke "%WEB%/instalar-admision.bat?v=%%RANDOM%%%%RANDOM%%" -o "%%TEMP%%\instalar-admision.bat"
+>>"%ACT%" echo if errorlevel 1 powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing -Uri '%WEB%/instalar-admision.bat' -OutFile '%%TEMP%%\instalar-admision.bat'" ^>nul 2^>^&1
+>>"%ACT%" echo if not exist "%%TEMP%%\instalar-admision.bat" goto sinred
+>>"%ACT%" echo call "%%TEMP%%\instalar-admision.bat" %%* ^& exit /b
+>>"%ACT%" echo :sinred
+>>"%ACT%" echo if /i "%%~1"=="/silencioso" exit /b 1
+>>"%ACT%" echo echo.
+>>"%ACT%" echo echo   No se pudo descargar desde santotomasgo.github.io. Vuelve a intentarlo en unos minutos.
+>>"%ACT%" echo timeout /t 8 ^>nul
 
 if defined SIL goto fin
 
 rem Lanzador silencioso para la tarea programada (sin abrir ninguna ventana)
 set "VBS=%BASE%\admision-silencioso.vbs"
-echo CreateObject("WScript.Shell").Run """%ACT%"" /silencioso", 0, False> "%VBS%"
+>"%VBS%" echo WScript.Quit CreateObject("WScript.Shell").Run("""%ACT%"" /silencioso", 0, True)
 schtasks /create /tn "%TAREA%" /tr "wscript.exe \"%VBS%\"" /sc minute /mo 30 /f >nul 2>&1
 
 rem Enlace admisionst:// solo para este usuario: la extension lo usa para actualizarse con un clic
