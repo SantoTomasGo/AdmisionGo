@@ -101,6 +101,10 @@ function cerrarPanel(caja) {
   escribir(caja, '');
   caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
 }
+function confirmarResultado(caja) {
+  caja.focus();
+  for (const tipo of ['keydown', 'keypress', 'keyup']) caja.dispatchEvent(new KeyboardEvent(tipo, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+}
 
 // Método de Claro Go (probado en producción): se presiona +, el buscador es el cuadro que APARECE
 // después del clic (se compara antes/después), se escribe el número y se abre el chat solo si hay
@@ -222,6 +226,15 @@ async function porNuevoChat(numero) {
   cerrarAvisos();
   escribir(caja, numero.startsWith('56') ? `+${numero}` : numero);
   await pausa(900);
+  // Ruta primaria: WhatsApp selecciona el resultado visible del panel con Enter.
+  // No depende de clases internas ni puede hacer clic en una conversación lateral.
+  confirmarResultado(caja);
+  const porTeclado = await esperar(() => destinoSeguro(numero), 4500);
+  if (porTeclado) {
+    const abierta = cajaNuevoChat();
+    if (abierta) cerrarPanel(abierta);
+    return true;
+  }
   const fila = await esperar(() => {
     const panel = panelDe(caja);
     const directa = panel ? filaDelNumero(panel, numero, caja) : null;
@@ -242,7 +255,12 @@ async function porNuevoChat(numero) {
   const nombre = fila.querySelector('span[title]')?.getAttribute('title') ?? '';
   const objetivo = fila.querySelector('[role="gridcell"], span[title], [tabindex]') ?? fila;
   objetivo.click();
-  return Boolean(await esperar(() => destinoSeguro(numero, nombre), 5000));
+  const ok = Boolean(await esperar(() => destinoSeguro(numero, nombre), 5000));
+  if (ok) {
+    const abierta = cajaNuevoChat();
+    if (abierta) cerrarPanel(abierta);
+  }
+  return ok;
 }
 
 // Deja el mensaje escrito en la caja del chat apenas se abre. Prueba pegar (conserva saltos de línea)
