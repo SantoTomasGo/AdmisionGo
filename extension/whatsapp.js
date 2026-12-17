@@ -54,8 +54,8 @@ function tituloChat() {
 function escribir(el, texto) {
   el.focus();
   if (el.isContentEditable) {
-    document.execCommand('selectAll', false, null);
-    document.execCommand('insertText', false, texto);
+    vaciar(el);
+    if (texto) document.execCommand('insertText', false, texto);
   } else {
     const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
     set.call(el, texto);
@@ -65,10 +65,12 @@ function escribir(el, texto) {
 function clic(el) {
   for (const tipo of ['mousedown', 'mouseup', 'click']) el.dispatchEvent(new MouseEvent(tipo, { bubbles: true, cancelable: true, view: window }));
 }
+// El título trae marcas invisibles de dirección (U+202A/U+202C) y "(Tú)" en el chat propio.
+const limpio = (s) => String(s ?? '').replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').replace(/\((tú|tu|you)\)/gi, '').replace(/\s+/g, ' ').trim().toLowerCase();
 function esElChat(numero, nombre) {
   const t = tituloChat();
   if (!t) return false;
-  if (nombre && t.includes(nombre)) return true;
+  if (nombre && limpio(nombre) && limpio(t).includes(limpio(nombre))) return true;
   return digitos(t).includes(numero.slice(-8));
 }
 
@@ -80,8 +82,11 @@ function filaDelNumero(contenedor, numero, excluir) {
     .filter((f) => f !== excluir && !f.contains(excluir) && f.offsetParent !== null && !FIJAS.test(f.innerText ?? ''));
   const exacta = filas.find((f) => digitos(f.innerText).includes(ult8) && f.innerText.length < 300);
   if (exacta) return exacta;
-  const conTitulo = [...new Set(filas.map((f) => f.closest(SEL.filaGrupo) ?? f).filter((f) => f.querySelector('span[title]')))];
-  return conTitulo.length === 1 ? conTitulo[0] : null;
+  // SEL.filas también toma los div[tabindex] que envuelven una fila: se agrupa por fila, se dejan
+  // solo las que tienen nombre y solo las "hojas" (las que no contienen a otra). Debe quedar una.
+  const grupos = [...new Set(filas.map((f) => f.closest(SEL.filaGrupo) ?? f))].filter((f) => f.querySelector('span[title]'));
+  const hojas = grupos.filter((f) => !grupos.some((g) => g !== f && f.contains(g)));
+  return hojas.length === 1 ? hojas[0] : null;
 }
 function cerrarPanel(caja) {
   escribir(caja, '');
@@ -138,10 +143,17 @@ function quedoEscrito(caja, texto) {
   const inicio = compacto(texto).slice(0, 25);
   return compacto(caja.innerText).includes(inicio);
 }
+// La caja de WhatsApp es un editor Lexical: execCommand('delete') no la vacía. Se selecciona su
+// contenido y se envía beforeinput deleteContentBackward; execCommand queda como respaldo.
 function vaciar(caja) {
   caja.focus();
-  document.execCommand('selectAll', false, null);
-  document.execCommand('delete', false, null);
+  const r = document.createRange();
+  r.selectNodeContents(caja);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+  caja.dispatchEvent(new InputEvent('beforeinput', { inputType: 'deleteContentBackward', bubbles: true, cancelable: true }));
+  if (caja.innerText.trim()) document.execCommand('delete', false, null);
 }
 async function pegar(texto) {
   for (let intento = 0; intento < 12; intento++) {
@@ -199,6 +211,8 @@ async function pegarImagen(imagen) {
   for (const forma of formas) {
     const caja = cajaMensaje();
     if (!caja) return null;
+    // WhatsApp pasa el borrador de la caja al comentario de la imagen: se vacía antes.
+    if (caja.innerText.trim()) vaciar(caja);
     caja.focus();
     forma(caja);
     const comentario = await esperar(cajaComentario, 4000, 100);
