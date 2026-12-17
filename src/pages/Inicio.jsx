@@ -272,7 +272,7 @@ export default function Inicio() {
   const hoy = DIA.format(new Date());
 
   return (
-    <div className={`ini ini-${localStorage.getItem('st-inicio-diseno') ?? 'a'}`}>
+    <div className="ini ini-b">
       <section className="ini-hero">
         <div className="ini-hola">
           <span className="ini-fecha">{hoy.charAt(0).toUpperCase() + hoy.slice(1)}</span>
