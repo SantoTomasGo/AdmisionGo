@@ -20,6 +20,8 @@ const CAMPO = 'input[role="textbox"], input:not([type]), input[type="text"], inp
 // archivo en GitHub y el arreglo llega al instante, sin actualizar la extensión.
 const SEL = {
   buscador: ['#side input[aria-label*="Buscar"]', '#side input[aria-label*="Search"]'],
+  // El buscador de la lista de chats. El de "Nuevo chat" también dice "Buscar…", por eso se distingue.
+  buscadorPrincipal: ['input[aria-label*="Buscar un chat"]', 'input[aria-label*="Search or start"]', 'input[aria-label*="Search chat"]'],
   caja: ['#main [data-testid="conversation-compose-box-input"]', '#main footer [contenteditable="true"][role="textbox"]', '#main footer div[contenteditable="true"]'],
   cabecera: '#main header',
   lista: '#pane-side',
@@ -42,7 +44,7 @@ function aplicarConfig(c) {
 const primero = (lista) => { for (const q of lista) { const el = document.querySelector(q); if (el) return el; } return null; };
 
 function cajaBusqueda() {
-  return primero(SEL.buscador) || document.querySelector(`#side ${CAMPO.split(', ').join(', #side ')}`);
+  return primero(SEL.buscadorPrincipal) || primero(SEL.buscador) || document.querySelector(`#side ${CAMPO.split(', ').join(', #side ')}`);
 }
 function cajaMensaje() {
   return primero(SEL.caja);
@@ -95,6 +97,18 @@ function cerrarPanel(caja) {
 
 // Botón Buscar del panel de chats ("Buscar un chat o iniciar uno nuevo").
 async function porBuscador(numero) {
+  // El panel Nuevo chat tapa el buscador: se cierra antes (Escape o botón Atrás).
+  const abierta = cajaNuevoChat();
+  if (abierta) {
+    cerrarPanel(abierta);
+    await pausa(300);
+    if (cajaNuevoChat()) {
+      const atras = [...document.querySelectorAll('button, [role="button"]')].find((b) => !b.closest('#main') && /atr[aá]s|back|volver/i.test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`));
+      if (atras) clic(atras);
+      await esperar(() => !cajaNuevoChat(), 2000);
+    }
+  }
+  cerrarAvisos();
   const caja = await esperar(cajaBusqueda, 4000);
   if (!caja) return false;
   escribir(caja, numero.slice(-9));
@@ -116,20 +130,41 @@ function botonNuevoChat() {
   return [...document.querySelectorAll('button, [role="button"]')]
     .find((b) => new RegExp(SEL.nuevoChatTexto, 'i').test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`)) ?? null;
 }
+// Avisos nuevos de WhatsApp (tooltips o diálogos con X fuera del chat) que tapan o confunden el panel.
+function cerrarAvisos() {
+  for (const aviso of document.querySelectorAll('[role="tooltip"], [role="dialog"]')) {
+    if (aviso.closest('#main')) continue;
+    const x = [...aviso.querySelectorAll('button, [role="button"]')].find((b) => /cerrar|close|descartar|dismiss|entendido|ok/i.test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''} ${b.innerText ?? ''}`) || (!b.innerText?.trim() && b.querySelector('svg, span[data-icon]')));
+    if (x) clic(x);
+  }
+}
+// Caja de búsqueda del panel Nuevo chat (la que no es el buscador del panel de chats ni la del chat).
+function cajaNuevoChat() {
+  const principales = new Set(SEL.buscadorPrincipal.flatMap((q) => [...document.querySelectorAll(q)]));
+  return [...document.querySelectorAll(CAMPO)].find((el) => !el.closest('#main') && !principales.has(el) && el.offsetParent !== null) ?? null;
+}
+// Panel de resultados: el ancestro más cercano de la caja que contiene filas de la lista.
+function panelDe(caja) {
+  let panel = caja.parentElement;
+  while (panel && panel !== document.body && !panel.querySelector('[role="row"], [role="listitem"]')) panel = panel.parentElement;
+  return panel && panel !== document.body ? panel : null;
+}
 async function porNuevoChat(numero) {
-  const boton = await esperar(botonNuevoChat, 3000);
-  if (!boton) return false;
-  const antes = new Set(document.querySelectorAll(CAMPO));
-  clic(boton);
-  const caja = await esperar(() => [...document.querySelectorAll(CAMPO)]
-    .find((el) => !antes.has(el) && !el.closest('#main') && el.offsetParent !== null) ?? null, 4000);
-  if (!caja) return false;
+  cerrarAvisos();
+  // Si el panel quedó abierto de un intento anterior, se reutiliza su caja.
+  let caja = cajaNuevoChat();
+  if (!caja) {
+    const boton = await esperar(botonNuevoChat, 3000);
+    if (!boton) return false;
+    clic(boton);
+    caja = await esperar(cajaNuevoChat, 4000);
+    if (!caja) return false;
+  }
+  await pausa(200);
+  cerrarAvisos();
   escribir(caja, numero.startsWith('56') ? `+${numero}` : numero);
   await pausa(900);
-  // El panel de Nuevo chat es el contenedor más cercano de la caja que también tiene la lista de resultados.
-  let panel = caja.parentElement;
-  while (panel && panel !== document.body && !panel.querySelector('[role="row"], [role="listitem"], [role="button"]:not(button)')) panel = panel.parentElement;
-  const fila = await esperar(() => filaDelNumero(panel ?? document.body, numero, caja), 5000);
+  const fila = await esperar(() => { const panel = panelDe(caja); return panel ? filaDelNumero(panel, numero, caja) : null; }, 5000);
   if (!fila) { cerrarPanel(caja); return false; }
   const nombre = fila.querySelector('span[title]')?.getAttribute('title') ?? '';
   clic(fila.querySelector('[tabindex]') ?? fila);

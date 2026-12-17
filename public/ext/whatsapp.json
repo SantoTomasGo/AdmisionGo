@@ -1,6 +1,7 @@
 {
   "_nota": "Selectores de WhatsApp Web que usa la extensión en cada envío. Si WhatsApp cambia su página, se corrige aquí (sin actualizar la extensión). Verificados con la página real del 17-12-2026.",
   "buscador": ["#side input[aria-label*=\"Buscar\"]", "#side input[aria-label*=\"Search\"]"],
+  "buscadorPrincipal": ["input[aria-label*=\"Buscar un chat\"]", "input[aria-label*=\"Search or start\"]", "input[aria-label*=\"Search chat\"]"],
   "caja": ["#main [data-testid=\"conversation-compose-box-input\"]", "#main footer [contenteditable=\"true\"][role=\"textbox\"]", "#main footer div[contenteditable=\"true\"]"],
   "cabecera": "#main header",
   "lista": "#pane-side",
