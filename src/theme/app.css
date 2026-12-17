@@ -136,7 +136,7 @@ a.btn { text-decoration: none; }
 
 /* ===================== Diseño 2: barra superior y pantallas guiadas ===================== */
 body { background: #f2f5f3; }
-.barra { position: sticky; top: 0; z-index: 30; background: linear-gradient(100deg, var(--marca-primario) 0%, var(--marca-primario-oscuro) 100%); border-bottom: 4px solid var(--marca-calido); box-shadow: 0 2px 14px rgba(0, 54, 47, .25); }
+.barra { position: sticky; top: 0; z-index: 30; background: linear-gradient(100deg, var(--marca-primario) 0%, var(--marca-primario-oscuro) 100%); border-bottom: 4px solid var(--acento-barra); box-shadow: 0 2px 14px rgba(0, 54, 47, .25); }
 .barra-in { max-width: 1440px; min-width: 0; margin: 0 auto; display: flex; align-items: center; gap: 20px; padding: 0 28px; height: 76px; }
 .boton-cache { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.28); border-radius: 10px; padding: 0; background: rgba(255,255,255,.06); color: #fff; font: inherit; cursor: pointer; white-space: nowrap; }
 .boton-cache span { display: none; }
@@ -152,7 +152,7 @@ body { background: #f2f5f3; }
 .barra nav a.active { background: #fff; color: var(--marca-primario); opacity: 1; box-shadow: 0 5px 14px rgba(0, 54, 47, .18); }
 .barra-acciones { display: flex; align-items: center; flex: none; gap: 8px; padding-left: 14px; border-left: 1px solid rgba(255,255,255,.16); }
 .barra .cuenta { padding: 5px 10px 5px 6px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.07); }
-.avatar-cuenta { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--marca-calido); color: #fff; font: 700 11px/1 var(--fuente-condensada); }
+.avatar-cuenta { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #5cc7b3; color: #004f45; font: 700 11px/1 var(--fuente-condensada); }
 .pagina { max-width: 1320px; margin: 0 auto; padding: 24px 20px 70px; }
 .btn { display: inline-flex; align-items: center; gap: 7px; justify-content: center; }
 .btn.grande { padding: 12px 18px; font-size: 16px; font-weight: 600; border-radius: 10px; }
@@ -260,7 +260,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .kpi b { font-family: Oswald, sans-serif; font-size: 26px; line-height: 1.1; color: var(--k, #004F45); }
 .kpi span { font-size: 13px; color: var(--texto-suave); }
 .kpi.on { background: #f3f8f6; box-shadow: 0 0 0 2px var(--k, #004F45) inset; }
-.k-vencido { --k: #c0392b; } .k-hoy { --k: #F26549; } .k-semana { --k: #008272; } .k-mat { --k: #1f7a3d; }
+.k-vencido { --k: #c0392b; } .k-hoy { --k: #5cc7b3; } .k-semana { --k: #008272; } .k-mat { --k: #1f7a3d; }
 .barra-seg { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .barra-seg .buscador { flex: 1; min-width: 260px; }
 .barra-seg select { width: auto; flex: 0 0 auto; border: 1px solid var(--borde); border-radius: 10px; padding: 8px 10px; background: #fff; font: inherit; }
@@ -288,9 +288,9 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .sel-tip { font: inherit; font-size: 12.5px; border: 1px dashed var(--borde); border-radius: 8px; padding: 4px 6px; background: #fff; max-width: 190px; cursor: pointer; }
 .fecha-seg { font: inherit; font-size: 12.5px; border: 1px solid var(--borde); border-radius: 8px; padding: 3px 6px; }
 .fecha-seg.f-vencido { border-color: #c0392b; color: #c0392b; font-weight: 600; }
-.fecha-seg.f-hoy { border-color: #F26549; color: #b4421f; font-weight: 600; }
+.fecha-seg.f-hoy { border-color: #5cc7b3; color: #006b5f; font-weight: 600; }
 .marca-urg { display: inline-block !important; margin-left: 6px; font-size: 11px; font-weight: 700; color: #fff; background: #c0392b; border-radius: 5px; padding: 1px 6px; }
-.marca-urg.hoy { background: #F26549; }
+.marca-urg.hoy { background: #5cc7b3; }
 .centro { text-align: center; padding: 18px; }
 @media (max-width: 800px) { .resumen-seg { grid-template-columns: repeat(2, 1fr); } }
 .ficha { display: flex; flex-direction: column; gap: 18px; }
@@ -347,7 +347,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .versiones { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 10px; line-height: 1.2; opacity: .9; margin-left: 0; min-width: 74px; }
 .versiones span { color: rgba(255,255,255,.75); }
 .versiones a, .versiones span.ok, .versiones span.atrasada { color: #fff; text-decoration: none; border-radius: 99px; padding: 1px 7px; background: rgba(255,255,255,.12); }
-.versiones a.atrasada, .versiones span.atrasada { background: #F26549; }
+.versiones a.atrasada, .versiones span.atrasada { background: #5cc7b3; color: #004f45; }
 @media (max-width: 900px) { .versiones { display: none; } }
 .ficha-img { display: block; width: 260px; max-width: 70%; margin: 0 0 8px auto; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.15); border: 4px solid #d9fdd3; }
 .trato { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: #5c666f; margin: -2px 0 2px; }
@@ -400,7 +400,10 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 /* Resultado real del envío a WhatsApp (lo que respondió la extensión) */
 .envio-wsp { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: #eef5f4; color: #00362F; font-size: 14px; }
 .envio-wsp.ok { background: #e3f4ef; border-left: 4px solid #008272; }
-.envio-wsp.error { background: #fdece8; border-left: 4px solid #F26549; color: #7a2412; }
+.envio-wsp.error { background: #e7f7f3; border-left: 4px solid #5cc7b3; color: #00594f; }
+
+/* El coral queda reservado exclusivamente para la barra horizontal superior. */
+:root { --marca-calido: #5cc7b3; --acento-barra: #f26549; }
 /* Adjuntos elegidos para este envío */
 .adjuntos { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; padding: 10px 12px; border: 1px solid #DCE6DD; border-radius: 8px; background: #F7FAF9; }
 .adjuntos .check { display: flex; flex-direction: row; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; }

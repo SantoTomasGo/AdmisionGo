@@ -2,7 +2,7 @@
   <title id="title">AdmisiónGo!</title>
   <desc id="desc">Logo rectangular de AdmisiónGo!</desc>
   <rect width="420" height="96" rx="18" fill="#ffffff"/>
-  <rect x="8" y="8" width="80" height="80" rx="14" fill="#f26549"/>
+  <rect x="8" y="8" width="80" height="80" rx="14" fill="#5cc7b3"/>
   <path d="M28 68 47.5 27h9L76 68H64l-4-9H43l-4 9H28Zm19-18h9l-4.5-11L47 50Z" fill="#fff"/>
   <path d="M55 38h12" stroke="#ffd9cf" stroke-width="4" stroke-linecap="round"/>
   <text x="108" y="62" fill="#004f45" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.2">AdmisiónGo!</text>
