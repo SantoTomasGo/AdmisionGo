@@ -41,6 +41,14 @@ const firmaSimple = (perfil) => (perfil?.nombre
   : '');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// Las comunicaciones mantienen al postulante dentro de la conversación:
+// la malla se entrega como PDF adjunto, nunca como enlace.
+const sinEnlaces = (s) => String(s ?? '')
+  .replace(/^\s*(?:[📄📎]\s*)?Malla\s*:\s*\S+\s*$/gim, '')
+  .replace(/^\s*Puedes revisar la malla curricular[^\n]*$/gim, '')
+  .replace(/https?:\/\/\S+|www\.\S+|\b[\w-]+\.(?:cl|com|org)(?:\/\S*)?/gi, '')
+  .replace(/\n{3,}/g, '\n\n').trim();
+
 // Devuelve { asunto, texto, html, faltan: [] }. Nunca inventa: lo que falta queda listado en "faltan".
 export function generar({ tipo, canal, postulante = {}, carrera = null, valores = [], perfil = {}, plantillas = [], condiciones = {}, mensaje = '', extra = {} }) {
   const firmaHtml = perfil?.firma_html || firmaSimple(perfil);
@@ -62,6 +70,7 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
     ctx[p.id] = v || null;
   }
   let texto = renderizar(tpl.cuerpo, { ...ctx, firma: canal === 'outlook' ? '§FIRMA§' : ctx.firma });
+  texto = sinEnlaces(texto);
   if (mensaje?.trim()) texto = texto.replace(/\n\n/, `\n\n${mensaje.trim()}\n\n`);
   const faltan = [...new Set([...texto.matchAll(/\[([a-záéíóúñ ]+)\]/gi)].map((m) => m[1]))];
   if (canal === 'whatsapp') return { asunto: '', texto: paraWhatsApp(texto), html: '', faltan, pide };

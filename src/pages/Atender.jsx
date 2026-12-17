@@ -64,7 +64,7 @@ export default function Atender() {
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
   const inicial = !post || ['nuevo', 'contactado', '', undefined, null].includes(post.estado);
-  useEffect(() => { setConFicha(tipo === 'propuesta' && inicial); setConMalla(true); }, [tipo, canal, carreraId, post?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setConFicha(Boolean(carreraId) && inicial); setConMalla(true); }, [tipo, canal, carreraId, post?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     let vivo = true;
     const car = carreras.find((c) => c.id === carreraId);
@@ -140,7 +140,12 @@ export default function Atender() {
       await registrar('whatsapp');
       return;
     }
-    const imagen = conFicha && ficha ? { datos: await blobABase64(ficha.blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` } : null;
+    let fichaEnvio = ficha;
+    if (conFicha && !fichaEnvio && carrera) {
+      const blob = await componerFicha({ carrera, valor: tipo === 'propuesta' ? valor : null, condiciones: cond, estilo, genero: generoFicha }).catch(() => null);
+      if (blob) fichaEnvio = { blob };
+    }
+    const imagen = conFicha && fichaEnvio ? { datos: await blobABase64(fichaEnvio.blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` } : null;
     const documento = conMalla && malla ? { datos: await blobABase64(malla.blob), tipo: 'application/pdf', nombre: malla.nombre } : null;
     setEnvio({ ok: null, motivo: 'Abriendo el chat en tu WhatsApp…' });
     const r = await enviarWhatsApp(cli.telefono, texto, imagen, documento);

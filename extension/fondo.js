@@ -76,6 +76,7 @@ async function abrirEnWhatsApp({ telefono, texto, imagen, documento }) {
   if (!ok) return { ok: false, motivo: 'No pude conectar con la pestaña abierta de WhatsApp Web' };
   const r = await chrome.tabs.sendMessage(tab.id, pedido);
   if (!r?.porEnlace) return r;
+  if (!nueva) return { ok: false, motivo: 'No pude abrir el chat desde Nueva conversación sin recargar tu WhatsApp Web. Vuelve a pulsar + y prueba nuevamente.' };
   // Igual que Claro Go: si el + no abrió el chat, la MISMA pestaña abre el enlace de WhatsApp con el
   // texto ya escrito (web.whatsapp.com/send?phone=…&text=…). No es otra pestaña: no aparece "Usar aquí".
   // WhatsApp lo resuelve sin recargar (muestra "Iniciando chat"), así que NO se espera 'complete':

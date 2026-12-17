@@ -336,8 +336,12 @@ function prepararDocumento(documento) {
     .then(async (caja) => {
       // Solo en el mismo chat: si el ejecutivo se cambió de conversación, la malla no se pega.
       if (!caja || tituloChat() !== titulo) return;
-      await pausa(800);
-      if (tituloChat() === titulo) await pegarImagen(documento);
+      // La vista previa puede desaparecer antes de que WhatsApp termine de
+      // registrar la ficha y el comentario. Esperar evita preparar la malla
+      // encima del primer envío.
+      await pausa(2500);
+      if (tituloChat() !== titulo || cajaComentario() || !cajaMensaje() || cajaMensaje().innerText.trim()) return;
+      await pegarImagen(documento);
     });
 }
 
