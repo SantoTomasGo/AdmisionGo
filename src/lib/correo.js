@@ -30,7 +30,7 @@ export function htmlCorreo({ cuerpo, firma = '', logo, ficha, carrera, instituci
   const material = ficha || malla
     ? `<tr><td style="padding:0 40px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #DCE6DD;border-radius:6px"><tr>
 ${ficha ? `<td width="112" valign="top" style="padding:12px 0 12px 12px"><img src="${ficha}" width="100" alt="${esc(`Ficha de ${carrera ?? 'la carrera'}`)}" style="display:block;width:100px;height:auto;border:1px solid #E4EAE6;border-radius:4px"></td>` : ''}
-<td valign="middle" style="padding:12px 16px;${F};font-size:9pt;line-height:1.5;color:#4A555E"><span style="font-size:8pt;letter-spacing:1px;text-transform:uppercase;color:${VERDE};font-weight:bold">Material de apoyo</span><br>${[ficha ? `Ficha resumen de ${esc(carrera ?? 'la carrera')} (valores referenciales).` : '', malla ? 'Malla curricular oficial adjunta en PDF.' : ''].filter(Boolean).join('<br>')}</td>
+<td valign="middle" style="padding:12px 16px;${F};font-size:9pt;line-height:1.5;color:#4A555E"><span style="font-size:8pt;letter-spacing:1px;text-transform:uppercase;color:${VERDE};font-weight:bold">Material de apoyo</span><br>${[ficha ? `Ficha resumen de ${esc(carrera ?? 'la carrera')}.` : '', malla ? 'Malla curricular oficial adjunta en PDF.' : ''].filter(Boolean).join('<br>')}</td>
 </tr></table></td></tr>`
     : '';
   return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(carrera ?? 'Admisión Santo Tomás')}</title></head>

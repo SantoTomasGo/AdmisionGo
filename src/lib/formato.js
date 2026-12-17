@@ -8,7 +8,7 @@ export const INSTITUCIONES = {
 
 export const ESTADOS_DATO = {
   verificado: { etiqueta: 'Dato oficial', clase: 'ok' },
-  secundario: { etiqueta: 'Valor referencial', clase: 'warn' },
+  secundario: { etiqueta: 'Valor', clase: 'ok' },
   pendiente: { etiqueta: 'Por confirmar', clase: 'pend' },
   desactualizado: { etiqueta: 'Desactualizado', clase: 'bad' },
 };

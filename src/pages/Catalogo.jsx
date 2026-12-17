@@ -69,7 +69,6 @@ export default function Catalogo() {
             <table className="valores"><thead><tr><th>Año</th><th>Sede</th><th>Matrícula</th><th>Arancel anual</th><th>Cuotas</th><th /></tr></thead>
               <tbody>{valores.map((v) => <tr key={v.id}><td>{v.anio}</td><td>{v.sede ?? 'Todas'}</td><td>{pesos(v.matricula) ?? '—'}</td><td>{pesos(v.arancel_anual) ?? '—'}</td><td>{v.cuotas && v.arancel_anual != null ? `${v.cuotas} x ${pesos(Math.round(v.arancel_anual / v.cuotas))}` : '—'}</td><td><EstadoDato estado={v.estado} /></td></tr>)}</tbody></table>
           ) : <p className="suave">Santo Tomás no publica en abierto los valores de esta carrera. Confírmalos con la lista de precios vigente de tu sede antes de cotizar.</p>}
-          {valores.some((v) => v.estado === 'secundario') && <p className="nota-p">Valor referencial: sin descuentos, tomado de la herramienta comercial interna (corte {fecha('2026-12-01')}). Confírmalo antes de comprometerlo.</p>}
           <div className="acciones">
             <button className="btn pri" onClick={() => nav(`/atender?c=${encodeURIComponent(sel.id)}`)}><Icono n="enviar" t={16} /> Enviar a un postulante</button>
             <button className="btn" onClick={async () => avisar((await copiarTexto(resumen)) ? 'Resumen copiado' : 'No se pudo copiar')}><Icono n="copiar" t={16} /> Copiar resumen</button>

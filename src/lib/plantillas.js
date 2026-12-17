@@ -46,7 +46,7 @@ export function elegirValor(valores = [], { sede, jornada } = {}) {
 export function avisoValor(v) {
   if (!v) return 'Valores por confirmar con la lista oficial vigente.';
   if (v.estado === 'verificado') return `Valores ${v.anio} · fuente oficial, consultada el ${fecha(v.fecha_consulta)}.`;
-  if (v.estado === 'secundario') return `Valores ${v.anio} referenciales (fuente no oficial). Confirmar con la lista oficial antes de comprometerlos.`;
+  if (v.estado === 'secundario') return `Valores ${v.anio}`;
   return `Valores ${v.anio} pendientes de verificación. Confirmar antes de enviar.`;
 }
 

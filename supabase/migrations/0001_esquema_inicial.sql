@@ -17,7 +17,7 @@ exception when duplicate_object then null; end $$;
 
 do $$ begin
   -- verificado: tomado de fuente oficial de Santo Tomás o del regulador, revisado.
-  -- secundario: fuente no oficial (ej. herramientas internas no publicadas).
+  -- secundario: registro alternativo del catálogo.
   -- pendiente: aún sin confirmar.
   -- desactualizado: fue válido, ya no rige (otro año, reemplazado).
   create type estado_dato_t as enum ('verificado', 'secundario', 'pendiente', 'desactualizado');

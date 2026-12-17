@@ -46,7 +46,6 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const sinEnlaces = (s) => String(s ?? '')
   .replace(/^\s*(?:[📄📎]\s*)?Malla\s*:\s*\S+\s*$/gim, '')
   .replace(/^\s*Puedes revisar la malla curricular[^\n]*$/gim, '')
-  .replace(/\(?\s*Valores\s+\d{4}\s+referenciales\s*\(fuente\s+no\s+oficial\)\.\s*Confirmar\s+con\s+la\s+lista\s+oficial\s+antes\s+de\s+comprometerlos\.\s*\)?/gi, '')
   .replace(/https?:\/\/\S+|www\.\S+|\b[\w-]+\.(?:cl|com|org)(?:\/\S*)?/gi, '')
   .replace(/\n{3,}/g, '\n\n').trim();
 

@@ -196,6 +196,11 @@ function cajaNuevoChat() {
     // El buscador de Nueva conversación vive en el panel que acaba de abrirse,
     // no en la lista lateral de chats.
     if (el.closest('#pane-side, [data-testid="chat-list"]')) return false;
+    // En algunas versiones el panel de Nueva conversación reutiliza #side y
+    // no cambia aria-label/placeholder. El encabezado visible del panel sí lo
+    // identifica; nunca confundirlo con el buscador normal de chats.
+    const lateral = el.closest('#side');
+    if (lateral && /nuevo chat|new chat/i.test((lateral.innerText ?? '').slice(0, 120))) return true;
     return true;
   }) ?? null;
 }
@@ -232,8 +237,16 @@ async function porNuevoChat(numero) {
   const porTeclado = await esperar(() => destinoSeguro(numero), 4500);
   if (porTeclado) {
     const abierta = cajaNuevoChat();
-    if (abierta) cerrarPanel(abierta);
-    return true;
+    if (abierta) {
+      cerrarPanel(abierta);
+      await pausa(300);
+      if (cajaNuevoChat()) {
+        const atras = [...document.querySelectorAll('button, [role="button"]')].find((b) => !b.closest('#main') && /atr[aá]s|back|volver/i.test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`));
+        if (atras) clic(atras);
+        await esperar(() => !cajaNuevoChat(), 2000);
+      }
+    }
+    return !cajaNuevoChat() && destinoSeguro(numero);
   }
   const fila = await esperar(() => {
     const panel = panelDe(caja);
@@ -258,9 +271,17 @@ async function porNuevoChat(numero) {
   const ok = Boolean(await esperar(() => destinoSeguro(numero, nombre), 5000));
   if (ok) {
     const abierta = cajaNuevoChat();
-    if (abierta) cerrarPanel(abierta);
+    if (abierta) {
+      cerrarPanel(abierta);
+      await pausa(300);
+      if (cajaNuevoChat()) {
+        const atras = [...document.querySelectorAll('button, [role="button"]')].find((b) => !b.closest('#main') && /atr[aá]s|back|volver/i.test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`));
+        if (atras) clic(atras);
+        await esperar(() => !cajaNuevoChat(), 2000);
+      }
+    }
   }
-  return ok;
+  return ok && !cajaNuevoChat();
 }
 
 // Deja el mensaje escrito en la caja del chat apenas se abre. Prueba pegar (conserva saltos de línea)

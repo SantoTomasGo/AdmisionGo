@@ -36,7 +36,7 @@ export function datosFicha({ carrera, valor, condiciones = {} }) {
       k.cuota && [`${k.cuotas} cuotas de`, `${pesos(k.cuota)}*`, null],
     ].filter(Boolean);
     tituloValores = conDesc ? `VALORES ${valor.anio ?? 2027} · CON TU DESCUENTO` : `VALORES ${valor.anio ?? 2027} · SIN DESCUENTO`;
-    nota = `*Valor aproximado. Valores ${valor.anio ?? 2027} ${conDesc ? 'con el descuento indicado' : 'sin descuento'}, referenciales${online ? ' de la Sede Online' : ''}, sujetos a confirmación.${conDesc ? '' : ' Pregúntame por los descuentos y beneficios vigentes para tu caso.'}`;
+    nota = conDesc ? '' : 'Pregúntame por los descuentos y beneficios vigentes para tu caso.';
   }
   const etiqueta = [online ? 'CARRERA ONLINE' : null, continuidad ? 'PLAN CONTINUIDAD DE ESTUDIOS' : null].filter(Boolean).join(' · ') || 'ADMISIÓN 2027';
   return { nombre, institucion: INSTITUCIONES[carrera.institucion] ?? carrera.institucion, etiqueta, titulo: carrera.titulo || nombre, datos, valores, tituloValores, nota };

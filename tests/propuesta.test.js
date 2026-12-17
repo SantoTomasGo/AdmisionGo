@@ -26,7 +26,7 @@ describe('propuesta rápida', () => {
   it('HTML para Outlook: tabla con estilos en línea, advertencia de fuente y escape', () => {
     const h = propuestaHtml({ cliente: { nombre: '<b>Ana</b>' }, carrera, valor, condiciones: { descArancel: 10 } });
     expect(h).toContain('bgcolor="#004F45"');
-    expect(h).toContain('referenciales');
+    expect(h).not.toContain('Valores 2027');
     expect(h).toContain('&lt;b&gt;');
     expect(h).not.toMatch(/<b>ana/i);
   });
