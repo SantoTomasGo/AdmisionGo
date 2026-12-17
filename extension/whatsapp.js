@@ -466,3 +466,55 @@ chrome.runtime.onMessage.addListener((m, _s, responder) => {
   abrirChat(m).then(responder).catch((e) => responder({ ok: false, motivo: String(e?.message ?? e) }));
   return true;
 });
+
+// Compatibilidad reforzada para las variantes actuales de WhatsApp Web.
+// Estas redefiniciones quedan al final para que el flujo use siempre la ruta
+// corregida sin alterar la pestaña ni depender de clases internas.
+SEL.nuevoChatIcono += ', [data-icon="new-chat-filled"]';
+SEL.nuevoChatTexto += '|iniciar conversación|start new chat';
+
+function cajaComentario() {
+  const editores = [...document.querySelectorAll('[contenteditable="true"][role="textbox"], div[contenteditable="true"]')]
+    .filter((el) => el.offsetParent !== null && !el.closest('#side') && !el.closest('#main header') && !el.closest('#main footer'));
+  const porEtiqueta = editores.find((el) => {
+    const etiqueta = `${el.getAttribute('aria-label') ?? ''} ${el.getAttribute('data-placeholder') ?? ''} ${el.getAttribute('title') ?? ''}`;
+    return /comentario|comment|add a comment/i.test(etiqueta);
+  });
+  if (porEtiqueta) return porEtiqueta;
+  return editores.find((el) => !previas.has(el) && el.closest('[role="dialog"], [data-testid*="media"], [data-testid*="preview"]')) ?? null;
+}
+
+async function pegarImagen(imagen) {
+  const archivo = archivoDe(imagen);
+  previas = new Set(document.querySelectorAll('[contenteditable="true"]'));
+  const adjuntar = [...document.querySelectorAll('button, [role="button"]')].find((b) => {
+    const texto = `${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`;
+    return !b.closest('#side') && /adjuntar|attach|clip/i.test(texto);
+  });
+  if (adjuntar) clic(adjuntar);
+  const entrada = await esperar(() => [...document.querySelectorAll('input[type="file"]')]
+    .find((e) => e.offsetParent !== null || e.accept?.includes('image') || e.accept?.includes('*')), 1200, 80);
+  if (entrada) {
+    const dt = new DataTransfer();
+    dt.items.add(archivo);
+    try { Object.defineProperty(entrada, 'files', { configurable: true, value: dt.files }); } catch (_) {}
+    entrada.dispatchEvent(new Event('input', { bubbles: true }));
+    entrada.dispatchEvent(new Event('change', { bubbles: true }));
+    const comentario = await esperar(cajaComentario, 5000, 100);
+    if (comentario) return comentario;
+  }
+  const formas = [
+    (el) => { const dt = new DataTransfer(); dt.items.add(archivo); el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); },
+    (el) => { const dt = new DataTransfer(); dt.items.add(archivo); const zona = document.querySelector('#main') ?? el; for (const t of ['dragenter', 'dragover', 'drop']) zona.dispatchEvent(new DragEvent(t, { dataTransfer: dt, bubbles: true, cancelable: true })); },
+  ];
+  for (const forma of formas) {
+    const caja = cajaMensaje();
+    if (!caja) return null;
+    if (caja.innerText.trim()) vaciar(caja);
+    caja.focus();
+    forma(caja);
+    const comentario = await esperar(cajaComentario, 3000, 100);
+    if (comentario) return comentario;
+  }
+  return null;
+}

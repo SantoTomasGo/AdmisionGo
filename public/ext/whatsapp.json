@@ -7,8 +7,8 @@
   "lista": "#pane-side",
   "filas": "[role=\"row\"], [role=\"listitem\"], [role=\"button\"], div[tabindex=\"-1\"], div[tabindex=\"0\"]",
   "filaGrupo": "[role=\"row\"], [role=\"listitem\"]",
-  "nuevoChatIcono": "[data-icon=\"new-chat-outline\"], [data-icon=\"new-chat\"], [data-icon=\"chat-new\"]",
-  "nuevoChatTexto": "nuevo chat|new chat",
+  "nuevoChatIcono": "[data-icon=\"new-chat-outline\"], [data-icon=\"new-chat\"], [data-icon=\"chat-new\"], [data-icon=\"new-chat-filled\"]",
+  "nuevoChatTexto": "nuevo chat|new chat|iniciar conversación|start new chat",
   "fijas": "nuevo grupo|nuevo contacto|nueva comunidad|new group|new contact|new community|contactos en whatsapp|contacts on whatsapp|no se encontr|no results",
   "otraVentana": "abierto en otra ventana|open in another window",
   "esperaCarga": 60000
