@@ -54,17 +54,13 @@ function Plataforma() {
     // Solo elimina cachés técnicas del navegador. No toca localStorage,
     // IndexedDB ni ningún dato de Supabase (historial, postulantes, perfiles
     // o usuarios), que deben conservarse siempre.
+    const limite = new Promise((resolve) => setTimeout(resolve, 2000));
     try {
-      if ('caches' in window) {
-        const nombres = await window.caches.keys();
-        await Promise.all(nombres.map((n) => window.caches.delete(n)));
-      }
-      if (navigator.serviceWorker) {
-        const registros = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(registros.map((r) => r.unregister()));
-      }
-      window.location.reload();
-    } catch {
+      await Promise.race([Promise.all([
+        ('caches' in window) ? window.caches.keys().then((nombres) => Promise.all(nombres.map((n) => window.caches.delete(n)))) : Promise.resolve(),
+        navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then((registros) => Promise.all(registros.map((r) => r.unregister()))) : Promise.resolve(),
+      ]), limite]);
+    } finally {
       window.location.reload();
     }
   }, []);
