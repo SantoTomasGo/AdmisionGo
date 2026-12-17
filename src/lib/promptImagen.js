@@ -20,6 +20,8 @@ export function limpiarNombre(nombre = '') {
 }
 
 const ESCENAS = [
+  [/automatizaci|instrumentaci|electricidad|electr[oó]nica|mantenimiento/i, 'técnico trabajando en un tablero de control industrial con equipos de automatización'],
+  [/gastron/i, 'chef profesional dirigiendo una cocina moderna y luminosa'],
   [/biotecnolog|qu[ií]mic/i, 'profesional en un laboratorio moderno trabajando con equipos científicos'],
   [/turism|hoteler|aerocomercial/i, 'profesional de turismo atendiendo a visitantes en un entorno turístico chileno'],
   [/educaci[oó]n f[ií]sica|deporte|preparador f[ií]sico|preparaci[oó]n f[ií]sica/i, 'entrenador guiando a deportistas en una pista o gimnasio moderno'],
@@ -36,10 +38,8 @@ const ESCENAS = [
   [/administraci[oó]n|empresa|comercial|industrial$/i, 'equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla'],
   [/prevenci[oó]n de riesgos/i, 'profesional con casco y chaleco reflectante revisando una lista de seguridad en una faena'],
   [/miner|minas|metal/i, 'técnico con equipo de seguridad en una faena minera del norte de Chile'],
-  [/automatizaci|instrumentaci|electricidad|electr[oó]nica|mantenimiento/i, 'técnico trabajando en un tablero de control industrial con equipos de automatización'],
   [/geomensura|topograf/i, 'profesional usando una estación total topográfica en terreno abierto'],
   [/medio ambiente|ambiental/i, 'profesional tomando muestras ambientales en un entorno natural chileno'],
-  [/gastron/i, 'chef profesional dirigiendo una cocina moderna y luminosa'],
   [/trabajo social|servicio social|asistente social/i, 'profesional del área social conversando con una familia en un centro comunitario, ambiente cálido'],
   [/psicopedagog|educaci[oó]n|p[aá]rvul|pedagog/i, 'educadora acompañando a niños en una sala de clases luminosa y colorida'],
   [/psicolog/i, 'psicóloga en una sesión de conversación tranquila en una consulta luminosa'],

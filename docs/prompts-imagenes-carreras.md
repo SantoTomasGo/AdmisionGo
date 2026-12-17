@@ -217,7 +217,7 @@ Archivo base: public/imagenes/base/IP/direccion-y-gestion-de-empresas-gastronomi
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Dirección y Gestión de Empresas Gastronómicas (Instituto Profesional Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que estudia online, a su ritmo, desde un notebook en casa o en el trabajo. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: chef profesional dirigiendo una cocina moderna y luminosa; transmite que estudia online, a su ritmo, desde un notebook en casa o en el trabajo. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
@@ -287,7 +287,7 @@ Archivo base: public/imagenes/base/IP/ingenieria-en-automatizacion-e-instrumenta
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Ingeniería en Automatización e Instrumentación Industrial (Instituto Profesional Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que estudia online, a su ritmo, desde un notebook en casa o en el trabajo. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: técnico trabajando en un tablero de control industrial con equipos de automatización; transmite que estudia online, a su ritmo, desde un notebook en casa o en el trabajo. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
@@ -539,7 +539,7 @@ Archivo base: public/imagenes/base/IP/tecnico-en-automatizacion-e-instrumentacio
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Técnico en Automatización e Instrumentación Industrial (Instituto Profesional Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que estudia online, a su ritmo, desde un notebook en casa o en el trabajo. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: técnico trabajando en un tablero de control industrial con equipos de automatización; transmite que estudia online, a su ritmo, desde un notebook en casa o en el trabajo. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
@@ -1323,7 +1323,7 @@ Archivo base: public/imagenes/base/IP/ingenieria-en-automatizacion-e-instrumenta
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Ingeniería en Automatización e Instrumentación Industrial (Instituto Profesional Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: técnico trabajando en un tablero de control industrial con equipos de automatización. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
@@ -1337,7 +1337,7 @@ Archivo base: public/imagenes/base/IP/ingenieria-en-automatizacion-y-control-ind
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Ingeniería en Automatización e Instrumentación Industrial (Instituto Profesional Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: técnico trabajando en un tablero de control industrial con equipos de automatización. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
@@ -1393,7 +1393,7 @@ Archivo base: public/imagenes/base/IP/ingenieria-en-electricidad-y-electronica-i
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Ingeniería en Electricidad y Electrónica Industrial (Instituto Profesional Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: técnico trabajando en un tablero de control industrial con equipos de automatización. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
@@ -1407,7 +1407,7 @@ Archivo base: public/imagenes/base/IP/ingenieria-electricidad-electronica-indust
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Ingeniería en Electricidad y Electrónica industrial (Instituto Profesional Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: técnico trabajando en un tablero de control industrial con equipos de automatización. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
@@ -1505,7 +1505,7 @@ Archivo base: public/imagenes/base/IP/ingenieria-en-mantenimiento-industrial.jpg
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Ingeniería en Mantenimiento Industrial (Instituto Profesional Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: técnico trabajando en un tablero de control industrial con equipos de automatización. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
@@ -1519,7 +1519,7 @@ Archivo base: public/imagenes/base/IP/ingenieria-mantenimiento-industrial-plan-c
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Ingeniería en Mantenimiento Industrial (Instituto Profesional Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: técnico trabajando en un tablero de control industrial con equipos de automatización. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
@@ -1673,7 +1673,7 @@ Archivo base: public/imagenes/base/IP/tecnico-electricidad-electronica-industria
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Técnico en Electricidad y Electrónica Industrial (Instituto Profesional Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: técnico trabajando en un tablero de control industrial con equipos de automatización. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
@@ -2065,7 +2065,7 @@ Archivo base: public/imagenes/base/CFT/tecnico-mantenimiento-industrial.jpg
 ```text
 Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera Técnico en Mantenimiento Industrial (Centro de Formación Técnica Santo Tomás).
 
-ESCENA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
+ESCENA: técnico trabajando en un tablero de control industrial con equipos de automatización. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.
 
 COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.
 
