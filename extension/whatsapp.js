@@ -95,6 +95,33 @@ function cerrarPanel(caja) {
   caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
 }
 
+// Método de Claro Go (probado en producción): se presiona +, el buscador es el cuadro que APARECE
+// después del clic (se compara antes/después), se escribe el número y se abre el chat solo si hay
+// exactamente un resultado (así nunca se abre el de otra persona).
+const visibleCG = (el) => !!el && el.getClientRects().length > 0;
+async function porMetodoClaro(numero) {
+  if (!document.querySelector('#side, #pane-side')) return false;
+  const nuevo = document.querySelector('[data-icon="new-chat-outline"], [data-icon="new-chat"], [aria-label="Nuevo chat"], [title="Nuevo chat"], [aria-label="New chat"], [title="New chat"]');
+  if (!nuevo) return false;
+  const CAMPOS = '[contenteditable="true"], input[type="text"], input[role="textbox"], input:not([type])';
+  const antes = new Set([...document.querySelectorAll(CAMPOS)].filter(visibleCG));
+  (nuevo.closest('button, [role="button"]') || nuevo).click();
+  const buscador = await esperar(() => [...document.querySelectorAll(CAMPOS)].find((e) => visibleCG(e) && !antes.has(e) && !e.closest('footer') && !e.closest('#main')) || null, 3000, 100);
+  if (!buscador) return false;
+  cerrarAvisos();
+  buscador.focus();
+  if (buscador.isContentEditable) document.execCommand('insertText', false, numero);
+  else { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(buscador, numero); buscador.dispatchEvent(new Event('input', { bubbles: true })); }
+  const panel = buscador.closest('[tabindex="-1"]') || buscador.parentElement?.parentElement?.parentElement?.parentElement || document.body;
+  await pausa(900);
+  const resultados = await esperar(() => { const r = [...panel.querySelectorAll('[role="listitem"], [role="row"], [role="button"][tabindex]')].filter((e) => visibleCG(e) && /\d|[a-z]/i.test(e.textContent) && !e.contains(buscador)); return r.length ? r : null; }, 2500, 100);
+  const reales = (resultados ?? []).filter((e) => !FIJAS.test(e.textContent));
+  if (reales.length !== 1) { cerrarPanel(buscador); return false; }
+  const nombre = reales[0].querySelector('span[title]')?.getAttribute('title') ?? '';
+  (reales[0].querySelector('[role="gridcell"], span[title]') || reales[0]).click();
+  return Boolean(await esperar(() => esElChat(numero, nombre) || (cajaMensaje() && !cajaNuevoChat() && tituloChat()), 4000));
+}
+
 // Botón Buscar del panel de chats ("Buscar un chat o iniciar uno nuevo").
 async function porBuscador(numero) {
   // El panel Nuevo chat tapa el buscador: se cierra antes (Escape o botón Atrás).
@@ -290,16 +317,23 @@ function prepararDocumento(documento) {
     });
 }
 
-async function abrirChat({ telefono, texto, imagen, documento }) {
+async function abrirChat({ telefono, texto, imagen, documento, yaAbierto }) {
   const numero = digitos(telefono);
   if (numero.length < 8) return { ok: false, motivo: 'Número no válido' };
-  // Nunca se navega ni se abre otra pestaña: eso hace que WhatsApp diga "abierto en otra ventana".
+  // Nunca se abre una segunda pestaña de WhatsApp: eso hace que diga "abierto en otra ventana".
   if (new RegExp(SEL.otraVentana, 'i').test(document.body.innerText.slice(0, 2000))) {
     return { ok: false, motivo: 'WhatsApp está abierto en otra ventana. En esta pestaña presiona "Usar aquí" y vuelve a enviar' };
   }
   if (!(await esperar(() => document.querySelector(SEL.lista), SEL.esperaCarga))) return { ok: false, motivo: 'WhatsApp Web aún no carga en su pestaña' };
-  if (!esElChat(numero) && !(await porNuevoChat(numero)) && !(await porBuscador(numero))) {
-    return { ok: false, motivo: 'Ese número no aparece en WhatsApp (revisa que esté bien escrito)' };
+  if (yaAbierto) {
+    // La pestaña se abrió con el enlace de WhatsApp (web.whatsapp.com/send): el chat carga solo.
+    if (!(await esperar(() => esElChat(numero) && cajaMensaje(), 45000, 250))) {
+      return { ok: false, motivo: 'Ese número no aparece en WhatsApp (revisa que esté bien escrito)' };
+    }
+    await pausa(800);
+  } else if (!esElChat(numero) && !(await porMetodoClaro(numero)) && !(await porNuevoChat(numero)) && !(await porBuscador(numero))) {
+    // Como en Claro Go: si la búsqueda no calza, la misma pestaña abre el chat con el enlace de WhatsApp.
+    return { ok: false, porEnlace: true };
   }
   await esperar(cajaMensaje, 4000, 50);
   tituloActual = tituloChat();

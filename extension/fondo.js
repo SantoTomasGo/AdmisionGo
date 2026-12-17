@@ -43,7 +43,7 @@ async function traerImagen(url) {
 
 async function abrirEnWhatsApp({ telefono, texto, imagen, documento }) {
   const archivo = await traerImagen(imagen);
-  // Si WhatsApp Web ya está abierto se usa ESA pestaña, tal como está (sin recargar ni navegar).
+  // Si WhatsApp Web ya está abierto se usa ESA pestaña: primero se busca el chat sin recargar.
   // Solo si no hay ninguna se abre una, una sola vez. Nunca una segunda: WhatsApp pediría "Usar aquí".
   const tabs = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
   let tab = tabs.find((t) => t.active) ?? tabs[0];
@@ -70,7 +70,21 @@ async function abrirEnWhatsApp({ telefono, texto, imagen, documento }) {
     // Pestaña abierta antes de instalar la extensión: se inyecta el script una vez.
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['whatsapp.js'] }).catch(() => {});
   }
-  return chrome.tabs.sendMessage(tab.id, pedido);
+  const r = await chrome.tabs.sendMessage(tab.id, pedido);
+  if (!r?.porEnlace) return r;
+  // Igual que Claro Go: si el buscador no encontró el chat, la MISMA pestaña abre el enlace de WhatsApp
+  // (web.whatsapp.com/send?phone=…). No es otra pestaña, así que no aparece "Usar aquí".
+  const numero = String(telefono ?? '').replace(/\D/g, '');
+  await chrome.tabs.update(tab.id, { url: `https://web.whatsapp.com/send?phone=${numero}`, active: true });
+  await new Promise((ok) => {
+    const fin = setTimeout(ok, 60000);
+    const fn = (id, info) => { if (id === tab.id && info.status === 'complete') { clearTimeout(fin); chrome.tabs.onUpdated.removeListener(fn); ok(); } };
+    chrome.tabs.onUpdated.addListener(fn);
+  });
+  let listoNuevo = false;
+  for (let i = 0; !listoNuevo && i < 40; i++) { await new Promise((res) => setTimeout(res, 500)); listoNuevo = await listo(); }
+  if (!listoNuevo) await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['whatsapp.js'] }).catch(() => {});
+  return chrome.tabs.sendMessage(tab.id, { ...pedido, yaAbierto: true });
 }
 
 // ---------- Correo para Outlook ----------
