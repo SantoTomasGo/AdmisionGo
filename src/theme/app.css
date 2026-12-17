@@ -294,3 +294,6 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .ficha-img { display: block; width: 260px; max-width: 70%; margin: 0 0 8px auto; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.15); border: 4px solid #d9fdd3; }
 .trato { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: #5c666f; margin: -2px 0 2px; }
 .trato .chip { padding: 3px 10px; font-size: 12px; }
+.estilos-ficha { display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; font-size: 12px; color: #54656f; margin-bottom: 8px; }
+.estilos-ficha .chip { padding: 3px 10px; font-size: 12px; background: #fff; }
+.estilos-ficha .chip.on { background: #004F45; color: #fff; }

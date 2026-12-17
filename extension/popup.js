@@ -220,7 +220,7 @@ function verPostulante(id) {
               let imagen = null;
               if (llevaFicha(carrera, est.tipo)) {
                 aviso('Preparando la ficha de la carrera…');
-                const blob = await componerFicha({ carrera, valor: est.tipo === 'propuesta' ? elegirValor(valores, {}) : null, condiciones: est.cond, base: PLATAFORMA }).catch(() => null);
+                const blob = await componerFicha({ carrera, valor: est.tipo === 'propuesta' ? elegirValor(valores, {}) : null, condiciones: est.cond, base: PLATAFORMA, estilo: db.perfil?.estilo_ficha ?? 'B' }).catch(() => null);
                 if (blob) imagen = { datos: await blobABase64(blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` };
               }
               chrome.runtime.sendMessage({ tipo: 'st-whatsapp', telefono: p.telefono, texto: gen.texto, imagen }, (r) => aviso(r?.motivo ?? 'Mensaje copiado'));

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { catalogo, postulantes, propuestas, interacciones } from '../lib/datos.js';
+import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi } from '../lib/datos.js';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
 import { TIPOS, generar, llevaFicha } from '../lib/mensajes.js';
-import { componerFicha, blobABase64 } from '../lib/ficha.js';
+import { componerFicha, blobABase64, ESTILOS_FICHA } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { copiarHtml, copiarTexto } from '../lib/portapapeles.js';
@@ -19,7 +19,8 @@ const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 const vistaWsp = (t) => escHtml(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g, '$1<i>$2</i>').replace(/~([^~\n]+)~/g, '<s>$1</s>').replace(/(https?:\/\/\S+)/g, '<u>$1</u>');
 
 export default function Atender() {
-  const { carreras, perfil, plantillas, avisar } = useApp();
+  const { carreras, perfil, setPerfil, plantillas, avisar } = useApp();
+  const estilo = perfil?.estilo_ficha ?? 'B';
   const nav = useNavigate();
   const [params] = useSearchParams();
   const [lista, setLista] = useState([]);
@@ -56,11 +57,11 @@ export default function Atender() {
     const car = carreras.find((c) => c.id === carreraId);
     if (canal !== 'whatsapp' || !llevaFicha(car, tipo)) { setFicha(null); return undefined; }
     const v = elegirValor(valores, {});
-    componerFicha({ carrera: car, valor: tipo === 'propuesta' ? v : null, condiciones: cond })
+    componerFicha({ carrera: car, valor: tipo === 'propuesta' ? v : null, condiciones: cond, estilo })
       .then((blob) => { if (vivo) setFicha((prev) => { if (prev) URL.revokeObjectURL(prev.url); return { blob, url: URL.createObjectURL(blob) }; }); })
       .catch(() => { if (vivo) setFicha(null); });
     return () => { vivo = false; };
-  }, [carreras, carreraId, canal, tipo, cond, valores]);
+  }, [carreras, carreraId, canal, tipo, cond, valores, estilo]);
 
   function elegirPost(p) {
     setPost(p);
@@ -223,7 +224,7 @@ export default function Atender() {
           {editado !== null
             ? <textarea className="editor" value={editado} onChange={(e) => setEditado(e.target.value)} />
             : canal === 'whatsapp'
-              ? <div className="wsp-fondo">{ficha && <img className="ficha-img" src={ficha.url} alt={`Ficha de ${carrera?.nombre ?? 'la carrera'}`} />}<div className="burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} /></div>
+              ? <div className="wsp-fondo">{ficha && <div className="estilos-ficha"><span>Estilo de la ficha:</span>{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" className={`chip ${estilo === id ? 'on' : ''}`} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t}</button>)}</div>}{ficha && <img className="ficha-img" src={ficha.url} alt={`Ficha de ${carrera?.nombre ?? 'la carrera'}`} />}<div className="burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} /></div>
               : <div className="correo" dangerouslySetInnerHTML={{ __html: gen.html }} />}
           <div className="acciones">
             {canal === 'whatsapp' ? <>

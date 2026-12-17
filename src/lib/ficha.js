@@ -61,7 +61,9 @@ async function fuentes() {
 }
 
 // base: URL absoluta o relativa de la plataforma. Devuelve un Blob PNG.
-export async function componerFicha({ carrera, valor, condiciones, base }) {
+export const ESTILOS_FICHA = [['B', 'Blanco editorial'], ['A', 'Panel verde'], ['C', 'Foto completa']];
+
+export async function componerFicha({ carrera, valor, condiciones, base, estilo = 'B' }) {
   const d = datosFicha({ carrera, valor, condiciones });
   const raiz = base ?? '';
   const [foto, logo] = await Promise.all([cargarImagen(raiz + rutaBase(carrera)), cargarImagen(raiz + RUTA_LOGO), fuentes()]);
@@ -81,58 +83,108 @@ export async function componerFicha({ carrera, valor, condiciones, base }) {
   };
   const CLARO = '#B9DCD5', SUAVE = '#9FCFC6', GRISV = '#6B8F89';
 
-  c.fillStyle = BLANCO; c.fillRect(0, 0, W, H);
-  // Foto base: escalada a 1080 de ancho, recortada desde y=150, entre 118 y 660
-  const FH = 660, e = W / foto.naturalWidth;
-  c.save(); c.beginPath(); c.rect(0, 118, W, FH - 118); c.clip();
-  c.drawImage(foto, 0, 118 - 150, W, foto.naturalHeight * e); c.restore();
-  // Banda con logo oficial a la izquierda y «ADMISIÓN 2027» a la derecha
-  c.fillStyle = VERDE; c.fillRect(0, 0, W, 118);
-  const lh = 58, lw = (logo.naturalWidth || 300) * lh / (logo.naturalHeight || 58);
-  c.drawImage(logo, M, (118 - lh) / 2, lw, lh);
-  esp(W - M - espLen('ADMISIÓN 2027', LAB, 3), (118 - 28) / 2, 'ADMISIÓN 2027', LAB, CLARO, 3);
-  // Etiqueta coral sobre la foto, abajo a la izquierda
-  const tw = espLen(d.etiqueta, LAB, 3);
-  c.fillStyle = CORAL; c.fillRect(0, FH - 62, M + tw + 36, 62); esp(M, FH - 46, d.etiqueta, LAB, BLANCO, 3);
-  // Nombre de la carrera e institución
-  let y = FH + 40;
-  let tit = TIT, paso = 122, lineas = envolver(d.nombre.toUpperCase(), tit, W - 2 * M);
-  for (let t = 92; lineas.length > 2 && t >= 64; t -= 8) { tit = `700 ${t}px ${OSW}`; paso = Math.round(t * 1.22); lineas = envolver(d.nombre.toUpperCase(), tit, W - 2 * M); }
-  c.font = tit; c.fillStyle = VERDE; for (const l of lineas) { c.fillText(l, M, y); y += paso; }
-  y += 26 + 4;
-  c.font = SUB; c.fillStyle = ACENTO; c.fillText(d.institucion, M, y); y += 66;
-  // Título, duración e inicio
-  for (const [k, v] of [['Título', d.titulo], ...d.datos.filter(([k2]) => k2 !== 'Modalidad')]) {
-    c.font = TXT; c.fillStyle = GRISV; c.fillText(k, M, y);
-    c.font = TXTB; c.fillStyle = VERDE;
-    const ls = envolver(v, TXTB, W - 2 * M - 230);
-    ls.forEach((l, i) => c.fillText(l, M + 230, y + i * 38)); y += 46 + (ls.length - 1) * 38;
-  }
-  y += 28;
-  // Tarjeta de valores
-  if (d.valores.length) {
-    c.fillStyle = VERDE; c.beginPath(); c.roundRect(M - 24, y, W - 2 * M + 48, 184, 24); c.fill();
-    esp(M + 4, y + 20, d.tituloValores, LAB, CLARO, 2);
-    const x0 = M + 4, w = W - 2 * M - 8, yv = y + 64;
+  // ---- piezas comunes de las 3 plantillas (scripts/disenos-ficha.py) ----
+  const foto_ = (y0Base, yDestino, alto) => {
+    const e = W / foto.naturalWidth;
+    c.save(); c.beginPath(); c.rect(0, yDestino, W, alto); c.clip();
+    c.drawImage(foto, 0, yDestino - y0Base, W, foto.naturalHeight * e); c.restore();
+  };
+  const bandaLogo = () => {
+    c.fillStyle = VERDE; c.fillRect(0, 0, W, 118);
+    const lh = 58, lw = (logo.naturalWidth || 300) * lh / (logo.naturalHeight || 58);
+    c.drawImage(logo, M, (118 - lh) / 2, lw, lh);
+    esp(W - M - espLen('ADMISIÓN 2027', LAB, 3), (118 - 28) / 2, 'ADMISIÓN 2027', LAB, CLARO, 3);
+  };
+  const titulo = (y, color) => {
+    let tit = TIT, paso = 122, lineas = envolver(d.nombre.toUpperCase(), tit, W - 2 * M);
+    for (let t = 92; lineas.length > 2 && t >= 64; t -= 8) { tit = `700 ${t}px ${OSW}`; paso = Math.round(t * 1.22); lineas = envolver(d.nombre.toUpperCase(), tit, W - 2 * M); }
+    c.font = tit; c.fillStyle = color; for (const l of lineas) { c.fillText(l, M, y); y += paso; }
+    return y + 26;
+  };
+  const hechos = (y, color, colk) => {
+    for (const [k, v] of [['Título', d.titulo], ...d.datos.filter(([k2]) => k2 !== 'Modalidad')]) {
+      c.font = TXT; c.fillStyle = colk; c.fillText(k, M, y);
+      c.font = TXTB; c.fillStyle = color;
+      const ls = envolver(v, TXTB, W - 2 * M - 230);
+      ls.forEach((l, i) => c.fillText(l, M + 230, y + i * 38)); y += 46 + (ls.length - 1) * 38;
+    }
+    return y;
+  };
+  const valores = (x0, yv, w, colLab, colNum, colDiv) => {
     const pesosCol = d.valores.length === 3 ? [0.3, 0.4, 0.3] : d.valores.map(() => 1 / d.valores.length);
     const inicioCol = pesosCol.map((_, i) => x0 + w * pesosCol.slice(0, i).reduce((a, b) => a + b, 0));
     d.valores.forEach(([k, v, antes], i) => {
       const cx = inicioCol[i] + (i === 0 ? 0 : 28);
-      if (i) { c.fillStyle = ACENTO; c.fillRect(inicioCol[i] - 1, yv + 4, 2, 92); }
-      const fin = esp(cx, yv, k.toUpperCase().replace(' DE', ''), LAB, SUAVE, 1.5);
-      if (antes) { c.font = `400 21px ${RO}`; c.fillStyle = SUAVE; const aw = c.measureText(antes).width; c.fillText(antes, fin + 10, yv + 2); c.fillRect(fin + 10, yv + 13, aw, 2); }
-      c.font = NUM; c.fillStyle = BLANCO; c.fillText(v, cx, yv + 34);
+      if (i) { c.fillStyle = colDiv; c.fillRect(inicioCol[i] - 1, yv + 4, 2, 92); }
+      const fin = esp(cx, yv, k.toUpperCase().replace(' DE', ''), LAB, colLab, 1.5);
+      if (antes) { c.font = `400 21px ${RO}`; c.fillStyle = colLab; const aw = c.measureText(antes).width; c.fillText(antes, fin + 10, yv + 2); c.fillRect(fin + 10, yv + 13, aw, 2); }
+      c.font = NUM; c.fillStyle = colNum; c.fillText(v, cx, yv + 34);
     });
-  }
-  // Franja inferior: botón y nota
-  const B0 = H - 176;
-  c.fillStyle = OSCURO; c.fillRect(0, B0, W, 176);
-  const tb = 'RESPÓNDEME Y TE ASESORO', fb = `700 34px ${RC}`, twb = espLen(tb, fb, 2), bx = (W - twb - 96) / 2;
-  c.fillStyle = CORAL; c.beginPath(); c.roundRect(bx, B0 + 22, twb + 96, 80, 40); c.fill();
-  esp(bx + 48, B0 + 22 + 19, tb, fb, BLANCO, 2);
-  if (d.nota) {
-    c.font = NOTA; c.fillStyle = SUAVE;
-    envolver(d.nota, NOTA, W - 2 * M).forEach((l, i) => { c.font = NOTA; c.fillText(l, (W - c.measureText(l).width) / 2, B0 + 110 + i * 30); });
+    return yv + 110;
+  };
+  const cta = (y) => {
+    const tb = 'RESPÓNDEME Y TE ASESORO', fb = `700 34px ${RC}`, twb = espLen(tb, fb, 2), bx = (W - twb - 96) / 2;
+    c.fillStyle = CORAL; c.beginPath(); c.roundRect(bx, y, twb + 96, 80, 40); c.fill();
+    esp(bx + 48, y + 19, tb, fb, BLANCO, 2);
+    return y + 80;
+  };
+  const nota = (y, color) => {
+    if (!d.nota) return;
+    c.font = NOTA; c.fillStyle = color;
+    envolver(d.nota, NOTA, W - 2 * M).forEach((l, i) => { c.font = NOTA; c.fillText(l, (W - c.measureText(l).width) / 2, y + i * 30); });
+  };
+
+  if (estilo === 'A') {
+    // A · panel verde
+    c.fillStyle = VERDE; c.fillRect(0, 0, W, H);
+    const FH = 690; foto_(150, 118, FH - 118); bandaLogo();
+    let y = FH + 50;
+    esp(M, y, d.etiqueta, LAB, CORAL, 3); y += 40;
+    y = titulo(y, BLANCO) + 4;
+    c.font = SUB; c.fillStyle = CLARO; c.fillText(d.institucion, M, y); y += 70;
+    y = hechos(y, BLANCO, SUAVE) + 22;
+    if (d.valores.length) { c.fillStyle = ACENTO; c.fillRect(M, y, W - 2 * M, 2); y += 30; y = valores(M, y, W - 2 * M, SUAVE, BLANCO, ACENTO) + 26; }
+    y = cta(y) + 22; nota(y, SUAVE);
+  } else if (estilo === 'C') {
+    // C · foto completa
+    c.fillStyle = OSCURO; c.fillRect(0, 0, W, H);
+    foto_(60, 118, H - 118);
+    const g = c.createLinearGradient(0, 520, 0, 940);
+    g.addColorStop(0, 'rgba(0,54,47,0)'); g.addColorStop(1, 'rgba(0,54,47,1)');
+    c.fillStyle = g; c.fillRect(0, 520, W, 420); c.fillStyle = OSCURO; c.fillRect(0, 940, W, H - 940);
+    bandaLogo();
+    let y = 740;
+    const tw = espLen(d.etiqueta, LAB, 3);
+    c.fillStyle = CORAL; c.beginPath(); c.roundRect(M, y, tw + 40, 46, 23); c.fill(); esp(M + 20, y + 10, d.etiqueta, LAB, BLANCO, 3); y += 72;
+    y = titulo(y, BLANCO) + 2;
+    c.font = SUB; c.fillStyle = '#CFE5E0';
+    envolver(`${d.institucion}  ·  ${d.titulo}`, SUB, W - 2 * M).slice(0, 2).forEach((l, i) => c.fillText(l, M, y + i * 42)); y += 70;
+    if (d.valores.length) {
+      const ch = 250; c.fillStyle = BLANCO; c.beginPath(); c.roundRect(M - 24, y, W - 2 * M + 48, ch, 28); c.fill();
+      c.font = TXTB; c.fillStyle = VERDE; c.fillText(d.datos.filter(([k]) => k !== 'Modalidad').map(([, v]) => v).join('   ·   '), M + 4, y + 26);
+      c.fillStyle = '#D9E8E5'; c.fillRect(M + 4, y + 82, W - 2 * M - 8, 2);
+      valores(M + 4, y + 110, W - 2 * M - 8, ACENTO, VERDE, '#D9E8E5'); y += ch + 34;
+    } else {
+      c.font = TXTB; c.fillStyle = BLANCO; c.fillText(d.datos.filter(([k]) => k !== 'Modalidad').map(([, v]) => v).join('   ·   '), M, y); y += 70;
+    }
+    y = cta(y) + 22; nota(y, CLARO);
+  } else {
+    // B · blanco editorial (por defecto)
+    c.fillStyle = BLANCO; c.fillRect(0, 0, W, H);
+    const FH = 660; foto_(150, 118, FH - 118); bandaLogo();
+    const tw = espLen(d.etiqueta, LAB, 3);
+    c.fillStyle = CORAL; c.fillRect(0, FH - 62, M + tw + 36, 62); esp(M, FH - 46, d.etiqueta, LAB, BLANCO, 3);
+    let y = titulo(FH + 40, VERDE) + 4;
+    c.font = SUB; c.fillStyle = ACENTO; c.fillText(d.institucion, M, y); y += 66;
+    y = hechos(y, VERDE, GRISV) + 28;
+    if (d.valores.length) {
+      c.fillStyle = VERDE; c.beginPath(); c.roundRect(M - 24, y, W - 2 * M + 48, 184, 24); c.fill();
+      esp(M + 4, y + 20, d.tituloValores, LAB, CLARO, 2);
+      valores(M + 4, y + 64, W - 2 * M - 8, SUAVE, BLANCO, ACENTO);
+    }
+    const B0 = H - 176;
+    c.fillStyle = OSCURO; c.fillRect(0, B0, W, 176);
+    cta(B0 + 22); nota(B0 + 110, SUAVE);
   }
   return new Promise((ok, mal) => cv.toBlob((b) => (b ? ok(b) : mal(new Error('No se pudo crear la imagen'))), 'image/png'));
 }
