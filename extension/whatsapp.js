@@ -15,17 +15,40 @@ const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 // Selectores según el WhatsApp Web actual (dic 2026): el buscador es un <input role="textbox"> sin "type"
 // y la caja del chat es un contenteditable con data-testid="conversation-compose-box-input".
 const CAMPO = 'input[role="textbox"], input:not([type]), input[type="text"], input[type="search"], [contenteditable="true"][role="textbox"], div[contenteditable="true"]';
+// Selectores y textos de WhatsApp Web. Estos son los de respaldo: en cada envío la extensión baja
+// ext/whatsapp.json desde la plataforma y los reemplaza. Si WhatsApp cambia su página, se corrige ese
+// archivo en GitHub y el arreglo llega al instante, sin actualizar la extensión.
+const SEL = {
+  buscador: ['#side input[aria-label*="Buscar"]', '#side input[aria-label*="Search"]'],
+  caja: ['#main [data-testid="conversation-compose-box-input"]', '#main footer [contenteditable="true"][role="textbox"]', '#main footer div[contenteditable="true"]'],
+  cabecera: '#main header',
+  lista: '#pane-side',
+  filas: '[role="row"], [role="listitem"], [role="button"], div[tabindex="-1"], div[tabindex="0"]',
+  filaGrupo: '[role="row"], [role="listitem"]',
+  nuevoChatIcono: '[data-icon="new-chat-outline"], [data-icon="new-chat"], [data-icon="chat-new"]',
+  nuevoChatTexto: 'nuevo chat|new chat',
+  fijas: 'nuevo grupo|nuevo contacto|nueva comunidad|new group|new contact|new community|contactos en whatsapp|contacts on whatsapp|no se encontr|no results',
+  otraVentana: 'abierto en otra ventana|open in another window',
+  esperaCarga: 60000,
+};
+let FIJAS = new RegExp(SEL.fijas, 'i');
+function aplicarConfig(c) {
+  if (!c || typeof c !== 'object') return;
+  for (const k of Object.keys(SEL)) if (c[k] !== undefined && typeof c[k] === typeof SEL[k]) SEL[k] = c[k];
+  if (Array.isArray(c.buscador)) SEL.buscador = c.buscador;
+  if (Array.isArray(c.caja)) SEL.caja = c.caja;
+  FIJAS = new RegExp(SEL.fijas, 'i');
+}
+const primero = (lista) => { for (const q of lista) { const el = document.querySelector(q); if (el) return el; } return null; };
+
 function cajaBusqueda() {
-  return document.querySelector('#side input[aria-label*="Buscar"], #side input[aria-label*="Search"]')
-    || document.querySelector(`#side ${CAMPO.split(', ').join(', #side ')}`);
+  return primero(SEL.buscador) || document.querySelector(`#side ${CAMPO.split(', ').join(', #side ')}`);
 }
 function cajaMensaje() {
-  return document.querySelector('#main [data-testid="conversation-compose-box-input"]')
-    || document.querySelector('#main footer [contenteditable="true"][role="textbox"]')
-    || document.querySelector('#main footer div[contenteditable="true"]');
+  return primero(SEL.caja);
 }
 function tituloChat() {
-  const h = document.querySelector('#main header');
+  const h = document.querySelector(SEL.cabecera);
   return h ? h.innerText : '';
 }
 function escribir(el, texto) {
@@ -51,14 +74,13 @@ function esElChat(numero, nombre) {
 
 // Fila de resultados que corresponde al número: la que muestra el número, o la única que aparece
 // (contacto guardado, se ve con su nombre). Nunca se elige "a ciegas" entre varias.
-const FIJAS = /nuevo grupo|nuevo contacto|nueva comunidad|new group|new contact|new community|contactos en whatsapp|contacts on whatsapp|no se encontr|no results/i;
 function filaDelNumero(contenedor, numero, excluir) {
   const ult8 = numero.slice(-8);
-  const filas = [...contenedor.querySelectorAll('[role="row"], [role="listitem"], [role="button"], div[tabindex="-1"], div[tabindex="0"]')]
+  const filas = [...contenedor.querySelectorAll(SEL.filas)]
     .filter((f) => f !== excluir && !f.contains(excluir) && f.offsetParent !== null && !FIJAS.test(f.innerText ?? ''));
   const exacta = filas.find((f) => digitos(f.innerText).includes(ult8) && f.innerText.length < 300);
   if (exacta) return exacta;
-  const conTitulo = [...new Set(filas.map((f) => f.closest('[role="row"], [role="listitem"]') ?? f).filter((f) => f.querySelector('span[title]')))];
+  const conTitulo = [...new Set(filas.map((f) => f.closest(SEL.filaGrupo) ?? f).filter((f) => f.querySelector('span[title]')))];
   return conTitulo.length === 1 ? conTitulo[0] : null;
 }
 function cerrarPanel(caja) {
@@ -72,7 +94,7 @@ async function porBuscador(numero) {
   if (!caja) return false;
   escribir(caja, numero.slice(-9));
   await pausa(700);
-  const fila = await esperar(() => filaDelNumero(document.querySelector('#pane-side') ?? document.querySelector('#side'), numero, caja), 3500);
+  const fila = await esperar(() => filaDelNumero(document.querySelector(SEL.lista) ?? document.querySelector('#side'), numero, caja), 3500);
   if (!fila) { cerrarPanel(caja); return false; }
   const nombre = fila.querySelector('span[title]')?.getAttribute('title') ?? '';
   clic(fila.querySelector('[tabindex]') ?? fila);
@@ -84,10 +106,10 @@ async function porBuscador(numero) {
 // Botón + (Nuevo chat) de WhatsApp Web: se pega el número en su buscador y se abre el chat,
 // sirva o no el número como contacto guardado. Así lo hace el ejecutivo a mano.
 function botonNuevoChat() {
-  const icono = document.querySelector('[data-icon="new-chat-outline"], [data-icon="new-chat"], [data-icon="chat-new"]');
+  const icono = document.querySelector(SEL.nuevoChatIcono);
   if (icono) return icono.closest('button, [role="button"]') ?? icono;
   return [...document.querySelectorAll('button, [role="button"]')]
-    .find((b) => /nuevo chat|new chat/i.test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`)) ?? null;
+    .find((b) => new RegExp(SEL.nuevoChatTexto, 'i').test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`)) ?? null;
 }
 async function porNuevoChat(numero) {
   const boton = await esperar(botonNuevoChat, 3000);
@@ -223,10 +245,10 @@ async function abrirChat({ telefono, texto, imagen, documento }) {
   const numero = digitos(telefono);
   if (numero.length < 8) return { ok: false, motivo: 'Número no válido' };
   // Nunca se navega ni se abre otra pestaña: eso hace que WhatsApp diga "abierto en otra ventana".
-  if (/abierto en otra ventana|open in another window/i.test(document.body.innerText.slice(0, 2000))) {
+  if (new RegExp(SEL.otraVentana, 'i').test(document.body.innerText.slice(0, 2000))) {
     return { ok: false, motivo: 'WhatsApp está abierto en otra ventana. En esta pestaña presiona "Usar aquí" y vuelve a enviar' };
   }
-  if (!(await esperar(() => document.querySelector('#pane-side'), 60000))) return { ok: false, motivo: 'WhatsApp Web aún no carga en su pestaña' };
+  if (!(await esperar(() => document.querySelector(SEL.lista), SEL.esperaCarga))) return { ok: false, motivo: 'WhatsApp Web aún no carga en su pestaña' };
   if (!esElChat(numero) && !(await porNuevoChat(numero)) && !(await porBuscador(numero))) {
     return { ok: false, motivo: 'Ese número no aparece en WhatsApp (revisa que esté bien escrito)' };
   }
@@ -255,6 +277,7 @@ async function abrirChat({ telefono, texto, imagen, documento }) {
 chrome.runtime.onMessage.addListener((m, _s, responder) => {
   if (m?.tipo === 'st-ping') { responder({ listo: true }); return false; }
   if (m?.tipo !== 'st-abrir-chat') return false;
+  aplicarConfig(m.config);
   abrirChat(m).then(responder).catch((e) => responder({ ok: false, motivo: String(e?.message ?? e) }));
   return true;
 });

@@ -59,7 +59,9 @@ async function abrirEnWhatsApp({ telefono, texto, imagen, documento }) {
   }
   await chrome.tabs.update(tab.id, { active: true });
   await chrome.windows.update(tab.windowId, { focused: true });
-  const pedido = { tipo: 'st-abrir-chat', telefono, texto, imagen: archivo, documento: documento?.datos ? documento : null };
+  // Selectores de WhatsApp publicados en la plataforma: los arreglos llegan sin actualizar la extensión.
+  const config = await fetch(`${PLATAFORMA}ext/whatsapp.json?v=${Date.now()}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const pedido = { tipo: 'st-abrir-chat', telefono, texto, imagen: archivo, documento: documento?.datos ? documento : null, config };
   // Espera a que el script de la extensión esté listo en la pestaña (recién abierta, tarda unos segundos).
   const listo = async () => chrome.tabs.sendMessage(tab.id, { tipo: 'st-ping' }).then((r) => Boolean(r?.listo)).catch(() => false);
   let ok = await listo();
