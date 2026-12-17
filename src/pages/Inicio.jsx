@@ -3,24 +3,90 @@ import { Link, useNavigate } from 'react-router-dom';
 import { postulantes, interacciones } from '../lib/datos.js';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { normalizarTexto, fechaHora, ESTADOS_POSTULANTE } from '../lib/formato.js';
+import { normalizarTexto } from '../lib/formato.js';
+import { ETAPAS, ETAPA, urgencia } from '../lib/seguimiento.js';
+import '../theme/inicio.css';
 
-const CANAL = { whatsapp: 'WhatsApp', outlook: 'Correo', llamada: 'Llamada', nota: 'Nota', sistema: 'Registro' };
+// Inicio: el día del ejecutivo de un vistazo. Todo sale de lo registrado en este equipo
+// (postulantes, próximo contacto y gestiones); no hay cifras ni textos de ejemplo.
+
+const CANAL = {
+  whatsapp: { t: 'WhatsApp', ic: 'whatsapp' },
+  outlook: { t: 'Correo', ic: 'correo' },
+  llamada: { t: 'Llamada', ic: 'telefono' },
+  nota: { t: 'Nota', ic: 'editar' },
+  sistema: { t: 'Propuesta', ic: 'documento' },
+};
 const ACCESOS = [
-  ['/atender', 'enviar', 'Enviar información', 'Propuesta, WhatsApp o correo en 4 pasos', 'pri'],
-  ['/postulantes', 'personas', 'Postulantes', 'Buscar, registrar y ver historial'],
+  ['/postulantes', 'personas', 'Postulantes', 'Planilla, historial y registro'],
   ['/carreras', 'birrete', 'Carreras y valores', 'Duración, título, matrícula y arancel'],
-  ['/mensajes', 'mensajes', 'Mensajes listos', 'Textos para cada etapa del proceso'],
+  ['/mensajes', 'mensajes', 'Mensajes listos', 'Textos para cada etapa'],
 ];
+const DIA = new Intl.DateTimeFormat('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+const HORA = new Intl.DateTimeFormat('es-CL', { hour: '2-digit', minute: '2-digit' });
 
-export default function Inicio() {
-  const { perfil, carreras } = useApp();
+function saludo(d = new Date()) {
+  const h = d.getHours();
+  return h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
+}
+
+function iniciales(nombre) {
+  const p = String(nombre ?? '').trim().split(/\s+/).filter(Boolean);
+  return ((p[0]?.[0] ?? '') + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase() || '·';
+}
+
+// Tono estable por persona (variaciones de la paleta institucional) para distinguir avatares.
+const TONOS = ['#004f45', '#008272', '#009c88', '#00362f', '#2f6f66', '#c4513a'];
+function tono(id) {
+  let h = 0;
+  for (const ch of String(id ?? '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return TONOS[h % TONOS.length];
+}
+
+function haceCuanto(iso, ahora = new Date()) {
+  const d = new Date(iso);
+  const min = Math.round((ahora - d) / 60000);
+  if (min < 1) return 'recién';
+  if (min < 60) return `hace ${min} min`;
+  const ini = new Date(ahora); ini.setHours(0, 0, 0, 0);
+  if (d >= ini) return `hoy, ${HORA.format(d)}`;
+  const ayer = new Date(ini); ayer.setDate(ayer.getDate() - 1);
+  if (d >= ayer) return `ayer, ${HORA.format(d)}`;
+  return d.toLocaleDateString('es-CL', { day: 'numeric', month: 'short' });
+}
+
+// Junta gestiones seguidas iguales (mismo postulante, canal y asunto) en una sola fila con contador.
+function agruparMovimientos(mov) {
+  const out = [];
+  for (const m of mov) {
+    const prev = out[out.length - 1];
+    const asunto = m.asunto ?? m.contenido?.slice(0, 70) ?? '';
+    if (prev && prev.postulante_id === m.postulante_id && prev.canal === m.canal && prev.asunto === asunto) prev.veces += 1;
+    else out.push({ ...m, asunto, veces: 1 });
+  }
+  return out;
+}
+
+function cuando(p, u) {
+  const d = new Date(p.proximo_seguimiento);
+  if (u === 'hoy') return `Hoy, ${HORA.format(d)}`;
+  const ini = new Date(); ini.setHours(0, 0, 0, 0);
+  const dias = Math.ceil((ini - d) / 86400000);
+  return dias <= 1 ? 'Atrasado desde ayer' : `Atrasado ${dias} días`;
+}
+
+function Avatar({ id, nombre, canal }) {
+  return (
+    <span className="ini-av" style={{ background: tono(id) }}>
+      {iniciales(nombre)}
+      {canal && CANAL[canal] && <i className={`ini-av-canal c-${canal}`}><Icono n={CANAL[canal].ic} t={11} /></i>}
+    </span>
+  );
+}
+
+function Buscador({ lista, carreras }) {
   const nav = useNavigate();
-  const [lista, setLista] = useState([]);
-  const [mov, setMov] = useState([]);
   const [q, setQ] = useState('');
-  useEffect(() => { postulantes.lista().then(setLista); interacciones.recientes().then(setMov); }, []);
-
   const res = useMemo(() => {
     const n = normalizarTexto(q).trim();
     if (n.length < 2) return null;
@@ -30,68 +96,200 @@ export default function Inicio() {
       c: carreras.filter((c) => normalizarTexto(`${c.nombre} ${c.titulo ?? ''}`).includes(n)).slice(0, 5),
     };
   }, [q, lista, carreras]);
+  return (
+    <div className="ini-buscar">
+      <div className="ini-buscar-caja">
+        <Icono n="buscar" t={19} />
+        <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setQ('')} placeholder="Buscar postulante (nombre, RUT, teléfono) o carrera" aria-label="Buscar" />
+      </div>
+      {res && (
+        <div className="ini-res">
+          {res.p.length > 0 && <small>Postulantes</small>}
+          {res.p.map((p) => (
+            <button key={p.id} onClick={() => nav(`/postulantes/${p.id}`)}>
+              <Avatar id={p.id} nombre={p.nombre} /><span><b>{p.nombre}</b><em>{p.carreras?.nombre ?? 'Sin carrera'}</em></span>
+            </button>
+          ))}
+          {res.c.length > 0 && <small>Carreras</small>}
+          {res.c.map((c) => (
+            <button key={c.id} onClick={() => nav(`/carreras?id=${encodeURIComponent(c.id)}`)}>
+              <span className="ini-res-ic"><Icono n="birrete" t={16} /></span><span><b>{c.nombre}</b><em>{c.institucion}{c.modalidades?.length ? ` · ${c.modalidades.join(', ')}` : ''}</em></span>
+            </button>
+          ))}
+          {!res.p.length && !res.c.length && (
+            <div className="ini-res-nada">Sin coincidencias. <Link to={`/atender?nombre=${encodeURIComponent(q)}`}>Atender a «{q.trim()}» como postulante nuevo</Link></div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
-  const finDia = new Date(); finDia.setHours(23, 59, 59);
-  const hoy = lista.filter((p) => p.proximo_seguimiento && new Date(p.proximo_seguimiento) <= finDia && !['matriculado', 'descartado'].includes(p.estado))
-    .sort((a, b) => new Date(a.proximo_seguimiento) - new Date(b.proximo_seguimiento));
+function Kpis({ k }) {
+  const items = [
+    ['vencido', 'alerta', 'Atrasados', 'Contactos que ya debían hacerse'],
+    ['hoy', 'reloj', 'Para hoy', 'Agendados para hoy'],
+    ['semana', 'calendario', 'Próximos 7 días', 'Agendados esta semana'],
+    ['activos', 'personas', 'En proceso', 'Postulantes sin cerrar'],
+  ];
+  return (
+    <section className="ini-kpis">
+      {items.map(([id, ic, t, d]) => (
+        <Link key={id} to={id === 'activos' ? '/postulantes' : `/postulantes?agenda=${id}`} className={`ini-kpi k-${id} ${id === 'vencido' && k[id] ? 'alerta' : ''}`} title={d}>
+          <span className="ini-kpi-ic"><Icono n={ic} t={20} /></span>
+          <b>{k[id]}</b>
+          <span className="ini-kpi-t">{t}</span>
+        </Link>
+      ))}
+    </section>
+  );
+}
+
+function Agenda({ pend, total, proximo }) {
+  const nav = useNavigate();
+  return (
+    <div className="ini-card ini-agenda">
+      <header>
+        <h2>Tu agenda de hoy</h2>
+        {pend.length > 0 && <Link to="/postulantes?agenda=hoy" className="ini-ver">Ver planilla <Icono n="flecha" t={15} /></Link>}
+      </header>
+      {pend.length === 0 && (
+        <div className="ini-vacio">
+          <span className="ini-vacio-ic"><Icono n={total ? 'check' : 'personas'} t={22} /></span>
+          {total
+            ? <p><b>Estás al día.</b> No tienes contactos atrasados ni agendados para hoy.{proximo && <> El próximo es <Link to={`/postulantes/${proximo.id}`}>{proximo.nombre}</Link>, el {DIA.format(new Date(proximo.proximo_seguimiento))}.</>}</p>
+            : <p><b>Aún no registras postulantes.</b> Al atender al primero, aquí verás a quién contactar cada día.</p>}
+        </div>
+      )}
+      <ul>
+        {pend.slice(0, 7).map(({ p, u }) => {
+          const e = ETAPA[p.estado ?? 'nuevo'] ?? ETAPA.nuevo;
+          return (
+            <li key={p.id} className={u}>
+              <Link to={`/postulantes/${p.id}`} className="ini-agenda-quien">
+                <Avatar id={p.id} nombre={p.nombre} />
+                <span><b>{p.nombre}</b><em>{p.carreras?.nombre ?? 'Sin carrera'}</em></span>
+              </Link>
+              <span className="ini-etapa" style={{ color: e.color, background: e.fondo }}>{e.nombre}</span>
+              <span className={`ini-cuando ${u}`}>{cuando(p, u)}</span>
+              <button className="ini-btn" onClick={() => nav(`/atender?p=${p.id}&tipo=seguimiento`)}>Contactar</button>
+            </li>
+          );
+        })}
+      </ul>
+      {pend.length > 7 && <Link to="/postulantes?agenda=vencido" className="ini-mas">y {pend.length - 7} más en la planilla</Link>}
+    </div>
+  );
+}
+
+function Accesos({ horizontal }) {
+  return (
+    <div className={`ini-accesos ${horizontal ? 'h' : ''}`}>
+      <Link to="/atender" className="ini-cta">
+        <span className="ini-cta-ic"><Icono n="enviar" t={22} /></span>
+        <span><b>Enviar información</b><em>Propuesta, WhatsApp o correo en 4 pasos</em></span>
+        <Icono n="flecha" t={18} />
+      </Link>
+      {ACCESOS.map(([to, ic, t, d]) => (
+        <Link key={to} to={to} className="ini-acceso">
+          <span className="ini-acceso-ic"><Icono n={ic} t={20} /></span>
+          <span><b>{t}</b><em>{d}</em></span>
+          <Icono n="flecha" t={16} />
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function Actividad({ mov }) {
+  const grupos = agruparMovimientos(mov).slice(0, 7);
+  return (
+    <div className="ini-card ini-actividad">
+      <header><h2>Actividad reciente</h2></header>
+      {grupos.length === 0 && <p className="ini-nota">Aquí aparecerán los mensajes, llamadas y propuestas que registres.</p>}
+      <ol>
+        {grupos.map((m) => (
+          <li key={m.id}>
+            <Link to={`/postulantes/${m.postulante_id}`}>
+              <Avatar id={m.postulante_id} nombre={m.postulantes?.nombre} canal={m.canal} />
+              <span className="ini-act-txt">
+                <b>{m.postulantes?.nombre ?? 'Postulante'}</b>
+                <em>{CANAL[m.canal]?.t ?? m.canal} · {m.asunto}{m.veces > 1 && <i className="ini-veces">×{m.veces}</i>}</em>
+              </span>
+              <time dateTime={m.created_at}>{haceCuanto(m.created_at)}</time>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Embudo({ lista }) {
+  const tot = lista.length;
+  const etapas = ETAPAS.map((e) => ({ ...e, n: lista.filter((p) => (p.estado ?? 'nuevo') === e.id).length })).filter((e) => e.n);
+  const mat = lista.filter((p) => p.estado === 'matriculado').length;
+  return (
+    <div className="ini-card ini-embudo">
+      <header>
+        <h2>Tus postulantes por etapa</h2>
+        <span className="ini-total"><b>{tot}</b> en total{mat > 0 && <> · <b>{mat}</b> matriculado{mat > 1 ? 's' : ''}</>}</span>
+      </header>
+      <div className="ini-barra" role="img" aria-label="Distribución por etapa">
+        {etapas.map((e) => <Link key={e.id} to={`/postulantes?estado=${e.id}`} style={{ flexGrow: e.n, background: e.color }} title={`${e.nombre}: ${e.n}`} />)}
+      </div>
+      <div className="ini-leyenda">
+        {etapas.map((e) => (
+          <Link key={e.id} to={`/postulantes?estado=${e.id}`}><i style={{ background: e.color }} />{e.nombre}<b>{e.n}</b></Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Inicio() {
+  const { perfil, carreras } = useApp();
+  const [lista, setLista] = useState([]);
+  const [mov, setMov] = useState([]);
+  useEffect(() => { postulantes.lista().then(setLista); interacciones.recientes().then(setMov); }, []);
+
+  const { k, pend, proximo } = useMemo(() => {
+    const k = { vencido: 0, hoy: 0, semana: 0, activos: 0 };
+    const pend = [];
+    let proximo = null;
+    for (const p of lista) {
+      const u = urgencia(p);
+      if (u !== 'cerrado') k.activos += 1;
+      if (u === 'vencido' || u === 'hoy') { k[u] += 1; pend.push({ p, u }); }
+      if (u === 'hoy' || u === 'semana') k.semana += 1;
+      if ((u === 'semana' || u === 'futuro') && (!proximo || p.proximo_seguimiento < proximo.proximo_seguimiento)) proximo = p;
+    }
+    pend.sort((a, b) => a.p.proximo_seguimiento.localeCompare(b.p.proximo_seguimiento));
+    return { k, pend, proximo };
+  }, [lista]);
+
+  const nombre = perfil.nombre?.split(' ')[0] ?? '';
+  const hoy = DIA.format(new Date());
 
   return (
-    <div className="inicio">
-      <section className="portada">
-        <h1>Hola, {perfil.nombre.split(' ')[0]}</h1>
-        <div className="buscador">
-          <Icono n="buscar" />
-          <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busca un postulante (nombre, RUT, teléfono) o una carrera" />
+    <div className={`ini ini-${localStorage.getItem('st-inicio-diseno') ?? 'a'}`}>
+      <section className="ini-hero">
+        <div className="ini-hola">
+          <span className="ini-fecha">{hoy.charAt(0).toUpperCase() + hoy.slice(1)}</span>
+          <h1>{saludo()}{nombre && `, ${nombre}`}</h1>
+          <p>{pend.length ? `Tienes ${pend.length} ${pend.length === 1 ? 'contacto pendiente' : 'contactos pendientes'} para hoy.` : lista.length ? 'No tienes contactos pendientes para hoy.' : 'Empieza atendiendo a tu primer postulante.'}</p>
         </div>
-        {res && (
-          <div className="resultados">
-            {res.p.map((p) => <button key={p.id} onClick={() => nav(`/postulantes/${p.id}`)}><Icono n="usuario" t={16} /><b>{p.nombre}</b><span>{p.carreras?.nombre ?? 'Sin carrera'}</span></button>)}
-            {res.c.map((c) => <button key={c.id} onClick={() => nav(`/carreras?id=${encodeURIComponent(c.id)}`)}><Icono n="birrete" t={16} /><b>{c.nombre}</b><span>{c.institucion}{c.modalidades?.length ? ` · ${c.modalidades.join(', ')}` : ''}</span></button>)}
-            {!res.p.length && !res.c.length && <div className="nada">No hay coincidencias. <Link to={`/atender?nombre=${encodeURIComponent(q)}`}>Atender como postulante nuevo</Link></div>}
-          </div>
-        )}
+        <Buscador lista={lista} carreras={carreras} />
       </section>
-
-      <section className="accesos">
-        {ACCESOS.map(([to, ic, t, d, cl]) => (
-          <Link key={to} to={to} className={`acceso ${cl ?? ''}`}><Icono n={ic} t={28} /><b>{t}</b><span>{d}</span></Link>
-        ))}
+      <Kpis k={k} />
+      <section className="ini-grid">
+        <Agenda pend={pend} total={lista.length} proximo={proximo} />
+        <Accesos />
       </section>
-
-      {(hoy.length > 0 || mov.length > 0) && (
-        <section className="dos-col">
-          {hoy.length > 0 && (
-            <div className="panel">
-              <h2><Icono n="reloj" t={18} /> Para contactar hoy</h2>
-              {hoy.slice(0, 8).map((p) => (
-                <div key={p.id} className="fila-lista">
-                  <Link to={`/postulantes/${p.id}`}><b>{p.nombre}</b><span>{p.carreras?.nombre ?? ''} · {fechaHora(p.proximo_seguimiento)}</span></Link>
-                  <button className="btn peq" onClick={() => nav(`/atender?p=${p.id}&tipo=seguimiento`)}>Contactar</button>
-                </div>
-              ))}
-            </div>
-          )}
-          {mov.length > 0 && (
-            <div className="panel">
-              <h2><Icono n="mensajes" t={18} /> Últimos movimientos</h2>
-              {mov.slice(0, 8).map((m) => (
-                <Link key={m.id} to={`/postulantes/${m.postulante_id}`} className="fila-lista">
-                  <span className={`canal ${m.canal}`}>{CANAL[m.canal] ?? m.canal}</span>
-                  <span className="crece"><b>{m.postulantes?.nombre}</b><span>{m.asunto ?? m.contenido?.slice(0, 60)}</span></span>
-                  <span className="suave peq">{fechaHora(m.created_at)}</span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
-      {lista.length > 0 && (
-        <section className="resumen">
-          {Object.entries(ESTADOS_POSTULANTE).map(([k, t]) => [k, t, lista.filter((p) => p.estado === k).length]).filter(([, , n]) => n).map(([k, t, n]) => (
-            <Link key={k} to={`/postulantes?estado=${k}`}><b>{n}</b><span>{t}</span></Link>
-          ))}
-        </section>
-      )}
+      <section className="ini-grid">
+        <Actividad mov={mov} />
+        {lista.length > 0 && <Embudo lista={lista} />}
+      </section>
     </div>
   );
 }
