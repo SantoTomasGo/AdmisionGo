@@ -40,7 +40,8 @@ export default function Atender() {
   const [frase, setFrase] = useState('');
   const [extra, setExtra] = useState({});
   const [editado, setEditado] = useState(null);
-  const [listo, setListo] = useState(null); // { post } tras enviar
+  const [listo, setListo] = useState(null);
+  const [envio, setEnvio] = useState(null); // respuesta real de la extensión
   const celular = puedeCompartir();
   const [ficha, setFicha] = useState(null); // { blob, url } imagen de la carrera para WhatsApp
 
@@ -135,7 +136,9 @@ export default function Atender() {
     }
     const imagen = ficha ? { datos: await blobABase64(ficha.blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` } : null;
     const documento = malla ? { datos: await blobABase64(malla.blob), tipo: 'application/pdf', nombre: malla.nombre } : null;
+    setEnvio({ ok: null, motivo: 'Abriendo el chat en tu WhatsApp…' });
     const r = await enviarWhatsApp(cli.telefono, texto, imagen, documento);
+    setEnvio(r);
     avisar(r.motivo);
     await registrar('whatsapp');
   }
@@ -278,6 +281,7 @@ export default function Atender() {
           {carrera && <p className={`adjunto ${malla ? 'ok' : ''}`}><Icono n="documento" t={15} /> {malla ? `Se adjunta la malla curricular oficial (${malla.nombre})` : 'Esta carrera aún no tiene la malla oficial copiada: se envía sin adjunto.'}</p>}
           {bloqueo && <p className="nota-p">{bloqueo}</p>}
           {canal === 'whatsapp' && !telefonoWhatsApp(cli.telefono) && <p className="nota-p">Para enviar por WhatsApp agrega el teléfono en el paso 1.</p>}
+          {envio && canal === 'whatsapp' && <p className={`envio-wsp ${envio.ok === false ? 'error' : envio.ok ? 'ok' : ''}`}>{envio.ok === false ? 'WhatsApp: ' : ''}{envio.motivo}</p>}
           {listo && (
             <div className="hecho">
               <Icono n="check" /> <span>Guardado en el historial de <Link to={`/postulantes/${listo.post.id}`}>{listo.post.nombre}</Link>. ¿Cuándo lo vuelves a contactar?</span>

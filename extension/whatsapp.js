@@ -326,12 +326,12 @@ async function abrirChat({ telefono, texto, imagen, documento, yaAbierto }) {
   }
   if (!(await esperar(() => document.querySelector(SEL.lista), SEL.esperaCarga))) return { ok: false, motivo: 'WhatsApp Web aún no carga en su pestaña' };
   if (yaAbierto) {
-    // La pestaña se abrió con el enlace de WhatsApp (web.whatsapp.com/send): el chat carga solo.
-    if (!(await esperar(() => esElChat(numero) && cajaMensaje(), 45000, 250))) {
+    // La pestaña se abrió con el enlace de WhatsApp (web.whatsapp.com/send): la extensión ya confirmó el chat.
+    if (!(await esperar(cajaMensaje, 15000, 250))) {
       return { ok: false, motivo: 'Ese número no aparece en WhatsApp (revisa que esté bien escrito)' };
     }
     await pausa(800);
-  } else if (!esElChat(numero) && !(await porMetodoClaro(numero)) && !(await porNuevoChat(numero))) {
+  } else if (!esElChat(numero) && !(await porNuevoChat(numero)) && !(await porMetodoClaro(numero))) {
     // Como en Claro Go: si la búsqueda no calza, la misma pestaña abre el chat con el enlace de WhatsApp.
     return { ok: false, porEnlace: true };
   }

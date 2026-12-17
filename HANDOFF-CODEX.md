@@ -146,7 +146,7 @@ docs/   arquitectura, fuentes, identidad-visual, puesta-en-marcha, opcional-supa
 
 **Archivos que están en una rama y no en main:** la rama `origin/claude/project-thread-4bdor4` (PR #1, hilo de imágenes) tiene `src/lib/promptImagen.js` (prompts de ChatGPT por carrera, botón "Copiar prompt de imagen" en Catálogo, `npm run prompts` → `docs/prompts-imagenes-carreras.md`), `tests/promptImagen.test.js` y `scripts/disenos-ficha.py` (referencia del diseño B). Revisar ese PR antes de mezclarlo.
 
-**Versiones actuales:** web **2.12.1** (`package.json`), extensión **1.16.1** (`extension/manifest.json`, release `ext-v1.16.1`, commit 91b020b).
+**Versiones actuales:** web **2.12.1** (`package.json`), extensión **1.16.2** (`extension/manifest.json`, release `ext-v1.16.2`).
 
 ## 6. Flujo de punta a punta (lo que hace el ejecutivo)
 
@@ -196,7 +196,7 @@ docs/   arquitectura, fuentes, identidad-visual, puesta-en-marcha, opcional-supa
 - Aparecen tooltips nuevos ("Visualiza llamadas recientes…", con X) y banners ("Llega a más clientes más rápido" en Business) que tapan el panel: `cerrarAvisos()`.
 
 ### Diferencia pendiente con Claro Go
-GoExt **no usa content script persistente**: inyecta la función con `chrome.scripting.executeScript({func})` en cada uso, así el código siempre está fresco y no queda "huérfano" tras actualizar. AdmisionGo usa el content script `whatsapp.js` y lo inyecta con `files:` si no responde al ping. Si sigue fallando en el WhatsApp real, **el siguiente paso recomendado** es pasar `porMetodoClaro` + pegado a `executeScript({func})` exactamente como `chatRapido`/`soloLamina` de GoExt.
+GoExt **no usa content script persistente**: inyecta la función con `chrome.scripting.executeScript({func})` en cada uso, así el código siempre está fresco y no queda "huérfano" tras actualizar. AdmisionGo usa el content script `whatsapp.js` y lo inyecta con `files:` si no responde al ping. Si sigue fallando en el WhatsApp real (1.16.2 aún usa el content script para pegar), **el siguiente paso recomendado** es pasar `porMetodoClaro` + pegado a `executeScript({func})` exactamente como `chatRapido`/`soloLamina` de GoExt.
 
 ## 8. Instalación y actualización de la extensión (Windows)
 
@@ -261,15 +261,16 @@ GoExt **no usa content script persistente**: inyecta la función con `chrome.scr
 | Texto duplicado o no se borraba | Editor Lexical ignora execCommand('delete') | `vaciar()` con Range + beforeinput (1.15.2) |
 | "Ese número no aparece en WhatsApp" | Tooltip "Visualiza llamadas recientes" con X confundía el panel; el panel Nuevo chat quedaba abierto de un intento anterior; el buscador de Nuevo chat se excluía por decir "Buscar…" | `cerrarAvisos`, `cajaNuevoChat`, `buscadorPrincipal` (1.15.4) |
 | 1.15.3 rota | Dispatch inmediato tomó el commit anterior | Publicada 1.15.4; luego 1.16.0 (método Claro Go) y 1.16.1 (nunca el buscador principal) |
+| 1.16.1 en Edge real (927690949): el + falló, el respaldo cambió la pestaña a /send?phone=, WhatsApp abrió el chat en ~10 s **sin recargar** (diálogo "Iniciando chat"), pero quedó vacío | `tabs.onUpdated` 'complete' nunca llega (WhatsApp no recarga); fondo.js esperaba 60 s. Además la web no mostraba el resultado real | **1.16.2**: texto en la URL (`/send?phone=…&text=…`, como Claro Go); en vez de 'complete', `executeScript` cada 300 ms (máx 20 s) hasta ver caja + número en cabecera o el texto en la caja; luego ficha y malla. Orden del modo rápido: `porNuevoChat` (código probado en su WhatsApp a las 13:32) y luego `porMetodoClaro`. La web muestra en Atender (`.envio-wsp`) lo que respondió la extensión. |
 
 ## 13. Estado exacto y pendientes
 
 **Probado en el WhatsApp real de eduardo:** hasta la 1.15.2: el pegado de imagen y texto funcionó en chats ya abiertos; la búsqueda de números nuevos falló (motivo de 1.15.3 en adelante). La 1.15.2 estaba instalada en su Edge. La sesión en su PC reparó a mano su actualizador.
 
-**Probado solo con mocks:** 1.16.1 completa (método +, panel abierto, tooltip, contacto guardado, respaldo `/send` en la misma pestaña, malla después de enviar). Outlook .eml validado por parseo (X-Unsent, To, Subject, logo, ficha ~216 KB, malla). Móvil validado con capturas en Pixel 7.
+**Probado en real (17-12, 14:40):** 1.16.1 abrió el chat por el respaldo pero no pegó nada (ver tabla §12). **Probado solo con mocks:** 1.16.2 (respaldo sin esperar 'complete') y 1.16.1 completa (método +, panel abierto, tooltip, contacto guardado, respaldo `/send` en la misma pestaña, malla después de enviar). Outlook .eml validado por parseo (X-Unsent, To, Subject, logo, ficha ~216 KB, malla). Móvil validado con capturas en Pixel 7.
 
 **Pendiente inmediato:**
-1. Probar **1.16.1** en su **Edge y Chrome (WhatsApp Business)** con el número **927690949**, **sin enviar**.
+1. Probar **1.16.2** en su **Edge y Chrome (WhatsApp Business)** con el número **927690949**, **sin enviar**.
 2. Si falla, aplicar el siguiente paso de §7: `executeScript({func})` como GoExt. Si es solo un selector, editar `ext/whatsapp.json`.
 3. Confirmar que el actualizador lleva la 1.16.1 a su carpeta sin intervención (tarea cada 30 min + activación en inactividad). Si su Edge quedó en una versión vieja, una vez: re-ejecutar el instalador y Recargar en edge://extensions.
 

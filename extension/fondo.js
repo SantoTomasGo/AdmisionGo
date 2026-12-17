@@ -72,18 +72,28 @@ async function abrirEnWhatsApp({ telefono, texto, imagen, documento }) {
   }
   const r = await chrome.tabs.sendMessage(tab.id, pedido);
   if (!r?.porEnlace) return r;
-  // Igual que Claro Go: si el buscador no encontró el chat, la MISMA pestaña abre el enlace de WhatsApp
-  // (web.whatsapp.com/send?phone=…). No es otra pestaña, así que no aparece "Usar aquí".
+  // Igual que Claro Go: si el + no abrió el chat, la MISMA pestaña abre el enlace de WhatsApp con el
+  // texto ya escrito (web.whatsapp.com/send?phone=…&text=…). No es otra pestaña: no aparece "Usar aquí".
+  // WhatsApp lo resuelve sin recargar (muestra "Iniciando chat"), así que NO se espera 'complete':
+  // se consulta la pestaña cada 300 ms hasta ver el chat de ese número (máximo 20 s).
   const numero = String(telefono ?? '').replace(/\D/g, '');
-  await chrome.tabs.update(tab.id, { url: `https://web.whatsapp.com/send?phone=${numero}`, active: true });
-  await new Promise((ok) => {
-    const fin = setTimeout(ok, 60000);
-    const fn = (id, info) => { if (id === tab.id && info.status === 'complete') { clearTimeout(fin); chrome.tabs.onUpdated.removeListener(fn); ok(); } };
-    chrome.tabs.onUpdated.addListener(fn);
-  });
-  let listoNuevo = false;
-  for (let i = 0; !listoNuevo && i < 40; i++) { await new Promise((res) => setTimeout(res, 500)); listoNuevo = await listo(); }
-  if (!listoNuevo) await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['whatsapp.js'] }).catch(() => {});
+  await chrome.tabs.update(tab.id, { url: `https://web.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(texto ?? '')}`, active: true });
+  const ult8 = numero.slice(-8);
+  let abierto = false;
+  for (let i = 0; !abierto && i < 67; i++) {
+    await new Promise((res) => setTimeout(res, 300));
+    // Chat listo = hay caja de mensaje y la cabecera muestra el número (no guardado) o la caja ya trae
+    // el texto que WhatsApp escribió desde el enlace (contacto guardado: la cabecera muestra su nombre).
+    const [x] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: (u8, inicio) => {
+      const t = (document.querySelector('#main header')?.innerText ?? '').replace(/\D/g, '');
+      const caja = document.querySelector('#main [data-testid="conversation-compose-box-input"], #main footer [contenteditable="true"]');
+      return Boolean(caja && (t.includes(u8) || (inicio && caja.innerText.replace(/\s+/g, '').includes(inicio))));
+    }, args: [ult8, String(texto ?? '').replace(/\s+/g, '').slice(0, 20)] }).catch(() => [null]);
+    abierto = Boolean(x?.result);
+  }
+  if (!abierto) return { ok: false, motivo: 'WhatsApp no abrió el chat de ese número en 20 segundos (revisa el número)' };
+  // Si WhatsApp recargó la página, el script de la extensión se vuelve a poner.
+  if (!(await listo())) await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['whatsapp.js'] }).catch(() => {});
   return chrome.tabs.sendMessage(tab.id, { ...pedido, yaAbierto: true });
 }
 
