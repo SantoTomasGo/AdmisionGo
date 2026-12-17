@@ -1,8 +1,9 @@
 // Content script en web.whatsapp.com: abre el chat del postulante DENTRO de la pestaña ya abierta
 // (sin recargar ni abrir pestañas) y deja el mensaje escrito. Nunca envía: el ejecutivo presiona Enter.
-// 1) Busca el número en el buscador de WhatsApp Web (contactos y chats existentes).
-// 2) Si no aparece, abre el chat con un enlace interno que WhatsApp Web resuelve sin recargar.
+// 1) Botón + (Nuevo chat): escribe el número y abre ese chat (contacto guardado o no).
+// 2) Si no, el botón Buscar del panel de chats.
 // 3) Solo pega si el chat abierto corresponde al número (evita escribir en otro chat).
+// Nunca navega ni recarga: así WhatsApp no pide "Usar aquí".
 const esperar = (fn, ms = 6000, paso = 150) => new Promise((ok) => {
   const t0 = Date.now();
   const tick = () => { const r = fn(); if (r) return ok(r); if (Date.now() - t0 > ms) return ok(null); setTimeout(tick, paso); };
@@ -11,13 +12,16 @@ const esperar = (fn, ms = 6000, paso = 150) => new Promise((ok) => {
 const digitos = (s) => String(s ?? '').replace(/\D/g, '');
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Selectores según el WhatsApp Web actual (dic 2026): el buscador es un <input role="textbox"> sin "type"
+// y la caja del chat es un contenteditable con data-testid="conversation-compose-box-input".
+const CAMPO = 'input[role="textbox"], input:not([type]), input[type="text"], input[type="search"], [contenteditable="true"][role="textbox"], div[contenteditable="true"]';
 function cajaBusqueda() {
-  return document.querySelector('#side [contenteditable="true"][role="textbox"]')
-    || document.querySelector('#side div[contenteditable="true"]')
-    || document.querySelector('#side input[type="text"]');
+  return document.querySelector('#side input[aria-label*="Buscar"], #side input[aria-label*="Search"]')
+    || document.querySelector(`#side ${CAMPO.split(', ').join(', #side ')}`);
 }
 function cajaMensaje() {
-  return document.querySelector('#main footer [contenteditable="true"][role="textbox"]')
+  return document.querySelector('#main [data-testid="conversation-compose-box-input"]')
+    || document.querySelector('#main footer [contenteditable="true"][role="textbox"]')
     || document.querySelector('#main footer div[contenteditable="true"]');
 }
 function tituloChat() {
@@ -45,19 +49,34 @@ function esElChat(numero, nombre) {
   return digitos(t).includes(numero.slice(-8));
 }
 
+// Fila de resultados que corresponde al número: la que muestra el número, o la única que aparece
+// (contacto guardado, se ve con su nombre). Nunca se elige "a ciegas" entre varias.
+const FIJAS = /nuevo grupo|nuevo contacto|nueva comunidad|new group|new contact|new community|contactos en whatsapp|contacts on whatsapp|no se encontr|no results/i;
+function filaDelNumero(contenedor, numero, excluir) {
+  const ult8 = numero.slice(-8);
+  const filas = [...contenedor.querySelectorAll('[role="row"], [role="listitem"], [role="button"], div[tabindex="-1"], div[tabindex="0"]')]
+    .filter((f) => f !== excluir && !f.contains(excluir) && f.offsetParent !== null && !FIJAS.test(f.innerText ?? ''));
+  const exacta = filas.find((f) => digitos(f.innerText).includes(ult8) && f.innerText.length < 300);
+  if (exacta) return exacta;
+  const conTitulo = [...new Set(filas.map((f) => f.closest('[role="row"], [role="listitem"]') ?? f).filter((f) => f.querySelector('span[title]')))];
+  return conTitulo.length === 1 ? conTitulo[0] : null;
+}
+function cerrarPanel(caja) {
+  escribir(caja, '');
+  caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
+}
+
+// Botón Buscar del panel de chats ("Buscar un chat o iniciar uno nuevo").
 async function porBuscador(numero) {
   const caja = await esperar(cajaBusqueda, 4000);
   if (!caja) return false;
   escribir(caja, numero.slice(-9));
-  // Resultados: filas del panel lateral; se toma la primera que no sea encabezado.
-  const fila = await esperar(() => {
-    const filas = [...document.querySelectorAll('#pane-side [role="listitem"], #pane-side [role="row"], [aria-label][role="grid"] [role="row"]')];
-    return filas.find((f) => f.querySelector('span[title]')) ?? null;
-  }, 2500);
-  if (!fila) { escribir(caja, ''); return false; }
+  await pausa(700);
+  const fila = await esperar(() => filaDelNumero(document.querySelector('#pane-side') ?? document.querySelector('#side'), numero, caja), 3500);
+  if (!fila) { cerrarPanel(caja); return false; }
   const nombre = fila.querySelector('span[title]')?.getAttribute('title') ?? '';
   clic(fila.querySelector('[tabindex]') ?? fila);
-  const ok = await esperar(() => esElChat(numero, nombre), 3000);
+  const ok = await esperar(() => esElChat(numero, nombre), 4000);
   escribir(caja, '');
   return Boolean(ok);
 }
@@ -73,23 +92,21 @@ function botonNuevoChat() {
 async function porNuevoChat(numero) {
   const boton = await esperar(botonNuevoChat, 3000);
   if (!boton) return false;
-  const antes = new Set(document.querySelectorAll('[contenteditable="true"], input[type="text"]'));
+  const antes = new Set(document.querySelectorAll(CAMPO));
   clic(boton);
-  const caja = await esperar(() => [...document.querySelectorAll('[contenteditable="true"], input[type="text"]')]
-    .find((el) => !antes.has(el) && !el.closest('#main') && el.offsetParent !== null) ?? null, 3000);
+  const caja = await esperar(() => [...document.querySelectorAll(CAMPO)]
+    .find((el) => !antes.has(el) && !el.closest('#main') && el.offsetParent !== null) ?? null, 4000);
   if (!caja) return false;
   escribir(caja, numero.startsWith('56') ? `+${numero}` : numero);
-  const panel = caja.closest('span > div, [data-animate-drawer], section, div[tabindex="-1"]')?.parentElement ?? document.body;
-  const ult8 = numero.slice(-8);
-  const fila = await esperar(() => {
-    const filas = [...panel.querySelectorAll('[role="listitem"], [role="row"], [role="button"], div[tabindex="0"]')]
-      .filter((f) => f !== caja && !f.contains(caja) && f.offsetParent !== null);
-    return filas.find((f) => digitos(f.innerText).includes(ult8)) ?? filas.find((f) => f.querySelector('span[title]')) ?? null;
-  }, 4000);
-  if (!fila) { escribir(caja, ''); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return false; }
+  await pausa(900);
+  // El panel de Nuevo chat es el contenedor más cercano de la caja que también tiene la lista de resultados.
+  let panel = caja.parentElement;
+  while (panel && panel !== document.body && !panel.querySelector('[role="row"], [role="listitem"], [role="button"]:not(button)')) panel = panel.parentElement;
+  const fila = await esperar(() => filaDelNumero(panel ?? document.body, numero, caja), 5000);
+  if (!fila) { cerrarPanel(caja); return false; }
   const nombre = fila.querySelector('span[title]')?.getAttribute('title') ?? '';
   clic(fila.querySelector('[tabindex]') ?? fila);
-  return Boolean(await esperar(() => esElChat(numero, nombre), 4000));
+  return Boolean(await esperar(() => esElChat(numero, nombre), 5000));
 }
 
 // Deja el mensaje escrito en la caja del chat apenas se abre. Prueba pegar (conserva saltos de línea)
@@ -194,7 +211,7 @@ async function abrirChat({ telefono, texto, imagen }) {
   if (/abierto en otra ventana|open in another window/i.test(document.body.innerText.slice(0, 2000))) {
     return { ok: false, motivo: 'WhatsApp está abierto en otra ventana. En esta pestaña presiona "Usar aquí" y vuelve a enviar' };
   }
-  if (!(await esperar(() => document.querySelector('#pane-side'), 20000))) return { ok: false, motivo: 'WhatsApp Web aún no carga en su pestaña' };
+  if (!(await esperar(() => document.querySelector('#pane-side'), 60000))) return { ok: false, motivo: 'WhatsApp Web aún no carga en su pestaña' };
   if (!esElChat(numero) && !(await porNuevoChat(numero)) && !(await porBuscador(numero))) {
     return { ok: false, motivo: 'Ese número no aparece en WhatsApp (revisa que esté bien escrito)' };
   }
@@ -217,6 +234,7 @@ async function abrirChat({ telefono, texto, imagen }) {
 }
 
 chrome.runtime.onMessage.addListener((m, _s, responder) => {
+  if (m?.tipo === 'st-ping') { responder({ listo: true }); return false; }
   if (m?.tipo !== 'st-abrir-chat') return false;
   abrirChat(m).then(responder).catch((e) => responder({ ok: false, motivo: String(e?.message ?? e) }));
   return true;

@@ -54,16 +54,18 @@ export default function Atender() {
   useEffect(() => { setEditado(null); setListo(null); }, [carreraId, canal, tipo, cond, frase, cli, extra]);
 
   // Ficha de la carrera (imagen base + logo + valores con descuento), compuesta en el momento.
+  // Con trato femenino se usa la foto con una mujer, si la carrera la tiene.
+  const generoFicha = cli.nombre.trim() ? (generoPostulante(cli) ?? 'n') : 'n';
   useEffect(() => {
     let vivo = true;
     const car = carreras.find((c) => c.id === carreraId);
     if (!llevaFicha(car, tipo)) { setFicha(null); return undefined; }
     const v = elegirValor(valores, {});
-    componerFicha({ carrera: car, valor: tipo === 'propuesta' ? v : null, condiciones: cond, estilo })
+    componerFicha({ carrera: car, valor: tipo === 'propuesta' ? v : null, condiciones: cond, estilo, genero: generoFicha })
       .then((blob) => { if (vivo) setFicha((prev) => { if (prev) URL.revokeObjectURL(prev.url); return { blob, url: URL.createObjectURL(blob) }; }); })
       .catch(() => { if (vivo) setFicha(null); });
     return () => { vivo = false; };
-  }, [carreras, carreraId, tipo, cond, valores, estilo]);
+  }, [carreras, carreraId, tipo, cond, valores, estilo, generoFicha]);
   // Logo oficial en PNG para el correo (Outlook no muestra SVG).
   const [logo, setLogo] = useState(null);
   useEffect(() => { logoPng().then((blob) => setLogo({ blob, url: URL.createObjectURL(blob) })).catch(() => {}); }, []);

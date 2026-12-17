@@ -17,7 +17,7 @@ export async function enviarWhatsApp(telefono, texto, imagen = null) {
   }
   const id = Math.random().toString(36).slice(2);
   return new Promise((ok) => {
-    const t = setTimeout(() => { removeEventListener('message', fn); ok({ ok: false, motivo: 'WhatsApp no respondió. El mensaje está copiado: pégalo con Ctrl+V.' }); }, 30000);
+    const t = setTimeout(() => { removeEventListener('message', fn); ok({ ok: false, motivo: 'WhatsApp no respondió. El mensaje está copiado: pégalo con Ctrl+V.' }); }, 90000);
     function fn(e) {
       if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.id !== id) return;
       clearTimeout(t); removeEventListener('message', fn);

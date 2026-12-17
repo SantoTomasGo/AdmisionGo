@@ -18,7 +18,7 @@ chrome.contextMenus.onClicked.addListener((info) => {
   }
 });
 
-// WhatsApp: usa la pestaña de WhatsApp Web ya abierta (sin recargarla). Nunca abre otra.
+// WhatsApp: usa la pestaña de WhatsApp Web ya abierta (sin recargarla). Solo si no hay ninguna, abre una.
 chrome.runtime.onMessage.addListener((m, _s, responder) => {
   if (m?.tipo !== 'st-whatsapp') return false;
   marcarOcupado();
@@ -43,21 +43,32 @@ async function traerImagen(url) {
 
 async function abrirEnWhatsApp({ telefono, texto, imagen }) {
   const archivo = await traerImagen(imagen);
-  // Solo se usa la pestaña de WhatsApp Web que el ejecutivo ya tiene abierta. Nunca se abre otra:
-  // una segunda instancia hace que WhatsApp pida "Usar aquí" y corte la sesión de la primera.
+  // Si WhatsApp Web ya está abierto se usa ESA pestaña, tal como está (sin recargar ni navegar).
+  // Solo si no hay ninguna se abre una, una sola vez. Nunca una segunda: WhatsApp pediría "Usar aquí".
   const tabs = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
-  const tab = tabs.find((t) => t.active) ?? tabs[0];
-  if (!tab) return { ok: false, motivo: 'Abre WhatsApp Web en una pestaña de Edge y vuelve a presionar Enviar' };
+  let tab = tabs.find((t) => t.active) ?? tabs[0];
+  const nueva = !tab;
+  if (!tab) {
+    tab = await chrome.tabs.create({ url: 'https://web.whatsapp.com/', active: true });
+    await new Promise((ok) => {
+      const fin = setTimeout(ok, 60000);
+      const fn = (id, info) => { if (id === tab.id && info.status === 'complete') { clearTimeout(fin); chrome.tabs.onUpdated.removeListener(fn); ok(); } };
+      chrome.tabs.onUpdated.addListener(fn);
+      chrome.tabs.get(tab.id).then((t) => { if (t.status === 'complete') fn(tab.id, { status: 'complete' }); }).catch(() => {});
+    });
+  }
   await chrome.tabs.update(tab.id, { active: true });
   await chrome.windows.update(tab.windowId, { focused: true });
   const pedido = { tipo: 'st-abrir-chat', telefono, texto, imagen: archivo };
-  try {
-    return await chrome.tabs.sendMessage(tab.id, pedido);
-  } catch {
-    // Pestaña abierta antes de instalar la extensión: se inyecta el script y se reintenta.
-    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['whatsapp.js'] });
-    return chrome.tabs.sendMessage(tab.id, pedido);
+  // Espera a que el script de la extensión esté listo en la pestaña (recién abierta, tarda unos segundos).
+  const listo = async () => chrome.tabs.sendMessage(tab.id, { tipo: 'st-ping' }).then((r) => Boolean(r?.listo)).catch(() => false);
+  let ok = await listo();
+  for (let i = 0; !ok && nueva && i < 40; i++) { await new Promise((r) => setTimeout(r, 500)); ok = await listo(); }
+  if (!ok) {
+    // Pestaña abierta antes de instalar la extensión: se inyecta el script una vez.
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['whatsapp.js'] }).catch(() => {});
   }
+  return chrome.tabs.sendMessage(tab.id, pedido);
 }
 
 // ---------- Correo para Outlook ----------

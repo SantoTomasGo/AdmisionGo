@@ -11,6 +11,7 @@ import { DESC } from './lib/descuentos.js';
 import { calcular } from './lib/propuesta.js';
 import { elegirValor, duracionTexto } from './lib/plantillas.js';
 import { normalizarTexto, pesos, telefonoWhatsApp, fechaHora, ESTADOS_POSTULANTE, ESTADOS_DATO, INSTITUCIONES } from './lib/formato.js';
+import { generoPostulante } from './lib/nombres.js';
 
 const $ = (id) => document.getElementById(id);
 const vista = $('vista');
@@ -224,7 +225,7 @@ function verPostulante(id) {
               let imagen = null;
               if (llevaFicha(carrera, est.tipo)) {
                 aviso('Preparando la ficha de la carrera…');
-                const blob = await componerFicha({ carrera, valor: est.tipo === 'propuesta' ? elegirValor(valores, {}) : null, condiciones: est.cond, base: PLATAFORMA, estilo: db.perfil?.estilo_ficha ?? 'B' }).catch(() => null);
+                const blob = await componerFicha({ carrera, valor: est.tipo === 'propuesta' ? elegirValor(valores, {}) : null, condiciones: est.cond, base: PLATAFORMA, estilo: db.perfil?.estilo_ficha ?? 'B', genero: generoPostulante(p) }).catch(() => null);
                 if (blob) imagen = { datos: await blobABase64(blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` };
               }
               chrome.runtime.sendMessage({ tipo: 'st-whatsapp', telefono: p.telefono, texto: gen.texto, imagen }, (r) => aviso(r?.motivo ?? 'Mensaje copiado'));
@@ -304,8 +305,30 @@ if (!gestionada) {
   };
 } else if (lista || (vweb && mayor(vweb, chrome.runtime.getManifest().version))) {
   $('nueva').hidden = false;
-  $('nueva-t').textContent = `Versión ${vweb ?? 'nueva'} en camino: se activa sola cuando no estés atendiendo.`;
-  $('nueva-b').hidden = true;
+  $('nueva-t').textContent = `Versión ${vweb ?? 'nueva'} disponible. Se activa sola cuando no estés atendiendo.`;
+  $('nueva-b').hidden = false;
+  $('nueva-b').textContent = 'Actualizar ahora';
+  $('nueva-b').onclick = actualizarAhora;
+}
+
+// "Actualizar ahora": si la versión nueva ya está en la carpeta, se activa al instante; si no, se pide a
+// Windows que la baje (en segundo plano, sin ventanas) y se activa apenas llega. No abre pestañas ni
+// recarga WhatsApp ni la plataforma.
+async function actualizarAhora() {
+  const enDisco = async () => {
+    try { const m = await fetch(`${chrome.runtime.getURL('manifest.json')}?v=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()); return mayor(m.version, chrome.runtime.getManifest().version); } catch { return false; }
+  };
+  const b = $('nueva-b');
+  b.disabled = true;
+  if (await enDisco()) { $('nueva-t').textContent = 'Activando la versión nueva…'; chrome.runtime.sendMessage({ tipo: 'st-activar' }); return; }
+  $('nueva-t').textContent = 'Descargando… si Edge pregunta por "Admision ST", presiona Abrir.';
+  const f = document.createElement('iframe'); f.hidden = true; f.src = 'admisionst://actualizar'; document.body.appendChild(f);
+  for (let i = 0; i < 60; i++) {
+    await new Promise((r) => setTimeout(r, 2000));
+    if (await enDisco()) { $('nueva-t').textContent = 'Activando la versión nueva…'; chrome.runtime.sendMessage({ tipo: 'st-activar' }); return; }
+  }
+  b.disabled = false;
+  $('nueva-t').textContent = 'No llegó todavía. Haz doble clic en "Actualizar Admision ST" del escritorio; luego se activa sola.';
 }
 
 const [wa] = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });

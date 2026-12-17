@@ -10,7 +10,8 @@ const VERDE = '#004F45', OSCURO = '#00362F', ACENTO = '#008272', CORAL = '#F2654
 const W = 1080, H = 1620, M = 72;
 export const INICIO_ONLINE_2027 = '15 de marzo de 2027'; // condición Sede Online 2027 (fuente secundaria MÍMIR)
 
-export const rutaBase = (carrera) => (carrera?.id ? `imagenes/base/${carrera.id}.jpg` : null);
+// genero 'f' usa la foto con una mujer (<slug>-mujer.jpg) si existe; si no, la foto normal.
+export const rutaBase = (carrera, genero) => (carrera?.id ? `imagenes/base/${carrera.id}${genero === 'f' ? '-mujer' : ''}.jpg` : null);
 export const RUTA_LOGO = 'logos/logo-st-horizontal.svg';
 
 // Datos de la ficha (sin dibujar): sirve para pruebas y para revisar qué se va a mostrar.
@@ -63,10 +64,12 @@ async function fuentes() {
 // base: URL absoluta o relativa de la plataforma. Devuelve un Blob PNG.
 export const ESTILOS_FICHA = [['B', 'Blanco editorial'], ['A', 'Panel verde'], ['C', 'Foto completa']];
 
-export async function componerFicha({ carrera, valor, condiciones, base, estilo = 'B' }) {
+export async function componerFicha({ carrera, valor, condiciones, base, estilo = 'B', genero = null }) {
   const d = datosFicha({ carrera, valor, condiciones });
   const raiz = base ?? '';
-  const [foto, logo] = await Promise.all([cargarImagen(raiz + rutaBase(carrera)), cargarImagen(raiz + RUTA_LOGO), fuentes()]);
+  const [foto, logo] = await Promise.all([
+    cargarImagen(raiz + rutaBase(carrera, genero)).catch(() => (genero === 'f' ? cargarImagen(raiz + rutaBase(carrera)) : Promise.reject(new Error('Sin imagen base')))),
+    cargarImagen(raiz + RUTA_LOGO), fuentes()]);
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const c = cv.getContext('2d');

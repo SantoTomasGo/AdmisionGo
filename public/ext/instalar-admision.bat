@@ -75,7 +75,7 @@ schtasks /create /tn "%TAREA%" /tr "wscript.exe \"%VBS%\"" /sc minute /mo 30 /f 
 rem Enlace admisionst:// solo para este usuario: la extension lo usa para actualizarse con un clic
 reg add "HKCU\Software\Classes\admisionst" /ve /d "URL:Admision ST" /f >nul 2>&1
 reg add "HKCU\Software\Classes\admisionst" /v "URL Protocol" /d "" /f >nul 2>&1
-reg add "HKCU\Software\Classes\admisionst\shell\open\command" /ve /d "\"%SystemRoot%\System32\cmd.exe\" /c \"%ACT%\"" /f >nul 2>&1
+reg add "HKCU\Software\Classes\admisionst\shell\open\command" /ve /d "wscript.exe \"%VBS%\"" /f >nul 2>&1
 
 rem Acceso directo en el escritorio (tambien si el escritorio esta en OneDrive)
 powershell -NoProfile -Command "$e=[Environment]::GetFolderPath('Desktop');$s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $e 'Actualizar Admision ST.lnk'));$s.TargetPath='%ACT%';$s.WorkingDirectory=$env:LOCALAPPDATA+'\AdmisionST';$s.IconLocation='%SystemRoot%\System32\shell32.dll,238';$s.Description='Actualiza la extension Admision Santo Tomas';$s.Save()" 2>nul
