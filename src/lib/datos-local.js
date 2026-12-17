@@ -1,3 +1,4 @@
+import { capitalizar } from './nombres.js';
 // Modo "solo GitHub": misma API que datos-supabase.js, guardada en este navegador.
 // - Catálogo, fuentes, biblioteca y plantillas base vienen de los JSON del repositorio
 //   (los actualiza la sincronización semanal de GitHub Actions y se publican con GitHub Pages).
@@ -198,7 +199,7 @@ export const postulantes = {
       .map(({ id: i, nombre, rut: ru, email: em, telefono: te }) => ({ id: i, nombre, rut: ru, email: em, telefono: te })));
   },
   guardar: (p) => {
-    const fila = { ...p, rut: normalizarRut(p.rut) };
+    const fila = { ...p, rut: normalizarRut(p.rut), ...(p.nombre ? { nombre: capitalizar(p.nombre) } : {}) };
     delete fila.carreras;
     for (const k of Object.keys(fila)) if (fila[k] === '') fila[k] = null;
     return upsert('postulantes', fila, fila.id ? {} : { owner: 'local' });

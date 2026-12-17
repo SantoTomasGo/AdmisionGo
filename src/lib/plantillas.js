@@ -6,6 +6,7 @@
 // Regla: ningún precio ni beneficio se escribe en la plantilla; se toman del catálogo
 // con su estado de verificación y, si no hay dato, se deja un marcador visible.
 import { INSTITUCIONES, pesos, primerNombre, normalizarTexto, fecha } from './formato.js';
+import { capitalizar, generoDe, generoPostulante, segun } from './nombres.js';
 
 const PRIORIDAD = { verificado: 3, secundario: 2, pendiente: 1, desactualizado: 0 };
 
@@ -98,8 +99,14 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
   const benef = beneficios.filter((b) => b.estado !== 'desactualizado' && (!b.institucion || b.institucion === institucion));
   const firma = perfil.firma_texto || [perfil.nombre, perfil.cargo, perfil.institucion_firma, perfil.sede && `Sede ${perfil.sede}`, perfil.telefono, perfil.correo].filter(Boolean).join('\n');
 
+  const g = generoPostulante(postulante);
+  const gEj = generoDe(perfil.nombre);
   return {
-    nombre: postulante.nombre,
+    nombre: capitalizar(postulante.nombre),
+    // Trato según género (neutro si no se sabe)
+    bienvenido: segun(g, 'Bienvenido', 'Bienvenida', 'Te damos la bienvenida'),
+    sigues_interesado: segun(g, 'sigues interesado en', 'sigues interesada en', 'aún te interesa'),
+    atento_ej: segun(gEj, 'atento', 'atenta', 'pendiente'),
     primer_nombre: primerNombre(postulante.nombre),
     rut: postulante.rut,
     telefono: postulante.telefono,
@@ -129,7 +136,7 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
       ? benef.map((b) => `• ${b.nombre}${b.estado !== 'verificado' ? ' (por confirmar)' : ''}`).join('\n')
       : '• Gratuidad, becas y créditos del Estado: postulación vía FUAS en portal.beneficiosestudiantiles.cl\n• Beneficios internos de Santo Tomás: te confirmo cuáles aplican a tu caso.',
     ejecutivo_nombre: perfil.nombre,
-    ejecutivo_cargo: perfil.cargo || 'Ejecutivo(a) de Admisión',
+    ejecutivo_cargo: perfil.cargo || segun(gEj, 'Ejecutivo de Admisión', 'Ejecutiva de Admisión', 'Equipo de Admisión'),
     ejecutivo_telefono: perfil.whatsapp || perfil.telefono,
     ejecutivo_correo: perfil.correo,
     firma,

@@ -62,6 +62,36 @@ async function porBuscador(numero) {
   return Boolean(ok);
 }
 
+// Botón + (Nuevo chat) de WhatsApp Web: se pega el número en su buscador y se abre el chat,
+// sirva o no el número como contacto guardado. Así lo hace el ejecutivo a mano.
+function botonNuevoChat() {
+  const icono = document.querySelector('[data-icon="new-chat-outline"], [data-icon="new-chat"], [data-icon="chat-new"]');
+  if (icono) return icono.closest('button, [role="button"]') ?? icono;
+  return [...document.querySelectorAll('button, [role="button"]')]
+    .find((b) => /nuevo chat|new chat/i.test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`)) ?? null;
+}
+async function porNuevoChat(numero) {
+  const boton = await esperar(botonNuevoChat, 3000);
+  if (!boton) return false;
+  const antes = new Set(document.querySelectorAll('[contenteditable="true"], input[type="text"]'));
+  clic(boton);
+  const caja = await esperar(() => [...document.querySelectorAll('[contenteditable="true"], input[type="text"]')]
+    .find((el) => !antes.has(el) && !el.closest('#main') && el.offsetParent !== null) ?? null, 3000);
+  if (!caja) return false;
+  escribir(caja, numero.startsWith('56') ? `+${numero}` : numero);
+  const panel = caja.closest('span > div, [data-animate-drawer], section, div[tabindex="-1"]')?.parentElement ?? document.body;
+  const ult8 = numero.slice(-8);
+  const fila = await esperar(() => {
+    const filas = [...panel.querySelectorAll('[role="listitem"], [role="row"], [role="button"], div[tabindex="0"]')]
+      .filter((f) => f !== caja && !f.contains(caja) && f.offsetParent !== null);
+    return filas.find((f) => digitos(f.innerText).includes(ult8)) ?? filas.find((f) => f.querySelector('span[title]')) ?? null;
+  }, 4000);
+  if (!fila) { escribir(caja, ''); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return false; }
+  const nombre = fila.querySelector('span[title]')?.getAttribute('title') ?? '';
+  clic(fila.querySelector('[tabindex]') ?? fila);
+  return Boolean(await esperar(() => esElChat(numero, nombre), 4000));
+}
+
 async function porEnlaceInterno(numero) {
   const a = document.createElement('a');
   a.href = `https://api.whatsapp.com/send?phone=${numero}`;
@@ -171,7 +201,7 @@ async function abrirChat({ telefono, texto, imagen }) {
   const numero = digitos(telefono);
   if (numero.length < 8) return { ok: false, motivo: 'Número no válido' };
   await esperar(() => document.querySelector('#pane-side'), 20000);
-  if (!esElChat(numero) && !(await porBuscador(numero)) && !(await porEnlaceInterno(numero))) {
+  if (!esElChat(numero) && !(await porNuevoChat(numero)) && !(await porBuscador(numero)) && !(await porEnlaceInterno(numero))) {
     return { ok: false, motivo: 'No se encontró el chat de ese número en WhatsApp' };
   }
   await esperar(cajaMensaje, 4000, 50);

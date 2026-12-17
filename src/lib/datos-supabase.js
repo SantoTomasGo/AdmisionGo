@@ -1,3 +1,4 @@
+import { capitalizar } from './nombres.js';
 // Acceso a datos centralizado. Todas las consultas pasan por aquí.
 import { supabase, q } from './supabase.js';
 import { normalizarRut } from './rut.js';
@@ -40,7 +41,7 @@ export const postulantes = {
     return q(qq);
   },
   guardar: (p) => {
-    const fila = { ...p, rut: normalizarRut(p.rut) };
+    const fila = { ...p, rut: normalizarRut(p.rut), ...(p.nombre ? { nombre: capitalizar(p.nombre) } : {}) };
     delete fila.carreras;
     for (const k of Object.keys(fila)) if (fila[k] === '') fila[k] = null;
     return q(fila.id ? supabase.from('postulantes').update(fila).eq('id', fila.id).select().single() : supabase.from('postulantes').insert(fila).select().single());

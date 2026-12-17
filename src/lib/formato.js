@@ -1,3 +1,5 @@
+import { capitalizar } from './nombres.js';
+
 export const INSTITUCIONES = {
   UST: 'Universidad Santo Tomás',
   IP: 'Instituto Profesional Santo Tomás',
@@ -29,7 +31,7 @@ export const pesos = (n) => (n === null || n === undefined || n === '' ? null : 
 export const fecha = (d) => (d ? new Date(d).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
 export const fechaHora = (d) => (d ? new Date(d).toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
 
-export const primerNombre = (n) => String(n ?? '').trim().split(/\s+/)[0] ?? '';
+export const primerNombre = (n) => capitalizar(String(n ?? '').trim().split(/\s+/)[0] ?? '');
 
 export function normalizarTexto(s) {
   return String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

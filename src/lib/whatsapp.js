@@ -1,6 +1,6 @@
 // Envío a WhatsApp desde la plataforma.
 // Con la extensión instalada: abre el chat en la pestaña de WhatsApp Web ya abierta (sin recargar
-// ni abrir pestañas nuevas) y deja el mensaje escrito. Sin extensión: copia el mensaje y abre wa.me.
+// ni abrir pestañas nuevas) y deja el mensaje escrito. Sin extensión: solo copia el mensaje (nunca abre enlaces).
 import { copiarTexto } from './portapapeles.js';
 import { telefonoWhatsApp } from './formato.js';
 
@@ -12,8 +12,8 @@ export async function enviarWhatsApp(telefono, texto, imagen = null) {
   await copiarTexto(texto); // respaldo: si algo falla, basta Ctrl+V
   if (!numero) return { ok: false, motivo: 'Mensaje copiado. Falta un teléfono válido para abrir el chat.' };
   if (!hayExtension()) {
-    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, 'whatsapp');
-    return { ok: true, motivo: 'Abierto con enlace (instala la extensión para usar tu pestaña de WhatsApp Web)' };
+    // Nunca se abre un enlace de WhatsApp ni una pestaña nueva: sin la extensión solo se copia.
+    return { ok: false, sinExtension: true, motivo: 'Mensaje copiado. Para que se escriba solo en tu WhatsApp Web, instala la extensión (barra superior: Instalar extensión).' };
   }
   const id = Math.random().toString(36).slice(2);
   return new Promise((ok) => {

@@ -27,8 +27,8 @@ describe('propuesta rápida', () => {
     const h = propuestaHtml({ cliente: { nombre: '<b>Ana</b>' }, carrera, valor, condiciones: { descArancel: 10 } });
     expect(h).toContain('bgcolor="#004F45"');
     expect(h).toContain('referenciales');
-    expect(h).toContain('&lt;b&gt;Ana');
-    expect(h).not.toContain('<b>Ana');
+    expect(h).toContain('&lt;b&gt;');
+    expect(h).not.toMatch(/<b>ana/i);
   });
 });
 
@@ -41,5 +41,21 @@ describe('propuesta para WhatsApp', () => {
     expect(t).not.toContain('**');
     const s = propuestaWhatsApp({ cliente: { nombre: 'Ana' }, carrera, valor: null });
     expect(s).not.toMatch(/\$\s?\d/);
+  });
+});
+
+import { capitalizar, generoDe } from '../src/lib/nombres.js';
+describe('nombres', () => {
+  it('mayúscula inicial y partículas en minúscula', () => {
+    expect(capitalizar('RODRIGO GONZÁLEZ de LA fuente')).toBe('Rodrigo González de la Fuente');
+    expect(capitalizar('  maría-josé  o\'higgins ')).toBe("María-José O'Higgins");
+  });
+  it('género por diccionario y neutro si no se sabe', () => {
+    expect(generoDe('Valentina Muñoz')).toBe('f');
+    expect(generoDe('RODRIGO')).toBe('m');
+    expect(generoDe('José María Pérez')).toBe('m');
+    expect(generoDe('María José Soto')).toBe('f');
+    expect(generoDe('Alex Rivas')).toBe(null);
+    expect(generoDe('Xochitl')).toBe(null);
   });
 });

@@ -7,6 +7,9 @@ import SelectorCarrera from '../components/SelectorCarrera.jsx';
 import { ESTADOS_POSTULANTE, fechaHora, telefonoWhatsApp } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { enviarWhatsApp } from '../lib/whatsapp.js';
+import { Trato } from './Atender.jsx';
+import { generoPostulante } from '../lib/nombres.js';
+import { primerNombre } from '../lib/formato.js';
 
 const CANAL = { whatsapp: 'WhatsApp', outlook: 'Correo', llamada: 'Llamada', nota: 'Nota', sistema: 'Registro' };
 const aLocal = (iso) => (iso ? new Date(new Date(iso).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) : '');
@@ -53,7 +56,7 @@ export default function Postulante() {
         </div>
         <div className="acciones">
           <button className="btn pri grande" onClick={() => nav(`/atender?p=${p.id}`)}><Icono n="enviar" /> Enviar información</button>
-          {telefonoWhatsApp(p.telefono) && <button className="btn wsp" onClick={async () => avisar((await enviarWhatsApp(p.telefono, `Hola ${p.nombre.split(' ')[0]}`)).motivo)}><Icono n="whatsapp" t={16} /> Abrir chat</button>}
+          {telefonoWhatsApp(p.telefono) && <button className="btn wsp" onClick={async () => avisar((await enviarWhatsApp(p.telefono, `Hola ${primerNombre(p.nombre)}`)).motivo)}><Icono n="whatsapp" t={16} /> Abrir chat</button>}
         </div>
       </section>
 
@@ -62,7 +65,7 @@ export default function Postulante() {
           <h2>Datos</h2>
           <label>Etapa<select value={p.estado ?? 'nuevo'} onChange={set('estado')}>{Object.entries(ESTADOS_POSTULANTE).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
           <label>Carrera de interés<SelectorCarrera valor={p.carrera_id} onCambio={(c) => setP({ ...p, carrera_id: c?.id ?? null, institucion: c?.institucion ?? '' })} /></label>
-          <label>Próximo contacto<input type="date" value={p.proximo_seguimiento ?? ''} onChange={set('proximo_seguimiento')} /></label>
+          <label>Próximo contacto<input type="date" value={(p.proximo_seguimiento ?? '').slice(0, 10)} onChange={set('proximo_seguimiento')} /></label>
           <div className="dos">
             <label>Teléfono<input value={p.telefono ?? ''} onChange={set('telefono')} /></label>
             <label>Correo<input value={p.email ?? ''} onChange={set('email')} /></label>
@@ -71,6 +74,7 @@ export default function Postulante() {
             <label>Nombre<input value={p.nombre ?? ''} onChange={set('nombre')} /></label>
             <label>RUT<input value={p.rut ?? ''} onChange={set('rut')} /></label>
           </div>
+          <Trato valor={generoPostulante(p) ?? 'n'} elegir={(g) => setP({ ...p, genero: g })} />
           <label>Notas (trabajo, horarios, dudas, financiamiento)<textarea rows={3} value={p.observaciones ?? ''} onChange={set('observaciones')} /></label>
           {cambiado && <button className="btn pri" onClick={guardar}><Icono n="guardar" t={16} /> Guardar cambios</button>}
         </section>

@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 await rm('dist-ext', { recursive: true, force: true });
 await mkdir('dist-ext/extension', { recursive: true });
 await cp('extension', 'dist-ext/extension', { recursive: true });
-for (const f of ['rut.js', 'formato.js', 'plantillas.js', 'propuesta.js', 'mensajes.js', 'ficha.js']) await cp(`src/lib/${f}`, `dist-ext/extension/lib/${f}`);
+for (const f of ['rut.js', 'formato.js', 'plantillas.js', 'propuesta.js', 'mensajes.js', 'ficha.js', 'nombres.js']) await cp(`src/lib/${f}`, `dist-ext/extension/lib/${f}`);
 execFileSync('zip', ['-qr', '../extension.zip', '.'], { cwd: 'dist-ext/extension' });
 // Para la actualización centralizada: la plataforma publica el .zip y su versión en /ext.
 const { version } = JSON.parse(await readFile('extension/manifest.json', 'utf8'));

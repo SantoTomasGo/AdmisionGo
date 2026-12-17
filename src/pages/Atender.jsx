@@ -11,8 +11,9 @@ import { copiarHtml, copiarTexto } from '../lib/portapapeles.js';
 import { enviarWhatsApp } from '../lib/whatsapp.js';
 import { normalizarTexto, pesos, telefonoWhatsApp } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
+import { capitalizar, generoPostulante } from '../lib/nombres.js';
 
-const NUEVO = { nombre: '', telefono: '', email: '', rut: '' };
+const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '' };
 const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Vista previa con el formato que WhatsApp muestra (*negrita*, _cursiva_, ~tachado~).
 const vistaWsp = (t) => escHtml(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g, '$1<i>$2</i>').replace(/~([^~\n]+)~/g, '<s>$1</s>').replace(/(https?:\/\/\S+)/g, '<u>$1</u>');
@@ -63,7 +64,7 @@ export default function Atender() {
 
   function elegirPost(p) {
     setPost(p);
-    setCli({ nombre: p.nombre ?? '', telefono: p.telefono ?? '', email: p.email ?? '', rut: p.rut ?? '' });
+    setCli({ nombre: p.nombre ?? '', telefono: p.telefono ?? '', email: p.email ?? '', rut: p.rut ?? '', genero: p.genero ?? '' });
     if (p.carrera_id) setCarreraId(p.carrera_id);
     setBuscaP('');
   }
@@ -94,7 +95,7 @@ export default function Atender() {
       const dup = await postulantes.buscarDuplicado({ rut: cli.rut, email: cli.email, telefono: cli.telefono });
       p = dup[0] ? await postulantes.uno(dup[0].id) : null;
     }
-    const base = { nombre: cli.nombre.trim(), telefono: cli.telefono, email: cli.email, rut: cli.rut ? normalizarRut(cli.rut) : '' };
+    const base = { nombre: capitalizar(cli.nombre), telefono: cli.telefono, email: cli.email, rut: cli.rut ? normalizarRut(cli.rut) : '', ...(cli.genero ? { genero: cli.genero } : {}) };
     if (carrera) Object.assign(base, { carrera_id: carrera.id, institucion: carrera.institucion, modalidad: carrera.modalidades?.[0] ?? '' });
     const avanza = tipo === 'propuesta' ? 'cotizado' : 'contactado';
     p = p
@@ -151,7 +152,8 @@ export default function Atender() {
               <div className="o">o escribe sus datos</div>
             </div>
           )}
-          <input value={cli.nombre} onChange={(e) => setCli({ ...cli, nombre: e.target.value })} placeholder="Nombre y apellido" />
+          <input value={cli.nombre} onChange={(e) => setCli({ ...cli, nombre: e.target.value })} onBlur={() => setCli((c) => ({ ...c, nombre: capitalizar(c.nombre) }))} placeholder="Nombre y apellido" />
+          {cli.nombre.trim() && <Trato valor={generoPostulante(cli) ?? 'n'} elegir={(g) => setCli({ ...cli, genero: g })} />}
           <div className="dos">
             <input value={cli.telefono} onChange={(e) => setCli({ ...cli, telefono: e.target.value })} placeholder="Teléfono (WhatsApp)" inputMode="tel" />
             <input value={cli.email} onChange={(e) => setCli({ ...cli, email: e.target.value })} placeholder="Correo" type="email" />
@@ -250,4 +252,13 @@ export default function Atender() {
 
 function textoComoHtml(t) {
   return `<div style="font-family:Arial,sans-serif;font-size:10.5pt;color:#222">${escHtml(t).split(/\n{2,}/).map((b) => `<p style="margin:0 0 10px">${b.replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+}
+
+// Trato del mensaje (bienvenido/bienvenida…). Se deduce del nombre; el ejecutivo lo corrige con un clic.
+export function Trato({ valor, elegir }) {
+  return (
+    <div className="trato"><span>Trato:</span>
+      {[['m', 'Masculino'], ['f', 'Femenino'], ['n', 'Neutro']].map(([g, t]) => <button key={g} type="button" className={`chip ${valor === g ? 'on' : ''}`} onClick={() => elegir(g)}>{t}</button>)}
+    </div>
+  );
 }

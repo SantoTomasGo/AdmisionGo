@@ -26,8 +26,12 @@ set "WEB=https://santotomasgo.github.io/AdmisionGo/ext"
 if not defined SIL echo.
 if not defined SIL echo   Admision Santo Tomas: descargando la version mas nueva...
 
-curl.exe -fsSL "%WEB%/extension.zip?v=%RANDOM%%RANDOM%" -o "%ZIP%"
-if errorlevel 1 goto error
+rem Redes corporativas: curl no siempre puede consultar la revocacion del certificado (CRYPT_E_NO_REVOCATION_CHECK).
+rem --ssl-no-revoke solo omite esa consulta (el certificado se sigue validando). Si curl falla, se usa PowerShell.
+curl.exe -fsSL --ssl-no-revoke "%WEB%/extension.zip?v=%RANDOM%%RANDOM%" -o "%ZIP%"
+if errorlevel 1 del /q "%ZIP%" 2>nul
+if not exist "%ZIP%" powershell -NoProfile -Command "[Net.ServicePointManager]::SecurityProtocol='Tls12'; Invoke-WebRequest -UseBasicParsing -Uri '%WEB%/extension.zip?v=%RANDOM%' -OutFile '%ZIP%'" >nul 2>&1
+if not exist "%ZIP%" goto error
 
 rem Se descomprime aparte y solo si viene completa reemplaza la carpeta (si falla, la version anterior queda intacta)
 set "NUEVO=%TEMP%\admision-st-nueva-%RANDOM%"
@@ -48,13 +52,15 @@ rem Actualizador local: baja siempre el instalador mas nuevo y lo ejecuta (pasa 
 set "ACT=%BASE%\actualizar-admision.bat"
 echo @echo off> "%ACT%"
 echo title Admision Santo Tomas>> "%ACT%"
-echo curl.exe -fsSL "%WEB%/instalar-admision.bat?v=%%RANDOM%%%%RANDOM%%" -o "%%TEMP%%\instalar-admision.bat">> "%ACT%"
-echo if errorlevel 1 goto sinred>> "%ACT%"
+echo del /q "%%TEMP%%\instalar-admision.bat" 2^>nul>> "%ACT%"
+echo curl.exe -fsSL --ssl-no-revoke "%WEB%/instalar-admision.bat?v=%%RANDOM%%%%RANDOM%%" -o "%%TEMP%%\instalar-admision.bat">> "%ACT%"
+echo if errorlevel 1 powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing -Uri '%WEB%/instalar-admision.bat' -OutFile '%%TEMP%%\instalar-admision.bat'" ^>nul 2^>^&1>> "%ACT%"
+echo if not exist "%%TEMP%%\instalar-admision.bat" goto sinred>> "%ACT%"
 echo call "%%TEMP%%\instalar-admision.bat" %%* ^& exit /b>> "%ACT%"
 echo :sinred>> "%ACT%"
 echo if /i "%%~1"=="/silencioso" exit /b 1>> "%ACT%"
 echo echo.>> "%ACT%"
-echo echo   No se pudo conectar. Revisa tu internet y vuelve a intentarlo.>> "%ACT%"
+echo echo   No se pudo descargar desde santotomasgo.github.io. Vuelve a intentarlo en unos minutos.>> "%ACT%"
 echo timeout /t 8 ^>nul>> "%ACT%"
 
 if defined SIL goto fin
@@ -97,6 +103,8 @@ exit /b 0
 :error
 if defined SIL exit /b 1
 echo.
-echo   No se pudo descargar. Revisa tu internet y vuelve a intentarlo.
-timeout /t 8 >nul
+echo   No se pudo descargar la extension desde santotomasgo.github.io.
+echo   Si estas en la red de la oficina, vuelve a intentarlo en unos minutos.
+echo   Si sigue igual, avisale a Eduardo con una foto de esta ventana.
+pause
 exit /b 1
