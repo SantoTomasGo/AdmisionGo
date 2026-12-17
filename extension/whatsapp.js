@@ -215,10 +215,23 @@ async function porNuevoChat(numero) {
   cerrarAvisos();
   escribir(caja, numero.startsWith('56') ? `+${numero}` : numero);
   await pausa(900);
-  const fila = await esperar(() => { const panel = panelDe(caja); return panel ? filaDelNumero(panel, numero, caja) : null; }, 5000);
+  const fila = await esperar(() => {
+    const panel = panelDe(caja);
+    const directa = panel ? filaDelNumero(panel, numero, caja) : null;
+    if (directa) return directa;
+    const amplia = filaDelNumero(document.body, numero, caja);
+    if (amplia && !amplia.closest('#main')) return amplia;
+    // En algunas versiones de WhatsApp el resultado no tiene role=listitem/row.
+    // Mientras el panel de Nuevo chat está abierto, aceptar únicamente el único
+    // resultado visible fuera del buscador y fuera de la conversación.
+    const candidatas = [...document.querySelectorAll('[role="listitem"], [role="row"], [role="button"]')]
+      .filter((e) => e !== caja && !e.contains(caja) && e.offsetParent !== null && !e.closest('#main') && !FIJAS.test(e.innerText ?? '') && (e.querySelector('span[title]') || /\d/.test(e.innerText ?? '')));
+    return candidatas.length === 1 ? candidatas[0] : null;
+  }, 5000);
   if (!fila) { cerrarPanel(caja); return false; }
   const nombre = fila.querySelector('span[title]')?.getAttribute('title') ?? '';
-  clic(fila.querySelector('[tabindex]') ?? fila);
+  const objetivo = fila.querySelector('[role="gridcell"], span[title], [tabindex]') ?? fila;
+  objetivo.click();
   return Boolean(await esperar(() => esElChat(numero, nombre), 5000));
 }
 
