@@ -381,3 +381,5 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
   .sel-tip, .sel-etapa, .fecha-seg { width: 100%; max-width: none; padding: 8px; font-size: 14px; }
   .acciones .btn.grande { width: 100%; justify-content: center; }
 }
+@media (max-width: 760px) { .versiones a { display: none; } }
+@media (max-width: 520px) { .barra-in { gap: 6px; padding: 0 10px; } .barra nav a { padding: 9px 9px; } .barra .cuenta span { display: none; } }
