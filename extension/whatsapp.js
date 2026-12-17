@@ -204,7 +204,22 @@ async function escribirEn(caja, texto) {
   return quedoEscrito(caja, texto);
 }
 
-async function abrirChat({ telefono, texto, imagen }) {
+// Malla (PDF): se prepara en el chat después de que el ejecutivo envía lo anterior (WhatsApp muestra
+// un archivo a la vez). Queda con su vista previa: el ejecutivo presiona Enter para enviarla.
+let tituloActual = '';
+function prepararDocumento(documento) {
+  if (!documento?.datos) return;
+  const titulo = tituloActual;
+  esperar(() => !cajaComentario() && cajaMensaje() && !cajaMensaje().innerText.trim() && cajaMensaje(), 300000, 400)
+    .then(async (caja) => {
+      // Solo en el mismo chat: si el ejecutivo se cambió de conversación, la malla no se pega.
+      if (!caja || tituloChat() !== titulo) return;
+      await pausa(800);
+      if (tituloChat() === titulo) await pegarImagen(documento);
+    });
+}
+
+async function abrirChat({ telefono, texto, imagen, documento }) {
   const numero = digitos(telefono);
   if (numero.length < 8) return { ok: false, motivo: 'Número no válido' };
   // Nunca se navega ni se abre otra pestaña: eso hace que WhatsApp diga "abierto en otra ventana".
@@ -216,20 +231,24 @@ async function abrirChat({ telefono, texto, imagen }) {
     return { ok: false, motivo: 'Ese número no aparece en WhatsApp (revisa que esté bien escrito)' };
   }
   await esperar(cajaMensaje, 4000, 50);
+  tituloActual = tituloChat();
   if (imagen?.datos) {
     const comentario = await pegarImagen(imagen);
     if (comentario) {
       if (texto.length <= LIMITE_COMENTARIO && await escribirEn(comentario, texto)) {
-        return { ok: true, motivo: 'Imagen y mensaje listos en el chat. Revísalos y presiona Enter para enviarlos.' };
+        prepararDocumento(documento);
+        return { ok: true, motivo: documento?.datos ? 'Imagen y mensaje listos: revísalos y presiona Enter. Luego aparece la malla (PDF): presiona Enter otra vez.' : 'Imagen y mensaje listos en el chat. Revísalos y presiona Enter para enviarlos.' };
       }
       // Texto largo: cuando el ejecutivo envía la imagen, el mensaje queda escrito en el chat.
-      esperar(() => !cajaComentario() && cajaMensaje(), 180000, 300).then((caja) => { if (caja) pegar(texto); });
+      esperar(() => !cajaComentario() && cajaMensaje(), 180000, 300).then(async (caja) => { if (caja && await pegar(texto)) prepararDocumento(documento); });
       return { ok: true, motivo: 'Imagen lista en el chat: presiona Enter y el mensaje quedará escrito a continuación.' };
     }
   }
   const sinImagen = imagen?.datos ? ' (no se pudo adjuntar la imagen de la carrera)' : '';
-  return (await pegar(texto))
-    ? { ok: true, motivo: `Mensaje escrito en el chat${sinImagen}. Revísalo y presiona Enter para enviarlo.` }
+  const escrito = await pegar(texto);
+  if (escrito) prepararDocumento(documento);
+  return escrito
+    ? { ok: true, motivo: `Mensaje escrito en el chat${sinImagen}. Revísalo y presiona Enter${documento?.datos ? '; luego aparece la malla (PDF) para enviarla' : ' para enviarlo'}.` }
     : { ok: false, motivo: 'Se abrió el chat, pero WhatsApp no dejó escribir: pega con Ctrl+V' };
 }
 

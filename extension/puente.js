@@ -16,8 +16,8 @@ window.addEventListener('message', (e) => {
 
 window.addEventListener('message', (e) => {
   if (e.source !== window || e.data?.fuente !== 'admision-st' || e.data.tipo !== 'whatsapp') return;
-  const { id, telefono, texto, imagen } = e.data;
-  chrome.runtime.sendMessage({ tipo: 'st-whatsapp', telefono, texto, imagen }, (r) => {
+  const { id, telefono, texto, imagen, documento } = e.data;
+  chrome.runtime.sendMessage({ tipo: 'st-whatsapp', telefono, texto, imagen, documento }, (r) => {
     window.postMessage({ fuente: 'admision-st-ext', id, ...(r ?? { ok: false, motivo: chrome.runtime.lastError?.message }) }, '*');
   });
 });

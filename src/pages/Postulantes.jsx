@@ -132,31 +132,31 @@ export default function Postulantes() {
                 const e = ETAPA[p.estado ?? 'nuevo'] ?? ETAPAS[0];
                 return (
                   <tr key={p.id} className={`u-${p.urg}`} style={{ '--c': e.color }}>
-                    <td className="col-nombre" onClick={() => nav(`/postulantes/${p.id}`)}>
+                    <td data-l="Postulante" className="col-nombre" onClick={() => nav(`/postulantes/${p.id}`)}>
                       <b>{p.nombre}</b>
                       <span className="suave peq">{[p.telefono, p.rut && formatearRut(p.rut)].filter(Boolean).join(' · ') || p.email}</span>
                     </td>
-                    <td>{p.carreras ? <><span className={`inst i-${p.carreras.institucion}`}>{p.carreras.institucion}</span> {p.carreras.nombre}</> : <span className="suave">Sin carrera</span>}</td>
-                    <td>
+                    <td data-l="Carrera">{p.carreras ? <><span className={`inst i-${p.carreras.institucion}`}>{p.carreras.institucion}</span> {p.carreras.nombre}</> : <span className="suave">Sin carrera</span>}</td>
+                    <td data-l="Etapa">
                       <select className="sel-etapa" style={{ color: e.color, background: e.fondo, borderColor: e.color }} value={p.estado ?? 'nuevo'}
                         onChange={(ev) => cambiar(p, { estado: ev.target.value }, `Etapa: ${ETAPA[ev.target.value].nombre}`)} aria-label="Etapa">
                         {ETAPAS.map((x) => <option key={x.id} value={x.id}>{x.nombre}</option>)}
                       </select>
                     </td>
-                    <td>{p.ultima ? <><span>{p.ultima.asunto ?? 'Gestión'}</span><span className="suave peq">{fechaHora(p.ultima.created_at)}</span></> : <span className="suave">Sin gestiones</span>}</td>
-                    <td>
+                    <td data-l="Última gestión">{p.ultima ? <><span>{p.ultima.asunto ?? 'Gestión'}</span><span className="suave peq">{fechaHora(p.ultima.created_at)}</span></> : <span className="suave">Sin gestiones</span>}</td>
+                    <td data-l="Registrar">
                       <select className="sel-tip" value="" onChange={(ev) => tipificar(p, ev.target.value)} aria-label="Registrar gestión">
                         <option value="">Elegir resultado…</option>
                         {TIPIFICACIONES.map((t) => <option key={t.id} value={t.id}>{t.nombre}</option>)}
                       </select>
                     </td>
-                    <td>
+                    <td data-l="Próximo contacto">
                       <input type="date" className={`fecha-seg f-${p.urg}`} value={aLocal(p.proximo_seguimiento)}
                         onChange={(ev) => cambiar(p, { proximo_seguimiento: ev.target.value ? new Date(`${ev.target.value}T10:00`).toISOString() : null }, ev.target.value ? `Próximo contacto: ${fecha(new Date(`${ev.target.value}T10:00`))}` : 'Sin fecha de contacto')} />
                       {p.urg === 'vencido' && <span className="marca-urg">Atrasado</span>}
                       {p.urg === 'hoy' && <span className="marca-urg hoy">Hoy</span>}
                     </td>
-                    <td><button className="btn peq" onClick={() => nav(`/atender?p=${p.id}`)}><Icono n="enviar" t={14} /> Enviar</button></td>
+                    <td className="col-acc"><button className="btn peq" onClick={() => nav(`/atender?p=${p.id}`)}><Icono n="enviar" t={14} /> Enviar</button></td>
                   </tr>
                 );
               })}

@@ -351,3 +351,33 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .correo-vista .para { display: flex; gap: 8px; font-size: 13px; background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 8px 12px; }
 .correo-vista .para span { color: var(--texto-suave); }
 .correo-marco { width: 100%; border: 0; border-radius: 8px; min-height: 420px; background: #F1F4F2; }
+.adjunto { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--texto-suave); margin: 4px 0 0; }
+.adjunto.ok { color: #1f7a3d; }
+
+/* Celular: la planilla pasa a tarjetas y los filtros se deslizan de lado */
+@media (max-width: 760px) {
+  .versiones { display: flex !important; font-size: 10px; }
+  .versiones > span:first-child:not(:only-child) { display: none; }
+  .titulo-fila { flex-wrap: wrap; gap: 8px; }
+  .titulo-fila .fila { width: 100%; }
+  .titulo-fila .fila .btn { flex: 1; justify-content: center; }
+  .resumen-seg { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .kpi { padding: 8px 12px; } .kpi b { font-size: 22px; }
+  .barra-seg select { flex: 1 1 45%; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .chips .chip { flex: 0 0 auto; }
+  .planilla-envoltura { background: transparent; border: 0; overflow: visible; }
+  .planilla, .planilla tbody { display: block; }
+  .planilla thead { display: none; }
+  .planilla tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; background: #fff !important; border: 1px solid var(--borde); border-radius: 12px; padding: 12px 12px 12px 16px; margin-bottom: 10px; box-shadow: inset 5px 0 0 var(--c); }
+  .planilla tbody tr.u-vencido { background: #fff4f2 !important; }
+  .planilla td { padding: 0; border: 0; min-width: 0; }
+  .planilla td[data-l]::before { content: attr(data-l); display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--texto-suave); margin-bottom: 2px; }
+  .planilla td.col-nombre { grid-column: 1 / -1; }
+  .planilla td.col-nombre::before { display: none; }
+  .planilla td[data-l="Carrera"], .planilla td[data-l="Última gestión"] { grid-column: 1 / -1; }
+  .planilla td.col-acc { grid-column: 1 / -1; }
+  .planilla td.col-acc .btn { width: 100%; justify-content: center; padding: 10px; }
+  .sel-tip, .sel-etapa, .fecha-seg { width: 100%; max-width: none; padding: 8px; font-size: 14px; }
+  .acciones .btn.grande { width: 100%; justify-content: center; }
+}

@@ -13,6 +13,8 @@ export default function Version() {
     return () => clearInterval(t);
   }, []);
   const atrasada = ext && publicada && mayor(publicada, ext);
+  // En el celular no hay extensión: solo se muestra la versión de la web.
+  if (!ext && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) return <div className="versiones"><span className="ok">Web {__VERSION_WEB__}</span></div>;
   return (
     <div className="versiones" title="Versiones en uso">
       <span>Web {__VERSION_WEB__}</span>

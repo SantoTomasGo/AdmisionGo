@@ -10,7 +10,8 @@ import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
 import { htmlCorreo, armarEml, abrirEnOutlook, nombreEml, logoPng, aJpeg } from '../lib/correo.js';
 import { copiarHtml, copiarTexto } from '../lib/portapapeles.js';
-import { enviarWhatsApp } from '../lib/whatsapp.js';
+import { enviarWhatsApp, puedeCompartir, compartirEnCelular } from '../lib/whatsapp.js';
+import { cargarMalla } from '../lib/malla.js';
 import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
@@ -40,6 +41,7 @@ export default function Atender() {
   const [extra, setExtra] = useState({});
   const [editado, setEditado] = useState(null);
   const [listo, setListo] = useState(null); // { post } tras enviar
+  const celular = puedeCompartir();
   const [ficha, setFicha] = useState(null); // { blob, url } imagen de la carrera para WhatsApp
 
   useEffect(() => {
@@ -66,6 +68,9 @@ export default function Atender() {
       .catch(() => { if (vivo) setFicha(null); });
     return () => { vivo = false; };
   }, [carreras, carreraId, tipo, cond, valores, estilo, generoFicha]);
+  // Malla curricular oficial (PDF): se adjunta siempre que la carrera la tenga.
+  const [malla, setMalla] = useState(null);
+  useEffect(() => { let vivo = true; setMalla(null); const car = carreras.find((c) => c.id === carreraId); if (car) cargarMalla(car).then((m) => { if (vivo) setMalla(m); }); return () => { vivo = false; }; }, [carreras, carreraId]);
   // Logo oficial en PNG para el correo (Outlook no muestra SVG).
   const [logo, setLogo] = useState(null);
   useEffect(() => { logoPng().then((blob) => setLogo({ blob, url: URL.createObjectURL(blob) })).catch(() => {}); }, []);
@@ -122,8 +127,15 @@ export default function Atender() {
   }
 
   async function enviarWsp() {
+    if (celular) {
+      const archivos = [ficha && new File([ficha.blob], `${carrera.nombre}.png`, { type: 'image/png' }), malla && new File([malla.blob], malla.nombre, { type: 'application/pdf' })];
+      avisar((await compartirEnCelular(texto, archivos)).motivo);
+      await registrar('whatsapp');
+      return;
+    }
     const imagen = ficha ? { datos: await blobABase64(ficha.blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` } : null;
-    const r = await enviarWhatsApp(cli.telefono, texto, imagen);
+    const documento = malla ? { datos: await blobABase64(malla.blob), tipo: 'application/pdf', nombre: malla.nombre } : null;
+    const r = await enviarWhatsApp(cli.telefono, texto, imagen, documento);
     avisar(r.motivo);
     await registrar('whatsapp');
   }
@@ -137,7 +149,7 @@ export default function Atender() {
   const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
-    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: ficha ? await aJpeg(ficha.blob) : null });
+    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: ficha ? await aJpeg(ficha.blob) : null, adjuntos: malla ? [malla] : [] });
     const r = await abrirEnOutlook(eml, nombreEml(asunto));
     avisar(r.motivo);
     await registrar('outlook');
@@ -253,7 +265,7 @@ export default function Atender() {
                   <iframe title="Vista previa del correo" className="correo-marco" srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, ficha: ficha?.url })} onLoad={(e) => { const d = e.target.contentDocument; if (d) e.target.style.height = `${d.documentElement.scrollHeight + 4}px`; }} /></div>}
           <div className="acciones">
             {canal === 'whatsapp' ? <>
-              <button className="btn wsp grande" disabled={!telefonoWhatsApp(cli.telefono) || Boolean(bloqueo)} onClick={enviarWsp} title={telefonoWhatsApp(cli.telefono) ? '' : 'Agrega el teléfono en el paso 1'}><Icono n="whatsapp" /> Enviar por WhatsApp</button>
+              <button className="btn wsp grande" disabled={(!celular && !telefonoWhatsApp(cli.telefono)) || Boolean(bloqueo)} onClick={enviarWsp} title={celular || telefonoWhatsApp(cli.telefono) ? '' : 'Agrega el teléfono en el paso 1'}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : 'Enviar por WhatsApp'}</button>
               <button className="btn" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="copiar" t={16} /> Copiar mensaje</button>
               {ficha && <a className="btn" href={ficha.url} download={`${carrera.nombre}.png`}><Icono n="documento" t={16} /> Descargar ficha</a>}
             </> : <>
@@ -263,6 +275,7 @@ export default function Atender() {
             {tipo === 'propuesta' && carrera && <button className="btn" onClick={pdf}><Icono n="documento" t={16} /> Propuesta en PDF</button>}
             {editado === null ? <button className="btn" onClick={() => setEditado(texto)}><Icono n="editar" t={16} /> Editar texto</button> : <button className="btn" onClick={() => setEditado(null)}>Volver al texto original</button>}
           </div>
+          {carrera && <p className={`adjunto ${malla ? 'ok' : ''}`}><Icono n="documento" t={15} /> {malla ? `Se adjunta la malla curricular oficial (${malla.nombre})` : 'Esta carrera aún no tiene la malla oficial copiada: se envía sin adjunto.'}</p>}
           {bloqueo && <p className="nota-p">{bloqueo}</p>}
           {canal === 'whatsapp' && !telefonoWhatsApp(cli.telefono) && <p className="nota-p">Para enviar por WhatsApp agrega el teléfono en el paso 1.</p>}
           {listo && (

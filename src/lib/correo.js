@@ -61,15 +61,18 @@ async function b64Blob(blob) {
   return btoa(s);
 }
 
-export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, fichaBlob }) {
+export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, fichaBlob, adjuntos = [] }) {
   const html = htmlCorreo({ cuerpo, firma, carrera, institucion, logo: logoBlob ? 'cid:logo@admision-st' : null, ficha: fichaBlob ? 'cid:ficha@admision-st' : null });
   const r = Math.random().toString(36).slice(2);
-  const [alt, rel] = [`alt-${r}`, `rel-${r}`];
+  const [mix, alt, rel] = [`mix-${r}`, `alt-${r}`, `rel-${r}`];
   const partes = [
     'X-Unsent: 1',
     ...(para ? [`To: ${para}`] : []),
     `Subject: ${cabecera(asunto || 'Admisión Santo Tomás')}`,
     'MIME-Version: 1.0',
+    `Content-Type: multipart/mixed; boundary="${mix}"`,
+    '',
+    `--${mix}`,
     `Content-Type: multipart/alternative; boundary="${alt}"`,
     '',
     `--${alt}`,
@@ -92,7 +95,14 @@ export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, in
     const nombre = `${base}.${tipo === 'image/jpeg' ? 'jpg' : 'png'}`;
     partes.push(`--${rel}`, `Content-Type: ${tipo}; name="${nombre}"`, 'Content-Transfer-Encoding: base64', `Content-ID: <${id}>`, `Content-Disposition: inline; filename="${nombre}"`, '', lineas(await b64Blob(blob)));
   }
-  partes.push(`--${rel}--`, `--${alt}--`, '');
+  partes.push(`--${rel}--`, `--${alt}--`);
+  // Adjuntos (malla curricular en PDF).
+  for (const a of adjuntos) {
+    if (!a?.blob) continue;
+    const n = cabecera(a.nombre);
+    partes.push(`--${mix}`, `Content-Type: ${a.blob.type || 'application/pdf'}; name="${n}"`, 'Content-Transfer-Encoding: base64', `Content-Disposition: attachment; filename="${n}"`, '', lineas(await b64Blob(a.blob)));
+  }
+  partes.push(`--${mix}--`, '');
   return partes.join('\r\n');
 }
 

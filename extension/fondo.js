@@ -41,7 +41,7 @@ async function traerImagen(url) {
   } catch { return null; }
 }
 
-async function abrirEnWhatsApp({ telefono, texto, imagen }) {
+async function abrirEnWhatsApp({ telefono, texto, imagen, documento }) {
   const archivo = await traerImagen(imagen);
   // Si WhatsApp Web ya está abierto se usa ESA pestaña, tal como está (sin recargar ni navegar).
   // Solo si no hay ninguna se abre una, una sola vez. Nunca una segunda: WhatsApp pediría "Usar aquí".
@@ -59,7 +59,7 @@ async function abrirEnWhatsApp({ telefono, texto, imagen }) {
   }
   await chrome.tabs.update(tab.id, { active: true });
   await chrome.windows.update(tab.windowId, { focused: true });
-  const pedido = { tipo: 'st-abrir-chat', telefono, texto, imagen: archivo };
+  const pedido = { tipo: 'st-abrir-chat', telefono, texto, imagen: archivo, documento: documento?.datos ? documento : null };
   // Espera a que el script de la extensión esté listo en la pestaña (recién abierta, tarda unos segundos).
   const listo = async () => chrome.tabs.sendMessage(tab.id, { tipo: 'st-ping' }).then((r) => Boolean(r?.listo)).catch(() => false);
   let ok = await listo();
