@@ -205,6 +205,11 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .paso h2, .revisar h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 2px; font-size: 19px; }
 .paso h2 span, .revisar h2 span { width: 28px; height: 28px; border-radius: 50%; background: var(--marca-primario); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-family: var(--fuente-condensada); }
 .revisar { position: sticky; top: 84px; }
+@media (min-width: 1001px) {
+  .pasos, .revisar { max-height: calc(100vh - 108px); overflow-y: auto; scrollbar-gutter: stable; }
+  .revisar { box-sizing: border-box; }
+  .adjuntos-fijos { margin-top: 0; }
+}
 .elegido { display: flex; align-items: center; gap: 8px; background: #eef5f2; border-radius: 10px; padding: 10px 12px; }
 .elegido b { flex: 1; color: var(--marca-primario); }
 .buscar-p { position: relative; display: flex; flex-direction: column; gap: 6px; }

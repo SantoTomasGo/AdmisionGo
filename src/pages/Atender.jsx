@@ -259,6 +259,12 @@ export default function Atender() {
 
       <section className="revisar">
         <h2><span>4</span> Revisa y envía</h2>
+        {carrera && (
+          <div className="adjuntos adjuntos-fijos">
+            <label className="check"><input type="checkbox" checked={conFicha} onChange={(e) => setConFicha(e.target.checked)} /> Incluir ficha gráfica</label>
+            <label className="check"><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => setConMalla(e.target.checked)} /> Adjuntar malla PDF{malla ? ` (${malla.nombre})` : ' · esta carrera aún no tiene la malla oficial copiada'}</label>
+          </div>
+        )}
         {falta ? <div className="espera"><Icono n="flecha" t={28} /><p>Falta {falta}.</p></div> : <>
           {tipo === 'propuesta' && carrera && (
             <div className="totales">
@@ -288,12 +294,6 @@ export default function Atender() {
             {tipo === 'propuesta' && carrera && <button className="btn" onClick={pdf}><Icono n="documento" t={16} /> Propuesta en PDF</button>}
             {editado === null ? <button className="btn" onClick={() => setEditado(texto)}><Icono n="editar" t={16} /> Editar texto</button> : <button className="btn" onClick={() => setEditado(null)}>Volver al texto original</button>}
           </div>
-          {carrera && (
-            <div className="adjuntos">
-              <label className="check"><input type="checkbox" checked={conFicha} onChange={(e) => setConFicha(e.target.checked)} /> Incluir ficha gráfica</label>
-              <label className="check"><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => setConMalla(e.target.checked)} /> Adjuntar malla PDF{malla ? ` (${malla.nombre})` : ' · esta carrera aún no tiene la malla oficial copiada'}</label>
-            </div>
-          )}
           {bloqueo && <p className="nota-p">{bloqueo}</p>}
           {canal === 'whatsapp' && !telefonoWhatsApp(cli.telefono) && <p className="nota-p">Para enviar por WhatsApp agrega el teléfono en el paso 1.</p>}
           {envio && canal === 'whatsapp' && <p className={`envio-wsp ${envio.ok === false ? 'error' : envio.ok ? 'ok' : ''}`}>{envio.ok === false ? 'WhatsApp: ' : ''}{envio.motivo}</p>}
