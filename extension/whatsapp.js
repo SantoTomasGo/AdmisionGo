@@ -159,16 +159,34 @@ function botonNuevoChat() {
 }
 // Avisos nuevos de WhatsApp (tooltips o diálogos con X fuera del chat) que tapan o confunden el panel.
 function cerrarAvisos() {
-  for (const aviso of document.querySelectorAll('[role="tooltip"], [role="dialog"]')) {
+  // Nunca envía nada: solo tooltips (no diálogos), nunca botones de enviar, y nada si hay una
+  // vista previa de imagen/documento con su caja de comentario abierta.
+  if (cajaComentario()) return;
+  for (const aviso of document.querySelectorAll('[role="tooltip"]')) {
     if (aviso.closest('#main')) continue;
-    const x = [...aviso.querySelectorAll('button, [role="button"]')].find((b) => /cerrar|close|descartar|dismiss|entendido|ok/i.test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''} ${b.innerText ?? ''}`) || (!b.innerText?.trim() && b.querySelector('svg, span[data-icon]')));
+    const x = [...aviso.querySelectorAll('button, [role="button"]')].find((b) => {
+      const txt = `${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''} ${b.innerText ?? ''}`;
+      if (b.querySelector('[data-icon*="send"]') || /enviar|send/i.test(txt)) return false;
+      return /cerrar|close|descartar|dismiss|entendido|ok/i.test(txt) || (!b.innerText?.trim() && b.querySelector('svg, span[data-icon]'));
+    });
     if (x) clic(x);
   }
 }
 // Caja de búsqueda del panel Nuevo chat (la que no es el buscador del panel de chats ni la del chat).
 function cajaNuevoChat() {
   const principales = new Set(SEL.buscadorPrincipal.flatMap((q) => [...document.querySelectorAll(q)]));
-  return [...document.querySelectorAll(CAMPO)].find((el) => !el.closest('#main') && !principales.has(el) && el.offsetParent !== null) ?? null;
+  return [...document.querySelectorAll(CAMPO)].find((el) => {
+    if (!el || !el.offsetParent || el.closest('#main') || el.closest('footer')) return false;
+    if (principales.has(el)) return false;
+    // WhatsApp puede cambiar el selector remoto; nunca aceptar por accidente
+    // el buscador principal por su texto/aria-label.
+    const etiqueta = `${el.getAttribute('aria-label') ?? ''} ${el.getAttribute('placeholder') ?? ''}`.toLowerCase();
+    if (/buscar un chat|iniciar uno nuevo|search or start|search chat/.test(etiqueta)) return false;
+    // El buscador de Nueva conversación vive en el panel que acaba de abrirse,
+    // no en la lista lateral de chats.
+    if (el.closest('#pane-side, [data-testid="chat-list"]')) return false;
+    return true;
+  }) ?? null;
 }
 // Panel de resultados: el ancestro más cercano de la caja que contiene filas de la lista.
 function panelDe(caja) {
@@ -186,6 +204,12 @@ async function porNuevoChat(numero) {
     clic(boton);
     caja = await esperar(cajaNuevoChat, 4000);
     if (!caja) return false;
+  }
+  // Guard clause: si WhatsApp devolvió el buscador principal, no escribir el
+  // teléfono allí. Se cierra el intento y el flujo podrá usar el respaldo.
+  if (caja === cajaBusqueda() || caja.closest('#pane-side, [data-testid="chat-list"]')) {
+    cerrarPanel(caja);
+    return false;
   }
   await pausa(200);
   cerrarAvisos();

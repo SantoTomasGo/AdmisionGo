@@ -69,7 +69,11 @@ async function abrirEnWhatsApp({ telefono, texto, imagen, documento }) {
   if (!ok) {
     // Pestaña abierta antes de instalar la extensión: se inyecta el script una vez.
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['whatsapp.js'] }).catch(() => {});
+    // executeScript es asíncrono; no enviar el pedido hasta confirmar que el
+    // script quedó escuchando en la pestaña ya abierta.
+    ok = await listo();
   }
+  if (!ok) return { ok: false, motivo: 'No pude conectar con la pestaña abierta de WhatsApp Web' };
   const r = await chrome.tabs.sendMessage(tab.id, pedido);
   if (!r?.porEnlace) return r;
   // Igual que Claro Go: si el + no abrió el chat, la MISMA pestaña abre el enlace de WhatsApp con el
