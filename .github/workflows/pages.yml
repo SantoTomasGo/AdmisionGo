@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   # Los commits del bot de sincronización no disparan "push": se republica al terminar la sincronización.
   workflow_run:
-    workflows: ['Sincronizar catálogo (tupuedes.cl)']
+    workflows: ['Sincronizar catálogo (tupuedes.cl)', 'Copiar mallas oficiales (tupuedes.cl)']
     types: [completed]
 permissions:
   contents: read

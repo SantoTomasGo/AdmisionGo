@@ -1,0 +1,23 @@
+name: Copiar mallas oficiales (tupuedes.cl)
+on:
+  schedule:
+    - cron: '0 11 * * 1'   # lunes 08:00 hora de Chile, después de la sincronización del catálogo
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: mallas, cancel-in-progress: false }
+jobs:
+  mallas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/sync/mallas.mjs
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "sync-bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          git add public/mallas
+          git diff --cached --quiet || git commit -m "mallas: copia de PDFs oficiales $(date -u +%F)"
+          git push
