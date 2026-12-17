@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "sync": "node scripts/sync/sync-tupuedes.mjs",
-    "semilla": "node scripts/cargar-semilla.mjs"
+    "semilla": "node scripts/cargar-semilla.mjs",
+    "prompts": "node scripts/prompts-imagenes.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
