@@ -331,7 +331,7 @@ async function abrirChat({ telefono, texto, imagen, documento, yaAbierto }) {
       return { ok: false, motivo: 'Ese número no aparece en WhatsApp (revisa que esté bien escrito)' };
     }
     await pausa(800);
-  } else if (!esElChat(numero) && !(await porMetodoClaro(numero)) && !(await porNuevoChat(numero)) && !(await porBuscador(numero))) {
+  } else if (!esElChat(numero) && !(await porMetodoClaro(numero)) && !(await porNuevoChat(numero))) {
     // Como en Claro Go: si la búsqueda no calza, la misma pestaña abre el chat con el enlace de WhatsApp.
     return { ok: false, porEnlace: true };
   }
