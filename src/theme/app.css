@@ -137,18 +137,22 @@ a.btn { text-decoration: none; }
 /* ===================== Diseño 2: barra superior y pantallas guiadas ===================== */
 body { background: #f2f5f3; }
 .barra { position: sticky; top: 0; z-index: 30; background: linear-gradient(100deg, var(--marca-primario) 0%, var(--marca-primario-oscuro) 100%); border-bottom: 4px solid var(--marca-calido); box-shadow: 0 2px 14px rgba(0, 54, 47, .25); }
-.barra-in { max-width: 1320px; min-width: 0; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 0 20px; height: 70px; }
-.boton-cache { display: inline-flex; flex: none; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 8px; background: transparent; color: #fff; font: inherit; cursor: pointer; white-space: nowrap; }
+.barra-in { max-width: 1440px; min-width: 0; margin: 0 auto; display: flex; align-items: center; gap: 20px; padding: 0 28px; height: 76px; }
+.boton-cache { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.28); border-radius: 10px; padding: 0; background: rgba(255,255,255,.06); color: #fff; font: inherit; cursor: pointer; white-space: nowrap; }
+.boton-cache span { display: none; }
 .boton-cache:hover { background: rgba(255,255,255,.14); }
 .barra a { color: #fff; text-decoration: none; }
 .marca { display: flex; align-items: center; flex: none; line-height: 0; }
-.marca img { display: block; width: 168px; height: auto; }
+.marca img { display: block; width: 174px; height: 40px; }
 .marca-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px 10px 10px 3px; background: linear-gradient(135deg, var(--marca-calido), #FF9B63); color: #fff; font-family: var(--fuente-condensada); font-size: 13px; font-weight: 700; letter-spacing: -.04em; box-shadow: 0 4px 10px rgba(255, 107, 74, .3); }
 .marca-nombre { color: #fff; font-weight: 600; }
-.barra nav { display: flex; gap: 2px; flex: 1 1 auto; min-width: 0; overflow: hidden; justify-content: center; }
-.barra nav a, .barra .cuenta { display: flex; align-items: center; gap: 7px; padding: 9px 12px; border-radius: 10px; font-family: var(--fuente-condensada); font-size: 15px; opacity: .88; white-space: nowrap; }
+.barra nav { display: flex; gap: 3px; flex: 1 1 auto; min-width: 0; overflow: hidden; justify-content: center; padding: 5px; border: 1px solid rgba(255,255,255,.12); border-radius: 15px; background: rgba(0,35,31,.22); }
+.barra nav a, .barra .cuenta { display: flex; align-items: center; gap: 7px; padding: 10px 13px; border-radius: 10px; font-family: var(--fuente-condensada); font-size: 14px; opacity: .82; white-space: nowrap; transition: background .18s ease, color .18s ease, opacity .18s ease; }
 .barra nav a:hover, .barra .cuenta:hover { background: rgba(255, 255, 255, .12); opacity: 1; }
 .barra nav a.active { background: #fff; color: var(--marca-primario); opacity: 1; box-shadow: 0 5px 14px rgba(0, 54, 47, .18); }
+.barra-acciones { display: flex; align-items: center; flex: none; gap: 8px; padding-left: 14px; border-left: 1px solid rgba(255,255,255,.16); }
+.barra .cuenta { padding: 5px 10px 5px 6px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.07); }
+.avatar-cuenta { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--marca-calido); color: #fff; font: 700 11px/1 var(--fuente-condensada); }
 .pagina { max-width: 1320px; margin: 0 auto; padding: 24px 20px 70px; }
 .btn { display: inline-flex; align-items: center; gap: 7px; justify-content: center; }
 .btn.grande { padding: 12px 18px; font-size: 16px; font-weight: 600; border-radius: 10px; }
@@ -340,7 +344,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .opciones { display: grid; gap: 6px; }
 .opcion { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; background: #f3f8f7; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
 .opcion input { width: auto; margin-top: 2px; }
-.versiones { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 11px; line-height: 1.2; opacity: .9; margin-left: auto; }
+.versiones { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 10px; line-height: 1.2; opacity: .9; margin-left: 0; min-width: 74px; }
 .versiones span { color: rgba(255,255,255,.75); }
 .versiones a, .versiones span.ok, .versiones span.atrasada { color: #fff; text-decoration: none; border-radius: 99px; padding: 1px 7px; background: rgba(255,255,255,.12); }
 .versiones a.atrasada, .versiones span.atrasada { background: #F26549; }
@@ -391,8 +395,8 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 }
 @media (max-width: 760px) { .versiones a { display: none; } }
 @media (min-width: 1450px) { .boton-cache span { display: inline; } }
-@media (max-width: 1100px) { .barra nav a span { display: none; } .barra nav a { padding: 9px 8px; } }
-@media (max-width: 520px) { .barra-in { gap: 6px; padding: 0 10px; } .barra nav a { padding: 9px 9px; } .barra .cuenta span { display: none; } }
+@media (max-width: 1180px) { .barra-in { gap: 12px; padding: 0 16px; } .barra nav a span { display: none; } .barra nav a { padding: 10px 9px; } .versiones { display: none; } }
+@media (max-width: 760px) { .barra-in { height: 68px; gap: 8px; padding: 0 10px; } .marca img { width: 145px; height: 34px; } .barra nav { justify-content: flex-start; } .barra nav a { padding: 9px 10px; } .barra .cuenta span:not(.avatar-cuenta) { display: none; } .barra-acciones { padding-left: 0; border-left: 0; } }
 /* Resultado real del envío a WhatsApp (lo que respondió la extensión) */
 .envio-wsp { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: #eef5f4; color: #00362F; font-size: 14px; }
 .envio-wsp.ok { background: #e3f4ef; border-left: 4px solid #008272; }

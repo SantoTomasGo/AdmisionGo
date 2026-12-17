@@ -89,12 +89,14 @@ function Plataforma() {
       <header className="barra no-print">
         <div className="barra-in">
           <NavLink to="/" className="marca" aria-label="AdmisiónGo!"><img src={logoAdmisionGo} alt="AdmisiónGo!" /></NavLink>
-          <nav>{MENU.map(([to, ic, t]) => <NavLink key={to} to={to} end={to === '/'}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
+          <nav aria-label="Navegación principal">{MENU.map(([to, ic, t]) => <NavLink key={to} to={to} end={to === '/'}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
+          <div className="barra-acciones">
           <Version />
           <button className="boton-cache" type="button" onClick={limpiarCacheAplicacion} title="Actualiza solo los archivos de la aplicación; conserva todos los datos">
             <Icono n="actualizar" t={16} /> <span>Actualizar aplicación</span>
           </button>
-          <NavLink to="/mi-cuenta" className="cuenta" title="Mi cuenta"><Icono n="usuario" t={18} /><span>{perfil.nombre?.split(' ')[0] || 'Mi cuenta'}</span></NavLink>
+          <NavLink to="/mi-cuenta" className="cuenta" title="Mi cuenta"><span className="avatar-cuenta">{(perfil.nombre || 'Mi cuenta').split(' ').slice(0, 2).map(x => x[0]).join('').toUpperCase()}</span><span>{perfil.nombre?.split(' ')[0] || 'Mi cuenta'}</span></NavLink>
+          </div>
         </div>
       </header>
       <main className="pagina" key={rev}>
