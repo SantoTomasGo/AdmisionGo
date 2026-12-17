@@ -72,26 +72,124 @@ async function porEnlaceInterno(numero) {
   return Boolean(await esperar(() => esElChat(numero), 5000));
 }
 
-function pegar(texto) {
-  const caja = cajaMensaje();
-  if (!caja) return false;
+// Deja el mensaje escrito en la caja del chat apenas se abre. Prueba pegar (conserva saltos de línea)
+// y, si WhatsApp no lo tomó, lo escribe; reintenta hasta confirmar que el texto quedó en la caja.
+const compacto = (t) => String(t ?? '').replace(/\s+/g, '');
+function quedoEscrito(caja, texto) {
+  const inicio = compacto(texto).slice(0, 25);
+  return compacto(caja.innerText).includes(inicio);
+}
+function vaciar(caja) {
   caja.focus();
-  const dt = new DataTransfer();
-  dt.setData('text/plain', texto);
-  caja.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
-  return true;
+  document.execCommand('selectAll', false, null);
+  document.execCommand('delete', false, null);
+}
+async function pegar(texto) {
+  for (let intento = 0; intento < 12; intento++) {
+    const caja = cajaMensaje();
+    if (caja) {
+      if (quedoEscrito(caja, texto)) return true;
+      if (caja.innerText.trim()) vaciar(caja);
+      caja.focus();
+      if (intento % 2 === 0) {
+        const dt = new DataTransfer();
+        dt.setData('text/plain', texto);
+        caja.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+      } else {
+        texto.split('\n').forEach((linea, i) => {
+          if (i > 0) document.execCommand('insertLineBreak', false, null);
+          if (linea) document.execCommand('insertText', false, linea);
+        });
+      }
+      await pausa(120);
+      if (quedoEscrito(caja, texto)) return true;
+    }
+    await pausa(150);
+  }
+  return false;
 }
 
-async function abrirChat({ telefono, texto }) {
+// ---------- imagen de la carrera ----------
+// Pega la imagen en el chat: WhatsApp abre su vista previa con la caja "Añade un comentario".
+// El texto va como comentario de la imagen (un solo Enter envía ambos). Si el texto es más largo
+// de lo que WhatsApp acepta como comentario, se envía la imagen sola y el texto queda escrito
+// en el chat apenas la imagen sale.
+const LIMITE_COMENTARIO = 1000;
+let previas = new Set();
+function cajaComentario() {
+  return [...document.querySelectorAll('[contenteditable="true"][role="textbox"], div[contenteditable="true"]')]
+    .find((el) => !previas.has(el) && !el.closest('#side') && !el.closest('#main footer') && el.offsetParent !== null) ?? null;
+}
+function archivoDe({ datos, tipo, nombre }) {
+  const bin = atob(datos);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new File([bytes], nombre || 'carrera.jpg', { type: tipo || 'image/jpeg' });
+}
+async function pegarImagen(imagen) {
+  const archivo = archivoDe(imagen);
+  const formas = [
+    (el) => { const dt = new DataTransfer(); dt.items.add(archivo); el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); },
+    (el) => {
+      const dt = new DataTransfer(); dt.items.add(archivo);
+      const zona = document.querySelector('#main') ?? el;
+      for (const t of ['dragenter', 'dragover', 'drop']) zona.dispatchEvent(new DragEvent(t, { dataTransfer: dt, bubbles: true, cancelable: true }));
+    },
+  ];
+  previas = new Set(document.querySelectorAll('[contenteditable="true"]'));
+  for (const forma of formas) {
+    const caja = cajaMensaje();
+    if (!caja) return null;
+    caja.focus();
+    forma(caja);
+    const comentario = await esperar(cajaComentario, 4000, 100);
+    if (comentario) return comentario;
+  }
+  return null;
+}
+async function escribirEn(caja, texto) {
+  for (let intento = 0; intento < 8; intento++) {
+    if (quedoEscrito(caja, texto)) return true;
+    if (caja.innerText.trim()) vaciar(caja);
+    caja.focus();
+    if (intento % 2 === 0) {
+      const dt = new DataTransfer();
+      dt.setData('text/plain', texto);
+      caja.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+    } else {
+      texto.split('\n').forEach((linea, i) => {
+        if (i > 0) document.execCommand('insertLineBreak', false, null);
+        if (linea) document.execCommand('insertText', false, linea);
+      });
+    }
+    await pausa(120);
+  }
+  return quedoEscrito(caja, texto);
+}
+
+async function abrirChat({ telefono, texto, imagen }) {
   const numero = digitos(telefono);
   if (numero.length < 8) return { ok: false, motivo: 'Número no válido' };
   await esperar(() => document.querySelector('#pane-side'), 20000);
   if (!esElChat(numero) && !(await porBuscador(numero)) && !(await porEnlaceInterno(numero))) {
     return { ok: false, motivo: 'No se encontró el chat de ese número en WhatsApp' };
   }
-  await esperar(cajaMensaje, 3000);
-  await pausa(150);
-  return { ok: pegar(texto), motivo: 'Chat abierto, pero no se pudo escribir: pega con Ctrl+V' };
+  await esperar(cajaMensaje, 4000, 50);
+  if (imagen?.datos) {
+    const comentario = await pegarImagen(imagen);
+    if (comentario) {
+      if (texto.length <= LIMITE_COMENTARIO && await escribirEn(comentario, texto)) {
+        return { ok: true, motivo: 'Imagen y mensaje listos en el chat. Revísalos y presiona Enter para enviarlos.' };
+      }
+      // Texto largo: cuando el ejecutivo envía la imagen, el mensaje queda escrito en el chat.
+      esperar(() => !cajaComentario() && cajaMensaje(), 180000, 300).then((caja) => { if (caja) pegar(texto); });
+      return { ok: true, motivo: 'Imagen lista en el chat: presiona Enter y el mensaje quedará escrito a continuación.' };
+    }
+  }
+  const sinImagen = imagen?.datos ? ' (no se pudo adjuntar la imagen de la carrera)' : '';
+  return (await pegar(texto))
+    ? { ok: true, motivo: `Mensaje escrito en el chat${sinImagen}. Revísalo y presiona Enter para enviarlo.` }
+    : { ok: false, motivo: 'Se abrió el chat, pero WhatsApp no dejó escribir: pega con Ctrl+V' };
 }
 
 chrome.runtime.onMessage.addListener((m, _s, responder) => {

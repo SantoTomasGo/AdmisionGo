@@ -12,6 +12,13 @@ export const PREGUNTAS = {
   documentos_pendientes: { label: 'Documentos que le faltan', opciones: [...DOCUMENTOS_BASE, 'Resultados PAES 2026 o 2025 (solo Universidad)'] },
 };
 
+// Imagen de la carrera para WhatsApp: se publica en la plataforma como imagenes/<INST>/<slug>.jpg
+// (mismo id de la carrera). Si no existe, se envía solo el texto.
+const CON_IMAGEN = ['propuesta', 'presentacion_carrera', 'primer_contacto', 'seguimiento', 'reactivacion', 'beneficios'];
+export function rutaImagen(carrera, tipo) {
+  return carrera?.id && CON_IMAGEN.includes(tipo) ? `imagenes/${carrera.id}.jpg` : null;
+}
+
 export const TIPOS = [
   { id: 'propuesta', nombre: 'Propuesta con valores', necesitaCarrera: true },
   { id: 'primer_contacto', nombre: 'Primer contacto' },

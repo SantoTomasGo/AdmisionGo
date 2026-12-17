@@ -1,4 +1,4 @@
-import { abrirPlataforma } from './lib/plataforma.js';
+import { abrirPlataforma, PLATAFORMA } from './lib/plataforma.js';
 import { portapapeles } from './lib/conectores.js';
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -22,7 +22,22 @@ chrome.runtime.onMessage.addListener((m, _s, responder) => {
   return true;
 });
 
-async function abrirEnWhatsApp({ telefono, texto }) {
+// Descarga la imagen de la carrera (publicada en la plataforma). Si no existe, se sigue solo con texto.
+async function traerImagen(url) {
+  if (!url || !url.startsWith(PLATAFORMA)) return null;
+  try {
+    const r = await fetch(url, { cache: 'no-cache' });
+    const tipo = r.headers.get('content-type') ?? '';
+    if (!r.ok || !tipo.startsWith('image/')) return null;
+    const bytes = new Uint8Array(await r.arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return { datos: btoa(bin), tipo, nombre: decodeURIComponent(url.split('/').pop()) };
+  } catch { return null; }
+}
+
+async function abrirEnWhatsApp({ telefono, texto, imagen }) {
+  const archivo = await traerImagen(imagen);
   let [tab] = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
   if (!tab) {
     tab = await chrome.tabs.create({ url: 'https://web.whatsapp.com/' });
@@ -33,7 +48,7 @@ async function abrirEnWhatsApp({ telefono, texto }) {
   }
   await chrome.tabs.update(tab.id, { active: true });
   await chrome.windows.update(tab.windowId, { focused: true });
-  const pedido = { tipo: 'st-abrir-chat', telefono, texto };
+  const pedido = { tipo: 'st-abrir-chat', telefono, texto, imagen: archivo };
   try {
     return await chrome.tabs.sendMessage(tab.id, pedido);
   } catch {
