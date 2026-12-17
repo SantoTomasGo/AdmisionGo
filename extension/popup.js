@@ -291,7 +291,10 @@ $('q').focus();
 const mayor = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
 chrome.runtime.sendMessage({ tipo: 'st-revisar-version' }).catch(() => {});
 const gestionada = await fetch(chrome.runtime.getURL('actualizador.json')).then((r) => r.ok).catch(() => false);
-const { version_web: vweb, version_lista: lista } = await chrome.storage.local.get(['version_web', 'version_lista']);
+const { version_web: vweb } = await chrome.storage.local.get('version_web');
+async function enDisco() {
+  try { const m = await fetch(`${chrome.runtime.getURL('manifest.json')}?v=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()); return mayor(m.version, chrome.runtime.getManifest().version); } catch { return false; }
+}
 if (!gestionada) {
   // Copia cargada desde otra carpeta (por ejemplo, un .zip antiguo): no se puede actualizar sola.
   $('nueva').hidden = false;
@@ -303,7 +306,7 @@ if (!gestionada) {
     if (t) { await chrome.tabs.update(t.id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); } else await chrome.tabs.create({ url: `${PLATAFORMA}ext/` });
     window.close();
   };
-} else if (lista || (vweb && mayor(vweb, chrome.runtime.getManifest().version))) {
+} else if ((vweb && mayor(vweb, chrome.runtime.getManifest().version)) || await enDisco()) {
   $('nueva').hidden = false;
   $('nueva-t').textContent = `Versión ${vweb ?? 'nueva'} disponible. Se activa sola cuando no estés atendiendo.`;
   $('nueva-b').hidden = false;
@@ -315,9 +318,6 @@ if (!gestionada) {
 // Windows que la baje (en segundo plano, sin ventanas) y se activa apenas llega. No abre pestañas ni
 // recarga WhatsApp ni la plataforma.
 async function actualizarAhora() {
-  const enDisco = async () => {
-    try { const m = await fetch(`${chrome.runtime.getURL('manifest.json')}?v=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()); return mayor(m.version, chrome.runtime.getManifest().version); } catch { return false; }
-  };
   const b = $('nueva-b');
   b.disabled = true;
   if (await enDisco()) { $('nueva-t').textContent = 'Activando la versión nueva…'; chrome.runtime.sendMessage({ tipo: 'st-activar' }); return; }

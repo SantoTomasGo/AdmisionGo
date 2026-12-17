@@ -4,7 +4,7 @@ import { portapapeles } from './lib/conectores.js';
 chrome.runtime.onInstalled.addListener((info) => {
   chrome.alarms.create('version', { periodInMinutes: 30 });
   // Al instalar o actualizar: las pestañas ya abiertas reciben los scripts sin tener que recargarlas.
-  if (info.reason === 'install' || info.reason === 'update') reinyectar();
+  if (info.reason === 'install' || info.reason === 'update') { reinyectar(); chrome.storage.local.set({ version_lista: false }); }
   chrome.contextMenus.create({ id: 'propuesta', title: 'Crear propuesta con lo seleccionado', contexts: ['selection'] });
   chrome.contextMenus.create({ id: 'programa', title: 'Buscar programa: "%s"', contexts: ['selection'] });
 });
@@ -141,11 +141,11 @@ async function revisarVersion(alIniciar = false) {
 }
 chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'version') revisarVersion(); });
 chrome.idle?.onStateChanged.addListener((estado) => { if (estado !== 'active') activarSiCorresponde(); });
-chrome.runtime.onStartup.addListener(() => { chrome.alarms.create('version', { periodInMinutes: 30 }); setTimeout(() => revisarVersion(true), 15000); });
+chrome.runtime.onStartup.addListener(() => { chrome.storage.local.set({ version_lista: false }); chrome.alarms.create('version', { periodInMinutes: 30 }); setTimeout(() => revisarVersion(true), 15000); });
 chrome.runtime.onMessage.addListener((m) => {
   if (m?.tipo === 'st-revisar-version') revisarVersion();
   // "Actualizar ahora" lo pide el propio ejecutivo: se aplica de inmediato.
-  if (m?.tipo === 'st-activar') setTimeout(() => chrome.runtime.reload(), 300);
+  if (m?.tipo === 'st-activar') chrome.storage.local.set({ version_lista: false }).finally(() => setTimeout(() => chrome.runtime.reload(), 300));
   return false;
 });
 
