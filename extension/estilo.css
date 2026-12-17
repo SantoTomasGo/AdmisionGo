@@ -80,3 +80,6 @@ footer { padding: 4px 14px 10px; }
 .estado.ok::before { background: #1f7a4d; }
 #msg { position: fixed; left: 14px; right: 14px; bottom: 10px; background: var(--verde-osc); color: #fff; border-radius: 10px; padding: 9px 12px; font-size: 13px; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; }
 #msg.ver { opacity: 1; transform: none; }
+.nueva { display: flex; gap: 8px; align-items: center; justify-content: space-between; background: #fff1ec; color: #b2401f; font-size: 13px; padding: 8px 14px; }
+.nueva[hidden] { display: none; }
+.nueva button { background: var(--calido); border-color: var(--calido); color: #fff; padding: 6px 10px; font-size: 12px; }

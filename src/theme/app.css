@@ -286,3 +286,8 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .opciones { display: grid; gap: 6px; }
 .opcion { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; background: #f3f8f7; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
 .opcion input { width: auto; margin-top: 2px; }
+.versiones { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 11px; line-height: 1.2; opacity: .9; margin-left: auto; }
+.versiones span { color: rgba(255,255,255,.75); }
+.versiones a { color: #fff; text-decoration: none; border-radius: 99px; padding: 1px 7px; background: rgba(255,255,255,.12); }
+.versiones a.atrasada { background: #F26549; }
+@media (max-width: 900px) { .versiones { display: none; } }

@@ -52,6 +52,10 @@ function aplicarPendientes() {
 
 aplicarPendientes();
 publicar();
-setInterval(() => { aplicarPendientes(); publicar(); }, 2000);
+// Si la extensión se actualizó, esta copia antigua se detiene (la nueva se inyecta sola).
+const ciclo = setInterval(() => {
+  if (!chrome.runtime?.id) { clearInterval(ciclo); return; }
+  try { aplicarPendientes(); publicar(); } catch { clearInterval(ciclo); }
+}, 2000);
 chrome.storage.onChanged.addListener((c) => { if (c.pendientes?.newValue?.length) aplicarPendientes(); });
 

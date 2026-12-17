@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - run: npx vitest run
       - run: npm run build
+      - run: node scripts/build-extension.mjs --pages
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }

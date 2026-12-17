@@ -4,6 +4,7 @@ import { supabase, configurado } from './lib/supabase.js';
 import { catalogo, perfil as perfilApi, plantillas as plApi } from './lib/datos.js';
 import { AppCtx, LOGO_ST } from './components/comunes.jsx';
 import Icono from './components/Icono.jsx';
+import Version from './components/Version.jsx';
 import Login from './pages/Login.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Atender from './pages/Atender.jsx';
@@ -73,6 +74,7 @@ function Plataforma() {
         <div className="barra-in">
           <NavLink to="/" className="marca"><img src={LOGO_ST} alt="Santo Tomás" onError={(e) => { e.currentTarget.style.display = 'none'; }} /><span>Admisión</span></NavLink>
           <nav>{MENU.map(([to, ic, t]) => <NavLink key={to} to={to} end={to === '/'}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
+          <Version />
           <NavLink to="/mi-cuenta" className="cuenta" title="Mi cuenta"><Icono n="usuario" t={18} /><span>{perfil.nombre?.split(' ')[0] || 'Mi cuenta'}</span></NavLink>
         </div>
       </header>

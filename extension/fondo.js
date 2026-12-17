@@ -1,7 +1,9 @@
 import { abrirPlataforma, PLATAFORMA } from './lib/plataforma.js';
 import { portapapeles } from './lib/conectores.js';
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener((info) => {
+  chrome.alarms.create('version', { periodInMinutes: 30 });
+  if (info.reason === 'update') reinyectar();
   chrome.contextMenus.create({ id: 'propuesta', title: 'Crear propuesta con lo seleccionado', contexts: ['selection'] });
   chrome.contextMenus.create({ id: 'programa', title: 'Buscar programa: "%s"', contexts: ['selection'] });
 });
@@ -55,5 +57,43 @@ async function abrirEnWhatsApp({ telefono, texto, imagen }) {
     // Pestaña abierta antes de instalar la extensión: se inyecta el script y se reintenta.
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['whatsapp.js'] });
     return chrome.tabs.sendMessage(tab.id, pedido);
+  }
+}
+
+// ---------- Actualización automática y centralizada ----------
+// El instalador (ext/instalar-admision.bat, publicado en la plataforma) programa en Windows una tarea
+// que cada 2 horas deja la versión nueva en la carpeta de la extensión. Aquí se detecta y se activa sola
+// (si la ventanita no está abierta). Si en internet hay una más nueva que en la carpeta, se avisa en la ventanita.
+const mayor = (a, b) => {
+  const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0);
+  return false;
+};
+async function revisarVersion() {
+  const usada = chrome.runtime.getManifest().version;
+  try {
+    const disco = await fetch(chrome.runtime.getURL('manifest.json') + '?v=' + Date.now(), { cache: 'no-store' }).then((r) => r.json());
+    if (disco.version && mayor(disco.version, usada)) {
+      const abiertas = await chrome.runtime.getContexts({ contextTypes: ['POPUP'] }).catch(() => []);
+      if (!abiertas.length) { chrome.runtime.reload(); return; }
+    }
+  } catch { /* sigue con la revisión en internet */ }
+  try {
+    const web = await fetch(`${PLATAFORMA}ext/version.json?v=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json());
+    await chrome.storage.local.set({ version_web: web.version ?? null });
+  } catch { /* sin internet: se revisa en el próximo ciclo */ }
+}
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'version') revisarVersion(); });
+chrome.runtime.onStartup.addListener(() => { chrome.alarms.create('version', { periodInMinutes: 30 }); setTimeout(revisarVersion, 15000); });
+chrome.runtime.onMessage.addListener((m) => {
+  if (m?.tipo === 'st-revisar-version') revisarVersion();
+  if (m?.tipo === 'st-activar') setTimeout(() => chrome.runtime.reload(), 300);
+  return false;
+});
+
+// Tras actualizarse, las pestañas ya abiertas (plataforma y WhatsApp Web) reciben los scripts nuevos sin recargarlas.
+async function reinyectar() {
+  for (const [url, archivo] of [[`${PLATAFORMA}*`, 'puente.js'], ['https://web.whatsapp.com/*', 'whatsapp.js']]) {
+    for (const t of await chrome.tabs.query({ url })) chrome.scripting.executeScript({ target: { tabId: t.id }, files: [archivo] }).catch(() => {});
   }
 }

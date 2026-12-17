@@ -1,0 +1,24 @@
+import { useEffect, useState } from 'react';
+
+/* global __VERSION_WEB__ */
+const mayor = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
+
+// Versión de la plataforma y de la extensión, siempre visibles, para saber si están al día.
+export default function Version() {
+  const [ext, setExt] = useState(() => document.documentElement.dataset.admisionExt ?? null);
+  const [publicada, setPublicada] = useState(null);
+  useEffect(() => {
+    const t = setTimeout(() => setExt(document.documentElement.dataset.admisionExt ?? null), 800);
+    fetch(`ext/version.json?v=${Date.now()}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => setPublicada(j?.version ?? null)).catch(() => {});
+    return () => clearTimeout(t);
+  }, []);
+  const atrasada = ext && publicada && mayor(publicada, ext);
+  return (
+    <div className="versiones" title="Versiones en uso">
+      <span>Web {__VERSION_WEB__}</span>
+      {ext
+        ? <a href="ext/" target="_blank" rel="noreferrer" className={atrasada ? 'atrasada' : 'ok'}>{atrasada ? `Extensión ${ext} · hay ${publicada}` : `Extensión ${ext} ✓`}</a>
+        : <a href="ext/" target="_blank" rel="noreferrer" className="atrasada">Instalar extensión</a>}
+    </div>
+  );
+}

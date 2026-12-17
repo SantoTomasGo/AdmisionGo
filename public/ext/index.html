@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalar extensión · Admisión Santo Tomás</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#004F45;--osc:#00362F;--acento:#008272;--calido:#F26549}
+*{box-sizing:border-box}body{margin:0;font:16px Roboto,Arial,sans-serif;color:#222;background:#f4f7f5}
+header{background:linear-gradient(120deg,var(--verde),var(--osc));border-bottom:5px solid var(--calido);color:#fff;padding:22px 20px}
+header div{max-width:760px;margin:auto;display:flex;align-items:center;gap:14px}
+header img{height:38px}header h1{font:500 26px Oswald,sans-serif;margin:0}
+main{max-width:760px;margin:26px auto;padding:0 20px;display:grid;gap:16px}
+.paso{background:#fff;border:1px solid #dce6dd;border-radius:14px;padding:20px;display:grid;grid-template-columns:44px 1fr;gap:14px}
+.n{width:44px;height:44px;border-radius:50%;background:var(--acento);color:#fff;font:500 22px Oswald,sans-serif;display:grid;place-items:center}
+h2{margin:2px 0 6px;font:500 20px Oswald,sans-serif;color:var(--osc)}p,li{line-height:1.5;margin:0 0 6px}
+a.btn{display:inline-block;margin-top:8px;background:var(--calido);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px}
+code{background:#eaf4f1;color:var(--verde);padding:1px 6px;border-radius:6px}
+.nota{font-size:14px;color:#5c666f}
+</style></head>
+<body>
+<header><div><img src="https://www.santotomas.cl/web/wp-content/themes/institucional/images/logos/logo-st-horizontal.svg" alt="Santo Tomás" onerror="this.remove()"><h1>Extensión de Admisión</h1></div></header>
+<main>
+  <section class="paso"><span class="n">1</span><div>
+    <h2>Descarga el instalador y ábrelo</h2>
+    <p>Haz doble clic en el archivo descargado. Si Windows muestra un aviso azul, presiona <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</p>
+    <a class="btn" href="instalar-admision.bat" download>Descargar instalador</a>
+    <p class="nota">No pide claves ni permisos de administrador. Deja la extensión en <code>Documentos\AdmisionST\extension</code> y la mantiene al día sola.</p>
+  </div></section>
+  <section class="paso"><span class="n">2</span><div>
+    <h2>Cárgala en Edge (solo la primera vez)</h2>
+    <ol>
+      <li>Abre <code>edge://extensions</code> y activa <b>Modo de desarrollador</b>.</li>
+      <li>Si tenías una versión anterior de “Admisión Santo Tomás”, quítala.</li>
+      <li>Presiona <b>Cargar desempaquetada</b>, pega con <b>Ctrl+V</b> (la ruta ya quedó copiada) y elige <b>Seleccionar carpeta</b>.</li>
+    </ol>
+  </div></section>
+  <section class="paso"><span class="n">3</span><div>
+    <h2>Listo: se actualiza sola</h2>
+    <p>Cada 2 horas Windows baja la versión nueva y la extensión la activa sola. Si quieres actualizar al tiro, usa el acceso <b>Actualizar Admision ST</b> del escritorio o el aviso de la extensión.</p>
+  </div></section>
+</main>
+</body></html>

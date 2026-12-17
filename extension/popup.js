@@ -270,10 +270,20 @@ $('q').oninput = () => { clearTimeout(tBus); tBus = setTimeout(() => buscar($('q
 $('q').onkeydown = (e) => { if (e.key === 'Escape' && $('q').value) { e.preventDefault(); inicio(); } };
 
 await cargar();
-if (db?.perfil?.nombre) $('hola').textContent = `Hola, ${db.perfil.nombre.split(' ')[0]}`;
+$('hola').textContent = [db?.perfil?.nombre && `Hola, ${db.perfil.nombre.split(' ')[0]}`, `Versión ${chrome.runtime.getManifest().version}`].filter(Boolean).join(' · ');
 $('q').disabled = !db;
 inicio();
 $('q').focus();
+
+// Versión nueva publicada: aviso arriba con un botón (baja y se activa sola).
+const mayor = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
+chrome.runtime.sendMessage({ tipo: 'st-revisar-version' }).catch(() => {});
+const { version_web: vweb } = await chrome.storage.local.get('version_web');
+if (vweb && mayor(vweb, chrome.runtime.getManifest().version)) {
+  $('nueva').hidden = false;
+  $('nueva-t').textContent = `Hay una versión nueva (${vweb}).`;
+  $('nueva-b').onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL('actualizar.html') }).then(() => window.close());
+}
 
 const [wa] = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
 $('wsp').textContent = wa ? 'WhatsApp Web abierto: los mensajes se escriben en esa pestaña.' : 'Abre WhatsApp Web para enviar mensajes sin pestañas nuevas.';
