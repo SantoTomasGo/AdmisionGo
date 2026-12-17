@@ -92,16 +92,6 @@ async function porNuevoChat(numero) {
   return Boolean(await esperar(() => esElChat(numero, nombre), 4000));
 }
 
-async function porEnlaceInterno(numero) {
-  const a = document.createElement('a');
-  a.href = `https://api.whatsapp.com/send?phone=${numero}`;
-  a.style.display = 'none';
-  (document.querySelector('#app') ?? document.body).appendChild(a);
-  clic(a);
-  a.remove();
-  return Boolean(await esperar(() => esElChat(numero), 5000));
-}
-
 // Deja el mensaje escrito en la caja del chat apenas se abre. Prueba pegar (conserva saltos de línea)
 // y, si WhatsApp no lo tomó, lo escribe; reintenta hasta confirmar que el texto quedó en la caja.
 const compacto = (t) => String(t ?? '').replace(/\s+/g, '');
@@ -200,9 +190,13 @@ async function escribirEn(caja, texto) {
 async function abrirChat({ telefono, texto, imagen }) {
   const numero = digitos(telefono);
   if (numero.length < 8) return { ok: false, motivo: 'Número no válido' };
-  await esperar(() => document.querySelector('#pane-side'), 20000);
-  if (!esElChat(numero) && !(await porNuevoChat(numero)) && !(await porBuscador(numero)) && !(await porEnlaceInterno(numero))) {
-    return { ok: false, motivo: 'No se encontró el chat de ese número en WhatsApp' };
+  // Nunca se navega ni se abre otra pestaña: eso hace que WhatsApp diga "abierto en otra ventana".
+  if (/abierto en otra ventana|open in another window/i.test(document.body.innerText.slice(0, 2000))) {
+    return { ok: false, motivo: 'WhatsApp está abierto en otra ventana. En esta pestaña presiona "Usar aquí" y vuelve a enviar' };
+  }
+  if (!(await esperar(() => document.querySelector('#pane-side'), 20000))) return { ok: false, motivo: 'WhatsApp Web aún no carga en su pestaña' };
+  if (!esElChat(numero) && !(await porNuevoChat(numero)) && !(await porBuscador(numero))) {
+    return { ok: false, motivo: 'Ese número no aparece en WhatsApp (revisa que esté bien escrito)' };
   }
   await esperar(cajaMensaje, 4000, 50);
   if (imagen?.datos) {

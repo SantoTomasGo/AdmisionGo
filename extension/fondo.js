@@ -18,7 +18,7 @@ chrome.contextMenus.onClicked.addListener((info) => {
   }
 });
 
-// WhatsApp: reutiliza la pestaña de WhatsApp Web (sin recargarla). Solo si no hay ninguna abre una.
+// WhatsApp: usa la pestaña de WhatsApp Web ya abierta (sin recargarla). Nunca abre otra.
 chrome.runtime.onMessage.addListener((m, _s, responder) => {
   if (m?.tipo !== 'st-whatsapp') return false;
   marcarOcupado();
@@ -43,14 +43,11 @@ async function traerImagen(url) {
 
 async function abrirEnWhatsApp({ telefono, texto, imagen }) {
   const archivo = await traerImagen(imagen);
-  let [tab] = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
-  if (!tab) {
-    tab = await chrome.tabs.create({ url: 'https://web.whatsapp.com/' });
-    await new Promise((ok) => {
-      const fn = (id, info) => { if (id === tab.id && info.status === 'complete') { chrome.tabs.onUpdated.removeListener(fn); ok(); } };
-      chrome.tabs.onUpdated.addListener(fn);
-    });
-  }
+  // Solo se usa la pestaña de WhatsApp Web que el ejecutivo ya tiene abierta. Nunca se abre otra:
+  // una segunda instancia hace que WhatsApp pida "Usar aquí" y corte la sesión de la primera.
+  const tabs = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
+  const tab = tabs.find((t) => t.active) ?? tabs[0];
+  if (!tab) return { ok: false, motivo: 'Abre WhatsApp Web en una pestaña de Edge y vuelve a presionar Enviar' };
   await chrome.tabs.update(tab.id, { active: true });
   await chrome.windows.update(tab.windowId, { focused: true });
   const pedido = { tipo: 'st-abrir-chat', telefono, texto, imagen: archivo };
