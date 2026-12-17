@@ -8,9 +8,10 @@ import { componerFicha, blobABase64, ESTILOS_FICHA } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
+import { htmlCorreo, armarEml, abrirEnOutlook, nombreEml, logoPng, aJpeg } from '../lib/correo.js';
 import { copiarHtml, copiarTexto } from '../lib/portapapeles.js';
 import { enviarWhatsApp } from '../lib/whatsapp.js';
-import { normalizarTexto, pesos, telefonoWhatsApp } from '../lib/formato.js';
+import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
 
@@ -56,13 +57,16 @@ export default function Atender() {
   useEffect(() => {
     let vivo = true;
     const car = carreras.find((c) => c.id === carreraId);
-    if (canal !== 'whatsapp' || !llevaFicha(car, tipo)) { setFicha(null); return undefined; }
+    if (!llevaFicha(car, tipo)) { setFicha(null); return undefined; }
     const v = elegirValor(valores, {});
     componerFicha({ carrera: car, valor: tipo === 'propuesta' ? v : null, condiciones: cond, estilo })
       .then((blob) => { if (vivo) setFicha((prev) => { if (prev) URL.revokeObjectURL(prev.url); return { blob, url: URL.createObjectURL(blob) }; }); })
       .catch(() => { if (vivo) setFicha(null); });
     return () => { vivo = false; };
-  }, [carreras, carreraId, canal, tipo, cond, valores, estilo]);
+  }, [carreras, carreraId, tipo, cond, valores, estilo]);
+  // Logo oficial en PNG para el correo (Outlook no muestra SVG).
+  const [logo, setLogo] = useState(null);
+  useEffect(() => { logoPng().then((blob) => setLogo({ blob, url: URL.createObjectURL(blob) })).catch(() => {}); }, []);
 
   function elegirPost(p) {
     setPost(p);
@@ -126,6 +130,15 @@ export default function Atender() {
     if (!ok) return avisar('No se pudo copiar');
     await registrar(canal);
     avisar(canal === 'outlook' ? 'Correo copiado. En Outlook: Nuevo correo → Ctrl+V' : 'Mensaje copiado');
+  }
+  // Correo listo en Outlook: destinatario, asunto, logo, ficha y firma. El ejecutivo revisa y envía.
+  const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
+  async function abrirOutlook() {
+    const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
+    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: ficha ? await aJpeg(ficha.blob) : null });
+    const r = await abrirEnOutlook(eml, nombreEml(asunto));
+    avisar(r.motivo);
+    await registrar('outlook');
   }
   async function pdf() {
     const p = await registrar('sistema');
@@ -233,14 +246,17 @@ export default function Atender() {
             ? <textarea className="editor" value={editado} onChange={(e) => setEditado(e.target.value)} />
             : canal === 'whatsapp'
               ? <div className="wsp-fondo">{ficha && <div className="estilos-ficha"><span>Estilo de la ficha:</span>{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" className={`chip ${estilo === id ? 'on' : ''}`} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t}</button>)}</div>}{ficha && <img className="ficha-img" src={ficha.url} alt={`Ficha de ${carrera?.nombre ?? 'la carrera'}`} />}<div className="burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} /></div>
-              : <div className="correo" dangerouslySetInnerHTML={{ __html: gen.html }} />}
+              : <div className="correo-vista">{ficha && <div className="estilos-ficha"><span>Estilo de la ficha:</span>{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" className={`chip ${estilo === id ? 'on' : ''}`} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t}</button>)}</div>}
+                  <div className="para"><span>Para</span><b>{cli.email?.trim() || 'Sin correo: agrégalo en el paso 1 o escríbelo en Outlook'}</b></div>
+                  <iframe title="Vista previa del correo" className="correo-marco" srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, ficha: ficha?.url })} onLoad={(e) => { const d = e.target.contentDocument; if (d) e.target.style.height = `${d.documentElement.scrollHeight + 4}px`; }} /></div>}
           <div className="acciones">
             {canal === 'whatsapp' ? <>
               <button className="btn wsp grande" disabled={!telefonoWhatsApp(cli.telefono) || Boolean(bloqueo)} onClick={enviarWsp} title={telefonoWhatsApp(cli.telefono) ? '' : 'Agrega el teléfono en el paso 1'}><Icono n="whatsapp" /> Enviar por WhatsApp</button>
               <button className="btn" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="copiar" t={16} /> Copiar mensaje</button>
               {ficha && <a className="btn" href={ficha.url} download={`${carrera.nombre}.png`}><Icono n="documento" t={16} /> Descargar ficha</a>}
             </> : <>
-              <button className="btn pri grande" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="correo" /> Copiar correo para Outlook</button>
+              <button className="btn pri grande" disabled={Boolean(bloqueo)} onClick={abrirOutlook}><Icono n="correo" /> Abrir en Outlook</button>
+              <button className="btn" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="copiar" t={16} /> Copiar correo</button>
             </>}
             {tipo === 'propuesta' && carrera && <button className="btn" onClick={pdf}><Icono n="documento" t={16} /> Propuesta en PDF</button>}
             {editado === null ? <button className="btn" onClick={() => setEditado(texto)}><Icono n="editar" t={16} /> Editar texto</button> : <button className="btn" onClick={() => setEditado(null)}>Volver al texto original</button>}

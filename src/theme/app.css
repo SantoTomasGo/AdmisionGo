@@ -347,3 +347,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .descuentos > span { font-size: 13px; color: var(--texto-suave); }
 .descuentos .check { display: flex; flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
 .descuentos .check input { width: auto; }
+.correo-vista { display: flex; flex-direction: column; gap: 10px; background: #F1F4F2; border-radius: 12px; padding: 12px; }
+.correo-vista .para { display: flex; gap: 8px; font-size: 13px; background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 8px 12px; }
+.correo-vista .para span { color: var(--texto-suave); }
+.correo-marco { width: 100%; border: 0; border-radius: 8px; min-height: 420px; background: #F1F4F2; }

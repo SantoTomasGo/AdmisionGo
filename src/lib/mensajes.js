@@ -49,7 +49,7 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
     const datos = { cliente: postulante, carrera, valor, condiciones, mensaje, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, correo: perfil?.correo } };
     return canal === 'whatsapp'
       ? { asunto: '', texto: propuestaWhatsApp(datos), html: '', faltan: [], pide: [] }
-      : { asunto: `${postulante.nombre?.split(' ')[0] ?? ''}, tu propuesta para estudiar ${carrera.nombre}`.replace(/^, /, 'Tu '), texto: propuestaTexto(datos), html: propuestaHtml({ ...datos, firmaHtml }), faltan: [], pide: [] };
+      : { asunto: `${postulante.nombre?.split(' ')[0] ?? ''}, tu propuesta para estudiar ${carrera.nombre}`.replace(/^, /, 'Tu '), texto: propuestaTexto(datos), html: propuestaHtml({ ...datos, firmaHtml }), firma: firmaHtml, faltan: [], pide: [] };
   }
   const tpl = plantillaPara(plantillas, canal, tipo);
   if (!tpl) return { asunto: '', texto: '', html: '', faltan: ['mensaje'], pide: [] };
@@ -67,5 +67,5 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
   if (canal === 'whatsapp') return { asunto: '', texto: paraWhatsApp(texto), html: '', faltan, pide };
   const asunto = tpl.asunto ? renderizar(tpl.asunto, ctx) : '';
   const html = textoAHtml(texto).replace(/<p[^>]*>§FIRMA§<\/p>|§FIRMA§/, firmaHtml);
-  return { asunto, texto: texto.replace('§FIRMA§', ctx.firma), html, faltan, pide };
+  return { asunto, texto: texto.replace('§FIRMA§', ctx.firma), html, firma: firmaHtml, faltan, pide };
 }

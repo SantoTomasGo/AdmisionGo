@@ -63,6 +63,26 @@ async function abrirEnWhatsApp({ telefono, texto, imagen }) {
   }
 }
 
+// ---------- Correo para Outlook ----------
+// Guarda el .eml (X-Unsent: 1) en Descargas\Admision ST y lo abre: Outlook muestra el correo listo para revisar y enviar.
+chrome.runtime.onMessage.addListener((m, _s, responder) => {
+  if (m?.tipo !== 'st-correo') return false;
+  marcarOcupado();
+  abrirCorreo(m).then(responder).catch((e) => responder({ ok: false, motivo: String(e?.message ?? e) }));
+  return true;
+});
+async function abrirCorreo({ nombre, datos }) {
+  const id = await chrome.downloads.download({ url: `data:message/rfc822;base64,${datos}`, filename: `Admision ST/${nombre}`, conflictAction: 'uniquify', saveAs: false });
+  await new Promise((res) => {
+    const fin = setTimeout(res, 10000);
+    const f = (d) => { if (d.id === id && d.state?.current && d.state.current !== 'in_progress') { clearTimeout(fin); chrome.downloads.onChanged.removeListener(f); res(); } };
+    chrome.downloads.onChanged.addListener(f);
+  });
+  try { await chrome.downloads.open(id); return { ok: true, abierto: true, motivo: 'Correo abierto en Outlook: revísalo y presiona Enviar.' }; } catch {
+    return { ok: true, abierto: false, motivo: 'Correo listo: haz clic en la descarga (arriba a la derecha) y se abre en Outlook para revisar y enviar.' };
+  }
+}
+
 // ---------- Actualización automática y centralizada ----------
 // El instalador (ext/instalar-admision.bat, publicado en la plataforma) programa en Windows una tarea
 // que cada 30 minutos deja la versión nueva en la carpeta de la extensión. Aquí se detecta y se activa sola

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Admisión Santo Tomás",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "Tus postulantes, carreras y mensajes a mano: envía por WhatsApp Web y copia correos para Outlook en un clic.",
   "action": {
     "default_popup": "popup.html",
@@ -22,7 +22,9 @@
     "storage",
     "clipboardWrite",
     "alarms",
-    "idle"
+    "idle",
+    "downloads",
+    "downloads.open"
   ],
   "minimum_chrome_version": "116",
   "host_permissions": [

@@ -5,6 +5,15 @@
 const CLAVE = 'st-admision-local-v1';
 document.documentElement.dataset.admisionExt = chrome.runtime.getManifest().version;
 
+// Correo para Outlook: la extensión guarda el .eml y lo abre con Outlook (sin pasar por la barra de descargas).
+window.addEventListener('message', (e) => {
+  if (e.source !== window || e.data?.fuente !== 'admision-st' || e.data.tipo !== 'correo') return;
+  const { id, nombre, datos } = e.data;
+  chrome.runtime.sendMessage({ tipo: 'st-correo', nombre, datos }, (r) => {
+    window.postMessage({ fuente: 'admision-st-ext', id, ...(r ?? { ok: false, motivo: chrome.runtime.lastError?.message }) }, '*');
+  });
+});
+
 window.addEventListener('message', (e) => {
   if (e.source !== window || e.data?.fuente !== 'admision-st' || e.data.tipo !== 'whatsapp') return;
   const { id, telefono, texto, imagen } = e.data;
