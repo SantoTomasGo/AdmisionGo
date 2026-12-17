@@ -59,12 +59,11 @@ export default function Atender() {
   // Ficha de la carrera (imagen base + logo + valores con descuento), compuesta en el momento.
   // Con trato femenino se usa la foto con una mujer, si la carrera la tiene.
   const generoFicha = cli.nombre.trim() ? (generoPostulante(cli) ?? 'n') : 'n';
-  // Adjuntos elegidos por el ejecutivo, solo para este envío. Ficha marcada por defecto únicamente en
-  // una propuesta inicial (postulante nuevo o recién contactado); malla marcada por defecto.
+  // Adjuntos elegidos por el ejecutivo, solo para este envío. La ficha queda marcada por defecto
+  // al seleccionar una carrera, también en propuestas con valores; se puede quitar manualmente.
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
-  const inicial = !post || ['nuevo', 'contactado', '', undefined, null].includes(post.estado);
-  useEffect(() => { setConFicha(Boolean(carreraId) && inicial); setConMalla(true); }, [tipo, canal, carreraId, post?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setConFicha(Boolean(carreraId)); setConMalla(true); }, [tipo, canal, carreraId, post?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     let vivo = true;
     const car = carreras.find((c) => c.id === carreraId);
