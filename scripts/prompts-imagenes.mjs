@@ -28,17 +28,16 @@ const fecha = indice._procedencia.fecha_consulta;
 const out = [
   `# Prompts de imágenes por carrera – Santo Tomás`,
   ``,
-  `Un prompt por carrera (${lista.length} en total). Cada uno pide a ChatGPT **una sola imagen vertical lista para enviar por WhatsApp**, con 3 láminas apiladas (portada, tu carrera y llamado a la acción), textos grandes para leer en el teléfono y máxima calidad.\n\n**Cómo usarlo:** copia el bloque completo, pégalo en ChatGPT, descarga la imagen y adjúntala en el chat de WhatsApp del postulante. La imagen se guarda y se reutiliza con todos los interesados en esa carrera.`,
+  `Un prompt por carrera (${lista.length} en total). Cada uno pide a ChatGPT la **imagen base** de la carrera: solo una fotografía vertical, sin texto ni logos.\n\nLa ficha que se envía al postulante (logo oficial, título, duración, fechas y valores vigentes) la arma la plataforma sobre esa base al momento de enviar, y se pega en WhatsApp antes del mensaje. Si cambian los valores, la base sigue sirviendo.`,
   ``,
-  `- Datos tomados de las fichas oficiales de tupuedes.cl (consulta ${fecha}). No incluyen precios, becas ni descuentos.`,
-  `- ChatGPT no dibuja el logo (no se debe inventar): arriba queda una banda verde lisa.`,
-  `- Revisa siempre que ChatGPT haya escrito bien el texto antes de publicar.`,
+  `- Nunca se dibuja ni se recrea un logo: la plataforma usa el archivo oficial.`,
+  `- Guarda cada base como public/imagenes/base/<INST>/<slug>.jpg (el id de la carrera, indicado en cada prompt).`,
   `- También puedes copiar cada prompt desde la plataforma: Carreras → elige la carrera → **Copiar prompt de imagen**.`,
   ``,
   `## Índice`,
   ...lista.map((c, i) => { const d = datosLamina(c); return `${i + 1}. ${d.nombre} – ${c.institucion}${d.online ? ' (Online)' : ''}${d.continuidad ? ' – Continuidad' : ''}`; }),
   ``,
-  ...lista.flatMap((c, i) => { const d = datosLamina(c); return [`## ${i + 1}. ${d.nombre} – ${INSTITUCIONES[c.institucion]}${d.online ? ' · Online' : ''}${d.continuidad ? ' · Continuidad de estudios' : ''}`, ``, c.ficha_url ? `Ficha oficial: ${c.ficha_url}` : '', ``, '```text', promptImagen(c), '```', ``]; }),
+  ...lista.flatMap((c, i) => { const d = datosLamina(c); return [`## ${i + 1}. ${d.nombre} – ${INSTITUCIONES[c.institucion]}${d.online ? ' · Online' : ''}${d.continuidad ? ' · Continuidad de estudios' : ''}`, ``, `Archivo base: public/imagenes/base/${c.id}.jpg`, ``, '```text', promptImagen(c), '```', ``]; }),
 ].join('\n');
 writeFileSync(new URL('../docs/prompts-imagenes-carreras.md', import.meta.url), out);
 console.log(`docs/prompts-imagenes-carreras.md: ${lista.length} prompts`);

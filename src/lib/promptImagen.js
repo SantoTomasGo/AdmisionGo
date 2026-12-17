@@ -1,5 +1,5 @@
-// Prompt listo para pegar en ChatGPT (generación de imágenes): UNA imagen vertical por carrera,
-// pensada para enviarse por WhatsApp, con 3 franjas (portada, tu carrera, llamado a la acción). Solo usa datos de la ficha (nombre, institución, título, duración,
+// Prompt para ChatGPT que genera la IMAGEN BASE de una carrera: solo una fotografía, sin texto ni logos.
+// La ficha final (logo oficial, textos y valores vigentes) se compone en la plataforma al enviar. Solo usa datos de la ficha (nombre, institución, título, duración,
 // modalidad, jornada). Nunca incluye precios, becas ni descuentos, y no dibuja logotipos:
 // deja un espacio vacío para insertar el logo oficial.
 import { INSTITUCIONES } from './formato.js';
@@ -90,46 +90,15 @@ const q = (s) => `"${s}"`;
 
 export function promptImagen(c) {
   const d = datosLamina(c);
-  const escena = `${escenaCarrera(c)}${d.online ? '; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo' : ''}`;
-  const datos3 = [
-    d.duracion && `"Duración: ${d.duracion}"`,
-    d.modalidad && `"Modalidad: ${d.modalidad}"`,
-    d.jornada && `"Jornada: ${d.jornada}"`,
-  ].filter(Boolean);
+  const escena = `${escenaCarrera(c)}${d.online ? '; transmite que estudia online, a su ritmo, desde un notebook en casa o en el trabajo' : ''}`;
   return [
-    `Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.`,
+    `Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera ${d.nombre} (${d.institucion}).`,
     ``,
-    `REGLAS PARA QUE SE LEA BIEN EN WHATSAPP`,
-    `- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.`,
-    `- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.`,
-    `- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).`,
+    `ESCENA: ${escena}. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.`,
     ``,
-    `ESTILO`,
-    `- Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad (no ilustración ni 3D caricaturesco). Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa de trabajo u oficina actual, actitud segura y cercana.`,
-    `- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.`,
-    `- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.`,
-    `- Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.`,
-    `- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.`,
+    `COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.`,
     ``,
-    `ESCENA FOTOGRÁFICA: ${escena}.`,
-    ``,
-    `FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA`,
-    `- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.`,
-    `- Etiqueta coral: ${q(d.etiqueta)}`,
-    `- Título muy grande en Oswald blanco: ${q(d.nombre.toUpperCase())}`,
-    `- Debajo, en Roboto Condensed blanco: ${q(d.institucion)}`,
-    ``,
-    `FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA`,
-    `- Fondo blanco.`,
-    `- Texto pequeño en coral: "TU TÍTULO"`,
-    `- Texto grande en verde #004F45: ${q(d.titulo ?? d.nombre)}`,
-    `- Debajo, ${datos3.length} filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:`,
-    ...datos3.map((t) => `  • ${t}`),
-    ``,
-    `FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN`,
-    `- Fondo verde oscuro #00362F.`,
-    `- Texto grande en Oswald blanco: "ADMISIÓN 2027"`,
-    `- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"`,
+    `PROHIBIDO: ningún texto, letra, número, logotipo, escudo, emblema, marca, cartel ni marca de agua. Solo la fotografía.`,
   ].join('\n');
 }
 
