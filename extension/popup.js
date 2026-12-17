@@ -7,6 +7,7 @@ import { normalizarRut, validarRut } from './lib/rut.js';
 import { TIPOS, generar, llevaFicha } from './lib/mensajes.js';
 import { componerFicha, blobABase64 } from './lib/ficha.js';
 import { PLATAFORMA } from './lib/plataforma.js';
+import { DESC } from './lib/descuentos.js';
 import { calcular } from './lib/propuesta.js';
 import { elegirValor, duracionTexto } from './lib/plantillas.js';
 import { normalizarTexto, pesos, telefonoWhatsApp, fechaHora, ESTADOS_POSTULANTE, ESTADOS_DATO, INSTITUCIONES } from './lib/formato.js';
@@ -196,8 +197,11 @@ function verPostulante(id) {
       h('label', { class: 'campo' }, '¿Qué le envías?',
         h('select', { onchange: (e) => { est.tipo = e.target.value; pintar(); } }, tiposVisibles.map((t) => h('option', { value: t.id, selected: t.id === est.tipo }, t.nombre)))),
       valor && h('div', { class: 'dos' },
-        h('label', { class: 'campo' }, 'Descuento arancel %', h('input', { type: 'number', min: 0, max: 100, value: est.cond.descArancel, placeholder: '0', onchange: (e) => { est.cond.descArancel = e.target.value; pintar(); } })),
-        h('label', { class: 'campo' }, 'Descuento matrícula %', h('input', { type: 'number', min: 0, max: 100, value: est.cond.descMatricula, placeholder: '0', onchange: (e) => { est.cond.descMatricula = e.target.value; pintar(); } }))),
+        ...(DESC.aplica(valor)
+          ? [h('label', { class: 'campo' }, 'Campaña de arancel', h('select', { onchange: (e) => { est.cond.descArancel = e.target.value; pintar(); } }, DESC.campana_arancel.map((n) => h('option', { value: n ? String(n) : '', ...(Number(est.cond.descArancel || 0) === n ? { selected: true } : {}) }, n ? `${n}%` : 'Sin descuento')))),
+            h('label', { class: 'campo' }, h('input', { type: 'checkbox', ...(Number(est.cond.descMatricula) === DESC.matricula_contado.porcentaje ? { checked: true } : {}), onchange: (e) => { est.cond.descMatricula = e.target.checked ? String(DESC.matricula_contado.porcentaje) : ''; pintar(); } }), ` ${DESC.matricula_contado.nombre}`)]
+          : [h('label', { class: 'campo' }, 'Descuento arancel %', h('input', { type: 'number', min: 0, max: 100, value: est.cond.descArancel, placeholder: '0', onchange: (e) => { est.cond.descArancel = e.target.value; pintar(); } })),
+            h('label', { class: 'campo' }, 'Descuento matrícula %', h('input', { type: 'number', min: 0, max: 100, value: est.cond.descMatricula, placeholder: '0', onchange: (e) => { est.cond.descMatricula = e.target.value; pintar(); } }))])),
       (gen.pide ?? []).map((x) => h('label', { class: 'campo' }, x.label,
         x.opciones
           ? h('div', { class: 'opciones' }, x.opciones.map((o) => {

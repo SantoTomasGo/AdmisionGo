@@ -7,6 +7,7 @@ import { TIPOS, generar, llevaFicha } from '../lib/mensajes.js';
 import { componerFicha, blobABase64, ESTILOS_FICHA } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
+import { DESC } from '../lib/descuentos.js';
 import { copiarHtml, copiarTexto } from '../lib/portapapeles.js';
 import { enviarWhatsApp } from '../lib/whatsapp.js';
 import { normalizarTexto, pesos, telefonoWhatsApp } from '../lib/formato.js';
@@ -186,12 +187,19 @@ export default function Atender() {
             <button className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" /> Correo Outlook</button>
           </div>
           <div className="chips">{TIPOS.map((t) => <button key={t.id} className={`chip ${tipo === t.id ? 'on' : ''}`} onClick={() => setTipo(t.id)}>{t.nombre}</button>)}</div>
-          {tipo === 'propuesta' && valor && (
+          {tipo === 'propuesta' && valor && (DESC.aplica(valor) ? (
+            <div className="descuentos">
+              <span>Campaña de arancel</span>
+              <div className="chips">{DESC.campana_arancel.map((n) => <button key={n} className={`chip ${Number(cond.descArancel || 0) === n ? 'on' : ''}`} onClick={() => setCond({ ...cond, descArancel: n ? String(n) : '' })}>{n ? `${n}%` : 'Sin descuento'}</button>)}</div>
+              <label className="check"><input type="checkbox" checked={Number(cond.descMatricula) === DESC.matricula_contado.porcentaje} onChange={(e) => setCond({ ...cond, descMatricula: e.target.checked ? String(DESC.matricula_contado.porcentaje) : '' })} /> {DESC.matricula_contado.nombre}</label>
+              <p className="suave peq">Opciones del cotizador MÍMIR (fuente secundaria, campaña de diciembre, periodo 202732). {DESC.condiciones}</p>
+            </div>
+          ) : (
             <div className="dos">
               <label>Descuento en arancel (%)<input type="number" min="0" max="100" value={cond.descArancel} onChange={(e) => setCond({ ...cond, descArancel: e.target.value })} placeholder="0" /></label>
               <label>Descuento en matrícula (%)<input type="number" min="0" max="100" value={cond.descMatricula} onChange={(e) => setCond({ ...cond, descMatricula: e.target.value })} placeholder="0" /></label>
             </div>
-          )}
+          ))}
           {(gen?.pide ?? []).map((x) => (
             <div key={x.id} className="pregunta">
               <span>{x.label}</span>

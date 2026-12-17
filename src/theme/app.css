@@ -343,3 +343,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .estilos-ficha { display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; font-size: 12px; color: #54656f; margin-bottom: 8px; }
 .estilos-ficha .chip { padding: 3px 10px; font-size: 12px; background: #fff; }
 .estilos-ficha .chip.on { background: #004F45; color: #fff; }
+.descuentos { display: flex; flex-direction: column; gap: 8px; background: #f6f8f7; border-radius: 12px; padding: 12px 14px; }
+.descuentos > span { font-size: 13px; color: var(--texto-suave); }
+.descuentos .check { display: flex; flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
+.descuentos .check input { width: auto; }

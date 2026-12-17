@@ -7,6 +7,12 @@ await rm('dist-ext', { recursive: true, force: true });
 await mkdir('dist-ext/extension', { recursive: true });
 await cp('extension', 'dist-ext/extension', { recursive: true });
 for (const f of ['rut.js', 'formato.js', 'plantillas.js', 'propuesta.js', 'mensajes.js', 'ficha.js', 'nombres.js']) await cp(`src/lib/${f}`, `dist-ext/extension/lib/${f}`);
+// Descuentos (dato secundario de MÍMIR): el JSON se incrusta en un módulo para la extensión.
+{
+  const src = await readFile('src/lib/descuentos.js', 'utf8');
+  const json = await readFile('data/catalogo/descuentos-mimir-2027.json', 'utf8');
+  await writeFile('dist-ext/extension/lib/descuentos.js', src.replace(/^import d from .*$/m, `const d = ${json.trim()};`));
+}
 execFileSync('zip', ['-qr', '../extension.zip', '.'], { cwd: 'dist-ext/extension' });
 // Para la actualización centralizada: la plataforma publica el .zip y su versión en /ext.
 const { version } = JSON.parse(await readFile('extension/manifest.json', 'utf8'));

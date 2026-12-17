@@ -1,0 +1,14 @@
+{
+  "_procedencia": {
+    "fuente": "MÍMIR – cotizador comercial (herramienta no oficial, uso interno declarado)",
+    "url": "https://mimir-stol.victoracosta83.workers.dev/cotizador",
+    "fecha_consulta": "2026-12-17",
+    "estado": "secundario",
+    "origen_declarado_por_mimir": ["Aranceles 2027.xlsx", "Cotizador_Resumido_Santo_Tomas_2027.xlsx", "tabla de campañas de diciembre", "Periodo 202732"],
+    "nota": "Opciones que ofrece el cotizador de MÍMIR para los 38 programas Sede Online 2027. Iguales para todas las carreras revisadas y no cambian con la fecha de simulación. MÍMIR no publica un listado de becas: solo campaña de arancel y descuento de matrícula al contado. MÍMIR advierte: aplica únicamente los descuentos autorizados para la carrera y el periodo de admisión."
+  },
+  "aplica_a": { "sede": "Sede Online", "anio": 2027 },
+  "campana_arancel": [0, 5, 10, 15, 20, 25, 30, 35, 40],
+  "matricula_contado": { "porcentaje": 50, "nombre": "50% de descuento en matrícula al contado" },
+  "condiciones": "Aplica únicamente los descuentos autorizados para la carrera y el periodo de admisión."
+}
