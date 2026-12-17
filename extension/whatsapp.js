@@ -316,7 +316,14 @@ const LIMITE_COMENTARIO = 1000;
 let previas = new Set();
 function cajaComentario() {
   return [...document.querySelectorAll('[contenteditable="true"][role="textbox"], div[contenteditable="true"]')]
-    .find((el) => !previas.has(el) && !el.closest('#side') && !el.closest('#main footer') && el.offsetParent !== null) ?? null;
+    .find((el) => {
+      if (el.closest('#side') || el.offsetParent === null) return false;
+      const etiqueta = `${el.getAttribute('aria-label') ?? ''} ${el.getAttribute('data-placeholder') ?? ''} ${el.getAttribute('title') ?? ''}`;
+      // En la vista previa de imagen WhatsApp suele reutilizar el footer y
+      // cambia solo la etiqueta a "Añade un comentario".
+      if (/comentario|comment|aÃ±ade un comentario|add a comment/i.test(etiqueta)) return true;
+      return !previas.has(el) && !el.closest('#main footer');
+    }) ?? null;
 }
 function archivoDe({ datos, tipo, nombre }) {
   const bin = atob(datos);
