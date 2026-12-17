@@ -76,6 +76,13 @@ function esElChat(numero, nombre) {
   return digitos(t).includes(numero.slice(-8));
 }
 
+// Barrera invisible: no captura pantallas ni lee mensajes. Solo permite
+// continuar cuando desapareció Nuevo chat y la cabecera coincide con el destino.
+function destinoSeguro(numero, nombre) {
+  if (cajaNuevoChat()) return false;
+  return esElChat(numero, nombre);
+}
+
 // Fila de resultados que corresponde al número: la que muestra el número, o la única que aparece
 // (contacto guardado, se ve con su nombre). Nunca se elige "a ciegas" entre varias.
 function filaDelNumero(contenedor, numero, excluir) {
@@ -119,7 +126,7 @@ async function porMetodoClaro(numero) {
   if (reales.length !== 1) { cerrarPanel(buscador); return false; }
   const nombre = reales[0].querySelector('span[title]')?.getAttribute('title') ?? '';
   (reales[0].querySelector('[role="gridcell"], span[title]') || reales[0]).click();
-  return Boolean(await esperar(() => esElChat(numero, nombre) || (cajaMensaje() && !cajaNuevoChat() && tituloChat()), 4000));
+  return Boolean(await esperar(() => destinoSeguro(numero, nombre), 5000));
 }
 
 // Botón Buscar del panel de chats ("Buscar un chat o iniciar uno nuevo").
@@ -219,20 +226,23 @@ async function porNuevoChat(numero) {
     const panel = panelDe(caja);
     const directa = panel ? filaDelNumero(panel, numero, caja) : null;
     if (directa) return directa;
-    const amplia = filaDelNumero(document.body, numero, caja);
-    if (amplia && !amplia.closest('#main')) return amplia;
-    // En algunas versiones de WhatsApp el resultado no tiene role=listitem/row.
-    // Mientras el panel de Nuevo chat está abierto, aceptar únicamente el único
-    // resultado visible fuera del buscador y fuera de la conversación.
-    const candidatas = [...document.querySelectorAll('[role="listitem"], [role="row"], [role="button"]')]
-      .filter((e) => e !== caja && !e.contains(caja) && e.offsetParent !== null && !e.closest('#main') && !FIJAS.test(e.innerText ?? '') && (e.querySelector('span[title]') || /\d/.test(e.innerText ?? '')));
-    return candidatas.length === 1 ? candidatas[0] : null;
+    // Algunas versiones no usan role=listitem/row. Subimos solo por los
+    // ancestros de la caja de Nuevo chat; jamás se busca en todo el documento,
+    // porque allí están las conversaciones existentes y podría abrirse otra.
+    let ancestro = caja.parentElement;
+    for (let i = 0; ancestro && i < 10; i++, ancestro = ancestro.parentElement) {
+      const candidatas = [...ancestro.querySelectorAll('span[title], [role="listitem"], [role="row"]')]
+        .filter((e) => e !== caja && !e.contains(caja) && e.offsetParent !== null && !e.closest('#main, #pane-side') && !FIJAS.test(e.innerText ?? ''));
+      const unicas = [...new Set(candidatas.map((e) => e.closest('[role="listitem"], [role="row"]') ?? e))];
+      if (unicas.length === 1) return unicas[0];
+    }
+    return null;
   }, 5000);
   if (!fila) { cerrarPanel(caja); return false; }
   const nombre = fila.querySelector('span[title]')?.getAttribute('title') ?? '';
   const objetivo = fila.querySelector('[role="gridcell"], span[title], [tabindex]') ?? fila;
   objetivo.click();
-  return Boolean(await esperar(() => esElChat(numero, nombre), 5000));
+  return Boolean(await esperar(() => destinoSeguro(numero, nombre), 5000));
 }
 
 // Deja el mensaje escrito en la caja del chat apenas se abre. Prueba pegar (conserva saltos de línea)
