@@ -129,8 +129,6 @@ export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaj
     if (k.cuota) l.push(`• *Mensualidad: ${k.cuotas} cuotas de ${pesos(k.cuota)}* aprox.`);
     if (k.ahorro > 0) l.push(`✅ Ahorras *${pesos(k.ahorro)}* con tus descuentos`);
   } else l.push('💳 Valores: por confirmar con la lista oficial vigente.');
-  const aviso = avisoValor(valor);
-  if (aviso) l.push('', `_${aviso}_`);
   l.push('', '¿Te ayudo a reservar tu cupo? 🙌');
   if (ejecutivo?.nombre) l.push('', `*${ejecutivo.nombre}*`, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
   return l.join('\n');
