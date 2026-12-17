@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { catalogo, postulantes, propuestas, interacciones } from '../lib/datos.js';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { TIPOS, generar } from '../lib/mensajes.js';
+import { TIPOS, generar, rutaImagen } from '../lib/mensajes.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { copiarHtml, copiarTexto } from '../lib/portapapeles.js';
@@ -99,7 +99,7 @@ export default function Atender() {
   }
 
   async function enviarWsp() {
-    const r = await enviarWhatsApp(cli.telefono, texto);
+    const r = await enviarWhatsApp(cli.telefono, texto, rutaImagen(carrera, tipo));
     avisar(r.motivo);
     await registrar('whatsapp');
   }
