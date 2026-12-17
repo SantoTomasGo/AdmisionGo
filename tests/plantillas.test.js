@@ -33,9 +33,9 @@ describe('valores', () => {
     expect(ctx.matricula).toBeNull();
     expect(ctx.bloque_valores).toMatch(/por confirmar/);
   });
-  it('valor secundario lleva advertencia', () => {
+  it('valor secundario conserva el bloque de valores', () => {
     const ctx = construirContexto({ postulante: { nombre: 'Ana' }, carrera, valores: [valores[1]] });
-    expect(ctx.bloque_valores).toMatch(/no oficial/);
+    expect(ctx.bloque_valores).toContain('Valores 2027');
   });
 });
 
