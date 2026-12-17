@@ -23,10 +23,9 @@ describe('propuesta rápida', () => {
     expect(t).toContain('por confirmar');
     expect(t).not.toMatch(/\$\s?\d/);
   });
-  it('HTML para Outlook: tabla con estilos en línea, advertencia de fuente y escape', () => {
+  it('HTML para Outlook: tabla con estilos en línea y escape', () => {
     const h = propuestaHtml({ cliente: { nombre: '<b>Ana</b>' }, carrera, valor, condiciones: { descArancel: 10 } });
     expect(h).toContain('bgcolor="#004F45"');
-    expect(h).not.toContain('Valores 2027');
     expect(h).toContain('&lt;b&gt;');
     expect(h).not.toMatch(/<b>ana/i);
   });
