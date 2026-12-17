@@ -2,7 +2,8 @@
 setlocal
 title Admision Santo Tomas
 rem Extension Admision Santo Tomas: la instala o la actualiza (sin permisos de administrador, sin claves).
-rem 1. Baja la version mas nueva publicada y reemplaza todo en Documentos\AdmisionST\extension.
+rem 1. Baja la version mas nueva publicada y reemplaza todo en Documentos\Santo Tomas (con tilde)\Extension Admision.
+rem    Los programas de actualizacion quedan aparte, en AppData\Local\AdmisionST (ruta sin tildes).
 rem 2. Deja en el escritorio el acceso "Actualizar Admision ST", que siempre baja este mismo instalador al dia.
 rem 3. Programa en Windows la tarea "Admision ST actualizar": cada 2 horas, sin abrir ventanas, baja la version nueva.
 rem    La extension detecta la version nueva en la carpeta y se activa sola.
@@ -11,9 +12,14 @@ rem Con "/silencioso" (asi la llama la tarea) no muestra mensajes ni crea acceso
 
 set "SIL="
 if /i "%~1"=="/silencioso" set "SIL=1"
-set "BASE=%USERPROFILE%\Documents\AdmisionST"
+set "BASE=%LOCALAPPDATA%\AdmisionST"
 set "TAREA=Admision ST actualizar"
-set "DEST=%BASE%\extension"
+rem Carpeta de la extension: Documentos\Santo Tomas\Extension Admision (con tilde; respeta Documentos en OneDrive).
+rem Se calcula con PowerShell para no escribir la tilde en este archivo.
+set "DEST="
+for /f "delims=" %%D in ('powershell -NoProfile -Command "[Environment]::GetFolderPath('MyDocuments') + '\Santo Tom' + [char]0xE1 + 's\Extension Admision'"') do set "DEST=%%D"
+if not defined DEST goto error
+if not exist "%BASE%" mkdir "%BASE%"
 set "ZIP=%TEMP%\admision-st-%RANDOM%.zip"
 set "WEB=https://santotomasgo.github.io/AdmisionGo/ext"
 
@@ -64,14 +70,15 @@ reg add "HKCU\Software\Classes\admisionst" /v "URL Protocol" /d "" /f >nul 2>&1
 reg add "HKCU\Software\Classes\admisionst\shell\open\command" /ve /d "\"%SystemRoot%\System32\cmd.exe\" /c \"%ACT%\"" /f >nul 2>&1
 
 rem Acceso directo en el escritorio (tambien si el escritorio esta en OneDrive)
-powershell -NoProfile -Command "$e=[Environment]::GetFolderPath('Desktop');$s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $e 'Actualizar Admision ST.lnk'));$s.TargetPath='%ACT%';$s.WorkingDirectory='%BASE%';$s.IconLocation='%SystemRoot%\System32\shell32.dll,238';$s.Description='Actualiza la extension Admision Santo Tomas';$s.Save()" 2>nul
+powershell -NoProfile -Command "$e=[Environment]::GetFolderPath('Desktop');$s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $e 'Actualizar Admision ST.lnk'));$s.TargetPath='%ACT%';$s.WorkingDirectory=$env:LOCALAPPDATA+'\AdmisionST';$s.IconLocation='%SystemRoot%\System32\shell32.dll,238';$s.Description='Actualiza la extension Admision Santo Tomas';$s.Save()" 2>nul
 
 set "VER="
 for /f "tokens=2 delims=:, " %%V in ('findstr /c:"\"version\"" "%DEST%\manifest.json"') do set "VER=%%~V"
-echo|set /p="%DEST%"|clip
+powershell -NoProfile -Command "Set-Clipboard -Value ([Environment]::GetFolderPath('MyDocuments') + '\Santo Tom' + [char]0xE1 + 's\Extension Admision')" >nul 2>&1
 
 echo.
 echo   LISTO: Admision Santo Tomas version %VER%
+echo   Carpeta: Documentos\Santo Tomas\Extension Admision
 echo.
 echo   Desde ahora la extension se actualiza sola.
 echo.
