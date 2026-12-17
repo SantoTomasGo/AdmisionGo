@@ -282,6 +282,9 @@ function vaciar(caja) {
   caja.dispatchEvent(new InputEvent('beforeinput', { inputType: 'deleteContentBackward', bubbles: true, cancelable: true }));
   if (caja.innerText.trim()) document.execCommand('delete', false, null);
 }
+function notificarEntrada(caja, tipo = 'insertText') {
+  caja.dispatchEvent(new InputEvent('input', { inputType: tipo, data: null, bubbles: true, cancelable: false }));
+}
 async function pegar(texto) {
   for (let intento = 0; intento < 12; intento++) {
     const caja = cajaMensaje();
@@ -299,6 +302,7 @@ async function pegar(texto) {
           if (linea) document.execCommand('insertText', false, linea);
         });
       }
+      notificarEntrada(caja);
       await pausa(120);
       if (quedoEscrito(caja, texto)) return true;
     }
@@ -369,6 +373,7 @@ async function escribirEn(caja, texto) {
         if (linea) document.execCommand('insertText', false, linea);
       });
     }
+    notificarEntrada(caja);
     await pausa(120);
   }
   return quedoEscrito(caja, texto);
