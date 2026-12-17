@@ -3,7 +3,8 @@ import { portapapeles } from './lib/conectores.js';
 
 chrome.runtime.onInstalled.addListener((info) => {
   chrome.alarms.create('version', { periodInMinutes: 30 });
-  if (info.reason === 'update') reinyectar();
+  // Al instalar o actualizar: las pestañas ya abiertas reciben los scripts sin tener que recargarlas.
+  if (info.reason === 'install' || info.reason === 'update') reinyectar();
   chrome.contextMenus.create({ id: 'propuesta', title: 'Crear propuesta con lo seleccionado', contexts: ['selection'] });
   chrome.contextMenus.create({ id: 'programa', title: 'Buscar programa: "%s"', contexts: ['selection'] });
 });

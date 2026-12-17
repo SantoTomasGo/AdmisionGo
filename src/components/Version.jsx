@@ -8,9 +8,9 @@ export default function Version() {
   const [ext, setExt] = useState(() => document.documentElement.dataset.admisionExt ?? null);
   const [publicada, setPublicada] = useState(null);
   useEffect(() => {
-    const t = setTimeout(() => setExt(document.documentElement.dataset.admisionExt ?? null), 800);
+    const t = setInterval(() => setExt(document.documentElement.dataset.admisionExt ?? null), 2000);
     fetch(`ext/version.json?v=${Date.now()}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => setPublicada(j?.version ?? null)).catch(() => {});
-    return () => clearTimeout(t);
+    return () => clearInterval(t);
   }, []);
   const atrasada = ext && publicada && mayor(publicada, ext);
   return (
