@@ -16,6 +16,7 @@ describe('promptImagen', () => {
     const textos = p.match(/"[^"]*"/g).join(' ');
     expect(textos).not.toMatch(/\$|%|beca|descuento/i);
     expect(p).not.toContain('Jornada: Online');
+    expect(p).toContain('VERTICAL');
   });
   it('omite datos que no existen', () => {
     const p = promptImagen({ institucion: 'UST', nombre: 'Agronomía Advance', titulo: 'Ingeniero(a) Agrónomo(a)', modalidades: ['Presencial', 'Online'], jornadas: ['Vespertina'] });

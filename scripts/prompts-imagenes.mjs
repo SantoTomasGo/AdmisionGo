@@ -28,10 +28,10 @@ const fecha = indice._procedencia.fecha_consulta;
 const out = [
   `# Prompts de imágenes por carrera – Santo Tomás`,
   ``,
-  `Un prompt por carrera (${lista.length} en total). Cada uno pide a ChatGPT **una sola imagen con 4 láminas** (portada, título, cómo estudias y llamado a la acción) en máxima calidad. Copia el bloque completo y pégalo tal cual en ChatGPT.`,
+  `Un prompt por carrera (${lista.length} en total). Cada uno pide a ChatGPT **una sola imagen vertical lista para enviar por WhatsApp**, con 3 láminas apiladas (portada, tu carrera y llamado a la acción), textos grandes para leer en el teléfono y máxima calidad.\n\n**Cómo usarlo:** copia el bloque completo, pégalo en ChatGPT, descarga la imagen y adjúntala en el chat de WhatsApp del postulante. La imagen se guarda y se reutiliza con todos los interesados en esa carrera.`,
   ``,
   `- Datos tomados de las fichas oficiales de tupuedes.cl (consulta ${fecha}). No incluyen precios, becas ni descuentos.`,
-  `- Las imágenes dejan un espacio vacío arriba a la izquierda para pegar el **logo oficial** (no se dibuja ni se inventa) y una franja abajo para tus datos de contacto.`,
+  `- ChatGPT no dibuja el logo (no se debe inventar): arriba queda una banda verde lisa.`,
   `- Revisa siempre que ChatGPT haya escrito bien el texto antes de publicar.`,
   `- También puedes copiar cada prompt desde la plataforma: Carreras → elige la carrera → **Copiar prompt de imagen**.`,
   ``,

@@ -1,9 +1,11 @@
 # Prompts de imágenes por carrera – Santo Tomás
 
-Un prompt por carrera (144 en total). Cada uno pide a ChatGPT **una sola imagen con 4 láminas** (portada, título, cómo estudias y llamado a la acción) en máxima calidad. Copia el bloque completo y pégalo tal cual en ChatGPT.
+Un prompt por carrera (144 en total). Cada uno pide a ChatGPT **una sola imagen vertical lista para enviar por WhatsApp**, con 3 láminas apiladas (portada, tu carrera y llamado a la acción), textos grandes para leer en el teléfono y máxima calidad.
+
+**Cómo usarlo:** copia el bloque completo, pégalo en ChatGPT, descarga la imagen y adjúntala en el chat de WhatsApp del postulante. La imagen se guarda y se reutiliza con todos los interesados en esa carrera.
 
 - Datos tomados de las fichas oficiales de tupuedes.cl (consulta 2026-12-16). No incluyen precios, becas ni descuentos.
-- Las imágenes dejan un espacio vacío arriba a la izquierda para pegar el **logo oficial** (no se dibuja ni se inventa) y una franja abajo para tus datos de contacto.
+- ChatGPT no dibuja el logo (no se debe inventar): arriba queda una banda verde lisa.
 - Revisa siempre que ChatGPT haya escrito bien el texto antes de publicar.
 - También puedes copiar cada prompt desde la plataforma: Carreras → elige la carrera → **Copiar prompt de imagen**.
 
@@ -158,41 +160,40 @@ Un prompt por carrera (144 en total). Cada uno pide a ChatGPT **una sola imagen 
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/administracion-publica-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional atendiendo a la comunidad en un servicio público moderno y cercano; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional atendiendo a la comunidad en un servicio público moderno y cercano; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "ADMINISTRACIÓN PÚBLICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "ADMINISTRACIÓN PÚBLICA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Administrador/a Público/a"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Administrador/a Público/a"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 2. Analista Programador – Instituto Profesional Santo Tomás · Online
@@ -200,41 +201,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): persona programando en un notebook con código en pantalla, escritorio moderno y ordenado; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: persona programando en un notebook con código en pantalla, escritorio moderno y ordenado; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "ANALISTA PROGRAMADOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "ANALISTA PROGRAMADOR"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior Analista Programador"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior Analista Programador"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 3. Contador Auditor – Instituto Profesional Santo Tomás · Online
@@ -242,41 +242,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "CONTADOR AUDITOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "CONTADOR AUDITOR"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Contador(a) Auditor"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Contador(a) Auditor"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 4. Contador Auditor – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -284,41 +283,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor-pce-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "CONTADOR AUDITOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "CONTADOR AUDITOR"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Contador Auditor"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Contador Auditor"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 5. Dirección y Gestión de Empresas Gastronómicas – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -326,41 +324,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/direccion-y-gestion-de-empresas-gastronomicas-plan-continuidad-de-estudios-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "DIRECCIÓN Y GESTIÓN DE EMPRESAS GASTRONÓMICAS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "DIRECCIÓN Y GESTIÓN DE EMPRESAS GASTRONÓMICAS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Director/a y Gestor/a de Empresas Gastronómicas"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Director/a y Gestor/a de Empresas Gastronómicas"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 6. Ingeniería en Administración de Empresas – Instituto Profesional Santo Tomás · Online
@@ -368,41 +365,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-empresas-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Administración de Empresas"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Administración de Empresas"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 7. Ingeniería en Administración de Empresas – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -410,41 +406,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-de-empresas-pce-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Administración de Empresas"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Administración de Empresas"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 8. Ingeniería en Administración de Recursos Humanos – Instituto Profesional Santo Tomás · Online
@@ -452,41 +447,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-recursos-humanos-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Administración de Recursos Humanos"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Administración de Recursos Humanos"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 9. Ingeniería en Administración de Recursos Humanos – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -494,41 +488,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-recursos-humanos-pce-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero(a) en Administración de Recursos Humanos"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero(a) en Administración de Recursos Humanos"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 10. Ingeniería en Automatización e Instrumentación Industrial – Instituto Profesional Santo Tomás · Online
@@ -536,41 +529,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-automatizacion-e-instrumentacion-industrial-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA EN AUTOMATIZACIÓN E INSTRUMENTACIÓN INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN AUTOMATIZACIÓN E INSTRUMENTACIÓN INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Automatización e Instrumentación Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Automatización e Instrumentación Industrial"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 11. Ingeniería en Ciberseguridad – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -578,41 +570,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-ciberseguridad-plan-continuidad-estudios-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): especialista en ciberseguridad frente a monitores con paneles de seguridad digital y candados abstractos, ambiente tecnológico en tonos verdes; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: especialista en ciberseguridad frente a monitores con paneles de seguridad digital y candados abstractos, ambiente tecnológico en tonos verdes; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN CIBERSEGURIDAD"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN CIBERSEGURIDAD"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Ciberseguridad"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Ciberseguridad"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 12. Ingeniería en Comercio Exterior – Instituto Profesional Santo Tomás · Online
@@ -620,41 +611,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional revisando operaciones de comercio internacional con contenedores y un puerto de fondo; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional revisando operaciones de comercio internacional con contenedores y un puerto de fondo; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA EN COMERCIO EXTERIOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN COMERCIO EXTERIOR"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Comercio Exterior"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Comercio Exterior"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 13. Ingeniería en Finanzas – Instituto Profesional Santo Tomás · Online
@@ -662,41 +652,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-finanzas-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA EN FINANZAS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN FINANZAS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Finanzas"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Finanzas"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 14. Ingeniería en Geomensura – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -704,41 +693,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-geomensura-programa-continuidad-estudios-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional usando una estación total topográfica en terreno abierto; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional usando una estación total topográfica en terreno abierto; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN GEOMENSURA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN GEOMENSURA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Geomensura"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Geomensura"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 15. Ingeniería en Gestión de Medio Ambiente – Instituto Profesional Santo Tomás · Online
@@ -746,41 +734,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-gestion-de-medio-ambiente-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional tomando muestras ambientales en un entorno natural chileno; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional tomando muestras ambientales en un entorno natural chileno; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA EN GESTIÓN DE MEDIO AMBIENTE"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN GESTIÓN DE MEDIO AMBIENTE"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Gestión de Medio Ambiente"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Gestión de Medio Ambiente"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 16. Ingeniería en Informática – Instituto Profesional Santo Tomás · Online
@@ -788,41 +775,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): persona programando en un notebook con código en pantalla, escritorio moderno y ordenado; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: persona programando en un notebook con código en pantalla, escritorio moderno y ordenado; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA EN INFORMÁTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN INFORMÁTICA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Informática"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Informática"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 17. Ingeniería en Informática – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -830,41 +816,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica-plan-continuidad-de-estudios-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): persona programando en un notebook con código en pantalla, escritorio moderno y ordenado; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: persona programando en un notebook con código en pantalla, escritorio moderno y ordenado; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN INFORMÁTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN INFORMÁTICA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Informática"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Informática"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 18. Ingeniería en Inteligencia Artificial Aplicada – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -872,41 +857,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-inteligencia-artificial-aplicada-plan-continuidad-estudios-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional joven trabajando con modelos de inteligencia artificial en pantallas con visualizaciones de datos y redes neuronales abstractas; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional joven trabajando con modelos de inteligencia artificial en pantallas con visualizaciones de datos y redes neuronales abstractas; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN INTELIGENCIA ARTIFICIAL APLICADA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN INTELIGENCIA ARTIFICIAL APLICADA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Inteligencia Artificial Aplicada"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Inteligencia Artificial Aplicada"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 19. Ingeniería en Logística – Instituto Profesional Santo Tomás · Online
@@ -914,41 +898,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-logistica-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional con tablet supervisando un centro de distribución con estanterías y cajas ordenadas; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional con tablet supervisando un centro de distribución con estanterías y cajas ordenadas; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA EN LOGÍSTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN LOGÍSTICA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Logística"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Logística"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 20. Ingeniería en Logística – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -956,41 +939,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-logistica-pce-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional con tablet supervisando un centro de distribución con estanterías y cajas ordenadas; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional con tablet supervisando un centro de distribución con estanterías y cajas ordenadas; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN LOGÍSTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN LOGÍSTICA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Logística"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Logística"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 21. Ingeniería en Marketing Digital – Instituto Profesional Santo Tomás · Online
@@ -998,41 +980,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-marketing-digital-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional creando una campaña digital con métricas y redes sociales en pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional creando una campaña digital con métricas y redes sociales en pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA EN MARKETING DIGITAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN MARKETING DIGITAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Marketing Digital"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Marketing Digital"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 22. Ingeniería en Prevención de Riesgos – Instituto Profesional Santo Tomás · Online
@@ -1040,41 +1021,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-prevencion-de-riesgos-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional con casco y chaleco reflectante revisando una lista de seguridad en una faena; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional con casco y chaleco reflectante revisando una lista de seguridad en una faena; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA EN PREVENCIÓN DE RIESGOS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN PREVENCIÓN DE RIESGOS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Prevención de Riesgos"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Prevención de Riesgos"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 23. Ingeniería en Prevención de Riesgos – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -1082,41 +1062,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-prevencion-riesgos-pce-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional con casco y chaleco reflectante revisando una lista de seguridad en una faena; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional con casco y chaleco reflectante revisando una lista de seguridad en una faena; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN PREVENCIÓN DE RIESGOS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN PREVENCIÓN DE RIESGOS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Prevención de Riesgos"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Prevención de Riesgos"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 24. Ingeniería Industrial – Instituto Profesional Santo Tomás · Online
@@ -1124,41 +1103,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-industrial-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · CARRERA ONLINE"
-- Título grande en Oswald blanco: "INGENIERÍA INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "INGENIERÍA INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a Industrial"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 25. Psicopedagogía – Instituto Profesional Santo Tomás · Online
@@ -1166,41 +1144,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/psicopedagogia-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): educadora acompañando a niños en una sala de clases luminosa y colorida; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: educadora acompañando a niños en una sala de clases luminosa y colorida; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "PSICOPEDAGOGÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "PSICOPEDAGOGÍA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Psicopedagogo/a"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Psicopedagogo/a"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 26. Servicio Social – Instituto Profesional Santo Tomás · Online
@@ -1208,41 +1185,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional del área social conversando con una familia en un centro comunitario, ambiente cálido; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional del área social conversando con una familia en un centro comunitario, ambiente cálido; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "SERVICIO SOCIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "SERVICIO SOCIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Asistente Social"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Asistente Social"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 20 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 27. Servicio Social – Instituto Profesional Santo Tomás · Online · Continuidad de estudios
@@ -1250,41 +1226,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-continuidad-estudios-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional del área social conversando con una familia en un centro comunitario, ambiente cálido; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional del área social conversando con una familia en un centro comunitario, ambiente cálido; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "SERVICIO SOCIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "SERVICIO SOCIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Asistente Social"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Asistente Social"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 28. Técnico en Automatización e Instrumentación Industrial – Instituto Profesional Santo Tomás · Online
@@ -1292,41 +1267,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-automatizacion-e-instrumentacion-industrial-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "TÉCNICO EN AUTOMATIZACIÓN E INSTRUMENTACIÓN INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "TÉCNICO EN AUTOMATIZACIÓN E INSTRUMENTACIÓN INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Automatización e Instrumentación Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Automatización e Instrumentación Industrial"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 29. Técnico en Minería y Metalurgia – Instituto Profesional Santo Tomás · Online
@@ -1334,41 +1308,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-mineria-y-metalurgia-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): técnico con equipo de seguridad en una faena minera del norte de Chile; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: técnico con equipo de seguridad en una faena minera del norte de Chile; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · CARRERA ONLINE"
-- Título grande en Oswald blanco: "TÉCNICO EN MINERÍA Y METALURGIA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "TÉCNICO EN MINERÍA Y METALURGIA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Minería y Metalurgia"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Minería y Metalurgia"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 30. Técnico en Trabajo Social – Instituto Profesional Santo Tomás · Online
@@ -1376,41 +1349,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-trabajo-social-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional del área social conversando con una familia en un centro comunitario, ambiente cálido; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional del área social conversando con una familia en un centro comunitario, ambiente cálido; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "TÉCNICO EN TRABAJO SOCIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "TÉCNICO EN TRABAJO SOCIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Trabajo Social"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Trabajo Social"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 31. Contabilidad General – Centro de Formación Técnica Santo Tomás · Online
@@ -1418,41 +1390,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/contabilidad-general-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "CONTABILIDAD GENERAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "CONTABILIDAD GENERAL"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Contador General de Nivel Superior"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Contador General de Nivel Superior"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 32. Técnico en Administración – Centro de Formación Técnica Santo Tomás · Online
@@ -1460,41 +1431,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-administracion-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Administración"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Administración"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 33. Técnico en Administración de Recursos Humanos – Centro de Formación Técnica Santo Tomás · Online
@@ -1502,41 +1472,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-administracion-recursos-humanos-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Administración de Recursos Humanos"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Administración de Recursos Humanos"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 34. Técnico en Administración Logística – Centro de Formación Técnica Santo Tomás · Online
@@ -1544,41 +1513,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-administracion-logistica-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional con tablet supervisando un centro de distribución con estanterías y cajas ordenadas; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional con tablet supervisando un centro de distribución con estanterías y cajas ordenadas; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN LOGÍSTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN LOGÍSTICA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Administración Logística"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Administración Logística"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 35. Técnico en Administración Pública – Centro de Formación Técnica Santo Tomás · Online
@@ -1586,41 +1554,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-administracion-publica-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional atendiendo a la comunidad en un servicio público moderno y cercano; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional atendiendo a la comunidad en un servicio público moderno y cercano; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · CARRERA ONLINE"
-- Título grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN PÚBLICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN PÚBLICA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Administración Pública"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Administración Pública"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 36. Técnico en Comercio Exterior – Centro de Formación Técnica Santo Tomás · Online
@@ -1628,41 +1595,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-comercio-exterior-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional revisando operaciones de comercio internacional con contenedores y un puerto de fondo; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: profesional revisando operaciones de comercio internacional con contenedores y un puerto de fondo; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "TÉCNICO EN COMERCIO EXTERIOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "TÉCNICO EN COMERCIO EXTERIOR"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Comercio Exterior"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Comercio Exterior"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 37. Técnico en Educación Inclusiva y Diversidad – Centro de Formación Técnica Santo Tomás · Online
@@ -1670,41 +1636,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-educacion-inclusiva-y-diversidad-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): educadora acompañando a niños en una sala de clases luminosa y colorida; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: educadora acompañando a niños en una sala de clases luminosa y colorida; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "TÉCNICO EN EDUCACIÓN INCLUSIVA Y DIVERSIDAD"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "TÉCNICO EN EDUCACIÓN INCLUSIVA Y DIVERSIDAD"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Educación Inclusiva y Diversidad"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Educación Inclusiva y Diversidad"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 12 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 38. Técnico en Educación Parvularia y Básica – Centro de Formación Técnica Santo Tomás · Online
@@ -1712,41 +1677,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-educacion-parvularia-carrera-online/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): educadora acompañando a niños en una sala de clases luminosa y colorida; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
+ESCENA FOTOGRÁFICA: educadora acompañando a niños en una sala de clases luminosa y colorida; transmite que se estudia online, a tu ritmo, desde un notebook en casa o el trabajo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "CARRERA ONLINE"
-- Título grande en Oswald blanco: "TÉCNICO EN EDUCACIÓN PARVULARIA Y BÁSICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "CARRERA ONLINE"
+- Título muy grande en Oswald blanco: "TÉCNICO EN EDUCACIÓN PARVULARIA Y BÁSICA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Educación Parvularia y Básica"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Educación Parvularia y Básica"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 12 bimestres"
   • "Modalidad: Online"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 39. Agronomía – Universidad Santo Tomás
@@ -1754,42 +1718,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/agronomia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional en terreno agrícola revisando cultivos con una tablet.
+ESCENA FOTOGRÁFICA: profesional en terreno agrícola revisando cultivos con una tablet.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "AGRONOMÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "AGRONOMÍA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero(a) Agrónomo(a)"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero(a) Agrónomo(a)"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 40. Agronomía Advance – Universidad Santo Tomás
@@ -1797,41 +1760,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/agronomia-advance/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional en terreno agrícola revisando cultivos con una tablet.
+ESCENA FOTOGRÁFICA: profesional en terreno agrícola revisando cultivos con una tablet.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL Y ONLINE"
-- Título grande en Oswald blanco: "AGRONOMÍA ADVANCE"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL Y ONLINE"
+- Título muy grande en Oswald blanco: "AGRONOMÍA ADVANCE"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero(a) Agrónomo(a)"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero(a) Agrónomo(a)"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Modalidad: Presencial y Online"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 41. Biotecnología – Universidad Santo Tomás
@@ -1839,42 +1801,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/biotecnologia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional en un laboratorio moderno trabajando con equipos científicos.
+ESCENA FOTOGRÁFICA: profesional en un laboratorio moderno trabajando con equipos científicos.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "BIOTECNOLOGÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "BIOTECNOLOGÍA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Biotecnólogo/a"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Biotecnólogo/a"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 42. Ciencias del Deporte y Actividad Física – Universidad Santo Tomás
@@ -1882,42 +1843,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/ciencias-del-deporte-y-actividad-fisica/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): entrenador guiando a deportistas en una pista o gimnasio moderno.
+ESCENA FOTOGRÁFICA: entrenador guiando a deportistas en una pista o gimnasio moderno.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "CIENCIAS DEL DEPORTE Y ACTIVIDAD FÍSICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "CIENCIAS DEL DEPORTE Y ACTIVIDAD FÍSICA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Entrenador (a) en Deportes y Actividad Física"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Entrenador (a) en Deportes y Actividad Física"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 9 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 43. Ciencias del Deporte y Actividad Física – Universidad Santo Tomás · Continuidad de estudios
@@ -1925,42 +1885,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/ciencias-del-deporte-actividad-fisica-programa-continuidad-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): entrenador guiando a deportistas en una pista o gimnasio moderno.
+ESCENA FOTOGRÁFICA: entrenador guiando a deportistas en una pista o gimnasio moderno.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "CIENCIAS DEL DEPORTE Y ACTIVIDAD FÍSICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "CIENCIAS DEL DEPORTE Y ACTIVIDAD FÍSICA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Entrenador(a) en Deporte y Actividad Física"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Entrenador(a) en Deporte y Actividad Física"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 44. Contador Público y Auditor – Universidad Santo Tomás
@@ -1968,42 +1927,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/contador-publico-y-auditor/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa.
+ESCENA FOTOGRÁFICA: profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "CONTADOR PÚBLICO Y AUDITOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "CONTADOR PÚBLICO Y AUDITOR"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Contador Público y Auditor"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Contador Público y Auditor"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 45. Derecho – Universidad Santo Tomás
@@ -2011,42 +1969,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/derecho/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional del área jurídica revisando documentos en una oficina con libros.
+ESCENA FOTOGRÁFICA: profesional del área jurídica revisando documentos en una oficina con libros.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "DERECHO"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "DERECHO"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Abogado(a) (Otorgado por la Excelentísima Corte Suprema de Justicia)"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Abogado(a) (Otorgado por la Excelentísima Corte Suprema de Justicia)"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 46. Enfermería – Universidad Santo Tomás
@@ -2054,42 +2011,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/enfermeria/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "ENFERMERÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "ENFERMERÍA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Enfermero (a)"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Enfermero (a)"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 47. Fonoaudiología – Universidad Santo Tomás
@@ -2097,42 +2053,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/fonoaudiologia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "FONOAUDIOLOGÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "FONOAUDIOLOGÍA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Fonoaudiólogo(a)"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Fonoaudiólogo(a)"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 48. Geología – Universidad Santo Tomás
@@ -2140,42 +2095,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/geologia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): geólogo examinando rocas en un paisaje de cordillera.
+ESCENA FOTOGRÁFICA: geólogo examinando rocas en un paisaje de cordillera.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "GEOLOGÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "GEOLOGÍA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Geólogo (a)"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Geólogo (a)"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 49. Ingeniería Civil en Minas – Universidad Santo Tomás
@@ -2183,42 +2137,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-minas/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): técnico con equipo de seguridad en una faena minera del norte de Chile.
+ESCENA FOTOGRÁFICA: técnico con equipo de seguridad en una faena minera del norte de Chile.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA CIVIL EN MINAS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA CIVIL EN MINAS"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero Civil en Minas"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero Civil en Minas"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 50. Ingeniería Civil Industrial – Universidad Santo Tomás
@@ -2226,42 +2179,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-industrial/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA CIVIL INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA CIVIL INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a Civil Industrial"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a Civil Industrial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 51. Ingeniería Civil Industrial Advance – Universidad Santo Tomás
@@ -2269,41 +2221,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-industrial-advance/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "A DISTANCIA"
-- Título grande en Oswald blanco: "INGENIERÍA CIVIL INDUSTRIAL ADVANCE"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "A DISTANCIA"
+- Título muy grande en Oswald blanco: "INGENIERÍA CIVIL INDUSTRIAL ADVANCE"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero(a) Civil Industrial"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero(a) Civil Industrial"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 6 semestres"
   • "Modalidad: A distancia"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 52. Ingeniería Civil Informática y Sistemas Inteligentes – Universidad Santo Tomás
@@ -2311,42 +2262,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-civil-informatica-y-sistemas-inteligentes/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): persona programando en un notebook con código en pantalla, escritorio moderno y ordenado.
+ESCENA FOTOGRÁFICA: persona programando en un notebook con código en pantalla, escritorio moderno y ordenado.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA CIVIL INFORMÁTICA Y SISTEMAS INTELIGENTES"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA CIVIL INFORMÁTICA Y SISTEMAS INTELIGENTES"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniera/o Civil Informática/o y Sistemas Inteligentes"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniera/o Civil Informática/o y Sistemas Inteligentes"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 11 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 53. Ingeniería Comercial – Universidad Santo Tomás
@@ -2354,42 +2304,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-comercial/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA COMERCIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA COMERCIAL"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero Comercial"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero Comercial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 54. Ingeniería Comercial Advance – Universidad Santo Tomás
@@ -2397,41 +2346,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/ingenieria-comercial-advance/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "A DISTANCIA"
-- Título grande en Oswald blanco: "INGENIERÍA COMERCIAL ADVANCE"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "A DISTANCIA"
+- Título muy grande en Oswald blanco: "INGENIERÍA COMERCIAL ADVANCE"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero(a) Comercial"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero(a) Comercial"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: A distancia"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 55. Kinesiología – Universidad Santo Tomás
@@ -2439,42 +2387,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/kinesiologia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "KINESIOLOGÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "KINESIOLOGÍA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Kinesiólogo/a"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Kinesiólogo/a"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 56. Licenciatura de Trabajo Social Advance – Universidad Santo Tomás
@@ -2482,41 +2429,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/licenciatura-de-trabajo-social-advance/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional del área social conversando con una familia en un centro comunitario, ambiente cálido.
+ESCENA FOTOGRÁFICA: profesional del área social conversando con una familia en un centro comunitario, ambiente cálido.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "A DISTANCIA"
-- Título grande en Oswald blanco: "LICENCIATURA DE TRABAJO SOCIAL ADVANCE"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "A DISTANCIA"
+- Título muy grande en Oswald blanco: "LICENCIATURA DE TRABAJO SOCIAL ADVANCE"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Licenciado(a) en Trabajo Social"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Licenciado(a) en Trabajo Social"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 2 semestres"
   • "Modalidad: A distancia"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 57. Licenciatura en Ciencias de la Salud Advance – Universidad Santo Tomás
@@ -2524,40 +2470,39 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/licenciatura-en-ciencias-de-la-salud-advance/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA"
-- Título grande en Oswald blanco: "LICENCIATURA EN CIENCIAS DE LA SALUD ADVANCE"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA"
+- Título muy grande en Oswald blanco: "LICENCIATURA EN CIENCIAS DE LA SALUD ADVANCE"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Licenciado/a en Ciencias de la Salud"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 1 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Licenciado/a en Ciencias de la Salud"
+- Debajo, 1 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 2 semestres"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 58. Medicina Veterinaria – Universidad Santo Tomás
@@ -2565,42 +2510,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/medicina-veterinaria/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional veterinario examinando a un animal con cuidado.
+ESCENA FOTOGRÁFICA: profesional veterinario examinando a un animal con cuidado.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "MEDICINA VETERINARIA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "MEDICINA VETERINARIA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Médico/a Veterinario/a"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Médico/a Veterinario/a"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 59. Nutrición y Dietética – Universidad Santo Tomás
@@ -2608,42 +2552,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/nutricion-y-dietetica/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "NUTRICIÓN Y DIETÉTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "NUTRICIÓN Y DIETÉTICA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Nutricionista Dietista"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Nutricionista Dietista"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 60. Pedagogía en Educación Física – Universidad Santo Tomás
@@ -2651,42 +2594,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/pedagogia-en-educacion-fisica/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): entrenador guiando a deportistas en una pista o gimnasio moderno.
+ESCENA FOTOGRÁFICA: entrenador guiando a deportistas en una pista o gimnasio moderno.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "PEDAGOGÍA EN EDUCACIÓN FÍSICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "PEDAGOGÍA EN EDUCACIÓN FÍSICA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Profesor/a de Educación Física"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Profesor/a de Educación Física"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 61. Pedagogía en Educación Física – Universidad Santo Tomás · Continuidad de estudios
@@ -2694,42 +2636,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/pedagogia-en-educacion-fisica-plan-prosecucion-de-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): entrenador guiando a deportistas en una pista o gimnasio moderno.
+ESCENA FOTOGRÁFICA: entrenador guiando a deportistas en una pista o gimnasio moderno.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "PEDAGOGÍA EN EDUCACIÓN FÍSICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "PEDAGOGÍA EN EDUCACIÓN FÍSICA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Profesor(a) de Educación Física"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Profesor(a) de Educación Física"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 6 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 62. Pedagogía en Educación Parvularia – Universidad Santo Tomás
@@ -2737,42 +2678,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/pedagogia-en-educacion-parvularia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): educadora acompañando a niños en una sala de clases luminosa y colorida.
+ESCENA FOTOGRÁFICA: educadora acompañando a niños en una sala de clases luminosa y colorida.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "PEDAGOGÍA EN EDUCACIÓN PARVULARIA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "PEDAGOGÍA EN EDUCACIÓN PARVULARIA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Educador(a) de Párvulo"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Educador(a) de Párvulo"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 63. Pedagogía en Educación Parvularia – Universidad Santo Tomás · Continuidad de estudios
@@ -2780,42 +2720,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/educacion-parvularia-plan-prosecucion-de-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): educadora acompañando a niños en una sala de clases luminosa y colorida.
+ESCENA FOTOGRÁFICA: educadora acompañando a niños en una sala de clases luminosa y colorida.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "PEDAGOGÍA EN EDUCACIÓN PARVULARIA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "PEDAGOGÍA EN EDUCACIÓN PARVULARIA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Educador(a) de Párvulo"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Educador(a) de Párvulo"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 6 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 64. Psicología – Universidad Santo Tomás
@@ -2823,42 +2762,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/psicologia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): psicóloga en una sesión de conversación tranquila en una consulta luminosa.
+ESCENA FOTOGRÁFICA: psicóloga en una sesión de conversación tranquila en una consulta luminosa.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "PSICOLOGÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "PSICOLOGÍA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Psicólogo"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Psicólogo"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 65. Psicología Advance – Universidad Santo Tomás
@@ -2866,40 +2804,39 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/psicologia-advance/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): psicóloga en una sesión de conversación tranquila en una consulta luminosa.
+ESCENA FOTOGRÁFICA: psicóloga en una sesión de conversación tranquila en una consulta luminosa.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · A DISTANCIA"
-- Título grande en Oswald blanco: "PSICOLOGÍA ADVANCE"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · A DISTANCIA"
+- Título muy grande en Oswald blanco: "PSICOLOGÍA ADVANCE"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Psicólogo/a"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 1 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Psicólogo/a"
+- Debajo, 1 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Modalidad: A distancia"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 66. Tecnología Médica – Universidad Santo Tomás
@@ -2907,42 +2844,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/tecnologia-medica/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TECNOLOGÍA MÉDICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TECNOLOGÍA MÉDICA"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Tecnólogo(a) Médico (distintas menciones)"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Tecnólogo(a) Médico (distintas menciones)"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 67. Terapia Ocupacional – Universidad Santo Tomás
@@ -2950,42 +2886,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/terapia-ocupacional/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TERAPIA OCUPACIONAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TERAPIA OCUPACIONAL"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Terapeuta Ocupacional"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Terapeuta Ocupacional"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 68. Trabajo Social – Universidad Santo Tomás
@@ -2993,42 +2928,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/universidad-santo-tomas/trabajo-social/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional del área social conversando con una familia en un centro comunitario, ambiente cálido.
+ESCENA FOTOGRÁFICA: profesional del área social conversando con una familia en un centro comunitario, ambiente cálido.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TRABAJO SOCIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TRABAJO SOCIAL"
 - Debajo, en Roboto Condensed blanco: "Universidad Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Trabajador/a Social"
-- Abajo: "Universidad Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Trabajador/a Social"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 10 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 69. Administración Pública – Instituto Profesional Santo Tomás
@@ -3036,42 +2970,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/administracion-publica/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional atendiendo a la comunidad en un servicio público moderno y cercano.
+ESCENA FOTOGRÁFICA: profesional atendiendo a la comunidad en un servicio público moderno y cercano.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "ADMINISTRACIÓN PÚBLICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "ADMINISTRACIÓN PÚBLICA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Administrador/a Público/a"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Administrador/a Público/a"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 70. Analista Programador – Instituto Profesional Santo Tomás
@@ -3079,42 +3012,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): persona programando en un notebook con código en pantalla, escritorio moderno y ordenado.
+ESCENA FOTOGRÁFICA: persona programando en un notebook con código en pantalla, escritorio moderno y ordenado.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "ANALISTA PROGRAMADOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "ANALISTA PROGRAMADOR"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior Analista Programador"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior Analista Programador"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 71. Animación Digital y Multimedia – Instituto Profesional Santo Tomás
@@ -3122,42 +3054,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/animacion-digital-y-multimedia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
+ESCENA FOTOGRÁFICA: creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "ANIMACIÓN DIGITAL Y MULTIMEDIA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "ANIMACIÓN DIGITAL Y MULTIMEDIA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Animador Digital y Multimedia"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Animador Digital y Multimedia"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 72. Comunicación Audiovisual Digital – Instituto Profesional Santo Tomás
@@ -3165,42 +3096,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/comunicacion-audiovisual-digital/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
+ESCENA FOTOGRÁFICA: creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "COMUNICACIÓN AUDIOVISUAL DIGITAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "COMUNICACIÓN AUDIOVISUAL DIGITAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Comunicador Audiovisual Digital"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Comunicador Audiovisual Digital"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 73. Construcción Civil – Instituto Profesional Santo Tomás
@@ -3208,42 +3138,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/construccion-civil/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional con casco revisando planos en una obra en construcción.
+ESCENA FOTOGRÁFICA: profesional con casco revisando planos en una obra en construcción.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "CONSTRUCCIÓN CIVIL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "CONSTRUCCIÓN CIVIL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Constructor Civil"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Constructor Civil"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 74. Construcción Civil – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -3251,42 +3180,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/construccion-civil-programa-continuidad-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional con casco revisando planos en una obra en construcción.
+ESCENA FOTOGRÁFICA: profesional con casco revisando planos en una obra en construcción.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "CONSTRUCCIÓN CIVIL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "CONSTRUCCIÓN CIVIL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Constructor Civil"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Constructor Civil"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 75. Contador Auditor – Instituto Profesional Santo Tomás
@@ -3294,42 +3222,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa.
+ESCENA FOTOGRÁFICA: profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "CONTADOR AUDITOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "CONTADOR AUDITOR"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Contador Auditor"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Contador Auditor"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 76. Contador Auditor – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -3337,42 +3264,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor-programa-continuidad-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa.
+ESCENA FOTOGRÁFICA: profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "CONTADOR AUDITOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "CONTADOR AUDITOR"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Contador Auditor"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Contador Auditor"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 77. Diseño Gráfico – Instituto Profesional Santo Tomás
@@ -3380,42 +3306,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/diseno-grafico/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
+ESCENA FOTOGRÁFICA: creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "DISEÑO GRÁFICO"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "DISEÑO GRÁFICO"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Diseñador Gráfico"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Diseñador Gráfico"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 78. Ingeniería Agrícola – Instituto Profesional Santo Tomás
@@ -3423,42 +3348,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-agricola/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional en terreno agrícola revisando cultivos con una tablet.
+ESCENA FOTOGRÁFICA: profesional en terreno agrícola revisando cultivos con una tablet.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA AGRÍCOLA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA AGRÍCOLA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero Agrícola"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero Agrícola"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 79. Ingeniería Agrícola – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -3466,42 +3390,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-agricola-programa-continuidad-de-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional en terreno agrícola revisando cultivos con una tablet.
+ESCENA FOTOGRÁFICA: profesional en terreno agrícola revisando cultivos con una tablet.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA AGRÍCOLA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA AGRÍCOLA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero Agrícola"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero Agrícola"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 80. Ingeniería en Administración de Empresas – Instituto Profesional Santo Tomás
@@ -3509,42 +3432,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-de-empresas/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Administración de Empresas"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Administración de Empresas"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 81. Ingeniería en Administración de Empresas – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -3552,42 +3474,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-de-empresas-plan-continuidad-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Administración de Empresas"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Administración de Empresas"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 82. Ingeniería en Administración de Recursos Humanos – Instituto Profesional Santo Tomás
@@ -3595,42 +3516,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-recursos-humanos/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna.
+ESCENA FOTOGRÁFICA: profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Administración de Recursos Humanos"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Administración de Recursos Humanos"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 83. Ingeniería en Administración de Recursos Humanos – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -3638,42 +3558,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-recursos-humanos-plan-continuidad-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna.
+ESCENA FOTOGRÁFICA: profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero(a) en Administración de Recursos Humanos"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero(a) en Administración de Recursos Humanos"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 84. Ingeniería en Automatización e Instrumentación Industrial – Instituto Profesional Santo Tomás
@@ -3681,42 +3600,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-automatizacion-e-instrumentacion-industrial/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN AUTOMATIZACIÓN E INSTRUMENTACIÓN INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN AUTOMATIZACIÓN E INSTRUMENTACIÓN INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Automatización e Instrumentación Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Automatización e Instrumentación Industrial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 85. Ingeniería en Automatización e Instrumentación Industrial – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -3724,41 +3642,40 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-automatizacion-y-control-industrial-plan-continuidad-de-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN AUTOMATIZACIÓN E INSTRUMENTACIÓN INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN AUTOMATIZACIÓN E INSTRUMENTACIÓN INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Automatización e Instrumentación Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 2 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Automatización e Instrumentación Industrial"
+- Debajo, 2 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 86. Ingeniería en Ciberseguridad – Instituto Profesional Santo Tomás
@@ -3766,42 +3683,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-ciberseguridad/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): especialista en ciberseguridad frente a monitores con paneles de seguridad digital y candados abstractos, ambiente tecnológico en tonos verdes.
+ESCENA FOTOGRÁFICA: especialista en ciberseguridad frente a monitores con paneles de seguridad digital y candados abstractos, ambiente tecnológico en tonos verdes.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN CIBERSEGURIDAD"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN CIBERSEGURIDAD"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Ciberseguridad"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Ciberseguridad"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 87. Ingeniería en Comercio Exterior – Instituto Profesional Santo Tomás
@@ -3809,42 +3725,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional revisando operaciones de comercio internacional con contenedores y un puerto de fondo.
+ESCENA FOTOGRÁFICA: profesional revisando operaciones de comercio internacional con contenedores y un puerto de fondo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN COMERCIO EXTERIOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN COMERCIO EXTERIOR"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Comercio Exterior"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Comercio Exterior"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 88. Ingeniería en Comercio Exterior – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -3852,42 +3767,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior-plan-continuidad-de-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional revisando operaciones de comercio internacional con contenedores y un puerto de fondo.
+ESCENA FOTOGRÁFICA: profesional revisando operaciones de comercio internacional con contenedores y un puerto de fondo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN COMERCIO EXTERIOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN COMERCIO EXTERIOR"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Comercio Exterior"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Comercio Exterior"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 89. Ingeniería en Electricidad y Electrónica Industrial – Instituto Profesional Santo Tomás
@@ -3895,42 +3809,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-electricidad-y-electronica-industrial/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN ELECTRICIDAD Y ELECTRÓNICA INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN ELECTRICIDAD Y ELECTRÓNICA INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Electricidad y Electrónica Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Electricidad y Electrónica Industrial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 90. Ingeniería en Electricidad y Electrónica industrial – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -3938,42 +3851,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN ELECTRICIDAD Y ELECTRÓNICA INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN ELECTRICIDAD Y ELECTRÓNICA INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Electricidad y Electrónica Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Electricidad y Electrónica Industrial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 91. Ingeniería en Geomensura – Instituto Profesional Santo Tomás
@@ -3981,42 +3893,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-geomensura/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional usando una estación total topográfica en terreno abierto.
+ESCENA FOTOGRÁFICA: profesional usando una estación total topográfica en terreno abierto.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN GEOMENSURA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN GEOMENSURA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Geomensura"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Geomensura"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 92. Ingeniería en Geomensura – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -4024,42 +3935,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-geomensura-programa-continuidad-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional usando una estación total topográfica en terreno abierto.
+ESCENA FOTOGRÁFICA: profesional usando una estación total topográfica en terreno abierto.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN GEOMENSURA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN GEOMENSURA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Geomensura"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Geomensura"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 93. Ingeniería en Informática – Instituto Profesional Santo Tomás
@@ -4067,42 +3977,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): persona programando en un notebook con código en pantalla, escritorio moderno y ordenado.
+ESCENA FOTOGRÁFICA: persona programando en un notebook con código en pantalla, escritorio moderno y ordenado.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN INFORMÁTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN INFORMÁTICA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Informática"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Informática"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 94. Ingeniería en Informática – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -4110,42 +4019,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-informatica-plan-continuidad-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): persona programando en un notebook con código en pantalla, escritorio moderno y ordenado.
+ESCENA FOTOGRÁFICA: persona programando en un notebook con código en pantalla, escritorio moderno y ordenado.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN INFORMÁTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN INFORMÁTICA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Informática"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Informática"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 95. Ingeniería en Inteligencia Artificial Aplicada – Instituto Profesional Santo Tomás
@@ -4153,42 +4061,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-inteligencia-artificial-aplicada/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional joven trabajando con modelos de inteligencia artificial en pantallas con visualizaciones de datos y redes neuronales abstractas.
+ESCENA FOTOGRÁFICA: profesional joven trabajando con modelos de inteligencia artificial en pantallas con visualizaciones de datos y redes neuronales abstractas.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN INTELIGENCIA ARTIFICIAL APLICADA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN INTELIGENCIA ARTIFICIAL APLICADA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Inteligencia Artificial Aplicada"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Inteligencia Artificial Aplicada"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 96. Ingeniería en Logística – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -4196,42 +4103,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-logistica-plan-continuidad-de-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional con tablet supervisando un centro de distribución con estanterías y cajas ordenadas.
+ESCENA FOTOGRÁFICA: profesional con tablet supervisando un centro de distribución con estanterías y cajas ordenadas.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN LOGÍSTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN LOGÍSTICA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a en Logística"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a en Logística"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 97. Ingeniería en Mantenimiento Industrial – Instituto Profesional Santo Tomás
@@ -4239,42 +4145,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-mantenimiento-industrial/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN MANTENIMIENTO INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN MANTENIMIENTO INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Mantenimiento Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Mantenimiento Industrial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 98. Ingeniería en Mantenimiento Industrial – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -4282,42 +4187,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-mantenimiento-industrial-plan-continuidad-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "INGENIERÍA EN MANTENIMIENTO INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN MANTENIMIENTO INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Mantenimiento Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Mantenimiento Industrial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 99. Ingeniería en Química Industrial – Instituto Profesional Santo Tomás
@@ -4325,42 +4229,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-quimica-industrial/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional en un laboratorio moderno trabajando con equipos científicos.
+ESCENA FOTOGRÁFICA: profesional en un laboratorio moderno trabajando con equipos científicos.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN QUÍMICA INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN QUÍMICA INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a Químico Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a Químico Industrial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 100. Ingeniería en Sonido – Instituto Profesional Santo Tomás
@@ -4368,42 +4271,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-sonido/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
+ESCENA FOTOGRÁFICA: creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA EN SONIDO"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA EN SONIDO"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero en Sonido"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero en Sonido"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 101. Ingeniería Industrial – Instituto Profesional Santo Tomás
@@ -4411,42 +4313,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-industrial/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "NUEVA · PRESENCIAL"
-- Título grande en Oswald blanco: "INGENIERÍA INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "NUEVA · PRESENCIAL"
+- Título muy grande en Oswald blanco: "INGENIERÍA INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Ingeniero/a Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Ingeniero/a Industrial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 102. Operación y Gestión de Equipos Móviles Mineros – Instituto Profesional Santo Tomás
@@ -4454,42 +4355,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/operacion-y-gestion-de-equipos-moviles-mineros/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): técnico con equipo de seguridad en una faena minera del norte de Chile.
+ESCENA FOTOGRÁFICA: técnico con equipo de seguridad en una faena minera del norte de Chile.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "OPERACIÓN Y GESTIÓN DE EQUIPOS MÓVILES MINEROS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "OPERACIÓN Y GESTIÓN DE EQUIPOS MÓVILES MINEROS"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico/a de Nivel Superior en Operación y Gestión de Equipos Moviles Mineros"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico/a de Nivel Superior en Operación y Gestión de Equipos Moviles Mineros"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 103. Psicopedagogía – Instituto Profesional Santo Tomás
@@ -4497,42 +4397,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/psicopedagogia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): educadora acompañando a niños en una sala de clases luminosa y colorida.
+ESCENA FOTOGRÁFICA: educadora acompañando a niños en una sala de clases luminosa y colorida.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "PSICOPEDAGOGÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "PSICOPEDAGOGÍA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Psicopedagogo/a"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Psicopedagogo/a"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 104. Publicidad – Instituto Profesional Santo Tomás
@@ -4540,42 +4439,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/publicidad/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional creando una campaña digital con métricas y redes sociales en pantalla.
+ESCENA FOTOGRÁFICA: profesional creando una campaña digital con métricas y redes sociales en pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "PUBLICIDAD"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "PUBLICIDAD"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Publicista"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Publicista"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 105. Servicio Social – Instituto Profesional Santo Tomás
@@ -4583,42 +4481,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional del área social conversando con una familia en un centro comunitario, ambiente cálido.
+ESCENA FOTOGRÁFICA: profesional del área social conversando con una familia en un centro comunitario, ambiente cálido.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "SERVICIO SOCIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "SERVICIO SOCIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Asistente Social"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Asistente Social"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 8 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 106. Servicio Social – Instituto Profesional Santo Tomás · Continuidad de estudios
@@ -4626,42 +4523,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-programa-continuidad-estudios/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional del área social conversando con una familia en un centro comunitario, ambiente cálido.
+ESCENA FOTOGRÁFICA: profesional del área social conversando con una familia en un centro comunitario, ambiente cálido.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
-- Título grande en Oswald blanco: "SERVICIO SOCIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL · PLAN CONTINUIDAD DE ESTUDIOS"
+- Título muy grande en Oswald blanco: "SERVICIO SOCIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Asistente Social"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Asistente Social"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 4 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 107. Técnico en Comunicación Audiovisual Digital – Instituto Profesional Santo Tomás
@@ -4669,42 +4565,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-comunicacion-audiovisual-digital/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
+ESCENA FOTOGRÁFICA: creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN COMUNICACIÓN AUDIOVISUAL DIGITAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN COMUNICACIÓN AUDIOVISUAL DIGITAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Comunicación Audiovisual Digital"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Comunicación Audiovisual Digital"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 108. Técnico en Diseño Gráfico – Instituto Profesional Santo Tomás
@@ -4712,42 +4607,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-diseno-grafico/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
+ESCENA FOTOGRÁFICA: creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN DISEÑO GRÁFICO"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN DISEÑO GRÁFICO"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Diseño Gráfico"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Diseño Gráfico"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 109. Técnico en Electricidad y Electrónica Industrial – Instituto Profesional Santo Tomás
@@ -4755,42 +4649,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-electricidad-electronica-industrial/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN ELECTRICIDAD Y ELECTRÓNICA INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ELECTRICIDAD Y ELECTRÓNICA INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Electricidad y Electrónica Industrial"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Electricidad y Electrónica Industrial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 110. Técnico en Minería y Metalurgia – Instituto Profesional Santo Tomás
@@ -4798,42 +4691,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-mineria-y-metalurgia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): técnico con equipo de seguridad en una faena minera del norte de Chile.
+ESCENA FOTOGRÁFICA: técnico con equipo de seguridad en una faena minera del norte de Chile.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN MINERÍA Y METALURGIA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN MINERÍA Y METALURGIA"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico/a de Nivel Superior en Minería y Metalurgia"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico/a de Nivel Superior en Minería y Metalurgia"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 111. Técnico en Sonido – Instituto Profesional Santo Tomás
@@ -4841,42 +4733,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-sonido/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
+ESCENA FOTOGRÁFICA: creativo trabajando en un estudio con cámara, pantallas de edición y equipos de audio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN SONIDO"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN SONIDO"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Sonido"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Sonido"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 112. Técnico en Trabajo Social – Instituto Profesional Santo Tomás
@@ -4884,42 +4775,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-trabajo-social/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional del área social conversando con una familia en un centro comunitario, ambiente cálido.
+ESCENA FOTOGRÁFICA: profesional del área social conversando con una familia en un centro comunitario, ambiente cálido.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN TRABAJO SOCIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN TRABAJO SOCIAL"
 - Debajo, en Roboto Condensed blanco: "Instituto Profesional Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Trabajo Social"
-- Abajo: "Instituto Profesional Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Trabajo Social"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 113. Contabilidad General – Centro de Formación Técnica Santo Tomás
@@ -4927,42 +4817,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/contabilidad-general/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa.
+ESCENA FOTOGRÁFICA: profesional analizando reportes financieros y gráficos en un notebook, oficina luminosa.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "CONTABILIDAD GENERAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "CONTABILIDAD GENERAL"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Contador General de Nivel Superior"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Contador General de Nivel Superior"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 114. Gastronomía Internacional y Tradicional Chilena – Centro de Formación Técnica Santo Tomás
@@ -4970,42 +4859,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/gastronomia-internacional-tradicional-chilena/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): chef profesional dirigiendo una cocina moderna y luminosa.
+ESCENA FOTOGRÁFICA: chef profesional dirigiendo una cocina moderna y luminosa.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "GASTRONOMÍA INTERNACIONAL Y TRADICIONAL CHILENA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "GASTRONOMÍA INTERNACIONAL Y TRADICIONAL CHILENA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Gastronomía Internacional y Tradicional Chilena"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Gastronomía Internacional y Tradicional Chilena"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 115. Laboratorista Dental – Centro de Formación Técnica Santo Tomás
@@ -5013,42 +4901,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/laboratorista-dental/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "LABORATORISTA DENTAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "LABORATORISTA DENTAL"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico Laboratorista Dental de Nivel Superior"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico Laboratorista Dental de Nivel Superior"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 116. Preparador Físico – Centro de Formación Técnica Santo Tomás
@@ -5056,42 +4943,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/preparador-fisico/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): entrenador guiando a deportistas en una pista o gimnasio moderno.
+ESCENA FOTOGRÁFICA: entrenador guiando a deportistas en una pista o gimnasio moderno.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "PREPARADOR FÍSICO"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "PREPARADOR FÍSICO"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Preparación Física"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Preparación Física"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 117. Servicios Aerocomerciales y Transportes Turísticos – Centro de Formación Técnica Santo Tomás
@@ -5099,42 +4985,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/servicios-aerocomerciales-transportes-turisticos/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de turismo atendiendo a visitantes en un entorno turístico chileno.
+ESCENA FOTOGRÁFICA: profesional de turismo atendiendo a visitantes en un entorno turístico chileno.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "SERVICIOS AEROCOMERCIALES Y TRANSPORTES TURÍSTICOS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "SERVICIOS AEROCOMERCIALES Y TRANSPORTES TURÍSTICOS"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Servicios Aerocomerciales y Transportes Turísticos"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Servicios Aerocomerciales y Transportes Turísticos"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 118. Técnico Agrícola – Centro de Formación Técnica Santo Tomás
@@ -5142,42 +5027,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-agricola/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional en terreno agrícola revisando cultivos con una tablet.
+ESCENA FOTOGRÁFICA: profesional en terreno agrícola revisando cultivos con una tablet.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO AGRÍCOLA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO AGRÍCOLA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico Agrícola de Nivel Superior"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico Agrícola de Nivel Superior"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 119. Técnico Agrícola y Ganadero – Centro de Formación Técnica Santo Tomás
@@ -5185,42 +5069,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-agricola-ganadero/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional veterinario examinando a un animal con cuidado.
+ESCENA FOTOGRÁFICA: profesional veterinario examinando a un animal con cuidado.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO AGRÍCOLA Y GANADERO"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO AGRÍCOLA Y GANADERO"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior Agrícola y Ganadero"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior Agrícola y Ganadero"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 6 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 120. Técnico en Administración – Centro de Formación Técnica Santo Tomás
@@ -5228,42 +5111,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-administracion/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Administración"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Administración"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 121. Técnico en Administración de Recursos Humanos – Centro de Formación Técnica Santo Tomás
@@ -5271,42 +5153,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-administracion-recursos-humanos/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna.
+ESCENA FOTOGRÁFICA: profesional de recursos humanos en una entrevista cordial con un postulante en una oficina moderna.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN DE RECURSOS HUMANOS"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Administración de Recursos Humanos"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Administración de Recursos Humanos"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 122. Técnico en Administración Logística – Centro de Formación Técnica Santo Tomás
@@ -5314,42 +5195,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-administracion-logistica/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional con tablet supervisando un centro de distribución con estanterías y cajas ordenadas.
+ESCENA FOTOGRÁFICA: profesional con tablet supervisando un centro de distribución con estanterías y cajas ordenadas.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN LOGÍSTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ADMINISTRACIÓN LOGÍSTICA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Administración Logística"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Administración Logística"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 123. Técnico en Comercio Exterior – Centro de Formación Técnica Santo Tomás
@@ -5357,42 +5237,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-comercio-exterior/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional revisando operaciones de comercio internacional con contenedores y un puerto de fondo.
+ESCENA FOTOGRÁFICA: profesional revisando operaciones de comercio internacional con contenedores y un puerto de fondo.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN COMERCIO EXTERIOR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN COMERCIO EXTERIOR"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Comercio Exterior"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Comercio Exterior"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 124. Técnico en Construcciones Civiles – Centro de Formación Técnica Santo Tomás
@@ -5400,42 +5279,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-construcciones-civiles/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional con casco revisando planos en una obra en construcción.
+ESCENA FOTOGRÁFICA: profesional con casco revisando planos en una obra en construcción.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN CONSTRUCCIONES CIVILES"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN CONSTRUCCIONES CIVILES"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Construcciones Civiles"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Construcciones Civiles"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 125. Técnico en Deportes – Centro de Formación Técnica Santo Tomás
@@ -5443,42 +5321,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-deportes/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): entrenador guiando a deportistas en una pista o gimnasio moderno.
+ESCENA FOTOGRÁFICA: entrenador guiando a deportistas en una pista o gimnasio moderno.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN DEPORTES"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN DEPORTES"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Deportes"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Deportes"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 126. Técnico en Educación Inclusiva y Diversidad – Centro de Formación Técnica Santo Tomás
@@ -5486,42 +5363,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-educacion-inclusiva-y-diversidad/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): educadora acompañando a niños en una sala de clases luminosa y colorida.
+ESCENA FOTOGRÁFICA: educadora acompañando a niños en una sala de clases luminosa y colorida.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN EDUCACIÓN INCLUSIVA Y DIVERSIDAD"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN EDUCACIÓN INCLUSIVA Y DIVERSIDAD"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Educación Especial"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Educación Especial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 127. Técnico en Educación Parvularia y Básica – Centro de Formación Técnica Santo Tomás
@@ -5529,42 +5405,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-educacion-parvularia-y-basica/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): educadora acompañando a niños en una sala de clases luminosa y colorida.
+ESCENA FOTOGRÁFICA: educadora acompañando a niños en una sala de clases luminosa y colorida.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN EDUCACIÓN PARVULARIA Y BÁSICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN EDUCACIÓN PARVULARIA Y BÁSICA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Educación Parvularia y Básico"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Educación Parvularia y Básico"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 128. Técnico en Energía Solar – Centro de Formación Técnica Santo Tomás
@@ -5572,42 +5447,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-energia-solar/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): técnico instalando paneles solares en un día despejado.
+ESCENA FOTOGRÁFICA: técnico instalando paneles solares en un día despejado.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN ENERGÍA SOLAR"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ENERGÍA SOLAR"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Energía Solar"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Energía Solar"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 129. Técnico en Enfermería – Centro de Formación Técnica Santo Tomás
@@ -5615,42 +5489,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-enfermeria/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN ENFERMERÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ENFERMERÍA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico en Enfermería de Nivel Superior"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico en Enfermería de Nivel Superior"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 130. Técnico en Enfermería Gineco-Obstétrica y Neonatal – Centro de Formación Técnica Santo Tomás
@@ -5658,42 +5531,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-enfermeria-gineco-obstetrica-y-neonatal/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN ENFERMERÍA GINECO-OBSTÉTRICA Y NEONATAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ENFERMERÍA GINECO-OBSTÉTRICA Y NEONATAL"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Enfermería Gineco - Obstétrica y Neonatal"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Enfermería Gineco - Obstétrica y Neonatal"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 131. Técnico en Enfermería Mención Terapias Complementarias – Centro de Formación Técnica Santo Tomás
@@ -5701,42 +5573,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-enfermeria-mencion-terapias-complementarias/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN ENFERMERÍA MENCIÓN TERAPIAS COMPLEMENTARIAS"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ENFERMERÍA MENCIÓN TERAPIAS COMPLEMENTARIAS"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico en Enfermería de Nivel Superior Mención Terapias Complementarias"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico en Enfermería de Nivel Superior Mención Terapias Complementarias"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 132. Técnico en Enfermería y Procedimientos de Apoyo a la Rehabilitación – Centro de Formación Técnica Santo Tomás
@@ -5744,42 +5615,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-enfermeria-y-procedimientos-de-apoyo-a-la-rehabilitacion/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN ENFERMERÍA Y PROCEDIMIENTOS DE APOYO A LA REHABILITACIÓN"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ENFERMERÍA Y PROCEDIMIENTOS DE APOYO A LA REHABILITACIÓN"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Enfermería y Procedimientos de Apoyo a la Rehabilitación"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Enfermería y Procedimientos de Apoyo a la Rehabilitación"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 133. Técnico en Farmacia – Centro de Formación Técnica Santo Tomás
@@ -5787,42 +5657,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-farmacia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN FARMACIA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN FARMACIA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Farmacia"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Farmacia"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 134. Técnico en Gestión Turística – Centro de Formación Técnica Santo Tomás
@@ -5830,42 +5699,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-gestion-turistica/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): estudiante adulto concentrado estudiando en un entorno moderno y luminoso.
+ESCENA FOTOGRÁFICA: estudiante adulto concentrado estudiando en un entorno moderno y luminoso.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN GESTIÓN TURÍSTICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN GESTIÓN TURÍSTICA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Gestión Turística"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Gestión Turística"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 135. Técnico en Hotelería y Turismo – Centro de Formación Técnica Santo Tomás
@@ -5873,42 +5741,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-hoteleria-turismo/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de turismo atendiendo a visitantes en un entorno turístico chileno.
+ESCENA FOTOGRÁFICA: profesional de turismo atendiendo a visitantes en un entorno turístico chileno.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN HOTELERÍA Y TURISMO"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN HOTELERÍA Y TURISMO"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Hotelería y Turismo"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Hotelería y Turismo"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 136. Técnico en Laboratorio Clínico, Banco de Sangre e Imagenología – Centro de Formación Técnica Santo Tomás
@@ -5916,42 +5783,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-laboratorio-clinico-banco-de-sangre-e-imagenologia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN LABORATORIO CLÍNICO, BANCO DE SANGRE E IMAGENOLOGÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN LABORATORIO CLÍNICO, BANCO DE SANGRE E IMAGENOLOGÍA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Laboratorio Clínico, Banco de Sangre e Imagenología"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Laboratorio Clínico, Banco de Sangre e Imagenología"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 137. Técnico en Mantenimiento Industrial – Centro de Formación Técnica Santo Tomás
@@ -5959,42 +5825,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-mantenimiento-industrial/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
+ESCENA FOTOGRÁFICA: equipo profesional en una reunión de gestión en una oficina moderna, con gráficos en una pantalla.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN MANTENIMIENTO INDUSTRIAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN MANTENIMIENTO INDUSTRIAL"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Mantenimiento Industrial"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Mantenimiento Industrial"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 138. Técnico en Odontología Mención Higienista Dental – Centro de Formación Técnica Santo Tomás
@@ -6002,42 +5867,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-odontologia-mencion-higienista-dental/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN ODONTOLOGÍA MENCIÓN HIGIENISTA DENTAL"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN ODONTOLOGÍA MENCIÓN HIGIENISTA DENTAL"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Odontología Mención Higienista Dental"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Odontología Mención Higienista Dental"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 139. Técnico en Podología Clínica – Centro de Formación Técnica Santo Tomás
@@ -6045,42 +5909,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-podologia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN PODOLOGÍA CLÍNICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN PODOLOGÍA CLÍNICA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Podología Clínica"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Podología Clínica"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 140. Técnico en Producción Acuícola – Centro de Formación Técnica Santo Tomás
@@ -6088,42 +5951,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-produccion-acuicola/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional en terreno agrícola revisando cultivos con una tablet.
+ESCENA FOTOGRÁFICA: profesional en terreno agrícola revisando cultivos con una tablet.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN PRODUCCIÓN ACUÍCOLA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN PRODUCCIÓN ACUÍCOLA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Producción Acuícola"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Producción Acuícola"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 141. Técnico en Registros e Información Biomédica – Centro de Formación Técnica Santo Tomás
@@ -6131,42 +5993,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-en-registros-e-informacion-biomedica/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
+ESCENA FOTOGRÁFICA: profesional de la salud con uniforme clínico en un entorno de atención moderno y limpio.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN REGISTROS E INFORMACIÓN BIOMÉDICA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN REGISTROS E INFORMACIÓN BIOMÉDICA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Registros e Información Biomédica"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Registros e Información Biomédica"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 142. Técnico en Veterinaria y Producción Pecuaria – Centro de Formación Técnica Santo Tomás
@@ -6174,42 +6035,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-veterinaria-produccion-pecuaria/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional veterinario examinando a un animal con cuidado.
+ESCENA FOTOGRÁFICA: profesional veterinario examinando a un animal con cuidado.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO EN VETERINARIA Y PRODUCCIÓN PECUARIA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO EN VETERINARIA Y PRODUCCIÓN PECUARIA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Veterinaria y Producción Pecuaria"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Veterinaria y Producción Pecuaria"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 143. Técnico Jurídico – Centro de Formación Técnica Santo Tomás
@@ -6217,42 +6077,41 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/tecnico-juridico/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional del área jurídica revisando documentos en una oficina con libros.
+ESCENA FOTOGRÁFICA: profesional del área jurídica revisando documentos en una oficina con libros.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TÉCNICO JURÍDICO"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TÉCNICO JURÍDICO"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico Jurídico de Nivel Superior"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico Jurídico de Nivel Superior"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```
 
 ## 144. Topografía – Centro de Formación Técnica Santo Tomás
@@ -6260,40 +6119,39 @@ LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
 Ficha oficial: https://www.tupuedes.cl/carreras/centro-de-formacion-tecnica/topografia/
 
 ```text
-Crea UNA sola imagen cuadrada en la máxima calidad y resolución posible (texto nítido, fotografía detallada) que contenga 4 láminas cuadradas iguales en una cuadrícula de 2×2, separadas por un borde blanco fino. Es un carrusel publicitario de admisión de Santo Tomás (Chile) para redes sociales y WhatsApp; cada lámina debe poder recortarse y publicarse por separado.
+Crea UNA sola imagen VERTICAL (proporción 2:3, la más alta disponible) en la máxima calidad y resolución posible, pensada para enviarla por WhatsApp a un postulante y verla en la pantalla de un teléfono. Es una pieza de admisión de Santo Tomás (Chile) para la carrera indicada, dividida en 3 franjas horizontales apiladas (de arriba hacia abajo), como si fueran 3 láminas en una sola imagen.
+
+REGLAS PARA QUE SE LEA BIEN EN WHATSAPP
+- Textos grandes y cortos, legibles en un teléfono sin hacer zoom: el título principal debe ocupar al menos el 7% del alto de la imagen y ningún texto debe medir menos del 3% del alto.
+- Alto contraste (blanco sobre verde oscuro o verde #004F45 sobre blanco). Nada de texto sobre zonas recargadas de la foto.
+- Deja un margen libre de al menos 5% en los cuatro bordes: no pongas texto pegado al borde (WhatsApp recorta la vista previa).
 
 ESTILO
 - Diseño institucional sobrio, moderno y profesional. Fotografía realista de alta calidad, con personas chilenas/latinoamericanas naturales (no ilustración ni 3D caricaturesco).
-- Colores exactos: verde institucional #004F45 (fondos y bandas), verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para etiquetas y botones. Texto blanco sobre verde y verde #004F45 sobre blanco.
-- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto. Jerarquía clara, márgenes amplios, mucho aire.
+- Colores exactos: verde institucional #004F45, verde oscuro #00362F, verdes de acento #008272 y #009C88, coral #F26549 solo para la etiqueta y el botón.
+- Tipografía: títulos en Oswald (condensada, mayúsculas, negrita); subtítulos en Roboto Condensed; textos en Roboto.
 - Todo el texto en español de Chile con tildes y eñes correctas. Escribe EXACTAMENTE los textos entre comillas, sin cambiar, agregar ni traducir palabras. Fuera de esos textos no agregues ninguna otra palabra, cifra, precio, porcentaje, beca, descuento, fecha ni dirección web.
-- LOGO: no dibujes ni inventes logotipos, escudos ni emblemas. En la esquina superior izquierda de cada lámina deja un rectángulo liso y vacío color #004F45 (aprox. 30% del ancho y 10% del alto de la lámina) para insertar después el logo oficial.
+- No dibujes ni inventes logotipos, escudos ni emblemas. Arriba de todo pon una banda lisa color #004F45 (aprox. 8% del alto), sin texto ni dibujos.
 
-ESCENA FOTOGRÁFICA (misma persona y ambiente en las 4 láminas, para que se vean como una serie): profesional usando una estación total topográfica en terreno abierto.
+ESCENA FOTOGRÁFICA: profesional usando una estación total topográfica en terreno abierto.
 
-LÁMINA 1 (arriba a la izquierda) – PORTADA
-- Fotografía de la escena a lámina completa, con degradado verde #004F45 en el tercio inferior.
-- Etiqueta coral pequeña: "PRESENCIAL"
-- Título grande en Oswald blanco: "TOPOGRAFÍA"
+FRANJA 1 (arriba, aprox. 45% del alto) – PORTADA
+- La fotografía de la escena, con degradado verde #004F45 en su parte inferior.
+- Etiqueta coral: "PRESENCIAL"
+- Título muy grande en Oswald blanco: "TOPOGRAFÍA"
 - Debajo, en Roboto Condensed blanco: "Centro de Formación Técnica Santo Tomás"
 
-LÁMINA 2 (arriba a la derecha) – TU TÍTULO
-- Fondo verde #004F45 con líneas diagonales finas en #009C88 y un recorte circular pequeño de la fotografía.
+FRANJA 2 (centro, aprox. 35% del alto) – TU CARRERA
+- Fondo blanco.
 - Texto pequeño en coral: "TU TÍTULO"
-- Texto grande en blanco: "Técnico de Nivel Superior en Topografía"
-- Abajo: "Centro de Formación Técnica Santo Tomás"
-
-LÁMINA 3 (abajo a la izquierda) – CÓMO ESTUDIAS
-- Fondo blanco con una franja verde #004F45 arriba que diga: "CÓMO ESTUDIAS"
-- 3 bloques ordenados, cada uno con un ícono lineal simple en #008272 y su texto en verde #004F45:
+- Texto grande en verde #004F45: "Técnico de Nivel Superior en Topografía"
+- Debajo, 3 filas, cada una con un ícono lineal simple en #008272 y su texto en verde #004F45:
   • "Duración: 5 semestres"
   • "Modalidad: Presencial"
   • "Jornada: Diurna y Vespertina"
 
-LÁMINA 4 (abajo a la derecha) – LLAMADO A LA ACCIÓN
-- Fondo verde oscuro #00362F con la fotografía de la escena en un recorte suave.
+FRANJA 3 (abajo, aprox. 20% del alto) – LLAMADO A LA ACCIÓN
+- Fondo verde oscuro #00362F.
 - Texto grande en Oswald blanco: "ADMISIÓN 2027"
-- Texto mediano: "Te asesoro en todo tu proceso de matrícula"
-- Botón coral #F26549 con texto blanco: "POSTULA EN TUPUEDES.CL"
-- Deja una franja inferior vacía (aprox. 12% del alto) para agregar después los datos de contacto del ejecutivo.
+- Botón coral #F26549 con texto blanco: "RESPÓNDEME Y TE ASESORO"
 ```

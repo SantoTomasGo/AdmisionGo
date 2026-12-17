@@ -75,7 +75,7 @@ export default function Catalogo() {
           <div className="acciones">
             <button className="btn pri" onClick={() => nav(`/atender?c=${encodeURIComponent(sel.id)}`)}><Icono n="enviar" t={16} /> Enviar a un postulante</button>
             <button className="btn" onClick={async () => avisar((await copiarTexto(resumen)) ? 'Resumen copiado' : 'No se pudo copiar')}><Icono n="copiar" t={16} /> Copiar resumen</button>
-            <button className="btn" title="Prompt para ChatGPT: una imagen con 4 láminas de esta carrera" onClick={async () => avisar((await copiarTexto(promptImagen(sel))) ? 'Prompt copiado: pégalo en ChatGPT' : 'No se pudo copiar')}><Icono n="copiar" t={16} /> Copiar prompt de imagen</button>
+            <button className="btn" title="Prompt para ChatGPT: imagen vertical de esta carrera para enviar por WhatsApp" onClick={async () => avisar((await copiarTexto(promptImagen(sel))) ? 'Prompt copiado: pégalo en ChatGPT' : 'No se pudo copiar')}><Icono n="copiar" t={16} /> Copiar prompt de imagen</button>
             {sel.ficha_url && <a className="btn" href={sel.ficha_url} target="_blank" rel="noreferrer"><Icono n="enlace" t={16} /> Ficha oficial</a>}
             {sel.malla_url && <a className="btn" href={sel.malla_url} target="_blank" rel="noreferrer"><Icono n="documento" t={16} /> Malla (PDF)</a>}
             {sel.perfil_egreso_url && <a className="btn" href={sel.perfil_egreso_url} target="_blank" rel="noreferrer"><Icono n="documento" t={16} /> Perfil de egreso</a>}
