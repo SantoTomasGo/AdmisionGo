@@ -150,7 +150,7 @@
 .ini-grid { gap: 24px; grid-template-columns: minmax(0, 1.55fr) minmax(330px, .85fr); }
 .ini-card { border-radius: 16px; padding: 22px 24px; box-shadow: 0 7px 24px rgba(0, 54, 47, .055); }
 .ini-card > header { padding-bottom: 14px; border-bottom: 1px solid #edf2ef; }
-.ini-cta { background: linear-gradient(120deg, #008f7c, #006b5f); box-shadow: 0 10px 24px rgba(0, 104, 91, .2); }
+.ini-cta { background: #006b5f !important; box-shadow: 0 10px 24px rgba(0, 104, 91, .2); }
 .ini-cta, .ini-acceso { border-radius: 14px; }
 .ini-acceso { padding: 15px 16px; }
 .ini-acceso b { font-size: 17px; }
