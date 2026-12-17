@@ -28,16 +28,16 @@ const fecha = indice._procedencia.fecha_consulta;
 const out = [
   `# Prompts de imágenes por carrera – Santo Tomás`,
   ``,
-  `Un prompt por carrera (${lista.length} en total). Cada uno pide a ChatGPT la **imagen base** de la carrera: solo una fotografía vertical, sin texto ni logos.\n\nLa ficha que se envía al postulante (logo oficial, título, duración, fechas y valores vigentes) la arma la plataforma sobre esa base al momento de enviar, y se pega en WhatsApp antes del mensaje. Si cambian los valores, la base sigue sirviendo.`,
+  `Un prompt por carrera (${lista.length} en total). Cada carrera tiene dos prompts de **imagen base** (hombre y mujer, según el trato del postulante): solo una fotografía vertical, sin texto ni logos.\n\nLa ficha que se envía al postulante (logo oficial, título, duración, fechas y valores vigentes) la arma la plataforma sobre esa base al momento de enviar, y se pega en WhatsApp antes del mensaje. Si cambian los valores, la base sigue sirviendo.`,
   ``,
   `- Nunca se dibuja ni se recrea un logo: la plataforma usa el archivo oficial.`,
-  `- Guarda cada base como public/imagenes/base/<INST>/<slug>.jpg (el id de la carrera, indicado en cada prompt).`,
+  `- Guarda cada base como public/imagenes/base/<INST>/<slug>.jpg y la versión mujer como <slug>-mujer.jpg (rutas indicadas en cada prompt), JPG de 1024×1536.`,
   `- También puedes copiar cada prompt desde la plataforma: Carreras → elige la carrera → **Copiar prompt de imagen**.`,
   ``,
   `## Índice`,
   ...lista.map((c, i) => { const d = datosLamina(c); return `${i + 1}. ${d.nombre} – ${c.institucion}${d.online ? ' (Online)' : ''}${d.continuidad ? ' – Continuidad' : ''}`; }),
   ``,
-  ...lista.flatMap((c, i) => { const d = datosLamina(c); return [`## ${i + 1}. ${d.nombre} – ${INSTITUCIONES[c.institucion]}${d.online ? ' · Online' : ''}${d.continuidad ? ' · Continuidad de estudios' : ''}`, ``, `Archivo base: public/imagenes/base/${c.id}.jpg`, ``, '```text', promptImagen(c), '```', ``]; }),
+  ...lista.flatMap((c, i) => { const d = datosLamina(c); return [`## ${i + 1}. ${d.nombre} – ${INSTITUCIONES[c.institucion]}${d.online ? ' · Online' : ''}${d.continuidad ? ' · Continuidad de estudios' : ''}`, ``, `Base hombre: public/imagenes/base/${c.id}.jpg`, ``, '```text', promptImagen(c), '```', ``, `Base mujer: public/imagenes/base/${c.id}-mujer.jpg`, ``, '```text', promptImagen(c, { mujer: true }), '```', ``]; }),
 ].join('\n');
 writeFileSync(new URL('../docs/prompts-imagenes-carreras.md', import.meta.url), out);
 console.log(`docs/prompts-imagenes-carreras.md: ${lista.length} prompts`);

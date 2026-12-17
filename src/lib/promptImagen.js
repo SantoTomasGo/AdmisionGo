@@ -88,13 +88,13 @@ export function datosLamina(c) {
 
 const q = (s) => `"${s}"`;
 
-export function promptImagen(c) {
+export function promptImagen(c, { mujer = false } = {}) {
   const d = datosLamina(c);
   const escena = `${escenaCarrera(c)}${d.online ? '; transmite que estudia online, a su ritmo, desde un notebook en casa o en el trabajo' : ''}`;
   return [
-    `Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base de la carrera ${d.nombre} (${d.institucion}).`,
+    `Crea UNA fotografía VERTICAL (proporción 2:3) en la máxima calidad y resolución posible. Fotografía realista y profesional, estilo campaña de admisión, luz natural cálida y profundidad de campo suave. Es la imagen base ${mujer ? '(versión mujer) ' : ''}de la carrera ${d.nombre} (${d.institucion}).`,
     ``,
-    `ESCENA: ${escena}. Las personas son adultos chilenos de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.`,
+    `ESCENA: ${escena}. ${mujer ? 'La protagonista es una mujer chilena de entre 35 y 50 años, como las profesionales y trabajadoras que se ven en Santiago' : 'El protagonista es un hombre chileno de entre 35 y 50 años, como los profesionales y trabajadores que se ven en Santiago'}: aspecto natural, ropa actual de trabajo u oficina, expresión segura y cercana.`,
     ``,
     `COMPOSICIÓN: la persona y su rostro en el TERCIO SUPERIOR del encuadre, un poco hacia la derecha; la mitad inferior es un fondo limpio y desenfocado, sin objetos llamativos, porque ahí se pondrá texto después.`,
     ``,

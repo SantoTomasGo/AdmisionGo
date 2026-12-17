@@ -13,6 +13,7 @@ describe('promptImagen', () => {
     expect(p).toContain('VERTICAL');
     expect(p).toMatch(/ningún texto.*logotipo/);
     expect(p).not.toMatch(/\$|%|beca|descuento/i);
+    expect(promptImagen(online, { mujer: true })).toContain('mujer chilena');
   });
   it('omite datos que no existen', () => {
     expect(datosLamina({ institucion: 'UST', nombre: 'X', modalidades: ['Presencial', 'Online'] }).online).toBe(false);
