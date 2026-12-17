@@ -16,6 +16,7 @@ import Propuesta from './pages/Propuesta.jsx';
 import MiCuenta from './pages/MiCuenta.jsx';
 import GuiaFuentes from './pages/GuiaFuentes.jsx';
 import Bienvenida from './pages/Bienvenida.jsx';
+import logoAdmisionGo from './assets/logo-admisiongo.svg';
 
 export default function App() {
   const [sesion, setSesion] = useState(undefined);
@@ -87,7 +88,7 @@ function Plataforma() {
     <AppCtx.Provider value={ctx}>
       <header className="barra no-print">
         <div className="barra-in">
-          <NavLink to="/" className="marca"><span className="marca-icon">AG</span><span className="marca-nombre">AdmisiónGo!</span></NavLink>
+          <NavLink to="/" className="marca" aria-label="AdmisiónGo!"><img src={logoAdmisionGo} alt="AdmisiónGo!" /></NavLink>
           <nav>{MENU.map(([to, ic, t]) => <NavLink key={to} to={to} end={to === '/'}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
           <Version />
           <button className="boton-cache" type="button" onClick={limpiarCacheAplicacion} title="Actualiza solo los archivos de la aplicación; conserva todos los datos">

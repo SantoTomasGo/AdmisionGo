@@ -374,7 +374,7 @@ async function pegarImagen(imagen) {
     if (caja.innerText.trim()) vaciar(caja);
     caja.focus();
     forma(caja);
-    const comentario = await esperar(cajaComentario, 4000, 100);
+    const comentario = await esperar(cajaComentario, 2200, 80);
     if (comentario) return comentario;
   }
   return null;
