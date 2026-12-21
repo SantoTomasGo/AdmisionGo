@@ -84,6 +84,7 @@ export default function Atender() {
   const [listo, setListo] = useState(null);
   const [envio, setEnvio] = useState(null); // respuesta real de la extensión
   const [saludoReciente, setSaludoReciente] = useState(false);
+  const [saludoManual, setSaludoManual] = useState(null); // null = decisión automática según el historial
   const celular = puedeCompartir();
   const [ficha, setFicha] = useState(null); // { blob, url } imagen de la carrera para WhatsApp
 
@@ -100,6 +101,7 @@ export default function Atender() {
   useEffect(() => {
     let vivo = true;
     setSaludoReciente(false);
+    setSaludoManual(null);
     const buscar = async () => {
       const ids = post?.id
         ? [post.id]
@@ -274,7 +276,8 @@ export default function Atender() {
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   const bloqueo = pendientes.length && editado === null ? `Completa en el paso 3: ${pendientes.map((x) => x.label.toLowerCase()).join(', ')}.` : '';
   const textoBase = editado ?? gen?.texto ?? '';
-  const texto = saludoReciente ? quitarSaludoInicial(textoBase) : textoBase;
+  const omitirSaludo = saludoManual === null ? saludoReciente : saludoManual;
+  const texto = omitirSaludo ? quitarSaludoInicial(textoBase) : textoBase;
 
   async function registrar(medio) {
     if (cli.rut && !validarRut(cli.rut)) { avisar('El RUT no es válido'); return null; }
@@ -463,7 +466,7 @@ export default function Atender() {
             <label className="check"><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => setConMalla(e.target.checked)} /> Adjuntar malla PDF{malla ? ` (${malla.nombre})` : ' · esta carrera aún no tiene la malla oficial copiada'}</label>
           </div>
         )}
-        {falta ? <div className="espera"><Icono n="flecha" t={28} /><p>Falta {falta}.</p></div> : <>
+          {falta ? <div className="espera"><Icono n="flecha" t={28} /><p>Falta {falta}.</p></div> : <>
           {tipo === 'propuesta' && carrera && (
             <div className="totales">
               <div><span>Matrícula</span><b>{k?.matricula != null ? pesos(k.matriculaFinal) : 'Por confirmar'}</b></div>
@@ -472,6 +475,7 @@ export default function Atender() {
               {valor && <EstadoDato estado={valor.estado} />}
             </div>
           )}
+          {tieneSaludoInicial(textoBase) && <label className="check saludo-control"><input type="checkbox" checked={omitirSaludo} onChange={(e) => setSaludoManual(e.target.checked)} /> Quitar saludo inicial{saludoReciente ? ' (ya hubo contacto en las últimas 24 horas)' : ''}</label>}
           {canal === 'outlook' && gen.asunto && <div className="asunto"><span>Asunto</span><b>{gen.asunto}</b><button className="btn peq" onClick={() => copiarTexto(gen.asunto).then(() => avisar('Asunto copiado'))}><Icono n="copiar" t={14} /> Copiar asunto</button></div>}
           {editado !== null
             ? <textarea className="editor" value={editado} onChange={(e) => setEditado(e.target.value)} />
