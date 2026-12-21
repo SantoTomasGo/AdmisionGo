@@ -22,6 +22,7 @@ import { cargarMalla } from '../lib/malla.js';
 import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
+import { dentroDeUltimas24Horas, quitarSaludoInicial, tieneSaludoInicial } from '../lib/saludos.js';
 
 const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '' };
 const leerConfiguracionAtender = () => {
@@ -82,6 +83,7 @@ export default function Atender() {
   const [editado, setEditado] = useState(null);
   const [listo, setListo] = useState(null);
   const [envio, setEnvio] = useState(null); // respuesta real de la extensión
+  const [saludoReciente, setSaludoReciente] = useState(false);
   const celular = puedeCompartir();
   const [ficha, setFicha] = useState(null); // { blob, url } imagen de la carrera para WhatsApp
 
@@ -95,6 +97,24 @@ export default function Atender() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (carreraId) catalogo.valores(carreraId).then(setValores); else setValores([]); }, [carreraId]);
   useEffect(() => { setEditado(null); setListo(null); }, [carreraId, canal, tipo, cond, frase, cli, extra]);
+  useEffect(() => {
+    let vivo = true;
+    setSaludoReciente(false);
+    const buscar = async () => {
+      const ids = post?.id
+        ? [post.id]
+        : (await postulantes.buscarDuplicado({ rut: cli.rut, email: cli.email, telefono: cli.telefono })).map((p) => p.id);
+      for (const id of ids) {
+        const historial = await interacciones.de(id);
+        if (historial.some((i) => dentroDeUltimas24Horas(i.created_at) && tieneSaludoInicial(i.contenido))) {
+          if (vivo) setSaludoReciente(true);
+          return;
+        }
+      }
+    };
+    if (cli.nombre.trim() && (cli.telefono || cli.email || cli.rut)) buscar().catch(() => {});
+    return () => { vivo = false; };
+  }, [post?.id, cli.nombre, cli.telefono, cli.email, cli.rut]);
   useEffect(() => { localStorage.setItem('st-admision-modo', modo); }, [modo]);
   useEffect(() => {
     localStorage.setItem('st-admision-config-atender', JSON.stringify({
@@ -253,7 +273,8 @@ export default function Atender() {
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   const bloqueo = pendientes.length && editado === null ? `Completa en el paso 3: ${pendientes.map((x) => x.label.toLowerCase()).join(', ')}.` : '';
-  const texto = editado ?? gen?.texto ?? '';
+  const textoBase = editado ?? gen?.texto ?? '';
+  const texto = saludoReciente ? quitarSaludoInicial(textoBase) : textoBase;
 
   async function registrar(medio) {
     if (cli.rut && !validarRut(cli.rut)) { avisar('El RUT no es válido'); return null; }
@@ -274,6 +295,7 @@ export default function Atender() {
       await propuestas.guardar({ postulante_id: p.id, titulo: `Propuesta ${carrera.nombre}`, datos: { fecha: new Date().toISOString(), postulante: { nombre: p.nombre, rut: p.rut, email: p.email, telefono: p.telefono }, items: [item], beneficios: [], mensaje: frase, ejecutivo: { nombre: perfil.nombre, cargo: perfil.cargo, telefono: perfil.telefono, correo: perfil.correo, sede: perfil.sede } } });
     }
     await interacciones.registrar({ postulante_id: p.id, canal: medio, tipo, asunto: gen.asunto || tipoInfo?.nombre, contenido: texto });
+    if (tieneSaludoInicial(texto)) setSaludoReciente(true);
     guardarMemoria();
     setPost(p);
     setListo({ post: p });
