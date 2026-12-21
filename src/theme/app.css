@@ -266,7 +266,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
   .pasos > .paso:nth-child(3) { grid-column: 1 / -1; }
   .paso, .revisar { padding: 12px; gap: 7px; }
   .paso h2, .revisar h2 { font-size: 18px; }
-  .mensajes-atender-columnas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .mensajes-atender-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .mensajes-atender-col { padding: 6px; }
   .mensajes-atender-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
   .mensaje-opcion { padding: 5px 6px; font-size: 10.5px; }
@@ -275,7 +275,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 }
 
 @media (min-width: 1500px) {
-  .mensajes-atender-columnas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mensajes-atender-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mensajes-atender-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mensaje-opcion { min-height: 30px; padding: 5px 6px; font-size: 10.5px; }
   .atender { grid-template-columns: minmax(760px, .95fr) minmax(760px, 1.05fr); }
