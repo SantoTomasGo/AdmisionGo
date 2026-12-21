@@ -95,7 +95,7 @@ function Plataforma() {
           <button className="boton-cache" type="button" onClick={limpiarCacheAplicacion} title="Actualiza solo los archivos de la aplicación; conserva todos los datos">
             <Icono n="actualizar" t={16} /> <span>Actualizar aplicación</span>
           </button>
-          <NavLink to="/mi-cuenta" className="cuenta" title="Mi cuenta"><span className="avatar-cuenta">{(perfil.nombre || 'Mi cuenta').split(' ').slice(0, 2).map(x => x[0]).join('').toUpperCase()}</span><span>{perfil.nombre?.split(' ')[0] || 'Mi cuenta'}</span></NavLink>
+          <NavLink to="/mi-cuenta" className="cuenta" title="Mi cuenta"><span className="avatar-cuenta">{perfil.foto_data ? <img src={perfil.foto_data} alt="" /> : (perfil.nombre || 'Mi cuenta').split(' ').slice(0, 2).map(x => x[0]).join('').toUpperCase()}</span><span>{perfil.nombre?.split(' ')[0] || 'Mi cuenta'}</span></NavLink>
           </div>
         </div>
       </header>
