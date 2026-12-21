@@ -416,13 +416,13 @@ export default function Atender() {
             <div className="mensajes-atender-col mensajes-atender-troncal">
               <div className="mensajes-atender-cab"><b>Troncal</b><span>{mensajesTroncal.length}</span></div>
               <div className="mensajes-atender-lista">
-                {mensajesTroncal.map((p) => <button key={p.id} type="button" className={`mensaje-opcion ${plantillaId === p.id ? 'on' : ''}`} onClick={() => elegirPlantilla(p)}>{p.nombre}</button>)}
+                {mensajesTroncal.map((p) => <button key={p.id} type="button" className={`mensaje-opcion mensaje-opcion-${p.categoria} ${plantillaId === p.id ? 'on' : ''}`} onClick={() => elegirPlantilla(p)}>{p.nombre}</button>)}
               </div>
             </div>
             <div className="mensajes-atender-col mensajes-atender-remarketing">
               <div className="mensajes-atender-cab"><b>Remarketing</b><span>{mensajesRemarketing.length}</span></div>
               <div className="mensajes-atender-lista">
-                {mensajesRemarketing.map((p) => <button key={p.id} type="button" className={`mensaje-opcion ${plantillaId === p.id ? 'on' : ''}`} onClick={() => elegirPlantilla(p)}>{p.nombre}</button>)}
+                {mensajesRemarketing.map((p) => <button key={p.id} type="button" className={`mensaje-opcion mensaje-opcion-${p.categoria} ${plantillaId === p.id ? 'on' : ''}`} onClick={() => elegirPlantilla(p)}>{p.nombre}</button>)}
               </div>
             </div>
           </div>
