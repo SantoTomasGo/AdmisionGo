@@ -24,6 +24,9 @@ import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
 
 const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '' };
+const leerConfiguracionAtender = () => {
+  try { return JSON.parse(localStorage.getItem('st-admision-config-atender') || 'null') || {}; } catch { return {}; }
+};
 const normalizarCarrera = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const esOnline = (c) => {
   const datos = [c?.nombre, c?.titulo, ...(c?.modalidades ?? []), ...(c?.sedes ?? [])].join(' ');
@@ -55,6 +58,8 @@ export default function Atender() {
   const estilo = perfil?.estilo_ficha ?? 'B';
   const nav = useNavigate();
   const [params] = useSearchParams();
+  const queryKey = params.toString();
+  const configuracionInicial = leerConfiguracionAtender();
   const [lista, setLista] = useState([]);
   const [post, setPost] = useState(null); // postulante existente
   const [cli, setCli] = useState(() => ({ ...NUEVO, ...Object.fromEntries(Object.keys(NUEVO).map((k) => [k, params.get(k) ?? ''])) }));
@@ -63,16 +68,16 @@ export default function Atender() {
   const [carreraId, setCarreraId] = useState(params.get('c'));
   const [valores, setValores] = useState([]);
   const [conValores, setConValores] = useState(new Set());
-  const [canal, setCanal] = useState(params.get('canal') === 'outlook' ? 'outlook' : 'whatsapp');
+  const [canal, setCanal] = useState(() => params.get('canal') || configuracionInicial.canal || 'whatsapp');
   const [tipo, setTipo] = useState(() => {
     if (params.get('remarketing') === '1') return 'remarketing';
-    const t = params.get('tipo') ?? 'propuesta';
+    const t = params.get('tipo') ?? configuracionInicial.tipo ?? 'propuesta';
     return t === 'cotizacion' ? 'propuesta' : t;
   });
-  const [modo, setModo] = useState(() => params.get('remarketing') === '1' ? 'remarketing' : localStorage.getItem('st-admision-modo') || 'troncal');
+  const [modo, setModo] = useState(() => params.get('remarketing') === '1' ? 'remarketing' : configuracionInicial.modo || localStorage.getItem('st-admision-modo') || 'troncal');
   const [cond, setCond] = useState({ descArancel: '', descMatricula: '' });
   const [frase, setFrase] = useState(() => params.get('mensaje') ?? '');
-  const [plantillaIdActiva, setPlantillaIdActiva] = useState(() => params.get('plantilla') || '');
+  const [plantillaIdActiva, setPlantillaIdActiva] = useState(() => params.get('plantilla') || configuracionInicial.plantillaId || '');
   const [extra, setExtra] = useState({});
   const [editado, setEditado] = useState(null);
   const [listo, setListo] = useState(null);
@@ -91,6 +96,40 @@ export default function Atender() {
   useEffect(() => { if (carreraId) catalogo.valores(carreraId).then(setValores); else setValores([]); }, [carreraId]);
   useEffect(() => { setEditado(null); setListo(null); }, [carreraId, canal, tipo, cond, frase, cli, extra]);
   useEffect(() => { localStorage.setItem('st-admision-modo', modo); }, [modo]);
+  useEffect(() => {
+    localStorage.setItem('st-admision-config-atender', JSON.stringify({
+      canal, tipo, modo, plantillaId: plantillaIdActiva,
+      categoria: modo === 'remarketing' ? 'remarketing' : tipo,
+      fecha: new Date().toISOString(),
+    }));
+  }, [canal, tipo, modo, plantillaIdActiva]);
+  useEffect(() => {
+    const incoming = Object.fromEntries(Object.keys(NUEVO).map((k) => [k, params.get(k) ?? '']));
+    const vieneDelCrm = Boolean(incoming.nombre || incoming.telefono || incoming.email || params.get('programa') || params.get('flujo'));
+    if (!vieneDelCrm) return;
+    const esRemarketing = params.get('remarketing') === '1';
+    const canalEntrante = params.get('canal') || 'whatsapp';
+    const tipoEntrante = esRemarketing ? 'remarketing' : (params.get('tipo') === 'cotizacion' ? 'propuesta' : (params.get('tipo') || 'propuesta'));
+    const memoria = leerConfiguracionAtender();
+    const plantillaEntrante = params.get('plantilla') || (
+      memoria.canal === canalEntrante && memoria.categoria === (esRemarketing ? 'remarketing' : tipoEntrante)
+        ? memoria.plantillaId || '' : ''
+    );
+    setCli({ ...NUEVO, ...incoming });
+    setPost(null);
+    setBuscaP('');
+    setQ(params.get('programa') || '');
+    setCarreraId(params.get('c') || null);
+    setCanal(canalEntrante);
+    setTipo(tipoEntrante);
+    setModo(esRemarketing ? 'remarketing' : (memoria.modo || 'troncal'));
+    setFrase(params.get('mensaje') || '');
+    setPlantillaIdActiva(plantillaEntrante);
+    setExtra({});
+    setEditado(null);
+    setListo(null);
+    setEnvio(null);
+  }, [queryKey]);
   useEffect(() => {
     const programa = params.get('programa');
     if (carreraId || !programa || !carreras.length) return;
