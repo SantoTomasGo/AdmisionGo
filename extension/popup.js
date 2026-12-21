@@ -322,7 +322,11 @@ async function actualizarAhora() {
   b.disabled = true;
   if (await enDisco()) { $('nueva-t').textContent = 'Activando la versión nueva…'; chrome.runtime.sendMessage({ tipo: 'st-activar' }); return; }
   $('nueva-t').textContent = 'Descargando… si Edge pregunta por "Admision ST", presiona Abrir.';
-  const f = document.createElement('iframe'); f.hidden = true; f.src = 'admisionst://actualizar'; document.body.appendChild(f);
+  // Chrome no permite que una extensiÃ³n cargada desde ZIP o sin empaquetar
+  // reemplace sus propios archivos. Abrimos el instalador oficial.
+  await chrome.tabs.create({ url: `${PLATAFORMA}ext/` });
+  b.disabled = false;
+  return;
   for (let i = 0; i < 60; i++) {
     await new Promise((r) => setTimeout(r, 2000));
     if (await enDisco()) { $('nueva-t').textContent = 'Activando la versión nueva…'; chrome.runtime.sendMessage({ tipo: 'st-activar' }); return; }
