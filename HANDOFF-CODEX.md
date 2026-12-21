@@ -294,7 +294,7 @@ GoExt **no usa content script persistente**: inyecta la función con `chrome.scr
 - Carpeta local: `C:\Users\eperez26\Documents\Santo Tomás\AdmisionGo-src`
 - Repositorio: `https://github.com/SantoTomasGo/AdmisionGo`, rama `main`.
 - Web publicada: `https://santotomasgo.github.io/AdmisionGo/`
-- Versión de esta entrega: `2.13.43`.
+- Versión de esta entrega: `2.13.44`.
 - Publicación: ejecutar `2_SUBIR_A_GITHUB.bat` desde la carpeta local.
 
 ### Cambios recientes
@@ -306,6 +306,7 @@ GoExt **no usa content script persistente**: inyecta la función con `chrome.scr
 - La carrera se filtra a modalidad online; nunca seleccionar presencial cuando existan duplicados.
 - La plantilla y el modo de trabajo se conservan en memoria local para campañas repetidas.
 - La plantilla de correo conserva logo, ficha, banners y firma del perfil.
+- Se corrigió el BOM UTF-8 que invalidaba `package.json` para `JSON.parse` en Vite; la reparación queda en la versión `2.13.44`.
 
 ### Publicación en Windows
 
@@ -327,4 +328,4 @@ GoExt **no usa content script persistente**: inyecta la función con `chrome.scr
 
 ### Próximo paso
 
-Confirmar en GitHub Actions que la versión `2.13.43` compila y verificar un caso de Remarketing y uno Troncal, comprobando que cada mensaje tenga un solo saludo y una sola estructura.
+Confirmar en GitHub Actions que la versión `2.13.44` compila y verificar un caso de Remarketing y uno Troncal, comprobando que cada mensaje tenga un solo saludo y una sola estructura.
