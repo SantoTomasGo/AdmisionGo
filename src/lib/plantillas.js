@@ -55,7 +55,7 @@ function bloqueValores(v, corto = false) {
   if (v.arancel_anual != null) lineas.push(`${corto ? '• ' : '- '}Arancel anual ${v.anio}: ${pesos(v.arancel_anual)}`);
   if (v.cuotas && v.arancel_anual != null) lineas.push(`${corto ? '• ' : '- '}Arancel en ${v.cuotas} cuotas de ${pesos(Math.round(v.arancel_anual / v.cuotas))} aprox.`);
   if (v.sede || v.jornada) lineas.push(`${corto ? '• ' : '- '}${[v.sede, v.jornada].filter(Boolean).join(' · ')}`);
-  return lineas.join('\n');
+  return `${corto ? '' : `Valores ${v.anio}\n`}${lineas.join('\n')}`;
 }
 
 export function duracionTexto(c) {
