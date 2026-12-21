@@ -212,10 +212,10 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .paso, .revisar { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 9px; }
 .paso h2, .revisar h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 2px; font-size: 19px; }
 .paso h2 span, .revisar h2 span { width: 28px; height: 28px; border-radius: 50%; background: var(--marca-primario); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-family: var(--fuente-condensada); }
-.revisar { position: sticky; top: 84px; }
+.revisar { position: static; }
 @media (min-width: 1001px) {
-  .pasos, .revisar { max-height: calc(100vh - 108px); overflow-y: auto; scrollbar-gutter: stable; }
-  .revisar { box-sizing: border-box; }
+  /* Un solo scroll: el de la página. Los dos paneles no deben atrapar el cursor. */
+  .pasos, .revisar { max-height: none; overflow: visible; }
   .adjuntos-fijos { margin-top: 0; }
 }
 .elegido { display: flex; align-items: center; gap: 8px; background: #eef5f2; border-radius: 10px; padding: 10px 12px; }
@@ -243,7 +243,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .asunto { display: flex; align-items: center; gap: 10px; background: #f6f8f7; border-radius: 10px; padding: 8px 12px; flex-wrap: wrap; }
 .asunto span { font-size: 12px; color: var(--texto-suave); }
 .asunto b { flex: 1; }
-.wsp-fondo { background: #efeae2; border-radius: 12px; padding: 18px; max-height: 520px; overflow-y: auto; }
+.wsp-fondo { background: #efeae2; border-radius: 12px; padding: 18px; }
 .burbuja { background: #d9fdd3; border-radius: 10px 0 10px 10px; padding: 10px 12px; max-width: 520px; margin-left: auto; white-space: pre-wrap; font-size: 14.5px; line-height: 1.45; box-shadow: 0 1px 1px rgba(0, 0, 0, .1); word-wrap: break-word; }
 .hecho { background: #e9f7ef; border: 1px solid #bfe5cf; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; color: #1f5f3d; }
 .hecho > svg { display: none; }
