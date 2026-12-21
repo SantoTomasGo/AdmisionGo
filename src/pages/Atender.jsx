@@ -16,7 +16,7 @@ import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES } from '../lib/
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
 
-const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '' };
+const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '' };
 const normalizarCarrera = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const esOnline = (c) => {
   const datos = [c?.nombre, c?.titulo, ...(c?.modalidades ?? []), ...(c?.sedes ?? [])].join(' ');
@@ -90,7 +90,8 @@ export default function Atender() {
     const nombre = String(perfil.nombre).trim();
     const primerNombre = String(cli.nombre || '').trim().split(/\s+/)[0] || 'Hola';
     const programa = params.get('programa') || 'la carrera que te interesaba';
-    setFrase(`Hola ${primerNombre} 👋 Soy ${nombre}, de Santo Tomás.\n\nHace un tiempo dejaste tus datos porque te interesaba ${programa} y quería retomar el contacto contigo.\n\n¿Alguien te alcanzó a contar sobre las becas y la continuidad de estudios?`);
+    const periodo = params.get('mes_interes');
+    setFrase(`Hola ${primerNombre} 👋 Soy ${nombre}, de Santo Tomás.\n\n${periodo ? `Te escribo porque en ${periodo} nos contaste que te interesaba estudiar ${programa}.` : `Hace un tiempo dejaste tus datos porque te interesaba estudiar ${programa}.`}\n\n¿Alguien te alcanzó a contar sobre las becas y la continuidad de estudios?`);
   }, [perfil?.nombre, cli.nombre, params, frase]);
   useEffect(() => {
     if (params.get('mensaje') || params.get('remarketing') === '1') return;
@@ -108,7 +109,8 @@ export default function Atender() {
     const cliente = String(cli.nombre || 'Hola').trim().split(/\s+/)[0];
     const ejecutivo = String(perfil?.nombre || 'tu ejecutivo de admisión').trim();
     const programa = carrera?.nombre || params.get('programa') || 'la carrera que te interesaba';
-    return `Hola ${cliente} 👋 Soy ${ejecutivo}, de Santo Tomás.\n\nHace un tiempo dejaste tus datos porque te interesaba ${programa} y quería retomar el contacto contigo.\n\n¿Alguien te alcanzó a contar sobre las becas y la continuidad de estudios?`;
+    const periodo = params.get('mes_interes');
+    return `Hola ${cliente} 👋 Soy ${ejecutivo}, de Santo Tomás.\n\n${periodo ? `Te escribo porque en ${periodo} nos contaste que te interesaba estudiar ${programa}.` : `Hace un tiempo dejaste tus datos porque te interesaba estudiar ${programa}.`}\n\n¿Alguien te alcanzó a contar sobre las becas y la continuidad de estudios?`;
   }
   function cambiarModo(nuevo) {
     setModo(nuevo);
