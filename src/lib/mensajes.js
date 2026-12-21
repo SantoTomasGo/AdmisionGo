@@ -13,7 +13,7 @@ export const PREGUNTAS = {
 };
 
 // Mensajes que van con la ficha de la carrera (imagen) por WhatsApp.
-const CON_FICHA = ['propuesta', 'presentacion_carrera', 'primer_contacto', 'seguimiento', 'reactivacion', 'beneficios'];
+const CON_FICHA = ['propuesta', 'presentacion_carrera', 'primer_contacto', 'seguimiento', 'reactivacion', 'remarketing', 'beneficios'];
 export const llevaFicha = (carrera, tipo) => Boolean(carrera?.id) && CON_FICHA.includes(tipo);
 
 export const TIPOS = [
@@ -27,6 +27,7 @@ export const TIPOS = [
   { id: 'objeciones', nombre: 'Responder dudas' },
   { id: 'consultas', nombre: 'Responder consulta' },
   { id: 'reactivacion', nombre: 'Retomar contacto' },
+  { id: 'remarketing', nombre: 'Remarketing', necesitaCarrera: true },
   { id: 'cierre', nombre: 'Bienvenida' },
 ];
 
@@ -37,7 +38,7 @@ function plantillaPara(plantillas, canal, tipo) {
 }
 
 const firmaSimple = (perfil) => (perfil?.nombre
-  ? `<p style="font-family:Arial,sans-serif;font-size:10.5pt;color:#222;margin:14px 0 0"><b style="color:#004F45">${esc(perfil.nombre)}</b><br>${esc([perfil.cargo || 'Admisión', 'Santo Tomás'].join(' · '))}${perfil.sede ? `<br>Sede ${esc(perfil.sede)}` : ''}${[perfil.telefono, perfil.correo].filter(Boolean).length ? `<br>${esc([perfil.telefono, perfil.correo].filter(Boolean).join(' · '))}` : ''}</p>`
+  ? `<p style="font-family:Arial,sans-serif;font-size:10.5pt;color:#222;margin:14px 0 0"><b style="color:#004F45">${esc(perfil.nombre)}</b><br>${esc([perfil.cargo || 'Admisión', perfil.institucion_firma || 'Santo Tomás'].join(' · '))}${perfil.sede ? `<br>Sede ${esc(perfil.sede)}` : ''}${[perfil.telefono, perfil.correo].filter(Boolean).length ? `<br>${esc([perfil.telefono, perfil.correo].filter(Boolean).join(' · '))}` : ''}</p>`
   : '');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
