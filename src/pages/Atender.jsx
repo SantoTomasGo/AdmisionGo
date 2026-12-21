@@ -167,8 +167,12 @@ export default function Atender() {
   const coinciden = buscaP.length > 1 ? lista.filter((p) => normalizarTexto(`${p.nombre} ${p.rut ?? ''} ${p.telefono ?? ''}`).includes(normalizarTexto(buscaP))).slice(0, 6) : [];
 
   const postulante = { ...(post ?? {}), ...cli };
+  const plantillaMemoria = (() => {
+    try { return JSON.parse(localStorage.getItem('st-admision-ultima-config') || 'null'); } catch { return null; }
+  })();
+  const plantillaId = params.get('plantilla') || (params.get('remarketing') === '1' && plantillaMemoria?.categoria === 'remarketing' ? plantillaMemoria.plantillaId : '');
   const falta = !cli.nombre.trim() ? 'el nombre del postulante' : (tipoInfo?.necesitaCarrera && !carrera) ? 'la carrera' : null;
-  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: cond, mensaje: frase, extra });
+  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: cond, mensaje: frase, extra: { ...extra, plantilla_id: plantillaId } });
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   const bloqueo = pendientes.length && editado === null ? `Completa en el paso 3: ${pendientes.map((x) => x.label.toLowerCase()).join(', ')}.` : '';
