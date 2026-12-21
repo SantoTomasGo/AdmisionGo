@@ -1,520 +1,299 @@
-// Content script en web.whatsapp.com: abre el chat del postulante DENTRO de la pestaña ya abierta
-// (sin recargar ni abrir pestañas) y deja el mensaje escrito. Nunca envía: el ejecutivo presiona Enter.
-// 1) Botón + (Nuevo chat): escribe el número y abre ese chat (contacto guardado o no).
-// 2) Si no, el botón Buscar del panel de chats.
-// 3) Solo pega si el chat abierto corresponde al número (evita escribir en otro chat).
-// Nunca navega ni recarga: así WhatsApp no pide "Usar aquí".
-const esperar = (fn, ms = 6000, paso = 150) => new Promise((ok) => {
-  const t0 = Date.now();
-  const tick = () => { const r = fn(); if (r) return ok(r); if (Date.now() - t0 > ms) return ok(null); setTimeout(tick, paso); };
-  tick();
-});
-const digitos = (s) => String(s ?? '').replace(/\D/g, '');
-const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+(function () {
+  if (window.__admisionGoWhatsApp322) return;
+  window.__admisionGoWhatsApp322 = true;
+  const EXT_VERSION = chrome.runtime.getManifest().version;
 
-// Selectores según el WhatsApp Web actual (dic 2026): el buscador es un <input role="textbox"> sin "type"
-// y la caja del chat es un contenteditable con data-testid="conversation-compose-box-input".
-const CAMPO = 'input[role="textbox"], input:not([type]), input[type="text"], input[type="search"], [contenteditable="true"][role="textbox"], div[contenteditable="true"]';
-// Selectores y textos de WhatsApp Web. Estos son los de respaldo: en cada envío la extensión baja
-// ext/whatsapp.json desde la plataforma y los reemplaza. Si WhatsApp cambia su página, se corrige ese
-// archivo en GitHub y el arreglo llega al instante, sin actualizar la extensión.
-const SEL = {
-  buscador: ['#side input[aria-label*="Buscar"]', '#side input[aria-label*="Search"]'],
-  // El buscador de la lista de chats. El de "Nuevo chat" también dice "Buscar…", por eso se distingue.
-  buscadorPrincipal: ['input[aria-label*="Buscar un chat"]', 'input[aria-label*="Search or start"]', 'input[aria-label*="Search chat"]'],
-  caja: ['#main [data-testid="conversation-compose-box-input"]', '#main footer [contenteditable="true"][role="textbox"]', '#main footer div[contenteditable="true"]'],
-  cabecera: '#main header',
-  lista: '#pane-side',
-  filas: '[role="row"], [role="listitem"], [role="button"], div[tabindex="-1"], div[tabindex="0"]',
-  filaGrupo: '[role="row"], [role="listitem"]',
-  nuevoChatIcono: '[data-icon="new-chat-outline"], [data-icon="new-chat"], [data-icon="chat-new"]',
-  nuevoChatTexto: 'nuevo chat|new chat',
-  fijas: 'nuevo grupo|nuevo contacto|nueva comunidad|new group|new contact|new community|contactos en whatsapp|contacts on whatsapp|no se encontr|no results',
-  otraVentana: 'abierto en otra ventana|open in another window',
-  esperaCarga: 60000,
-};
-let FIJAS = new RegExp(SEL.fijas, 'i');
-function aplicarConfig(c) {
-  if (!c || typeof c !== 'object') return;
-  for (const k of Object.keys(SEL)) if (c[k] !== undefined && typeof c[k] === typeof SEL[k]) SEL[k] = c[k];
-  if (Array.isArray(c.buscador)) SEL.buscador = c.buscador;
-  if (Array.isArray(c.caja)) SEL.caja = c.caja;
-  FIJAS = new RegExp(SEL.fijas, 'i');
-}
-const primero = (lista) => { for (const q of lista) { const el = document.querySelector(q); if (el) return el; } return null; };
+  const wait = (fn, ms = 15000, step = 150) => new Promise((resolve) => {
+    const start = Date.now();
+    const loop = () => {
+      let value = null;
+      try { value = fn(); } catch {}
+      if (value) return resolve(value);
+      if (Date.now() - start >= ms) return resolve(null);
+      setTimeout(loop, step);
+    };
+    loop();
+  });
+  const digits = (value) => String(value ?? '').replace(/\D/g, '');
+  const visible = (element) => Boolean(element && element.getClientRects().length);
+  const label = (element) => `${element?.getAttribute?.('aria-label') || ''} ${element?.getAttribute?.('title') || ''} ${element?.innerText || ''} ${element?.getAttribute?.('data-testid') || ''} ${element?.getAttribute?.('data-icon') || ''}`.toLowerCase();
+  const valueOf = (element) => element?.isContentEditable ? (element.innerText || '') : (element?.value || '');
+  const messageBox = () => Array.from(document.querySelectorAll('#main footer [contenteditable="true"][role="textbox"], #main footer div[contenteditable="true"]')).find(visible);
 
-function cajaBusqueda() {
-  return primero(SEL.buscadorPrincipal) || primero(SEL.buscador) || document.querySelector(`#side ${CAMPO.split(', ').join(', #side ')}`);
-}
-function cajaMensaje() {
-  return primero(SEL.caja);
-}
-function tituloChat() {
-  const h = document.querySelector(SEL.cabecera);
-  return h ? h.innerText : '';
-}
-function escribir(el, texto) {
-  el.focus();
-  if (el.isContentEditable) {
-    vaciar(el);
-    if (texto) document.execCommand('insertText', false, texto);
-  } else {
-    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-    set.call(el, texto);
-    el.dispatchEvent(new Event('input', { bubbles: true }));
+  function capsule() {
+    let box = document.getElementById('admisiongo-whatsapp-flow-322');
+    if (box) return box;
+    box = document.createElement('aside');
+    box.id = 'admisiongo-whatsapp-flow-322';
+    box.innerHTML = `<div data-head><strong>AdmisionGo · WhatsApp ${EXT_VERSION}</strong><button type="button" data-toggle aria-label="Expandir cápsula">+</button></div><div data-current>Iniciando…</div><div data-actions></div><button type="button" data-copy-log>Copiar log de diagnóstico</button><ol data-log></ol>`;
+    Object.assign(box.style, { position: 'fixed', bottom: '18px', right: '18px', zIndex: '2147483647', width: '320px', maxHeight: '560px', overflow: 'auto', padding: '10px 12px', borderRadius: '12px', background: '#073b35', color: '#fff', font: '13px Segoe UI,Arial,sans-serif', boxShadow: '0 5px 24px #0008', userSelect: 'none' });
+    const head = box.querySelector('[data-head]');
+    Object.assign(head.style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'move' });
+    box.querySelector('strong').style.display = 'block';
+    const toggle = box.querySelector('[data-toggle]');
+    Object.assign(toggle.style, { border: '0', borderRadius: '6px', padding: '1px 7px', background: '#d9fdd3', color: '#073b35', cursor: 'pointer', font: '700 16px Arial', lineHeight: '18px' });
+    const current = box.querySelector('[data-current]');
+    current.style.cssText = 'margin-top:5px;font-weight:600';
+    const setCollapsed = (collapsed) => {
+      box.dataset.minimized = collapsed ? 'true' : 'false';
+      toggle.textContent = collapsed ? '+' : '−';
+      toggle.setAttribute('aria-label', collapsed ? 'Expandir cápsula' : 'Minimizar cápsula');
+      current.style.display = collapsed ? 'none' : 'block';
+      box.querySelector('[data-actions]').style.display = collapsed ? 'none' : 'flex';
+      box.querySelector('[data-copy-log]').style.display = collapsed ? 'none' : 'inline-block';
+      box.querySelector('[data-log]').style.display = collapsed ? 'none' : 'block';
+    };
+    toggle.onclick = (event) => { event.stopPropagation(); setCollapsed(box.dataset.minimized !== 'true'); };
+    head.onpointerdown = (event) => {
+      if (event.target === toggle) return;
+      const rect = box.getBoundingClientRect();
+      const dx = event.clientX - rect.left, dy = event.clientY - rect.top;
+      box.style.left = `${rect.left}px`; box.style.top = `${rect.top}px`; box.style.right = 'auto'; box.style.bottom = 'auto';
+      const move = (e) => { box.style.left = `${Math.max(4, Math.min(window.innerWidth - box.offsetWidth - 4, e.clientX - dx))}px`; box.style.top = `${Math.max(4, Math.min(window.innerHeight - box.offsetHeight - 4, e.clientY - dy))}px`; };
+      const stop = () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', stop); };
+      document.addEventListener('pointermove', move); document.addEventListener('pointerup', stop, { once: true });
+      event.preventDefault();
+    };
+    box.querySelector('[data-actions]').style.cssText = 'display:flex;flex-wrap:wrap;gap:5px;margin-top:9px';
+    const copy = box.querySelector('[data-copy-log]');
+    Object.assign(copy.style, { marginTop: '8px', border: '1px solid #b8e8d7', borderRadius: '7px', padding: '6px 8px', background: '#d9fdd3', color: '#073b35', cursor: 'pointer', font: '600 12px Arial' });
+    copy.onclick = async () => {
+      const current = box.querySelector('[data-current]')?.textContent || '';
+      const entries = Array.from(box.querySelectorAll('[data-log] li')).map((item) => item.textContent);
+      try {
+        await navigator.clipboard.writeText([`AdmisionGo WhatsApp ${chrome.runtime.getManifest().version}`, current, ...entries].filter(Boolean).join('\n'));
+        copy.textContent = 'Log copiado ✓';
+        setTimeout(() => { copy.textContent = 'Copiar log de diagnóstico'; }, 1800);
+      } catch { copy.textContent = 'No se pudo copiar el log'; }
+    };
+    box.querySelector('[data-log]').style.cssText = 'margin:8px 0 0;padding-left:20px;line-height:1.45';
+    document.documentElement.appendChild(box);
+    setCollapsed(true);
+    return box;
   }
-}
-function clic(el) {
-  for (const tipo of ['mousedown', 'mouseup', 'click']) el.dispatchEvent(new MouseEvent(tipo, { bubbles: true, cancelable: true, view: window }));
-}
-// El título trae marcas invisibles de dirección (U+202A/U+202C) y "(Tú)" en el chat propio.
-const limpio = (s) => String(s ?? '').replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').replace(/\((tú|tu|you)\)/gi, '').replace(/\s+/g, ' ').trim().toLowerCase();
-function esElChat(numero, nombre) {
-  const t = tituloChat();
-  if (!t) return false;
-  if (nombre && limpio(nombre) && limpio(t).includes(limpio(nombre))) return true;
-  return digitos(t).includes(numero.slice(-8));
-}
 
-// Barrera invisible: no captura pantallas ni lee mensajes. Solo permite
-// continuar cuando desapareció Nuevo chat y la cabecera coincide con el destino.
-function destinoSeguro(numero, nombre) {
-  if (cajaNuevoChat()) return false;
-  return esElChat(numero, nombre);
-}
-
-// Fila de resultados que corresponde al número: la que muestra el número, o la única que aparece
-// (contacto guardado, se ve con su nombre). Nunca se elige "a ciegas" entre varias.
-function filaDelNumero(contenedor, numero, excluir) {
-  const ult8 = numero.slice(-8);
-  const filas = [...contenedor.querySelectorAll(SEL.filas)]
-    .filter((f) => f !== excluir && !f.contains(excluir) && f.offsetParent !== null && !FIJAS.test(f.innerText ?? ''));
-  const exacta = filas.find((f) => digitos(f.innerText).includes(ult8) && f.innerText.length < 300);
-  if (exacta) return exacta;
-  // SEL.filas también toma los div[tabindex] que envuelven una fila: se agrupa por fila, se dejan
-  // solo las que tienen nombre y solo las "hojas" (las que no contienen a otra). Debe quedar una.
-  const grupos = [...new Set(filas.map((f) => f.closest(SEL.filaGrupo) ?? f))].filter((f) => f.querySelector('span[title]'));
-  const hojas = grupos.filter((f) => !grupos.some((g) => g !== f && f.contains(g)));
-  return hojas.length === 1 ? hojas[0] : null;
-}
-function cerrarPanel(caja) {
-  escribir(caja, '');
-  caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
-}
-function confirmarResultado(caja) {
-  caja.focus();
-  for (const tipo of ['keydown', 'keypress', 'keyup']) caja.dispatchEvent(new KeyboardEvent(tipo, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-}
-
-// Método de Claro Go (probado en producción): se presiona +, el buscador es el cuadro que APARECE
-// después del clic (se compara antes/después), se escribe el número y se abre el chat solo si hay
-// exactamente un resultado (así nunca se abre el de otra persona).
-const visibleCG = (el) => !!el && el.getClientRects().length > 0;
-async function porMetodoClaro(numero) {
-  if (!document.querySelector('#side, #pane-side')) return false;
-  const nuevo = document.querySelector('[data-icon="new-chat-outline"], [data-icon="new-chat"], [aria-label="Nuevo chat"], [title="Nuevo chat"], [aria-label="New chat"], [title="New chat"]');
-  if (!nuevo) return false;
-  const CAMPOS = '[contenteditable="true"], input[type="text"], input[role="textbox"], input:not([type])';
-  const antes = new Set([...document.querySelectorAll(CAMPOS)].filter(visibleCG));
-  (nuevo.closest('button, [role="button"]') || nuevo).click();
-  const buscador = await esperar(() => [...document.querySelectorAll(CAMPOS)].find((e) => visibleCG(e) && !antes.has(e) && !e.closest('footer') && !e.closest('#main')) || null, 3000, 100);
-  if (!buscador) return false;
-  cerrarAvisos();
-  buscador.focus();
-  if (buscador.isContentEditable) document.execCommand('insertText', false, numero);
-  else { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(buscador, numero); buscador.dispatchEvent(new Event('input', { bubbles: true })); }
-  const panel = buscador.closest('[tabindex="-1"]') || buscador.parentElement?.parentElement?.parentElement?.parentElement || document.body;
-  await pausa(900);
-  const resultados = await esperar(() => { const r = [...panel.querySelectorAll('[role="listitem"], [role="row"], [role="button"][tabindex]')].filter((e) => visibleCG(e) && /\d|[a-z]/i.test(e.textContent) && !e.contains(buscador)); return r.length ? r : null; }, 2500, 100);
-  const reales = (resultados ?? []).filter((e) => !FIJAS.test(e.textContent));
-  if (reales.length !== 1) { cerrarPanel(buscador); return false; }
-  const nombre = reales[0].querySelector('span[title]')?.getAttribute('title') ?? '';
-  (reales[0].querySelector('[role="gridcell"], span[title]') || reales[0]).click();
-  return Boolean(await esperar(() => destinoSeguro(numero, nombre), 5000));
-}
-
-// Botón Buscar del panel de chats ("Buscar un chat o iniciar uno nuevo").
-async function porBuscador(numero) {
-  // El panel Nuevo chat tapa el buscador: se cierra antes (Escape o botón Atrás).
-  const abierta = cajaNuevoChat();
-  if (abierta) {
-    cerrarPanel(abierta);
-    await pausa(300);
-    if (cajaNuevoChat()) {
-      const atras = [...document.querySelectorAll('button, [role="button"]')].find((b) => !b.closest('#main') && /atr[aá]s|back|volver/i.test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`));
-      if (atras) clic(atras);
-      await esperar(() => !cajaNuevoChat(), 2000);
-    }
-  }
-  cerrarAvisos();
-  const caja = await esperar(cajaBusqueda, 4000);
-  if (!caja) return false;
-  escribir(caja, numero.slice(-9));
-  await pausa(700);
-  const fila = await esperar(() => filaDelNumero(document.querySelector(SEL.lista) ?? document.querySelector('#side'), numero, caja), 3500);
-  if (!fila) { cerrarPanel(caja); return false; }
-  const nombre = fila.querySelector('span[title]')?.getAttribute('title') ?? '';
-  clic(fila.querySelector('[tabindex]') ?? fila);
-  const ok = await esperar(() => esElChat(numero, nombre), 4000);
-  escribir(caja, '');
-  return Boolean(ok);
-}
-
-// Botón + (Nuevo chat) de WhatsApp Web: se pega el número en su buscador y se abre el chat,
-// sirva o no el número como contacto guardado. Así lo hace el ejecutivo a mano.
-function botonNuevoChat() {
-  const icono = document.querySelector(SEL.nuevoChatIcono);
-  if (icono) return icono.closest('button, [role="button"]') ?? icono;
-  return [...document.querySelectorAll('button, [role="button"]')]
-    .find((b) => new RegExp(SEL.nuevoChatTexto, 'i').test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`)) ?? null;
-}
-// Avisos nuevos de WhatsApp (tooltips o diálogos con X fuera del chat) que tapan o confunden el panel.
-function cerrarAvisos() {
-  // Nunca envía nada: solo tooltips (no diálogos), nunca botones de enviar, y nada si hay una
-  // vista previa de imagen/documento con su caja de comentario abierta.
-  if (cajaComentario()) return;
-  for (const aviso of document.querySelectorAll('[role="tooltip"]')) {
-    if (aviso.closest('#main')) continue;
-    const x = [...aviso.querySelectorAll('button, [role="button"]')].find((b) => {
-      const txt = `${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''} ${b.innerText ?? ''}`;
-      if (b.querySelector('[data-icon*="send"]') || /enviar|send/i.test(txt)) return false;
-      return /cerrar|close|descartar|dismiss|entendido|ok/i.test(txt) || (!b.innerText?.trim() && b.querySelector('svg, span[data-icon]'));
+  function fallbackButtons(p) {
+    const actions = capsule().querySelector('[data-actions]');
+    actions.replaceChildren();
+    const button = (title, action) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = title;
+      Object.assign(b.style, { border: '1px solid #b8e8d7', borderRadius: '7px', padding: '6px 8px', background: '#fff', color: '#073b35', cursor: 'pointer', font: '600 12px Arial' });
+      b.onclick = async () => { b.disabled = true; try { await action(); b.textContent = 'Copiado ✓'; } catch (e) { b.textContent = 'No se pudo copiar'; show('error', e.message || 'portapapeles', '#8b1e2d'); } finally { b.disabled = false; } };
+      actions.appendChild(b);
+    };
+    button('Copiar número', () => navigator.clipboard.writeText(String(p.telefono || '')));
+    button('Copiar texto', () => navigator.clipboard.writeText(String(p.texto || '')));
+    if (p.imagen?.datos) button('Copiar ficha / logo', async () => {
+      const bytes = Uint8Array.from(atob(p.imagen.datos), (c) => c.charCodeAt(0));
+      const blob = new Blob([bytes], { type: p.imagen.tipo || 'image/png' });
+      if (!navigator.clipboard?.write || !window.ClipboardItem) throw new Error('El navegador bloqueó copiar la imagen');
+      await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
     });
-    if (x) clic(x);
   }
-}
-// Caja de búsqueda del panel Nuevo chat (la que no es el buscador del panel de chats ni la del chat).
-function cajaNuevoChat() {
-  const principales = new Set(SEL.buscadorPrincipal.flatMap((q) => [...document.querySelectorAll(q)]));
-  return [...document.querySelectorAll(CAMPO)].find((el) => {
-    if (!el || !el.offsetParent || el.closest('#main') || el.closest('footer')) return false;
-    if (principales.has(el)) return false;
-    // WhatsApp puede cambiar el selector remoto; nunca aceptar por accidente
-    // el buscador principal por su texto/aria-label.
-    const etiqueta = `${el.getAttribute('aria-label') ?? ''} ${el.getAttribute('placeholder') ?? ''}`.toLowerCase();
-    if (/buscar un chat|iniciar uno nuevo|search or start|search chat/.test(etiqueta)) return false;
-    // El buscador de Nueva conversación vive en el panel que acaba de abrirse,
-    // no en la lista lateral de chats.
-    if (el.closest('#pane-side, [data-testid="chat-list"]')) return false;
-    // En algunas versiones el panel de Nueva conversación reutiliza #side y
-    // no cambia aria-label/placeholder. El encabezado visible del panel sí lo
-    // identifica; nunca confundirlo con el buscador normal de chats.
-    const lateral = el.closest('#side');
-    if (lateral && /nuevo chat|new chat/i.test((lateral.innerText ?? '').slice(0, 120))) return true;
-    return true;
-  }) ?? null;
-}
-// Panel de resultados: el ancestro más cercano de la caja que contiene filas de la lista.
-function panelDe(caja) {
-  let panel = caja.parentElement;
-  while (panel && panel !== document.body && !panel.querySelector('[role="row"], [role="listitem"]')) panel = panel.parentElement;
-  return panel && panel !== document.body ? panel : null;
-}
-async function porNuevoChat(numero) {
-  cerrarAvisos();
-  // Si el panel quedó abierto de un intento anterior, se reutiliza su caja.
-  let caja = cajaNuevoChat();
-  if (!caja) {
-    const boton = await esperar(botonNuevoChat, 3000);
-    if (!boton) return false;
-    clic(boton);
-    caja = await esperar(cajaNuevoChat, 4000);
-    if (!caja) return false;
+
+  function show(stage, detail = '', color = '#073b35') {
+    const box = capsule();
+    box.style.background = color;
+    box.querySelector('[data-current]').textContent = detail ? `${stage}: ${detail}` : stage;
+    const item = document.createElement('li');
+    item.textContent = detail ? `${stage}: ${detail}` : stage;
+    box.querySelector('[data-log]').prepend(item);
   }
-  // Guard clause: si WhatsApp devolvió el buscador principal, no escribir el
-  // teléfono allí. Se cierra el intento y el flujo podrá usar el respaldo.
-  if (caja === cajaBusqueda() || caja.closest('#pane-side, [data-testid="chat-list"]')) {
-    cerrarPanel(caja);
+
+  const report = (id, stage, detail = '', error = false) => {
+    show(stage, detail, error ? '#8b1e2d' : '#073b35');
+    chrome.runtime.sendMessage({ tipo: 'st-stage-from-wa', id, stage, detail }).catch(() => {});
+  };
+  const write = async (element, value) => {
+    if (!element) return false;
+    const text = String(value ?? '');
+    element.focus();
+    if (element.isContentEditable) {
+      // WhatsApp may retain a draft when focus moved from the previous chat.
+      // Select this editor explicitly instead of relying on document-wide selectAll.
+      const selection = document.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      document.execCommand('delete', false, null);
+      if (!text) {
+        if (valueOf(element).trim()) element.replaceChildren();
+        element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContentBackward', data: null }));
+        element.dispatchEvent(new Event('change', { bubbles: true }));
+        return Boolean(await wait(() => !valueOf(element).trim(), 1200, 100));
+      }
+      const inserted = document.execCommand('insertText', false, text);
+      element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }));
+      return Boolean(inserted && await wait(() => valueOf(element).includes(text), 1200, 100));
+    }
+    const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    if (!descriptor?.set) return false;
+    descriptor.set.call(element, text);
+    element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }));
+    element.dispatchEvent(new Event('change', { bubbles: true }));
+    return valueOf(element).includes(text) || !text;
+  };
+  const click = (element) => { if (!element || !visible(element)) return false; element.focus(); element.click(); return true; };
+  const isLoggedIn = () => Boolean(document.querySelector('#pane-side'));
+  const newChatDrawer = () => document.querySelector('[data-testid="new-chat-drawer"]');
+  const newChatPanel = () => newChatDrawer()?.querySelector('[data-testid="new_chat_contact_picker_contents"]') || newChatDrawer();
+  const dialogSearchBox = () => {
+    const panel = newChatPanel();
+    if (!panel) return null;
+    return panel.querySelector('[data-testid="chat-list-search-container"] input[data-tab="3"], input[placeholder*="Buscar nombre" i], [role="textbox"], [contenteditable="true"]');
+  };
+  // Deliberadamente no se usa el buscador general de #side: el número solo puede escribirse
+  // dentro del diálogo que aparece después de pulsar el botón Nuevo chat (+).
+  const newChatButton = () => Array.from(document.querySelectorAll('#side header button,#side header [role="button"],button,[role="button"],[data-testid],[data-icon]')).find((e) => visible(e) && (
+    /nuevo chat|new chat|iniciar chat|start chat/i.test(label(e)) || /new-chat|new_chat/i.test(e.getAttribute('data-icon') || '')
+  ));
+  const resultRow = (number) => {
+    const wanted = number.slice(-8);
+    const panel = newChatPanel();
+    if (!panel) return null;
+    return Array.from(panel.querySelectorAll('[data-testid="cell-frame-container"][role="button"]'))
+      .find((e) => visible(e) && digits(e.innerText).includes(wanted));
+  };
+  const resultTarget = (row, number) => {
+    return row?.matches?.('[data-testid="cell-frame-container"][role="button"]') ? row : null;
+  };
+  const clickResult = async (row, number, id) => {
+    const target = resultTarget(row, number);
+    if (!target || !visible(target)) return false;
+    report(id, '5/8', 'pulsando el resultado exacto de Nuevo chat');
+    target.focus?.();
+    const event = { bubbles: true, cancelable: true, view: window };
+    if (window.PointerEvent) target.dispatchEvent(new PointerEvent('pointerdown', event));
+    target.dispatchEvent(new MouseEvent('mousedown', event));
+    if (window.PointerEvent) target.dispatchEvent(new PointerEvent('pointerup', event));
+    target.dispatchEvent(new MouseEvent('mouseup', event));
+    target.click();
+    return Boolean(await wait(() => messageBox() || !newChatDrawer(), 5000, 150));
+  };
+  const header = () => document.querySelector('#main header')?.innerText || '';
+
+  async function waitForSession(id) {
+    report(id, '1/8', 'comprobando sesión de WhatsApp');
+    if (await wait(isLoggedIn, 30000, 500)) { report(id, '2/8', 'sesión confirmada'); return true; }
+    report(id, 'error', 'WhatsApp Web no muestra la lista de chats', true);
     return false;
   }
-  await pausa(200);
-  cerrarAvisos();
-  escribir(caja, numero.startsWith('56') ? `+${numero}` : numero);
-  await pausa(900);
-  // Ruta primaria: WhatsApp selecciona el resultado visible del panel con Enter.
-  // No depende de clases internas ni puede hacer clic en una conversación lateral.
-  confirmarResultado(caja);
-  const porTeclado = await esperar(() => destinoSeguro(numero), 4500);
-  if (porTeclado) {
-    const abierta = cajaNuevoChat();
-    if (abierta) {
-      cerrarPanel(abierta);
-      await pausa(300);
-      if (cajaNuevoChat()) {
-        const atras = [...document.querySelectorAll('button, [role="button"]')].find((b) => !b.closest('#main') && /atr[aá]s|back|volver/i.test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`));
-        if (atras) clic(atras);
-        await esperar(() => !cajaNuevoChat(), 2000);
-      }
-    }
-    return !cajaNuevoChat() && destinoSeguro(numero);
-  }
-  const fila = await esperar(() => {
-    const panel = panelDe(caja);
-    const directa = panel ? filaDelNumero(panel, numero, caja) : null;
-    if (directa) return directa;
-    // Algunas versiones no usan role=listitem/row. Subimos solo por los
-    // ancestros de la caja de Nuevo chat; jamás se busca en todo el documento,
-    // porque allí están las conversaciones existentes y podría abrirse otra.
-    let ancestro = caja.parentElement;
-    for (let i = 0; ancestro && i < 10; i++, ancestro = ancestro.parentElement) {
-      const candidatas = [...ancestro.querySelectorAll('span[title], [role="listitem"], [role="row"]')]
-        .filter((e) => e !== caja && !e.contains(caja) && e.offsetParent !== null && !e.closest('#main, #pane-side') && !FIJAS.test(e.innerText ?? ''));
-      const unicas = [...new Set(candidatas.map((e) => e.closest('[role="listitem"], [role="row"]') ?? e))];
-      if (unicas.length === 1) return unicas[0];
-    }
-    return null;
-  }, 5000);
-  if (!fila) { cerrarPanel(caja); return false; }
-  const nombre = fila.querySelector('span[title]')?.getAttribute('title') ?? '';
-  const objetivo = fila.querySelector('[role="gridcell"], span[title], [tabindex]') ?? fila;
-  objetivo.click();
-  const ok = Boolean(await esperar(() => destinoSeguro(numero, nombre), 5000));
-  if (ok) {
-    const abierta = cajaNuevoChat();
-    if (abierta) {
-      cerrarPanel(abierta);
-      await pausa(300);
-      if (cajaNuevoChat()) {
-        const atras = [...document.querySelectorAll('button, [role="button"]')].find((b) => !b.closest('#main') && /atr[aá]s|back|volver/i.test(`${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`));
-        if (atras) clic(atras);
-        await esperar(() => !cajaNuevoChat(), 2000);
-      }
-    }
-  }
-  return ok && !cajaNuevoChat();
-}
 
-// Deja el mensaje escrito en la caja del chat apenas se abre. Prueba pegar (conserva saltos de línea)
-// y, si WhatsApp no lo tomó, lo escribe; reintenta hasta confirmar que el texto quedó en la caja.
-const compacto = (t) => String(t ?? '').replace(/\s+/g, '');
-function quedoEscrito(caja, texto) {
-  const inicio = compacto(texto).slice(0, 25);
-  return compacto(caja.innerText).includes(inicio);
-}
-// La caja de WhatsApp es un editor Lexical: execCommand('delete') no la vacía. Se selecciona su
-// contenido y se envía beforeinput deleteContentBackward; execCommand queda como respaldo.
-function vaciar(caja) {
-  caja.focus();
-  const r = document.createRange();
-  r.selectNodeContents(caja);
-  const sel = window.getSelection();
-  sel.removeAllRanges();
-  sel.addRange(r);
-  caja.dispatchEvent(new InputEvent('beforeinput', { inputType: 'deleteContentBackward', bubbles: true, cancelable: true }));
-  if (caja.innerText.trim()) document.execCommand('delete', false, null);
-}
-function notificarEntrada(caja, tipo = 'insertText') {
-  caja.dispatchEvent(new InputEvent('input', { inputType: tipo, data: null, bubbles: true, cancelable: false }));
-}
-async function pegar(texto) {
-  for (let intento = 0; intento < 12; intento++) {
-    const caja = cajaMensaje();
-    if (caja) {
-      if (quedoEscrito(caja, texto)) return true;
-      if (caja.innerText.trim()) vaciar(caja);
-      caja.focus();
-      if (intento % 2 === 0) {
-        const dt = new DataTransfer();
-        dt.setData('text/plain', texto);
-        caja.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
-      } else {
-        texto.split('\n').forEach((linea, i) => {
-          if (i > 0) document.execCommand('insertLineBreak', false, null);
-          if (linea) document.execCommand('insertText', false, linea);
-        });
-      }
-      notificarEntrada(caja);
-      await pausa(120);
-      if (quedoEscrito(caja, texto)) return true;
-    }
-    await pausa(150);
+  async function selectFromNewChat(id, number) {
+    report(id, '3/8', 'no se usará el buscador general; buscando el botón Nuevo chat (+)');
+    const button = await wait(newChatButton, 10000);
+    if (!button) { report(id, '3/8', 'no encontré el botón Nuevo chat (+)', true); return false; }
+    if (!click(button)) { report(id, '3/8', 'no pude pulsar Nuevo chat', true); return false; }
+    report(id, '3/8', 'Nuevo chat abierto');
+    const box = await wait(dialogSearchBox, 5000);
+    if (!box) { report(id, '4/8', 'no apareció el buscador de Nuevo chat', true); return false; }
+    report(id, '4/8', 'buscador de Nuevo chat confirmado');
+    if (!await write(box, number)) { report(id, '4/8', 'el número no quedó escrito en Nuevo chat', true); return false; }
+    report(id, '4/8', `número escrito en Nuevo chat: ${number}`);
+    const result = await wait(() => resultRow(number), 10000);
+    if (!result) { report(id, '5/8', 'WhatsApp no mostró un contacto para ese número', true); return false; }
+    report(id, '5/8', 'contacto encontrado en Nuevo chat; pulsando el número');
+    if (!await clickResult(result, number, id)) { report(id, '5/8', 'pulsé todos los elementos del resultado, pero WhatsApp no abrió el chat', true); return false; }
+    report(id, '5/8', 'resultado pulsado; esperando que abra el chat');
+    if (!await wait(() => messageBox(), 10000)) { report(id, '6/8', 'el chat no terminó de abrir', true); return false; }
+    report(id, '6/8', 'chat abierto');
+    return true;
   }
-  return false;
-}
 
-// ---------- imagen de la carrera ----------
-// Pega la imagen en el chat: WhatsApp abre su vista previa con la caja "Añade un comentario".
-// El texto va como comentario de la imagen (un solo Enter envía ambos). Si el texto es más largo
-// de lo que WhatsApp acepta como comentario, se envía la imagen sola y el texto queda escrito
-// en el chat apenas la imagen sale.
-const LIMITE_COMENTARIO = 1000;
-let previas = new Set();
-function cajaComentario() {
-  return [...document.querySelectorAll('[contenteditable="true"][role="textbox"], div[contenteditable="true"]')]
-    .find((el) => {
-      if (el.closest('#side') || el.offsetParent === null) return false;
-      const etiqueta = `${el.getAttribute('aria-label') ?? ''} ${el.getAttribute('data-placeholder') ?? ''} ${el.getAttribute('title') ?? ''}`;
-      // En la vista previa de imagen WhatsApp suele reutilizar el footer y
-      // cambia solo la etiqueta a "Añade un comentario".
-      if (/comentario|comment|aÃ±ade un comentario|add a comment/i.test(etiqueta)) return true;
-      return !previas.has(el) && !el.closest('#main footer');
-    }) ?? null;
-}
-function archivoDe({ datos, tipo, nombre }) {
-  const bin = atob(datos);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new File([bytes], nombre || 'carrera.jpg', { type: tipo || 'image/jpeg' });
-}
-async function pegarImagen(imagen) {
-  const archivo = archivoDe(imagen);
-  const formas = [
-    (el) => { const dt = new DataTransfer(); dt.items.add(archivo); el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); },
-    (el) => {
-      const dt = new DataTransfer(); dt.items.add(archivo);
-      const zona = document.querySelector('#main') ?? el;
-      for (const t of ['dragenter', 'dragover', 'drop']) zona.dispatchEvent(new DragEvent(t, { dataTransfer: dt, bubbles: true, cancelable: true }));
-    },
-  ];
-  previas = new Set(document.querySelectorAll('[contenteditable="true"]'));
-  for (const forma of formas) {
-    const caja = cajaMensaje();
-    if (!caja) return null;
-    // WhatsApp pasa el borrador de la caja al comentario de la imagen: se vacía antes.
-    if (caja.innerText.trim()) vaciar(caja);
-    caja.focus();
-    forma(caja);
-    const comentario = await esperar(cajaComentario, 2200, 80);
-    if (comentario) return comentario;
+  async function openChat(id, number) {
+    return selectFromNewChat(id, number);
   }
-  return null;
-}
-async function escribirEn(caja, texto) {
-  for (let intento = 0; intento < 8; intento++) {
-    if (quedoEscrito(caja, texto)) return true;
-    if (caja.innerText.trim()) vaciar(caja);
-    caja.focus();
-    if (intento % 2 === 0) {
-      const dt = new DataTransfer();
-      dt.setData('text/plain', texto);
-      caja.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+
+  async function clearDraft(id) {
+    const box = messageBox();
+    if (!box) throw new Error('No encontré la caja de mensaje');
+    if (valueOf(box).trim() && !await write(box, '')) throw new Error('No pude limpiar el borrador anterior');
+    report(id, '7/8', 'caja de mensaje limpia');
+  }
+
+  async function attachFile(id, file, labelText) {
+    if (!file?.datos) return false;
+    report(id, '7/8', `buscando Adjuntar para ${labelText}`);
+    const clip = await wait(() => Array.from(document.querySelectorAll('#main button,[role="button"],[data-testid],[data-icon]')).find((e) => visible(e) && /(adjuntar|attach|clip)/i.test(label(e))), 8000);
+    if (!clip) throw new Error(`No encontré el botón Adjuntar para ${labelText}`);
+    click(clip); report(id, '7/8', 'menú Adjuntar abierto');
+    const option = await wait(() => Array.from(document.querySelectorAll('[role="menuitem"],button,[role="button"]')).find((e) => visible(e) && /(fotos y videos|photos and videos|documento|document)/i.test(label(e))), 5000);
+    if (option) click(option);
+    const input = await wait(() => Array.from(document.querySelectorAll('input[type="file"]')).find((e) => !e.disabled), 8000);
+    if (!input) throw new Error(`WhatsApp no mostró el selector para ${labelText}`);
+    const bytes = Uint8Array.from(atob(file.datos), (c) => c.charCodeAt(0));
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([bytes], file.nombre || labelText, { type: file.tipo || 'application/octet-stream' }));
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'files').set.call(input, transfer.files);
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    report(id, '7/8', `${labelText} cargada en WhatsApp`);
+    return true;
+  }
+
+  async function pasteImage(id, file) {
+    if (!file?.datos) return false;
+    const type = file.tipo || 'image/png';
+    const bytes = Uint8Array.from(atob(file.datos), (c) => c.charCodeAt(0));
+    const blob = new Blob([bytes], { type });
+    const imageFile = new File([blob], file.nombre || 'ficha.png', { type });
+    if (!navigator.clipboard?.write || !window.ClipboardItem) throw new Error('El navegador no permite copiar la ficha al portapapeles');
+    report(id, '8/8', 'copiando ficha de AdmisionGo al portapapeles');
+    await navigator.clipboard.write([new ClipboardItem({ [type]: blob })]);
+    const box = await wait(messageBox, 10000);
+    if (!box) throw new Error('No encontré la caja del chat para pegar la ficha');
+    const transfer = new DataTransfer();
+    transfer.items.add(imageFile);
+    report(id, '8/8', 'pegando ficha en el mismo chat');
+    box.focus();
+    box.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: transfer }));
+    return true;
+  }
+
+  const preview = () => document.querySelector('[role="dialog"] img,[role="dialog"] video,[data-testid*="preview"],[data-testid*="media"]');
+  const captionBox = () => Array.from(document.querySelectorAll('textarea,[contenteditable="true"]')).find((e) => visible(e) && !e.closest('#main footer') && !/buscar|search/i.test(label(e)));
+  async function workflow(p) {
+    fallbackButtons(p);
+    const number = digits(p.telefono);
+    if (number.length < 8) throw new Error('El número no es válido');
+    if (!await waitForSession(p.id)) throw new Error('WhatsApp Web no está listo');
+    if (!await openChat(p.id, number)) throw new Error('No pude abrir el chat del número');
+    await clearDraft(p.id);
+    if (p.imagen?.datos) {
+      // La imagen abre la vista previa con su propio campo de caption. Escribimos
+      // ahí y nunca en el footer antes de pegar la imagen: así WhatsApp recibe
+      // una sola composición y no duplica el texto como segundo mensaje.
+      await pasteImage(p.id, p.imagen);
+      if (!await wait(preview, 15000)) throw new Error('No pude confirmar la vista previa de la ficha');
+      const caption = await wait(captionBox, 8000);
+      if (!caption) throw new Error('WhatsApp no mostró el campo de texto de la ficha');
+      if (!await write(caption, p.texto || '')) throw new Error('No pude escribir el texto en la ficha');
+      report(p.id, '8/8', 'texto y ficha preparados en un solo mensaje; presiona Enviar');
+      if (!await wait(() => !preview(), 300000, 400)) throw new Error('La ficha sigue sin enviarse manualmente');
+      report(p.id, '8/8', 'mensaje con texto y ficha enviado manualmente');
     } else {
-      texto.split('\n').forEach((linea, i) => {
-        if (i > 0) document.execCommand('insertLineBreak', false, null);
-        if (linea) document.execCommand('insertText', false, linea);
-      });
-    }
-    notificarEntrada(caja);
-    await pausa(120);
-  }
-  return quedoEscrito(caja, texto);
-}
-
-// Malla (PDF): se prepara en el chat después de que el ejecutivo envía lo anterior (WhatsApp muestra
-// un archivo a la vez). Queda con su vista previa: el ejecutivo presiona Enter para enviarla.
-let tituloActual = '';
-function prepararDocumento(documento) {
-  if (!documento?.datos) return;
-  const titulo = tituloActual;
-  esperar(() => !cajaComentario() && cajaMensaje() && !cajaMensaje().innerText.trim() && cajaMensaje(), 300000, 400)
-    .then(async (caja) => {
-      // Solo en el mismo chat: si el ejecutivo se cambió de conversación, la malla no se pega.
-      if (!caja || tituloChat() !== titulo) return;
-      // La vista previa puede desaparecer antes de que WhatsApp termine de
-      // registrar la ficha y el comentario. Esperar evita preparar la malla
-      // encima del primer envío.
-      await pausa(2500);
-      if (tituloChat() !== titulo || cajaComentario() || !cajaMensaje() || cajaMensaje().innerText.trim()) return;
-      await pegarImagen(documento);
-    });
-}
-
-async function abrirChat({ telefono, texto, imagen, documento, yaAbierto }) {
-  const numero = digitos(telefono);
-  if (numero.length < 8) return { ok: false, motivo: 'Número no válido' };
-  // Nunca se abre una segunda pestaña de WhatsApp: eso hace que diga "abierto en otra ventana".
-  if (new RegExp(SEL.otraVentana, 'i').test(document.body.innerText.slice(0, 2000))) {
-    return { ok: false, motivo: 'WhatsApp está abierto en otra ventana. En esta pestaña presiona "Usar aquí" y vuelve a enviar' };
-  }
-  if (!(await esperar(() => document.querySelector(SEL.lista), SEL.esperaCarga))) return { ok: false, motivo: 'WhatsApp Web aún no carga en su pestaña' };
-  if (yaAbierto) {
-    // La pestaña se abrió con el enlace de WhatsApp (web.whatsapp.com/send): la extensión ya confirmó el chat.
-    if (!(await esperar(cajaMensaje, 15000, 250))) {
-      return { ok: false, motivo: 'Ese número no aparece en WhatsApp (revisa que esté bien escrito)' };
-    }
-    await pausa(800);
-  } else if (!esElChat(numero) && !(await porNuevoChat(numero)) && !(await porMetodoClaro(numero))) {
-    // Como en Claro Go: si la búsqueda no calza, la misma pestaña abre el chat con el enlace de WhatsApp.
-    return { ok: false, porEnlace: true };
-  }
-  await esperar(cajaMensaje, 4000, 50);
-  tituloActual = tituloChat();
-  if (imagen?.datos) {
-    const comentario = await pegarImagen(imagen);
-    if (comentario) {
-      if (texto.length <= LIMITE_COMENTARIO && await escribirEn(comentario, texto)) {
-        prepararDocumento(documento);
-        return { ok: true, motivo: documento?.datos ? 'Imagen y mensaje listos: revísalos y presiona Enter. Luego aparece la malla (PDF): presiona Enter otra vez.' : 'Imagen y mensaje listos en el chat. Revísalos y presiona Enter para enviarlos.' };
+      const box = await wait(messageBox, 10000);
+      if (!box) throw new Error('No pude encontrar la caja del chat abierto');
+      try { await navigator.clipboard?.writeText?.(p.texto || ''); } catch {}
+      if (!await write(box, p.texto || '')) throw new Error('No pude pegar el texto en la caja de WhatsApp');
+      report(p.id, '8/8', 'texto preparado; revisa y presiona Enviar');
+      if (!await wait(() => { const current = messageBox(); return current && !valueOf(current).trim(); }, 300000, 500)) {
+        throw new Error('El texto sigue sin enviarse manualmente');
       }
-      // Texto largo: cuando el ejecutivo envía la imagen, el mensaje queda escrito en el chat.
-      esperar(() => !cajaComentario() && cajaMensaje(), 180000, 300).then(async (caja) => { if (caja && await pegar(texto)) prepararDocumento(documento); });
-      return { ok: true, motivo: 'Imagen lista en el chat: presiona Enter y el mensaje quedará escrito a continuación.' };
     }
+    if (p.documento?.datos) report(p.id, 'texto enviado; puedes preparar la malla');
+    return { ok: true, motivo: 'Flujo preparado y confirmado; revisa y envía manualmente.' };
   }
-  const sinImagen = imagen?.datos ? ' (no se pudo adjuntar la imagen de la carrera)' : '';
-  const escrito = await pegar(texto);
-  if (escrito) prepararDocumento(documento);
-  return escrito
-    ? { ok: true, motivo: `Mensaje escrito en el chat${sinImagen}. Revísalo y presiona Enter${documento?.datos ? '; luego aparece la malla (PDF) para enviarla' : ' para enviarlo'}.` }
-    : { ok: false, motivo: 'Se abrió el chat, pero WhatsApp no dejó escribir: pega con Ctrl+V' };
-}
 
-chrome.runtime.onMessage.addListener((m, _s, responder) => {
-  if (m?.tipo === 'st-ping') { responder({ listo: true }); return false; }
-  if (m?.tipo !== 'st-abrir-chat') return false;
-  aplicarConfig(m.config);
-  abrirChat(m).then(responder).catch((e) => responder({ ok: false, motivo: String(e?.message ?? e) }));
-  return true;
-});
-
-// Compatibilidad reforzada para las variantes actuales de WhatsApp Web.
-// Estas redefiniciones quedan al final para que el flujo use siempre la ruta
-// corregida sin alterar la pestaña ni depender de clases internas.
-SEL.nuevoChatIcono += ', [data-icon="new-chat-filled"]';
-SEL.nuevoChatTexto += '|iniciar conversación|start new chat';
-
-function cajaComentario() {
-  const editores = [...document.querySelectorAll('[contenteditable="true"][role="textbox"], div[contenteditable="true"]')]
-    .filter((el) => el.offsetParent !== null && !el.closest('#side') && !el.closest('#main header') && !el.closest('#main footer'));
-  const porEtiqueta = editores.find((el) => {
-    const etiqueta = `${el.getAttribute('aria-label') ?? ''} ${el.getAttribute('data-placeholder') ?? ''} ${el.getAttribute('title') ?? ''}`;
-    return /comentario|comment|add a comment/i.test(etiqueta);
+  chrome.runtime.onMessage.addListener((m, _sender, respond) => {
+    if (m?.tipo === 'st-ping') { respond({ listo: true }); return false; }
+    if (m?.tipo === 'st-abrir-chat') { workflow(m).then(respond).catch((e) => { fallbackButtons(m); report(m.id, 'error', e.message, true); respond({ ok: false, motivo: e.message }); }); return true; }
+    if (m?.tipo === 'st-preparar-malla') {
+      if (!m.documento?.datos) { report(m.id, 'error', 'No se seleccionó una malla PDF', true); return false; }
+      attachFile(m.id, m.documento, 'la malla PDF').then(() => report(m.id, 'malla preparada', 'revisa y presiona Enviar')).catch((e) => report(m.id, 'error', `malla: ${e.message}`, true));
+    }
+    return false;
   });
-  if (porEtiqueta) return porEtiqueta;
-  return editores.find((el) => !previas.has(el) && el.closest('[role="dialog"], [data-testid*="media"], [data-testid*="preview"]')) ?? null;
-}
-
-async function pegarImagen(imagen) {
-  const archivo = archivoDe(imagen);
-  previas = new Set(document.querySelectorAll('[contenteditable="true"]'));
-  const adjuntar = [...document.querySelectorAll('button, [role="button"]')].find((b) => {
-    const texto = `${b.getAttribute('aria-label') ?? ''} ${b.getAttribute('title') ?? ''}`;
-    return !b.closest('#side') && /adjuntar|attach|clip/i.test(texto);
-  });
-  if (adjuntar) clic(adjuntar);
-  const entrada = await esperar(() => [...document.querySelectorAll('input[type="file"]')]
-    .find((e) => e.offsetParent !== null || e.accept?.includes('image') || e.accept?.includes('*')), 1200, 80);
-  if (entrada) {
-    const dt = new DataTransfer();
-    dt.items.add(archivo);
-    try { Object.defineProperty(entrada, 'files', { configurable: true, value: dt.files }); } catch (_) {}
-    entrada.dispatchEvent(new Event('input', { bubbles: true }));
-    entrada.dispatchEvent(new Event('change', { bubbles: true }));
-    const comentario = await esperar(cajaComentario, 5000, 100);
-    if (comentario) return comentario;
-  }
-  const formas = [
-    (el) => { const dt = new DataTransfer(); dt.items.add(archivo); el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); },
-    (el) => { const dt = new DataTransfer(); dt.items.add(archivo); const zona = document.querySelector('#main') ?? el; for (const t of ['dragenter', 'dragover', 'drop']) zona.dispatchEvent(new DragEvent(t, { dataTransfer: dt, bubbles: true, cancelable: true })); },
-  ];
-  for (const forma of formas) {
-    const caja = cajaMensaje();
-    if (!caja) return null;
-    if (caja.innerText.trim()) vaciar(caja);
-    caja.focus();
-    forma(caja);
-    const comentario = await esperar(cajaComentario, 3000, 100);
-    if (comentario) return comentario;
-  }
-  return null;
-}
+  show('Conectada', `${EXT_VERSION} · extensión activa; esperando una solicitud de AdmisionGo`);
+})();
