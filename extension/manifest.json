@@ -1,31 +1,9 @@
 {
   "manifest_version": 3,
   "name": "AdmisionGo WhatsApp",
-  "version": "3.0.32",
+  "version": "3.0.33",
   "description": "Mapea leads de CRM STOL y prepara de forma controlada mensajes, fichas y mallas de AdmisionGo.",
-  "action": { "default_popup": "popup.html", "default_title": "AdmisionGo WhatsApp 3.0.32" },
-  "background": { "service_worker": "fondo.js", "type": "module" },
-  "permissions": ["tabs", "scripting", "storage", "clipboardWrite"],
-  "host_permissions": [
-    "https://web.whatsapp.com/*",
-    "https://www.crmstol.com/*",
-    "https://santotomasgo.github.io/*",
-    "http://localhost/*",
-    "http://127.0.0.1/*"
-  ],
-  "content_scripts": [
-    { "matches": ["https://santotomasgo.github.io/AdmisionGo/*", "http://localhost/*", "http://127.0.0.1/*"], "js": ["platform.js"], "run_at": "document_start" },
-    { "matches": ["https://www.crmstol.com/*"], "js": ["crm.js"], "run_at": "document_idle" },
-    { "matches": ["https://web.whatsapp.com/*"], "js": ["whatsapp.js"], "run_at": "document_idle" }
-  ],
-  "icons": { "16": "iconos/st-16.png", "32": "iconos/st-32.png", "48": "iconos/st-48.png", "128": "iconos/st-128.png" }
-}
-{
-  "manifest_version": 3,
-  "name": "AdmisionGo WhatsApp",
-  "version": "3.0.31",
-  "description": "Mapea leads de CRM STOL y prepara de forma controlada mensajes, fichas y mallas de AdmisionGo.",
-  "action": { "default_popup": "popup.html", "default_title": "AdmisionGo WhatsApp 3.0.31" },
+  "action": { "default_popup": "popup.html", "default_title": "AdmisionGo WhatsApp 3.0.33" },
   "background": { "service_worker": "fondo.js", "type": "module" },
   "permissions": ["tabs", "scripting", "storage", "clipboardWrite"],
   "host_permissions": [
