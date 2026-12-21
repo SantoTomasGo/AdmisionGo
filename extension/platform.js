@@ -4,11 +4,13 @@
   window.__ADMISIONGO_EXTENSION_301__ = true;
 
   const extensionVersion = chrome.runtime.getManifest().version;
+  const routeParams = new URLSearchParams(location.hash.includes('?') ? location.hash.slice(location.hash.indexOf('?') + 1) : location.search);
+  const crmFlowId = routeParams.get('flujo') || null;
   document.documentElement.dataset.admisionExt = extensionVersion;
   document.documentElement.dataset.admisionGoExtension = 'ready';
   const status = document.createElement('aside');
   status.id = 'admisiongo-extension-322-status';
-  status.textContent = 'AdmisionGo WhatsApp 3.0.22 · extensión detectada';
+  status.textContent = `AdmisionGo WhatsApp ${extensionVersion} · extensión detectada`;
   Object.assign(status.style, { position: 'fixed', right: '18px', bottom: '18px', zIndex: '2147483647', width: '300px', padding: '12px 14px', borderRadius: '12px', background: '#004f45', color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 24px #0004' });
   document.documentElement.appendChild(status);
   const setStatus = (stage, detail = '') => { status.textContent = detail ? `${stage}: ${detail}` : stage; status.style.background = stage === 'error' ? '#8b1e2d' : '#004f45'; };
@@ -57,10 +59,10 @@
     fichaActual = event.data.imagen || null;
     showFicha();
     setStatus('solicitud recibida');
-    chrome.runtime.sendMessage({ tipo: 'st-whatsapp', id: event.data.id, telefono: event.data.telefono, texto: event.data.texto, imagen: event.data.imagen, documento: event.data.documento }, (result) => {
+    chrome.runtime.sendMessage({ tipo: 'st-whatsapp', id: event.data.id, crmFlowId, telefono: event.data.telefono, texto: event.data.texto, imagen: event.data.imagen, documento: event.data.documento }, (result) => {
       const error = chrome.runtime.lastError;
       window.postMessage({ fuente: 'admision-st-ext', id: event.data.id, ...(result || { ok: false, motivo: error?.message || 'La extensión no respondió' }) }, '*');
     });
   });
-  chrome.runtime.sendMessage({ tipo: 'st-platform-ready', version: extensionVersion });
+  chrome.runtime.sendMessage({ tipo: 'st-platform-ready', version: extensionVersion, flujo: crmFlowId });
 })();

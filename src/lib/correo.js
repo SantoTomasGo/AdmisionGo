@@ -21,7 +21,7 @@ export async function logoPng(base = '') {
 // HTML del correo. logo y ficha son direcciones de imagen (cid: para el .eml, blob: para la vista previa).
 // Correo con membrete formal Santo Tomás: banda institucional con el logo oficial, fecha y referencia,
 // cuerpo, firma y, como material secundario, una miniatura de la ficha (nunca como lámina principal).
-export function htmlCorreo({ cuerpo, firma = '', logo, ficha, carrera, institucion, malla = false }) {
+export function htmlCorreo({ cuerpo, firma = '', logo, ficha, carrera, institucion, malla = false, banners = [] }) {
   const corte = firma ? cuerpo.lastIndexOf(firma) : -1;
   const texto = corte >= 0 ? cuerpo.slice(0, corte) : cuerpo;
   const firmaFinal = firma || '';
@@ -33,6 +33,7 @@ export function htmlCorreo({ cuerpo, firma = '', logo, ficha, carrera, instituci
   const material = malla
     ? `<tr><td style="padding:0 40px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F8F6;border-left:4px solid #008272"><tr><td style="padding:12px 16px;${F};font-size:9pt;line-height:1.5;color:#4A555E"><b style="color:${VERDE}">Documento adjunto</b><br>Malla curricular oficial de la carrera.</td></tr></table></td></tr>`
     : '';
+  const bannersVisual = banners.filter(Boolean).map((src, i) => `<tr><td style="padding:${i ? '8px' : '18px'} 40px 0"><img src="${src}" width="560" alt="Material informativo ${i + 1}" style="display:block;width:560px;max-width:100%;height:auto;border:0"></td></tr>`).join('');
   return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(carrera ?? 'Admisión Santo Tomás')}</title></head>
 <body style="margin:0;padding:0;background:#F3F6F4">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3F6F4" style="background:#F3F6F4"><tr><td align="center" style="padding:28px 12px">
@@ -46,6 +47,7 @@ export function htmlCorreo({ cuerpo, firma = '', logo, ficha, carrera, instituci
 ${carrera ? `<tr><td style="padding:6px 40px 0;${F};font-size:9pt;color:#6B757D"><b style="color:#00362F">Ref.:</b> ${esc(carrera)}${institucion ? ` · ${esc(institucion)}` : ''}</td></tr>` : ''}
 ${fichaVisual}
 <tr><td style="padding:18px 40px 8px;${F};font-size:10.5pt;line-height:1.6;color:#222222">${texto}</td></tr>
+${bannersVisual}
 ${firmaFinal ? `<tr><td style="padding:4px 40px 24px;${F}"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:3px solid ${VERDE};padding-left:12px">${firmaFinal}</td></tr></table></td></tr>` : ''}
 ${material}
 <tr><td bgcolor="#F5F7F6" style="background:#F5F7F6;padding:14px 40px;border-top:1px solid #DCE6DD;${F};font-size:8pt;line-height:1.5;color:#6B757D">Santo Tomás · Admisión 2027. Este correo fue enviado por tu ejecutivo de admisión; responde directamente para continuar tu proceso.</td></tr>
@@ -90,8 +92,9 @@ async function b64Blob(blob) {
   return btoa(s);
 }
 
-export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, fichaBlob, adjuntos = [] }) {
-  const contenido = prepararImagenesHtml(htmlCorreo({ cuerpo, firma, carrera, institucion, malla: adjuntos.length > 0, logo: logoBlob ? 'cid:logo@admision-st' : null }));
+export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, fichaBlob, bannerBlobs = [], adjuntos = [] }) {
+  const bannerCids = bannerBlobs.map((_blob, i) => `banner-${i + 1}@admision-st`);
+  const contenido = prepararImagenesHtml(htmlCorreo({ cuerpo, firma, carrera, institucion, malla: adjuntos.length > 0, logo: logoBlob ? 'cid:logo@admision-st' : null, banners: bannerCids.map((id) => `cid:${id}`) }));
   const html = contenido.html;
   const r = Math.random().toString(36).slice(2);
   const [mix, alt, rel] = [`mix-${r}`, `alt-${r}`, `rel-${r}`];
@@ -119,7 +122,7 @@ export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, in
     '',
     lineas(b64Texto(html)),
   ];
-  for (const [blob, id, base] of [[logoBlob, 'logo@admision-st', 'santo-tomas'], [fichaBlob, 'ficha@admision-st', 'ficha-carrera']]) {
+  for (const [blob, id, base] of [[logoBlob, 'logo@admision-st', 'santo-tomas'], [fichaBlob, 'ficha@admision-st', 'ficha-carrera'], ...bannerBlobs.map((blob, i) => [blob, bannerCids[i], `banner-${i + 1}`])]) {
     if (!blob) continue;
     const tipo = blob.type || 'image/png';
     const nombre = `${base}.${tipo === 'image/jpeg' ? 'jpg' : 'png'}`;

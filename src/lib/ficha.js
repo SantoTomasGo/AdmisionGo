@@ -13,6 +13,8 @@ export const INICIO_ONLINE_2027 = '15 de marzo de 2027'; // condición Sede Onli
 // genero 'f' usa la foto con una mujer (<slug>-mujer.jpg) si existe; si no, la foto normal.
 export const rutaBase = (carrera, genero) => (carrera?.id ? `imagenes/base/${carrera.id}${genero === 'f' ? '-mujer' : ''}.jpg` : null);
 export const RUTA_LOGO = 'logos/logo-st-horizontal.svg';
+// Respaldo institucional para carreras que todavía no tienen una foto base propia.
+export const RUTA_FOTO_RESPALDO = 'og.jpg';
 
 // Datos de la ficha (sin dibujar): sirve para pruebas y para revisar qué se va a mostrar.
 export function datosFicha({ carrera, valor, condiciones = {} }) {
@@ -68,7 +70,9 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
   const d = datosFicha({ carrera, valor, condiciones });
   const raiz = base ?? '';
   const [foto, logo] = await Promise.all([
-    cargarImagen(raiz + rutaBase(carrera, genero)).catch(() => (genero === 'f' ? cargarImagen(raiz + rutaBase(carrera)) : Promise.reject(new Error('Sin imagen base')))),
+    cargarImagen(raiz + rutaBase(carrera, genero))
+      .catch(() => cargarImagen(raiz + rutaBase(carrera)))
+      .catch(() => cargarImagen(raiz + RUTA_FOTO_RESPALDO)),
     cargarImagen(raiz + RUTA_LOGO), fuentes()]);
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;

@@ -50,13 +50,13 @@ export default function MiCuenta() {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (file.type !== 'image/png') { avisar('Selecciona una imagen PNG'); return; }
-    if (file.size > 3 * 1024 * 1024) { avisar('La firma PNG no puede superar 3 MB'); return; }
+    if (!['image/png', 'image/jpeg'].includes(file.type)) { avisar('Selecciona una imagen PNG o JPG'); return; }
+    if (file.size > 5 * 1024 * 1024) { avisar('La firma PNG/JPG no puede superar 5 MB'); return; }
     const reader = new FileReader();
     reader.onload = () => {
       if (!firmaRef.current || typeof reader.result !== 'string') return;
       firmaRef.current.innerHTML = `<img src="${reader.result}" alt="Firma institucional" style="display:block;max-width:520px;height:auto">`;
-      avisar('Firma PNG importada. Presiona Guardar');
+      avisar('Firma PNG/JPG importada. Presiona Guardar');
     };
     reader.onerror = () => avisar('No se pudo leer la firma PNG');
     reader.readAsDataURL(file);
@@ -94,7 +94,8 @@ export default function MiCuenta() {
         <p className="suave">Si tienes la firma oficial con logo, ábrela en Outlook, cópiala y pégala aquí. Si lo dejas vacío, se usa una firma con tus datos.</p>
         <div ref={firmaRef} className="firma-pegar" contentEditable suppressContentEditableWarning dangerouslySetInnerHTML={{ __html: perfil.firma_html || '' }} />
         <div className="fila">
-          <label className="btn">Importar firma PNG<input type="file" accept="image/png,.png" onChange={importarFirma} hidden /></label>
+          <label className="btn">Importar firma PNG/JPG<input type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" onChange={importarFirma} hidden /></label>
+          {(p.firma_html || firmaRef.current?.innerHTML) && <button type="button" className="btn" onClick={() => { if (firmaRef.current) firmaRef.current.innerHTML = ''; setP({ ...p, firma_html: '' }); }}>Quitar firma</button>}
           <button className="btn pri" onClick={guardar}><Icono n="guardar" t={16} /> Guardar</button>
         </div>
       </section>

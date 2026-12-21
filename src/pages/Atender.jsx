@@ -9,6 +9,13 @@ import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
 import { htmlCorreo, armarEml, abrirEnOutlook, nombreEml, logoPng, aEmailHero } from '../lib/correo.js';
+
+const BANNER_RUTAS = [
+  '01-administracion-publica-ip-online.png',
+  'propuesta-a-administracion-publica.png',
+  'propuesta-b-administracion-publica.png',
+  'propuesta-c-administracion-publica.png',
+];
 import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
 import { enviarWhatsApp, puedeCompartir, compartirEnCelular } from '../lib/whatsapp.js';
 import { cargarMalla } from '../lib/malla.js';
@@ -57,10 +64,15 @@ export default function Atender() {
   const [valores, setValores] = useState([]);
   const [conValores, setConValores] = useState(new Set());
   const [canal, setCanal] = useState(params.get('canal') === 'outlook' ? 'outlook' : 'whatsapp');
-  const [tipo, setTipo] = useState(() => { const t = params.get('tipo') ?? 'propuesta'; return t === 'cotizacion' ? 'propuesta' : t; });
+  const [tipo, setTipo] = useState(() => {
+    if (params.get('remarketing') === '1') return 'remarketing';
+    const t = params.get('tipo') ?? 'propuesta';
+    return t === 'cotizacion' ? 'propuesta' : t;
+  });
   const [modo, setModo] = useState(() => params.get('remarketing') === '1' ? 'remarketing' : localStorage.getItem('st-admision-modo') || 'troncal');
   const [cond, setCond] = useState({ descArancel: '', descMatricula: '' });
   const [frase, setFrase] = useState(() => params.get('mensaje') ?? '');
+  const [plantillaIdActiva, setPlantillaIdActiva] = useState(() => params.get('plantilla') || '');
   const [extra, setExtra] = useState({});
   const [editado, setEditado] = useState(null);
   const [listo, setListo] = useState(null);
@@ -86,7 +98,8 @@ export default function Atender() {
     if (encontrada) { setCarreraId(encontrada.id); setQ(encontrada.nombre); }
   }, [carreras, carreraId, params, conValores]);
   useEffect(() => {
-    if (params.get('remarketing') !== '1' || params.get('mensaje') || frase || !perfil?.nombre) return;
+    // El mensaje lo construye la plantilla seleccionada; no inyectar una segunda copia.
+    if (params.get('remarketing') !== '__legacy__') return;
     const nombre = String(perfil.nombre).trim();
     const primerNombre = String(cli.nombre || '').trim().split(/\s+/)[0] || 'Hola';
     const programa = params.get('programa') || 'la carrera que te interesaba';
@@ -114,8 +127,17 @@ export default function Atender() {
   }
   function cambiarModo(nuevo) {
     setModo(nuevo);
-    if (nuevo === 'remarketing') { setTipo('seguimiento'); setFrase(mensajeRemarketing()); }
-    else { setTipo('primer_contacto'); setFrase(''); }
+    const categoria = nuevo === 'remarketing' ? 'remarketing' : 'primer_contacto';
+    const siguiente = plantillas.find((p) => p.canal === canal && p.categoria === categoria);
+    setTipo(categoria);
+    setPlantillaIdActiva(siguiente?.id || '');
+    setFrase('');
+  }
+  function elegirPlantilla(p) {
+    setPlantillaIdActiva(p.id);
+    setTipo(p.categoria);
+    setModo(p.categoria === 'remarketing' ? 'remarketing' : 'troncal');
+    setFrase('');
   }
   function guardarMemoria() {
     const clave = cli.telefono || cli.email;
@@ -147,6 +169,17 @@ export default function Atender() {
   // Logo oficial en PNG para el correo (Outlook no muestra SVG).
   const [logo, setLogo] = useState(null);
   useEffect(() => { logoPng().then((blob) => setLogo({ blob, url: URL.createObjectURL(blob) })).catch(() => {}); }, []);
+  const [banners, setBanners] = useState([]);
+  useEffect(() => {
+    let vivo = true;
+    Promise.all(BANNER_RUTAS.map(async (nombre) => {
+      const r = await fetch(`${import.meta.env.BASE_URL}banners/${nombre}`);
+      if (!r.ok) throw new Error(`No se pudo cargar ${nombre}`);
+      const blob = await r.blob();
+      return { blob, url: URL.createObjectURL(blob) };
+    })).then((items) => { if (vivo) setBanners(items); else items.forEach((x) => URL.revokeObjectURL(x.url)); }).catch(() => { if (vivo) setBanners([]); });
+    return () => { vivo = false; };
+  }, []);
 
   function elegirPost(p) {
     setPost(p);
@@ -170,9 +203,14 @@ export default function Atender() {
   const plantillaMemoria = (() => {
     try { return JSON.parse(localStorage.getItem('st-admision-ultima-config') || 'null'); } catch { return null; }
   })();
-  const plantillaId = params.get('plantilla') || (params.get('remarketing') === '1' && plantillaMemoria?.categoria === 'remarketing' ? plantillaMemoria.plantillaId : '');
+  const plantillaId = plantillaIdActiva || (params.get('remarketing') === '1' && plantillaMemoria?.categoria === 'remarketing' ? plantillaMemoria.plantillaId : '');
+  const mensajesCanal = useMemo(() => plantillas.filter((p) => p.canal === canal), [plantillas, canal]);
+  const mensajesTroncal = mensajesCanal.filter((p) => p.categoria !== 'remarketing');
+  const mensajesRemarketing = mensajesCanal.filter((p) => p.categoria === 'remarketing');
   const falta = !cli.nombre.trim() ? 'el nombre del postulante' : (tipoInfo?.necesitaCarrera && !carrera) ? 'la carrera' : null;
-  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: cond, mensaje: frase, extra: { ...extra, plantilla_id: plantillaId } });
+  // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
+  // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
+  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: cond, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   const bloqueo = pendientes.length && editado === null ? `Completa en el paso 3: ${pendientes.map((x) => x.label.toLowerCase()).join(', ')}.` : '';
@@ -235,10 +273,10 @@ export default function Atender() {
     avisar(ok ? 'Ficha PNG copiada. Pégala con Ctrl+V en WhatsApp.' : 'No se pudo copiar la ficha PNG. Revisa el permiso del portapapeles.');
   }
   // Correo listo en Outlook: destinatario, asunto, logo, ficha y firma. El ejecutivo revisa y envía.
-  const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
+  const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion], banners: banners.map((x) => x.url) });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
-    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: conFicha && ficha ? await aEmailHero(ficha.blob) : null, adjuntos: conMalla && malla ? [malla] : [] });
+    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: conFicha && ficha ? await aEmailHero(ficha.blob) : null, bannerBlobs: banners.map((x) => x.blob), adjuntos: conMalla && malla ? [malla] : [] });
     const r = await abrirEnOutlook(eml, nombreEml(asunto));
     avisar(r.motivo);
     await registrar('outlook');
@@ -310,7 +348,20 @@ export default function Atender() {
             <button className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" /> WhatsApp</button>
             <button className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" /> Correo Outlook</button>
           </div>
-          <div className="chips">{TIPOS.map((t) => <button key={t.id} className={`chip ${tipo === t.id ? 'on' : ''}`} onClick={() => setTipo(t.id)}>{t.nombre}</button>)}</div>
+          <div className="mensajes-atender-columnas">
+            <div className="mensajes-atender-col mensajes-atender-troncal">
+              <div className="mensajes-atender-cab"><b>Troncal</b><span>{mensajesTroncal.length}</span></div>
+              <div className="mensajes-atender-lista">
+                {mensajesTroncal.map((p) => <button key={p.id} type="button" className={`mensaje-opcion ${plantillaId === p.id ? 'on' : ''}`} onClick={() => elegirPlantilla(p)}>{p.nombre}</button>)}
+              </div>
+            </div>
+            <div className="mensajes-atender-col mensajes-atender-remarketing">
+              <div className="mensajes-atender-cab"><b>Remarketing</b><span>{mensajesRemarketing.length}</span></div>
+              <div className="mensajes-atender-lista">
+                {mensajesRemarketing.map((p) => <button key={p.id} type="button" className={`mensaje-opcion ${plantillaId === p.id ? 'on' : ''}`} onClick={() => elegirPlantilla(p)}>{p.nombre}</button>)}
+              </div>
+            </div>
+          </div>
           {tipo === 'propuesta' && valor && (DESC.aplica(valor) ? (
             <div className="descuentos">
               <span>Campaña de arancel</span>
@@ -337,7 +388,6 @@ export default function Atender() {
                 : <input value={x.valor} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.value })} placeholder={x.ejemplo} />}
             </div>
           ))}
-          <textarea rows={2} value={frase} onChange={(e) => setFrase(e.target.value)} placeholder="Frase personal para este postulante (opcional)" />
         </section>
       </div>
 

@@ -75,8 +75,10 @@ export const perfil = {
     return q(supabase.from('perfiles').select('*').eq('id', user.id).single());
   },
   guardar: (p) => {
-    const { id, nombre, cargo, institucion_firma, sede, telefono, whatsapp, correo, firma_html } = p;
-    return q(supabase.from('perfiles').update({ nombre, cargo, institucion_firma, sede, telefono, whatsapp, correo, firma_html }).eq('id', id).select().single());
+    const { id, nombre, cargo, institucion_firma, sede, telefono, whatsapp, correo, firma_html, foto_data } = p;
+    const cambios = { nombre, cargo, institucion_firma, sede, telefono, whatsapp, correo, firma_html };
+    if (foto_data !== undefined) cambios.foto_data = foto_data;
+    return q(supabase.from('perfiles').update(cambios).eq('id', id).select().single());
   },
 };
 

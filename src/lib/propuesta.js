@@ -51,8 +51,6 @@ export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, 
   for (const [a, b] of filasFicha(carrera)) l.push(`• ${a}: ${b}`);
   if (k) { l.push(''); for (const [a, b] of filasValores(k)) l.push(`• ${a}: ${b}`); }
   else l.push('', '• Valores: por confirmar con la lista oficial vigente.');
-  const aviso = avisoValor(valor);
-  if (aviso) l.push('', `_${aviso}_`);
   l.push('', '¿Te ayudo a reservar tu cupo?');
   if (ejecutivo?.nombre) l.push('', ejecutivo.nombre, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
   return l.join('\n');
@@ -75,7 +73,6 @@ export function propuestaHtml({ cliente, carrera, valor, condiciones, mensaje, e
 ${filasFicha(carrera).map(fila).join('')}
 ${k ? filasValores(k).map(fila).join('') : fila(['Valores', 'Por confirmar con la lista oficial vigente'])}
 ${destacado}
-${avisoValor(valor) ? `<tr><td colspan="2" style="padding:8px 10px;font-family:Arial,sans-serif;font-size:8.5pt;color:#5C666F">${esc(avisoValor(valor))}</td></tr>` : ''}
 </table>
 ${seccionesCorreo(carrera, valor)}
 <p style="margin:18px 0 0">¿Te ayudo a reservar tu cupo? Responde este correo o escríbeme por WhatsApp y lo dejamos listo.</p>

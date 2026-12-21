@@ -65,7 +65,7 @@ function semilla() {
   const conocimiento = con.articulos.map((a, i) => ({ id: `k:${i}:${a.titulo}`, ...a, fuente_url: con._procedencia.url, fecha_consulta: con._procedencia.fecha_consulta, estado: 'pendiente' }));
   const plantillas = pl.plantillas.map((p) => ({ id: `t:${p.canal}/${p.nombre}`, owner: null, favorita: false, ...p }));
   return { version: VERSION, fuentes, carreras, valores, beneficios: [], conocimiento, cambios, registro: [], postulantes: [], interacciones: [], propuestas: [], plantillas,
-    perfil: { id: 'local', rol: 'editor', nombre: '', cargo: 'Ejecutivo de Admisión', institucion_firma: 'Santo Tomás', sede: '', telefono: '', whatsapp: '', correo: '', firma_html: '' } };
+    perfil: { id: 'local', rol: 'editor', nombre: '', cargo: 'Ejecutivo de Admisión', institucion_firma: 'Santo Tomás', sede: '', telefono: '', whatsapp: '', correo: '', firma_html: '', foto_data: '' } };
 }
 
 // Cambia cuando el repositorio publica datos nuevos.
