@@ -285,3 +285,46 @@ GoExt **no usa content script persistente**: inyecta la función con `chrome.scr
 - Quiere resultados terminados, no recomendaciones. Le molesta repetir instrucciones: **relee la sección 3 antes de tocar WhatsApp**.
 - Prefiere elegir entre 2 propuestas con capturas antes de cambios visuales grandes.
 - Su tiempo y su cuota semanal importan: cambios pequeños, probados y publicados, con un mensaje corto de qué cambió y en qué versión.
+-
+
+## 15. Estado de continuidad — 21-12-2026
+
+### Identificación del proyecto
+
+- Carpeta local: `C:\Users\eperez26\Documents\Santo Tomás\AdmisionGo-src`
+- Repositorio: `https://github.com/SantoTomasGo/AdmisionGo`, rama `main`.
+- Web publicada: `https://santotomasgo.github.io/AdmisionGo/`
+- Versión de esta entrega: `2.13.43`.
+- Publicación: ejecutar `2_SUBIR_A_GITHUB.bat` desde la carpeta local.
+
+### Cambios recientes
+
+- Los mensajes categorizados ya no mezclan texto heredado de otra plantilla.
+- Remarketing usa exclusivamente su plantilla seleccionada.
+- Se eliminó la segunda caja de texto del paso 3; la vista previa principal queda al centro.
+- Los mensajes del paso 3 se separan en columnas Troncal y Remarketing.
+- La carrera se filtra a modalidad online; nunca seleccionar presencial cuando existan duplicados.
+- La plantilla y el modo de trabajo se conservan en memoria local para campañas repetidas.
+- La plantilla de correo conserva logo, ficha, banners y firma del perfil.
+
+### Publicación en Windows
+
+1. Abrir `C:\Users\eperez26\Documents\Santo Tomás\AdmisionGo-src\2_SUBIR_A_GITHUB.bat`.
+2. El archivo crea el commit y ejecuta `git push origin main`.
+3. La validación local de npm está omitida porque este equipo no instala el binario nativo de Rolldown.
+4. GitHub Actions debe ejecutar las pruebas y la compilación. Revisar `https://github.com/SantoTomasGo/AdmisionGo/actions`.
+5. Después de un push exitoso, esperar Pages y recargar con `Ctrl+F5`.
+
+### Reglas para continuar
+
+- No afirmar que la web está actualizada hasta comprobar la versión visible en la página publicada.
+- Si la web muestra una versión antigua, revisar primero el commit y GitHub Actions.
+- Usar la pestaña existente de AdmisionGo y WhatsApp; no abrir ventanas nuevas si hay una utilizable.
+- Cuando un cliente llega desde CRM, sus datos y carrera son la fuente prioritaria.
+- Para cambios visuales, inspeccionar el resultado en navegador y mantener la vista previa central como referencia única.
+- Antes de cambiar mensajes, revisar `src/lib/mensajes.js`, `src/lib/plantillas.js`, `data/plantillas.json` y `src/pages/Atender.jsx`.
+- No guardar nombres, teléfonos, correos ni datos de postulantes en este documento ni en el repositorio.
+
+### Próximo paso
+
+Confirmar en GitHub Actions que la versión `2.13.43` compila y verificar un caso de Remarketing y uno Troncal, comprobando que cada mensaje tenga un solo saludo y una sola estructura.
