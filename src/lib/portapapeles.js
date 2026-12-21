@@ -41,3 +41,15 @@ export async function copiarHtml(html, textoPlano) {
   div.remove();
   return ok;
 }
+
+// Copia una ficha PNG como imagen real, no como enlace ni como texto.
+export async function copiarImagen(blob) {
+  if (!blob || !navigator.clipboard?.write || !window.ClipboardItem) return false;
+  try {
+    const tipo = blob.type || 'image/png';
+    await navigator.clipboard.write([new ClipboardItem({ [tipo]: blob })]);
+    return true;
+  } catch {
+    return false;
+  }
+}
