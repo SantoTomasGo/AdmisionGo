@@ -116,8 +116,12 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
   }
   if (m?.tipo === 'st-whatsapp') {
     const linked = m.crmFlowId ? workflows.get(m.crmFlowId) : null;
-    if (m.crmFlowId && !linked) return respond({ ok: false, motivo: 'La solicitud pertenece a un cliente anterior y fue descartada.' });
-    const w = linked ? Object.assign(linked, m, { originTabId: sender.tab?.id ?? linked.originTabId }) : { ...m, originTabId: sender.tab?.id ?? m.originTabId, stage: 'solicitud recibida' };
+    // El vínculo CRM vive en memoria y puede perderse cuando Edge recarga la
+    // extensión. AdmisionGo ya trae los datos completos del cliente, por lo que
+    // la solicitud actual es suficiente para continuar de forma segura.
+    const w = linked
+      ? Object.assign(linked, m, { originTabId: sender.tab?.id ?? linked.originTabId })
+      : { ...m, originTabId: sender.tab?.id ?? m.originTabId, stage: 'solicitud recibida' };
     workflows.set(w.id, w);
     stage(w, 'solicitud recibida');
     execute(w).then((r) => respond({ ok: true, motivo: r.motivo || 'Imagen visible; esperando envío manual.' })).catch((e) => { stage(w, 'error', `${w.stage}: ${e.message}`); respond({ ok: false, motivo: `${w.stage}: ${e.message}` }); });
