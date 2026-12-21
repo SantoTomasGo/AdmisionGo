@@ -19,6 +19,16 @@
   const label = (element) => `${element?.getAttribute?.('aria-label') || ''} ${element?.getAttribute?.('title') || ''} ${element?.innerText || ''} ${element?.getAttribute?.('data-testid') || ''} ${element?.getAttribute?.('data-icon') || ''}`.toLowerCase();
   const valueOf = (element) => element?.isContentEditable ? (element.innerText || '') : (element?.value || '');
   const comparableText = (value) => String(value ?? '').replace(/\r\n/g, '\n').replace(/\u200b/g, '').replace(/\u00a0/g, ' ').trim();
+  const textoUnico = (value) => {
+    const text = String(value ?? '').replace(/\r\n/g, '\n');
+    if (text.length % 2 === 0) {
+      const mitad = text.length / 2;
+      const izquierda = text.slice(0, mitad).trim();
+      const derecha = text.slice(mitad).trim();
+      if (izquierda && izquierda === derecha) return text.slice(0, mitad).trim();
+    }
+    return text;
+  };
   const messageBox = () => Array.from(document.querySelectorAll('#main footer [contenteditable="true"][role="textbox"], #main footer div[contenteditable="true"]')).find(visible);
 
   function capsule() {
@@ -96,7 +106,7 @@
       actions.appendChild(b);
     };
     button('Copiar número', () => navigator.clipboard.writeText(String(p.telefono || '')));
-    button('Copiar texto', () => navigator.clipboard.writeText(String(p.texto || '')));
+    button('Copiar texto', () => navigator.clipboard.writeText(textoUnico(p.texto)));
     if (p.imagen?.datos) button('Copiar ficha / logo', async () => {
       const bytes = Uint8Array.from(atob(p.imagen.datos), (c) => c.charCodeAt(0));
       const blob = new Blob([bytes], { type: p.imagen.tipo || 'image/png' });
@@ -131,6 +141,13 @@
       selection?.removeAllRanges();
       selection?.addRange(range);
       document.execCommand('delete', false, null);
+      // Si WhatsApp no procesa el delete, no insertar encima del borrador.
+      // Limpiamos el DOM y notificamos el input antes de escribir el nuevo texto.
+      if (comparableText(valueOf(element))) {
+        element.replaceChildren();
+        element.textContent = '';
+        element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContentBackward', data: null }));
+      }
       if (!text) {
         if (valueOf(element).trim()) element.replaceChildren();
         element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContentBackward', data: null }));
@@ -269,6 +286,8 @@
   const captionBox = () => Array.from(document.querySelectorAll('textarea,[contenteditable="true"]')).find((e) => visible(e) && !e.closest('#main footer') && !/buscar|search/i.test(label(e)));
   async function workflow(p) {
     fallbackButtons(p);
+    const texto = textoUnico(p.texto);
+    const solicitud = { ...p, texto };
     const number = digits(p.telefono);
     if (number.length < 8) throw new Error('El número no es válido');
     if (!await waitForSession(p.id)) throw new Error('WhatsApp Web no está listo');
@@ -282,15 +301,15 @@
       if (!await wait(preview, 15000)) throw new Error('No pude confirmar la vista previa de la ficha');
       const caption = await wait(captionBox, 8000);
       if (!caption) throw new Error('WhatsApp no mostró el campo de texto de la ficha');
-      if (!await write(caption, p.texto || '')) throw new Error('No pude escribir el texto en la ficha');
-      if (comparableText(valueOf(caption)) !== comparableText(p.texto || '')) throw new Error('WhatsApp no dejó un solo texto en la ficha; no enviaré');
+      if (!await write(caption, solicitud.texto || '')) throw new Error('No pude escribir el texto en la ficha');
+      if (comparableText(valueOf(caption)) !== comparableText(solicitud.texto || '')) throw new Error('WhatsApp no dejó un solo texto en la ficha; no enviaré');
       report(p.id, '8/8', 'texto y ficha preparados en un solo mensaje; presiona Enviar');
     } else {
       const box = await wait(messageBox, 10000);
       if (!box) throw new Error('No pude encontrar la caja del chat abierto');
-      try { await navigator.clipboard?.writeText?.(p.texto || ''); } catch {}
-      if (!await write(box, p.texto || '')) throw new Error('No pude pegar el texto en la caja de WhatsApp');
-      if (comparableText(valueOf(box)) !== comparableText(p.texto || '')) throw new Error('WhatsApp no dejó un solo texto; no enviaré');
+      try { await navigator.clipboard?.writeText?.(solicitud.texto || ''); } catch {}
+      if (!await write(box, solicitud.texto || '')) throw new Error('No pude pegar el texto en la caja de WhatsApp');
+      if (comparableText(valueOf(box)) !== comparableText(solicitud.texto || '')) throw new Error('WhatsApp no dejó un solo texto; no enviaré');
       report(p.id, '8/8', 'texto preparado; revisa y presiona Enviar');
     }
     if (p.documento?.datos) report(p.id, 'texto enviado; puedes preparar la malla');
