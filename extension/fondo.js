@@ -88,7 +88,7 @@ async function execute(w) {
   return response;
 }
 
-chrome.runtime.onMessage.addListener((m, sender, respond) => {
+chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener principal
   if (m?.tipo === 'st-activar') {
     // La carpeta ya fue reemplazada por el actualizador de Windows. Recargar
     // la extensión hace que Edge vuelva a leer manifest.json y sus archivos.
@@ -148,7 +148,8 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
     return false;
   }
   return false;
-});
+ });
+/*
 const WSP = 'https://web.whatsapp.com/*';
 const workflows = new Map();
 
@@ -239,6 +240,7 @@ async function execute(w) {
   return response;
 }
 
+*/
 chrome.runtime.onMessage.addListener((m, sender, respond) => {
   if (m?.tipo === 'st-platform-ready') {
     const w = m.flujo ? workflows.get(m.flujo) : null;

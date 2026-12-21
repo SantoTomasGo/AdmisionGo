@@ -8,7 +8,7 @@ import { componerFicha, blobABase64, ESTILOS_FICHA } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
-import { htmlCorreo, armarEml, abrirEnOutlook, nombreEml, logoPng, aEmailHero } from '../lib/correo.js';
+import { htmlCorreo, armarEml, abrirEnOutlook, nombreEml, logoPng } from '../lib/correo.js';
 
 const BANNER_RUTAS = [
   '01-administracion-publica-ip-online.png',
@@ -273,10 +273,13 @@ export default function Atender() {
     avisar(ok ? 'Ficha PNG copiada. Pégala con Ctrl+V en WhatsApp.' : 'No se pudo copiar la ficha PNG. Revisa el permiso del portapapeles.');
   }
   // Correo listo en Outlook: destinatario, asunto, logo, ficha y firma. El ejecutivo revisa y envía.
-  const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion], banners: banners.map((x) => x.url) });
+  // Estos cuatro banners son de la campaÃ±a de AdministraciÃ³n PÃºblica.
+  // No deben aparecer automÃ¡ticamente en carreras distintas.
+  const bannersDeCampana = /administraci[oÃ³]n p[uÃº]blica/i.test(carrera?.nombre ?? '') ? banners : [];
+  const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion], banners: bannersDeCampana.map((x) => x.url) });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
-    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: conFicha && ficha ? await aEmailHero(ficha.blob) : null, bannerBlobs: banners.map((x) => x.blob), adjuntos: conMalla && malla ? [malla] : [] });
+    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: conFicha && ficha ? ficha.blob : null, bannerBlobs: bannersDeCampana.map((x) => x.blob), adjuntos: conMalla && malla ? [malla] : [] });
     const r = await abrirEnOutlook(eml, nombreEml(asunto));
     avisar(r.motivo);
     await registrar('outlook');

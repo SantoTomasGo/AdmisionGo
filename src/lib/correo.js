@@ -94,7 +94,18 @@ async function b64Blob(blob) {
 
 export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, fichaBlob, bannerBlobs = [], adjuntos = [] }) {
   const bannerCids = bannerBlobs.map((_blob, i) => `banner-${i + 1}@admision-st`);
-  const contenido = prepararImagenesHtml(htmlCorreo({ cuerpo, firma, carrera, institucion, malla: adjuntos.length > 0, logo: logoBlob ? 'cid:logo@admision-st' : null, banners: bannerCids.map((id) => `cid:${id}`) }));
+  // La ficha se genera con nombre, carrera, valores y gÃ©nero. Debe quedar
+  // referenciada en el HTML con el mismo CID del archivo adjunto.
+  const contenido = prepararImagenesHtml(htmlCorreo({
+    cuerpo,
+    firma,
+    carrera,
+    institucion,
+    malla: adjuntos.length > 0,
+    logo: logoBlob ? 'cid:logo@admision-st' : null,
+    ficha: fichaBlob ? 'cid:ficha@admision-st' : null,
+    banners: bannerCids.map((id) => `cid:${id}`),
+  }));
   const html = contenido.html;
   const r = Math.random().toString(36).slice(2);
   const [mix, alt, rel] = [`mix-${r}`, `alt-${r}`, `rel-${r}`];

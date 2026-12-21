@@ -13,7 +13,14 @@ for (const f of ['rut.js', 'formato.js', 'plantillas.js', 'propuesta.js', 'mensa
   const json = await readFile('data/catalogo/descuentos-mimir-2027.json', 'utf8');
   await writeFile('dist-ext/extension/lib/descuentos.js', src.replace(/^import d from .*$/m, `const d = ${json.trim()};`));
 }
-execFileSync('zip', ['-qr', '../extension.zip', '.'], { cwd: 'dist-ext/extension' });
+try {
+  execFileSync('zip', ['-qr', '../extension.zip', '.'], { cwd: 'dist-ext/extension' });
+} catch (e) {
+  // Windows no suele traer el ejecutable `zip`; Compress-Archive produce el
+  // mismo archivo que necesita el instalador y mantiene el build portable.
+  execFileSync('powershell.exe', ['-NoProfile', '-Command',
+    "Compress-Archive -Path 'dist-ext/extension/*' -DestinationPath 'dist-ext/extension.zip' -Force"], { stdio: 'inherit' });
+}
 // Para la actualización centralizada: la plataforma publica el .zip y su versión en /ext.
 const { version } = JSON.parse(await readFile('extension/manifest.json', 'utf8'));
 await writeFile('dist-ext/version.json', JSON.stringify({ version }));
