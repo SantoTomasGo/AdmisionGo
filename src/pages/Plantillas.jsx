@@ -43,7 +43,7 @@ export default function Plantillas() {
             </> : <>
               <pre>{legible(p.cuerpo)}</pre>
               <div className="fila">
-                <button className="btn pri" onClick={() => nav(`/atender?tipo=${p.categoria}&canal=${canal}`)}><Icono n="enviar" t={16} /> Usar</button>
+                <button className="btn pri" onClick={() => nav(`/atender?tipo=${p.categoria}&canal=${canal}${p.categoria === 'remarketing' ? '&remarketing=1' : ''}`)}><Icono n="enviar" t={16} /> Usar</button>
                 <button className="btn" onClick={() => setEdit({ ...p })}><Icono n="editar" t={16} /> Ajustar texto</button>
               </div>
             </>}
