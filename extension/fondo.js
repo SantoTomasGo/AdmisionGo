@@ -4,11 +4,30 @@ const workflows = new Map();
 function stage(w, stage, detail = '') {
   w.stage = stage;
   if (w.originTabId != null) chrome.tabs.sendMessage(w.originTabId, { tipo: 'st-stage', id: w.id, stage, detail }).catch(() => {});
+  if (w.crmTabId != null) chrome.tabs.sendMessage(w.crmTabId, { tipo: 'st-stage', id: w.id, stage, detail }).catch(() => {});
 }
 
 async function platformTab() {
   const tabs = await chrome.tabs.query({ url: ['https://santotomasgo.github.io/AdmisionGo/*', 'http://localhost/*', 'http://127.0.0.1/*'] });
   return tabs.find((t) => t.active) || tabs[0] || null;
+}
+
+async function abrirOReutilizarAdmisionGo(url) {
+  const tab = await platformTab();
+  if (tab?.id != null) {
+    await chrome.tabs.update(tab.id, { url, active: true });
+    if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
+    return tab;
+  }
+  return chrome.tabs.create({ url, active: true });
+}
+
+function limpiarFlujosActivos(exceptId = '') {
+  for (const [id, w] of workflows) {
+    if (id === exceptId) continue;
+    stage(w, 'Reemplazado', 'se recibió un cliente nuevo desde el CRM');
+  }
+  workflows.clear();
 }
 
 async function sendStageToOrigin(w, stageName, detail = '') {
@@ -44,6 +63,20 @@ function prepareImage(x) {
   return { datos: x.datos, tipo: x.tipo || 'image/png', nombre: x.nombre || 'ficha.png' };
 }
 
+async function guardarLeadCrm(lead, origen) {
+  if (!lead?.nombre || !lead?.telefono) return;
+  const { admisiongoCrmHistorial = [] } = await chrome.storage.local.get('admisiongoCrmHistorial');
+  const clave = `${lead.telefono}|${lead.email}|${lead.carrera}`;
+  const entrada = { ...lead, clave, origen: origen || '', mapeado_at: new Date().toISOString() };
+  const siguiente = [entrada, ...admisiongoCrmHistorial.filter((x) => x.clave !== clave)].slice(0, 500);
+  await chrome.storage.local.set({ admisiongoCrmHistorial: siguiente, admisiongoUltimoLead: entrada });
+}
+
+function urlAdmisionGo(lead) {
+  const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', tipo: 'seguimiento', canal: 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
+  return `https://santotomasgo.github.io/AdmisionGo/#/atender?${query}`;
+}
+
 async function execute(w) {
   const tab = await findOrOpenWhatsApp(w);
   if (!await waitForWhatsAppScript(tab.id)) throw new Error('WhatsApp Web todavía está cargando. Espera a que aparezcan tus chats y vuelve a intentar.');
@@ -56,9 +89,35 @@ async function execute(w) {
 }
 
 chrome.runtime.onMessage.addListener((m, sender, respond) => {
-  if (m?.tipo === 'st-platform-ready') return false;
+  if (m?.tipo === 'st-platform-ready') {
+    const w = m.flujo ? workflows.get(m.flujo) : null;
+    if (w) { w.originTabId = sender.tab?.id ?? w.originTabId; stage(w, 'AdmisionGo abierta', 'ficha lista para revisar'); }
+    return false;
+  }
+  if (m?.tipo === 'st-crm-lead') {
+    guardarLeadCrm(m.lead, m.origen).catch(() => {});
+    if (sender.tab?.id != null) chrome.tabs.sendMessage(sender.tab.id, { tipo: 'st-stage', stage: 'CRM mapeado', detail: 'historial guardado' }).catch(() => {});
+    return false;
+  }
+  if (m?.tipo === 'st-open-admisiongo' && typeof m.url === 'string' && m.url.startsWith('https://santotomasgo.github.io/AdmisionGo/')) {
+    limpiarFlujosActivos();
+    abrirOReutilizarAdmisionGo(m.url).catch(() => {});
+    return false;
+  }
+  if (m?.tipo === 'st-open-admisiongo' && m.lead) {
+    limpiarFlujosActivos();
+    const flujo = `crm-${crypto.randomUUID()}`;
+    const lead = { ...m.lead, flujo };
+    const w = { id: flujo, crmTabId: sender.tab?.id ?? null, lead, stage: 'CRM mapeado' };
+    workflows.set(flujo, w);
+    stage(w, 'Datos guardados', 'abriendo AdmisionGo');
+    guardarLeadCrm(lead, m.origen).then(() => abrirOReutilizarAdmisionGo(urlAdmisionGo(lead))).catch((e) => stage(w, 'error', e.message));
+    return false;
+  }
   if (m?.tipo === 'st-whatsapp') {
-    const w = { ...m, originTabId: sender.tab?.id ?? m.originTabId, stage: 'solicitud recibida' };
+    const linked = m.crmFlowId ? workflows.get(m.crmFlowId) : null;
+    if (m.crmFlowId && !linked) return respond({ ok: false, motivo: 'La solicitud pertenece a un cliente anterior y fue descartada.' });
+    const w = linked ? Object.assign(linked, m, { originTabId: sender.tab?.id ?? linked.originTabId }) : { ...m, originTabId: sender.tab?.id ?? m.originTabId, stage: 'solicitud recibida' };
     workflows.set(w.id, w);
     stage(w, 'solicitud recibida');
     execute(w).then((r) => respond({ ok: true, motivo: r.motivo || 'Imagen visible; esperando envío manual.' })).catch((e) => { stage(w, 'error', `${w.stage}: ${e.message}`); respond({ ok: false, motivo: `${w.stage}: ${e.message}` }); });
