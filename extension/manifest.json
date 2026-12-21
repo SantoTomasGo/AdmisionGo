@@ -1,61 +1,20 @@
 {
   "manifest_version": 3,
-  "name": "Admisión Santo Tomás",
-  "version": "1.16.12",
-  "description": "Tus postulantes, carreras y mensajes a mano: envía por WhatsApp Web y copia correos para Outlook en un clic.",
-  "action": {
-    "default_popup": "popup.html",
-    "default_title": "Admisión Santo Tomás",
-    "default_icon": {
-      "16": "iconos/st-16.png",
-      "32": "iconos/st-32.png",
-      "48": "iconos/st-48.png"
-    }
-  },
-  "background": {
-    "service_worker": "fondo.js",
-    "type": "module"
-  },
-  "permissions": [
-    "contextMenus",
-    "scripting",
-    "storage",
-    "clipboardWrite",
-    "alarms",
-    "idle",
-    "downloads",
-    "downloads.open"
-  ],
-  "minimum_chrome_version": "116",
+  "name": "AdmisionGo WhatsApp",
+  "version": "3.0.22",
+  "description": "Prepara de forma controlada fichas, mensajes y mallas de AdmisionGo en WhatsApp Web.",
+  "action": { "default_popup": "popup.html", "default_title": "AdmisionGo WhatsApp 3.0.22" },
+  "background": { "service_worker": "fondo.js", "type": "module" },
+  "permissions": ["tabs", "scripting", "storage", "clipboardWrite"],
   "host_permissions": [
     "https://web.whatsapp.com/*",
-    "https://santotomasgo.github.io/*"
+    "https://santotomasgo.github.io/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
   ],
   "content_scripts": [
-    {
-      "matches": [
-        "https://web.whatsapp.com/*"
-      ],
-      "js": [
-        "whatsapp.js"
-      ],
-      "run_at": "document_idle"
-    },
-    {
-      "matches": [
-        "https://santotomasgo.github.io/AdmisionGo/*",
-        "http://localhost/*"
-      ],
-      "js": [
-        "puente.js"
-      ],
-      "run_at": "document_start"
-    }
+    { "matches": ["https://santotomasgo.github.io/AdmisionGo/*", "http://localhost/*", "http://127.0.0.1/*"], "js": ["platform.js"], "run_at": "document_start" },
+    { "matches": ["https://web.whatsapp.com/*"], "js": ["whatsapp.js"], "run_at": "document_idle" }
   ],
-  "icons": {
-    "16": "iconos/st-16.png",
-    "32": "iconos/st-32.png",
-    "48": "iconos/st-48.png",
-    "128": "iconos/st-128.png"
-  }
+  "icons": { "16": "iconos/st-16.png", "32": "iconos/st-32.png", "48": "iconos/st-48.png", "128": "iconos/st-128.png" }
 }
