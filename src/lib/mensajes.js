@@ -31,8 +31,10 @@ export const TIPOS = [
   { id: 'cierre', nombre: 'Bienvenida' },
 ];
 
-function plantillaPara(plantillas, canal, tipo) {
+function plantillaPara(plantillas, canal, tipo, plantillaId = '') {
   const de = (c) => plantillas.filter((p) => p.canal === c && p.categoria === tipo);
+  const elegida = de(canal).find((p) => p.id === plantillaId);
+  if (elegida) return elegida;
   const propias = (l) => l.find((p) => p.owner) ?? l.find((p) => p.favorita) ?? l[0];
   return propias(de(canal)) ?? propias(de(canal === 'whatsapp' ? 'outlook' : 'whatsapp'));
 }
@@ -60,7 +62,7 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
       ? { asunto: '', texto: propuestaWhatsApp(datos), html: '', faltan: [], pide: [] }
       : { asunto: `${postulante.nombre?.split(' ')[0] ?? ''}, tu propuesta para estudiar ${carrera.nombre}`.replace(/^, /, 'Tu '), texto: propuestaTexto(datos), html: propuestaHtml({ ...datos, firmaHtml }), firma: firmaHtml, faltan: [], pide: [] };
   }
-  const tpl = plantillaPara(plantillas, canal, tipo);
+  const tpl = plantillaPara(plantillas, canal, tipo, extra.plantilla_id);
   if (!tpl) return { asunto: '', texto: '', html: '', faltan: ['mensaje'], pide: [] };
   const base = construirContexto({ postulante, carrera, valores, perfil });
   const usados = campos(`${tpl.asunto ?? ''} ${tpl.cuerpo}`);
