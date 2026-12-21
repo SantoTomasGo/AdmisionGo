@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi } from '../lib/datos.js';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { TIPOS, generar } from '../lib/mensajes.js';
+import { TIPOS, generar, ordenarPlantillas } from '../lib/mensajes.js';
 import { componerFicha, blobABase64, ESTILOS_FICHA } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
@@ -263,7 +263,7 @@ export default function Atender() {
     try { return JSON.parse(localStorage.getItem('st-admision-ultima-config') || 'null'); } catch { return null; }
   })();
   const plantillaId = plantillaIdActiva || (params.get('remarketing') === '1' && plantillaMemoria?.categoria === 'remarketing' ? plantillaMemoria.plantillaId : '');
-  const mensajesCanal = useMemo(() => plantillas.filter((p) => p.canal === canal), [plantillas, canal]);
+  const mensajesCanal = useMemo(() => plantillas.filter((p) => p.canal === canal).sort(ordenarPlantillas), [plantillas, canal]);
   const mensajesTroncal = mensajesCanal.filter((p) => p.categoria !== 'remarketing');
   const mensajesRemarketing = mensajesCanal.filter((p) => p.categoria === 'remarketing');
   const falta = !cli.nombre.trim() ? 'el nombre del postulante' : (tipoInfo?.necesitaCarrera && !carrera) ? 'la carrera' : null;
