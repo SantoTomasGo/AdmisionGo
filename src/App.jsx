@@ -18,6 +18,17 @@ import GuiaFuentes from './pages/GuiaFuentes.jsx';
 import Bienvenida from './pages/Bienvenida.jsx';
 import logoAdmisionGo from './assets/logo-admisiongo.svg';
 
+const PLANTILLA_PRIMER_CONTACTO_SIN_CARRERA = {
+  id: 'base:whatsapp/primer_contacto_general',
+  canal: 'whatsapp',
+  categoria: 'primer_contacto_general',
+  nombre: 'Primer contacto · Sin carrera',
+  asunto: '',
+  cuerpo: 'Hola {{primer_nombre}} 👋\nSoy {{ejecutivo_nombre}}\n{{ejecutivo_cargo}} de *Santo Tomás*, vi que te interesa estudiar en modalidad Online.\n\n¿Te puedo ayudar con información o dudas?',
+  owner: null,
+  favorita: true,
+};
+
 export default function App() {
   const [sesion, setSesion] = useState(undefined);
   useEffect(() => {
@@ -50,7 +61,10 @@ function Plataforma() {
 
   const avisar = useCallback((m) => { setToast(m); setTimeout(() => setToast(null), 3200); }, []);
   const recargarCatalogo = useCallback(() => catalogo.carreras().then(setCarreras).catch((e) => avisar(e.message)), [avisar]);
-  const recargarPlantillas = useCallback(() => plApi.lista().then(setPlantillas).catch(() => {}), []);
+  const recargarPlantillas = useCallback(() => plApi.lista().then((lista) => {
+    const tieneBase = lista.some((p) => p.canal === 'whatsapp' && p.categoria === 'primer_contacto_general');
+    setPlantillas(tieneBase ? lista : [...lista, PLANTILLA_PRIMER_CONTACTO_SIN_CARRERA]);
+  }).catch(() => {}), []);
   const limpiarCacheAplicacion = useCallback(async () => {
     // Solo elimina cachés técnicas del navegador. No toca localStorage,
     // IndexedDB ni ningún dato de Supabase (historial, postulantes, perfiles
