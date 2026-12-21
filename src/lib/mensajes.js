@@ -19,6 +19,7 @@ export const llevaFicha = (carrera, tipo) => Boolean(carrera?.id) && CON_FICHA.i
 export const TIPOS = [
   { id: 'propuesta', nombre: 'Propuesta con valores', necesitaCarrera: true },
   { id: 'primer_contacto', nombre: 'Primer contacto' },
+  { id: 'primer_contacto_general', nombre: 'Primer contacto · Sin carrera' },
   { id: 'presentacion_carrera', nombre: 'Información de la carrera', necesitaCarrera: true },
   { id: 'seguimiento', nombre: 'Seguimiento' },
   { id: 'matricula', nombre: 'Cómo matricularse' },
@@ -30,6 +31,17 @@ export const TIPOS = [
   { id: 'remarketing', nombre: 'Remarketing', necesitaCarrera: true },
   { id: 'cierre', nombre: 'Bienvenida' },
 ];
+
+// Orden de atención: desde el primer contacto hasta el cierre o la reactivación.
+export const ORDEN_CATEGORIAS = [
+  'primer_contacto', 'primer_contacto_general', 'presentacion_carrera', 'beneficios',
+  'seguimiento', 'consultas', 'objeciones', 'propuesta', 'cotizacion', 'matricula',
+  'recordatorio', 'cierre', 'reactivacion', 'remarketing',
+];
+export const ordenarPlantillas = (a, b) => {
+  const categoria = (p) => ORDEN_CATEGORIAS.indexOf(p.categoria) < 0 ? 999 : ORDEN_CATEGORIAS.indexOf(p.categoria);
+  return categoria(a) - categoria(b) || String(a.nombre ?? '').localeCompare(String(b.nombre ?? ''), 'es');
+};
 
 function plantillaPara(plantillas, canal, tipo, plantillaId = '') {
   const de = (c) => plantillas.filter((p) => p.canal === c && p.categoria === tipo);
