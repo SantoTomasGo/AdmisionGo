@@ -320,10 +320,21 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 
 /* Mensajes listos */
 .mensajes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.mensajes-columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.mensajes-columna { border: 1px solid var(--borde); border-radius: 16px; padding: 12px; background: #f8fbfa; }
+.mensajes-columna-remarketing { background: #fffaf5; border-color: #f0d5b7; }
+.mensajes-columna-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 10px; }
+.mensajes-columna-cabecera h2 { margin: 0; color: var(--marca-primario); font-family: var(--fuente-titulos); font-size: 23px; }
+.mensajes-columna-cabecera p { margin: 2px 0 0; }
+.mensajes-contador { min-width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--marca-primario); color: #fff; font-weight: 700; }
+.mensajes-lista { display: grid; gap: 10px; }
 .mensaje { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-.mensaje header { display: flex; flex-direction: column; }
+.mensaje header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mensaje-ultimo { border-color: var(--marca-primario); box-shadow: 0 0 0 2px rgba(0, 143, 123, .12); }
+.mensaje-ultimo-tag { color: var(--marca-primario); font-size: 11px; font-weight: 700; white-space: nowrap; }
 .mensaje b { font-family: var(--fuente-titulos); font-weight: 500; font-size: 18px; color: var(--marca-primario); }
 .mensaje pre { white-space: pre-wrap; font-family: inherit; font-size: 13.5px; background: #f6f8f7; border-radius: 10px; padding: 12px; margin: 0; max-height: 220px; overflow: auto; flex: 1; }
+@media (max-width: 900px) { .mensajes-columnas { grid-template-columns: 1fr; } }
 
 /* Mi cuenta y bienvenida */
 .angosto { max-width: 760px; }
