@@ -1,5 +1,5 @@
 // Acceso rápido de la extensión: postulantes, carreras, mensajes y gestiones sin abrir la plataforma.
-// Los datos vienen de la plataforma (la copia la deja puente.js); lo que se registra aquí
+// Los datos vienen de la plataforma (la copia la deja el content script); lo que se registra aquí
 // se guarda como "pendiente" y la plataforma lo incorpora apenas está abierta.
 import { abrirPlataforma } from './lib/plataforma.js';
 import { portapapeles } from './lib/conectores.js';
