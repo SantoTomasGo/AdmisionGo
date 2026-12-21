@@ -17,6 +17,28 @@ import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
 
 const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '' };
+const normalizarCarrera = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const esOnline = (c) => {
+  const datos = [c?.nombre, c?.titulo, ...(c?.modalidades ?? []), ...(c?.sedes ?? [])].join(' ');
+  return /online|distancia|e learning|elearning/i.test(datos) && !/presencial/i.test(datos);
+};
+function encontrarCarrera(carreras, nombre, conValores = new Set()) {
+  const buscada = normalizarCarrera(nombre);
+  if (!buscada) return null;
+  const candidatas = carreras.filter(esOnline);
+  const exactas = candidatas.filter((c) => normalizarCarrera(c.nombre) === buscada);
+  if (exactas.length) return exactas.sort((a, b) => Number(conValores.has(b.id)) - Number(conValores.has(a.id)))[0];
+  const palabras = new Set(buscada.split(' ').filter((x) => x.length > 2));
+  return candidatas
+    .map((c) => {
+      const nombreCarrera = normalizarCarrera(c.nombre);
+      const coincidencias = nombreCarrera.split(' ').filter((x) => palabras.has(x)).length;
+      const contiene = nombreCarrera.includes(buscada) || buscada.includes(nombreCarrera);
+      return { carrera: c, puntaje: (contiene ? 100 : 0) + coincidencias, valores: conValores.has(c.id) ? 1 : 0 };
+    })
+    .filter((x) => x.puntaje > 0)
+    .sort((a, b) => b.puntaje - a.puntaje || b.valores - a.valores || a.carrera.nombre.localeCompare(b.carrera.nombre, 'es'))[0]?.carrera ?? null;
+}
 const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Vista previa con el formato que WhatsApp muestra (*negrita*, _cursiva_, ~tachado~).
 const vistaWsp = (t) => escHtml(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g, '$1<i>$2</i>').replace(/~([^~\n]+)~/g, '<s>$1</s>').replace(/(https?:\/\/\S+)/g, '<u>$1</u>');
@@ -36,8 +58,9 @@ export default function Atender() {
   const [conValores, setConValores] = useState(new Set());
   const [canal, setCanal] = useState(params.get('canal') === 'outlook' ? 'outlook' : 'whatsapp');
   const [tipo, setTipo] = useState(() => { const t = params.get('tipo') ?? 'propuesta'; return t === 'cotizacion' ? 'propuesta' : t; });
+  const [modo, setModo] = useState(() => params.get('remarketing') === '1' ? 'remarketing' : localStorage.getItem('st-admision-modo') || 'troncal');
   const [cond, setCond] = useState({ descArancel: '', descMatricula: '' });
-  const [frase, setFrase] = useState('');
+  const [frase, setFrase] = useState(() => params.get('mensaje') ?? '');
   const [extra, setExtra] = useState({});
   const [editado, setEditado] = useState(null);
   const [listo, setListo] = useState(null);
@@ -55,6 +78,48 @@ export default function Atender() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (carreraId) catalogo.valores(carreraId).then(setValores); else setValores([]); }, [carreraId]);
   useEffect(() => { setEditado(null); setListo(null); }, [carreraId, canal, tipo, cond, frase, cli, extra]);
+  useEffect(() => { localStorage.setItem('st-admision-modo', modo); }, [modo]);
+  useEffect(() => {
+    const programa = params.get('programa');
+    if (carreraId || !programa || !carreras.length) return;
+    const encontrada = encontrarCarrera(carreras, programa, conValores);
+    if (encontrada) { setCarreraId(encontrada.id); setQ(encontrada.nombre); }
+  }, [carreras, carreraId, params, conValores]);
+  useEffect(() => {
+    if (params.get('remarketing') !== '1' || params.get('mensaje') || frase || !perfil?.nombre) return;
+    const nombre = String(perfil.nombre).trim();
+    const primerNombre = String(cli.nombre || '').trim().split(/\s+/)[0] || 'Hola';
+    const programa = params.get('programa') || 'la carrera que te interesaba';
+    setFrase(`Hola ${primerNombre} 👋 Soy ${nombre}, de Santo Tomás.\n\nHace un tiempo dejaste tus datos porque te interesaba ${programa} y quería retomar el contacto contigo.\n\n¿Alguien te alcanzó a contar sobre las becas y la continuidad de estudios?`);
+  }, [perfil?.nombre, cli.nombre, params, frase]);
+  useEffect(() => {
+    if (params.get('mensaje') || params.get('remarketing') === '1') return;
+    const clave = cli.telefono || cli.email;
+    if (!clave || frase) return;
+    try {
+      const memoria = JSON.parse(localStorage.getItem(`st-admision-memoria-${clave}`) || 'null');
+      if (memoria?.modo) setModo(memoria.modo);
+      if (memoria?.tipo) setTipo(memoria.tipo);
+      if (memoria?.frase) setFrase(memoria.frase);
+    } catch {}
+  }, [cli.telefono, cli.email]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function mensajeRemarketing() {
+    const cliente = String(cli.nombre || 'Hola').trim().split(/\s+/)[0];
+    const ejecutivo = String(perfil?.nombre || 'tu ejecutivo de admisión').trim();
+    const programa = carrera?.nombre || params.get('programa') || 'la carrera que te interesaba';
+    return `Hola ${cliente} 👋 Soy ${ejecutivo}, de Santo Tomás.\n\nHace un tiempo dejaste tus datos porque te interesaba ${programa} y quería retomar el contacto contigo.\n\n¿Alguien te alcanzó a contar sobre las becas y la continuidad de estudios?`;
+  }
+  function cambiarModo(nuevo) {
+    setModo(nuevo);
+    if (nuevo === 'remarketing') { setTipo('seguimiento'); setFrase(mensajeRemarketing()); }
+    else { setTipo('primer_contacto'); setFrase(''); }
+  }
+  function guardarMemoria() {
+    const clave = cli.telefono || cli.email;
+    if (!clave) return;
+    localStorage.setItem(`st-admision-memoria-${clave}`, JSON.stringify({ modo, tipo, frase, carrera: carrera?.nombre || '', fecha: new Date().toISOString() }));
+  }
 
   // Ficha de la carrera (imagen base + logo + valores con descuento), compuesta en el momento.
   // Con trato femenino se usa la foto con una mujer, si la carrera la tiene.
@@ -94,7 +159,7 @@ export default function Atender() {
   const tipoInfo = TIPOS.find((t) => t.id === tipo);
   const opciones = useMemo(() => {
     const n = normalizarTexto(q);
-    return carreras.filter((c) => !n || normalizarTexto(`${c.nombre} ${c.titulo ?? ''} ${c.institucion}`).includes(n))
+    return carreras.filter((c) => esOnline(c) && (!n || normalizarTexto(`${c.nombre} ${c.titulo ?? ''} ${c.institucion}`).includes(n)))
       .sort((a, b) => Number(conValores.has(b.id)) - Number(conValores.has(a.id)) || a.nombre.localeCompare(b.nombre, 'es')).slice(0, 60);
   }, [carreras, q, conValores]);
   const coinciden = buscaP.length > 1 ? lista.filter((p) => normalizarTexto(`${p.nombre} ${p.rut ?? ''} ${p.telefono ?? ''}`).includes(normalizarTexto(buscaP))).slice(0, 6) : [];
@@ -126,6 +191,7 @@ export default function Atender() {
       await propuestas.guardar({ postulante_id: p.id, titulo: `Propuesta ${carrera.nombre}`, datos: { fecha: new Date().toISOString(), postulante: { nombre: p.nombre, rut: p.rut, email: p.email, telefono: p.telefono }, items: [item], beneficios: [], mensaje: frase, ejecutivo: { nombre: perfil.nombre, cargo: perfil.cargo, telefono: perfil.telefono, correo: perfil.correo, sede: perfil.sede } } });
     }
     await interacciones.registrar({ postulante_id: p.id, canal: medio, tipo, asunto: gen.asunto || tipoInfo?.nombre, contenido: texto });
+    guardarMemoria();
     setPost(p);
     setListo({ post: p });
     postulantes.lista().then(setLista);
@@ -226,6 +292,14 @@ export default function Atender() {
 
         <section className="paso">
           <h2><span>3</span> ¿Qué quieres enviar?</h2>
+          <div className="modos-mensaje">
+            <span className="suave">Modo de trabajo</span>
+            <div className="chips">
+              <button className={`chip ${modo === 'remarketing' ? 'on' : ''}`} onClick={() => cambiarModo('remarketing')}>Remarketing</button>
+              <button className={`chip ${modo === 'troncal' ? 'on' : ''}`} onClick={() => cambiarModo('troncal')}>Troncal</button>
+            </div>
+            <p className="suave peq">{modo === 'remarketing' ? 'Reactivación con memoria de carrera, contacto e historial.' : 'Mensajes generales de admisión, orientación y propuestas.'}</p>
+          </div>
           <div className="canales">
             <button className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" /> WhatsApp</button>
             <button className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" /> Correo Outlook</button>
