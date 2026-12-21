@@ -44,10 +44,8 @@ export function elegirValor(valores = [], { sede, jornada } = {}) {
 }
 
 export function avisoValor(v) {
-  if (!v) return 'Valores por confirmar con la lista oficial vigente.';
-  if (v.estado === 'verificado') return `Valores ${v.anio} · fuente oficial, consultada el ${fecha(v.fecha_consulta)}.`;
-  if (v.estado === 'secundario') return `Valores ${v.anio}`;
-  return `Valores ${v.anio} pendientes de verificación. Confirmar antes de enviar.`;
+  if (!v) return 'Valores por confirmar.';
+  return `Valores ${v.anio}`;
 }
 
 function bloqueValores(v, corto = false) {
@@ -57,7 +55,6 @@ function bloqueValores(v, corto = false) {
   if (v.arancel_anual != null) lineas.push(`${corto ? '• ' : '- '}Arancel anual ${v.anio}: ${pesos(v.arancel_anual)}`);
   if (v.cuotas && v.arancel_anual != null) lineas.push(`${corto ? '• ' : '- '}Arancel en ${v.cuotas} cuotas de ${pesos(Math.round(v.arancel_anual / v.cuotas))} aprox.`);
   if (v.sede || v.jornada) lineas.push(`${corto ? '• ' : '- '}${[v.sede, v.jornada].filter(Boolean).join(' · ')}`);
-  lineas.push(corto ? `_${avisoValor(v)}_` : `(${avisoValor(v)})`);
   return lineas.join('\n');
 }
 
@@ -111,6 +108,7 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
     rut: postulante.rut,
     telefono: postulante.telefono,
     email: postulante.email,
+    mes_interes: postulante.mes_interes,
     carrera: carrera?.nombre ?? postulante.carrera_texto,
     institucion: institucion,
     institucion_nombre: institucion ? INSTITUCIONES[institucion] : null,
