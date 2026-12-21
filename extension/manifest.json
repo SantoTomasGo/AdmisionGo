@@ -1,15 +1,9 @@
 {
   "manifest_version": 3,
   "name": "AdmisionGo WhatsApp",
-<<<<<<< HEAD
-  "version": "3.0.33",
-  "description": "Mapea leads de CRM STOL y prepara de forma controlada mensajes, fichas y mallas de AdmisionGo.",
-  "action": { "default_popup": "popup.html", "default_title": "AdmisionGo WhatsApp 3.0.33" },
-=======
   "version": "3.0.34",
   "description": "Mapea leads de CRM STOL y prepara de forma controlada mensajes, fichas y mallas de AdmisionGo.",
   "action": { "default_popup": "popup.html", "default_title": "AdmisionGo WhatsApp 3.0.34" },
->>>>>>> 66d9cef (Distribuir flujo de atencion sin scroll AdmisionGo 2.13.46)
   "background": { "service_worker": "fondo.js", "type": "module" },
   "permissions": ["tabs", "scripting", "storage", "clipboardWrite"],
   "host_permissions": [
