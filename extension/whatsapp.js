@@ -18,6 +18,7 @@
   const visible = (element) => Boolean(element && element.getClientRects().length);
   const label = (element) => `${element?.getAttribute?.('aria-label') || ''} ${element?.getAttribute?.('title') || ''} ${element?.innerText || ''} ${element?.getAttribute?.('data-testid') || ''} ${element?.getAttribute?.('data-icon') || ''}`.toLowerCase();
   const valueOf = (element) => element?.isContentEditable ? (element.innerText || '') : (element?.value || '');
+  const comparableText = (value) => String(value ?? '').replace(/\r\n/g, '\n').replace(/\u200b/g, '').replace(/\u00a0/g, ' ').trim();
   const messageBox = () => Array.from(document.querySelectorAll('#main footer [contenteditable="true"][role="textbox"], #main footer div[contenteditable="true"]')).find(visible);
 
   function capsule() {
@@ -122,11 +123,11 @@
         if (valueOf(element).trim()) element.replaceChildren();
         element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContentBackward', data: null }));
         element.dispatchEvent(new Event('change', { bubbles: true }));
-        return Boolean(await wait(() => !valueOf(element).trim(), 1200, 100));
+        return Boolean(await wait(() => !comparableText(valueOf(element)), 1200, 100));
       }
       const inserted = document.execCommand('insertText', false, text);
       element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }));
-      return Boolean(inserted && await wait(() => valueOf(element).includes(text), 1200, 100));
+      return Boolean(inserted && await wait(() => comparableText(valueOf(element)) === comparableText(text), 1200, 100));
     }
     const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
     if (!descriptor?.set) return false;
@@ -209,7 +210,8 @@
   async function clearDraft(id) {
     const box = messageBox();
     if (!box) throw new Error('No encontré la caja de mensaje');
-    if (valueOf(box).trim() && !await write(box, '')) throw new Error('No pude limpiar el borrador anterior');
+    if (!await write(box, '')) throw new Error('No pude limpiar el borrador anterior');
+    if (comparableText(valueOf(box))) throw new Error('WhatsApp conservó el borrador anterior; no escribiré encima');
     report(id, '7/8', 'caja de mensaje limpia');
   }
 
@@ -269,12 +271,14 @@
       const caption = await wait(captionBox, 8000);
       if (!caption) throw new Error('WhatsApp no mostró el campo de texto de la ficha');
       if (!await write(caption, p.texto || '')) throw new Error('No pude escribir el texto en la ficha');
+      if (comparableText(valueOf(caption)) !== comparableText(p.texto || '')) throw new Error('WhatsApp no dejó un solo texto en la ficha; no enviaré');
       report(p.id, '8/8', 'texto y ficha preparados en un solo mensaje; presiona Enviar');
     } else {
       const box = await wait(messageBox, 10000);
       if (!box) throw new Error('No pude encontrar la caja del chat abierto');
       try { await navigator.clipboard?.writeText?.(p.texto || ''); } catch {}
       if (!await write(box, p.texto || '')) throw new Error('No pude pegar el texto en la caja de WhatsApp');
+      if (comparableText(valueOf(box)) !== comparableText(p.texto || '')) throw new Error('WhatsApp no dejó un solo texto; no enviaré');
       report(p.id, '8/8', 'texto preparado; revisa y presiona Enviar');
     }
     if (p.documento?.datos) report(p.id, 'texto enviado; puedes preparar la malla');
