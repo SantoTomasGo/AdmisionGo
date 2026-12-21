@@ -23,6 +23,7 @@
    "cuerpo":"Hola {{primer_nombre}}:\n\n¡Felicitaciones por tu matrícula en {{carrera}}! Fue un gusto acompañarte en este proceso.\n\nSigo disponible para cualquier duda antes del inicio de clases.\n\n{{firma}}"},
 
   {"canal":"whatsapp","categoria":"primer_contacto","nombre":"Primer contacto","cuerpo":"Hola {{primer_nombre}} 👋\nSoy {{ejecutivo_nombre}}, {{ejecutivo_cargo}} de *Santo Tomás*.\n\nVi que te interesa *{{carrera}}*{{#si sede}} en {{sede}}{{/si}}. ¿Te puedo ayudar con información o dudas?"},
+  {"canal":"whatsapp","categoria":"primer_contacto_general","nombre":"Primer contacto · Sin carrera","cuerpo":"Hola {{primer_nombre}} 👋\nSoy {{ejecutivo_nombre}}\n{{ejecutivo_cargo}} de *Santo Tomás*, vi que te interesa estudiar en modalidad Online.\n\n¿Te puedo ayudar con información o dudas?"},
   {"canal":"whatsapp","categoria":"presentacion_carrera","nombre":"Presentación de carrera","cuerpo":"{{primer_nombre}}, te resumo *{{carrera}}*:\n\n{{ficha_carrera_corta}}\n{{#si malla_url}}\n📄 Malla: {{malla_url}}{{/si}}\n\n¿Quieres que te prepare los valores?"},
   {"canal":"whatsapp","categoria":"cotizacion","nombre":"Envío de cotización","cuerpo":"{{primer_nombre}}, aquí va tu cotización de *{{carrera}}*:\n\n{{bloque_valores_corto}}\n\n¿La revisamos juntos por llamada?"},
   {"canal":"whatsapp","categoria":"matricula","nombre":"Información de matrícula","cuerpo":"Para matricularte en *{{carrera}}* necesitas:\n\n{{documentos_matricula}}\n\nTambién puedes hacerlo en línea: matriculaonline.santotomas.cl\n¿Te ayudo?"},
