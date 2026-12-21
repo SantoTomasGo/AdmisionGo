@@ -28,6 +28,14 @@
     box.id = 'admisiongo-whatsapp-flow-322';
     box.innerHTML = `<div data-head><strong>AdmisionGo · WhatsApp ${EXT_VERSION}</strong><button type="button" data-toggle aria-label="Expandir cápsula">+</button></div><div data-current>Iniciando…</div><div data-actions></div><button type="button" data-copy-log>Copiar log de diagnóstico</button><ol data-log></ol>`;
     Object.assign(box.style, { position: 'fixed', bottom: '18px', right: '18px', zIndex: '2147483647', width: '320px', maxHeight: '560px', overflow: 'auto', padding: '10px 12px', borderRadius: '12px', background: '#073b35', color: '#fff', font: '13px Segoe UI,Arial,sans-serif', boxShadow: '0 5px 24px #0008', userSelect: 'none' });
+    chrome.storage.local.get('admisiongoCapsulaPosicion').then(({ admisiongoCapsulaPosicion }) => {
+      if (!admisiongoCapsulaPosicion) return;
+      if (Number.isFinite(admisiongoCapsulaPosicion.left) && Number.isFinite(admisiongoCapsulaPosicion.top)) {
+        box.style.left = `${Math.max(4, Math.min(window.innerWidth - box.offsetWidth - 4, admisiongoCapsulaPosicion.left))}px`;
+        box.style.top = `${Math.max(4, Math.min(window.innerHeight - box.offsetHeight - 4, admisiongoCapsulaPosicion.top))}px`;
+        box.style.right = 'auto'; box.style.bottom = 'auto';
+      }
+    }).catch(() => {});
     const head = box.querySelector('[data-head]');
     Object.assign(head.style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'move' });
     box.querySelector('strong').style.display = 'block';
@@ -51,7 +59,11 @@
       const dx = event.clientX - rect.left, dy = event.clientY - rect.top;
       box.style.left = `${rect.left}px`; box.style.top = `${rect.top}px`; box.style.right = 'auto'; box.style.bottom = 'auto';
       const move = (e) => { box.style.left = `${Math.max(4, Math.min(window.innerWidth - box.offsetWidth - 4, e.clientX - dx))}px`; box.style.top = `${Math.max(4, Math.min(window.innerHeight - box.offsetHeight - 4, e.clientY - dy))}px`; };
-      const stop = () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', stop); };
+      const stop = () => {
+        document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', stop);
+        const finalRect = box.getBoundingClientRect();
+        chrome.storage.local.set({ admisiongoCapsulaPosicion: { left: finalRect.left, top: finalRect.top } }).catch(() => {});
+      };
       document.addEventListener('pointermove', move); document.addEventListener('pointerup', stop, { once: true });
       event.preventDefault();
     };
