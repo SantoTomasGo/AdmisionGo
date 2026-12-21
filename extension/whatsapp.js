@@ -270,17 +270,12 @@
       if (!caption) throw new Error('WhatsApp no mostró el campo de texto de la ficha');
       if (!await write(caption, p.texto || '')) throw new Error('No pude escribir el texto en la ficha');
       report(p.id, '8/8', 'texto y ficha preparados en un solo mensaje; presiona Enviar');
-      if (!await wait(() => !preview(), 300000, 400)) throw new Error('La ficha sigue sin enviarse manualmente');
-      report(p.id, '8/8', 'mensaje con texto y ficha enviado manualmente');
     } else {
       const box = await wait(messageBox, 10000);
       if (!box) throw new Error('No pude encontrar la caja del chat abierto');
       try { await navigator.clipboard?.writeText?.(p.texto || ''); } catch {}
       if (!await write(box, p.texto || '')) throw new Error('No pude pegar el texto en la caja de WhatsApp');
       report(p.id, '8/8', 'texto preparado; revisa y presiona Enviar');
-      if (!await wait(() => { const current = messageBox(); return current && !valueOf(current).trim(); }, 300000, 500)) {
-        throw new Error('El texto sigue sin enviarse manualmente');
-      }
     }
     if (p.documento?.datos) report(p.id, 'texto enviado; puedes preparar la malla');
     return { ok: true, motivo: 'Flujo preparado y confirmado; revisa y envía manualmente.' };
