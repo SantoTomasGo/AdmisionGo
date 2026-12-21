@@ -1,16 +1,24 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500&display=swap"></head>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdmisionGo WhatsApp</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
 <body>
   <header>
-    <img src="iconos/st-48.png" alt="">
-    <div class="titulo"><b>Admisión Santo Tomás</b><span id="hola">Tu acceso rápido</span></div>
-    <button id="abrir" class="cab" title="Abrir la plataforma completa">Plataforma</button>
+    <h1>AdmisionGo</h1>
+    <span id="hola">Cargando…</span>
   </header>
-  <div id="nueva" class="nueva" hidden><span id="nueva-t"></span><button id="nueva-b">Actualizar ahora</button></div>
-  <div class="buscador"><input id="q" placeholder="Buscar postulante o carrera" autocomplete="off"></div>
-  <main id="vista"></main>
-  <footer><span id="wsp" class="estado"></span></footer>
-  <div id="msg" role="status"></div>
+  <main>
+    <input id="q" type="search" placeholder="Buscar postulante o carrera" autocomplete="off">
+    <div id="vista"></div>
+  </main>
+  <p id="wsp" class="estado"></p>
+  <div id="msg"></div>
+  <div id="nueva" class="nueva" hidden><span id="nueva-t"></span><button id="nueva-b" hidden></button></div>
+  <button id="abrir" hidden>Abrir plataforma</button>
   <script type="module" src="popup.js"></script>
-</body></html>
+</body>
+</html>
