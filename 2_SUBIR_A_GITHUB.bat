@@ -64,16 +64,16 @@ if exist "%NPM%" (
 )
 
 :publicar
+git -C "%ROOT%" checkout -B main >nul 2>&1
 git -C "%ROOT%" add -A
 git -C "%ROOT%" diff --cached --quiet
 if not errorlevel 1 (
   echo No hay cambios nuevos para subir.
-  pause
-  exit /b 0
 )
 
 set "MSG=Distribuir flujo de atencion sin scroll AdmisionGo 2.13.46"
-git -C "%ROOT%" commit -m "%MSG%"
+git -C "%ROOT%" diff --cached --quiet
+if errorlevel 1 git -C "%ROOT%" commit -m "%MSG%"
 if errorlevel 1 (
   echo No se pudo crear el commit.
   pause
@@ -81,6 +81,14 @@ if errorlevel 1 (
 )
 
 echo Sincronizando con GitHub antes de publicar...
+if exist "%ROOT%\.git\rebase-merge" (
+  echo Limpiando una sincronizacion anterior que quedo detenida...
+  rmdir /s /q "%ROOT%\.git\rebase-merge"
+)
+if exist "%ROOT%\.git\rebase-apply" (
+  echo Limpiando una sincronizacion anterior que quedo detenida...
+  rmdir /s /q "%ROOT%\.git\rebase-apply"
+)
 git -C "%ROOT%" pull --rebase origin main
 if errorlevel 1 (
   echo Hay un conflicto o GitHub requiere iniciar sesion.
