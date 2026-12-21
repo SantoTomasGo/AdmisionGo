@@ -8,8 +8,8 @@ import { componerFicha, blobABase64, ESTILOS_FICHA } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
-import { htmlCorreo, armarEml, abrirEnOutlook, nombreEml, logoPng, aJpeg } from '../lib/correo.js';
-import { copiarHtml, copiarTexto } from '../lib/portapapeles.js';
+import { htmlCorreo, armarEml, abrirEnOutlook, nombreEml, logoPng, aEmailHero } from '../lib/correo.js';
+import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
 import { enviarWhatsApp, puedeCompartir, compartirEnCelular } from '../lib/whatsapp.js';
 import { cargarMalla } from '../lib/malla.js';
 import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES } from '../lib/formato.js';
@@ -158,11 +158,15 @@ export default function Atender() {
     await registrar(canal);
     avisar(canal === 'outlook' ? 'Correo copiado. En Outlook: Nuevo correo → Ctrl+V' : 'Mensaje copiado');
   }
+  async function copiarFicha() {
+    const ok = await copiarImagen(ficha?.blob);
+    avisar(ok ? 'Ficha PNG copiada. Pégala con Ctrl+V en WhatsApp.' : 'No se pudo copiar la ficha PNG. Revisa el permiso del portapapeles.');
+  }
   // Correo listo en Outlook: destinatario, asunto, logo, ficha y firma. El ejecutivo revisa y envía.
   const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
-    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: conFicha && ficha ? await aJpeg(ficha.blob) : null, adjuntos: conMalla && malla ? [malla] : [] });
+    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: conFicha && ficha ? await aEmailHero(ficha.blob) : null, adjuntos: conMalla && malla ? [malla] : [] });
     const r = await abrirEnOutlook(eml, nombreEml(asunto));
     avisar(r.motivo);
     await registrar('outlook');
@@ -286,6 +290,7 @@ export default function Atender() {
             {canal === 'whatsapp' ? <>
               <button className="btn wsp grande" disabled={(!celular && !telefonoWhatsApp(cli.telefono)) || Boolean(bloqueo)} onClick={enviarWsp} title={celular || telefonoWhatsApp(cli.telefono) ? '' : 'Agrega el teléfono en el paso 1'}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : 'Enviar por WhatsApp'}</button>
               <button className="btn" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="copiar" t={16} /> Copiar mensaje</button>
+              {ficha && <button className="btn" disabled={Boolean(bloqueo)} onClick={copiarFicha}><Icono n="copiar" t={16} /> Copiar ficha PNG</button>}
               {ficha && <a className="btn" href={ficha.url} download={`${carrera.nombre}.png`}><Icono n="documento" t={16} /> Descargar ficha</a>}
             </> : <>
               <button className="btn pri grande" disabled={Boolean(bloqueo)} onClick={abrirOutlook}><Icono n="correo" /> Abrir en Outlook</button>

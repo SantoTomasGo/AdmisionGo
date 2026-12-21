@@ -11,10 +11,55 @@ export default function MiCuenta() {
   const firmaRef = useRef(null);
   const set = (k) => (e) => setP({ ...p, [k]: e.target.value });
 
+  async function fotoComprimida(file) {
+    const src = URL.createObjectURL(file);
+    try {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      const side = Math.min(image.naturalWidth, image.naturalHeight);
+      const x = (image.naturalWidth - side) / 2;
+      const y = (image.naturalHeight - side) / 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = 256; canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, x, y, side, side, 0, 0, 256, 256);
+      return canvas.toDataURL('image/jpeg', 0.84);
+    } finally { URL.revokeObjectURL(src); }
+  }
+
+  async function importarFoto(e) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) { avisar('Selecciona una foto PNG, JPG o WEBP'); return; }
+    if (file.size > 6 * 1024 * 1024) { avisar('La foto no puede superar 6 MB'); return; }
+    try {
+      const foto_data = await fotoComprimida(file);
+      setP((actual) => ({ ...actual, foto_data }));
+      avisar('Foto cargada. Presiona Guardar');
+    } catch { avisar('No se pudo leer la foto'); }
+  }
+
   async function guardar() {
     const firma_html = firmaRef.current?.innerHTML.trim() ? firmaRef.current.innerHTML : '';
     setPerfil(await api.guardar({ ...p, firma_html }));
     avisar('Datos guardados');
+  }
+  function importarFirma(e) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.type !== 'image/png') { avisar('Selecciona una imagen PNG'); return; }
+    if (file.size > 3 * 1024 * 1024) { avisar('La firma PNG no puede superar 3 MB'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (!firmaRef.current || typeof reader.result !== 'string') return;
+      firmaRef.current.innerHTML = `<img src="${reader.result}" alt="Firma institucional" style="display:block;max-width:520px;height:auto">`;
+      avisar('Firma PNG importada. Presiona Guardar');
+    };
+    reader.onerror = () => avisar('No se pudo leer la firma PNG');
+    reader.readAsDataURL(file);
   }
   function descargar() {
     const a = document.createElement('a');
@@ -36,10 +81,22 @@ export default function MiCuenta() {
         <div className="dos"><label>Nombre y apellido<input value={p.nombre ?? ''} onChange={set('nombre')} /></label><label>Cargo<input value={p.cargo ?? ''} onChange={set('cargo')} /></label></div>
         <div className="dos"><label>Sede<input value={p.sede ?? ''} onChange={set('sede')} /></label><label>Teléfono o WhatsApp<input value={p.telefono ?? ''} onChange={set('telefono')} /></label></div>
         <label>Correo institucional<input value={p.correo ?? ''} onChange={set('correo')} /></label>
+        <h2 className="mt">Tu foto de usuario</h2>
+        <p className="suave">Se recorta al centro y se guarda como una miniatura privada para tu avatar de AdmisionGo.</p>
+        <div className="foto-perfil-editor">
+          <div className="foto-perfil-preview">{p.foto_data ? <img src={p.foto_data} alt="Vista previa de tu foto" /> : <span>{(p.nombre || 'Mi cuenta').split(' ').slice(0, 2).map(x => x[0]).join('').toUpperCase()}</span>}</div>
+          <div className="col foto-perfil-acciones">
+            <label className="btn">Subir foto<input type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" onChange={importarFoto} hidden /></label>
+            {p.foto_data && <button type="button" className="btn" onClick={() => setP({ ...p, foto_data: '' })}>Quitar foto</button>}
+          </div>
+        </div>
         <h2 className="mt">Firma de tus correos</h2>
         <p className="suave">Si tienes la firma oficial con logo, ábrela en Outlook, cópiala y pégala aquí. Si lo dejas vacío, se usa una firma con tus datos.</p>
         <div ref={firmaRef} className="firma-pegar" contentEditable suppressContentEditableWarning dangerouslySetInnerHTML={{ __html: perfil.firma_html || '' }} />
-        <button className="btn pri" onClick={guardar}><Icono n="guardar" t={16} /> Guardar</button>
+        <div className="fila">
+          <label className="btn">Importar firma PNG<input type="file" accept="image/png,.png" onChange={importarFirma} hidden /></label>
+          <button className="btn pri" onClick={guardar}><Icono n="guardar" t={16} /> Guardar</button>
+        </div>
       </section>
       {modoLocal && (
         <section className="panel">
