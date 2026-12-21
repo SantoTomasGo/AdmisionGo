@@ -236,8 +236,17 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .mensajes-atender-cab span { min-width: 20px; padding: 2px 5px; border-radius: 99px; background: #dceee9; text-align: center; font-size: 11px; }
 .mensajes-atender-remarketing .mensajes-atender-cab { color: #9a5c24; }
 .mensajes-atender-remarketing .mensajes-atender-cab span { background: #f4dfc8; }
-.mensajes-atender-lista { display: grid; gap: 5px; }
-.mensaje-opcion { width: 100%; min-width: 0; padding: 7px 8px; border: 1px solid var(--borde); border-radius: 8px; background: #fff; color: var(--texto); font: inherit; font-size: 11.5px; line-height: 1.18; text-align: left; cursor: pointer; }
+.mensajes-atender-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.mensaje-opcion { width: 100%; min-width: 0; min-height: 30px; padding: 5px 6px; border: 1px solid var(--borde); border-radius: 7px; background: #fff; color: var(--texto); font: inherit; font-size: 10.5px; line-height: 1.1; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.mensaje-opcion-primer_contacto, .mensaje-opcion-primer_contacto_general { border-color: #9ec8bd; background: #f1fbf8; color: #075d52; }
+.mensaje-opcion-presentacion_carrera { border-color: #9fc3e6; background: #f3f8fd; color: #1e5a88; }
+.mensaje-opcion-beneficios { border-color: #ead18d; background: #fffaf0; color: #826000; }
+.mensaje-opcion-seguimiento, .mensaje-opcion-consultas { border-color: #b9c7e8; background: #f6f8ff; color: #485c96; }
+.mensaje-opcion-objeciones { border-color: #d4b9e8; background: #fbf6ff; color: #754b91; }
+.mensaje-opcion-propuesta, .mensaje-opcion-cotizacion { border-color: #a9d1b3; background: #f3fbf4; color: #27733a; }
+.mensaje-opcion-matricula, .mensaje-opcion-recordatorio { border-color: #f0c197; background: #fff8f1; color: #a85f20; }
+.mensaje-opcion-cierre { border-color: #b5d9c2; background: #f1fbf5; color: #146b3a; }
+.mensaje-opcion-reactivacion { border-color: #d5c0aa; background: #fbf8f4; color: #765437; }
 .mensaje-opcion:hover, .mensaje-opcion.on { border-color: var(--marca-primario); background: #e8f5f1; color: var(--marca-primario); font-weight: 600; }
 .mensajes-atender-remarketing .mensaje-opcion:hover, .mensajes-atender-remarketing .mensaje-opcion.on { border-color: #c77b36; background: #fff0df; color: #8a501e; }
 .asunto { display: flex; align-items: center; gap: 10px; background: #f6f8f7; border-radius: 10px; padding: 8px 12px; flex-wrap: wrap; }
@@ -259,15 +268,16 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
   .paso h2, .revisar h2 { font-size: 18px; }
   .mensajes-atender-columnas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .mensajes-atender-col { padding: 6px; }
-  .mensajes-atender-lista { gap: 4px; }
-  .mensaje-opcion { padding: 6px 7px; font-size: 11px; }
+  .mensajes-atender-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .mensaje-opcion { padding: 5px 6px; font-size: 10.5px; }
   .wsp-fondo { padding: 12px; }
   .ficha-img { width: 230px; }
 }
 
 @media (min-width: 1500px) {
   .mensajes-atender-columnas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .mensaje-opcion { min-height: 34px; padding: 5px 6px; font-size: 11px; }
+  .mensajes-atender-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mensaje-opcion { min-height: 30px; padding: 5px 6px; font-size: 10.5px; }
   .atender { grid-template-columns: minmax(760px, .95fr) minmax(760px, 1.05fr); }
 }
 
@@ -369,6 +379,8 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .mensaje pre { white-space: pre-wrap; font-family: inherit; font-size: 13.5px; background: #f6f8f7; border-radius: 10px; padding: 12px; margin: 0; max-height: 220px; overflow: auto; flex: 1; }
 @media (max-width: 900px) { .mensajes-columnas { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .mensajes-atender-columnas { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .mensajes-atender-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .mensajes-atender-lista { grid-template-columns: 1fr; } }
 
 /* Mi cuenta y bienvenida */
 .angosto { max-width: 760px; }
