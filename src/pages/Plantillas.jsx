@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { plantillas as api } from '../lib/datos.js';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { TIPOS } from '../lib/mensajes.js';
+import { TIPOS, ordenarPlantillas } from '../lib/mensajes.js';
 
 const NOMBRE_TIPO = Object.fromEntries(TIPOS.map((t) => [t.id, t.nombre]));
 const legible = (s) => String(s ?? '')
@@ -19,7 +19,7 @@ export default function Plantillas() {
   const [ultima, setUltima] = useState(() => {
     try { return JSON.parse(localStorage.getItem('st-admision-ultima-config') || 'null'); } catch { return null; }
   });
-  const lista = plantillas.filter((p) => p.canal === canal);
+  const lista = plantillas.filter((p) => p.canal === canal).sort(ordenarPlantillas);
   const columnas = useMemo(() => ({
     troncal: lista.filter((p) => p.categoria !== 'remarketing'),
     remarketing: lista.filter((p) => p.categoria === 'remarketing'),
