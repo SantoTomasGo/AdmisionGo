@@ -8,7 +8,7 @@ set "REPO=https://github.com/SantoTomasGo/AdmisionGo.git"
 set "NPM=C:\Program Files\nodejs\npm.cmd"
 set "NPM_CACHE=%ROOT%\.npm-cache"
 cd /d "%ROOT%"
-echo Publicador AdmisionGo 2.13.44 - reparacion JSON de publicacion
+echo Publicador AdmisionGo 2.13.45 - scroll y WhatsApp CRM
 
 where git >nul 2>&1
 if errorlevel 1 (
@@ -72,7 +72,7 @@ if not errorlevel 1 (
   exit /b 0
 )
 
-set "MSG=Reparar JSON de publicacion AdmisionGo 2.13.44"
+set "MSG=Corregir scroll y continuidad WhatsApp AdmisionGo 2.13.45"
 git -C "%ROOT%" commit -m "%MSG%"
 if errorlevel 1 (
   echo No se pudo crear el commit.

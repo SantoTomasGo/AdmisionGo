@@ -294,7 +294,7 @@ GoExt **no usa content script persistente**: inyecta la función con `chrome.scr
 - Carpeta local: `C:\Users\eperez26\Documents\Santo Tomás\AdmisionGo-src`
 - Repositorio: `https://github.com/SantoTomasGo/AdmisionGo`, rama `main`.
 - Web publicada: `https://santotomasgo.github.io/AdmisionGo/`
-- Versión de esta entrega: `2.13.44`.
+- Versión de esta entrega: `2.13.45`.
 - Publicación: ejecutar `2_SUBIR_A_GITHUB.bat` desde la carpeta local.
 
 ### Cambios recientes
@@ -307,6 +307,8 @@ GoExt **no usa content script persistente**: inyecta la función con `chrome.scr
 - La plantilla y el modo de trabajo se conservan en memoria local para campañas repetidas.
 - La plantilla de correo conserva logo, ficha, banners y firma del perfil.
 - Se corrigió el BOM UTF-8 que invalidaba `package.json` para `JSON.parse` en Vite; la reparación queda en la versión `2.13.44`.
+- La pantalla Atender usa un único scroll de página; los paneles ya no atrapan el scroll en columnas internas.
+- WhatsApp acepta la solicitud actual aunque la extensión haya perdido el vínculo temporal con CRM al recargarse.
 
 ### Publicación en Windows
 
@@ -328,4 +330,4 @@ GoExt **no usa content script persistente**: inyecta la función con `chrome.scr
 
 ### Próximo paso
 
-Confirmar en GitHub Actions que la versión `2.13.44` compila y verificar un caso de Remarketing y uno Troncal, comprobando que cada mensaje tenga un solo saludo y una sola estructura.
+Confirmar en GitHub Actions que la versión `2.13.45` compila y probar el flujo CRM → AdmisionGo → WhatsApp, comprobando que la ficha y el texto queden preparados sin descartar la solicitud.
