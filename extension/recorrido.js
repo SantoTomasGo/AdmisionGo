@@ -188,8 +188,10 @@
     await guardar('admisiongoEnvioAuto', { telefono: lead.telefono, hasta: Date.now() + 4 * 60000 });
     abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true });
     log('WhatsApp Web', `${lead.nombre}: preparando y enviando…`);
-    const r = await esperarO(envioNuevo(desde, 'whatsapp', true), 4 * 60000);
+    const sinWsp = async () => { const s = await leer('admisiongoSinWhatsApp', null); return s && s.fecha >= desde && s.telefono.slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? 'sinwsp' : false; };
+    const r = await esperarO(async () => (await sinWsp()) || envioNuevo(desde, 'whatsapp', true)(), 4 * 60000);
     await chrome.storage.local.remove('admisiongoEnvioAuto').catch(() => {});
+    if (r === 'sinwsp') { lead.sinWhatsApp = true; log('sin WhatsApp', `${lead.nombre}: el número no está en WhatsApp; anotado en tu registro${lead.email ? ' y sigo con el correo' : ''}`); return false; }
     if (r === 'detener') return false;
     if (r && typeof r === 'object') { await contarWhatsApp(t.cont); return true; }
     log('sin envío', `${lead.nombre}: no se envió en 4 minutos; queda pendiente y sigo con el siguiente`);
@@ -327,7 +329,13 @@
         if (detener) break;
         if (config.gCrm) { paso('WhatsApp del CRM'); contactado = await porWhatsAppCrm(lead) || contactado; }
         if (detener) break;
-        if (config.gCorreo) { paso('correo por Outlook web'); contactado = await porCorreo(lead) || contactado; }
+        // Sin WhatsApp: se sigue de inmediato con el correo (aunque no estuviera marcado), si tiene correo.
+        if (config.gCorreo || (lead.sinWhatsApp && lead.email)) { paso('correo por Outlook web'); contactado = await porCorreo(lead) || contactado; }
+        if (lead.sinWhatsApp && contactado) {
+          // La nota de la tipificación en el CRM dice que el número no tiene WhatsApp.
+          const e = await leer('admisiongoUltimoEnvio', null);
+          if (e && !/^Sin WhatsApp/.test(e.texto || '')) await guardar('admisiongoUltimoEnvio', { ...e, texto: `Sin WhatsApp: el número ${lead.telefono} no está en WhatsApp. Contactado por correo.\n\n${e.texto || ''}` });
+        }
         if (detener) break;
         if (contactado && config.tipificar) { paso('tipificando en el CRM'); await tipificarLead(lead); }
         if (detener) break;

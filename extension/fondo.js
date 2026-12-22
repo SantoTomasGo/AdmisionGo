@@ -257,6 +257,19 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return true;
   }
+  // El número no tiene WhatsApp: aviso para el recorrido y anotación en el registro personal.
+  if (m?.tipo === 'st-sin-whatsapp') {
+    (async () => {
+      const w = await buscarFlujo(m.id).catch(() => null);
+      const tel = String(m.telefono || '').replace(/\D/g, '');
+      const ahora = new Date().toISOString();
+      await chrome.storage.local.set({ admisiongoSinWhatsApp: { telefono: tel, fecha: Date.now() } }).catch(() => {});
+      const { admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get('admisiongoRegistroExterno').catch(() => ({}));
+      const item = { id: `sinwsp|${tel}|${ahora.slice(0, 10)}`, canal: 'whatsapp', sinWhatsApp: true, nombre: w?.nombre || w?.lead?.nombre || '', telefono: tel, email: w?.email || w?.lead?.email || '', asunto: 'Sin WhatsApp', contenido: `El número +${tel} no está en WhatsApp.`, fecha: ahora };
+      if (!cola.some((x) => x.id === item.id)) await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, item].slice(-500) }).catch(() => {});
+    })();
+    return false;
+  }
   if (m?.tipo === 'st-enfocar' && sender.tab?.id != null) {
     // El recorrido vuelve a la pestaña del CRM para tipificar.
     mostrarTab(sender.tab);

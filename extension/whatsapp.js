@@ -218,11 +218,28 @@
     return true;
   }
 
+  // Aviso de WhatsApp «El número … no está en WhatsApp.»: se cierra con OK y se informa (sin reintentar).
+  function avisoSinWhatsApp() {
+    const caja = Array.from(document.querySelectorAll('[role="dialog"], [data-animate-modal-popup="true"], div[tabindex="-1"]'))
+      .find((e) => e.getClientRects().length && /no est[aá] en WhatsApp/i.test(e.innerText || '') && (e.innerText || '').length < 400);
+    return caja || null;
+  }
+  async function cerrarSinWhatsApp(id, number) {
+    const caja = avisoSinWhatsApp();
+    const ok = caja && Array.from(caja.querySelectorAll('button, [role="button"]')).find((b) => /^OK$/i.test((b.innerText || '').trim()));
+    if (ok) ok.click();
+    const tel = String(number).replace(/\D/g, '');
+    chrome.runtime.sendMessage({ tipo: 'st-sin-whatsapp', id, telefono: tel }).catch(() => {});
+    const e = new Error(`El número +${tel} no está en WhatsApp.`); e.sinWhatsApp = true; throw e;
+  }
+
   async function openChat(id, number, chatAbierto) {
     if (!chatAbierto) return selectFromNewChat(id, number);
     // Página recién cargada con send?phone: el único chat posible es el del número pedido.
     report(id, '6/8', 'esperando el chat abierto por número');
-    if (!await wait(messageBox, 30000, 300)) throw new Error('WhatsApp no abrió el chat. Revisa que el número tenga WhatsApp.');
+    const r = await wait(() => (avisoSinWhatsApp() ? 'sin' : messageBox()), 30000, 300);
+    if (r === 'sin') await cerrarSinWhatsApp(id, number);
+    if (!r) throw new Error('WhatsApp no abrió el chat. Revisa que el número tenga WhatsApp.');
     report(id, '6/8', 'chat del cliente confirmado');
     return true;
   }
@@ -391,6 +408,7 @@
       solicitudTexto.set(m.id, m.texto || '');
       cola = cola.then(() => { enCurso.add(m.id); return workflow(m); }).finally(() => enCurso.delete(m.id)).then(respond, (e) => {
         if (e.reemplazada) { respond({ ok: false, motivo: 'Se reemplazó por la última orden que diste' }); return; }
+        if (e.sinWhatsApp) { report(m.id, 'sin WhatsApp', e.message, true); respond({ ok: false, sinWhatsApp: true, motivo: e.message }); return; }
         if (e.usarEnlace && !m.chatAbierto) { respond({ ok: false, usarEnlace: true, motivo: e.message }); return; }
         fallbackButtons(m);
         report(m.id, 'error', e.message, true);

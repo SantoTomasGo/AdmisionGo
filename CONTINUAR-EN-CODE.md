@@ -214,3 +214,5 @@ Pendiente:
 - Pendiente: probar el recorrido real con pocos leads; evaluar Outlook web para envío de correos (Eduardo usa Outlook de escritorio).
 - Outlook web: check «Outlook web» en Enviar información (canal Outlook). extension/owa.js redacta en outlook.cloud.microsoft (Para, Asunto, cuerpo HTML por pegado, malla por arrastre). Uno a uno: el ejecutivo envía; recorrido: envía solo si `admisiongoCorreoAuto` autoriza ese correo por 5 min. Selectores sin probar en el DOM real: probar primero con el correo propio.
 - Recorrido: ventana previa en el CRM para elegir gestiones (gWeb, gCrm, gCorreo, tipificar, cerrar); cada paso pone su pestaña al frente (mostrarTab en fondo.js) y la cápsula muestra «lead N · nombre · paso». WhatsApp dic-2026: botón «Enviar 1 seleccionado»; envío detectado por filas conv-msg.
+- Sin WhatsApp: whatsapp.js detecta «El número … no está en WhatsApp», pulsa OK y avisa (st-sin-whatsapp). fondo.js lo anota en el registro personal (observaciones «Sin WhatsApp»). El recorrido sigue de inmediato con el correo si hay email y la nota de la tipificación en el CRM empieza con «Sin WhatsApp».
+

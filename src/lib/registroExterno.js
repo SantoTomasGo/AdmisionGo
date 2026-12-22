@@ -20,6 +20,11 @@ export async function incorporarExternos(items = []) {
       if (!previas.some((i) => i.contenido === it.contenido && i.canal === it.canal)) {
         await interacciones.registrar({ postulante_id: pid, canal: it.canal, tipo: it.tipificacion ? 'tipificacion' : 'seguimiento', asunto: it.asunto, contenido: it.contenido, created_at: it.fecha });
       }
+      if (it.sinWhatsApp) {
+        const p = await postulantes.uno(pid);
+        const marca = `Sin WhatsApp (${new Date(it.fecha).toLocaleDateString('es-CL')})`;
+        if (!String(p.observaciones || '').includes('Sin WhatsApp')) await postulantes.guardar({ ...p, observaciones: [p.observaciones, marca].filter(Boolean).join(' · ') });
+      }
       if (it.tipificacion) {
         const p = await postulantes.uno(pid);
         await postulantes.guardar({ ...p, estado: !p.estado || p.estado === 'nuevo' ? 'contactado' : p.estado, proximo_seguimiento: enDias(1, new Date(it.fecha)) });
