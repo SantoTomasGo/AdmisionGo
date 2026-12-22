@@ -127,7 +127,7 @@ function upsert(tabla, fila, extra = {}) {
     guardar();
     return r(t[i]);
   }
-  const nueva = { ...fila, id: uid(), created_at: ahora(), updated_at: ahora(), ...extra };
+  const nueva = { ...fila, id: uid(), created_at: fila.created_at || ahora(), updated_at: ahora(), ...extra };
   t.push(nueva);
   registrar(tabla, nueva.id, 'insert');
   guardar();

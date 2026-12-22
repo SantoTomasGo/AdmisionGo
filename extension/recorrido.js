@@ -156,10 +156,12 @@
   async function porWhatsAppCrm(lead) {
     await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
     const p = panel();
-    const boton = p && Array.from(p.querySelectorAll('button')).find((b) => /Iniciar WhatsApp con Plantilla/i.test(textoDe(b)));
-    if (!boton) { log('WhatsApp CRM', 'no encontré "Iniciar WhatsApp con Plantilla" en este lead; presiona Siguiente'); await esperarO(() => false); return false; }
+    const boton = p && Array.from(p.querySelectorAll('button')).find((b) => /Iniciar WhatsApp con Plantilla|Enviar plantilla/i.test(textoDe(b)));
+    // El CRM permite 3 plantillas por número y exige 24 h entre una y otra: si no se puede, se salta.
+    const bloqueo = p && (p.innerText || '').match(/L[ií]mite de plantillas alcanzado|Ya no se pueden enviar m[aá]s plantillas|Disponible (?:para reenviar )?en\s*[\dhm ]+/i);
+    if (!boton || boton.disabled || bloqueo) { log('WhatsApp CRM', `${lead.nombre}: ${bloqueo ? bloqueo[0] : 'no hay botón de plantilla'}; sigo con el siguiente`); await pausa(1500); return false; }
     boton.style.outline = '3px solid #F26549'; boton.style.outlineOffset = '2px';
-    await marcar(boton, 'WhatsApp CRM', `${lead.nombre}: presiona "Iniciar WhatsApp con Plantilla"`);
+    await marcar(boton, 'WhatsApp CRM', `${lead.nombre}: presiona el botón verde (envía la plantilla al instante)`);
     let presionado = false;
     boton.addEventListener('click', () => { presionado = true; }, { once: true });
     const r = await esperarO(() => presionado);

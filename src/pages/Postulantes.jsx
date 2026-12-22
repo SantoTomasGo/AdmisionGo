@@ -171,7 +171,7 @@ export default function Postulantes() {
 }
 
 // Medio de la última gestión: WhatsApp (verde) o correo Outlook (azul), para ver de un vistazo cómo se contactó.
-const CANALES = { whatsapp: ['whatsapp', 'WhatsApp', 'wsp'], outlook: ['correo', 'Correo (Outlook)', 'mail'], correo: ['correo', 'Correo (Outlook)', 'mail'], llamada: ['telefono', 'Llamada', 'tel'] };
+const CANALES = { whatsapp_crm: ['whatsapp', 'WhatsApp del CRM', 'wspcrm'], whatsapp: ['whatsapp', 'WhatsApp Web', 'wsp'], outlook: ['correo', 'Correo (Outlook)', 'mail'], correo: ['correo', 'Correo (Outlook)', 'mail'], llamada: ['telefono', 'Llamada', 'tel'] };
 function CanalGestion({ canal }) {
   const c = CANALES[canal];
   if (!c) return null;

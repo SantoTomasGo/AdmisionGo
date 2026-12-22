@@ -496,3 +496,4 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .pt-canal-wsp { background: #25d366; }
 .pt-canal-mail { background: #0078d4; }
 .pt-canal-tel { background: var(--verde-medio, #008272); }
+.pt-canal-wspcrm { background: #075e54; box-shadow: 0 0 0 2px #25d366 inset; }

@@ -69,6 +69,21 @@
     if (message.stage === 'malla preparada') hideMalla();
     if (message.stage === 'error' && mallaButton) mallaButton.disabled = false; // se puede reintentar
   });
+  // Envíos por el WhatsApp del CRM (los lee crm.js): se entregan a AdmisionGo para el registro personal.
+  const entregarExternos = async () => {
+    if (!vigente()) return;
+    const { admisiongoRegistroExterno: items = [] } = await chrome.storage.local.get('admisiongoRegistroExterno').catch(() => ({}));
+    if (items.length) window.postMessage({ fuente: 'admision-st-ext', tipo: 'registro-externo', items }, '*');
+  };
+  window.addEventListener('message', async (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'registro-externo-ok') return;
+    const ok = new Set(event.data.ids || []);
+    const { admisiongoRegistroExterno: items = [] } = await chrome.storage.local.get('admisiongoRegistroExterno').catch(() => ({}));
+    await chrome.storage.local.set({ admisiongoRegistroExterno: items.filter((x) => !ok.has(x.id)) }).catch(() => {});
+    if (ok.size) setStatus('registro actualizado', `${ok.size} WhatsApp del CRM anotados en tu registro`);
+  });
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRegistroExterno?.newValue?.length) setTimeout(entregarExternos, 1500); });
+  setTimeout(entregarExternos, 3000);
   window.addEventListener('message', (event) => {
     if (vigente() && event.source === window && event.data?.fuente === 'admision-st' && event.data.tipo === 'correo-enviado') {
       const { nombre, telefono, email, texto } = event.data;

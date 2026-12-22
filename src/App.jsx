@@ -16,6 +16,7 @@ import Propuesta from './pages/Propuesta.jsx';
 import MiCuenta from './pages/MiCuenta.jsx';
 import GuiaFuentes from './pages/GuiaFuentes.jsx';
 import Bienvenida from './pages/Bienvenida.jsx';
+import { incorporarExternos } from './lib/registroExterno.js';
 import logoAdmisionGo from './assets/logo-admisiongo.svg';
 
 const PLANTILLA_PRIMER_CONTACTO_SIN_CARRERA = {
@@ -94,7 +95,15 @@ function Plataforma() {
   useEffect(() => {
     const f = () => { const h = window.location.hash.split('?')[0]; if (['', '#', '#/', '#/postulantes'].includes(h) && !document.activeElement?.matches('input, textarea, select, [contenteditable]')) setRev((r) => r + 1); };
     window.addEventListener('st-datos-externos', f);
-    return () => window.removeEventListener('st-datos-externos', f);
+    // Envíos por el WhatsApp del CRM detectados por la extensión: se anotan en el registro personal.
+    const m = async (e) => {
+      if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.tipo !== 'registro-externo') return;
+      const ids = await incorporarExternos(e.data.items);
+      window.postMessage({ fuente: 'admision-st', tipo: 'registro-externo-ok', ids }, '*');
+      if (ids.length) window.dispatchEvent(new Event('st-datos-externos'));
+    };
+    window.addEventListener('message', m);
+    return () => { window.removeEventListener('st-datos-externos', f); window.removeEventListener('message', m); };
   }, []);
 
   if (!perfil) return <div className="vacio">Cargando…</div>;

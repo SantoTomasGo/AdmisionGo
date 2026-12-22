@@ -273,6 +273,33 @@
   chrome.storage.local.get('admisiongoUltimoEnvio').then(({ admisiongoUltimoEnvio: e }) => ofrecerTipificar(e)).catch(() => {});
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoUltimoEnvio?.newValue && vigente()) ofrecerTipificar(c.admisiongoUltimoEnvio.newValue); });
 
+  // WhatsApp del CRM: el panel del lead anota cada plantilla enviada como
+  // "Enviada plantilla N de WSP – <plantilla> – dd/mm hh:mm". Se pasan al registro personal de AdmisionGo.
+  const RE_PLANTILLA = /Enviada plantilla (\d+) de WSP\s*[–—-]\s*([\w.\-]+)\s*[–—-]\s*(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})/g;
+  let ultimaLectura = '';
+  async function leerEnviosCrm(dialog, lead) {
+    const texto = dialog.innerText || '';
+    const firma = `${claveDe(lead)}|${(texto.match(RE_PLANTILLA) || []).length}`;
+    if (firma === ultimaLectura) return;
+    ultimaLectura = firma;
+    const ahora = new Date();
+    const nuevos = [];
+    for (const m of texto.matchAll(RE_PLANTILLA)) {
+      const [linea, n, plantilla, dd, mm, hh, mi] = m;
+      let anio = ahora.getFullYear();
+      if (+mm > ahora.getMonth() + 1) anio -= 1; // diciembre visto en enero
+      const fecha = new Date(anio, +mm - 1, +dd, +hh, +mi).toISOString();
+      nuevos.push({ id: `crm|${String(lead.telefono || lead.email).replace(/\s/g, '')}|${n}|${plantilla}|${dd}/${mm} ${hh}:${mi}`, canal: 'whatsapp_crm', nombre: lead.nombre, telefono: lead.telefono, email: lead.email, carrera: lead.carrera, asunto: `WhatsApp del CRM · plantilla ${n} (${plantilla})`, contenido: linea.trim(), fecha });
+    }
+    if (!nuevos.length) return;
+    const { admisiongoRegistroExterno: cola = [], admisiongoRegistroVistos: vistos = [] } = await chrome.storage.local.get(['admisiongoRegistroExterno', 'admisiongoRegistroVistos']).catch(() => ({}));
+    const yaVistos = new Set(vistos);
+    const agregar = nuevos.filter((x) => !yaVistos.has(x.id));
+    if (!agregar.length) return;
+    await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, ...agregar].slice(-500), admisiongoRegistroVistos: [...vistos, ...agregar.map((x) => x.id)].slice(-3000) }).catch(() => {});
+    setCapsule('WhatsApp del CRM', `${agregar.length} envío(s) de ${lead.nombre} irán a tu registro de AdmisionGo`);
+  }
+
   // El CRM reutiliza el mismo panel para varios clientes: los datos se leen al hacer clic, no antes.
   function instalarBoton() {
     if (!vigente()) return;
@@ -280,6 +307,7 @@
     const lead = leadDelPanel(dialog);
     if (!lead) return;
     const clave = claveDe(lead);
+    leerEnviosCrm(dialog, lead).catch(() => {});
     if (dialog.dataset.admisiongoLeadKey !== clave) {
       dialog.dataset.admisiongoLeadKey = clave;
       setCapsule('CRM detectado', lead.nombre);
