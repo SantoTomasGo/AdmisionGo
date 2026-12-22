@@ -378,8 +378,25 @@
       report(p.id, '8/8', 'texto preparado; revisa y presiona Enviar');
     }
     if (p.documento?.datos) report(p.id, 'texto enviado; puedes preparar la malla');
+    vigilarEnvio(p, salientes());
     return { ok: true, motivo: 'Flujo preparado y confirmado; revisa y envía manualmente.' };
   }
+
+  // Detecta que el ejecutivo presionó Enviar (aparece un mensaje saliente nuevo en el chat) para
+  // ofrecer la tipificación en el CRM. No envía nada: solo observa durante 15 minutos.
+  const salientes = () => document.querySelectorAll('#main .message-out, #main [data-id^="true_"]').length;
+  function vigilarEnvio(p, antes) {
+    const fin = Date.now() + 15 * 60000;
+    const t = setInterval(() => {
+      if (ordenActual !== p.id || Date.now() > fin) { clearInterval(t); return; }
+      if (salientes() > antes) {
+        clearInterval(t);
+        chrome.runtime.sendMessage({ tipo: 'st-enviado-wa', id: p.id, telefono: p.telefono, texto: solicitudTexto.get(p.id) || '' }).catch(() => {});
+        show('enviado', 'puedes tipificar en el CRM', '#073b35');
+      }
+    }, 1000);
+  }
+  const solicitudTexto = new Map();
 
   // Una solicitud a la vez: dos clientes nunca escriben al mismo tiempo en WhatsApp.
   let cola = Promise.resolve();
@@ -387,6 +404,7 @@
     if (m?.tipo === 'st-ping') { respond({ listo: true, marca: MARCA }); return false; }
     if (m?.tipo === 'st-abrir-chat') {
       ordenActual = m.id;
+      solicitudTexto.set(m.id, m.texto || '');
       cola = cola.then(() => { enCurso.add(m.id); return workflow(m); }).finally(() => enCurso.delete(m.id)).then(respond, (e) => {
         if (e.reemplazada) { respond({ ok: false, motivo: 'Se reemplazó por la última orden que diste' }); return; }
         if (e.usarEnlace && !m.chatAbierto) { respond({ ok: false, usarEnlace: true, motivo: e.message }); return; }

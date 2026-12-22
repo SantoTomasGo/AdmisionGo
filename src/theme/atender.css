@@ -161,3 +161,8 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
   .at-grupo h3 { grid-column: 1 / -1; }
   .at-grupo button { min-height: 38px; }
 }
+/* Orden propio de plantillas (arrastrar) */
+.at-grupo h3 { display: flex; align-items: center; justify-content: space-between; }
+.at-grupo h3 .at-orden-reset { min-height: 0; padding: 0 6px; font-size: 13px; color: var(--marca-primario); background: none; }
+.at-grupo button[draggable="true"] { cursor: grab; }
+.at-grupo button[draggable="true"]:active { cursor: grabbing; }

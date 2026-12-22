@@ -207,10 +207,14 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     const alto = medir(bloque);
     const y0 = recortar(H - alto - 48, 620, 1180);
     c.fillStyle = OSCURO; c.fillRect(0, 0, W, H);
-    foto_(60, 118, H - 118);
-    const g = c.createLinearGradient(0, y0 - 260, 0, y0 + 160);
+    // Foto horizontal (foto de área): solo ocupa la franja sobre el texto, para no agrandar las caras.
+    const horizontal = foto && foto.naturalWidth > foto.naturalHeight;
+    const banda = horizontal ? Math.min(y0 + 40 - 118, Math.round(W * foto.naturalHeight / foto.naturalWidth * 1.35)) : H - 118;
+    foto_(horizontal ? 0 : 60, 118, banda);
+    const gIni = horizontal ? 118 + banda - 320 : y0 - 260, gFin = horizontal ? 118 + banda : y0 + 160;
+    const g = c.createLinearGradient(0, gIni, 0, gFin);
     g.addColorStop(0, 'rgba(0,54,47,0)'); g.addColorStop(1, 'rgba(0,54,47,1)');
-    c.fillStyle = g; c.fillRect(0, y0 - 260, W, 420); c.fillStyle = OSCURO; c.fillRect(0, y0 + 160, W, H - y0 - 160);
+    c.fillStyle = g; c.fillRect(0, gIni, W, gFin - gIni); c.fillStyle = OSCURO; c.fillRect(0, gFin, W, H - gFin);
     bandaLogo();
     const y = y0 + bloque(y0);
     nota(y - 36, CLARO);

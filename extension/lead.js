@@ -56,5 +56,14 @@
   // Copiar un teléfono suelto no debe mapear nada: se exigen dos señales propias del panel.
   const esPanel = (raw) => [/Carrera de Inter[eé]s/i, /Fuente:/i, /Fecha de creación original/i].filter((re) => re.test(String(raw ?? ''))).length >= 2;
 
-  globalThis.AdmisionGoLead = { leer, esPanel };
+  // Fecha para el input datetime-local del agendamiento: mañana a las 09:00 (hora local).
+  function fechaManana(ahora = new Date(), hora = '09:00') {
+    const d = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + 1);
+    const dos = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}T${hora}`;
+  }
+  // Mismo número aunque uno venga con +56 o espacios.
+  const mismoTelefono = (a, b) => { const x = String(a ?? '').replace(/\D/g, '').slice(-9); return x.length === 9 && x === String(b ?? '').replace(/\D/g, '').slice(-9); };
+
+  globalThis.AdmisionGoLead = { leer, esPanel, fechaManana, mismoTelefono };
 })();

@@ -30,3 +30,16 @@ describe('extensión', () => {
     expect(JSON.parse(readFileSync('public/ext/version.json', 'utf8')).version).toBe(JSON.parse(readFileSync('extension/manifest.json', 'utf8')).version);
   });
 });
+
+describe('agendamiento del CRM', () => {
+  const { fechaManana, mismoTelefono } = globalThis.AdmisionGoLead;
+  it('agenda para mañana a las 09:00, también a fin de mes y de año', () => {
+    expect(fechaManana(new Date(2026, 11, 22, 18, 30))).toBe('2026-12-23T09:00');
+    expect(fechaManana(new Date(2026, 11, 31, 10))).toBe('2027-01-01T09:00');
+    expect(fechaManana(new Date(2027, 1, 28, 10))).toBe('2027-03-01T09:00');
+  });
+  it('reconoce el mismo número con o sin +56', () => {
+    expect(mismoTelefono('+56 9 2769 0949', '927690949')).toBe(true);
+    expect(mismoTelefono('927690949', '912345678')).toBe(false);
+  });
+});

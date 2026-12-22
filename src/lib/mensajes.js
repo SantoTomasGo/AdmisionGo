@@ -40,7 +40,7 @@ export const ORDEN_CATEGORIAS = [
 ];
 export const ordenarPlantillas = (a, b) => {
   const categoria = (p) => ORDEN_CATEGORIAS.indexOf(p.categoria) < 0 ? 999 : ORDEN_CATEGORIAS.indexOf(p.categoria);
-  return categoria(a) - categoria(b) || String(a.nombre ?? '').localeCompare(String(b.nombre ?? ''), 'es');
+  return categoria(a) - categoria(b) || (a.orden ?? 99) - (b.orden ?? 99) || String(a.nombre ?? '').localeCompare(String(b.nombre ?? ''), 'es');
 };
 
 // Plantilla que se usará. Si el canal no tiene mensajes de ese tipo, se toma la del otro canal.

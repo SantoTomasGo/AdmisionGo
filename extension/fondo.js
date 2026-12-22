@@ -197,6 +197,18 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     });
     return false;
   }
+  if (m?.tipo === 'st-enviado-wa') {
+    // Mensaje enviado por el ejecutivo: se ofrece tipificar en el CRM con el mismo texto como nota.
+    (async () => {
+      const w = await buscarFlujo(m.id);
+      const envio = { id: m.id, telefono: m.telefono || w?.telefono || '', nombre: w?.nombre || w?.lead?.nombre || '', texto: m.texto || w?.texto || '', fecha: Date.now() };
+      await chrome.storage.local.set({ admisiongoUltimoEnvio: envio }).catch(() => {});
+      const tabs = w?.crmTabId != null ? [{ id: w.crmTabId }] : await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+      for (const t of tabs) chrome.tabs.sendMessage(t.id, { tipo: 'st-ofrecer-tipificar', envio }).catch(() => {});
+      if (w) stage(w, 'enviado', 'puedes tipificar en el CRM');
+    })();
+    return false;
+  }
   if (m?.tipo === 'st-stage-from-wa') {
     buscarFlujo(m.id).then((w) => { if (w) stage(w, m.stage, m.detail); });
     return false;

@@ -219,6 +219,9 @@ export default function Atender() {
   const generoFicha = cli.nombre.trim() ? (generoPostulante(cli) ?? 'n') : 'n';
   // Adjuntos elegidos por el ejecutivo, solo para este envío. La ficha queda marcada por defecto
   // al seleccionar una carrera, también en propuestas con valores; se puede quitar manualmente.
+  const [ordenPropio, setOrdenPropio] = useState(() => { try { return JSON.parse(localStorage.getItem('st-admision-orden-plantillas') || '{}') || {}; } catch { return {}; } });
+  const guardarOrdenPropio = (o) => { setOrdenPropio(o); localStorage.setItem('st-admision-orden-plantillas', JSON.stringify(o)); };
+  const arrastrando = useRef(null);
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
   useEffect(() => { setConFicha(Boolean(carreraId) && leerAdjuntos().ficha); setConMalla(leerAdjuntos().malla); }, [tipo, canal, carreraId]);
@@ -453,10 +456,28 @@ export default function Atender() {
       <button type="button" aria-pressed={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" t={17} /> Outlook</button>
     </div>
   );
+  // Orden propio del ejecutivo: arrastra un botón para subir los que más usa. Sin orden guardado,
+  // quedan en el orden del proceso. Se recuerda en este navegador.
+  const ordenar = (clase, items) => {
+    const ids = ordenPropio[clase];
+    if (!ids?.length) return items;
+    const pos = (p) => { const i = ids.indexOf(p.nombre); return i < 0 ? 999 : i; };
+    return [...items].sort((a, b) => pos(a) - pos(b));
+  };
+  const soltarEn = (clase, items, destino) => {
+    const nombres = ordenar(clase, items).map((p) => p.nombre);
+    const desde = nombres.indexOf(arrastrando.current); const hasta = nombres.indexOf(destino);
+    if (desde < 0 || hasta < 0 || desde === hasta) return;
+    nombres.splice(hasta, 0, nombres.splice(desde, 1)[0]);
+    guardarOrdenPropio({ ...ordenPropio, [clase]: nombres });
+  };
   const grupo = (titulo, clase, items) => (
     <div className={`at-grupo ${clase}`}>
-      <h3>{titulo}</h3>
-      {items.map((p) => <button key={p.id} type="button" aria-pressed={plantillaId === p.id} title={p.nombre} className={plantillaId === p.id ? 'on' : ''} onClick={() => elegirPlantilla(p)}>{p.nombre.replace(/^Remarketing · /, '')}</button>)}
+      <h3>{titulo}{ordenPropio[clase]?.length > 0 && <button type="button" className="at-orden-reset" title="Volver al orden del proceso" onClick={() => { const { [clase]: _, ...resto } = ordenPropio; guardarOrdenPropio(resto); }}>↺</button>}</h3>
+      {ordenar(clase, items).map((p) => <button key={p.id} type="button" draggable aria-pressed={plantillaId === p.id} title={`${p.nombre} · arrástralo para cambiar su lugar`} className={plantillaId === p.id ? 'on' : ''} onClick={() => elegirPlantilla(p)}
+        onDragStart={(e) => { arrastrando.current = p.nombre; e.dataTransfer.effectAllowed = 'move'; }}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => { e.preventDefault(); soltarEn(clase, items, p.nombre); }}>{p.nombre.replace(/^Remarketing · /, '')}</button>)}
     </div>
   );
   const colTroncal = <nav className="at-col at-mensajes" aria-label="Mensajes troncales">{grupo('Troncal', 'troncal', mensajesTroncal)}</nav>;
