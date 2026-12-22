@@ -230,3 +230,5 @@ Pendiente:
 
 - Outlook web: logo SVG → PNG (Outlook web no muestra SVG incrustado, salía blanco). owa.js espera Enviar activo y reintenta (clic / Ctrl+Enter) hasta que se cierre el correo; si no, el ejecutivo presiona y el recorrido sigue. Tras el correo el recorrido vuelve al CRM (st-enfocar) para tipificar.
 
+- Importar respaldo: ya no reemplaza; une (unirDatos en datos-local.js) por RUT o últimos 9 dígitos del teléfono, completa datos faltantes, junta contactos sin repetir; ajustes y perfil de este PC se respetan.
+

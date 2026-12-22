@@ -117,10 +117,59 @@ export function resumenRespaldo(texto) {
 export function importarRespaldo(texto) {
   const j = JSON.parse(texto);
   if (j?.tipo !== 'st-admision-respaldo' || !j.datos?.postulantes) throw new Error('El archivo no es un respaldo de AdmisionGo.');
-  db = mezclar(j.datos);
-  guardar();
-  try { for (const [k, v] of Object.entries(j.config ?? {})) if (esConfig(k) && typeof v === 'string') localStorage.setItem(k, v); } catch { /* sin almacenamiento */ }
-  return db.postulantes.length;
+  // Nunca reemplaza: une lo de este computador con el respaldo. Un mismo postulante (por RUT o teléfono)
+  // queda una sola vez; se completan los datos que falten y se juntan todos sus contactos sin repetir.
+  const actual = cargar();
+  const otro = mezclar(j.datos);
+  const r = unirDatos(actual, otro);
+  db = actual; guardar();
+  // Ajustes: solo se agregan los que no existen aquí (los de este computador se respetan).
+  try { for (const [k, v] of Object.entries(j.config ?? {})) if (esConfig(k) && typeof v === 'string' && localStorage.getItem(k) == null) localStorage.setItem(k, v); } catch { /* sin almacenamiento */ }
+  return r;
+}
+
+const nueveDe = (t) => String(t ?? '').replace(/\D/g, '').slice(-9);
+export function unirDatos(actual, otro) {
+  const res = { nuevos: 0, unidos: 0, contactos: 0 };
+  const mapa = new Map(); // id del respaldo -> id final
+  const clave = (p) => [normalizarRut(p.rut) && `r:${normalizarRut(p.rut)}`, nueveDe(p.telefono).length === 9 && `t:${nueveDe(p.telefono)}`].filter(Boolean);
+  const indice = new Map();
+  for (const p of actual.postulantes) for (const k of clave(p)) indice.set(k, p);
+  for (const p of otro.postulantes ?? []) {
+    const ya = actual.postulantes.find((x) => x.id === p.id) || clave(p).map((k) => indice.get(k)).find(Boolean);
+    if (ya) {
+      const nuevoMasReciente = String(p.updated_at ?? '') > String(ya.updated_at ?? '');
+      for (const [k, v] of Object.entries(p)) {
+        if (k === 'id' || v == null || v === '') continue;
+        if (ya[k] == null || ya[k] === '' || (nuevoMasReciente && !['created_at'].includes(k))) ya[k] = v;
+      }
+      if (String(p.created_at ?? '') && String(p.created_at) < String(ya.created_at ?? '9')) ya.created_at = p.created_at;
+      mapa.set(p.id, ya.id); res.unidos++;
+    } else {
+      const nuevo = { ...p };
+      actual.postulantes.push(nuevo); mapa.set(p.id, nuevo.id); res.nuevos++;
+      for (const k of clave(nuevo)) indice.set(k, nuevo);
+    }
+  }
+  const firma = (i) => [i.postulante_id, i.canal, i.tipo, String(i.contenido ?? '').slice(0, 200), String(i.created_at ?? '').slice(0, 16)].join('|');
+  const vistas = new Set(actual.interacciones.map(firma));
+  const ids = new Set(actual.interacciones.map((i) => i.id));
+  for (const i of otro.interacciones ?? []) {
+    const n = { ...i, postulante_id: mapa.get(i.postulante_id) ?? i.postulante_id };
+    if (ids.has(n.id) || vistas.has(firma(n))) continue;
+    actual.interacciones.push(n); vistas.add(firma(n)); ids.add(n.id); res.contactos++;
+  }
+  for (const t of ['propuestas']) {
+    const idsT = new Set((actual[t] ?? []).map((x) => x.id));
+    actual[t] = [...(actual[t] ?? []), ...(otro[t] ?? []).filter((x) => !idsT.has(x.id)).map((x) => ({ ...x, postulante_id: mapa.get(x.postulante_id) ?? x.postulante_id }))];
+  }
+  for (const t of ['carreras', 'valores', 'beneficios', 'conocimiento', 'plantillas']) {
+    const idsT = new Set(actual[t].map((x) => x.id));
+    actual[t].push(...(otro[t] ?? []).filter((x) => x.local && !idsT.has(x.id)));
+  }
+  // Perfil: se completa lo que falte (no se pisa lo que ya está aquí).
+  actual.perfil = { ...(otro.perfil ?? {}), ...Object.fromEntries(Object.entries(actual.perfil ?? {}).filter(([, v]) => v != null && v !== '')) };
+  return res;
 }
 function guardar() { try { crudo = JSON.stringify(db); localStorage.setItem(CLAVE, crudo); } catch { /* sin almacenamiento: queda en memoria */ } }
 

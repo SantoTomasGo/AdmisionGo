@@ -61,8 +61,8 @@ export default function MiCuenta() {
       const texto = await f.text();
       const r = resumenRespaldo(texto);
       const fecha = r.fecha ? new Date(r.fecha).toLocaleString('es-CL') : 'sin fecha';
-      if (!window.confirm(`Respaldo del ${fecha}: ${r.postulantes} postulantes, ${r.interacciones} contactos y ${r.config} ajustes.\n\nReemplaza lo que hay en este computador. ¿Cargarlo?`)) return;
-      const n = importarRespaldo(texto); avisar(`Respaldo cargado: ${n} postulantes`); setTimeout(() => window.location.reload(), 900);
+      if (!window.confirm(`Respaldo del ${fecha}: ${r.postulantes} postulantes, ${r.interacciones} contactos y ${r.config} ajustes.\n\nSe UNE con lo que hay en este computador (no se borra nada). Los postulantes repetidos (mismo RUT o teléfono) quedan una sola vez, con todos sus contactos. ¿Unirlo?`)) return;
+      const n = importarRespaldo(texto); avisar(`Respaldo unido: ${n.nuevos} postulantes nuevos, ${n.unidos} unificados y ${n.contactos} contactos agregados`); setTimeout(() => window.location.reload(), 900);
     } catch (err) { avisar(err.message); }
   }
 
@@ -93,7 +93,7 @@ export default function MiCuenta() {
       {modoLocal && (
         <section className="panel">
           <h2>Respaldo: perfil, configuración e historial</h2>
-          <p className="suave">Todo se guarda en este computador. Exporta un respaldo y, en otro PC (o en la versión publicada), impórtalo para seguir donde quedaste: tu perfil y firma, estilos y ajustes, postulantes y contactos. El archivo tiene datos de postulantes: no lo compartas con nadie más.</p>
+          <p className="suave">Todo se guarda en este computador. Exporta un respaldo y, en otro PC (o en la versión publicada), impórtalo para seguir donde quedaste (se une con lo que ya tengas, sin borrar nada): tu perfil y firma, estilos y ajustes, postulantes y contactos. El archivo tiene datos de postulantes: no lo compartas con nadie más.</p>
           <div className="fila">
             <button className="btn" onClick={descargar}><Icono n="guardar" t={16} /> Exportar respaldo</button>
             <label className="btn">Importar respaldo<input type="file" accept=".json,application/json" onChange={restaurar} hidden /></label>
