@@ -222,3 +222,5 @@ Pendiente:
 
 - Recorrido: protecciones FIJAS (30/día WhatsApp Web, 60–120 s, pausa cada 10, saltar contactados y trabajados 7 días, alto ante aviso). Se quitaron los campos editables de la cápsula (tenían letra blanca sobre blanco) y de la página Recorrido.
 
+- Recorrido/correo: fondo.js abre AdmisionGo con ?v=… cuando lead.auto (recarga real; con solo el # la pestaña seguía en 2.13.76 y bajaba .eml). owa.js: botón «Nuevo» (split button) del Outlook web dic-2026.
+

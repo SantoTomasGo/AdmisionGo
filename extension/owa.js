@@ -15,7 +15,8 @@
   };
 
   // Selectores conocidos (español e inglés). Si Outlook cambia su HTML, se ajustan aquí.
-  const NUEVO = ['button[aria-label="Nuevo correo"]', 'button[aria-label^="Nuevo correo"]', 'button[title^="Nuevo correo"]', 'button[aria-label="New mail"]'];
+  // Outlook web (dic-2026, página guardada por Eduardo): botón dividido aria-label="Nuevo", tooltip «Crear un nuevo mensaje…».
+  const NUEVO = ['button.fui-SplitButton__primaryActionButton[aria-label="Nuevo"]', 'button[aria-label="Nuevo"][location="Ribbon"]', 'button[aria-label="Nuevo"]', 'button[customtooltip^="Crear un nuevo mensaje"]', 'button[aria-label="Nuevo correo"]', 'button[aria-label^="Nuevo correo"]', 'button[title^="Nuevo correo"]', 'button[aria-label="New mail"]'];
   const PARA = ['div[aria-label="Para"][contenteditable="true"]', 'div[role="textbox"][aria-label^="Para"]', 'div[aria-label="To"][contenteditable="true"]', 'div[role="textbox"][aria-label^="To"]'];
   const ASUNTO = ['input[aria-label="Agregar un asunto"]', 'input[placeholder="Agregar un asunto"]', 'input[aria-label="Asunto"]', 'input[aria-label="Add a subject"]'];
   const CUERPO = ['div[aria-label="Cuerpo del mensaje"][contenteditable="true"]', 'div[aria-label^="Cuerpo del mensaje"][contenteditable="true"]', 'div[aria-label="Message body"][contenteditable="true"]', 'div[role="textbox"][contenteditable="true"][aria-multiline="true"]'];

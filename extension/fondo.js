@@ -140,6 +140,9 @@ function urlAdmisionGo(lead) {
   if (lead.plantilla) query.set('plantilla', lead.plantilla);
   if (lead.auto) query.set('auto', '1');
   if (lead.owa) query.set('owa', '1'); // recorrido: correo por Outlook web
+  // En el recorrido la pestaña se carga de nuevo (?v=…): si cambiara solo el #, seguiría con la versión
+  // vieja en memoria (la que bajaba un .eml en vez de usar Outlook web). Entre leads no hay envío en curso.
+  if (lead.auto) return `${baseAdmisionGo}?v=${Date.now()}#/atender?${query}`;
   return `${baseAdmisionGo}#/atender?${query}`;
 }
 
