@@ -171,6 +171,8 @@
     if (envio.medio === 'correo') setCapsule('correo listo', `${quien}: cuando lo envíes, tipifica como Contactado`);
     else if (envio.preparado) setCapsule('WhatsApp preparado', `${quien}: cuando lo envíes, tipifica como Contactado`);
     else setCapsule('WhatsApp enviado', `${quien}: ¿tipificar como Contactado?`);
+    // Después de cada envío real (WhatsApp o correo), el CRM pasa al frente para ver la tipificación.
+    if (!envio.preparado && Date.now() - (envio.fecha || 0) < 60000) chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
     if (envio.medio !== 'correo' && !envio.preparado) prepararWspCrm(envio);
     // Uno a uno con «Tipificar solo en el CRM»: apenas se confirma el envío, el CRM se pone al frente y tipifica.
     if (!envio.preparado) {

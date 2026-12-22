@@ -247,3 +247,5 @@ Pendiente:
 
 - Uno a uno: bloque «Flujo después de enviar» en Enviar información (plantilla WhatsApp CRM, correo Outlook web, tipificar, cerrar ficha; se recuerda). Mensaje flujo-uno → admisiongoFlujoUno; recorrido.js encadena los pasos al detectar el primer envío. Cotizador rehecho como calculadora: 1) condiciones, 2) resultado; acceso «Cotizador · Abrir cotizador».
 
+- Recorrido: confirma «Sí, enviar plantilla» del CRM (se quedaba pegado); tras WhatsApp Web (enviado o sin WhatsApp) vuelve al CRM; crm.js pone el CRM al frente tras cada envío real. Outlook web espera a que la malla termine de subir antes de Enviar.
+

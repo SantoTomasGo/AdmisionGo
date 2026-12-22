@@ -81,7 +81,14 @@
       const f = aArchivo(a), d = new DataTransfer(); d.items.add(f);
       for (const tipo of ['dragenter', 'dragover', 'drop']) cuerpo.dispatchEvent(new DragEvent(tipo, { dataTransfer: d, bubbles: true, cancelable: true }));
       const base = a.nombre.replace(/\.[^.]+$/, '').slice(0, 20);
-      if (!await esperar(() => (document.body.innerText || '').includes(base), 15000)) notas.push(`adjunta tú «${a.nombre}»`);
+      if (!await esperar(() => ((caja || document.body).innerText || '').includes(base), 30000)) notas.push(`adjunta tú «${a.nombre}»`);
+    }
+    // Antes de enviar se espera a que la malla termine de subir (sin barras de progreso ni «Cargando»).
+    if ((m.adjuntos || []).length) {
+      await pausa(1500);
+      const subiendo = () => Array.from((caja || document).querySelectorAll('[role="progressbar"], [aria-busy="true"]')).some(visible) || /Cargando|Subiendo|Uploading/i.test((caja || document.body).innerText || '');
+      if (!await esperar(() => !subiendo(), 90000)) notas.push('espera a que termine de subir la malla');
+      await pausa(1200);
     }
     // 6) Enviar: solo en el recorrido y si autorizó este destinatario.
     const { admisiongoCorreoAuto: auto } = await chrome.storage.local.get('admisiongoCorreoAuto').catch(() => ({}));

@@ -178,9 +178,11 @@
     const sinWsp = async () => { const s = await leer('admisiongoSinWhatsApp', null); return s && s.fecha >= desde && s.telefono.slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? 'sinwsp' : false; };
     const r = await esperarO(async () => (await sinWsp()) || envioNuevo(desde, 'whatsapp', true)(), 4 * 60000);
     await chrome.storage.local.remove('admisiongoEnvioAuto').catch(() => {});
-    if (r === 'sinwsp') { lead.sinWhatsApp = true; log('sin WhatsApp', `${lead.nombre}: el número no está en WhatsApp; anotado en tu registro${lead.email ? ' y sigo con el correo' : ''}`); return false; }
+    if (r === 'sinwsp') { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); lead.sinWhatsApp = true; log('sin WhatsApp', `${lead.nombre}: el número no está en WhatsApp; anotado en tu registro${lead.email ? ' y sigo con el correo' : ''}`); return false; }
     if (r === 'detener') return false;
-    if (r && typeof r === 'object') { await contarWhatsApp(t.cont); return true; }
+    // Después de cada envío, siempre de vuelta al CRM para que el ejecutivo vea la tipificación.
+    await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
+    if (r && typeof r === 'object') { await contarWhatsApp(t.cont); log('WhatsApp Web', `${lead.nombre}: enviado; vuelvo al CRM`); return true; }
     log('sin envío', `${lead.nombre}: no se envió en 4 minutos; queda pendiente y sigo con el siguiente`);
     return false;
   }
@@ -210,6 +212,10 @@
     await pausa(azar(1500, 3500));
     if (detener) return false;
     clic(boton);
+    // El CRM pide confirmar: «¿Enviar plantilla de WhatsApp?» → «Sí, enviar plantilla».
+    const si = await esperar(() => Array.from(document.querySelectorAll('[role="alertdialog"] button, [role="dialog"] button')).find((b) => visible(b) && /S[ií],?\s*enviar plantilla/i.test(textoDe(b))), 8000);
+    if (si) { await pausa(azar(900, 1800)); if (detener) return false; clic(si); await esperar(() => !si.isConnected || !visible(si), 10000); }
+    else { log('WhatsApp CRM', `${lead.nombre}: no apareció la confirmación de la plantilla; sigo`); return false; }
     log('WhatsApp CRM', `${lead.nombre}: plantilla enviada`);
     await guardar('admisiongoUltimoEnvio', { id: null, medio: 'whatsapp', preparado: false, telefono: lead.telefono, email: lead.email || '', nombre: lead.nombre, texto: 'WhatsApp del CRM: plantilla enviada', fecha: Date.now() });
     await pausa(2500);
