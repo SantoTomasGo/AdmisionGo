@@ -283,3 +283,5 @@ Pendiente:
 
 - Cápsula: lugar fijo por página (CRM abajo-izquierda, WhatsApp arriba-derecha, AdmisionGo izquierda sobre la mitad baja), sin arrastre; botón «A» para tamaño compacto. Reloj de espera: botón para pasar a píldora compacta (se recuerda).
 
+- Atender: la vista previa del correo conserva su scroll al cambiar valores del cotizador; columna del cotizador más ancha (360/430 px) y resultado destacado.
+

@@ -221,3 +221,18 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-cotiza-filas .principal { flex-direction: column; align-items: stretch; }
 .at-cotiza-filas .principal dd { margin-left: 0; justify-content: flex-start; font-size: 24px; }
 .at-cotiza-vig { flex-wrap: wrap; }
+
+/* Con cotizador abierto: columna central más ancha y resultado destacado */
+@media (min-width: 1001px) { .at.at-cotizando { grid-template-columns: 200px 360px minmax(0, 1fr); } }
+@media (min-width: 1500px) { .at.at-cotizando { grid-template-columns: 220px 430px minmax(0, 1fr); } }
+.at-cotizando .at-cotiza { gap: 14px; padding: 16px 18px 18px; }
+.at-cotizando .at-cotiza .at-desc { gap: 6px; }
+.at-cotizando .at-cotiza .at-desc button { min-height: 34px; font-size: 13px; border-radius: 8px; }
+.at-cotizando .at-cotiza-res { padding: 0; border: 0; background: none; }
+.at-cotizando .at-cotiza-filas { gap: 0; border: 1px solid #E3ECE9; border-radius: 10px; overflow: hidden; background: #fff; }
+.at-cotizando .at-cotiza-filas > div { padding: 10px 14px; flex-wrap: nowrap; }
+.at-cotizando .at-cotiza-filas .principal { flex-direction: row; align-items: center; background: #004F45; border-bottom: 3px solid #F26549; padding: 14px; }
+.at-cotizando .at-cotiza-filas .principal dt { color: #fff; font-size: 13.5px; }
+.at-cotizando .at-cotiza-filas .principal dd { margin-left: auto; justify-content: flex-end; font-size: 30px; color: #fff; }
+.at-cotizando .at-cotiza-filas .principal dd s { color: #B9DCD5; }
+.at-cotizando .at-cotiza-filas .ahorro { background: #E6F2EF; }

@@ -84,6 +84,8 @@ export default function Atender() {
   const [carreraCrm, setCarreraCrm] = useState(''); // carrera tal como viene del CRM
   const [ocupado, setOcupado] = useState(false);
   const enCurso = useRef(false);
+  // Posición del scroll de la vista previa del correo: se conserva al recalcular (cotizador, checks).
+  const scrollCorreo = useRef(0);
   // Cambia con cada cliente: lo que termine tarde del cliente anterior no debe tocar la pantalla del nuevo.
   const cliente = useRef(0);
   const programaResuelto = useRef(null);
@@ -634,7 +636,7 @@ export default function Atender() {
     <div className="at-vista at-correo">
       <p><span>Para</span><b>{cli.email?.trim() || 'Sin correo: agrégalo arriba o escríbelo en Outlook'}</b></p>
       {gen.asunto && <p><span>Asunto</span><b>{gen.asunto}</b><button type="button" className="link" onClick={() => copiarTexto(gen.asunto).then(() => avisar('Asunto copiado'))}>Copiar</button></p>}
-      <iframe title="Vista previa del correo" srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, banner: bannerCorreo?.url, malla: conMalla && Boolean(malla) })} />
+      <iframe title="Vista previa del correo" onLoad={(e) => { const w = e.currentTarget.contentWindow; if (!w) return; w.scrollTo(0, scrollCorreo.current); w.addEventListener('scroll', () => { scrollCorreo.current = w.scrollY; }); }} srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, banner: bannerCorreo?.url, malla: conMalla && Boolean(malla) })} />
     </div>
   );
 
@@ -696,7 +698,7 @@ export default function Atender() {
   // Cliente arriba; Troncal y Remarketing en dos columnas; mensaje al centro con sus opciones
   // arriba y el botón de enviar siempre visible abajo a la derecha.
   return (
-    <div className="at">
+    <div className={`at${carrera && tipo === 'propuesta' ? ' at-cotizando' : ''}`}>
       <header className="at-cliente">{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}</header>
       {colTroncal}
       <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>
