@@ -74,8 +74,22 @@
     await pausa(1100);
     el.style.outline = antes.o; el.style.outlineOffset = antes.oo; el.style.transition = antes.t;
   }
-  const clic = (el) => { el.scrollIntoView?.({ block: 'center' }); for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window })); };
-  const opcionVisible = (re) => Array.from(document.querySelectorAll('[role="option"],[role="menuitem"],[role="menuitemradio"],li,button,[data-value]')).find((e) => visible(e) && re.test(textoDe(e)) && !e.closest('#admisiongo-crm-status'));
+  // Los selectores Radix del CRM abren y eligen con eventos de puntero tipo "mouse" (no con click).
+  const clic = (el) => {
+    el.scrollIntoView?.({ block: 'center' });
+    const base = { bubbles: true, cancelable: true, composed: true, view: window, button: 0, buttons: 1, pointerId: 1, pointerType: 'mouse', isPrimary: true };
+    el.dispatchEvent(new PointerEvent('pointerdown', base));
+    el.dispatchEvent(new MouseEvent('mousedown', base));
+    el.dispatchEvent(new PointerEvent('pointerup', { ...base, buttons: 0 }));
+    el.dispatchEvent(new MouseEvent('mouseup', { ...base, buttons: 0 }));
+    el.dispatchEvent(new MouseEvent('click', { ...base, buttons: 0 }));
+  };
+  // Opciones del menú abierto: primero las de Radix ([role=option]); si no hay, cualquier elemento visible.
+  const opcionVisible = (re) => {
+    const fuera = (e) => visible(e) && re.test(textoDe(e)) && !e.closest('[data-admisiongo-capsula]');
+    return Array.from(document.querySelectorAll('[role="option"]')).find(fuera)
+      || Array.from(document.querySelectorAll('[role="menuitem"],[role="menuitemradio"],li,[data-value]')).find(fuera);
+  };
   const dialogoAgendar = () => Array.from(document.querySelectorAll('[role="dialog"],[aria-modal="true"],form,div')).filter(visible).find((d) => /Agendar pr[oó]xima llamada/i.test(textoDe(d.querySelector('h1,h2,h3,[class*="title"]') || d).slice(0, 80)) && d.querySelector('textarea'));
   const controlDeEtiqueta = (raiz, re) => {
     const etiqueta = Array.from(raiz.querySelectorAll('label,span,p,div')).find((e) => re.test(textoDe(e)) && textoDe(e).length < 30 && e.children.length <= 1);
@@ -121,6 +135,7 @@
       clic(tipo);
       const op = await esperar(() => opcionVisible(reMedio), 3000);
       if (!op) throw new Error(`no encontré ${medio} en el campo Tipo; elígelo tú`);
+      await marcar(op, 'paso 2/4 · tipo', medio);
       clic(op);
     } else throw new Error(`no encontré el campo Tipo; elige ${medio} tú`);
 
@@ -167,14 +182,18 @@
     if (!mismoCorreo && envio.telefono && lead.telefono && !mismoTelefono(envio.telefono, lead.telefono)) throw new Error(`el panel abierto es de ${lead.nombre}, no de ${envio.nombre || envio.telefono}`);
     let agendar = dialogoAgendar();
     if (!agendar) {
-      const actual = lead.estado ? Array.from(dialog.querySelectorAll('select,button,[role="combobox"],[role="button"],span,div')).find((e) => visible(e) && textoDe(e) === lead.estado && (e.matches('select,button,[role="combobox"],[role="button"]') || getComputedStyle(e).cursor === 'pointer')) : null;
+      // Selector de estado del panel: un combobox Radix que muestra el estado actual.
+      const ESTADOS = /^(Nuevo|Contactado|En Proceso|Reasignación Histórica|No interesado|Matriculado|Finalizado)$/i;
+      const actual = Array.from(dialog.querySelectorAll('button[role="combobox"]')).find((e) => visible(e) && ESTADOS.test(textoDe(e)))
+        || (lead.estado ? Array.from(dialog.querySelectorAll('button,[role="combobox"],[role="button"]')).find((e) => visible(e) && textoDe(e) === lead.estado) : null);
       const select = Array.from(dialog.querySelectorAll('select')).find((s) => Array.from(s.options).some((o) => /^Contactado$/i.test(o.textContent.trim())));
       await marcar(select || actual, 'paso 1/4 · estado', `${lead.estado || 'estado actual'} → Contactado`);
       if (select) fijarValor(select, Array.from(select.options).find((o) => /^Contactado$/i.test(o.textContent.trim())).value);
       else if (actual) {
         clic(actual);
         const op = await esperar(() => opcionVisible(/^Contactado$/i), 3000);
-        if (op) clic(op);
+        if (op) { await marcar(op, 'paso 1/4 · estado', 'eligiendo Contactado'); clic(op); }
+        else setCapsule('aviso', 'no vi la opción Contactado en el menú');
       }
       agendar = await esperar(dialogoAgendar, 6000);
       if (!agendar) {

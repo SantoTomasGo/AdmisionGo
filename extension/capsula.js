@@ -116,6 +116,9 @@
     chrome.storage.local.get('admisiongoUltimoEnvio').then((r) => revisarEnvio(r.admisiongoUltimoEnvio)).catch(() => {});
     chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoUltimoEnvio) revisarEnvio(c.admisiongoUltimoEnvio.newValue); });
 
+    // Los paneles del CRM (Radix) se cierran ante un clic o foco "afuera": la cápsula no deja
+    // que sus clics lleguen a la página, así usarla nunca cierra el panel del lead.
+    for (const t of ['pointerdown', 'mousedown', 'touchstart', 'focusin']) caja.addEventListener(t, (e) => e.stopPropagation());
     document.documentElement.appendChild(caja);
     plegar(false);
     chrome.storage.local.get([CLAVE_POS, CLAVE_LOG]).then((r) => { aplicar(r[CLAVE_POS]); const l = r[CLAVE_LOG] ?? []; if (l.length >= entradas.length) entradas = l; pintar(); }).catch(() => pintar());
