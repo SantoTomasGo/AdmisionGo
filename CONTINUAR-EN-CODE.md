@@ -62,3 +62,9 @@ Preparado el 21-12-2026. Complementa a CLAUDE.md, que sigue mandando.
 4. Unir la rama a `main` y esperar CI y Pages.
 5. Comprobar en la web "Web 2.13.54" y en `/ext/version.json` la 3.0.37.
 6. Actualizar las versiones en CLAUDE.md.
+
+## 22-12-2026: extensión 3.0.38 (sobre esta rama)
+
+- `whatsapp.js` ya no toca el DOM del editor de WhatsApp a mano (`replaceChildren` y eventos `input` inventados). Eso dejaba vivo el texto viejo dentro del editor Lexical y el siguiente pegado salía duplicado y sin saltos de línea. Ahora borra con selección + `beforeinput deleteContentBackward` (y `execCommand('delete')` de respaldo) y escribe con un solo pegado de texto, como GoExt de Claro Go.
+- Siempre manda la última orden: el borrador anterior se borra siempre; si había una ficha anterior sin enviar, se cierra; si llega una orden nueva mientras otra está en curso, la anterior se detiene.
+- Prueba con WhatsApp simulado (editor tipo Lexical): `scripts/prueba-whatsapp/prueba.mjs`.

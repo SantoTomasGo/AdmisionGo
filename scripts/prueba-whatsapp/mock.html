@@ -1,0 +1,40 @@
+<!doctype html><html><body>
+<div id="side"><header><button aria-label="Nuevo chat"><span data-icon="new-chat-outline">+</span></button></header><div id="pane-side"></div></div>
+<div id="drawerwrap"></div><div id="mainwrap"></div><div id="overlay"></div>
+<script>
+window.LOG=[];
+// Editor "tipo Lexical": el texto vive en this.modelo; el DOM es solo un reflejo.
+function lexical(el){
+  el.contentEditable='true'; el.setAttribute('role','textbox'); let modelo='';
+  const pintar=()=>{el.innerHTML='';modelo.split('\n').forEach(l=>{const p=document.createElement('p');p.textContent=l;el.appendChild(p);});};
+  el._modelo=()=>modelo; el._set=(t)=>{modelo=t;pintar();};
+  el.addEventListener('beforeinput',e=>{e.preventDefault();const sel=getSelection();const todo=sel.rangeCount&&sel.toString().replace(/\s/g,'')===el.innerText.replace(/\s/g,'');
+    if(e.inputType.startsWith('delete')){ if(todo) modelo=''; else modelo=modelo.slice(0,-1); }
+    else if(e.inputType==='insertText'){ if(todo&&modelo) modelo=''; modelo+=e.data||''; }
+    else if(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph'){ modelo+='\n'; }
+    pintar();});
+  el.addEventListener('paste',e=>{e.preventDefault();const dt=e.clipboardData; if(dt.files.length){el.dispatchEvent(new CustomEvent('archivo',{detail:dt.files[0],bubbles:true}));return;}
+    modelo+=dt.getData('text/plain'); pintar();});
+  // Eventos input sintéticos: Lexical relee el DOM y además reaplica su modelo (así aparecían duplicados)
+  el.addEventListener('input',e=>{ if(e.isTrusted) return; const dom=el.innerText.replace(/\n+$/,''); if(dom!==modelo) { modelo = modelo + dom; pintar(); } });
+  pintar(); return el;
+}
+document.querySelector('[aria-label="Nuevo chat"]').onclick=()=>{
+  const w=document.getElementById('drawerwrap'); w.innerHTML='<div data-testid="new-chat-drawer"><div data-testid="new_chat_contact_picker_contents"><div data-testid="chat-list-search-container"><input data-tab="3" placeholder="Buscar nombre o número"></div><div id="res"></div></div></div>';
+  const inp=w.querySelector('input'); inp.addEventListener('input',()=>{const r=w.querySelector('#res');r.innerHTML='';
+   if(inp.value.includes('927690949')){const d=document.createElement('div');d.setAttribute('data-testid','cell-frame-container');d.setAttribute('role','button');d.textContent='+56 9 2769 0949';d.onclick=abrir;r.appendChild(d);}});
+};
+function abrir(){document.getElementById('drawerwrap').innerHTML='';
+  if(document.getElementById('main')) return;
+  const m=document.getElementById('mainwrap');m.innerHTML='<div id="main"><header>+56 9 2769 0949</header><div id="msgs"></div><footer></footer></div>';
+  const caja=lexical(document.createElement('div')); m.querySelector('footer').appendChild(caja);
+  caja._set(localStorage.borrador||'');  // borrador viejo
+  caja.addEventListener('archivo',e=>preview(e.detail,caja));
+  caja.addEventListener('keydown',e=>{if(e.key==='Enter'&&caja._modelo()){LOG.push('ENVIADO texto: '+caja._modelo());caja._set('');}});}
+function preview(f,caja){const o=document.getElementById('overlay');o.innerHTML='';const d=document.createElement('div');d.setAttribute('role','dialog');
+  const i=document.createElement('img');i.src=URL.createObjectURL(f);i.style.cssText='width:40px;height:40px';d.appendChild(i);
+  const c=lexical(document.createElement('div'));c.setAttribute('aria-label','Añade un comentario');c._set(caja._modelo());caja._set('');d.appendChild(c);
+  const x=document.createElement('button');x.setAttribute('aria-label','Cerrar');x.onclick=()=>{o.innerHTML='';LOG.push('vista cerrada');};d.appendChild(x);
+  const b=document.createElement('button');b.id='enviar';b.setAttribute('aria-label','Enviar');b.onclick=()=>{LOG.push('ENVIADO ficha: '+c._modelo());o.innerHTML='';};d.appendChild(b);o.appendChild(d);LOG.push('vista ficha');}
+if(location.pathname.startsWith('/send')) setTimeout(abrir,500);
+</script></body></html>

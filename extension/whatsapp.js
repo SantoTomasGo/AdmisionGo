@@ -129,39 +129,58 @@
     box.querySelector('[data-log]').prepend(item);
   }
 
+  // Siempre manda la última orden: si llega otra mientras una está en curso, la anterior se detiene.
+  let ordenActual = null;
+  const enCurso = new Set();
   const report = (id, stage, detail = '', error = false) => {
+    if (id && enCurso.has(id) && id !== ordenActual) throw Object.assign(new Error('Reemplazada por una orden más nueva'), { reemplazada: true });
     show(stage, detail, error ? '#8b1e2d' : '#073b35');
     chrome.runtime.sendMessage({ tipo: 'st-stage-from-wa', id, stage, detail }).catch(() => {});
+  };
+  // La caja y el comentario de WhatsApp son editores Lexical: tienen su propio estado interno.
+  // Nunca se toca su DOM a mano (replaceChildren) ni se inventan eventos "input": eso deja el texto
+  // viejo vivo dentro del editor y el siguiente pegado aparece duplicado o sin formato.
+  // Se borra seleccionando todo y pidiendo el borrado al editor; se escribe con UN solo pegado.
+  const seleccionarTodo = (element) => {
+    element.focus();
+    const selection = document.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  };
+  const limpiarEditor = async (element) => {
+    for (let intento = 0; intento < 5; intento++) {
+      if (!comparableText(valueOf(element))) return true;
+      seleccionarTodo(element);
+      if (intento % 2 === 0) element.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, cancelable: true, inputType: 'deleteContentBackward' }));
+      else { document.execCommand('selectAll', false, null); document.execCommand('delete', false, null); }
+      if (await wait(() => !comparableText(valueOf(element)), 400, 50)) return true;
+    }
+    return !comparableText(valueOf(element));
   };
   const write = async (element, value) => {
     if (!element) return false;
     const text = String(value ?? '');
     element.focus();
     if (element.isContentEditable) {
-      // WhatsApp may retain a draft when focus moved from the previous chat.
-      // Select this editor explicitly instead of relying on document-wide selectAll.
-      const selection = document.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      selection?.removeAllRanges();
-      selection?.addRange(range);
-      document.execCommand('delete', false, null);
-      // Si WhatsApp no procesa el delete, no insertar encima del borrador.
-      // Limpiamos el DOM y notificamos el input antes de escribir el nuevo texto.
-      if (comparableText(valueOf(element))) {
-        element.replaceChildren();
-        element.textContent = '';
-        element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContentBackward', data: null }));
-      }
-      if (!text) {
-        if (valueOf(element).trim()) element.replaceChildren();
-        element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContentBackward', data: null }));
-        element.dispatchEvent(new Event('change', { bubbles: true }));
-        return Boolean(await wait(() => !comparableText(valueOf(element)), 1200, 100));
-      }
-      const inserted = document.execCommand('insertText', false, text);
-      element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }));
-      return Boolean(inserted && await wait(() => comparableText(valueOf(element)) === comparableText(text), 1200, 100));
+      if (!await limpiarEditor(element)) return false;
+      if (!text) return true;
+      const igual = () => comparableText(valueOf(element)) === comparableText(text);
+      // 1) Pegar como texto (respeta los saltos de línea, igual que GoExt de Claro Go).
+      element.focus();
+      const dt = new DataTransfer();
+      dt.setData('text/plain', text);
+      element.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt }));
+      if (await wait(igual, 1500, 100)) return true;
+      // 2) Si quedó a medias o repetido, se borra todo y se escribe una sola vez.
+      if (!await limpiarEditor(element)) return false;
+      element.focus();
+      text.split('\n').forEach((linea, i) => {
+        if (i > 0) document.execCommand('insertLineBreak', false, null);
+        if (linea) document.execCommand('insertText', false, linea);
+      });
+      return Boolean(await wait(igual, 1500, 100));
     }
     const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
     if (!descriptor?.set) return false;
@@ -232,7 +251,6 @@
   async function selectFromNewChat(id, number) {
     const falla = (paso, motivo) => {
       report(id, paso, motivo, true);
-      if (preview() && captionBox()) throw new Error('Hay una ficha anterior sin enviar en WhatsApp. Envíala o ciérrala y vuelve a intentar.');
       throw Object.assign(new Error(`No pude abrir el chat: ${motivo}`), { usarEnlace: true });
     };
     const previo = header();
@@ -314,6 +332,22 @@
 
   const preview = () => document.querySelector('[role="dialog"] img,[role="dialog"] video,[data-testid*="preview"],[data-testid*="media"]');
   const captionBox = () => Array.from(document.querySelectorAll('textarea,[contenteditable="true"]')).find((e) => visible(e) && !e.closest('#main footer') && !/buscar|search/i.test(label(e)));
+  // Una ficha o malla anterior sin enviar (vista previa abierta) se descarta: manda la orden nueva.
+  async function cerrarVistaPrevia(id) {
+    for (let intento = 0; intento < 3 && preview() && captionBox(); intento++) {
+      report(id, '2/8', 'descartando la ficha o malla anterior sin enviar');
+      const zona = preview().closest('[role="dialog"]') || document;
+      const cerrar = Array.from(zona.querySelectorAll('button,[role="button"]')).find((b) => visible(b) && /(cerrar|close|descartar|discard|cancelar|cancel)/i.test(label(b)) && !/enviar|send/i.test(label(b)));
+      if (cerrar) click(cerrar);
+      else document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true, cancelable: true }));
+      // WhatsApp puede preguntar si se descarta el mensaje sin enviar.
+      const confirmar = await wait(() => Array.from(document.querySelectorAll('[role="dialog"] button,[role="dialog"] [role="button"]')).find((b) => visible(b) && /^\s*(descartar|discard)\s*$/i.test(b.innerText || '')), 1200, 100);
+      if (confirmar) click(confirmar);
+      await wait(() => !(preview() && captionBox()), 2000, 100);
+    }
+    if (preview() && captionBox()) throw new Error('No pude cerrar la ficha anterior sin enviar. Ciérrala con la X y vuelve a intentar.');
+  }
+
   async function workflow(p) {
     fallbackButtons(p);
     const texto = textoUnico(p.texto);
@@ -321,6 +355,7 @@
     const number = digits(p.telefono);
     if (number.length < 8) throw new Error('El número no es válido');
     if (!await waitForSession(p.id)) throw new Error('WhatsApp Web no está listo');
+    await cerrarVistaPrevia(p.id);
     await openChat(p.id, number, p.chatAbierto);
     await clearDraft(p.id);
     if (p.imagen?.datos) {
@@ -351,7 +386,9 @@
   chrome.runtime.onMessage.addListener((m, _sender, respond) => {
     if (m?.tipo === 'st-ping') { respond({ listo: true, marca: MARCA }); return false; }
     if (m?.tipo === 'st-abrir-chat') {
-      cola = cola.then(() => workflow(m)).then(respond, (e) => {
+      ordenActual = m.id;
+      cola = cola.then(() => { enCurso.add(m.id); return workflow(m); }).finally(() => enCurso.delete(m.id)).then(respond, (e) => {
+        if (e.reemplazada) { respond({ ok: false, motivo: 'Se reemplazó por la última orden que diste' }); return; }
         if (e.usarEnlace && !m.chatAbierto) { respond({ ok: false, usarEnlace: true, motivo: e.message }); return; }
         fallbackButtons(m);
         report(m.id, 'error', e.message, true);
