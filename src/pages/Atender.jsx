@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi } from '../lib/datos.js';
+import '../theme/atender.css';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
 import { TIPOS, generar, ordenarPlantillas, plantillaPara } from '../lib/mensajes.js';
@@ -50,6 +51,7 @@ export default function Atender() {
   const [cli, setCli] = useState(() => ({ ...NUEVO, ...Object.fromEntries(Object.keys(NUEVO).map((k) => [k, params.get(k) ?? ''])) }));
   const [buscaP, setBuscaP] = useState('');
   const [q, setQ] = useState('');
+  const [verCarreras, setVerCarreras] = useState(false);
   const [carreraId, setCarreraId] = useState(params.get('c'));
   const [valores, setValores] = useState([]);
   const [conValores, setConValores] = useState(null); // null = todavía cargando
@@ -195,10 +197,6 @@ export default function Atender() {
     } catch {}
   }, [cli.telefono, cli.email]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function cambiarModo(nuevo) {
-    const categoria = nuevo === 'remarketing' ? 'remarketing' : 'primer_contacto';
-    elegirPlantilla(plantillaPara(plantillas, canal, categoria) ?? { id: '', categoria });
-  }
   function elegirPlantilla(p) {
     setPlantillaIdActiva(p.id);
     // "Cotización" es la propuesta con valores: abre descuentos, totales y PDF.
@@ -403,155 +401,176 @@ export default function Atender() {
     setListo(null);
   }
 
-  return (
-    <div className="atender">
-      <div className="pasos">
-        <section className="paso">
-          <h2><span>1</span> Postulante</h2>
-          {post ? (
-            <div className="elegido"><b>{post.nombre}</b><button className="link" onClick={() => { nuevoCliente(); setPost(null); setCli(NUEVO); }}>Cambiar</button></div>
-          ) : (
-            <div className="buscar-p">
-              <input value={buscaP} onChange={(e) => setBuscaP(e.target.value)} placeholder="Buscar postulante ya registrado" />
-              {coinciden.length > 0 && <div className="desplegable">{coinciden.map((p) => <button key={p.id} onClick={() => elegirPost(p)}><b>{p.nombre}</b><span>{p.carreras?.nombre ?? p.telefono ?? ''}</span></button>)}</div>}
-              <div className="o">o escribe sus datos</div>
-            </div>
-          )}
-          <input value={cli.nombre} onChange={(e) => setCli({ ...cli, nombre: e.target.value })} onBlur={() => setCli((c) => ({ ...c, nombre: capitalizar(c.nombre) }))} placeholder="Nombre y apellido" />
-          {cli.nombre.trim() && <Trato valor={generoPostulante(cli) ?? 'n'} elegir={(g) => setCli({ ...cli, genero: g })} />}
-          <div className="dos">
-            <input value={cli.telefono} onChange={(e) => setCli({ ...cli, telefono: e.target.value })} placeholder="Teléfono (WhatsApp)" inputMode="tel" />
-            <input value={cli.email} onChange={(e) => setCli({ ...cli, email: e.target.value })} placeholder="Correo" type="email" />
-          </div>
-        </section>
+  // ---------- Pantalla: todo a la vista, sin desplazar la página ----------
+  const limpiar = () => { nuevoCliente(); setPost(null); setCli(NUEVO); setCarreraId(null); setQ(''); setFrase(''); };
+  const soltarCarrera = () => { setCarreraId(null); setCarreraCrm(''); setQ(''); setVerCarreras(true); };
+  const elegirCarrera = (id) => { setCarreraId(id); setVerCarreras(false); };
+  const sinPerderFoco = (e) => e.preventDefault(); // el clic en una lista no debe cerrarla antes de elegir
 
-        <section className="paso">
-          <h2><span>2</span> Carrera</h2>
-          {carrera ? (
-            <div className="elegido"><span className="badge">{carrera.institucion}</span><b>{carrera.nombre}</b><button className="link" onClick={() => { setCarreraId(null); setCarreraCrm(''); setQ(''); }}>Cambiar</button></div>
-          ) : <>
-            {carreraCrm && carreras.length > 0 && conValores && <p className="nota-p">El CRM indica «{carreraCrm}». No encontré una coincidencia segura en el catálogo online: elige la carrera de la lista para incluir ficha, valores y malla.</p>}
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Escribe la carrera" />
-            <div className="programas">
-              {opciones.map((c) => (
-                <button key={c.id} className="programa" onClick={() => setCarreraId(c.id)}>
-                  <span className="badge">{c.institucion}</span>
-                  <span className="p-nombre">{c.nombre}</span>
-                  <span className="p-meta">{[duracionTexto(c), c.modalidades?.join(', ')].filter(Boolean).join(' · ')}{tieneValores(c.id) ? ' · con valores' : ''}</span>
-                </button>
-              ))}
-            </div>
-          </>}
-        </section>
+  const campoNombre = (
+    <div className="at-campo at-nombre">
+      <label htmlFor="at-nombre">Postulante</label>
+      <input id="at-nombre" autoComplete="off" value={cli.nombre} placeholder="Nombre, o busca uno registrado"
+        onChange={(e) => { setCli({ ...cli, nombre: e.target.value }); setBuscaP(post ? '' : e.target.value); }}
+        onBlur={() => { setBuscaP(''); setCli((c) => ({ ...c, nombre: capitalizar(c.nombre) })); }} />
+      {coinciden.length > 0 && <div className="at-lista" onMouseDown={sinPerderFoco}>
+        <p>Ya registrados</p>
+        {coinciden.map((p) => <button key={p.id} type="button" onClick={() => elegirPost(p)}><b>{p.nombre}</b><span>{p.carreras?.nombre ?? p.telefono ?? ''}</span></button>)}
+      </div>}
+    </div>
+  );
+  const campoTelefono = <div className="at-campo at-tel"><label htmlFor="at-tel">Teléfono</label><input id="at-tel" value={cli.telefono} onChange={(e) => setCli({ ...cli, telefono: e.target.value })} placeholder="WhatsApp" inputMode="tel" /></div>;
+  const campoCorreo = <div className="at-campo at-mail"><label htmlFor="at-mail">Correo</label><input id="at-mail" value={cli.email} onChange={(e) => setCli({ ...cli, email: e.target.value })} placeholder="Opcional para WhatsApp" type="email" /></div>;
+  const trato = generoPostulante(cli) ?? 'n';
+  const campoTrato = (
+    <div className="at-campo at-trato"><span className="at-rotulo">Trato</span>
+      <div className="at-seg">{[['f', 'Ella'], ['m', 'Él'], ['n', 'Neutro']].map(([g, t]) => <button key={g} type="button" aria-pressed={trato === g} className={trato === g ? 'on' : ''} onClick={() => setCli({ ...cli, genero: g })}>{t}</button>)}</div>
+    </div>
+  );
+  const campoCarrera = (
+    <div className="at-campo at-carrera">
+      <label htmlFor="at-carrera">Carrera</label>
+      {carrera
+        ? <button id="at-carrera" type="button" className="at-elegida" onClick={soltarCarrera} title="Cambiar carrera"><i>{carrera.institucion}</i><b>{carrera.nombre}</b><span>Cambiar</span></button>
+        : <input id="at-carrera" autoComplete="off" value={q} placeholder="Escribe la carrera" onFocus={() => setVerCarreras(true)} onBlur={() => setVerCarreras(false)}
+            onChange={(e) => { setQ(e.target.value); setVerCarreras(true); }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && opciones[0]) elegirCarrera(opciones[0].id); if (e.key === 'Escape') setVerCarreras(false); }} />}
+      {!carrera && verCarreras && <div className="at-lista" onMouseDown={sinPerderFoco}>
+        {opciones.map((c) => (
+          <button key={c.id} type="button" onClick={() => elegirCarrera(c.id)}>
+            <b>{c.nombre}</b><span>{[c.institucion, duracionTexto(c), tieneValores(c.id) ? 'con valores' : ''].filter(Boolean).join(' · ')}</span>
+          </button>
+        ))}
+        {!opciones.length && <p>No hay carreras online con ese nombre.</p>}
+      </div>}
+    </div>
+  );
+  const botonNuevo = <button type="button" className="at-nuevo" onClick={limpiar} title="Limpia la pantalla para atender a otra persona"><Icono n="mas" t={16} /> Nuevo</button>;
 
-        <section className="paso">
-          <h2><span>3</span> ¿Qué quieres enviar?</h2>
-          <div className="modos-mensaje">
-            <span className="suave">Modo de trabajo</span>
-            <div className="chips">
-              <button className={`chip ${modo === 'remarketing' ? 'on' : ''}`} onClick={() => cambiarModo('remarketing')}>Remarketing</button>
-              <button className={`chip ${modo === 'troncal' ? 'on' : ''}`} onClick={() => cambiarModo('troncal')}>Troncal</button>
-            </div>
-            <p className="suave peq">{modo === 'remarketing' ? 'Reactivación con memoria de carrera, contacto e historial.' : 'Mensajes generales de admisión, orientación y propuestas.'}</p>
-          </div>
-          <div className="canales">
-            <button className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" /> WhatsApp</button>
-            <button className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" /> Correo Outlook</button>
-          </div>
-          <div className="mensajes-atender-columnas">
-            <div className="mensajes-atender-col mensajes-atender-troncal">
-              <div className="mensajes-atender-cab"><b>Troncal</b><span>{mensajesTroncal.length}</span></div>
-              <div className="mensajes-atender-lista">
-                {mensajesTroncal.map((p) => <button key={p.id} type="button" className={`mensaje-opcion mensaje-opcion-${p.categoria} ${plantillaId === p.id ? 'on' : ''}`} onClick={() => elegirPlantilla(p)}>{p.nombre}</button>)}
-              </div>
-            </div>
-            <div className="mensajes-atender-col mensajes-atender-remarketing">
-              <div className="mensajes-atender-cab"><b>Remarketing</b><span>{mensajesRemarketing.length}</span></div>
-              <div className="mensajes-atender-lista">
-                {mensajesRemarketing.map((p) => <button key={p.id} type="button" className={`mensaje-opcion mensaje-opcion-${p.categoria} ${plantillaId === p.id ? 'on' : ''}`} onClick={() => elegirPlantilla(p)}>{p.nombre}</button>)}
-              </div>
-            </div>
-          </div>
-          {falta && <p className="nota-p">Para ver este mensaje falta {falta}.</p>}
-          {tipo === 'propuesta' && valor && (DESC.aplica(valor) ? (
-            <div className="descuentos">
-              <span>Campaña de arancel</span>
-              <div className="chips">{DESC.campana_arancel.map((n) => <button key={n} className={`chip ${Number(cond.descArancel || 0) === n ? 'on' : ''}`} onClick={() => setCond({ ...cond, descArancel: n ? String(n) : '' })}>{n ? `${n}%` : 'Sin descuento'}</button>)}</div>
-              <label className="check"><input type="checkbox" checked={Number(cond.descMatricula) === DESC.matricula_contado.porcentaje} onChange={(e) => setCond({ ...cond, descMatricula: e.target.checked ? String(DESC.matricula_contado.porcentaje) : '' })} /> {DESC.matricula_contado.nombre}</label>
-              <p className="suave peq">Opciones del cotizador MÍMIR (fuente secundaria, campaña de diciembre, periodo 202732). {DESC.condiciones}</p>
-            </div>
-          ) : (
-            <div className="dos">
-              <label>Descuento en arancel (%)<input type="number" min="0" max="100" value={cond.descArancel} onChange={(e) => setCond({ ...cond, descArancel: e.target.value })} placeholder="0" /></label>
-              <label>Descuento en matrícula (%)<input type="number" min="0" max="100" value={cond.descMatricula} onChange={(e) => setCond({ ...cond, descMatricula: e.target.value })} placeholder="0" /></label>
-            </div>
-          ))}
-          {(gen?.pide ?? []).map((x) => (
-            <div key={x.id} className="pregunta">
-              <span>{x.label}</span>
-              {x.opciones ? (
-                <div className="opciones">{x.opciones.map((o) => {
-                  const sel = Array.isArray(x.valor) ? x.valor : [];
-                  return <label key={o} className="opcion"><input type="checkbox" checked={sel.includes(o)} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.checked ? [...sel, o] : sel.filter((d) => d !== o) })} /> {o}</label>;
-                })}</div>
-              ) : x.largo
-                ? <textarea rows={3} value={x.valor} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.value })} placeholder={x.ejemplo} />
-                : <input value={x.valor} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.value })} placeholder={x.ejemplo} />}
-            </div>
-          ))}
-        </section>
-      </div>
+  const canales = (
+    <div className="at-seg at-canales">
+      <button type="button" aria-pressed={canal === 'whatsapp'} className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" t={17} /> WhatsApp</button>
+      <button type="button" aria-pressed={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" t={17} /> Outlook</button>
+    </div>
+  );
+  const grupo = (titulo, clase, items) => (
+    <div className={`at-grupo ${clase}`}>
+      <h3>{titulo}</h3>
+      {items.map((p) => <button key={p.id} type="button" aria-pressed={plantillaId === p.id} title={p.nombre} className={plantillaId === p.id ? 'on' : ''} onClick={() => elegirPlantilla(p)}>{p.nombre.replace(/^Remarketing · /, '')}</button>)}
+    </div>
+  );
+  const mensajes = <nav className="at-mensajes" aria-label="Mensajes">{canales}{grupo('Troncal', 'troncal', mensajesTroncal)}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}</nav>;
 
-      <section className="revisar">
-        <h2><span>4</span> Revisa y envía</h2>
-        {carrera && (
-          <div className="adjuntos adjuntos-fijos">
-            <label className="check"><input type="checkbox" checked={conFicha} onChange={(e) => setConFicha(e.target.checked)} /> Incluir ficha gráfica</label>
-            <label className="check"><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => setConMalla(e.target.checked)} /> Adjuntar malla PDF{malla ? ` (${malla.nombre})` : ' · esta carrera aún no tiene la malla oficial copiada'}</label>
-          </div>
-        )}
-          {falta ? <div className="espera"><Icono n="flecha" t={28} /><p>Falta {falta}.</p></div> : <>
-          {tipo === 'propuesta' && carrera && (
-            <div className="totales">
-              <div><span>Matrícula</span><b>{k?.matricula != null ? pesos(k.matriculaFinal) : 'Por confirmar'}</b></div>
-              <div><span>Arancel anual</span><b>{k?.arancel != null ? pesos(k.arancelFinal) : 'Por confirmar'}</b></div>
-              <div className="dest"><span>Mensualidad</span><b>{k?.cuota ? `${pesos(k.cuota)} x ${k.cuotas}` : 'Por confirmar'}</b></div>
-              {valor && <EstadoDato estado={valor.estado} />}
-            </div>
-          )}
-          {tieneSaludoInicial(textoBase) && <label className="check saludo-control"><input type="checkbox" checked={omitirSaludo} onChange={(e) => setSaludoManual(e.target.checked)} /> Quitar saludo inicial{saludoReciente ? ' (ya hubo contacto en las últimas 24 horas)' : ''}</label>}
-          {canal === 'outlook' && gen.asunto && <div className="asunto"><span>Asunto</span><b>{gen.asunto}</b><button className="btn peq" onClick={() => copiarTexto(gen.asunto).then(() => avisar('Asunto copiado'))}><Icono n="copiar" t={14} /> Copiar asunto</button></div>}
-          {editado !== null
-            ? <textarea className="editor" value={editado} onChange={(e) => setEditado(e.target.value)} />
-            : canal === 'whatsapp'
-              ? <div className="wsp-fondo">{ficha && <div className="estilos-ficha"><span>Estilo de la ficha:</span>{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" className={`chip ${estilo === id ? 'on' : ''}`} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t}</button>)}</div>}{ficha && <img className="ficha-img" src={ficha.url} alt={`Ficha de ${carrera?.nombre ?? 'la carrera'}`} />}<div className="burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} /></div>
-              : <div className="correo-vista">{ficha && <div className="estilos-ficha"><span>Estilo de la ficha:</span>{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" className={`chip ${estilo === id ? 'on' : ''}`} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t}</button>)}</div>}
-                  <div className="para"><span>Para</span><b>{cli.email?.trim() || 'Sin correo: agrégalo en el paso 1 o escríbelo en Outlook'}</b></div>
-                  <iframe title="Vista previa del correo" className="correo-marco" srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, ficha: conFicha ? ficha?.url : null, malla: conMalla && Boolean(malla) })} onLoad={(e) => { const d = e.target.contentDocument; if (d) e.target.style.height = `${d.documentElement.scrollHeight + 4}px`; }} /></div>}
-          <div className="acciones">
-            {canal === 'whatsapp' ? <>
-              <button className="btn wsp grande" disabled={ocupado || (!celular && !telefonoWhatsApp(cli.telefono)) || Boolean(bloqueo)} onClick={accion(enviarWsp)} title={celular || telefonoWhatsApp(cli.telefono) ? '' : 'Agrega el teléfono en el paso 1'}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button>
-              <button className="btn" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)}><Icono n="copiar" t={16} /> Copiar mensaje</button>
-              {ficha && carrera && <button className="btn" disabled={Boolean(bloqueo)} onClick={copiarFicha}><Icono n="copiar" t={16} /> Copiar ficha PNG</button>}
-              {ficha && carrera && <a className="btn" href={ficha.url} download={`${carrera.nombre}.png`}><Icono n="documento" t={16} /> Descargar ficha</a>}
-            </> : <>
-              <button className="btn pri grande" disabled={ocupado || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>
-              <button className="btn" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)}><Icono n="copiar" t={16} /> Copiar correo</button>
-            </>}
-            {tipo === 'propuesta' && carrera && <button className="btn" disabled={ocupado} onClick={accion(pdf)}><Icono n="documento" t={16} /> Propuesta en PDF</button>}
-            {editado === null ? <button className="btn" onClick={() => setEditado(texto)}><Icono n="editar" t={16} /> Editar texto</button> : <button className="btn" onClick={() => setEditado(null)}>Volver al texto original</button>}
-          </div>
-          {bloqueo && <p className="nota-p">{bloqueo}</p>}
-          {canal === 'whatsapp' && !telefonoWhatsApp(cli.telefono) && <p className="nota-p">Para enviar por WhatsApp agrega el teléfono en el paso 1.</p>}
-          {envio && canal === 'whatsapp' && <p className={`envio-wsp ${envio.ok === false ? 'error' : envio.ok ? 'ok' : ''}`}>{envio.ok === false ? 'WhatsApp: ' : ''}{envio.motivo}</p>}
-          {listo && (
-            <div className="hecho">
-              <Icono n="check" /> <span>Guardado en el historial de <Link to={`/postulantes/${listo.post.id}`}>{listo.post.nombre}</Link>. ¿Cuándo lo vuelves a contactar?</span>
-              <div className="fila">{[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} className="btn peq" onClick={accion(() => proximo(d))}>{t}</button>)}</div>
-            </div>
-          )}
+  const valoresCarrera = tipo === 'propuesta' && carrera && (
+    <section className="at-valores">
+      <dl>
+        <div className="dest"><dt>Mensualidad</dt><dd>{k?.cuota ? <>{pesos(k.cuota)} <small>x {k.cuotas}</small></> : 'Por confirmar'}</dd></div>
+        <div><dt>Matrícula</dt><dd>{k?.matricula != null ? pesos(k.matriculaFinal) : 'Por confirmar'}</dd></div>
+        <div><dt>Arancel anual</dt><dd>{k?.arancel != null ? pesos(k.arancelFinal) : 'Por confirmar'}</dd></div>
+      </dl>
+      {valor && <EstadoDato estado={valor.estado} />}
+    </section>
+  );
+  const descuentos = tipo === 'propuesta' && valor && (
+    <section className="at-bloque">
+      <h3>Descuentos</h3>
+      {DESC.aplica(valor) ? <>
+        <div className="at-seg at-desc" role="group" aria-label="Descuento en arancel">{DESC.campana_arancel.map((n) => { const on = Number(cond.descArancel || 0) === n; return <button key={n} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, descArancel: n ? String(n) : '' })}>{n ? `${n}%` : 'Sin'}</button>; })}</div>
+        <label className="at-check"><input type="checkbox" checked={Number(cond.descMatricula) === DESC.matricula_contado.porcentaje} onChange={(e) => setCond({ ...cond, descMatricula: e.target.checked ? String(DESC.matricula_contado.porcentaje) : '' })} /> {DESC.matricula_contado.nombre}</label>
+        <details className="at-fuente"><summary>Fuente secundaria (MÍMIR)</summary>Campaña de diciembre, periodo 202732. {DESC.condiciones}</details>
+      </> : (
+        <div className="dos">
+          <label>Arancel (%)<input type="number" min="0" max="100" value={cond.descArancel} onChange={(e) => setCond({ ...cond, descArancel: e.target.value })} placeholder="0" /></label>
+          <label>Matrícula (%)<input type="number" min="0" max="100" value={cond.descMatricula} onChange={(e) => setCond({ ...cond, descMatricula: e.target.value })} placeholder="0" /></label>
+        </div>
+      )}
+    </section>
+  );
+  const preguntas = (gen?.pide ?? []).map((x) => (
+    <section key={x.id} className="at-bloque">
+      <h3>{x.label}</h3>
+      {x.opciones ? x.opciones.map((o) => {
+        const sel = Array.isArray(x.valor) ? x.valor : [];
+        return <label key={o} className="at-check"><input type="checkbox" checked={sel.includes(o)} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.checked ? [...sel, o] : sel.filter((d) => d !== o) })} /> {o}</label>;
+      }) : x.largo
+        ? <textarea rows={4} aria-label={x.label} value={x.valor} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.value })} placeholder={x.ejemplo} />
+        : <input aria-label={x.label} value={x.valor} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.value })} placeholder={x.ejemplo} />}
+    </section>
+  ));
+  const opcionesEnvio = (carrera || tieneSaludoInicial(textoBase)) && (
+    <section className="at-bloque at-incluye">
+      <h3>Qué incluye</h3>
+      {carrera && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => setConFicha(e.target.checked)} /> Ficha gráfica</label>}
+      {carrera && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
+      {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => setConMalla(e.target.checked)} /> {malla ? 'Malla PDF' : 'Malla PDF (aún no disponible)'}</label>}
+      {tieneSaludoInicial(textoBase) && <label className="at-check"><input type="checkbox" checked={omitirSaludo} onChange={(e) => setSaludoManual(e.target.checked)} /> <span>Quitar saludo inicial{saludoReciente && <small>Ya hubo contacto en las últimas 24 horas</small>}</span></label>}
+    </section>
+  );
+
+  const vistaPrevia = falta ? (
+    <div className="at-vista at-espera"><Icono n="mensajes" t={30} /><p>Falta {falta.replace(/ \(paso \d\)/, '')}.</p></div>
+  ) : editado !== null ? (
+    <textarea className="at-vista at-editor" aria-label="Texto del mensaje" value={editado} onChange={(e) => setEditado(e.target.value)} />
+  ) : canal === 'whatsapp' ? (
+    <div className="at-vista at-chat">
+      {ficha && carrera && <figure>
+        <img src={ficha.url} alt={`Ficha de ${carrera.nombre}`} />
+        <figcaption><button type="button" onClick={copiarFicha}><Icono n="copiar" t={14} /> Copiar</button><a href={ficha.url} download={`${carrera.nombre}.png`}><Icono n="documento" t={14} /> Descargar</a></figcaption>
+      </figure>}
+      <div className="at-burbuja" tabIndex={0} role="region" aria-label="Mensaje" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} />
+    </div>
+  ) : (
+    <div className="at-vista at-correo">
+      <p><span>Para</span><b>{cli.email?.trim() || 'Sin correo: agrégalo arriba o escríbelo en Outlook'}</b></p>
+      {gen.asunto && <p><span>Asunto</span><b>{gen.asunto}</b><button type="button" className="link" onClick={() => copiarTexto(gen.asunto).then(() => avisar('Asunto copiado'))}>Copiar</button></p>}
+      <iframe title="Vista previa del correo" srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, ficha: conFicha ? ficha?.url : null, malla: conMalla && Boolean(malla) })} />
+    </div>
+  );
+
+  const faltaTelefono = canal === 'whatsapp' && !celular && !telefonoWhatsApp(cli.telefono);
+  const aviso = falta ? '' : bloqueo ? bloqueo.replace(' en el paso 2', '').replace('Completa en el paso 3:', 'Completa:') : faltaTelefono ? 'Agrega el teléfono para enviar por WhatsApp.' : '';
+  const barraEnvio = (
+    <footer className="at-envio">
+      {carreraCrm && !carrera && carreras.length > 0 && conValores && <p className="at-aviso">El CRM indica «{carreraCrm}» y no hay una coincidencia segura en el catálogo online. Elige la carrera para incluir ficha, valores y malla.</p>}
+      {aviso && <p className="at-aviso">{aviso}</p>}
+      {envio && canal === 'whatsapp' && <p role="status" className={`at-aviso ${envio.ok === false ? 'error' : 'ok'}`}>{envio.ok === false ? 'WhatsApp: ' : ''}{envio.motivo}</p>}
+      {listo && <div className="at-aviso ok"><span>Guardado en <Link to={`/postulantes/${listo.post.id}`}>{listo.post.nombre}</Link>. ¿Cuándo lo vuelves a contactar?</span>
+        {[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} type="button" onClick={accion(() => proximo(d))}>{t}</button>)}</div>}
+      <div className="at-acciones">
+        {!falta && <>
+          {editado === null ? <button type="button" className="btn" onClick={() => setEditado(texto)}><Icono n="editar" t={16} /> Editar</button> : <button type="button" className="btn" onClick={() => setEditado(null)}>Volver al original</button>}
+          <button type="button" className="btn" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)}><Icono n="copiar" t={16} /> Copiar</button>
+          {tipo === 'propuesta' && carrera && <button type="button" className="btn" disabled={ocupado} onClick={accion(pdf)}><Icono n="documento" t={16} /> PDF</button>}
         </>}
-      </section>
+        {canal === 'whatsapp'
+          ? <button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button>
+          : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
+      </div>
+    </footer>
+  );
+
+  if (params.get('vista') === 'b') return (
+    <div className="at at-b">
+      <aside className="at-cliente">
+        <div className="at-cab"><h1>Cliente en línea</h1>{botonNuevo}</div>
+        {campoNombre}
+        <div className="dos">{campoTelefono}{campoTrato}</div>
+        {campoCorreo}
+        {campoCarrera}
+        {valoresCarrera}
+        {descuentos}
+        {preguntas}
+      </aside>
+      <section className="at-centro">{opcionesEnvio}{vistaPrevia}{barraEnvio}</section>
+      {mensajes}
+    </div>
+  );
+  return (
+    <div className="at at-a">
+      <header className="at-cliente">{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}</header>
+      {mensajes}
+      <aside className="at-ajustes">{valoresCarrera}{descuentos}{preguntas}{opcionesEnvio}</aside>
+      <section className="at-centro">{vistaPrevia}{barraEnvio}</section>
     </div>
   );
 }
