@@ -189,3 +189,10 @@ Pendiente:
   - el ejecutivo guarda las láminas en Documentos\Santo Tomás\Laminas;
   - se recortan con: python scripts/recortar-laminas.py "<carpeta>" (salen en 1080x1620 con enfoque).
 - Pendiente: textos nuevos del remarketing sin carrera, a la espera de la aprobación de Eduardo.
+
+## web 2.13.69 (22-12-2026)
+- "Retomar contacto" sin carrera: texto nuevo, aprobado por Eduardo ("publícalo igual"). Pregunta si sigue con la idea de estudiar e invita a contar qué le gustaría estudiar o en qué área trabaja.
+- Fotos con ChatGPT en láminas 2x2:
+  - docs/prompts-chatgpt-laminas.md trae 12 láminas para 24 escenas;
+  - docs/laminas-mapa.json indica a qué carreras va cada fila;
+  - se recortan con: python scripts/recortar-laminas.py "C:\Users\eperez26\Documents\Santo Tomás\Laminas".

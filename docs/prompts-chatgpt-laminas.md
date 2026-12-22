@@ -1,571 +1,264 @@
-# Prompts para ChatGPT: láminas de fotos por carrera
+# Fotos con ChatGPT: 4 fotos por imagen
 
-## Cómo usarlos
+Son **12 imágenes** para 35 carreras. Cada imagen trae 2 carreras, con hombre y mujer de cada una.
 
-1. Abre ChatGPT y pega **un prompt por mensaje**. ChatGPT entrega una imagen por respuesta.
-2. Si ChatGPT pregunta por el tamaño, elige **horizontal, el más grande (1536×1024 o mayor)**.
-3. Descarga cada imagen y guárdala con el **nombre exacto** que indica cada prompt, por ejemplo `IP__ingenieria-en-prevencion-de-riesgos-carrera-online.png`.
-4. Guarda todas las imágenes en `Documentos\Santo Tomás\Laminas`.
-5. Avísame. Yo las recorto (izquierda hombre, derecha mujer), las agrando a 1080×1620 con nitidez, reviso cada una y las publico.
+## Cómo hacerlo
 
-Cada lámina trae solo 2 fotos. Con más fotos por imagen, cada foto queda más chica y pixelada.
+1. En ChatGPT, pega **un prompt por mensaje** (ChatGPT hace una imagen por respuesta).
+2. Si te deja elegir el tamaño, elige **vertical, el más grande**.
+3. Descarga cada imagen y guárdala como `lamina-01.png`, `lamina-02.png`, etc., en `Documentos\Santo Tomás\Laminas`.
+4. Avísame. Yo recorto las 4 fotos de cada lámina, las agrando, reviso que calcen y las publico.
 
-## 1. Contabilidad General (CFT)
+Si alguna sale con texto, con aspecto de dibujo o con una persona que no corresponde, pídele a ChatGPT "rehazla más realista" y descarga la nueva.
 
-Guardar como: `CFT__contabilidad-general-carrera-online.png`
+## Lámina 01: Contabilidad General + Contador Auditor, Contador Auditor P/C
 
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Contabilidad General, en una oficina luminosa revisando estados financieros y planillas contables en un notebook, con calculadora y documentos tributarios sobre el escritorio. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Contabilidad General, en la misma escena: en una oficina luminosa revisando estados financieros y planillas contables en un notebook, con calculadora y documentos tributarios sobre el escritorio. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 2. Contador Auditor (IP)
-
-Guardar como: `IP__contador-auditor-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Contador Auditor, en una oficina luminosa revisando estados financieros y una auditoría en un notebook, con calculadora y carpetas de documentos sobre el escritorio. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Contador Auditor, en la misma escena: en una oficina luminosa revisando estados financieros y una auditoría en un notebook, con calculadora y carpetas de documentos sobre el escritorio. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 3. Contador Auditor P/C (IP)
-
-Guardar como: `IP__contador-auditor-pce-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Contador Auditor, en una oficina luminosa revisando estados financieros y una auditoría en un notebook, con calculadora y carpetas de documentos sobre el escritorio. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Contador Auditor, en la misma escena: en una oficina luminosa revisando estados financieros y una auditoría en un notebook, con calculadora y carpetas de documentos sobre el escritorio. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 4. Ingeniería en Administración de Empresas (IP)
-
-Guardar como: `IP__ingenieria-en-administracion-de-empresas-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Administración de Empresas, liderando una reunión de equipo en una oficina moderna, de pie junto a una pantalla con gráficos de gestión, colegas desenfocados. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Administración de Empresas, en la misma escena: liderando una reunión de equipo en una oficina moderna, de pie junto a una pantalla con gráficos de gestión, colegas desenfocados. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 5. Ingeniería en Administración de Empresas P/C (IP)
-
-Guardar como: `IP__ingenieria-administracion-de-empresas-pce-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Administración de Empresas, liderando una reunión de equipo en una oficina moderna, de pie junto a una pantalla con gráficos de gestión, colegas desenfocados. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Administración de Empresas, en la misma escena: liderando una reunión de equipo en una oficina moderna, de pie junto a una pantalla con gráficos de gestión, colegas desenfocados. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 6. Ingeniería en Administración de Recursos Humanos (IP)
-
-Guardar como: `IP__ingenieria-en-administracion-de-recursos-humanos-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Administración de Recursos Humanos, realizando una entrevista laboral cordial en una oficina luminosa, con un currículum en papel en la mano y un postulante de espaldas desenfocado. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Administración de Recursos Humanos, en la misma escena: realizando una entrevista laboral cordial en una oficina luminosa, con un currículum en papel en la mano y un postulante de espaldas desenfocado. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 7. Ingeniería en Administración de Recursos Humanos P/C (IP)
-
-Guardar como: `IP__ingenieria-administracion-recursos-humanos-pce-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Administración de Recursos Humanos, realizando una entrevista laboral cordial en una oficina luminosa, con un currículum en papel en la mano y un postulante de espaldas desenfocado. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Administración de Recursos Humanos, en la misma escena: realizando una entrevista laboral cordial en una oficina luminosa, con un currículum en papel en la mano y un postulante de espaldas desenfocado. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 8. Ingeniería en Automatización e Instrumentación Industrial (IP)
-
-Guardar como: `IP__ingenieria-en-automatizacion-e-instrumentacion-industrial-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Automatización e Instrumentación Industrial, con casco y lentes de seguridad trabajando en un tablero de control industrial abierto con PLC, cables ordenados y luces indicadoras, en una planta. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Automatización e Instrumentación Industrial, en la misma escena: con casco y lentes de seguridad trabajando en un tablero de control industrial abierto con PLC, cables ordenados y luces indicadoras, en una planta. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 9. Ingeniería en Comercio Exterior (IP)
-
-Guardar como: `IP__ingenieria-en-comercio-exterior-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Comercio Exterior, con chaleco reflectante en un puerto con contenedores de colores apilados y grúas al fondo, revisando documentos de embarque en una tablet. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Comercio Exterior, en la misma escena: con chaleco reflectante en un puerto con contenedores de colores apilados y grúas al fondo, revisando documentos de embarque en una tablet. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 10. Ingeniería en Geomensura P/C (IP)
-
-Guardar como: `IP__ingenieria-geomensura-programa-continuidad-estudios-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Geomensura, en terreno abierto con cerros chilenos al fondo, operando una estación total topográfica sobre trípode, con chaleco reflectante. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Geomensura, en la misma escena: en terreno abierto con cerros chilenos al fondo, operando una estación total topográfica sobre trípode, con chaleco reflectante. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 11. Ingeniería en Informática (IP)
-
-Guardar como: `IP__ingenieria-en-informatica-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Informática, programando frente a dos monitores con código de colores en pantalla, en una oficina moderna y ordenada. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Informática, en la misma escena: programando frente a dos monitores con código de colores en pantalla, en una oficina moderna y ordenada. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
+Guardar como: `lamina-01.png`
 
-## 12. Ingeniería en Informática P/C (IP)
-
-Guardar como: `IP__ingenieria-en-informatica-plan-continuidad-de-estudios-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Informática, programando frente a dos monitores con código de colores en pantalla, en una oficina moderna y ordenada. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Informática, en la misma escena: programando frente a dos monitores con código de colores en pantalla, en una oficina moderna y ordenada. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 13. Ingeniería en Logística (IP)
-
-Guardar como: `IP__ingenieria-en-logistica-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Logística, con chaleco reflectante y una tablet supervisando un centro de distribución con estanterías altas, cajas ordenadas y una grúa horquilla al fondo. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Logística, en la misma escena: con chaleco reflectante y una tablet supervisando un centro de distribución con estanterías altas, cajas ordenadas y una grúa horquilla al fondo. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 14. Ingeniería en Logística P/C (IP)
-
-Guardar como: `IP__ingenieria-logistica-pce-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Logística, con chaleco reflectante y una tablet supervisando un centro de distribución con estanterías altas, cajas ordenadas y una grúa horquilla al fondo. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Logística, en la misma escena: con chaleco reflectante y una tablet supervisando un centro de distribución con estanterías altas, cajas ordenadas y una grúa horquilla al fondo. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 15. Ingeniería en Marketing Digital (IP)
-
-Guardar como: `IP__ingenieria-en-marketing-digital-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Marketing Digital, creando una campaña digital frente a un monitor grande con métricas, gráficos y redes sociales, en una oficina creativa. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Marketing Digital, en la misma escena: creando una campaña digital frente a un monitor grande con métricas, gráficos y redes sociales, en una oficina creativa. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 16. Ingeniería en Prevención de Riesgos (IP)
-
-Guardar como: `IP__ingenieria-en-prevencion-de-riesgos-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Prevención de Riesgos, en una obra de construcción con casco blanco y chaleco reflectante naranja, revisando una lista de verificación de seguridad en una tablet. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Prevención de Riesgos, en la misma escena: en una obra de construcción con casco blanco y chaleco reflectante naranja, revisando una lista de verificación de seguridad en una tablet. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 17. Ingeniería en Prevención de Riesgos P/C (IP)
-
-Guardar como: `IP__ingenieria-prevencion-riesgos-pce-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Prevención de Riesgos, en una obra de construcción con casco blanco y chaleco reflectante naranja, revisando una lista de verificación de seguridad en una tablet. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Prevención de Riesgos, en la misma escena: en una obra de construcción con casco blanco y chaleco reflectante naranja, revisando una lista de verificación de seguridad en una tablet. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 18. Servicio Social (IP)
-
-Guardar como: `IP__servicio-social-carrera-online.png`
-
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Servicio Social, conversando con empatía con una familia en un centro comunitario cálido, tomando notas en una carpeta. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Servicio Social, en la misma escena: conversando con empatía con una familia en un centro comunitario cálido, tomando notas en una carpeta. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-## 19. Servicio Social P/C (IP)
+Fila de ARRIBA, contador/a, en una oficina luminosa revisando planillas contables en un notebook, con calculadora y documentos tributarios sobre el escritorio:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-Guardar como: `IP__servicio-social-continuidad-estudios-carrera-online.png`
+Fila de ABAJO, contador/a auditor/a, en una sala de reuniones revisando una auditoría con carpetas de documentos y un notebook con gráficos:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+## Lámina 02: Ingeniería en Administración de Empresas, Ingeniería en Administración de Empresas P/C + Ingeniería en Administración de Recursos Humanos, Ingeniería en Administración de Recursos Humanos P/C, Técnico en Administración de Recursos Humanos
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Servicio Social, conversando con empatía con una familia en un centro comunitario cálido, tomando notas en una carpeta. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Servicio Social, en la misma escena: conversando con empatía con una familia en un centro comunitario cálido, tomando notas en una carpeta. Expresión segura, cercana y sonriente.
+Guardar como: `lamina-02.png`
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
 ```
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-## 20. Técnico en Administración (CFT)
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-Guardar como: `CFT__tecnico-en-administracion-carrera-online.png`
+Fila de ARRIBA, ingeniero/a en administración de empresas, liderando una reunión de equipo en una oficina moderna, de pie junto a una pantalla con gráficos de gestión:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+Fila de ABAJO, profesional de recursos humanos, realizando una entrevista laboral cordial en una oficina luminosa, con un currículum en papel en la mano:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Técnico en Administración, organizando documentos y revisando una planilla en un notebook en una oficina administrativa moderna. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Técnico en Administración, en la misma escena: organizando documentos y revisando una planilla en un notebook en una oficina administrativa moderna. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
 
-## 21. Técnico en Administración de Recursos Humanos (CFT)
+## Lámina 03: Ingeniería en Automatización e Instrumentación Industrial, Técnico en Automatización e Instrumentación Industrial + Ingeniería en Comercio Exterior, Técnico en Comercio Exterior
 
-Guardar como: `CFT__tecnico-administracion-recursos-humanos-carrera-online.png`
+Guardar como: `lamina-03.png`
 
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Técnico en Administración de Recursos Humanos, realizando una entrevista laboral cordial en una oficina luminosa, con un currículum en papel en la mano y un postulante de espaldas desenfocado. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Técnico en Administración de Recursos Humanos, en la misma escena: realizando una entrevista laboral cordial en una oficina luminosa, con un currículum en papel en la mano y un postulante de espaldas desenfocado. Expresión segura, cercana y sonriente.
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-## 22. Técnico en Administración Logística (CFT)
+Fila de ARRIBA, profesional de automatización industrial, con casco y lentes de seguridad trabajando en un tablero de control industrial abierto con PLC, cables ordenados y luces indicadoras:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-Guardar como: `CFT__tecnico-administracion-logistica-carrera-online.png`
+Fila de ABAJO, profesional de comercio exterior, con chaleco reflectante en un puerto con contenedores de colores apilados y grúas al fondo, revisando documentos en una tablet:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+## Lámina 04: Ingeniería en Geomensura P/C + Ingeniería en Informática, Ingeniería en Informática P/C
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Técnico en Administración Logística, con chaleco reflectante y una tablet supervisando un centro de distribución con estanterías altas, cajas ordenadas y una grúa horquilla al fondo. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Técnico en Administración Logística, en la misma escena: con chaleco reflectante y una tablet supervisando un centro de distribución con estanterías altas, cajas ordenadas y una grúa horquilla al fondo. Expresión segura, cercana y sonriente.
+Guardar como: `lamina-04.png`
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
 ```
-
-## 23. Técnico en Automatización e Instrumentación Industrial (IP)
-
-Guardar como: `IP__tecnico-en-automatizacion-e-instrumentacion-industrial-carrera-online.png`
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+Fila de ARRIBA, ingeniero/a en geomensura, en terreno abierto con cerros chilenos al fondo, operando una estación total topográfica sobre trípode, con chaleco reflectante:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Técnico en Automatización e Instrumentación Industrial, con casco y lentes de seguridad trabajando en un tablero de control industrial abierto con PLC, cables ordenados y luces indicadoras, en una planta. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Técnico en Automatización e Instrumentación Industrial, en la misma escena: con casco y lentes de seguridad trabajando en un tablero de control industrial abierto con PLC, cables ordenados y luces indicadoras, en una planta. Expresión segura, cercana y sonriente.
+Fila de ABAJO, ingeniero/a informático/a, programando frente a dos monitores con código de colores, en una oficina moderna y ordenada:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
 
-## 24. Técnico en Comercio Exterior (CFT)
+## Lámina 05: Ingeniería en Logística, Ingeniería en Logística P/C, Técnico en Administración Logística + Ingeniería en Marketing Digital
 
-Guardar como: `CFT__tecnico-en-comercio-exterior-carrera-online.png`
+Guardar como: `lamina-05.png`
 
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
-
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Técnico en Comercio Exterior, con chaleco reflectante en un puerto con contenedores de colores apilados y grúas al fondo, revisando documentos de embarque en una tablet. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Técnico en Comercio Exterior, en la misma escena: con chaleco reflectante en un puerto con contenedores de colores apilados y grúas al fondo, revisando documentos de embarque en una tablet. Expresión segura, cercana y sonriente.
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-## 25. Técnico en Educación Inclusiva y Diversidad (CFT)
+Fila de ARRIBA, profesional de logística, con chaleco reflectante y una tablet supervisando un centro de distribución con estanterías altas, cajas ordenadas y una grúa horquilla al fondo:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-Guardar como: `CFT__tecnico-en-educacion-inclusiva-y-diversidad-online.png`
+Fila de ABAJO, profesional de marketing digital, creando una campaña digital frente a un monitor grande con métricas, gráficos y redes sociales, en una oficina creativa:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+## Lámina 06: Ingeniería en Prevención de Riesgos, Ingeniería en Prevención de Riesgos P/C + Servicio Social, Servicio Social P/C
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Técnico en Educación Inclusiva y Diversidad, en una sala de clases luminosa apoyando a un niño con material didáctico adaptado y pictogramas, junto a otros niños desenfocados. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Técnico en Educación Inclusiva y Diversidad, en la misma escena: en una sala de clases luminosa apoyando a un niño con material didáctico adaptado y pictogramas, junto a otros niños desenfocados. Expresión segura, cercana y sonriente.
+Guardar como: `lamina-06.png`
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
 ```
-
-## 26. Técnico en Educación Parvularia y Básica (CFT)
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-Guardar como: `CFT__tecnico-educacion-parvularia-carrera-online.png`
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
+Fila de ARRIBA, ingeniero/a en prevención de riesgos, en una obra de construcción con casco blanco y chaleco reflectante naranja, revisando una lista de verificación de seguridad en una tablet:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+Fila de ABAJO, trabajador/a social, conversando con empatía con una familia en un centro comunitario cálido, tomando notas en una carpeta:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Técnico en Educación Parvularia y Básica, en una sala de educación parvularia colorida, sentada en una mesa baja jugando con bloques y láminas junto a niños pequeños. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Técnico en Educación Parvularia y Básica, en la misma escena: en una sala de educación parvularia colorida, sentada en una mesa baja jugando con bloques y láminas junto a niños pequeños. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
 
-## 27. Técnico en Trabajo Social (IP)
+## Lámina 07: Técnico en Administración + Técnico en Educación Inclusiva y Diversidad
 
-Guardar como: `IP__tecnico-en-trabajo-social-carrera-online.png`
+Guardar como: `lamina-07.png`
 
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Técnico en Trabajo Social, conversando con empatía con una familia en un centro comunitario cálido, tomando notas en una carpeta. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Técnico en Trabajo Social, en la misma escena: conversando con empatía con una familia en un centro comunitario cálido, tomando notas en una carpeta. Expresión segura, cercana y sonriente.
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
+Fila de ARRIBA, técnico/a en administración, organizando documentos y revisando una planilla en un notebook en una oficina administrativa moderna:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-## 28. Técnico en Minería y Metalurgia (IP)
+Fila de ABAJO, técnico/a en educación inclusiva, en una sala de clases luminosa apoyando a un niño con material didáctico adaptado y pictogramas:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
-Guardar como: `IP__tecnico-en-mineria-y-metalurgia-carrera-online.png`
-
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+## Lámina 08: Técnico en Educación Parvularia y Básica + Técnico en Trabajo Social
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Técnico en Minería y Metalurgia, con casco, lentes y chaleco reflectante en una faena minera del norte de Chile, con camiones mineros y cerros áridos al fondo. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Técnico en Minería y Metalurgia, en la misma escena: con casco, lentes y chaleco reflectante en una faena minera del norte de Chile, con camiones mineros y cerros áridos al fondo. Expresión segura, cercana y sonriente.
+Guardar como: `lamina-08.png`
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
 ```
-
-## 29. Técnico en Administración Pública (CFT)
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-Guardar como: `CFT__tecnico-en-administracion-publica-carrera-online.png`
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
+Fila de ARRIBA, técnico/a en educación parvularia, en una sala de educación parvularia colorida, sentado/a en una mesa baja jugando con bloques junto a niños pequeños:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+Fila de ABAJO, técnico/a en trabajo social, acompañando a una adulta mayor en una sede vecinal luminosa, revisando juntos un formulario:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Técnico en Administración Pública, atendiendo con amabilidad a una vecina en el mesón de un servicio público moderno y luminoso. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Técnico en Administración Pública, en la misma escena: atendiendo con amabilidad a una vecina en el mesón de un servicio público moderno y luminoso. Expresión segura, cercana y sonriente.
-
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
 
-## 30. Ingeniería en Inteligencia Artificial Aplicada P/C (IP)
+## Lámina 09: Técnico en Minería y Metalurgia + Técnico en Administración Pública
 
-Guardar como: `IP__ingenieria-en-inteligencia-artificial-aplicada-plan-continuidad-estudios-carrera-online.png`
+Guardar como: `lamina-09.png`
 
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
-
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Inteligencia Artificial Aplicada, trabajando frente a pantallas con visualizaciones de redes neuronales y gráficos de datos, en una oficina tecnológica moderna. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Inteligencia Artificial Aplicada, en la misma escena: trabajando frente a pantallas con visualizaciones de redes neuronales y gráficos de datos, en una oficina tecnológica moderna. Expresión segura, cercana y sonriente.
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 31. Ingeniería en Gestión de Medio Ambiente (IP)
+Fila de ARRIBA, técnico/a en minería, con casco, lentes y chaleco reflectante en una faena minera del norte de Chile, con camiones mineros y cerros áridos al fondo:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-Guardar como: `IP__ingenieria-en-gestion-de-medio-ambiente-carrera-online.png`
+Fila de ABAJO, técnico/a en administración pública, atendiendo con amabilidad a una vecina en el mesón de un servicio público moderno y luminoso:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+## Lámina 10: Ingeniería en Inteligencia Artificial Aplicada P/C + Ingeniería en Gestión de Medio Ambiente
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Gestión de Medio Ambiente, con chaleco de terreno tomando muestras de agua de un río en un bosque nativo chileno, con un frasco y una libreta. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Gestión de Medio Ambiente, en la misma escena: con chaleco de terreno tomando muestras de agua de un río en un bosque nativo chileno, con un frasco y una libreta. Expresión segura, cercana y sonriente.
+Guardar como: `lamina-10.png`
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
 ```
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-## 32. Ingeniería en Ciberseguridad P/C (IP)
-
-Guardar como: `IP__ingenieria-en-ciberseguridad-plan-continuidad-estudios-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+Fila de ARRIBA, ingeniero/a en inteligencia artificial, trabajando frente a pantallas con visualizaciones de redes neuronales y gráficos de datos, en una oficina tecnológica:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Ciberseguridad, frente a varios monitores con paneles de seguridad digital, mapas de red y alertas, en un centro de operaciones con luz tenue azulada. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Ciberseguridad, en la misma escena: frente a varios monitores con paneles de seguridad digital, mapas de red y alertas, en un centro de operaciones con luz tenue azulada. Expresión segura, cercana y sonriente.
+Fila de ABAJO, ingeniero/a en medio ambiente, con chaleco de terreno tomando muestras de agua de un río en un bosque nativo chileno, con un frasco y una libreta:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
 
-## 33. Dirección y Gestión de Empresas Gastronómicas P/C (IP)
+## Lámina 11: Ingeniería en Ciberseguridad P/C + Dirección y Gestión de Empresas Gastronómicas P/C
 
-Guardar como: `IP__direccion-y-gestion-de-empresas-gastronomicas-plan-continuidad-de-estudios-carrera-online.png`
+Guardar como: `lamina-11.png`
 
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Dirección y Gestión de Empresas Gastronómicas, con uniforme de chef dirigiendo una cocina profesional moderna y luminosa, revisando un plato terminado junto al equipo. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Dirección y Gestión de Empresas Gastronómicas, en la misma escena: con uniforme de chef dirigiendo una cocina profesional moderna y luminosa, revisando un plato terminado junto al equipo. Expresión segura, cercana y sonriente.
+Fila de ARRIBA, especialista en ciberseguridad, frente a varios monitores con paneles de seguridad digital y mapas de red, en un centro de operaciones con luz azulada:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
-```
-
-## 34. Ingeniería en Finanzas (IP)
-
-Guardar como: `IP__ingenieria-en-finanzas-carrera-online.png`
+Fila de ABAJO, chef y gestor/a gastronómico/a, con uniforme de chef dirigiendo una cocina profesional moderna, revisando un plato terminado junto al equipo:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+## Lámina 12: Ingeniería en Finanzas + Ingeniería Industrial
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería en Finanzas, analizando gráficos bursátiles y reportes financieros en dos monitores, en una oficina moderna con vista a la ciudad. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería en Finanzas, en la misma escena: analizando gráficos bursátiles y reportes financieros en dos monitores, en una oficina moderna con vista a la ciudad. Expresión segura, cercana y sonriente.
+Guardar como: `lamina-12.png`
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
 ```
+Crea UNA imagen VERTICAL 2:3 en la máxima resolución posible, dividida en una cuadrícula de 2 x 2 con cuatro fotografías del mismo tamaño (cada una vertical 2:3), separadas por líneas blancas delgadas.
 
-## 35. Ingeniería Industrial (IP)
-
-Guardar como: `IP__ingenieria-industrial-carrera-online.png`
-
-```
-Crea UNA sola imagen horizontal 3:2, en la máxima resolución posible, dividida verticalmente en dos fotografías del mismo tamaño, separadas por una franja blanca delgada en el centro.
+Estilo de las 4 fotos: fotografía editorial REAL para una campaña de admisión de educación superior en Chile, cámara réflex profesional, lente 85 mm, luz natural cálida, fondo con desenfoque suave, piel con textura real, colores naturales. Deben parecer fotos auténticas: NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
 
-Estilo: fotografía editorial REAL de campaña de admisión universitaria chilena, tomada con cámara réflex profesional, lente 85 mm, luz natural cálida, profundidad de campo suave, piel con textura real y poros visibles, colores naturales. Debe parecer una foto auténtica, NO ilustración, NO dibujo, NO 3D, NO caricatura, NO piel plástica.
+Fila de ARRIBA, ingeniero/a en finanzas, analizando gráficos bursátiles y reportes financieros en dos monitores, en una oficina moderna con vista a la ciudad:
+- Arriba a la izquierda: un hombre chileno de 40 a 45 años.
+- Arriba a la derecha: una mujer chilena de 35 a 42 años.
 
-Foto IZQUIERDA: un hombre chileno de 40 a 45 años, profesional de Ingeniería Industrial, con casco y chaleco en una planta productiva moderna, revisando indicadores de producción en una tablet junto a una línea de ensamblaje. Expresión segura, cercana y sonriente.
-Foto DERECHA: una mujer chilena de 35 a 42 años, profesional de Ingeniería Industrial, en la misma escena: con casco y chaleco en una planta productiva moderna, revisando indicadores de producción en una tablet junto a una línea de ensamblaje. Expresión segura, cercana y sonriente.
+Fila de ABAJO, ingeniero/a industrial, con casco y chaleco en una planta productiva moderna, revisando indicadores de producción en una tablet junto a una línea de ensamblaje:
+- Abajo a la izquierda: un hombre chileno de 40 a 45 años.
+- Abajo a la derecha: una mujer chilena de 35 a 42 años.
 
-Composición de cada foto: vertical, plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, espacio limpio alrededor de la cabeza; el fondo cuenta claramente de qué profesión se trata.
-Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua, uniformes con nombres. Personas inventadas, no famosas. Ropa realista de trabajo para esa profesión.
+En cada foto: plano medio (de la cintura hacia arriba), rostro en el tercio superior y centrado, mirada a cámara, expresión segura y cercana, espacio limpio sobre la cabeza; el fondo deja claro de qué profesión se trata. Ropa de trabajo realista de esa profesión.
+Prohibido: texto, letras, números legibles, logos, marcas, insignias, carteles, marcas de agua y nombres en la ropa. Personas inventadas, no famosas.
 ```

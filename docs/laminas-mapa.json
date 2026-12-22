@@ -1,0 +1,109 @@
+{
+ "lamina-01": {
+  "arriba": [
+   "CFT/contabilidad-general-carrera-online"
+  ],
+  "abajo": [
+   "IP/contador-auditor-carrera-online",
+   "IP/contador-auditor-pce-carrera-online"
+  ]
+ },
+ "lamina-02": {
+  "arriba": [
+   "IP/ingenieria-en-administracion-de-empresas-carrera-online",
+   "IP/ingenieria-administracion-de-empresas-pce-carrera-online"
+  ],
+  "abajo": [
+   "IP/ingenieria-en-administracion-de-recursos-humanos-carrera-online",
+   "IP/ingenieria-administracion-recursos-humanos-pce-carrera-online",
+   "CFT/tecnico-administracion-recursos-humanos-carrera-online"
+  ]
+ },
+ "lamina-03": {
+  "arriba": [
+   "IP/ingenieria-en-automatizacion-e-instrumentacion-industrial-online",
+   "IP/tecnico-en-automatizacion-e-instrumentacion-industrial-carrera-online"
+  ],
+  "abajo": [
+   "IP/ingenieria-en-comercio-exterior-carrera-online",
+   "CFT/tecnico-en-comercio-exterior-carrera-online"
+  ]
+ },
+ "lamina-04": {
+  "arriba": [
+   "IP/ingenieria-geomensura-programa-continuidad-estudios-carrera-online"
+  ],
+  "abajo": [
+   "IP/ingenieria-en-informatica-carrera-online",
+   "IP/ingenieria-en-informatica-plan-continuidad-de-estudios-carrera-online"
+  ]
+ },
+ "lamina-05": {
+  "arriba": [
+   "IP/ingenieria-en-logistica-carrera-online",
+   "IP/ingenieria-logistica-pce-carrera-online",
+   "CFT/tecnico-administracion-logistica-carrera-online"
+  ],
+  "abajo": [
+   "IP/ingenieria-en-marketing-digital-carrera-online"
+  ]
+ },
+ "lamina-06": {
+  "arriba": [
+   "IP/ingenieria-en-prevencion-de-riesgos-carrera-online",
+   "IP/ingenieria-prevencion-riesgos-pce-carrera-online"
+  ],
+  "abajo": [
+   "IP/servicio-social-carrera-online",
+   "IP/servicio-social-continuidad-estudios-carrera-online"
+  ]
+ },
+ "lamina-07": {
+  "arriba": [
+   "CFT/tecnico-en-administracion-carrera-online"
+  ],
+  "abajo": [
+   "CFT/tecnico-en-educacion-inclusiva-y-diversidad-online"
+  ]
+ },
+ "lamina-08": {
+  "arriba": [
+   "CFT/tecnico-educacion-parvularia-carrera-online"
+  ],
+  "abajo": [
+   "IP/tecnico-en-trabajo-social-carrera-online"
+  ]
+ },
+ "lamina-09": {
+  "arriba": [
+   "IP/tecnico-en-mineria-y-metalurgia-carrera-online"
+  ],
+  "abajo": [
+   "CFT/tecnico-en-administracion-publica-carrera-online"
+  ]
+ },
+ "lamina-10": {
+  "arriba": [
+   "IP/ingenieria-en-inteligencia-artificial-aplicada-plan-continuidad-estudios-carrera-online"
+  ],
+  "abajo": [
+   "IP/ingenieria-en-gestion-de-medio-ambiente-carrera-online"
+  ]
+ },
+ "lamina-11": {
+  "arriba": [
+   "IP/ingenieria-en-ciberseguridad-plan-continuidad-estudios-carrera-online"
+  ],
+  "abajo": [
+   "IP/direccion-y-gestion-de-empresas-gastronomicas-plan-continuidad-de-estudios-carrera-online"
+  ]
+ },
+ "lamina-12": {
+  "arriba": [
+   "IP/ingenieria-en-finanzas-carrera-online"
+  ],
+  "abajo": [
+   "IP/ingenieria-industrial-carrera-online"
+  ]
+ }
+}

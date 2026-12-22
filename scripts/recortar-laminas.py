@@ -26,6 +26,22 @@ def sin_bordes(im):
     return im.crop(caja) if caja else im
 
 carpeta = pathlib.Path(sys.argv[1])
+# Láminas 2x2 (lamina-01.png ...): arriba carrera A (hombre | mujer), abajo carrera B. El destino de
+# cada fila está en docs/laminas-mapa.json (una foto puede servir a varias carreras, p. ej. P/C).
+import json
+mapa = json.load(open('docs/laminas-mapa.json', encoding='utf8'))
+for f in sorted(carpeta.glob('lamina-*.*')):
+    if f.stem not in mapa or f.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.webp'): continue
+    im = sin_bordes(Image.open(f).convert('RGB')); w, h = im.size
+    m = max(6, w // 90)
+    for fila, (y0, y1) in (('arriba', (0, h // 2 - m)), ('abajo', (h // 2 + m, h))):
+        for lado, (x0, x1) in (('', (0, w // 2 - m)), ('-mujer', (w // 2 + m, w))):
+            foto = a_2x3(sin_bordes(im.crop((x0, y0, x1, y1))))
+            for destino in mapa[f.stem][fila]:
+                inst, slug = destino.split('/')
+                d = pathlib.Path('public/imagenes/base') / inst; d.mkdir(parents=True, exist_ok=True)
+                foto.save(d / f'{slug}{lado}.jpg', quality=90, optimize=True, progressive=True)
+    print('listo', f.stem, f'({w}x{h})', mapa[f.stem])
 for f in sorted(carpeta.glob('*__*.*')):
     if f.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.webp'): continue
     inst, slug = f.stem.split('__', 1)
