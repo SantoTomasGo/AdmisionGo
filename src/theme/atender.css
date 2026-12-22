@@ -1,0 +1,164 @@
+/*
+ * Enviar información: todo a la vista mientras se atiende.
+ * En computador la pantalla mide exactamente la ventana: la página no se desplaza y el botón de
+ * enviar queda siempre visible. Solo el texto del mensaje se desplaza dentro de su cuadro si es muy largo.
+ */
+.at { --linea: #d5e1dc; --verde-suave: #e6f2ef; color: var(--texto); display: grid; gap: 10px; }
+.at h1, .at h3 { margin: 0; }
+.at h3 { font-size: 13px; color: var(--texto-suave); }
+.at input:not([type=checkbox]), .at textarea { padding: 7px 10px; font-size: 15px; border-color: var(--linea); }
+.at :is(button, a, input, textarea, summary, .at-burbuja):focus-visible { outline: 2px solid var(--marca-acento); outline-offset: 1px; }
+.at button { cursor: pointer; }
+.at button:disabled { cursor: not-allowed; }
+
+/* Campos del cliente */
+.at-campo { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.at-campo > label, .at-rotulo { font: 400 13px/1.2 var(--fuente-condensada); color: var(--texto-suave); }
+.at-elegida { display: flex; align-items: center; gap: 8px; width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--marca-acento); border-radius: 8px; background: var(--verde-suave); text-align: left; }
+.at-elegida i { font: 700 12px/1 var(--fuente-condensada); color: var(--marca-acento); }
+.at-elegida b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--marca-primario); }
+.at-elegida span { font-size: 13px; color: var(--marca-acento); text-decoration: underline; }
+.at-lista { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; min-width: 300px; max-height: min(420px, 60vh); overflow-y: auto; padding: 5px; background: #fff; border: 1px solid var(--linea); border-radius: 10px; box-shadow: 0 14px 34px rgba(0, 54, 47, .2); }
+.at-lista p { margin: 4px 8px; font-size: 13px; color: var(--texto-suave); }
+.at-lista button { display: block; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: none; text-align: left; color: var(--texto); }
+.at-lista button:hover { background: var(--verde-suave); }
+.at-lista b { display: block; font-weight: 500; line-height: 1.25; }
+.at-lista span { font-size: 13px; color: var(--texto-suave); }
+.at-nuevo { display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 12px; border: 1px solid var(--linea); border-radius: 8px; background: #fff; color: var(--marca-primario); white-space: nowrap; }
+.at-nuevo:hover { border-color: var(--marca-acento); }
+
+/* Selectores de una opción */
+.at-seg { display: flex; padding: 3px; gap: 2px; border-radius: 8px; background: #e4ece9; }
+.at-seg button { flex: 1; min-width: 0; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: #3f4d4a; font-size: 14px; white-space: nowrap; }
+.at-seg button:hover { background: rgba(255, 255, 255, .6); }
+.at-seg button.on { background: #fff; color: var(--marca-primario); font-weight: 700; box-shadow: 0 1px 3px rgba(0, 54, 47, .22); }
+.at-desc button { padding: 0 3px; font-size: 13px; }
+
+/* Mensajes: una sola lista, en el orden de la atención */
+.at-mensajes { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.at-grupo { display: flex; flex-direction: column; }
+.at-grupo h3 { padding: 2px 10px 3px; }
+.at-grupo button { padding: 0 10px; min-height: 27px; border: 0; border-radius: 6px; background: none; text-align: left; font-size: 14px; line-height: 1.2; color: var(--texto); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.at-seg svg { flex: none; }
+.at-grupo button:hover { background: var(--verde-suave); }
+.at-grupo button.on { background: var(--marca-primario); color: #fff; font-weight: 500; }
+
+/* Valores y opciones */
+.at-valores { position: relative; padding: 12px 14px; border-radius: 10px; background: var(--marca-primario); color: #fff; }
+.at-valores dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.at-valores .dest { grid-column: 1 / -1; }
+.at-valores dt { font: 400 13px/1.2 var(--fuente-condensada); color: #bfe0d8; }
+.at-valores dd { margin: 0; font: 500 18px/1.25 var(--fuente-titulos); }
+.at-valores .dest dd { font-size: 29px; }
+.at-valores small { font-size: 17px; font-weight: 400; }
+.at-valores .badge { position: absolute; top: 10px; right: 10px; }
+.at-bloque { display: flex; flex-direction: column; gap: 6px; }
+.at-bloque textarea { min-height: 0; resize: none; }
+.at-check { display: flex; flex-direction: row; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.3; color: var(--texto); cursor: pointer; }
+.at-check input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--marca-acento); }
+.at-check small { display: block; font-size: 13px; color: var(--texto-suave); }
+.at-fuente { font-size: 13px; line-height: 1.35; color: var(--texto-suave); }
+.at-fuente summary { cursor: pointer; }
+
+/* Vista previa y envío */
+.at-centro { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--linea); border-radius: 12px; background: #fff; }
+.at-vista { flex: 1; min-height: 0; }
+.at-espera { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 180px; color: var(--texto-suave); background: #f6f9f8; }
+.at-espera p { margin: 0; font-size: 17px; }
+.at-chat { container-type: size; display: flex; justify-content: center; align-items: flex-start; gap: 14px; padding: 14px; background: #efeae2; }
+.at-chat figure { flex: none; margin: 0; width: min(36cqi, (100cqh - 28px) * 2 / 3); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.at-chat img { display: block; width: 100%; aspect-ratio: 2 / 3; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+.at-chat figcaption { flex: none; display: flex; gap: 14px; }
+.at-chat figcaption :is(a, button) { display: inline-flex; align-items: center; gap: 4px; padding: 2px; border: 0; background: none; font-size: 13px; color: #3f4d4a; text-decoration: none; }
+.at-chat figcaption :is(a, button):hover { color: var(--marca-acento); text-decoration: underline; }
+.at-burbuja { flex: 1 1 0; max-width: 560px; min-width: 0; max-height: 100%; overflow-y: auto; padding: 10px 13px; border-radius: 10px 0 10px 10px; background: #d9fdd3; box-shadow: 0 1px 2px rgba(0, 0, 0, .13); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.4; }
+.at .at-editor { border: 0; border-radius: 0; padding: 16px 18px; resize: none; line-height: 1.5; }
+.at-correo { display: flex; flex-direction: column; }
+.at-correo p { margin: 0; padding: 7px 14px; display: flex; gap: 10px; border-bottom: 1px solid var(--linea); font-size: 14px; }
+.at-correo p span { width: 48px; color: var(--texto-suave); }
+.at-correo p b { flex: 1; min-width: 0; font-weight: 500; }
+.at-correo iframe { flex: 1; min-height: 0; width: 100%; border: 0; background: #f1f4f2; }
+.at-envio { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--linea); background: #fff; }
+.at-acciones { display: flex; align-items: center; gap: 8px; }
+.at-acciones .grande { margin-left: auto; padding: 10px 22px; }
+.at-aviso { margin: 0; padding: 6px 10px; border-radius: 7px; background: var(--warn-fondo); color: #6d4700; font-size: 14px; line-height: 1.35; }
+.at-aviso.ok { background: var(--verde-suave); color: var(--marca-primario); }
+.at-aviso.error { background: var(--bad-fondo); color: var(--bad); }
+div.at-aviso { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+div.at-aviso span { flex: 1; min-width: 220px; }
+div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); border-radius: 6px; background: #fff; color: var(--marca-primario); font-size: 13px; }
+
+/* Propuesta A: cliente arriba, trabajo de izquierda a derecha */
+.at-a .at-cliente { display: grid; gap: 10px; align-items: end; grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr) minmax(0, 1.3fr) 186px minmax(0, 2fr) auto; padding: 8px 12px 10px; border: 1px solid var(--linea); border-radius: 12px; background: #fff; }
+.at-a .at-mensajes, .at-a .at-ajustes { padding: 10px; border: 1px solid var(--linea); border-radius: 12px; background: #fff; }
+.at-ajustes { display: flex; flex-direction: column; gap: 14px; }
+
+.at-ajustes:empty::before { content: 'Aquí verás los valores, los descuentos y lo que incluye el envío.'; font-size: 14px; color: var(--texto-suave); }
+
+/* Propuesta B: ficha del cliente fija a la izquierda, conversación al centro */
+.at-b .at-cliente { display: flex; flex-direction: column; gap: 9px; padding: 12px 14px; border-radius: 12px; background: var(--marca-primario); }
+.at-b .at-cab { display: flex; align-items: center; justify-content: space-between; }
+.at-b .at-cliente h1 { font-size: 20px; color: #fff; }
+.at-b .at-cliente :is(.at-campo > label, .at-rotulo, h3, .at-fuente) { color: #bfe0d8; }
+.at-b .at-cliente .at-check { color: #fff; }
+.at-b .at-nuevo { height: 32px; background: none; border-color: rgba(255, 255, 255, .4); color: #fff; }
+.at-b .at-cliente .at-seg { background: rgba(0, 0, 0, .24); }
+.at-b .at-cliente .at-seg button:not(.on) { color: #dcefea; }
+.at-b .at-cliente .at-seg button:not(.on):hover { background: rgba(255, 255, 255, .12); }
+.at-b .at-valores { padding: 10px 0 0; border-top: 1px solid rgba(255, 255, 255, .2); border-radius: 0; }
+.at-b .at-valores .badge { right: 0; }
+.at-b .at-cliente .dos { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+.at-b .at-cliente .at-trato .at-seg button { padding: 0 4px; font-size: 13px; }
+.at-b .at-incluye { flex: none; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 7px 14px; border-bottom: 1px solid var(--linea); }
+.at-b .at-incluye h3 { display: none; }
+.at-b .at-incluye .at-check small { display: inline; margin-left: 6px; }
+.at-b .at-incluye .at-seg { padding: 2px; }
+.at-b .at-incluye .at-seg button { min-height: 26px; }
+.at-b .at-mensajes { padding: 10px; border: 1px solid var(--linea); border-radius: 12px; background: #fff; }
+
+@media (min-width: 1001px) {
+  body:has(.at) .barra { height: 58px; }
+  body:has(.at) .barra-in { height: 54px; }
+  body:has(.at) .marca { height: 40px; padding: 2px 12px; }
+  body:has(.at) .barra nav { padding: 2px; border-color: transparent; background: none; }
+  body:has(.at) .barra nav a { padding: 7px 13px; }
+  body:has(.at) .toast { bottom: auto; top: 8px; right: auto; left: 50%; transform: translateX(-50%); }
+  .pagina:has(.at) { height: calc(100dvh - 58px); min-height: 520px; padding: 10px 14px; }
+  .at { height: 100%; }
+  .at-a { grid-template: auto minmax(0, 1fr) / 214px 284px minmax(0, 1fr); }
+  .at-a .at-cliente { grid-column: 1 / -1; }
+  .at-b { grid-template: minmax(0, 1fr) / 312px minmax(0, 1fr) 224px; }
+  .at-mensajes, .at-ajustes { min-height: 0; overflow-y: auto; }
+}
+@media (min-width: 1500px) {
+  .at-a { grid-template-columns: 236px 330px minmax(0, 1fr); }
+  .at-b { grid-template-columns: 350px minmax(0, 1fr) 250px; }
+}
+@media (min-width: 1001px) and (min-height: 800px) {
+  .at-grupo button { min-height: 33px; }
+  .at-burbuja { font-size: 15px; }
+}
+@media (min-width: 1001px) and (max-height: 690px) {
+  .at-mensajes { gap: 4px; }
+  .at-a .at-mensajes { padding-block: 8px; }
+  .at-grupo button { min-height: 25px; }
+  .at-b .at-cliente { gap: 6px; padding-block: 8px; }
+}
+@media (max-width: 1000px) {
+  .at-a .at-cliente { grid-template-columns: 1fr 1fr; }
+  .at-a .at-carrera, .at-a .at-nombre { grid-column: 1 / -1; }
+  .at-chat { container-type: normal; flex-direction: column; align-items: flex-end; }
+  .at-chat figure { width: 200px; }
+  .at-burbuja { flex: none; max-width: 100%; }
+  .at-correo iframe { min-height: 420px; }
+  .at .at-editor { min-height: 320px; }
+  .at-envio { position: sticky; bottom: 0; }
+  .at-centro { overflow: visible; }
+  .at-vista { flex: none; }
+  .at-correo iframe { flex: none; }
+  .at-acciones { flex-wrap: wrap; }
+  .at-acciones .grande { flex: 1 1 100%; order: -1; }
+  .at-grupo { display: grid; grid-template-columns: 1fr 1fr; }
+  .at-grupo h3 { grid-column: 1 / -1; }
+  .at-grupo button { min-height: 38px; }
+}
