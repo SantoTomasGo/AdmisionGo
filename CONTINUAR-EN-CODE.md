@@ -99,3 +99,27 @@ Pendiente: prueba real en WhatsApp con 927690949 (sin enviar) y limpieza de carp
 - Foto: con fotos de área horizontales, la foto queda en la franja superior sin zoom exagerado.
 - PUBLICAR_ADMISIONGO.bat: si se ejecuta con la entrada redirigida a veces cancela; desde doble clic funciona. Alternativa usada: `git push origin HEAD:main` tras comprobar avance limpio.
 - Propuesta Canva de ficha (pendiente de aprobación): https://canva.link/m0g4b4gp2hw7f08
+
+## 22-12-2026 · extensión 3.0.41 → 3.0.48 (web 2.13.57)
+
+Hecho:
+- Cápsula única (extension/capsula.js) en plataforma, CRM y WhatsApp: misma posición, mismo log compartido (botones "log" y "Copiar log").
+- Tipificar: se ofrece apenas se prepara el envío (WhatsApp o correo). Botón compartido "Tipificar en CRM" en todas las cápsulas; lleva a la pestaña del CRM.
+- Tipificación paso a paso y visible (marca cada campo en coral y pausa): estado → Contactado, Tipo WhatsApp/Correo, mañana 09:00, nota = mensaje enviado. El botón "Agendar y cambiar estado" lo presiona el ejecutivo.
+- CRM (Radix, revisado con los HTML guardados en Documentos\Santo Tomás\WEBS): la cápsula detiene pointerdown/mousedown/focusin para no cerrar el panel; selectores con eventos de mouse reales; opciones [role=option] primero.
+- Botón "Reintentar tipificación" si falla.
+- Copiar nota funciona con el cuadro de agendar abierto y pega la nota directo en Notas.
+- Popup: sin "¿Tienes los datos de un cliente copiados?"; bloque de versión siempre visible, parpadea con versión nueva, botón Actualizar usa admisionst:// (registrado por el instalador) y activa la versión al llegar; punto en el ícono.
+- Detección de envío en WhatsApp con varias señales (message-out, data-id true_, íconos msg-check/dblcheck).
+- Correo: descarga inmediata (se quitó la espera de 20 s a la extensión).
+- Retomar contacto: menciona mes y año en que el postulante dejó sus datos.
+
+Probado de verdad: CI y vista previa verdes en cada commit; enlace admisionst:// lanza el actualizador en este PC.
+No probado: tipificación completa en el CRM real con la versión 3.0.48.
+
+Ojo: el Edge de este PC carga la extensión desde la carpeta del proyecto (AdmisionGo-src\extension), no desde Extension Admision: tras cada cambio hay que presionar Recargar en edge://extensions.
+
+Pendiente:
+- Publicar 3.0.47/3.0.48 en main (3.0.46 ya publicada).
+- Planilla personal tipo Excel (filtros, orden, agendamiento con alertas, historial de contacto por teléfono/RUT con aviso de duplicados). Mostrar diseño antes de publicar.
+- Advertencia de Edge al descargar .eml.
