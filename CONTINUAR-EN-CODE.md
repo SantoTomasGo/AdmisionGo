@@ -68,3 +68,12 @@ Preparado el 21-12-2026. Complementa a CLAUDE.md, que sigue mandando.
 - `whatsapp.js` ya no toca el DOM del editor de WhatsApp a mano (`replaceChildren` y eventos `input` inventados). Eso dejaba vivo el texto viejo dentro del editor Lexical y el siguiente pegado salía duplicado y sin saltos de línea. Ahora borra con selección + `beforeinput deleteContentBackward` (y `execCommand('delete')` de respaldo) y escribe con un solo pegado de texto, como GoExt de Claro Go.
 - Siempre manda la última orden: el borrador anterior se borra siempre; si había una ficha anterior sin enviar, se cierra; si llega una orden nueva mientras otra está en curso, la anterior se detiene.
 - Prueba con WhatsApp simulado (editor tipo Lexical): `scripts/prueba-whatsapp/prueba.mjs`.
+
+## 22-12-2026: rama de trabajo `trabajo/flujo-y-atender`
+
+- Sale de `arreglos-flujo-crm` (9db4455) y une `claude/project-thread-omoi7h` (extensión 3.0.38) y `claude/project-thread-3bqaql` (rediseño A/B de #/atender). Sin conflictos.
+- Pruebas y compilación: CI de GitHub en verde para esta rama. En el PC de Eduardo no se puede compilar: la red corporativa corta la descarga de los binarios de Rolldown y Oxlint (npm y jsDelivr, ECONNRESET o 0 bytes). Pages y CI sí compilan.
+- La extensión sí se empaqueta en local (`node scripts/build-extension.mjs`). Copia para probar: `Documentos\Santo Tomás\Extension Admision PRUEBA 3.0.38`.
+- Nuevo `PUBLICAR_ADMISIONGO.bat`: muestra versiones locales y publicadas, ofrece guardar cambios, une `origin/main`, ofrece subir versión de web/extensión (`scripts/subir-version.mjs`), pide escribir PUBLICAR, sube la rama y `HEAD:main`, y espera a que Pages muestre la versión nueva (`/version-web.json`, lo genera `build-extension.mjs --pages`).
+- `2_SUBIR_A_GITHUB.bat` (antiguo) es riesgoso: hace `checkout -B main`, `add -A` y borra rebases detenidos. Preferir el nuevo.
+- Pendiente: prueba real de 3.0.38 con CRM y WhatsApp reales (927690949, sin Enviar), elegir diseño A o B y pulir. Nada publicado en main todavía.
