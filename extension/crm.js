@@ -228,6 +228,7 @@
     if (ok) {
       setCapsule('tipificado', `Contactado · ${medio} · agendado para mañana`);
       chrome.storage.local.set({ admisiongoUltimoEnvio: { ...envio, hecho: true } }).catch(() => {});
+      anotarTipificacion(envio, medio);
       envioPendiente = null; botonTipificar?.remove(); botonTipificar = null;
     }
     else setCapsule('aviso', 'el popup se cerró; revisa que el estado diga Contactado');
@@ -235,6 +236,13 @@
 
   // Un intento a la vez; si falla, el mismo botón queda como "Reintentar tipificación".
   let tipificando = false;
+  // La tipificación hecha en el CRM también queda en AdmisionGo: resultado y próximo contacto.
+  async function anotarTipificacion(envio, medio) {
+    const ahora = new Date();
+    const item = { id: `tip|${String(envio.telefono || envio.email).replace(/\s/g, '')}|${ahora.toISOString().slice(0, 16)}`, tipificacion: true, canal: envio.medio === 'correo' ? 'outlook' : 'whatsapp', nombre: envio.nombre, telefono: envio.telefono, email: envio.email, asunto: `Tipificado en CRM: Contactado · ${medio}`, contenido: `Contactado por ${medio}; próximo contacto agendado para mañana en el CRM.`, fecha: ahora.toISOString() };
+    const { admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get('admisiongoRegistroExterno').catch(() => ({}));
+    await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, item].slice(-500) }).catch(() => {});
+  }
   async function intentarTipificar() {
     if (tipificando) return setCapsule('aviso', 'ya estoy tipificando; espera a que termine');
     tipificando = true;

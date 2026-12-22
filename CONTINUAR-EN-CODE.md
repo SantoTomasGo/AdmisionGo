@@ -132,3 +132,25 @@ Pendiente:
 - Cuidado de WhatsApp Web: espera variable (45–90 s por defecto), pausa larga cada 15, límite diario (60 por defecto), alto inmediato si whatsapp.js ve un aviso de restricción (admisiongoAlertaWsp).
 - Tras cada envío vuelve al CRM (st-enfocar) y tipifica; el ejecutivo confirma "Agendar y cambiar estado".
 - Probado: simulación con la bandeja guardada (abre lead, pide preparar, detecta envío, cuenta, tipifica). No probado en el CRM real.
+
+## 3.0.52–3.0.54 / web 2.13.62–2.13.65 (22-12-2026)
+
+Hecho:
+- Envíos por WhatsApp del CRM ("Enviada plantilla N de WSP") pasan al registro personal de AdmisionGo (canal whatsapp_crm).
+- El recorrido salta los leads del CRM con límite de plantillas o en espera.
+- La carrera «Sin especificar» del CRM ya no se usa como carrera. Las 9 plantillas de remarketing salen completas con y sin carrera (prueba: tests/remarketing-sin-carrera.test.js).
+- Las fichas sin foto propia de su carrera salen con fondo verde, sin personas; ya no usan una foto "de área" ajena.
+- Tipificar: Tipo y Estado se eligen primero con teclado, luego con clic y luego como toque. Si Tipo no se logra, igual se completan fecha y nota, y Tipo queda marcado en coral para elegirlo a mano.
+- Siempre tipificado:
+  - el recorrido no pasa al siguiente lead hasta que el panel muestre Contactado (o se presione Siguiente);
+  - la tipificación confirmada en el CRM queda en AdmisionGo con su próximo contacto;
+  - todo envío desde AdmisionGo agenda el próximo contacto para el día hábil siguiente si no había una fecha futura.
+
+Probado de verdad:
+- CI verde en 3.0.53.
+- Plantillas con y sin carrera revisadas en node.
+
+Pendiente:
+- Probar en el CRM real que Tipo = WhatsApp ya no se queda pegado.
+- Fotos de las demás carreras: Canva se quedó sin créditos. Las de Prevención de Riesgos (mujer y hombre) y Contador/a quedaron generadas en Canva (MAHednu9tgc, MAHedtL32XI, MAHednsC840), pero falta exportarlas en tamaño completo.
+- Planilla personal tipo Excel.

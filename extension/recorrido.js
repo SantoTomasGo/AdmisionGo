@@ -181,10 +181,18 @@
       const f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, lead.telefono));
       if (f) await abrirLead(f);
     }
-    await intentarTipificar();
-    if (!dialogoAgendar()) return;
-    log('tipificar', 'revisa y presiona "Agendar y cambiar estado" (o Siguiente para saltar)');
-    await esperarO(() => !dialogoAgendar());
+    // Regla: el lead no se deja sin tipificar. Si la vía automática falla, se espera a que lo tipifiques
+    // tú en el CRM (el estado del panel pasa a Contactado) o presiones Siguiente.
+    const tipificado = () => /\bContactado\b/.test(textoDe(panel()) || '') && !dialogoAgendar();
+    for (let intento = 1; intento <= 2 && !tipificado(); intento += 1) {
+      await intentarTipificar();
+      if (dialogoAgendar()) { log('tipificar', 'revisa y presiona "Agendar y cambiar estado"'); await esperarO(() => !dialogoAgendar()); }
+      await pausa(1500);
+    }
+    if (!tipificado()) {
+      log('falta tipificar', `${lead.nombre}: tipifícalo tú como Contactado en el CRM. El recorrido sigue cuando quede tipificado (o presiona Siguiente)`);
+      await esperarO(tipificado);
+    }
   }
 
   // ---------- Recorrido ----------

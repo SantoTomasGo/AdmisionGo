@@ -2,6 +2,7 @@
 // panel del lead. Se incorporan al registro personal: se busca al postulante por teléfono o correo
 // (o se crea) y se anota la gestión con su fecha real, sin duplicar.
 import { postulantes, interacciones } from './datos.js';
+import { enDias } from './seguimiento.js';
 
 export async function incorporarExternos(items = []) {
   const hechos = [];
@@ -17,7 +18,11 @@ export async function incorporarExternos(items = []) {
       }
       const previas = await interacciones.de(pid);
       if (!previas.some((i) => i.contenido === it.contenido && i.canal === it.canal)) {
-        await interacciones.registrar({ postulante_id: pid, canal: it.canal, tipo: 'seguimiento', asunto: it.asunto, contenido: it.contenido, created_at: it.fecha });
+        await interacciones.registrar({ postulante_id: pid, canal: it.canal, tipo: it.tipificacion ? 'tipificacion' : 'seguimiento', asunto: it.asunto, contenido: it.contenido, created_at: it.fecha });
+      }
+      if (it.tipificacion) {
+        const p = await postulantes.uno(pid);
+        await postulantes.guardar({ ...p, estado: !p.estado || p.estado === 'nuevo' ? 'contactado' : p.estado, proximo_seguimiento: enDias(1, new Date(it.fecha)) });
       }
       hechos.push(it.id);
     } catch { /* se reintenta la próxima vez */ }

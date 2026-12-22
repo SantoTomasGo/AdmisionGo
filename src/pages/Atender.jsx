@@ -20,6 +20,7 @@ import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES } from '../lib/
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
 import { dentroDeUltimas24Horas, quitarSaludoInicial, tieneSaludoInicial } from '../lib/saludos.js';
+import { enDias } from '../lib/seguimiento.js';
 
 const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '', anio_interes: '' };
 const leerConfiguracionAtender = () => {
@@ -319,9 +320,11 @@ export default function Atender() {
     const base = { nombre: capitalizar(cli.nombre), telefono: cli.telefono, email: cli.email, rut: cli.rut ? normalizarRut(cli.rut) : '', ...(cli.genero ? { genero: cli.genero } : {}) };
     if (carrera) Object.assign(base, { carrera_id: carrera.id, institucion: carrera.institucion, modalidad: carrera.modalidades?.[0] ?? '' });
     const avanza = tipo === 'propuesta' ? 'cotizado' : 'contactado';
+    // Ningún contacto queda sin próximo paso: si no tenía una fecha futura, se agenda para el día hábil siguiente.
+    const agenda = (q) => (medio !== 'sistema' && !(q?.proximo_seguimiento && new Date(q.proximo_seguimiento) > new Date()) ? { proximo_seguimiento: enDias(1) } : {});
     p = p
-      ? await postulantes.guardar({ ...p, ...base, estado: ['nuevo', 'contactado'].includes(p.estado) || !p.estado ? avanza : p.estado })
-      : await postulantes.guardar({ ...base, estado: avanza, origen: 'Plataforma' });
+      ? await postulantes.guardar({ ...p, ...base, ...agenda(p), estado: ['nuevo', 'contactado'].includes(p.estado) || !p.estado ? avanza : p.estado })
+      : await postulantes.guardar({ ...base, ...agenda(null), estado: avanza, origen: 'Plataforma' });
     if (tipo === 'propuesta' && carrera) {
       const item = { carrera, aviso: avisoValor(valor), valor: valor && k ? { ...valor, matricula: k.matriculaFinal, arancel_anual: k.arancelFinal } : valor,
         descuento: k && (k.da || k.dm) ? { arancel: k.da, matricula: k.dm, arancel_original: k.arancel, matricula_original: k.matricula } : null };
