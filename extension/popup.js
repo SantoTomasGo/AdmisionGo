@@ -2,8 +2,6 @@
 // Los datos vienen de la plataforma (la copia la deja el content script); lo que se registra aquí
 // se guarda como "pendiente" y la plataforma lo incorpora apenas está abierta.
 import { abrirPlataforma } from './lib/plataforma.js'; // import principal
-import { portapapeles } from './lib/conectores.js';
-import { normalizarRut, validarRut } from './lib/rut.js';
 import { TIPOS, generar, llevaFicha } from './lib/mensajes.js';
 import { componerFicha, blobABase64 } from './lib/ficha.js';
 import { PLATAFORMA } from './lib/plataforma.js';
@@ -97,25 +95,7 @@ function inicio() {
       h('button', { onclick: () => listaPostulantes() }, h('b', {}, 'Mis postulantes'), h('span', {}, `${db.postulantes.length} registrados`))),
     hoy.length > 0 && h('section', { class: 'tarjeta' }, h('h2', {}, `Para contactar hoy (${hoy.length})`), h('ul', { class: 'lista' }, hoy.slice(0, 5).map(filaPostulante))),
     ult.length > 0 && h('section', { class: 'tarjeta' }, h('h2', {}, 'Últimos movimientos'), h('ul', { class: 'lista' }, ult.map((m) => movimiento(m, true)))),
-    pegarDatos(),
   );
-}
-
-function pegarDatos() {
-  let datos = {};
-  const chips = h('div', { class: 'chips' });
-  const ta = h('textarea', { rows: 3, placeholder: 'Pega aquí los datos que copiaste del correo, CRM o WhatsApp', oninput: () => {
-    datos = portapapeles.extraerDeTexto(ta.value);
-    const et = { nombre: 'Nombre', rut: 'RUT', telefono: 'Teléfono', email: 'Correo' };
-    chips.replaceChildren(...Object.entries(et).filter(([k]) => datos[k]).map(([k, t]) => h('span', {}, `${t}: ${datos[k]}`)));
-  } });
-  return h('section', { class: 'tarjeta' }, h('h2', {}, '¿Tienes los datos de un cliente copiados?'), ta, chips,
-    h('button', { class: 'pri', onclick: () => {
-      if (!ta.value.trim()) return aviso('Pega primero los datos del cliente');
-      if (datos.rut && !validarRut(datos.rut)) return aviso('El RUT copiado no es válido');
-      const q = new URLSearchParams(Object.entries({ ...datos, rut: datos.rut ? normalizarRut(datos.rut) : '' }).filter(([, v]) => v));
-      ir(`atender?${q}`);
-    } }, 'Preparar propuesta con estos datos'));
 }
 
 function filaPostulante(p) {
@@ -292,64 +272,44 @@ $('q').disabled = !db;
 inicio();
 $('q').focus();
 
-// Versión nueva publicada: solo un aviso. La instala Windows en segundo plano y la extensión la activa
-// cuando el ejecutivo no está atendiendo: nunca abre pestañas ni recarga WhatsApp o la plataforma.
+// ---------- Actualización ----------
+// Siempre visible: compara con la versión publicada. Si hay una nueva, el botón parpadea.
+// "Actualizar" usa el enlace admisionst:// que registra el instalador: Windows baja la versión
+// nueva en segundo plano y fondo.js la activa apenas llega (no recarga WhatsApp ni la plataforma).
+const VERSION = chrome.runtime.getManifest().version;
 const mayor = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
-chrome.runtime.sendMessage({ tipo: 'st-revisar-version' }).catch(() => {});
 const gestionada = await fetch(chrome.runtime.getURL('actualizador.json')).then((r) => r.ok).catch(() => false);
-const { version_web: vweb } = await chrome.storage.local.get('version_web');
-async function enDisco() {
-  try { const m = await fetch(`${chrome.runtime.getURL('manifest.json')}?v=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()); return mayor(m.version, chrome.runtime.getManifest().version); } catch { return false; }
-}
-if (!gestionada) {
-  // Copia cargada desde otra carpeta (por ejemplo, un .zip antiguo): no se puede actualizar sola.
-  $('nueva').hidden = false;
-  $('nueva-t').textContent = 'Esta copia no se actualiza sola. Instálala una vez con el instalador (2 minutos).';
-  $('nueva-b').hidden = false;
-  $('nueva-b').textContent = 'Ver cómo';
-  $('nueva-b').onclick = async () => {
-    const [t] = await chrome.tabs.query({ url: `${PLATAFORMA}ext/*` });
-    if (t) { await chrome.tabs.update(t.id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); } else await chrome.tabs.create({ url: `${PLATAFORMA}ext/` });
-    window.close();
-  };
-} else if ((vweb && mayor(vweb, chrome.runtime.getManifest().version)) || await enDisco()) {
-  $('nueva').hidden = false;
-  $('nueva-t').textContent = `Versión ${vweb ?? 'nueva'} disponible. Se activa sola cuando no estés atendiendo.`;
-  $('nueva-b').hidden = false;
-  $('nueva-b').textContent = 'Actualizar ahora';
-  $('nueva-b').onclick = actualizarAhora;
-}
-
-// "Actualizar ahora": si la versión nueva ya está en la carpeta, se activa al instante; si no, se pide a
-// Windows que la baje (en segundo plano, sin ventanas) y se activa apenas llega. No abre pestañas ni
-// recarga WhatsApp ni la plataforma.
-async function actualizarAhora() {
-  const b = $('nueva-b');
-  b.disabled = true;
-  if (await enDisco()) {
-    $('nueva-t').textContent = 'Activando la versión nueva…';
-    try {
-      const r = await chrome.runtime.sendMessage({ tipo: 'st-activar' });
-      if (!r?.ok) throw new Error('La extensión no confirmó la activación');
-    } catch {
-      b.disabled = false;
-      $('nueva-t').textContent = 'No se pudo activar. Cierra y vuelve a abrir Edge; luego prueba de nuevo.';
-    }
+async function revisarVersion() {
+  const caja = $('nueva'), t = $('nueva-t'), b = $('nueva-b');
+  caja.hidden = false; b.hidden = false; b.disabled = true; b.classList.remove('parpadeo'); caja.classList.remove('hay');
+  t.textContent = `Versión ${VERSION} · comprobando…`; b.textContent = 'Comprobando…';
+  const r = await chrome.runtime.sendMessage({ tipo: 'st-revisar-version' }).catch(() => null);
+  b.disabled = false;
+  if (!gestionada) {
+    t.textContent = 'Esta copia no se actualiza sola. Instálala una vez con el instalador (2 minutos).';
+    b.textContent = 'Ver cómo';
+    b.onclick = async () => { await chrome.tabs.create({ url: `${PLATAFORMA}ext/` }); window.close(); };
     return;
   }
-  $('nueva-t').textContent = 'Descargando… si Edge pregunta por "Admision ST", presiona Abrir.';
-  // Chrome no permite que una extensión cargada desde ZIP o sin empaquetar
-  // reemplace sus propios archivos. Abrimos el instalador oficial.
-  await chrome.tabs.create({ url: `${PLATAFORMA}ext/` });
-  b.disabled = false;
-  return;
-  for (let i = 0; i < 60; i++) {
-    await new Promise((r) => setTimeout(r, 2000));
-    if (await enDisco()) { $('nueva-t').textContent = 'Activando la versión nueva…'; chrome.runtime.sendMessage({ tipo: 'st-activar' }); return; }
+  if (r?.enDisco) {
+    t.textContent = `La versión ${r.enDisco} ya se descargó.`; b.textContent = 'Activar ahora'; b.classList.add('parpadeo'); caja.classList.add('hay');
+    b.onclick = () => chrome.runtime.sendMessage({ tipo: 'st-activar' });
+    return;
   }
-  b.disabled = false;
-  $('nueva-t').textContent = 'No llegó todavía. Haz doble clic en "Actualizar Admision ST" del escritorio; luego se activa sola.';
+  if (!r?.publicada) { t.textContent = `Versión ${VERSION} · no pude comprobar (¿sin conexión?)`; b.textContent = 'Reintentar'; b.onclick = revisarVersion; return; }
+  if (mayor(r.publicada, VERSION)) {
+    t.textContent = `Nueva versión ${r.publicada} (tienes ${VERSION})`; b.textContent = `Actualizar a ${r.publicada}`;
+    b.classList.add('parpadeo'); caja.classList.add('hay');
+    b.onclick = async () => {
+      b.disabled = true; b.classList.remove('parpadeo');
+      t.textContent = 'Si Edge pregunta por "Admision ST", marca "Permitir siempre" y presiona Abrir. Se activa sola en unos segundos.';
+      await chrome.runtime.sendMessage({ tipo: 'st-actualizar' }).catch(() => {});
+    };
+  } else {
+    t.textContent = `Estás al día ✓ · versión ${VERSION}`; b.textContent = 'Comprobar'; b.onclick = revisarVersion;
+  }
 }
+revisarVersion();
 
 const [wa] = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
 $('wsp').textContent = wa ? 'WhatsApp Web abierto: los mensajes se escriben en esa pestaña.' : 'Abre WhatsApp Web para enviar mensajes sin pestañas nuevas.';

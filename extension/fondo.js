@@ -222,6 +222,15 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return true;
   }
+  if (m?.tipo === 'st-revisar-version') {
+    revisarVersion().then(respond, () => respond({}));
+    return true;
+  }
+  if (m?.tipo === 'st-actualizar') {
+    actualizarConWindows();
+    respond?.({ ok: true });
+    return false;
+  }
   if (m?.tipo === 'st-tipificar-ir') {
     // Desde cualquier cápsula: lleva al CRM y empieza la tipificación ahí.
     (async () => {
@@ -245,3 +254,43 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   }
   return false;
  });
+
+
+// ---------- Versión y actualización ----------
+const PAGES_EXT = 'https://santotomasgo.github.io/AdmisionGo/ext/';
+const mayorVersion = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
+async function versionEnDisco() {
+  try { const m = await fetch(`${chrome.runtime.getURL('manifest.json')}?v=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()); return mayorVersion(m.version, chrome.runtime.getManifest().version) ? m.version : null; } catch { return null; }
+}
+// Compara con la versión publicada y marca el ícono con un punto coral si hay una nueva.
+async function revisarVersion() {
+  const actual = chrome.runtime.getManifest().version;
+  const enDisco = await versionEnDisco();
+  let publicada = null;
+  try { publicada = (await fetch(`${PAGES_EXT}version.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json())).version; } catch {}
+  const hay = Boolean(enDisco) || (publicada && mayorVersion(publicada, actual));
+  chrome.action.setBadgeText({ text: hay ? '1' : '' }).catch(() => {});
+  if (hay) chrome.action.setBadgeBackgroundColor({ color: '#F26549' }).catch(() => {});
+  return { actual, publicada, enDisco };
+}
+// Pide a Windows (enlace admisionst:// del instalador) que baje la versión nueva y la activa al llegar.
+async function actualizarConWindows() {
+  registrar({ t: Date.now(), pagina: 'flujo', stage: 'actualizando', detail: 'Windows está descargando la versión nueva' });
+  let ayudante = null;
+  try { ayudante = await chrome.tabs.create({ url: 'admisionst://actualizar', active: true }); } catch {}
+  for (let i = 0; i < 90; i++) {
+    await new Promise((r) => setTimeout(r, 2000));
+    const nueva = await versionEnDisco();
+    if (nueva) {
+      if (ayudante?.id != null) chrome.tabs.remove(ayudante.id).catch(() => {});
+      registrar({ t: Date.now(), pagina: 'flujo', stage: 'actualizada', detail: `versión ${nueva} activada` });
+      await chrome.storage.local.remove(['version_web']).catch(() => {});
+      setTimeout(() => chrome.runtime.reload(), 300);
+      return;
+    }
+  }
+  if (ayudante?.id != null) chrome.tabs.remove(ayudante.id).catch(() => {});
+  registrar({ t: Date.now(), pagina: 'flujo', stage: 'error', detail: 'la actualización no llegó: haz doble clic en "Actualizar Admision ST" del escritorio' });
+}
+chrome.runtime.onStartup?.addListener(() => { revisarVersion(); });
+revisarVersion();
