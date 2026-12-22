@@ -234,3 +234,5 @@ Pendiente:
 
 - Atender: la Cotización pasa a ser protagonista (arriba de la columna derecha): mensualidad grande, matrícula/arancel con precio tachado, ahorro, campaña con botón Aplicar y descuentos. Sin propuesta activa muestra «Cotizar <carrera>» que abre la plantilla de cotización.
 
+- Postulantes: botón «N gestiones ›» en Última gestión despliega un historial cronológico (agrupado por día, hora + canal + asunto/texto), animado con extensión y retracción, diseño plano sin degradados. interacciones.conteos() en local y supabase.
+

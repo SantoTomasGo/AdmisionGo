@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { postulantes, interacciones } from '../lib/datos.js';
 import { useApp } from '../components/comunes.jsx';
@@ -30,6 +30,8 @@ export default function Postulantes() {
   const [params, setParams] = useSearchParams();
   const [lista, setLista] = useState(null);
   const [ultimas, setUltimas] = useState({});
+  const [conteos, setConteos] = useState({});
+  const [abierto, setAbierto] = useState(null); // postulante con el historial desplegado
   const [q, setQ] = useState('');
   const agenda = params.get('agenda') ?? 'todos';
   const etapa = params.get('estado') ?? '';
@@ -37,7 +39,7 @@ export default function Postulantes() {
   const orden = params.get('orden') ?? 'agenda';
   const fijar = (k, v) => { const n = new URLSearchParams(params); if (v) n.set(k, v); else n.delete(k); setParams(n, { replace: true }); };
 
-  const cargar = () => Promise.all([postulantes.lista(), interacciones.ultimas()]).then(([l, u]) => { setLista(l); setUltimas(u); });
+  const cargar = () => Promise.all([postulantes.lista(), interacciones.ultimas(), interacciones.conteos()]).then(([l, u, c]) => { setLista(l); setUltimas(u); setConteos(c); });
   useEffect(() => { cargar(); }, []);
 
   // Duplicados: mismo teléfono (últimos 9 dígitos), RUT o correo en más de una fila.
@@ -150,8 +152,11 @@ export default function Postulantes() {
             <tbody>
               {filtrados.map((p) => {
                 const e = ETAPA[p.estado ?? 'nuevo'] ?? ETAPAS[0];
+                const total = conteos[p.id] ?? 0;
+                const abiertoAqui = abierto === p.id;
                 return (
-                  <tr key={p.id} className={`u-${p.urg}`} style={{ '--c': e.color }}>
+                  <Fragment key={p.id}>
+                  <tr className={`u-${p.urg}${abiertoAqui ? ' con-hist' : ''}`} style={{ '--c': e.color }}>
                     <td data-l="Postulante" className="col-nombre" onClick={() => nav(`/postulantes/${p.id}`)}>
                       <b>{p.nombre}</b>{p.dup && <span className="marca-dup" title={`También aparece como ${p.dup.join(' · ')}`}>Duplicado</span>}
                       <span className="suave peq">{[p.telefono, p.rut && formatearRut(p.rut)].filter(Boolean).join(' · ') || p.email}</span>
@@ -163,7 +168,8 @@ export default function Postulantes() {
                         {ETAPAS.map((x) => <option key={x.id} value={x.id}>{x.nombre}</option>)}
                       </select>
                     </td>
-                    <td data-l="Última gestión">{p.ultima ? <><span className="pt-gestion"><CanalGestion canal={p.ultima.canal} />{p.ultima.asunto ?? 'Gestión'}</span><span className="suave peq">{fechaHora(p.ultima.created_at)}</span></> : <span className="suave">Sin gestiones</span>}</td>
+                    <td data-l="Última gestión">{p.ultima ? <><span className="pt-gestion"><CanalGestion canal={p.ultima.canal} />{p.ultima.asunto ?? 'Gestión'}</span><span className="suave peq">{fechaHora(p.ultima.created_at)}</span>
+                      {total > 0 && <button type="button" className={`hist-btn${abiertoAqui ? ' on' : ''}`} aria-expanded={abiertoAqui} onClick={() => setAbierto(abiertoAqui ? null : p.id)}>{total} {total === 1 ? 'gestión' : 'gestiones'}<span className="hist-flecha" aria-hidden="true">›</span></button>}</> : <span className="suave">Sin gestiones</span>}</td>
                     <td data-l="Registrar">
                       <select className="sel-tip" value="" onChange={(ev) => tipificar(p, ev.target.value)} aria-label="Registrar gestión">
                         <option value="">Elegir resultado…</option>
@@ -178,6 +184,10 @@ export default function Postulantes() {
                     </td>
                     <td className="col-acc"><button className="btn peq" onClick={() => nav(`/atender?p=${p.id}`)}><Icono n="enviar" t={14} /> Enviar</button></td>
                   </tr>
+                  <tr className="hist-fila" aria-hidden={!abiertoAqui}><td colSpan={7}>
+                    <div className={`hist-caja${abiertoAqui ? ' on' : ''}`}><div className="hist-in">{abiertoAqui && <Historial pid={p.id} total={total} />}</div></div>
+                  </td></tr>
+                  </Fragment>
                 );
               })}
             </tbody>
@@ -192,6 +202,38 @@ export default function Postulantes() {
 
 // Medio de la última gestión: WhatsApp (verde) o correo Outlook (azul), para ver de un vistazo cómo se contactó.
 const CANALES = { whatsapp_crm: ['whatsapp', 'WhatsApp del CRM', 'wspcrm'], whatsapp: ['whatsapp', 'WhatsApp Web', 'wsp'], outlook: ['correo', 'Correo (Outlook)', 'mail'], correo: ['correo', 'Correo (Outlook)', 'mail'], llamada: ['telefono', 'Llamada', 'tel'] };
+// Historial cronológico de gestiones del postulante (más reciente arriba), con extensión y retracción.
+function Historial({ pid, total }) {
+  const [items, setItems] = useState(null);
+  const [todo, setTodo] = useState(false);
+  useEffect(() => { interacciones.de(pid).then(setItems).catch(() => setItems([])); }, [pid]);
+  if (!items) return <p className="hist-cargando">Cargando historial…</p>;
+  const vista = todo ? items : items.slice(0, 6);
+  let dia = '';
+  return (
+    <div className="hist">
+      <div className="hist-cab"><b>Historial de gestiones</b><span>{total} en total</span></div>
+      <ol className="hist-lista">
+        {vista.map((i) => {
+          const d = new Date(i.created_at).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+          const sep = d !== dia; dia = d;
+          return (
+            <Fragment key={i.id}>
+              {sep && <li className="hist-dia">{d}</li>}
+              <li className="hist-item">
+                <span className="hist-hora">{new Date(i.created_at).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}</span>
+                <span className="hist-punto"><CanalGestion canal={i.canal} /></span>
+                <div className="hist-txt"><b>{i.asunto || 'Gestión'}</b>{i.contenido && i.contenido !== i.asunto && <p>{String(i.contenido).slice(0, 240)}{String(i.contenido).length > 240 ? '…' : ''}</p>}</div>
+              </li>
+            </Fragment>
+          );
+        })}
+      </ol>
+      {items.length > 6 && <button type="button" className="hist-mas" onClick={() => setTodo(!todo)}>{todo ? 'Ver menos' : `Ver las ${items.length} gestiones`}</button>}
+    </div>
+  );
+}
+
 function CanalGestion({ canal }) {
   const c = CANALES[canal];
   if (!c) return null;
