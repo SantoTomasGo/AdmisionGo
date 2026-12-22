@@ -6,6 +6,8 @@ import Icono from '../components/Icono.jsx';
 // del CRM (bandeja de leads) mediante la extensión. Antes de partir muestra qué leads recorrerá,
 // cuáles salta y por qué, por qué medio y a qué ritmo. El recorrido envía solo (decisión de Eduardo, 22-12-2026).
 const MEDIOS = [['web', 'WhatsApp Web'], ['crm', 'WhatsApp del CRM'], ['correo', 'Correo (Outlook)'], ['web+crm', 'WhatsApp Web + WhatsApp CRM'], ['web+correo', 'WhatsApp Web + correo'], ['crm+correo', 'WhatsApp del CRM + correo'], ['web+crm+correo', 'WhatsApp Web + CRM + correo']];
+// Protecciones fijas: el ejecutivo no las ajusta (ver extension/recorrido.js).
+const FIJO = { limite: 30, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
 const DEFECTO = { medio: 'web', limite: 30, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
 
 function pedir(accion, config) {
@@ -30,7 +32,7 @@ export default function Recorrido() {
   const [cargando, setCargando] = useState(false);
   const hayExt = Boolean(document.documentElement.dataset.admisionExt);
 
-  useEffect(() => { if (hayExt) pedir('leer-config').then((r) => r.config && setConfig({ ...DEFECTO, ...r.config })); }, [hayExt]);
+  useEffect(() => { if (hayExt) pedir('leer-config').then((r) => r.config && setConfig({ ...DEFECTO, ...r.config, ...FIJO })); }, [hayExt]);
 
   const cambiar = (k, v) => {
     const c = { ...config, [k]: v };
@@ -71,16 +73,16 @@ export default function Recorrido() {
           <label>Medio
             <select value={config.medio} onChange={(e) => cambiar('medio', e.target.value)}>{MEDIOS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select>
           </label>
-          <label>Límite de WhatsApp Web por día
-            <input type="number" min="1" max="200" value={config.limite} onChange={(e) => cambiar('limite', Math.max(1, +e.target.value || 1))} />
-          </label>
-          <label>Espera entre chats (segundos)
-            <span className="rec-rango"><input type="number" min="20" value={config.min} onChange={(e) => cambiar('min', Math.max(20, +e.target.value || 20))} /> a <input type="number" min="25" value={config.max} onChange={(e) => cambiar('max', Math.max(config.min + 5, +e.target.value || 25))} /></span>
-          </label>
-          <label className="rec-check"><input type="checkbox" checked={config.saltarContactados} onChange={(e) => cambiar('saltarContactados', e.target.checked)} /> Saltar los que ya están «Contactado» en el CRM</label>
-          <label className="rec-check"><input type="checkbox" checked={config.saltarTrabajados} onChange={(e) => cambiar('saltarTrabajados', e.target.checked)} /> Saltar los que ya trabajé en los últimos
-            <input type="number" min="1" max="60" value={config.diasTrabajado} onChange={(e) => cambiar('diasTrabajado', Math.max(1, +e.target.value || 7))} style={{ width: 56 }} /> días</label>
-          <p className="suave peq">Para cuidar tu WhatsApp: ritmo humano, una pausa de 6 a 10 minutos cada 10 mensajes, el límite diario (sugerido 30) y un alto inmediato si WhatsApp muestra cualquier aviso. El correo lo envías tú en Outlook. La plantilla es la que tengas elegida en «Enviar información».</p>
+          <div className="rec-fijas">
+            <b>Protecciones fijas (no se cambian)</b>
+            <ul>
+              <li>Máximo 30 WhatsApp Web por día.</li>
+              <li>60 a 120 segundos al azar entre chats y una pausa de 6 a 10 minutos cada 10 mensajes.</li>
+              <li>Salta los que ya están «Contactado» y los que trabajaste en los últimos 7 días: nunca escribe dos veces seguidas a la misma persona.</li>
+              <li>Se detiene al tiro si WhatsApp muestra cualquier aviso.</li>
+            </ul>
+            <p className="suave peq">WhatsApp no publica cifras para WhatsApp Web: bloquea por envíos masivos o automáticos y por reportes de las personas. Por eso el ritmo es prudente y está fijo. La plantilla es la que tengas elegida en «Enviar información».</p>
+          </div>
           <button className="btn pri" onClick={revisar} disabled={cargando}><Icono n="buscar" t={16} /> {cargando ? 'Revisando la bandeja…' : 'Ver qué va a recorrer'}</button>
           {error && <p className="rec-error">{error}</p>}
         </div>

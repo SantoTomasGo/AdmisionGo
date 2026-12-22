@@ -27,30 +27,17 @@
   // ---------- Panel de configuración en la cápsula ----------
   const caja = document.createElement('div');
   Object.assign(caja.style, { display: 'none', width: '100%', marginTop: '6px', padding: '8px', borderRadius: '8px', background: '#ffffff1a', font: '12px Arial,sans-serif' });
-  const fila = (etiqueta, control) => { const l = document.createElement('label'); Object.assign(l.style, { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', margin: '4px 0' }); l.append(etiqueta, control); return l; };
-  const campo = (tipo, valor, ancho = '52px') => { const i = document.createElement('input'); i.type = tipo; i.value = valor; Object.assign(i.style, { width: ancho, border: 0, borderRadius: '4px', padding: '3px 5px', font: '12px Arial' }); return i; };
-  const selMedio = document.createElement('select');
-  Object.assign(selMedio.style, { border: 0, borderRadius: '4px', padding: '3px', font: '12px Arial', maxWidth: '170px' });
-  for (const [v, t] of MEDIOS) selMedio.append(new Option(t, v));
-  const inLimite = campo('number', DEFECTO.limite), inMin = campo('number', DEFECTO.min, '40px'), inMax = campo('number', DEFECTO.max, '40px');
-  const chkSaltar = campo('checkbox', ''); chkSaltar.style.width = 'auto';
-  const chkTrab = campo('checkbox', ''); chkTrab.style.width = 'auto';
-  const espera = document.createElement('span'); espera.append(inMin, ' a ', inMax, ' s');
-  const nota = document.createElement('p');
-  Object.assign(nota.style, { margin: '6px 0 0', opacity: '.85', fontSize: '11px', lineHeight: '1.35' });
-  nota.textContent = 'Plantilla: la que tengas elegida en AdmisionGo. El recorrido envía solo, con ritmo humano, límite diario y alto ante cualquier aviso de WhatsApp. Puedes pausar o detener cuando quieras.';
-  caja.append(fila('Medio', selMedio), fila('Límite WhatsApp Web hoy', inLimite), fila('Espera entre chats', espera), fila('Saltar ya Contactados', chkSaltar), fila('Saltar trabajados (7 días)', chkTrab), nota);
+  // Protecciones FIJAS (22-12-2026): el ejecutivo no las ajusta. WhatsApp no publica cifras para WhatsApp Web;
+  // dice que bloquea por envíos masivos/automáticos y por reportes de usuarios (faq.whatsapp.com/361005896189245),
+  // así que se fija un ritmo prudente y se evita escribir dos veces a la misma persona.
+  const FIJO = { limite: 30, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
+  const nota = document.createElement('div');
+  Object.assign(nota.style, { color: '#fff', fontSize: '11.5px', lineHeight: '1.45' });
+  nota.innerHTML = '<b>Protecciones fijas (no se cambian):</b><br>• Máximo 30 WhatsApp Web por día.<br>• 60 a 120 s al azar entre chats y pausa de 6 a 10 min cada 10 mensajes.<br>• Salta los ya Contactados y los trabajados en los últimos 7 días (nunca escribe dos veces seguidas a la misma persona).<br>• Se detiene al tiro ante cualquier aviso de WhatsApp.<br>Las gestiones (WhatsApp Web, WhatsApp CRM, correo, tipificar) se eligen al presionar Iniciar. La plantilla es la elegida en AdmisionGo.';
+  caja.append(nota);
   cap.zona.appendChild(caja);
 
-  const leerFormulario = () => {
-    config = { ...config, medio: selMedio.value, limite: Math.max(1, +inLimite.value || DEFECTO.limite), min: Math.max(20, +inMin.value || DEFECTO.min), max: Math.max(+inMin.value + 5, +inMax.value || DEFECTO.max), saltarContactados: chkSaltar.checked, saltarTrabajados: chkTrab.checked };
-    guardar('admisiongoRecorridoConfig', config);
-  };
-  for (const c of [selMedio, inLimite, inMin, inMax, chkSaltar, chkTrab]) c.addEventListener('change', leerFormulario);
-  const aplicarConfig = (c) => {
-    config = { ...DEFECTO, ...c };
-    selMedio.value = config.medio; inLimite.value = config.limite; inMin.value = config.min; inMax.value = config.max; chkSaltar.checked = config.saltarContactados; chkTrab.checked = config.saltarTrabajados;
-  };
+  const aplicarConfig = (c) => { config = { ...DEFECTO, ...c, ...FIJO }; };
   leer('admisiongoRecorridoConfig', DEFECTO).then(aplicarConfig);
   // Si se cambia desde AdmisionGo (o en otra pestaña), la cápsula y el recorrido en curso lo toman al tiro.
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRecorridoConfig?.newValue) aplicarConfig(c.admisiongoRecorridoConfig.newValue); });
@@ -301,7 +288,7 @@
 
   // ---------- Recorrido ----------
   async function iniciar() {
-    leerFormulario();
+    config = { ...config, ...FIJO };
     if (!filas().length) return log('recorrido', 'abre la bandeja del CRM con la lista de leads (filtrada como quieras) y vuelve a presionar Iniciar');
     const elegido = await preguntarGestiones();
     if (!elegido) return log('recorrido', 'cancelado');

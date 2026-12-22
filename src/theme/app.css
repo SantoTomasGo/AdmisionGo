@@ -525,3 +525,6 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .rec-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 .rec-tag.t { background: #d7f5e8; color: #00654f; } .rec-tag.p { background: #fde3dc; color: #b03a1c; } .rec-tag.va { background: #004F45; color: #fff; }
 .firma-vista { border: 1px solid var(--borde); border-radius: 10px; padding: 18px 20px; background: #fff; margin: 6px 0 14px; overflow-x: auto; }
+.rec-fijas { background: #EAF5F2; border: 1px solid #B9DCD3; border-radius: 10px; padding: 12px 14px; color: #00362F; margin: 8px 0 12px; }
+.rec-fijas ul { margin: 6px 0 6px 18px; padding: 0; }
+.rec-fijas li { margin: 3px 0; }

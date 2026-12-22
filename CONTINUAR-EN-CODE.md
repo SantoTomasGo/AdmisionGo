@@ -220,3 +220,5 @@ Pendiente:
 
 - Firma institucional (src/lib/firma.js): plantilla de Eduardo con datos del perfil + banner public/firmas/acreditacion-st.jpg (incrustado). Mi cuenta muestra la vista previa y suma el campo Dirección.
 
+- Recorrido: protecciones FIJAS (30/día WhatsApp Web, 60–120 s, pausa cada 10, saltar contactados y trabajados 7 días, alto ante aviso). Se quitaron los campos editables de la cápsula (tenían letra blanca sobre blanco) y de la página Recorrido.
+
