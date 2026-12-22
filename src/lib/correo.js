@@ -18,39 +18,36 @@ export async function logoPng(base = '') {
   } finally { URL.revokeObjectURL(url); }
 }
 
-// HTML del correo. logo y ficha son direcciones de imagen (cid: para el .eml, blob: para la vista previa).
-// Correo con membrete formal Santo Tomás: banda institucional con el logo oficial, fecha y referencia,
-// cuerpo, firma y, como material secundario, una miniatura de la ficha (nunca como lámina principal).
-export function htmlCorreo({ cuerpo, firma = '', logo, ficha, carrera, institucion, malla = false, banners = [] }) {
+// HTML del correo (estándar de correo profesional: tabla de 600 px, estilos en línea, texto real y no imagen).
+// Estructura: banda verde con el logo oficial · banner de la carrera · mensaje · adjunto · firma · pie.
+// logo y banner son direcciones de imagen (cid: en el .eml, blob: en la vista previa).
+export function htmlCorreo({ cuerpo, firma = '', logo, banner, carrera, institucion, malla = false }) {
   const corte = firma ? cuerpo.lastIndexOf(firma) : -1;
   const texto = corte >= 0 ? cuerpo.slice(0, corte) : cuerpo;
-  const firmaFinal = firma || '';
-  const fecha = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
-  const F = 'font-family:Arial,Helvetica,sans-serif';
-  const fichaVisual = ficha
-    ? `<tr><td style="padding:18px 40px 4px"><div style="${F};font-size:8pt;letter-spacing:1px;text-transform:uppercase;color:${VERDE};font-weight:bold;margin-bottom:8px">Conoce la carrera</div><img src="${ficha}" width="560" alt="${esc(`Imagen de ${carrera ?? 'la carrera'}`)}" style="display:block;width:560px;max-width:100%;height:auto;border:1px solid #DCE6DD"></td></tr>`
+  const F = "font-family:Roboto,'Segoe UI',Arial,Helvetica,sans-serif";
+  const alt = carrera ? `${carrera}${institucion ? ` · ${institucion}` : ''}` : 'Admisión 2027 · Santo Tomás';
+  const bannerHtml = banner
+    ? `<tr><td style="padding:0;line-height:0;font-size:0"><img src="${banner}" width="600" alt="${esc(alt)}" style="display:block;width:600px;max-width:100%;height:auto;border:0"></td></tr>`
     : '';
-  const material = malla
-    ? `<tr><td style="padding:0 40px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F8F6;border-left:4px solid #008272"><tr><td style="padding:12px 16px;${F};font-size:9pt;line-height:1.5;color:#4A555E"><b style="color:${VERDE}">Documento adjunto</b><br>Malla curricular oficial de la carrera.</td></tr></table></td></tr>`
+  const adjunto = malla
+    ? `<tr><td style="padding:4px 40px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #D7E3DF;border-radius:8px"><tr>
+<td width="44" valign="middle" style="padding:12px 0 12px 14px"><div style="width:30px;height:36px;border-radius:4px;background:#F26549;${F};font-size:9px;line-height:36px;font-weight:bold;color:#FFFFFF;text-align:center">PDF</div></td>
+<td valign="middle" style="padding:12px 14px;${F};font-size:13px;line-height:1.45;color:#4A5753"><b style="color:${VERDE}">Malla curricular adjunta</b><br>Revisa las asignaturas de la carrera en el archivo PDF de este correo.</td></tr></table></td></tr>`
     : '';
-  const bannersVisual = banners.filter(Boolean).map((src, i) => `<tr><td style="padding:${i ? '8px' : '18px'} 40px 0"><img src="${src}" width="560" alt="Material informativo ${i + 1}" style="display:block;width:560px;max-width:100%;height:auto;border:0"></td></tr>`).join('');
-  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(carrera ?? 'Admisión Santo Tomás')}</title></head>
-<body style="margin:0;padding:0;background:#F3F6F4">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3F6F4" style="background:#F3F6F4"><tr><td align="center" style="padding:28px 12px">
-<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px;max-width:100%;background:#FFFFFF;border-collapse:collapse;border:1px solid #DCE3DE">
-<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding:20px 40px;border-top:6px solid ${VERDE};border-bottom:1px solid #DCE6DD">
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><title>${esc(alt)}</title></head>
+<body style="margin:0;padding:0;background:#EEF2F0;-webkit-text-size-adjust:100%">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EEF2F0" style="background:#EEF2F0"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:#FFFFFF;border-collapse:separate;border-radius:10px;overflow:hidden">
+<tr><td bgcolor="${VERDE}" style="background:${VERDE};padding:18px 40px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-<td>${logo ? `<img src="${logo}" width="150" alt="Santo Tomás" style="display:block;width:150px;height:auto;border:0">` : `<span style="${F};font-size:15pt;color:${VERDE};font-weight:bold">Santo Tomás</span>`}</td>
-<td align="right" style="${F};font-size:8.5pt;line-height:1.4;color:#6B757D;letter-spacing:.5px">ADMISIÓN 2027${institucion ? `<br>${esc(institucion)}` : ''}</td>
+<td valign="middle">${logo ? `<img src="${logo}" width="140" alt="Santo Tomás" style="display:block;width:140px;height:auto;border:0">` : `<span style="${F};font-size:18px;color:#FFFFFF;font-weight:bold">Santo Tomás</span>`}</td>
+<td valign="middle" align="right" style="${F};font-size:11px;letter-spacing:1.5px;color:#B9DCD5;font-weight:bold">ADMISIÓN 2027</td>
 </tr></table></td></tr>
-<tr><td style="padding:22px 40px 0;${F};font-size:9pt;color:#6B757D" align="right">${esc(fecha)}</td></tr>
-${carrera ? `<tr><td style="padding:6px 40px 0;${F};font-size:9pt;color:#6B757D"><b style="color:#00362F">Ref.:</b> ${esc(carrera)}${institucion ? ` · ${esc(institucion)}` : ''}</td></tr>` : ''}
-${fichaVisual}
-<tr><td style="padding:18px 40px 8px;${F};font-size:10.5pt;line-height:1.6;color:#222222">${texto}</td></tr>
-${bannersVisual}
-${firmaFinal ? `<tr><td style="padding:4px 40px 24px;${F}"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:3px solid ${VERDE};padding-left:12px">${firmaFinal}</td></tr></table></td></tr>` : ''}
-${material}
-<tr><td bgcolor="#F5F7F6" style="background:#F5F7F6;padding:14px 40px;border-top:1px solid #DCE6DD;${F};font-size:8pt;line-height:1.5;color:#6B757D">Santo Tomás · Admisión 2027. Este correo fue enviado por tu ejecutivo de admisión; responde directamente para continuar tu proceso.</td></tr>
+${bannerHtml}
+<tr><td style="padding:32px 40px 16px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
+${adjunto}
+${firma ? `<tr><td style="padding:16px 40px 32px;${F};font-size:14px;line-height:1.5;color:#1F2A28"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:3px solid #F26549;padding-left:14px">${firma}</td></tr></table></td></tr>` : '<tr><td style="padding:0 0 24px"></td></tr>'}
+<tr><td bgcolor="#F5F8F7" style="background:#F5F8F7;padding:18px 40px;border-top:1px solid #E1EAE7;${F};font-size:12px;line-height:1.5;color:#6B7773">Recibes este correo porque conversaste con tu ejecutivo de admisión de Santo Tomás. Responde a este mismo correo para continuar tu proceso.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -92,10 +89,8 @@ async function b64Blob(blob) {
   return btoa(s);
 }
 
-export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, fichaBlob, bannerBlobs = [], adjuntos = [] }) {
-  const bannerCids = bannerBlobs.map((_blob, i) => `banner-${i + 1}@admision-st`);
-  // La ficha se genera con nombre, carrera, valores y género. Debe quedar
-  // referenciada en el HTML con el mismo CID del archivo adjunto.
+export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [] }) {
+  // Las imágenes van incrustadas: el HTML las referencia con el mismo CID de cada parte.
   const contenido = prepararImagenesHtml(htmlCorreo({
     cuerpo,
     firma,
@@ -103,8 +98,7 @@ export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, in
     institucion,
     malla: adjuntos.length > 0,
     logo: logoBlob ? 'cid:logo@admision-st' : null,
-    ficha: fichaBlob ? 'cid:ficha@admision-st' : null,
-    banners: bannerCids.map((id) => `cid:${id}`),
+    banner: bannerBlob ? 'cid:banner@admision-st' : null,
   }));
   const html = contenido.html;
   const r = Math.random().toString(36).slice(2);
@@ -133,7 +127,7 @@ export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, in
     '',
     lineas(b64Texto(html)),
   ];
-  for (const [blob, id, base] of [[logoBlob, 'logo@admision-st', 'santo-tomas'], [fichaBlob, 'ficha@admision-st', 'ficha-carrera'], ...bannerBlobs.map((blob, i) => [blob, bannerCids[i], `banner-${i + 1}`])]) {
+  for (const [blob, id, base] of [[logoBlob, 'logo@admision-st', 'santo-tomas'], [bannerBlob, 'banner@admision-st', 'banner-carrera']]) {
     if (!blob) continue;
     const tipo = blob.type || 'image/png';
     const nombre = `${base}.${tipo === 'image/jpeg' ? 'jpg' : 'png'}`;

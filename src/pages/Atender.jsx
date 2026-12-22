@@ -10,13 +10,8 @@ import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
 import { htmlCorreo, armarEml, abrirEnOutlook, nombreEml, logoPng } from '../lib/correo.js';
+import { componerBannerCorreo } from '../lib/bannerCorreo.js';
 
-const BANNER_RUTAS = [
-  '01-administracion-publica-ip-online.png',
-  'propuesta-a-administracion-publica.png',
-  'propuesta-b-administracion-publica.png',
-  'propuesta-c-administracion-publica.png',
-];
 import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
 import { enviarWhatsApp, puedeCompartir, compartirEnCelular } from '../lib/whatsapp.js';
 import { cargarMalla } from '../lib/malla.js';
@@ -241,17 +236,17 @@ export default function Atender() {
   // Logo oficial en PNG para el correo (Outlook no muestra SVG).
   const [logo, setLogo] = useState(null);
   useEffect(() => { logoPng().then((blob) => setLogo({ blob, url: URL.createObjectURL(blob) })).catch(() => {}); }, []);
-  const [banners, setBanners] = useState([]);
+  // Banner superior del correo según el contexto de la carrera (solo se arma al elegir Outlook).
+  const [bannerCorreo, setBannerCorreo] = useState(null);
   useEffect(() => {
     let vivo = true;
-    Promise.all(BANNER_RUTAS.map(async (nombre) => {
-      const r = await fetch(`${import.meta.env.BASE_URL}banners/${nombre}`);
-      if (!r.ok) throw new Error(`No se pudo cargar ${nombre}`);
-      const blob = await r.blob();
-      return { blob, url: URL.createObjectURL(blob) };
-    })).then((items) => { if (vivo) setBanners(items); else items.forEach((x) => URL.revokeObjectURL(x.url)); }).catch(() => { if (vivo) setBanners([]); });
+    const car = carreras.find((c) => c.id === carreraId) ?? null;
+    if (canal !== 'outlook') return undefined;
+    componerBannerCorreo({ carrera: car, genero: generoFicha })
+      .then((blob) => { if (vivo && blob) setBannerCorreo((prev) => { if (prev) URL.revokeObjectURL(prev.url); return { blob, url: URL.createObjectURL(blob) }; }); })
+      .catch(() => { if (vivo) setBannerCorreo(null); });
     return () => { vivo = false; };
-  }, []);
+  }, [canal, carreras, carreraId, generoFicha]);
 
   function elegirPost(p) {
     nuevoCliente();
@@ -383,13 +378,10 @@ export default function Atender() {
     avisar(ok ? 'Ficha PNG copiada. Pégala con Ctrl+V en WhatsApp.' : 'No se pudo copiar la ficha PNG. Revisa el permiso del portapapeles.');
   }
   // Correo listo en Outlook: destinatario, asunto, logo, ficha y firma. El ejecutivo revisa y envía.
-  // Estos cuatro banners son de la campaña de Administración Pública.
-  // No deben aparecer automáticamente en carreras distintas.
-  const bannersDeCampana = /administraci[oó]n p[uú]blica/i.test(carrera?.nombre ?? '') ? banners : [];
-  const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion], banners: bannersDeCampana.map((x) => x.url) });
+  const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
-    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, fichaBlob: conFicha && ficha ? ficha.blob : null, bannerBlobs: bannersDeCampana.map((x) => x.blob), adjuntos: conMalla && malla ? [malla] : [] });
+    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] });
     const r = await abrirEnOutlook(eml, nombreEml(asunto));
     avisar(r.motivo);
     await registrar('outlook');
@@ -505,8 +497,8 @@ export default function Atender() {
   ));
   const opcionesEnvio = (
     <div className="at-incluye" role="group" aria-label="Qué incluye el envío">
-      {carrera && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
-      {carrera && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
+      {carrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
+      {carrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
       {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto('malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
       {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={omitirSaludo} onChange={(e) => { setSaludoManual(e.target.checked); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Sin saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
     </div>
@@ -518,7 +510,7 @@ export default function Atender() {
       {tipo === 'propuesta' && carrera && <button type="button" disabled={ocupado} onClick={accion(pdf)} title="Propuesta en PDF"><Icono n="documento" t={15} /> PDF</button>}
     </div>
   );
-  const barraHerramientas = <div className="at-barra">{canales}{opcionesEnvio}{herramientas}</div>;
+  const barraHerramientas = <div className="at-barra">{canales}{opcionesEnvio}</div>;
 
   const vistaPrevia = falta ? (
     <div className="at-vista at-espera"><Icono n="mensajes" t={30} /><p>Falta {falta.replace(/ \(paso \d\)/, '')}.</p></div>
@@ -536,7 +528,7 @@ export default function Atender() {
     <div className="at-vista at-correo">
       <p><span>Para</span><b>{cli.email?.trim() || 'Sin correo: agrégalo arriba o escríbelo en Outlook'}</b></p>
       {gen.asunto && <p><span>Asunto</span><b>{gen.asunto}</b><button type="button" className="link" onClick={() => copiarTexto(gen.asunto).then(() => avisar('Asunto copiado'))}>Copiar</button></p>}
-      <iframe title="Vista previa del correo" srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, ficha: conFicha ? ficha?.url : null, malla: conMalla && Boolean(malla) })} />
+      <iframe title="Vista previa del correo" srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, banner: bannerCorreo?.url, malla: conMalla && Boolean(malla) })} />
     </div>
   );
 
@@ -549,6 +541,7 @@ export default function Atender() {
       {envio && canal === 'whatsapp' && <p role="status" className={`at-aviso ${envio.ok === false ? 'error' : 'ok'}`}>{envio.ok === false ? 'WhatsApp: ' : ''}{envio.motivo}</p>}
       {listo && <div className="at-aviso ok"><span>Guardado en <Link to={`/postulantes/${listo.post.id}`}>{listo.post.nombre}</Link>. ¿Cuándo lo vuelves a contactar?</span>
         {[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} type="button" onClick={accion(() => proximo(d))}>{t}</button>)}</div>}
+      {herramientas}
       <div className="at-acciones">
         {canal === 'whatsapp'
           ? <button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button>

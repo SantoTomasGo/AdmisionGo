@@ -103,15 +103,16 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-incluye .at-check small { display: inline; margin-left: 4px; padding: 0 5px; border-radius: 4px; background: var(--warn-fondo); color: #6d4700; font-size: 11px; }
 .at-incluye .at-estilos { padding: 2px; }
 .at-incluye .at-estilos button { min-height: 24px; padding: 0 8px; font-size: 12px; }
-.at-herr { flex: none; display: flex; gap: 2px; margin-left: auto; }
-.at-herr button { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: #3f4d4a; font-size: 13px; }
+.at-herr { display: flex; gap: 4px; }
+.at-herr button { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border: 1px solid var(--linea); border-radius: 8px; background: #fff; color: #3f4d4a; font-size: 14px; }
 .at-herr button:hover:not(:disabled) { background: var(--verde-suave); color: var(--marca-primario); }
 .at-herr button:disabled { opacity: .45; }
 
-/* Pie: avisos a la izquierda, botón de enviar fijo a la derecha */
+/* Avisos arriba a todo el ancho; abajo: Editar/Copiar/PDF a la izquierda y Enviar a la derecha */
 .at-envio { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; }
-.at-envio > :not(.at-acciones) { grid-column: 1; }
-.at-envio .at-acciones { grid-column: 2; grid-row: 1 / span 6; align-self: end; }
+.at-envio > :not(.at-acciones, .at-herr) { grid-column: 1 / -1; }
+.at-envio .at-herr { grid-column: 1; }
+.at-envio .at-acciones { grid-column: 2; }
 .at-envio .at-acciones .grande { margin: 0; }
 
 @media (min-width: 1001px) {
@@ -143,7 +144,6 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 @media (max-width: 1000px) {
   .at-cliente { grid-template-columns: 1fr 1fr; }
   .at-carrera, .at-nombre { grid-column: 1 / -1; }
-  .at-herr { margin-left: 0; }
   .at-chat { container-type: normal; flex-direction: column; align-items: flex-end; }
   .at-chat figure { width: 200px; }
   .at-burbuja { flex: none; max-width: 100%; }
@@ -155,7 +155,7 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
   .at-correo iframe { flex: none; }
   .at-acciones { flex-wrap: wrap; }
   .at-envio { grid-template-columns: 1fr; }
-  .at-envio .at-acciones { grid-column: 1; grid-row: auto; }
+  .at-envio .at-acciones, .at-envio .at-herr { grid-column: 1; }
   .at-acciones .grande { flex: 1 1 100%; }
   .at-grupo { display: grid; grid-template-columns: 1fr 1fr; }
   .at-grupo h3 { grid-column: 1 / -1; }
