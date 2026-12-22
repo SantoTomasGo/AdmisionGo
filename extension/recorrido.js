@@ -46,10 +46,14 @@
   const bPlay = botonCapsula('▶ Iniciar recorrido', () => (corriendo ? alternarPausa() : iniciar()), true);
   const bSig = botonCapsula('Siguiente ⏭', () => { if (siguiente) { const s = siguiente; siguiente = null; s('saltar'); } });
   const bStop = botonCapsula('⏹ Detener', () => parar('detenido por ti'));
+  let altoActual = () => 0;
+  const bAlto = botonCapsula('⏱ Alto', () => cambiarAlto(altoActual()));
+  bAlto.title = 'Programa cuándo se detiene solo el recorrido (horas, hora fija o cantidad de leads)';
   const mostrarControles = () => {
     bPlay.textContent = !corriendo ? '▶ Iniciar recorrido' : pausado ? '▶ Seguir' : '⏸ Pausar';
     bSig.style.display = corriendo ? '' : 'none';
     bStop.style.display = corriendo ? '' : 'none';
+    bAlto.style.display = corriendo ? '' : 'none';
   };
   mostrarControles();
 
@@ -351,13 +355,74 @@
     }
   }
 
+  // ---------- Alto programado (decisión de Eduardo, 22-12-2026) ----------
+  // Para no quemar la base: el recorrido se detiene solo después de X horas, a una hora fija o tras N leads.
+  // Se elige antes de partir y se puede cambiar durante la ejecución (botón «⏱ Alto» de la cápsula).
+  // Nunca corta un lead a medias: el alto se aplica antes de abrir el siguiente.
+  let alto = { fin: 0, leads: 0, texto: '' };
+  const horaCorta = (t) => new Date(t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+  function calcularAlto(a, inicio = Date.now(), hechos = 0) {
+    if (a?.modo === 'horas') { const fin = inicio + Number(a.horas || 3) * 3600000; return { fin, leads: 0, texto: `después de ${a.horas} h (a las ${horaCorta(fin)})` }; }
+    if (a?.modo === 'hora' && /^\d{1,2}:\d{2}$/.test(a.hora || '')) {
+      const [h, m] = a.hora.split(':').map(Number); const d = new Date(); d.setHours(h, m, 0, 0);
+      if (d.getTime() <= Date.now()) d.setDate(d.getDate() + 1);
+      return { fin: d.getTime(), leads: 0, texto: `a las ${a.hora}` };
+    }
+    if (a?.modo === 'leads') { const n = Math.max(1, Number(a.leads || 20)); return { fin: 0, leads: hechos + n, texto: `después de ${n} leads más` }; }
+    return { fin: 0, leads: 0, texto: '' };
+  }
+  function seccionAlto(contenedor, actual) {
+    const a = { modo: '', horas: 3, hora: '18:00', leads: 20, ...(actual || {}) };
+    const caja = document.createElement('div');
+    Object.assign(caja.style, { margin: '12px 0 0', padding: '10px 12px', borderRadius: '10px', background: '#FBF7F5', borderLeft: '3px solid #F26549' });
+    caja.innerHTML = `<b style="display:block;margin-bottom:6px">⏱ Alto programado</b>
+      <label style="display:block;margin:3px 0"><input type="radio" name="ag-alto" value=""> Sin alto: sigue hasta terminar la base</label>
+      <label style="display:block;margin:3px 0"><input type="radio" name="ag-alto" value="horas"> Detener después de <select data-a="horas">${[0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6].map((h) => `<option value="${h}">${h} h</option>`).join('')}</select></label>
+      <label style="display:block;margin:3px 0"><input type="radio" name="ag-alto" value="hora"> Detener a las <input data-a="hora" type="time" style="font:13px Arial"></label>
+      <label style="display:block;margin:3px 0"><input type="radio" name="ag-alto" value="leads"> Detener después de <input data-a="leads" type="number" min="1" max="500" style="width:60px;font:13px Arial"> leads</label>
+      <span style="font-size:12px;color:#4b6b66">Nunca corta un lead a medias: termina el que está y se detiene.</span>`;
+    caja.querySelectorAll('input[name="ag-alto"]').forEach((r) => { r.checked = r.value === a.modo; });
+    caja.querySelector('[data-a="horas"]').value = String(a.horas);
+    caja.querySelector('[data-a="hora"]').value = a.hora;
+    caja.querySelector('[data-a="leads"]').value = String(a.leads);
+    // Al tocar un valor se marca su opción.
+    for (const k of ['horas', 'hora', 'leads']) caja.querySelector(`[data-a="${k}"]`).addEventListener('input', () => { caja.querySelector(`input[name="ag-alto"][value="${k}"]`).checked = true; });
+    contenedor.append(caja);
+    return () => ({
+      modo: caja.querySelector('input[name="ag-alto"]:checked')?.value || '',
+      horas: Number(caja.querySelector('[data-a="horas"]').value), hora: caja.querySelector('[data-a="hora"]').value, leads: Number(caja.querySelector('[data-a="leads"]').value),
+    });
+  }
+  // Durante la ejecución: ventana chica para cambiar o quitar el alto.
+  function cambiarAlto(hechos) {
+    const fondo = document.createElement('div');
+    Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: 2147483647, background: 'rgba(0,30,26,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Arial,sans-serif' });
+    const v = document.createElement('div');
+    Object.assign(v.style, { width: 'min(400px, 92vw)', background: '#fff', color: '#00362F', borderRadius: '14px', padding: '18px 20px', boxShadow: '0 20px 60px #0006', borderTop: '6px solid #F26549' });
+    v.innerHTML = `<h2 style="margin:0 0 4px;font:700 18px Arial">Programar el alto</h2><p style="margin:0;color:#4b6b66;font-size:13px">${alto.texto ? `Ahora: se detiene ${alto.texto}.` : 'Ahora: sin alto programado.'} El recorrido sigue mientras eliges.</p>`;
+    const valor = seccionAlto(v, config.alto);
+    const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '14px' });
+    const b = (t, pri) => { const x = document.createElement('button'); x.textContent = t; Object.assign(x.style, { border: 0, borderRadius: '999px', padding: '9px 16px', font: '700 13px Arial', cursor: 'pointer', background: pri ? '#004F45' : '#E3ECE9', color: pri ? '#fff' : '#00362F' }); return x; };
+    const cancelar = b('Cancelar'), ok = b('Guardar', true), ya = b('Detener al terminar este lead');
+    pie.append(ya, cancelar, ok); v.append(pie); fondo.append(v);
+    for (const t of ['pointerdown', 'mousedown', 'click', 'keydown', 'focusin']) fondo.addEventListener(t, (e) => e.stopPropagation());
+    document.documentElement.appendChild(fondo);
+    cancelar.onclick = () => fondo.remove();
+    ya.onclick = () => { fondo.remove(); alto = { fin: 0, leads: hechos + 1, texto: 'al terminar este lead' }; log('alto programado', 'me detengo al terminar el lead en curso'); };
+    ok.onclick = () => {
+      config.alto = valor(); guardar('admisiongoRecorridoConfig', config);
+      alto = calcularAlto(config.alto, Date.now(), hechos); fondo.remove();
+      log('alto programado', alto.texto ? `me detengo ${alto.texto}` : 'sin alto: sigo hasta terminar la base');
+    };
+  }
+
   // ---------- Ventana previa: qué gestiones hace este recorrido ----------
   function preguntarGestiones() {
     return new Promise((listo) => {
       const fondo = document.createElement('div');
       Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: 2147483647, background: 'rgba(0,30,26,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Arial,sans-serif' });
       const v = document.createElement('div');
-      Object.assign(v.style, { width: 'min(460px, 92vw)', background: '#fff', color: '#00362F', borderRadius: '16px', padding: '22px 24px', boxShadow: '0 20px 60px #0006', borderTop: '6px solid #F26549' });
+      Object.assign(v.style, { width: 'min(460px, 92vw)', maxHeight: '92vh', overflowY: 'auto', background: '#fff', color: '#00362F', borderRadius: '16px', padding: '22px 24px', boxShadow: '0 20px 60px #0006', borderTop: '6px solid #F26549' });
       const lista = filas().map(datosFila);
       const van = lista.filter((x) => x.telefono && !(config.saltarContactados && /^Contactado$/i.test(x.estado)) && !(config.saltarTrabajados && reciente(trabajadoEl(x)))).length;
       v.innerHTML = `<h2 style="margin:0 0 4px;font:700 20px Arial">Recorrido de la base</h2>
@@ -380,6 +445,7 @@
       const ritmo = document.createElement('p');
       Object.assign(ritmo.style, { margin: '12px 0 0', fontSize: '12px', color: '#4b6b66' });
       ritmo.innerHTML = `Cuidado de tu WhatsApp: máximo <b>${config.limite}</b> hoy, ${config.min}–${config.max} s entre chats, pausa larga cada 10 y alto ante cualquier aviso. Lo cambias en ⚙.`;
+      const valorAlto = seccionAlto(v, config.alto);
       const err = document.createElement('p'); Object.assign(err.style, { color: '#c0392b', margin: '8px 0 0', fontSize: '13px' });
       const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' });
       const boton = (t, pri) => { const b = document.createElement('button'); b.textContent = t; Object.assign(b.style, { border: 0, borderRadius: '999px', padding: '10px 18px', font: '700 14px Arial', cursor: 'pointer', background: pri ? '#004F45' : '#E3EEEB', color: pri ? '#fff' : '#00362F' }); return b; };
@@ -392,7 +458,7 @@
         const r = Object.fromEntries(cajas.map((i) => [i.dataset.clave, i.checked]));
         if (!r.gWeb && !r.gCrm && !r.gCorreo) { err.textContent = 'Elige al menos un envío (WhatsApp Web, WhatsApp del CRM o correo).'; return; }
         fondo.remove();
-        listo({ ...r, medio: [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+') });
+        listo({ ...r, alto: valorAlto(), medio: [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+') });
       };
     });
   }
@@ -457,10 +523,14 @@
     const gestiones = [config.gWeb && 'WhatsApp Web', config.gCrm && 'WhatsApp CRM', config.gCorreo && 'correo', 'tipificar', config.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');
     log('recorrido', `${gestiones} · ${filas().length} leads en pantalla`);
     let n = 0;
+    alto = calcularAlto(config.alto);
+    if (alto.texto) log('alto programado', `me detengo ${alto.texto}. Lo cambias con «⏱ Alto» en la cápsula`);
+    altoActual = () => n;
     try {
       while (!detener) {
         while (pausado && !detener) await pausa(500);
         if (detener) break;
+        if ((alto.fin && Date.now() >= alto.fin) || (alto.leads && n >= alto.leads)) { parar(`alto programado (${alto.texto}): trabajé ${n} leads. Tu base queda para otro día`); break; }
         const f = filas().map(datosFila).find((x) => x.telefono && !hechos.has(x.telefono.replace(/\D/g, '')) && !(config.saltarContactados && /^Contactado$/i.test(x.estado)) && !(config.saltarTrabajados && reciente(trabajadoEl(x))));
         if (!f) {
           // Página trabajada: pasa sola a la siguiente página del CRM y sigue.

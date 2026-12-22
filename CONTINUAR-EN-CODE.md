@@ -289,3 +289,5 @@ Pendiente:
 
 - Vuelve el reloj aparte (como 3.0.86/3.0.88, en la pestaña del CRM), más chico por defecto (300 px) y con la píldora compacta. Se quita el reloj dentro de la cápsula (3.0.89). Recorrido: el lead pasa a AdmisionGo de inmediato; la espera al azar es solo antes de enviar el WhatsApp.
 
+- Recorrido: alto programado (sin alto / después de X horas / a una hora fija / tras N leads). Se elige en la ventana de inicio y se cambia durante la ejecución con «⏱ Alto» en la cápsula (incluye «Detener al terminar este lead»). Nunca corta un lead a medias.
+
