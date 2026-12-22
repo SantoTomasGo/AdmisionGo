@@ -109,12 +109,17 @@ async function guardarLeadCrm(lead, origen) {
   await chrome.storage.local.set({ admisiongoCrmHistorial: siguiente, admisiongoUltimoLead: entrada });
 }
 
+// Dirección de AdmisionGo: la publicada o la copia local (http://localhost) si es la última que se usó.
+const BASE_PAGES = 'https://santotomasgo.github.io/AdmisionGo/';
+let baseAdmisionGo = BASE_PAGES;
+chrome.storage.local.get('admisiongoBase').then(({ admisiongoBase: b }) => { if (b) baseAdmisionGo = b; }).catch(() => {});
+const baseValida = (u) => typeof u === 'string' && (u.startsWith(BASE_PAGES) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u));
 function urlAdmisionGo(lead) {
   const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', mes_interes: lead.mes_interes || '', anio_interes: lead.anio_interes || '', tipo: 'seguimiento', canal: lead.canal || 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
   // Recorrido de la base: plantilla elegida y preparación automática (sin enviar).
   if (lead.plantilla) query.set('plantilla', lead.plantilla);
   if (lead.auto) query.set('auto', '1');
-  return `https://santotomasgo.github.io/AdmisionGo/#/atender?${query}`;
+  return `${baseAdmisionGo}#/atender?${query}`;
 }
 
 async function execute(w) {
@@ -162,7 +167,12 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     registrar({ t: Date.now(), pagina: 'crm', stage: 'CRM mapeado', detail: 'historial guardado' });
     return false;
   }
-  if (m?.tipo === 'st-open-admisiongo' && typeof m.url === 'string' && m.url.startsWith('https://santotomasgo.github.io/AdmisionGo/')) {
+  if (m?.tipo === 'st-base' && baseValida(m.base) && !/\/ext\//.test(m.base)) {
+    baseAdmisionGo = m.base;
+    chrome.storage.local.set({ admisiongoBase: m.base }).catch(() => {});
+    return false;
+  }
+  if (m?.tipo === 'st-open-admisiongo' && typeof m.url === 'string' && baseValida(m.url)) {
     workflows.clear();
     abrirOReutilizarAdmisionGo(m.url).catch(() => {});
     return false;

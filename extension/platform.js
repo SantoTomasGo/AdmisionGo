@@ -84,6 +84,8 @@
   });
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRegistroExterno?.newValue?.length) setTimeout(entregarExternos, 1500); });
   setTimeout(entregarExternos, 3000);
+  // Avisa a la extensión qué AdmisionGo se está usando (publicado o copia local) para abrir siempre el mismo.
+  if (!/\/ext\//.test(location.pathname)) pedir({ tipo: 'st-base', base: location.origin + location.pathname });
   // Correo: la extensión guarda el .eml y lo abre en Outlook (evita el aviso de Edge al descargar).
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'abrir-eml') return;
