@@ -91,3 +91,11 @@ Hecho y comprobado en la vista previa (localhost con la rama `vista-previa`, 136
 Fotos pendientes: `docs/laminas-fotos-chatgpt.md` trae 37 prompts (una imagen por carrera con hombre | mujer). Guardar cada imagen como `<INST>__<slug>.png` y ejecutar `python scripts/recortar-laminas.py "<carpeta>"`. Para regenerar la lista: `node scripts/laminas-fotos.mjs`.
 
 Pendiente: prueba real en WhatsApp con 927690949 (sin enviar) y limpieza de carpetas (esperando OK de Eduardo).
+
+## 22-12-2026: web 2.13.56 / extensión 3.0.40 (publicadas y comprobadas en Pages)
+- Tipificación en CRM tras enviar por WhatsApp: whatsapp.js detecta un mensaje saliente nuevo (`.message-out` / `data-id^="true_"`) → fondo.js guarda `admisiongoUltimoEnvio` y avisa a la pestaña del CRM → la cápsula ofrece "Tipificar: Contactado". Intenta cambiar el estado; si no encuentra el selector, pide hacerlo a mano y completa el popup "Agendar próxima llamada": Tipo WhatsApp, mañana 09:00, Notas = mensaje enviado. El botón final lo confirma el ejecutivo (en el CRM o con "Confirmar en CRM" en la cápsula). Log copiable. NO probado aún en el CRM real: revisar el log de la cápsula en la primera prueba.
+- El botón flotante "Mapear CRM → AdmisionGo" pasó a la cápsula (movible y con memoria).
+- Plantillas: orden del proceso (campo `orden`), 6 remarketing nuevos sin datos inventados, reordenables arrastrando (memoria `st-admision-orden-plantillas`, ↺ vuelve al orden del proceso).
+- Foto: con fotos de área horizontales, la foto queda en la franja superior sin zoom exagerado.
+- PUBLICAR_ADMISIONGO.bat: si se ejecuta con la entrada redirigida a veces cancela; desde doble clic funciona. Alternativa usada: `git push origin HEAD:main` tras comprobar avance limpio.
+- Propuesta Canva de ficha (pendiente de aprobación): https://canva.link/m0g4b4gp2hw7f08
