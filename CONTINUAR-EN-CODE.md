@@ -271,3 +271,5 @@ Pendiente:
 
 - Recorrido: al terminar los leads de la página presiona «Siguiente» de la paginación del CRM y sigue (se detiene en la última página).
 
+- Outlook web: el destinatario se confirma como contacto (Usar esta dirección / sugerencia / Enter / Tab / salir del campo, comprobando cada vez); quedaba como texto y Enviar seguía desactivado. Malla: si soltarla no funciona, usa el selector de archivos oculto.
+

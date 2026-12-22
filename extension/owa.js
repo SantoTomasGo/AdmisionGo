@@ -54,11 +54,21 @@
       para.focus();
       document.execCommand('insertText', false, destino);
       await pausa(1200);
-      // Outlook ofrece «Usar esta dirección: …»: se elige esa opción; si no aparece, Enter.
-      const usar = await esperar(() => Array.from(document.querySelectorAll('[role="option"], [role="menuitem"], button, div')).find((e) => visible(e) && e.children.length < 4 && /^Usar esta direcci[oó]n/i.test((e.innerText || '').trim())), 2500);
-      if (usar) usar.click();
-      else for (const t of ['keydown', 'keyup']) para.dispatchEvent(new KeyboardEvent(t, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-      await pausa(900);
+      // El destinatario debe quedar como contacto (burbuja); si queda como texto suelto, Outlook deja Enviar
+      // desactivado y el recorrido se quedaba pegado. Se prueba, en orden: «Usar esta dirección» o la primera
+      // sugerencia, Enter, Tab y salir del campo, comprobando cada vez.
+      const resuelto = () => Array.from(para.querySelectorAll('*')).some((e) => e.getAttribute('contenteditable') === 'false' || e.getAttribute('role') === 'button' || /persona|recipient|wellItem/i.test(e.className || ''))
+        || Array.from((para.parentElement?.parentElement || document).querySelectorAll('[role="button"], [role="listitem"]')).some((e) => visible(e) && !para.contains(e) && (e.innerText || e.getAttribute('aria-label') || '').toLowerCase().includes(destino.toLowerCase()));
+      const tecla = (key, code, keyCode) => { for (const t of ['keydown', 'keypress', 'keyup']) para.dispatchEvent(new KeyboardEvent(t, { key, code, keyCode, which: keyCode, bubbles: true, cancelable: true })); };
+      const intentos = [
+        async () => { const op = await esperar(() => Array.from(document.querySelectorAll('[role="option"], [role="menuitem"], [role="listbox"] button, button, div')).find((e) => visible(e) && e.children.length < 6 && (/^Usar esta direcci[oó]n/i.test((e.innerText || '').trim()) || (e.getAttribute('role') === 'option' && (e.innerText || '').toLowerCase().includes(destino.toLowerCase())))), 3000); if (op) op.click(); },
+        async () => { para.focus(); tecla('Enter', 'Enter', 13); },
+        async () => { para.focus(); tecla('Tab', 'Tab', 9); },
+        async () => { const a = dentro(ASUNTO); if (a) { a.focus(); a.click(); } else para.blur(); },
+      ];
+      for (const intento of intentos) { if (resuelto()) break; await intento(); await esperar(resuelto, 2500); }
+      if (!resuelto()) notas.push('confirma el destinatario (que quede como contacto)');
+      await pausa(600);
       // Si quedó texto suelto con caracteres de más (p. ej. «correo;»), se limpia.
       const suelto = (para.innerText || '').trim();
       if (/[;,]\s*$/.test(suelto)) { para.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, destino); await pausa(600); }
@@ -85,7 +95,13 @@
       const f = aArchivo(a), d = new DataTransfer(); d.items.add(f);
       for (const tipo of ['dragenter', 'dragover', 'drop']) cuerpo.dispatchEvent(new DragEvent(tipo, { dataTransfer: d, bubbles: true, cancelable: true }));
       const base = a.nombre.replace(/\.[^.]+$/, '').slice(0, 20);
-      if (!await esperar(() => ((caja || document.body).innerText || '').includes(base), 30000)) notas.push(`adjunta tú «${a.nombre}»`);
+      let llego = await esperar(() => ((caja || document.body).innerText || '').includes(base), 20000);
+      if (!llego) {
+        // Segundo camino: el selector de archivos oculto de Outlook («Adjuntar archivo»).
+        const input = Array.from(document.querySelectorAll('input[type="file"]')).pop();
+        if (input) { const d2 = new DataTransfer(); d2.items.add(f); input.files = d2.files; input.dispatchEvent(new Event('change', { bubbles: true })); llego = await esperar(() => ((caja || document.body).innerText || '').includes(base), 20000); }
+      }
+      if (!llego) notas.push(`adjunta tú «${a.nombre}»`);
       // Outlook de la corporación sube los archivos a OneDrive y los deja como enlace: se pide adjuntarlo como copia.
       const alternativa = await esperar(() => Array.from(document.querySelectorAll('button')).find((b) => visible(b) && /Adjuntar como (alternativa|copia)/i.test((b.innerText || '').trim())), 12000);
       if (alternativa) { alternativa.click(); await pausa(2500); }
@@ -99,7 +115,7 @@
     }
     // 6) Enviar: solo en el recorrido y si autorizó este destinatario.
     const { admisiongoCorreoAuto: auto } = await chrome.storage.local.get('admisiongoCorreoAuto').catch(() => ({}));
-    const puede = auto && auto.hasta > Date.now() && String(auto.email || '').trim().toLowerCase() === String(m.para || '').trim().toLowerCase();
+    const puede = auto && auto.hasta > Date.now() && String(auto.email || '').trim().replace(/[;,\s]+$/g, '').toLowerCase() === destino.toLowerCase();
     if (!puede || notas.length) {
       chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'correo', preparado: true, email: m.para, nombre: m.nombre, telefono: m.telefono, texto: m.texto }).catch(() => {});
       avisar('correo listo', notas.length ? `revisa: ${notas.join(', ')}; luego presiona Enviar` : 'revisa y presiona Enviar');
