@@ -218,7 +218,7 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     const horizontal = foto && foto.naturalWidth > foto.naturalHeight;
     if (horizontal) {
       // Foto de área (horizontal): sin agrandarla de más; se funde con el verde hacia el texto.
-      const banda = Math.min(FH - 118, Math.round(W * foto.naturalHeight / foto.naturalWidth * 1.3));
+      const banda = Math.min(FH - 118, Math.round(W * foto.naturalHeight / foto.naturalWidth * 1.75));
       foto_(0, 118, banda);
       const g = c.createLinearGradient(0, 118 + banda - 240, 0, 118 + banda);
       g.addColorStop(0, 'rgba(0,54,47,0)'); g.addColorStop(1, 'rgba(0,54,47,1)');
