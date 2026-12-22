@@ -9,6 +9,9 @@
 
   const { leer, esPanel, fechaManana, mismoTelefono } = globalThis.AdmisionGoLead;
   // Cápsula única (capsula.js): la misma de la web y WhatsApp, con un solo registro del flujo.
+  // Archivos nuevos con la versión anterior aún activa (Edge no la recargó): se pide activarla y se
+  // detiene aquí para no fallar a medias. Al activarse, la página vuelve a cargar este script completo.
+  if (!globalThis.AdmisionGoCapsula) { try { chrome.runtime.sendMessage({ tipo: 'st-activar' }).catch(() => {}); } catch {} return; }
   const cap = globalThis.AdmisionGoCapsula.crear('crm');
   const setCapsule = (stage, detail = '') => cap.estado(stage, detail);
   const plegar = () => cap.abrir();

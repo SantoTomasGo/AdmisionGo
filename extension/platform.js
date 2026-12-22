@@ -13,6 +13,9 @@
   document.documentElement.dataset.admisionExt = extensionVersion;
   document.documentElement.dataset.admisionGoExtension = 'ready';
   // Cápsula única (capsula.js): misma posición, estado y registro en la web, el CRM y WhatsApp.
+  // Archivos nuevos con la versión anterior aún activa (Edge no la recargó): se pide activarla y se
+  // detiene aquí para no fallar a medias. Al activarse, la página vuelve a cargar este script completo.
+  if (!globalThis.AdmisionGoCapsula) { try { chrome.runtime.sendMessage({ tipo: 'st-activar' }).catch(() => {}); } catch {} return; }
   const cap = globalThis.AdmisionGoCapsula.crear('plataforma');
   const setStatus = (stage, detail = '') => cap.estado(stage, detail);
   const botones = cap.zona;

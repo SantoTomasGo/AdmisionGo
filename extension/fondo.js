@@ -293,4 +293,18 @@ async function actualizarConWindows() {
   registrar({ t: Date.now(), pagina: 'flujo', stage: 'error', detail: 'la actualización no llegó: haz doble clic en "Actualizar Admision ST" del escritorio' });
 }
 chrome.runtime.onStartup?.addListener(() => { revisarVersion(); });
+// Activación automática: Windows deja la versión nueva en la carpeta, pero Edge sigue usando la
+// anterior hasta recargar la extensión. Cada 2 minutos se revisa y, si nadie está atendiendo
+// (sin actividad en el log por 3 minutos), se activa. Recargar la extensión no recarga WhatsApp ni la plataforma.
+chrome.alarms?.create('st-version', { periodInMinutes: 2 });
+chrome.alarms?.onAlarm.addListener(async (a) => {
+  if (a.name !== 'st-version') return;
+  const nueva = await versionEnDisco();
+  if (!nueva) { revisarVersion(); return; }
+  const { admisiongoLog: l = [] } = await chrome.storage.local.get('admisiongoLog').catch(() => ({}));
+  const ultima = l.at(-1)?.t || 0;
+  if (Date.now() - ultima < 3 * 60000) return; // atendiendo: se reintenta en 2 minutos
+  await registrar({ t: Date.now(), pagina: 'flujo', stage: 'actualizada', detail: `versión ${nueva} activada sola` });
+  setTimeout(() => chrome.runtime.reload(), 300);
+});
 revisarVersion();
