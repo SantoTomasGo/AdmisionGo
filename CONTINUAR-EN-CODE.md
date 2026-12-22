@@ -161,3 +161,17 @@ Pendiente:
   2. Borra las cachés técnicas y recarga la web pidiendo la página nueva al servidor (?v=…).
 - Los datos no se tocan.
 - La espera máxima por la extensión es de 4 minutos. Si no llega, la web se recarga igual y la cápsula indica usar "Actualizar Admision ST" del escritorio.
+
+## 3.0.56 / web 2.13.67 (22-12-2026)
+- Correo con extensión:
+  - la extensión guarda el .eml en Descargas\Admision (chrome.downloads) y lo abre en Outlook (downloads.open);
+  - si Edge no deja abrirlo solo, queda guardado para abrirlo desde la barra de descargas;
+  - sin extensión, se descarga como antes.
+  - Pendiente probar que no aparezca el aviso "¿es seguro?".
+- Planilla de Postulantes:
+  - marca "Duplicado" por teléfono (9 dígitos), RUT o correo, con un filtro "Duplicados";
+  - aviso de los contactos para hoy y atrasados;
+  - aviso opcional de Windows a la hora agendada, revisado cada 5 minutos con la web abierta.
+- Fotos:
+  - Canva sin créditos; Figma probado, pero las imágenes se ven dibujadas: no usar.
+  - Se sugirieron los conectores Unsplash (fotos reales) y Adobe (Firefly).

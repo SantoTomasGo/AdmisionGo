@@ -155,8 +155,25 @@ export const nombreEml = (asunto) => `${String(asunto || 'Correo Admision').norm
 // Abre el correo: con la extensión, se guarda y se abre directo en Outlook; sin ella, se descarga el .eml
 // (al hacer clic en la descarga se abre en Outlook).
 export async function abrirEnOutlook(eml, nombre) {
-  // Descarga directa e inmediata. (Antes esperaba hasta 20 s una respuesta de la extensión
-  // que nunca llegaba, y por eso el correo tardaba tanto.)
+  // Con la extensión: ella guarda el correo y lo abre en Outlook (sin el aviso de Edge "¿es seguro?").
+  // Si la extensión no acusa recibo en 1,5 s, se descarga como antes (sin demoras).
+  if (document.documentElement.dataset.admisionExt) {
+    const id = `eml-${Date.now()}`;
+    const r = await new Promise((listo) => {
+      let fin = setTimeout(() => { window.removeEventListener('message', m); listo(null); }, 1500);
+      function m(e) {
+        if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.id !== id) return;
+        if (e.data.tipo === 'eml-recibido') { clearTimeout(fin); fin = setTimeout(() => { window.removeEventListener('message', m); listo({ guardado: true }); }, 20000); return; }
+        if (e.data.tipo !== 'eml-listo') return;
+        clearTimeout(fin); window.removeEventListener('message', m); listo(e.data);
+      }
+      window.addEventListener('message', m);
+      window.postMessage({ fuente: 'admision-st', tipo: 'abrir-eml', id, nombre, eml }, '*');
+    });
+    if (r?.abierto) return { ok: true, abierto: true, motivo: 'Correo abierto en Outlook, listo para revisar y enviar.' };
+    if (r?.guardado) return { ok: true, abierto: false, motivo: 'Correo guardado en Descargas\\Admision: ábrelo desde la barra de descargas y se abre en Outlook.' };
+  }
+  // Sin extensión: descarga directa e inmediata.
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([eml], { type: 'message/rfc822' }));
   a.download = nombre;

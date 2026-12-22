@@ -15,6 +15,7 @@ const AGENDA = [
   ['hoy', 'Para hoy'],
   ['semana', 'Próximos 7 días'],
   ['sin_fecha', 'Sin fecha'],
+  ['duplicado', 'Duplicados'],
 ];
 const ORDEN = [
   ['agenda', 'Próximo contacto'],
@@ -39,10 +40,27 @@ export default function Postulantes() {
   const cargar = () => Promise.all([postulantes.lista(), interacciones.ultimas()]).then(([l, u]) => { setLista(l); setUltimas(u); });
   useEffect(() => { cargar(); }, []);
 
-  const filas = useMemo(() => (lista ?? []).map((p) => ({ ...p, ultima: ultimas[p.id] ?? null, urg: urgencia(p) })), [lista, ultimas]);
+  // Duplicados: mismo teléfono (últimos 9 dígitos), RUT o correo en más de una fila.
+  const duplicados = useMemo(() => {
+    const grupos = new Map();
+    const clave = (p) => [
+      String(p.telefono ?? '').replace(/\D/g, '').slice(-9).length === 9 && `t:${String(p.telefono).replace(/\D/g, '').slice(-9)}`,
+      p.rut && `r:${String(p.rut).replace(/[^\dkK]/g, '').toUpperCase()}`,
+      p.email && `e:${p.email.trim().toLowerCase()}`,
+    ].filter(Boolean);
+    for (const p of lista ?? []) for (const k of clave(p)) grupos.set(k, [...(grupos.get(k) ?? []), p]);
+    const d = {};
+    for (const [k, ps] of grupos) if (ps.length > 1) for (const p of ps) {
+      const otros = ps.filter((x) => x.id !== p.id).map((x) => x.nombre);
+      const por = { t: 'teléfono', r: 'RUT', e: 'correo' }[k[0]];
+      d[p.id] = [...(d[p.id] ?? []), `${por}: ${otros.join(', ')}`];
+    }
+    return d;
+  }, [lista]);
+  const filas = useMemo(() => (lista ?? []).map((p) => ({ ...p, ultima: ultimas[p.id] ?? null, urg: urgencia(p), dup: duplicados[p.id] ?? null })), [lista, ultimas, duplicados]);
   const cuenta = useMemo(() => {
     const c = { todos: filas.length };
-    for (const p of filas) { c[p.urg] = (c[p.urg] ?? 0) + 1; c[`e:${p.estado ?? 'nuevo'}`] = (c[`e:${p.estado ?? 'nuevo'}`] ?? 0) + 1; }
+    for (const p of filas) { c[p.urg] = (c[p.urg] ?? 0) + 1; if (p.dup) c.duplicado = (c.duplicado ?? 0) + 1; c[`e:${p.estado ?? 'nuevo'}`] = (c[`e:${p.estado ?? 'nuevo'}`] ?? 0) + 1; }
     c.semana = (c.semana ?? 0) + (c.hoy ?? 0);
     return c;
   }, [filas]);
@@ -50,7 +68,7 @@ export default function Postulantes() {
   const filtrados = useMemo(() => {
     const n = normalizarTexto(q).trim();
     const d = n.replace(/\D/g, '');
-    const ok = filas.filter((p) => (agenda === 'todos' || p.urg === agenda || (agenda === 'semana' && p.urg === 'hoy'))
+    const ok = filas.filter((p) => (agenda === 'todos' || p.urg === agenda || (agenda === 'semana' && p.urg === 'hoy') || (agenda === 'duplicado' && p.dup))
       && (!etapa || (p.estado ?? 'nuevo') === etapa)
       && (!inst || p.carreras?.institucion === inst)
       && (!n || normalizarTexto(`${p.nombre} ${p.email ?? ''} ${p.carreras?.nombre ?? ''} ${p.observaciones ?? ''} ${p.ultima?.asunto ?? ''}`).includes(n) || (d.length > 3 && `${p.rut ?? ''}${p.telefono ?? ''}`.replace(/\D/g, '').includes(d))));
@@ -96,6 +114,7 @@ export default function Postulantes() {
       {lista.length === 0 ? (
         <div className="invita"><p>Aún no tienes postulantes. Se registran solos cuando les envías información.</p><button className="btn pri" onClick={() => nav('/atender')}>Atender al primero</button></div>
       ) : (<>
+        <Alertas cuenta={cuenta} fijar={fijar} filas={filas} />
         <div className="resumen-seg">
           {AGENDA.slice(1, 4).map(([id, t]) => (
             <button key={id} className={`kpi k-${id} ${agenda === id ? 'on' : ''}`} onClick={() => fijar('agenda', agenda === id ? '' : id)}><b>{cuenta[id] ?? 0}</b><span>{t}</span></button>
@@ -133,7 +152,7 @@ export default function Postulantes() {
                 return (
                   <tr key={p.id} className={`u-${p.urg}`} style={{ '--c': e.color }}>
                     <td data-l="Postulante" className="col-nombre" onClick={() => nav(`/postulantes/${p.id}`)}>
-                      <b>{p.nombre}</b>
+                      <b>{p.nombre}</b>{p.dup && <span className="marca-dup" title={`También aparece como ${p.dup.join(' · ')}`}>Duplicado</span>}
                       <span className="suave peq">{[p.telefono, p.rut && formatearRut(p.rut)].filter(Boolean).join(' · ') || p.email}</span>
                     </td>
                     <td data-l="Carrera">{p.carreras ? <><span className={`inst i-${p.carreras.institucion}`}>{p.carreras.institucion}</span> {p.carreras.nombre}</> : <span className="suave">Sin carrera</span>}</td>
@@ -176,4 +195,33 @@ function CanalGestion({ canal }) {
   const c = CANALES[canal];
   if (!c) return null;
   return <span className={`pt-canal pt-canal-${c[2]}`} title={c[1]} aria-label={c[1]}><Icono n={c[0]} t={14} /></span>;
+}
+
+// Alertas de agenda: aviso visible al entrar y, si el ejecutivo lo activa, aviso de Windows
+// cuando llega la hora de un contacto agendado (se revisa cada 5 minutos mientras la web está abierta).
+function Alertas({ cuenta, fijar, filas }) {
+  const [permiso, setPermiso] = useState(() => (typeof Notification === 'undefined' ? 'no' : Notification.permission));
+  useEffect(() => {
+    if (permiso !== 'granted') return undefined;
+    const revisar = () => {
+      const avisados = JSON.parse(localStorage.getItem('admisiongo_alertas') || '[]');
+      const ahora = Date.now();
+      const toca = filas.filter((p) => p.proximo_seguimiento && !['matriculado', 'descartado'].includes(p.estado) && new Date(p.proximo_seguimiento).getTime() <= ahora && !avisados.includes(`${p.id}|${p.proximo_seguimiento}`));
+      if (!toca.length) return;
+      new Notification('AdmisionGo: contactos agendados', { body: toca.length === 1 ? `Toca contactar a ${toca[0].nombre}.` : `Toca contactar a ${toca.length} postulantes: ${toca.slice(0, 3).map((p) => p.nombre.split(' ')[0]).join(', ')}${toca.length > 3 ? '…' : ''}.`, tag: 'admisiongo-agenda' });
+      localStorage.setItem('admisiongo_alertas', JSON.stringify([...avisados, ...toca.map((p) => `${p.id}|${p.proximo_seguimiento}`)].slice(-2000)));
+    };
+    revisar();
+    const t = setInterval(revisar, 5 * 60000);
+    return () => clearInterval(t);
+  }, [permiso, filas]);
+  const atrasados = cuenta.vencido ?? 0, hoy = cuenta.hoy ?? 0, dup = cuenta.duplicado ?? 0;
+  if (!atrasados && !hoy && !dup && permiso !== 'default') return null;
+  return (
+    <div className="alerta-seg">
+      {(atrasados > 0 || hoy > 0) && <span>🔔 Tienes {hoy > 0 && <button className="lnk" onClick={() => fijar('agenda', 'hoy')}>{hoy} para hoy</button>}{hoy > 0 && atrasados > 0 && ' y '}{atrasados > 0 && <button className="lnk" onClick={() => fijar('agenda', 'vencido')}>{atrasados} atrasado{atrasados > 1 ? 's' : ''}</button>}.</span>}
+      {dup > 0 && <span>⚠ <button className="lnk" onClick={() => fijar('agenda', 'duplicado')}>{dup} postulantes repetidos</button> por teléfono, RUT o correo.</span>}
+      {permiso === 'default' && <button className="btn peq" onClick={() => Notification.requestPermission().then(setPermiso)}>Avisarme en Windows a la hora agendada</button>}
+    </div>
+  );
 }

@@ -236,6 +236,10 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     revisarVersion().then(respond, () => respond({}));
     return true;
   }
+  if (m?.tipo === 'st-eml' && m.eml) {
+    abrirEml(m.nombre, m.eml).then(respond, () => respond({}));
+    return true;
+  }
   if (m?.tipo === 'st-actualizar') {
     if (!m.forzar) { actualizarConWindows(); respond?.({ ok: true }); return false; }
     // Forzado desde el botón de la web: responde cuando la versión nueva está lista, justo antes de activarla.
@@ -266,6 +270,26 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   return false;
  });
 
+
+// ---------- Correo .eml ----------
+// Se guarda en Descargas\Admision y se abre con Outlook. Si Edge no deja abrirlo solo, queda guardado.
+async function abrirEml(nombre, eml) {
+  const bytes = new TextEncoder().encode(eml);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  const limpio = String(nombre || 'Correo Admision.eml').replace(/[\\/:*?"<>|]+/g, ' ').trim();
+  const id = await chrome.downloads.download({ url: `data:message/rfc822;base64,${btoa(bin)}`, filename: `Admision/${limpio}`, conflictAction: 'uniquify', saveAs: false });
+  const fin = Date.now() + 15000;
+  let item = null;
+  while (Date.now() < fin) {
+    [item] = await chrome.downloads.search({ id });
+    if (!item || item.state !== 'in_progress') break;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  if (item?.state !== 'complete') return { guardado: false };
+  try { await chrome.downloads.open(id); return { guardado: true, abierto: true }; }
+  catch { return { guardado: true, abierto: false }; }
+}
 
 // ---------- Versión y actualización ----------
 const PAGES_EXT = 'https://santotomasgo.github.io/AdmisionGo/ext/';

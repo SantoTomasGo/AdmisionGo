@@ -84,6 +84,13 @@
   });
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRegistroExterno?.newValue?.length) setTimeout(entregarExternos, 1500); });
   setTimeout(entregarExternos, 3000);
+  // Correo: la extensión guarda el .eml y lo abre en Outlook (evita el aviso de Edge al descargar).
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'abrir-eml') return;
+    const { id, nombre, eml } = event.data;
+    window.postMessage({ fuente: 'admision-st-ext', tipo: 'eml-recibido', id }, '*');
+    pedir({ tipo: 'st-eml', nombre, eml }, (r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'eml-listo', id, ...(r || {}) }, '*'));
+  });
   // Botón "Actualizar aplicación" de la web: fuerza la extensión a la última versión publicada.
   window.addEventListener('message', (event) => {
     if (event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'actualizar-todo') return;

@@ -497,3 +497,8 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .pt-canal-mail { background: #0078d4; }
 .pt-canal-tel { background: var(--verde-medio, #008272); }
 .pt-canal-wspcrm { background: #075e54; box-shadow: 0 0 0 2px #25d366 inset; }
+
+/* Planilla: duplicados y alertas de agenda */
+.marca-dup { display: inline-block; margin-left: .4rem; padding: 0 .4rem; border-radius: 999px; background: #fdecea; color: #b3261e; font-size: .7rem; font-weight: 700; vertical-align: middle; cursor: help; }
+.alerta-seg { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; padding: .6rem .9rem; border-radius: 10px; background: #fff7f4; border: 1px solid #F26549; color: #00362F; }
+.alerta-seg .lnk { font: inherit; background: none; border: 0; padding: 0; color: #c2410c; font-weight: 700; text-decoration: underline; cursor: pointer; }
