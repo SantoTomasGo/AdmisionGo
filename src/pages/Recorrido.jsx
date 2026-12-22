@@ -4,9 +4,9 @@ import Icono from '../components/Icono.jsx';
 
 // Recorrido de la base, configurado y controlado desde AdmisionGo. El recorrido corre en la pestaña
 // del CRM (bandeja de leads) mediante la extensión. Antes de partir muestra qué leads recorrerá,
-// cuáles salta y por qué, por qué medio y a qué ritmo. Nunca envía: el ejecutivo presiona Enviar.
-const MEDIOS = [['web', 'WhatsApp Web'], ['crm', 'WhatsApp del CRM'], ['correo', 'Correo (Outlook)'], ['web+correo', 'WhatsApp Web + correo'], ['crm+correo', 'WhatsApp del CRM + correo']];
-const DEFECTO = { medio: 'web', limite: 40, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
+// cuáles salta y por qué, por qué medio y a qué ritmo. El recorrido envía solo (decisión de Eduardo, 22-12-2026).
+const MEDIOS = [['web', 'WhatsApp Web'], ['crm', 'WhatsApp del CRM'], ['correo', 'Correo (Outlook)'], ['web+crm', 'WhatsApp Web + WhatsApp CRM'], ['web+correo', 'WhatsApp Web + correo'], ['crm+correo', 'WhatsApp del CRM + correo'], ['web+crm+correo', 'WhatsApp Web + CRM + correo']];
+const DEFECTO = { medio: 'web', limite: 30, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
 
 function pedir(accion, config) {
   return new Promise((listo) => {
@@ -63,7 +63,7 @@ export default function Recorrido() {
   return (
     <div className="col">
       <div className="titulo-fila"><h1>Recorrido de la base</h1></div>
-      <p className="suave">Recorre los leads que tengas en pantalla en la bandeja del CRM, uno por uno. Prepara el mensaje y lo tipifica. <b>Nunca envía solo:</b> tú presionas Enviar.</p>
+      <p className="suave">Recorre los leads que tengas en pantalla en la bandeja del CRM, uno por uno. Envía el WhatsApp (y, si lo eliges, la plantilla del WhatsApp del CRM), tipifica como Contactado, cierra la ficha y sigue con el siguiente. Puedes pausar o detener cuando quieras.</p>
 
       <div className="rec-grid">
         <div className="card rec-config">
@@ -80,7 +80,7 @@ export default function Recorrido() {
           <label className="rec-check"><input type="checkbox" checked={config.saltarContactados} onChange={(e) => cambiar('saltarContactados', e.target.checked)} /> Saltar los que ya están «Contactado» en el CRM</label>
           <label className="rec-check"><input type="checkbox" checked={config.saltarTrabajados} onChange={(e) => cambiar('saltarTrabajados', e.target.checked)} /> Saltar los que ya trabajé en los últimos
             <input type="number" min="1" max="60" value={config.diasTrabajado} onChange={(e) => cambiar('diasTrabajado', Math.max(1, +e.target.value || 7))} style={{ width: 56 }} /> días</label>
-          <p className="suave peq">Para cuidar tu WhatsApp: ritmo humano, una pausa de 6 a 10 minutos cada 10 mensajes, el límite diario (sugerido 40) y un alto inmediato si WhatsApp muestra cualquier aviso. Nunca envía solo: tú presionas Enviar (➤ marcado en coral); si no lo envías en 4 minutos, sigue con el siguiente. La plantilla es la que tengas elegida en «Enviar información».</p>
+          <p className="suave peq">Para cuidar tu WhatsApp: ritmo humano, una pausa de 6 a 10 minutos cada 10 mensajes, el límite diario (sugerido 30) y un alto inmediato si WhatsApp muestra cualquier aviso. El correo lo envías tú en Outlook. La plantilla es la que tengas elegida en «Enviar información».</p>
           <button className="btn pri" onClick={revisar} disabled={cargando}><Icono n="buscar" t={16} /> {cargando ? 'Revisando la bandeja…' : 'Ver qué va a recorrer'}</button>
           {error && <p className="rec-error">{error}</p>}
         </div>

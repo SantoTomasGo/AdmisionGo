@@ -241,6 +241,11 @@
 
     const confirmar = Array.from(dialogo.querySelectorAll('button')).find((b) => /Agendar y cambiar estado/i.test(textoDe(b)));
     if (confirmar) { confirmar.style.outline = '3px solid #F26549'; confirmar.style.outlineOffset = '2px'; }
+    // Recorrido automático: confirma solo (si el Tipo quedó bien elegido).
+    if (globalThis.AdmisionGoCrm?.autoConfirmar && confirmar && !faltaMedio) {
+      await pausa(1200);
+      if (confirmar.isConnected) { clic(confirmar); setCapsule('confirmando', 'Agendar y cambiar estado'); }
+    }
     setCapsule('listo para confirmar', faltaMedio ? `elige ${medio} en Tipo (marcado en coral) y presiona "Agendar y cambiar estado"` : 'revisa y presiona "Agendar y cambiar estado"');
     const b = botonCapsula('Confirmar en CRM', () => { b.remove(); if (confirmar?.isConnected) { clic(confirmar); setCapsule('confirmando', 'esperando al CRM'); } else setCapsule('error', 'el popup ya se cerró'); }, true);
     // Monitorea el cierre del popup y el nuevo estado del lead.

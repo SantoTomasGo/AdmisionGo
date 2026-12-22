@@ -323,6 +323,7 @@
     // Se ofrece tipificar ya (por si la detección del envío falla); al detectar el envío se confirma.
     chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'whatsapp', preparado: true, id: p.id, telefono: p.telefono, texto: solicitudTexto.get(p.id) || '' }).catch(() => {});
     destacarEnviar();
+    enviarSiRecorrido(p);
     vigilarEnvio(p, salientes());
     return { ok: true, motivo: 'Flujo preparado y confirmado; revisa y envía manualmente.' };
   }
@@ -346,6 +347,23 @@
     }, 1000);
   }
   const solicitudTexto = new Map();
+  // Recorrido automático (decisión de Eduardo, 22-12-2026): presiona Enviar solo si el recorrido lo
+  // autorizó para este número en los últimos 4 minutos, y nunca si WhatsApp muestra un aviso.
+  const nueve = (x) => String(x || '').replace(/\D/g, '').slice(-9);
+  async function enviarSiRecorrido(p) {
+    const { admisiongoEnvioAuto: a } = await chrome.storage.local.get('admisiongoEnvioAuto').catch(() => ({}));
+    if (!a || a.hasta < Date.now() || !nueve(p.telefono) || nueve(a.telefono) !== nueve(p.telefono)) return;
+    await chrome.storage.local.remove('admisiongoEnvioAuto').catch(() => {});
+    await new Promise((r) => setTimeout(r, 2500 + Math.random() * 3500)); // pausa humana antes de enviar
+    if (ordenActual !== p.id) return;
+    const avisos = Array.from(document.querySelectorAll('[role="dialog"], [data-animate-modal-popup="true"]')).map((e) => e.innerText || '').join(' ');
+    if (AVISO.test(avisos)) { report(p.id, 'aviso', 'WhatsApp muestra un aviso: no envío', true); return; }
+    const b = Array.from(document.querySelectorAll('[aria-label="Enviar"], [data-icon="send"], [data-icon="wds-ic-send-filled"]'))
+      .map((e) => e.closest('[role="button"], button') || e).find((e) => e.getClientRects().length);
+    if (!b) { report(p.id, 'aviso', 'no encontré el botón Enviar; presiónalo tú', true); return; }
+    b.click();
+    report(p.id, 'enviado', 'enviado por el recorrido');
+  }
   // Marca en coral el botón Enviar (➤) para que el ejecutivo lo encuentre al tiro. No lo presiona.
   function destacarEnviar() {
     const b = Array.from(document.querySelectorAll('[aria-label="Enviar"], [data-icon="send"], [data-icon="wds-ic-send-filled"]'))

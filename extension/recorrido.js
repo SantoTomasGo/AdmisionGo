@@ -1,16 +1,17 @@
 (() => {
   'use strict';
-  // Recorrido de la base (CRM): lead por lead, abre el contacto, PREPARA el envío por el medio elegido
-  // y tipifica. Nunca envía: en WhatsApp Web el ejecutivo presiona Enter, en el CRM presiona
-  // "Iniciar WhatsApp con Plantilla" y en Outlook presiona Enviar.
+  // Recorrido de la base (CRM): lead por lead, abre el contacto, ENVÍA por el medio elegido (WhatsApp Web
+  // y/o plantilla del WhatsApp del CRM), tipifica como Contactado, confirma el agendamiento, cierra la
+  // ficha y sigue con el siguiente. Decisión de Eduardo (22-12-2026): solo el recorrido envía solo;
+  // en "Enviar información" (uno a uno) el ejecutivo sigue presionando Enviar. El correo lo envía él en Outlook.
   // Para cuidar el WhatsApp del ejecutivo: ritmo humano entre chats, pausa larga cada 10 mensajes,
   // límite diario y alto inmediato si WhatsApp muestra cualquier aviso de restricción.
   const C = globalThis.AdmisionGoCrm;
   if (!C) return;
   const { cap, setCapsule, botonCapsula, marcar, pausa, clic, esperar, panel, leadDelPanel, textoDe, visible, dialogoAgendar, intentarTipificar, mismoTelefono, abrirAdmisionGo } = C;
 
-  const MEDIOS = [['web', 'WhatsApp Web'], ['crm', 'WhatsApp del CRM'], ['correo', 'Correo (Outlook)'], ['web+correo', 'WhatsApp Web + correo'], ['crm+correo', 'WhatsApp CRM + correo']];
-  const DEFECTO = { medio: 'web', limite: 40, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
+  const MEDIOS = [['web', 'WhatsApp Web'], ['crm', 'WhatsApp del CRM'], ['correo', 'Correo (Outlook)'], ['web+crm', 'WhatsApp Web + WhatsApp CRM'], ['web+correo', 'WhatsApp Web + correo'], ['crm+correo', 'WhatsApp CRM + correo'], ['web+crm+correo', 'WhatsApp Web + CRM + correo']];
+  const DEFECTO = { medio: 'web', limite: 30, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
   const hoy = () => new Date().toLocaleDateString('sv-SE');
   const azar = (a, b) => Math.round(a + Math.random() * (b - a));
   const leer = async (k, d) => (await chrome.storage.local.get(k).catch(() => ({})))[k] ?? d;
@@ -37,7 +38,7 @@
   const espera = document.createElement('span'); espera.append(inMin, ' a ', inMax, ' s');
   const nota = document.createElement('p');
   Object.assign(nota.style, { margin: '6px 0 0', opacity: '.85', fontSize: '11px', lineHeight: '1.35' });
-  nota.textContent = 'Plantilla: la que tengas elegida en AdmisionGo (puedes cambiarla durante el recorrido). Nada se envía solo.';
+  nota.textContent = 'Plantilla: la que tengas elegida en AdmisionGo. El recorrido envía solo, con ritmo humano, límite diario y alto ante cualquier aviso de WhatsApp. Puedes pausar o detener cuando quieras.';
   caja.append(fila('Medio', selMedio), fila('Límite WhatsApp Web hoy', inLimite), fila('Espera entre chats', espera), fila('Saltar ya Contactados', chkSaltar), fila('Saltar trabajados (7 días)', chkTrab), nota);
   cap.zona.appendChild(caja);
 
@@ -182,10 +183,12 @@
     const t = await turnoWhatsApp();
     if (!t.ok) { if (t.motivo) parar(t.motivo); return false; }
     const desde = Date.now();
+    // Autoriza a whatsapp.js a presionar Enviar solo para este número y por 4 minutos.
+    await guardar('admisiongoEnvioAuto', { telefono: lead.telefono, hasta: Date.now() + 4 * 60000 });
     abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true });
-    log('WhatsApp Web', `${lead.nombre}: preparando… cuando esté listo, presiona Enviar (➤, marcado en coral) o Enter. El recorrido sigue solo apenas lo envías.`);
-    // Espera máximo 4 minutos; si no lo envías (o no se detecta), sigue sin contarlo ni tipificarlo.
+    log('WhatsApp Web', `${lead.nombre}: preparando y enviando…`);
     const r = await esperarO(envioNuevo(desde, 'whatsapp', true), 4 * 60000);
+    await chrome.storage.local.remove('admisiongoEnvioAuto').catch(() => {});
     if (r === 'detener') return false;
     if (r && typeof r === 'object') { await contarWhatsApp(t.cont); return true; }
     log('sin envío', `${lead.nombre}: no se envió en 4 minutos; queda pendiente y sigo con el siguiente`);
@@ -208,13 +211,11 @@
     // El CRM permite 3 plantillas por número y exige 24 h entre una y otra: si no se puede, se salta.
     const bloqueo = p && (p.innerText || '').match(/L[ií]mite de plantillas alcanzado|Ya no se pueden enviar m[aá]s plantillas|Disponible (?:para reenviar )?en\s*[\dhm ]+/i);
     if (!boton || boton.disabled || bloqueo) { log('WhatsApp CRM', `${lead.nombre}: ${bloqueo ? bloqueo[0] : 'no hay botón de plantilla'}; sigo con el siguiente`); await pausa(1500); return false; }
-    boton.style.outline = '3px solid #F26549'; boton.style.outlineOffset = '2px';
-    await marcar(boton, 'WhatsApp CRM', `${lead.nombre}: presiona el botón verde (envía la plantilla al instante)`);
-    let presionado = false;
-    boton.addEventListener('click', () => { presionado = true; }, { once: true });
-    const r = await esperarO(() => presionado);
-    boton.style.outline = ''; boton.style.outlineOffset = '';
-    if (r !== true) return false;
+    await marcar(boton, 'WhatsApp CRM', `${lead.nombre}: enviando la plantilla del CRM`);
+    await pausa(azar(1500, 3500));
+    if (detener) return false;
+    clic(boton);
+    log('WhatsApp CRM', `${lead.nombre}: plantilla enviada`);
     await guardar('admisiongoUltimoEnvio', { id: null, medio: 'whatsapp', preparado: false, telefono: lead.telefono, email: lead.email || '', nombre: lead.nombre, texto: 'WhatsApp del CRM: plantilla enviada', fecha: Date.now() });
     await pausa(2500);
     return true;
@@ -232,11 +233,15 @@
     // Regla: el lead no se deja sin tipificar. Si la vía automática falla, se espera a que lo tipifiques
     // tú en el CRM (el estado del panel pasa a Contactado) o presiones Siguiente.
     const tipificado = () => /\bContactado\b/.test(textoDe(panel()) || '') && !dialogoAgendar();
-    for (let intento = 1; intento <= 2 && !tipificado(); intento += 1) {
-      await intentarTipificar();
-      if (dialogoAgendar()) { log('tipificar', 'revisa y presiona "Agendar y cambiar estado"'); await esperarO(() => !dialogoAgendar()); }
-      await pausa(1500);
-    }
+    // En el recorrido, "Agendar y cambiar estado" se confirma solo (crm.js lee autoConfirmar).
+    C.autoConfirmar = true;
+    try {
+      for (let intento = 1; intento <= 2 && !tipificado(); intento += 1) {
+        await intentarTipificar();
+        if (dialogoAgendar()) { log('tipificar', 'confirmando "Agendar y cambiar estado"…'); await esperarO(() => !dialogoAgendar(), 60000); }
+        await pausa(1500);
+      }
+    } finally { C.autoConfirmar = false; }
     if (!tipificado()) {
       log('falta tipificar', `${lead.nombre}: tipifícalo tú como Contactado en el CRM. El recorrido sigue cuando quede tipificado (o presiona Siguiente)`);
       await esperarO(tipificado);
@@ -265,11 +270,15 @@
         let contactado = false;
         if (medio.startsWith('web')) contactado = await porWhatsAppWeb(lead) || contactado;
         if (detener) break;
-        if (medio.startsWith('crm')) contactado = await porWhatsAppCrm(lead) || contactado;
+        if (medio.includes('crm')) contactado = await porWhatsAppCrm(lead) || contactado;
         if (detener) break;
         if (medio.includes('correo')) contactado = await porCorreo(lead) || contactado;
         if (detener) break;
         if (contactado) await tipificarLead(lead);
+        if (detener) break;
+        // Cierra la ficha lateral de este cliente antes de pasar al siguiente.
+        await cerrarPanel();
+        await pausa(azar(1200, 2500));
       }
     } catch (e) {
       log('error', `recorrido: ${e.message}`);

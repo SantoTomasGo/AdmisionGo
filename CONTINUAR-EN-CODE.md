@@ -204,3 +204,11 @@ Pendiente:
 - Extensión 3.0.59/3.0.60: popup "Ir a la plataforma" y enlaces del CRM prefieren la pestaña localhost si está abierta. Para quien no usa local, nada cambia.
 - Fotos propias (ChatGPT, láminas 01–13 en `Documentos\Santo Tomás\Laminas`, mapa en docs/laminas-mapa.json, recorte con scripts/recortar-laminas.py): 24 carreras Online hombre/mujer + fotos generales.
 - Ficha sin carrera: `fichaGeneral(modo)` en src/lib/ficha.js (foto general/estudiar-online o general/remarketing, sin valores ni duración). Pendiente probar envío real a 927690949 sin presionar Enviar.
+
+## 22-12-2026 (tarde) — recorrido automático completo
+
+- Decisión de Eduardo: el recorrido envía solo (WhatsApp Web y, opcional, plantilla del WhatsApp del CRM). Uno a uno sigue manual.
+- Ciclo por lead: abrir ficha → enviar WSP Web (whatsapp.js presiona Enviar solo si `admisiongoEnvioAuto` autoriza ese número por 4 min y no hay aviso) → plantilla CRM si el medio incluye «crm» → tipificar Contactado y confirmar «Agendar y cambiar estado» (`AdmisionGoCrm.autoConfirmar`) → cerrar ficha → siguiente.
+- Cuidado: 30/día sugerido, 60–120 s entre chats, pausa 6–10 min cada 10, alto ante avisos, salta contactados/trabajados.
+- Fichas: estilos E/F/G/H en src/lib/fichaEstilos.js (F por defecto). Respaldo con configuración en Mi cuenta. Check «También WhatsApp CRM» en Enviar información.
+- Pendiente: probar el recorrido real con pocos leads; evaluar Outlook web para envío de correos (Eduardo usa Outlook de escritorio).

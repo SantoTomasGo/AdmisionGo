@@ -13,6 +13,7 @@ Retoma SantoTomasGo/AdmisionGo leyendo este documento completo antes de modifica
 - No afirmes que la web está actualizada sin comprobar la versión visible.
 - No uses git reset --hard ni borres cambios sin autorización.
 - WhatsApp debe quedar preparado para revisión; nunca enviar automáticamente.
+- Excepción (decisión explícita de Eduardo, 22-12-2026): el recorrido automático de la bandeja del CRM sí presiona Enviar en WhatsApp Web y en la plantilla del WhatsApp del CRM, con ritmo humano, límite diario (sugerido 30), pausas largas y alto inmediato ante avisos. En «Enviar información» (uno a uno) el ejecutivo sigue presionando Enviar.
 
 ## 1. Identidad y estado actual
 
