@@ -166,3 +166,31 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-grupo h3 .at-orden-reset { min-height: 0; padding: 0 6px; font-size: 13px; color: var(--marca-primario); background: none; }
 .at-grupo button[draggable="true"] { cursor: grab; }
 .at-grupo button[draggable="true"]:active { cursor: grabbing; }
+
+/* Cotización: protagonista de la columna derecha */
+.at-cotiza { order: -1; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; color: #fff;
+  background: radial-gradient(circle at 115% -20%, #009C88 0 30%, transparent 31%), linear-gradient(160deg, var(--marca-primario, #004F45), #00362F);
+  box-shadow: 0 10px 26px rgba(0, 54, 47, .28); border-bottom: 5px solid #F26549; }
+.at-cotiza header { display: flex; align-items: center; justify-content: space-between; }
+.at-cotiza-tag { align-self: flex-start; background: #F26549; color: #fff; font: 700 11px var(--fuente-condensada, 'Roboto Condensed'), sans-serif; letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+.at-cotiza-camp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; background: #fff; color: #00362F; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+.at-cotiza-camp b { color: #c4513a; }
+.at-cotiza-camp button { margin-left: auto; border: 0; border-radius: 999px; background: #F26549; color: #fff; font-weight: 700; padding: 4px 12px; cursor: pointer; }
+.at-cotiza-camp small { flex-basis: 100%; color: #4b6b66; font-size: 11.5px; }
+.at-cotiza-cuota { display: flex; flex-direction: column; }
+.at-cotiza-cuota span { font: 400 13px var(--fuente-condensada, 'Roboto Condensed'), sans-serif; color: #bfe0d8; text-transform: uppercase; letter-spacing: 1px; }
+.at-cotiza-cuota b { font: 600 40px/1.05 var(--fuente-titulos, Oswald), sans-serif; }
+.at-cotiza-cuota small { color: #d4ebe5; font-size: 13px; }
+.at-cotiza dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.at-cotiza dl div { background: #ffffff14; border: 1px solid #ffffff26; border-radius: 10px; padding: 8px 10px; }
+.at-cotiza dt { font: 400 12px var(--fuente-condensada, 'Roboto Condensed'), sans-serif; color: #bfe0d8; }
+.at-cotiza dd { margin: 2px 0 0; font: 500 18px/1.2 var(--fuente-titulos, Oswald), sans-serif; display: flex; flex-direction: column; }
+.at-cotiza dd s { font: 400 12px Roboto, sans-serif; color: #bfe0d8; }
+.at-cotiza-ahorro { margin: 0; align-self: flex-start; background: #F26549; color: #fff; font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 999px; }
+.at-cotiza-desc { background: #fff; color: #1F2A28; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.at-cotiza-desc h4 { margin: 0; font: 600 13px var(--fuente-condensada, 'Roboto Condensed'), sans-serif; color: #004F45; text-transform: uppercase; letter-spacing: .5px; }
+.at-cotiza-ir { order: -1; display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 14px 16px; border: 0; border-radius: 14px; cursor: pointer; color: #fff;
+  background: linear-gradient(160deg, #004F45, #00362F); border-bottom: 4px solid #F26549; box-shadow: 0 8px 20px rgba(0, 54, 47, .22); transition: transform .15s; }
+.at-cotiza-ir:hover { transform: translateY(-2px); }
+.at-cotiza-ir b { font: 600 19px/1.15 var(--fuente-titulos, Oswald), sans-serif; }
+.at-cotiza-ir small { color: #cfe7e1; font-size: 12.5px; }

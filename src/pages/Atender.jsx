@@ -509,36 +509,44 @@ export default function Atender() {
   );
   const colTroncal = <nav className="at-col at-mensajes" aria-label="Mensajes troncales">{grupo('Troncal', 'troncal', mensajesTroncal)}</nav>;
 
-  const valoresCarrera = tipo === 'propuesta' && carrera && (
-    <section className="at-valores">
+  // Cotización: protagonista de la columna derecha (arriba de Remarketing). Con propuesta activa muestra
+  // valores, descuentos y ahorro; si no, un acceso directo para cotizar la carrera elegida.
+  const plantillaCotizar = mensajesCanal.find((p) => ['cotizacion', 'propuesta'].includes(p.categoria));
+  const cotizacion = carrera && (tipo === 'propuesta' ? (
+    <section className="at-cotiza" aria-label="Cotización">
+      <header><span className="at-cotiza-tag">Cotización</span>{valor && <EstadoDato estado={valor.estado} />}</header>
+      {campana && <div className="at-cotiza-camp"><b>Campaña {campana.porcentaje}%</b> del {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}{Number(cond.descArancel) !== campana.porcentaje && <button type="button" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar</button>}<small>{campana.condicion}</small></div>}
+      <div className="at-cotiza-cuota">
+        <span>Mensualidad</span>
+        <b>{k?.cuota ? pesos(k.cuota) : 'Por confirmar'}</b>
+        {k?.cuota && <small>{k.cuotas} cuotas{k.da ? ` · antes ${pesos(Math.round(k.arancel / k.cuotas))}` : ''}</small>}
+      </div>
       <dl>
-        <div className="dest"><dt>Mensualidad</dt><dd>{k?.cuota ? <>{pesos(k.cuota)} <small>x {k.cuotas}</small></> : 'Por confirmar'}</dd></div>
-        <div><dt>Matrícula</dt><dd>{k?.matricula != null ? pesos(k.matriculaFinal) : 'Por confirmar'}</dd></div>
-        <div><dt>Arancel anual</dt><dd>{k?.arancel != null ? pesos(k.arancelFinal) : 'Por confirmar'}</dd></div>
+        <div><dt>Matrícula</dt><dd>{k?.matricula != null ? <>{k.dm ? <s>{pesos(k.matricula)}</s> : null}{pesos(k.matriculaFinal)}</> : 'Por confirmar'}</dd></div>
+        <div><dt>Arancel anual</dt><dd>{k?.arancel != null ? <>{k.da ? <s>{pesos(k.arancel)}</s> : null}{pesos(k.arancelFinal)}</> : 'Por confirmar'}</dd></div>
       </dl>
-      {valor && <EstadoDato estado={valor.estado} />}
-    </section>
-  );
-  const descuentos = tipo === 'propuesta' && valor && (
-    <section className="at-bloque">
-      <h3>Descuentos</h3>
-      {campana && <div className="at-campana">
-        <b>Campaña vigente: {campana.porcentaje}%</b> <span>del {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}</span>
-        <small>{campana.condicion}</small>
-        {Number(cond.descArancel) !== campana.porcentaje && <button type="button" className="btn" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar {campana.porcentaje}%</button>}
+      {k?.ahorro > 0 && <p className="at-cotiza-ahorro">Ahorra {pesos(k.ahorro)} el primer año</p>}
+      {valor && <div className="at-cotiza-desc">
+        <h4>Descuento en arancel</h4>
+        {DESC.aplica(valor) ? <>
+          <div className="at-seg at-desc" role="group" aria-label="Descuento en arancel">{DESC.campana_arancel.map((n) => { const on = Number(cond.descArancel || 0) === n; return <button key={n} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, descArancel: n ? String(n) : '' })}>{n ? `${n}%` : 'Sin'}</button>; })}</div>
+          <label className="at-check"><input type="checkbox" checked={Number(cond.descMatricula) === DESC.matricula_contado.porcentaje} onChange={(e) => setCond({ ...cond, descMatricula: e.target.checked ? String(DESC.matricula_contado.porcentaje) : '' })} /> {DESC.matricula_contado.nombre}</label>
+          <details className="at-fuente"><summary>Fuente secundaria (MÍMIR)</summary>Campaña de diciembre, periodo 202732. {DESC.condiciones}</details>
+        </> : (
+          <div className="dos">
+            <label>Arancel (%)<input type="number" min="0" max="100" value={cond.descArancel} onChange={(e) => setCond({ ...cond, descArancel: e.target.value })} placeholder="0" /></label>
+            <label>Matrícula (%)<input type="number" min="0" max="100" value={cond.descMatricula} onChange={(e) => setCond({ ...cond, descMatricula: e.target.value })} placeholder="0" /></label>
+          </div>
+        )}
       </div>}
-      {DESC.aplica(valor) ? <>
-        <div className="at-seg at-desc" role="group" aria-label="Descuento en arancel">{DESC.campana_arancel.map((n) => { const on = Number(cond.descArancel || 0) === n; return <button key={n} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, descArancel: n ? String(n) : '' })}>{n ? `${n}%` : 'Sin'}</button>; })}</div>
-        <label className="at-check"><input type="checkbox" checked={Number(cond.descMatricula) === DESC.matricula_contado.porcentaje} onChange={(e) => setCond({ ...cond, descMatricula: e.target.checked ? String(DESC.matricula_contado.porcentaje) : '' })} /> {DESC.matricula_contado.nombre}</label>
-        <details className="at-fuente"><summary>Fuente secundaria (MÍMIR)</summary>Campaña de diciembre, periodo 202732. {DESC.condiciones}</details>
-      </> : (
-        <div className="dos">
-          <label>Arancel (%)<input type="number" min="0" max="100" value={cond.descArancel} onChange={(e) => setCond({ ...cond, descArancel: e.target.value })} placeholder="0" /></label>
-          <label>Matrícula (%)<input type="number" min="0" max="100" value={cond.descMatricula} onChange={(e) => setCond({ ...cond, descMatricula: e.target.value })} placeholder="0" /></label>
-        </div>
-      )}
     </section>
-  );
+  ) : plantillaCotizar && (
+    <button type="button" className="at-cotiza-ir" onClick={() => elegirPlantilla(plantillaCotizar)}>
+      <span className="at-cotiza-tag">Cotización</span>
+      <b>Cotizar {carrera.nombre}</b>
+      <small>{campana ? `Campaña vigente: ${campana.porcentaje}% · ` : ''}valores, descuentos y PDF</small>
+    </button>
+  ));
   const preguntas = (gen?.pide ?? []).map((x) => (
     <section key={x.id} className="at-bloque">
       <h3>{x.label}</h3>
@@ -634,7 +642,7 @@ export default function Atender() {
     <div className="at">
       <header className="at-cliente">{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}</header>
       {colTroncal}
-      <aside className="at-col at-lado">{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{valoresCarrera}{descuentos}{preguntas}</aside>
+      <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>
       <section className="at-centro">{barraHerramientas}{vistaPrevia}{barraEnvio}</section>
     </div>
   );

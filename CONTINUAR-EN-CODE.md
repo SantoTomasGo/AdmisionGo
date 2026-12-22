@@ -232,3 +232,5 @@ Pendiente:
 
 - Importar respaldo: ya no reemplaza; une (unirDatos en datos-local.js) por RUT o últimos 9 dígitos del teléfono, completa datos faltantes, junta contactos sin repetir; ajustes y perfil de este PC se respetan.
 
+- Atender: la Cotización pasa a ser protagonista (arriba de la columna derecha): mensualidad grande, matrícula/arancel con precio tachado, ahorro, campaña con botón Aplicar y descuentos. Sin propuesta activa muestra «Cotizar <carrera>» que abre la plantilla de cotización.
+
