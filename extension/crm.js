@@ -102,6 +102,36 @@
   };
   // Opciones de un menú Radix: con "mouse" eligen al soltar, pero descartan una suelta sin movimiento
   // justo después de abrir (eso dejaba el menú abierto sin elegir). Como toque, eligen en el click.
+  // Selector Radix (Tipo, Estado): se maneja como lo haría alguien con el teclado, que el CRM siempre
+  // acepta: Enter abre el menú, se enfoca la opción y Enter la elige. Si no resulta, se prueba con
+  // clic y, al final, como toque. Devuelve true solo si el selector quedó mostrando la opción.
+  const tecla = (el, key) => {
+    const o = { key, code: key === ' ' ? 'Space' : key, keyCode: { Enter: 13, ' ': 32, ArrowDown: 40, Escape: 27 }[key] ?? 0, bubbles: true, cancelable: true, composed: true };
+    el.dispatchEvent(new KeyboardEvent('keydown', o));
+    el.dispatchEvent(new KeyboardEvent('keyup', o));
+  };
+  const menuAbierto = () => Array.from(document.querySelectorAll('[role="listbox"]')).find(visible);
+  async function elegirEnSelector(trigger, re, paso, listo = null) {
+    const ok = () => (listo ? listo() : re.test(textoDe(trigger)));
+    if (ok()) return true;
+    const intentos = [
+      async () => { trigger.focus(); tecla(trigger, 'Enter'); },
+      async () => { trigger.focus(); tecla(trigger, 'ArrowDown'); },
+      async () => clic(trigger),
+    ];
+    for (const abrir of intentos) {
+      if (!menuAbierto()) { await abrir(); await esperar(menuAbierto, 1500); }
+      const op = await esperar(() => opcionVisible(re), 1500);
+      if (!op) { if (menuAbierto()) tecla(document.activeElement || trigger, 'Escape'); await pausa(300); continue; }
+      await marcar(op, paso, textoDe(op));
+      op.focus(); tecla(op, 'Enter');
+      if (await esperar(ok, 1200)) return true;
+      if (menuAbierto() && op.isConnected) { elegirOpcion(op); if (await esperar(ok, 1000)) return true; }
+      if (menuAbierto() && op.isConnected) { clic(op); if (await esperar(ok, 1000)) return true; }
+      if (menuAbierto()) { tecla(document.activeElement || trigger, 'Escape'); await pausa(300); }
+    }
+    return ok();
+  }
   const elegirOpcion = (el) => {
     el.scrollIntoView?.({ block: 'nearest' });
     const r = el.getBoundingClientRect();
@@ -159,6 +189,7 @@
   async function llenarAgendamiento(dialogo, envio) {
     const medio = envio.medio === 'correo' ? 'Correo' : 'WhatsApp';
     const reMedio = envio.medio === 'correo' ? /^Correo$/i : /^WhatsApp$/i;
+    let faltaMedio = false;
     const tipo = controlDeEtiqueta(dialogo, /^Tipo$/i);
     await marcar(tipo, 'paso 2/4 · tipo', `eligiendo ${medio}`);
     if (tipo instanceof HTMLSelectElement) {
@@ -166,13 +197,8 @@
       if (!op) throw new Error(`el campo Tipo no tiene la opción ${medio}`);
       fijarValor(tipo, op.value);
     } else if (tipo) {
-      clic(tipo);
-      const op = await esperar(() => opcionVisible(reMedio), 3000);
-      if (!op) throw new Error(`no encontré ${medio} en el campo Tipo; elígelo tú`);
-      await marcar(op, 'paso 2/4 · tipo', medio);
-      elegirOpcion(op);
-      await pausa(400);
-      if (!reMedio.test(textoDe(tipo))) throw new Error(`no pude elegir ${medio} en Tipo; elígelo tú y presiona Reintentar`);
+      // Si no se logra, no se detiene: completa fecha y nota y te pide solo elegir el medio.
+      if (!await elegirEnSelector(tipo, reMedio, 'paso 2/4 · tipo')) { faltaMedio = true; tipo.style.outline = '3px solid #F26549'; }
     } else throw new Error(`no encontré el campo Tipo; elige ${medio} tú`);
 
     await pausa(500);
@@ -192,7 +218,7 @@
 
     const confirmar = Array.from(dialogo.querySelectorAll('button')).find((b) => /Agendar y cambiar estado/i.test(textoDe(b)));
     if (confirmar) { confirmar.style.outline = '3px solid #F26549'; confirmar.style.outlineOffset = '2px'; }
-    setCapsule('listo para confirmar', 'revisa y presiona "Agendar y cambiar estado"');
+    setCapsule('listo para confirmar', faltaMedio ? `elige ${medio} en Tipo (marcado en coral) y presiona "Agendar y cambiar estado"` : 'revisa y presiona "Agendar y cambiar estado"');
     const b = botonCapsula('Confirmar en CRM', () => { b.remove(); if (confirmar?.isConnected) { clic(confirmar); setCapsule('confirmando', 'esperando al CRM'); } else setCapsule('error', 'el popup ya se cerró'); }, true);
     // Monitorea el cierre del popup y el nuevo estado del lead.
     const cerrado = await esperar(() => !dialogo.isConnected || !visible(dialogo), 10 * 60000, 400);
@@ -241,10 +267,7 @@
       await marcar(select || actual, 'paso 1/4 · estado', `${lead.estado || 'estado actual'} → Contactado`);
       if (select) fijarValor(select, Array.from(select.options).find((o) => /^Contactado$/i.test(o.textContent.trim())).value);
       else if (actual) {
-        clic(actual);
-        const op = await esperar(() => opcionVisible(/^Contactado$/i), 3000);
-        if (op) { await marcar(op, 'paso 1/4 · estado', 'eligiendo Contactado'); elegirOpcion(op); }
-        else setCapsule('aviso', 'no vi la opción Contactado en el menú');
+        if (!await elegirEnSelector(actual, /^Contactado$/i, 'paso 1/4 · estado', () => Boolean(dialogoAgendar()) || /^Contactado$/i.test(textoDe(actual)))) setCapsule('aviso', 'no pude elegir Contactado en el menú');
       }
       agendar = await esperar(dialogoAgendar, 6000);
       if (!agendar) {

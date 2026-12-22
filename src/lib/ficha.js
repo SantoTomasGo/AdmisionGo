@@ -5,7 +5,6 @@
 import { INSTITUCIONES, pesos } from './formato.js';
 import { calcular } from './propuesta.js';
 import { duracionTexto } from './plantillas.js';
-import { contextoCarrera, rutaContexto } from './contexto.js';
 
 const VERDE = '#004F45', OSCURO = '#00362F', ACENTO = '#008272', CORAL = '#F26549', BLANCO = '#FFFFFF';
 const W = 1080, H = 1620, M = 72;
@@ -73,7 +72,8 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
   const [foto, logo] = await Promise.all([
     cargarImagen(raiz + rutaBase(carrera, genero))
       .catch(() => cargarImagen(raiz + rutaBase(carrera)))
-      .catch(() => cargarImagen(raiz + rutaContexto(contextoCarrera(carrera.nombre))))
+      // Solo fotos propias de la carrera: una foto "de área" genérica no calza con la profesión.
+      // Sin foto propia, la ficha sale con fondo verde y sin personas.
       .catch(() => null),
     cargarImagen(raiz + RUTA_LOGO), fuentes()]);
   const cv = document.createElement('canvas');
