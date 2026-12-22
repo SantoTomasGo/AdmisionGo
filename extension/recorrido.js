@@ -204,7 +204,9 @@
     abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true });
     log('WhatsApp Web', `${lead.nombre}: preparando y enviando…`);
     const sinWsp = async () => { const s = await leer('admisiongoSinWhatsApp', null); return s && s.fecha >= desde && s.telefono.slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? 'sinwsp' : false; };
-    const r = await esperarO(async () => (await sinWsp()) || envioNuevo(desde, 'whatsapp', true)(), 4 * 60000, `WhatsApp de ${lead.nombre}`);
+    const noPudo = async () => { const f = await leer('admisiongoAutoFalla', null); return f && f.fecha >= desde && String(f.telefono || '').replace(/\D/g, '').slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? { falla: f.motivo } : false; };
+    const r = await esperarO(async () => (await sinWsp()) || (await noPudo()) || envioNuevo(desde, 'whatsapp', true)(), 4 * 60000, `WhatsApp de ${lead.nombre}`);
+    if (r && r.falla) { await chrome.storage.local.remove('admisiongoEnvioAuto').catch(() => {}); await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); log('no se pudo preparar', `${lead.nombre}: ${r.falla}. Sigo con el siguiente`); return false; }
     await chrome.storage.local.remove('admisiongoEnvioAuto').catch(() => {});
     if (r === 'sinwsp') { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); lead.sinWhatsApp = true; log('sin WhatsApp', `${lead.nombre}: el número no está en WhatsApp; anotado en tu registro${lead.email ? ' y sigo con el correo' : ''}`); return false; }
     if (r === 'detener') return false;
@@ -222,7 +224,9 @@
     await guardar('admisiongoCorreoAuto', { email: lead.email, hasta: Date.now() + 5 * 60000 });
     abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true, owa: true });
     log('correo', `${lead.nombre}: preparando el correo (Outlook web lo envía solo; en Outlook de escritorio, preséntalo tú)`);
-    const r = await esperarO(envioNuevo(desde, 'correo', false), 5 * 60000, `correo de ${lead.nombre}`);
+    const noPudo = async () => { const f = await leer('admisiongoAutoFalla', null); return f && f.fecha >= desde && f.email && String(f.email).toLowerCase() === String(lead.email).toLowerCase() ? { falla: f.motivo } : false; };
+    const r = await esperarO(async () => (await noPudo()) || envioNuevo(desde, 'correo', false)(), 5 * 60000, `correo de ${lead.nombre}`);
+    if (r && r.falla) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); log('no se pudo preparar', `${lead.nombre}: ${r.falla}. Sigo con el siguiente`); return false; }
     // Enviado (o no): de vuelta al CRM para tipificar y seguir con el siguiente lead.
     await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
     if (r && typeof r === 'object') log('correo', `${lead.nombre}: correo enviado; tipificando en el CRM`);

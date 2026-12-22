@@ -108,6 +108,11 @@
     if (f.wspAuto && f.telefono) cambios.admisiongoEnvioAuto = { telefono: f.telefono, hasta: Date.now() + 4 * 60000 };
     chrome.storage.local.set(cambios).catch(() => {});
   });
+  // Recorrido: AdmisionGo avisa que no pudo preparar el mensaje de este lead (falta carrera o un dato).
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'auto-falla') return;
+    chrome.storage.local.set({ admisiongoAutoFalla: { telefono: event.data.telefono || '', email: event.data.email || '', motivo: String(event.data.motivo || 'faltan datos'), fecha: Date.now() } }).catch(() => {});
+  });
   // Uno a uno semiautomático: el ejecutivo marca «Enviar el correo solo» y/o «Tipificar solo en el CRM».
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'auto-uno') return;

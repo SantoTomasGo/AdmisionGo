@@ -660,6 +660,14 @@ export default function Atender() {
     const t = setTimeout(() => { autoHecho.current = clavesAuto; accion(canal === 'whatsapp' ? enviarWsp : abrirOutlook)(); }, 1800);
     return () => clearTimeout(t);
   });
+  // Recorrido: si a los 15 s no se pudo preparar (falta carrera, un dato o el teléfono), se avisa a la
+  // extensión para que pase al siguiente lead en vez de esperar 4 minutos.
+  const motivoAuto = falta ? `falta ${falta.replace(/ \(paso \d\)/, '')}` : bloqueo ? bloqueo.replace(/ en el paso \d/, '') : faltaTelefono ? 'el teléfono no sirve para WhatsApp' : '';
+  useEffect(() => {
+    if (params.get('auto') !== '1' || !versionOk || !motivoAuto) return undefined;
+    const t = setTimeout(() => { if (autoHecho.current !== clavesAuto) window.postMessage({ fuente: 'admision-st', tipo: 'auto-falla', telefono: cli.telefono, email: cli.email, motivo: motivoAuto }, '*'); }, 15000);
+    return () => clearTimeout(t);
+  }, [motivoAuto, clavesAuto, versionOk]); // eslint-disable-line react-hooks/exhaustive-deps
   const aviso = falta ? '' : bloqueo ? bloqueo.replace(' en el paso 2', '').replace('Completa en el paso 3:', 'Completa:') : faltaTelefono ? 'Agrega el teléfono para enviar por WhatsApp.' : '';
   // «Enviar todo», segundo paso: con el canal ya en Outlook y el correo armado, se abre en Outlook web.
   useEffect(() => {

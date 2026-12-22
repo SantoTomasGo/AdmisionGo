@@ -275,3 +275,5 @@ Pendiente:
 
 - Outlook web: si queda un borrador abierto del mismo destinatario (intento anterior), se reutiliza; también acepta un Para vacío. Antes fallaba con «no abrió el correo nuevo».
 
+- Recorrido/CRM: el vigilante del popup ya no tipifica en paralelo con el recorrido (pasos y nota salían dos veces y quedaba «presiona Agregar Nota»); la nota se compara sin * ni espacios. Si AdmisionGo no puede preparar el mensaje en 15 s (falta carrera o dato), avisa (auto-falla) y el recorrido sigue con el siguiente en vez de esperar 4 min.
+

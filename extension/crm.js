@@ -287,8 +287,13 @@
     const caja = await esperar(() => Array.from((panel() || document).querySelectorAll('textarea')).find((t) => visible(t) && /Agregar una nota/i.test(t.placeholder || '')), 8000);
     if (!caja) { setCapsule('aviso', 'no encontré «Notas» del lead; pega la nota tú (botón Copiar nota)'); return false; }
     const bloque = caja.closest('.rounded-lg') || caja.parentElement?.parentElement || panel();
-    const inicio = texto.trim().slice(0, 60);
-    if (inicio && Array.from(bloque.querySelectorAll('p')).some((x) => textoDe(x).includes(inicio))) return true; // ya estaba
+    // ¿Ya está? Se compara sin asteriscos, guiones bajos ni espacios (el CRM los muestra distinto).
+    const limpio = (t) => String(t || '').replace(/[*_~\s]+/g, ' ').trim().toLowerCase();
+    const inicio = limpio(texto).slice(0, 50);
+    if (document.documentElement.dataset.admisiongoNota === inicio) return true; // otra copia ya la está pegando
+    if (inicio && Array.from(bloque.querySelectorAll('p')).some((x) => limpio(textoDe(x)).includes(inicio))) return true;
+    document.documentElement.dataset.admisiongoNota = inicio;
+    setTimeout(() => { if (document.documentElement.dataset.admisiongoNota === inicio) delete document.documentElement.dataset.admisiongoNota; }, 20000);
     await marcar(caja, 'nota del lead', 'pegando la nota en «Notas»');
     caja.focus();
     fijarValor(caja, texto);
@@ -362,7 +367,7 @@
   let ultimoPopup = null;
   function vigilarPopup() {
     const d = dialogoAgendar();
-    if (!d || d === ultimoPopup || !envioPendiente) return;
+    if (!d || d === ultimoPopup || !envioPendiente || tipificando) return;
     ultimoPopup = d;
     if (d.querySelector('textarea')?.value) return;
     llenarAgendamiento(d, envioPendiente).catch((e) => { setCapsule('error', `${e.message} · puedes presionar Reintentar`); if (botonTipificar) botonTipificar.textContent = 'Reintentar tipificación'; });
