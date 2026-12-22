@@ -216,7 +216,15 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     const FH = recortar(H - alto - 60, 480, 1020);
     c.fillStyle = OSCURO; c.fillRect(0, 0, W, H);
     const horizontal = foto && foto.naturalWidth > foto.naturalHeight;
-    foto_(horizontal ? 0 : 150, 118, FH - 118); bandaLogo();
+    if (horizontal) {
+      // Foto de área (horizontal): sin agrandarla de más; se funde con el verde hacia el texto.
+      const banda = Math.min(FH - 118, Math.round(W * foto.naturalHeight / foto.naturalWidth * 1.3));
+      foto_(0, 118, banda);
+      const g = c.createLinearGradient(0, 118 + banda - 240, 0, 118 + banda);
+      g.addColorStop(0, 'rgba(0,54,47,0)'); g.addColorStop(1, 'rgba(0,54,47,1)');
+      c.fillStyle = g; c.fillRect(0, 118 + banda - 240, W, 240);
+    } else foto_(150, 118, FH - 118);
+    bandaLogo();
     // Etiqueta coral montada sobre el borde inferior de la foto.
     const et = d.etiqueta, ew = espLen(et, `700 27px ${RC}`, 2) + 80;
     c.fillStyle = CORAL; c.beginPath(); c.roundRect(60, FH - 34, ew, 66, 33); c.fill();
