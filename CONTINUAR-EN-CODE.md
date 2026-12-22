@@ -267,3 +267,5 @@ Pendiente:
 
 - CRM: después de tipificar, la misma nota se pega siempre también en el bloque «Notas» del panel del lead (textarea «Agregar una nota...» + «Agregar Nota»); no la repite si ya está.
 
+- Ventana de la extensión: el selector de plataforma ahora es un interruptor animado «Usar copia local» (apagado = publicada).
+

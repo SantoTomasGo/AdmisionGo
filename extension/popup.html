@@ -19,11 +19,10 @@
   <div id="msg"></div>
   <div id="nueva" class="nueva" hidden><span id="nueva-t"></span><button id="nueva-b" hidden></button></div>
   <button id="abrir" hidden>Abrir plataforma</button>
-  <fieldset id="sitio" class="sitio">
-    <legend>Plataforma que usan los flujos</legend>
-    <label><input type="radio" name="sitio" value="publicada"> Publicada (normal)</label>
-    <label><input type="radio" name="sitio" value="local"> Copia local, solo si la red bloquea la publicada</label>
-  </fieldset>
+  <label class="sitio" for="sitio-local">
+    <span class="sitio-txt"><b>Usar copia local</b><small id="sitio-ayuda">Apagado: plataforma publicada (normal). Enciéndelo solo si la red la bloquea.</small></span>
+    <span class="interruptor"><input id="sitio-local" type="checkbox" role="switch"><span class="pista"><span class="perilla"></span></span></span>
+  </label>
   <script type="module" src="popup.js"></script>
 </body>
 </html>

@@ -318,15 +318,11 @@ $('wsp').classList.toggle('ok', Boolean(wa));
 
 // Plataforma de los flujos: publicada por defecto; la copia local es una opción para bloqueos temporales.
 chrome.storage.local.get(['admisiongoSitio', 'admisiongoBaseLocal']).then(({ admisiongoSitio: s, admisiongoBaseLocal: b }) => {
-  const actual = s === 'local' ? 'local' : 'publicada';
-  document.querySelectorAll('input[name="sitio"]').forEach((i) => {
-    i.checked = i.value === actual;
-    i.onchange = async () => {
-      await chrome.storage.local.set({ admisiongoSitio: i.value });
-      const msg = document.getElementById('msg');
-      if (msg) msg.textContent = i.value === 'local'
-        ? `Los flujos usarán la copia local (${b || 'http://localhost:5174/'}). Abre AdmisionGo con el ícono del escritorio.`
-        : 'Los flujos usarán la plataforma publicada.';
-    };
-  });
+  const i = document.getElementById('sitio-local');
+  const ayuda = document.getElementById('sitio-ayuda');
+  if (!i) return;
+  const pintar = () => { if (ayuda) ayuda.textContent = i.checked ? `Encendido: los flujos usan la copia local (${b || 'http://localhost:5174/'}). Ábrela con el ícono del escritorio.` : 'Apagado: plataforma publicada (normal). Enciéndelo solo si la red la bloquea.'; };
+  i.checked = s === 'local';
+  pintar();
+  i.onchange = async () => { await chrome.storage.local.set({ admisiongoSitio: i.checked ? 'local' : 'publicada' }); pintar(); };
 }).catch(() => {});
