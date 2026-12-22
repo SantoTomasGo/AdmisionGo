@@ -40,8 +40,15 @@
       document.body.focus();
       for (const t of ['keydown', 'keyup']) document.body.dispatchEvent(new KeyboardEvent(t, { key: 'n', code: 'KeyN', keyCode: 78, bubbles: true, cancelable: true }));
     }
-    const para = await esperar(() => Array.from(document.querySelectorAll(PARA.join(','))).find((e) => visible(e) && !previos.has(e)));
-    if (!para) throw new Error('Outlook web no abrió el correo nuevo');
+    const destinoBase = String(m.para || '').trim().replace(/[;,\s]+$/g, '').toLowerCase();
+    const visibles = () => Array.from(document.querySelectorAll(PARA.join(','))).filter(visible);
+    // 1º un Para nuevo; 2º uno vacío (Outlook a veces reutiliza el mismo); 3º un borrador abierto que ya es
+    // para este mismo destinatario (quedó de un intento anterior): se reutiliza en vez de fallar.
+    let para = await esperar(() => visibles().find((e) => !previos.has(e)), 12000)
+      || visibles().find((e) => !(e.innerText || '').trim())
+      || visibles().find((e) => destinoBase && (e.innerText || '').toLowerCase().includes(destinoBase));
+    if (!para) throw new Error('Outlook web no abrió el correo nuevo (cierra el borrador abierto y reintenta)');
+    const reutilizado = destinoBase && (para.innerText || '').toLowerCase().includes(destinoBase);
     // Todo lo demás se busca dentro de ESTE correo (el contenedor que tiene su Para y su cuerpo).
     let caja = para.parentElement;
     while (caja && caja !== document.body && !caja.querySelector(CUERPO.join(','))) caja = caja.parentElement;
@@ -50,7 +57,7 @@
     // 2) Destinatario: se escribe y se cierra con ";" para que Outlook lo convierta en contacto.
     // Solo el correo, sin «;» ni espacios: Outlook lo convierte en contacto con Enter (o al salir del campo).
     const destino = String(m.para || '').trim().replace(/[;,\s]+$/g, '').replace(/^[;,\s]+/g, '');
-    if (destino) {
+    if (destino && !reutilizado) {
       para.focus();
       document.execCommand('insertText', false, destino);
       await pausa(1200);

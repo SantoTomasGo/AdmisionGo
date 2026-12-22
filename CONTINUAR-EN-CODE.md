@@ -273,3 +273,5 @@ Pendiente:
 
 - Outlook web: el destinatario se confirma como contacto (Usar esta dirección / sugerencia / Enter / Tab / salir del campo, comprobando cada vez); quedaba como texto y Enviar seguía desactivado. Malla: si soltarla no funciona, usa el selector de archivos oculto.
 
+- Outlook web: si queda un borrador abierto del mismo destinatario (intento anterior), se reutiliza; también acepta un Para vacío. Antes fallaba con «no abrió el correo nuevo».
+
