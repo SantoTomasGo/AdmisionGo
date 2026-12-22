@@ -14,6 +14,7 @@ Retoma SantoTomasGo/AdmisionGo leyendo este documento completo antes de modifica
 - No uses git reset --hard ni borres cambios sin autorización.
 - WhatsApp debe quedar preparado para revisión; nunca enviar automáticamente.
 - Excepción (decisión explícita de Eduardo, 22-12-2026): el recorrido automático de la bandeja del CRM sí presiona Enviar en WhatsApp Web y en la plantilla del WhatsApp del CRM, con ritmo humano, límite diario (sugerido 30), pausas largas y alto inmediato ante avisos. En «Enviar información» (uno a uno) el ejecutivo sigue presionando Enviar.
+- Uno a uno (decisión de Eduardo, 22-12-2026): el primer WhatsApp lo envía el ejecutivo; después, solo si él lo marca en «Flujo después de enviar», la extensión presiona la plantilla del WhatsApp del CRM, envía el correo por Outlook web, tipifica y cierra la ficha.
 
 ## 1. Identidad y estado actual
 

@@ -235,8 +235,13 @@ export default function Atender() {
   // Uno a uno semiautomático (lo elige el ejecutivo): el correo de Outlook web se envía solo y/o
   // el CRM tipifica solo como Contactado apenas se confirma el envío.
   const [correoSolo, setCorreoSolo] = useState(() => Boolean(leerAdjuntos().correoSolo));
-  // Por defecto marcado: al detectar que presionaste Enviar, el CRM se pone al frente y tipifica a la vista.
-  const [tipificarSolo, setTipificarSolo] = useState(() => leerAdjuntos().tipificarSolo ?? true);
+  // Flujo uno a uno: qué hace la extensión sola después del primer envío (lo elige el ejecutivo; se recuerda).
+  const [flujo, setFlujo] = useState(() => ({ wspCrm: false, correo: false, tipificar: true, cerrar: false, abierto: true, ...(leerAdjuntos().flujoUno || {}) }));
+  const cambiarFlujo = (k, v) => { const n = { ...flujo, [k]: v }; setFlujo(n); guardarAdjunto('flujoUno', n); };
+  const avisarFlujo = () => {
+    if (params.get('auto') === '1' || celular || !(flujo.wspCrm || flujo.correo || flujo.tipificar || flujo.cerrar)) return;
+    window.postMessage({ fuente: 'admision-st', tipo: 'flujo-uno', nombre: cli.nombre, telefono: cli.telefono, email: cli.email?.trim() || '', carrera: carrera?.nombre || '', plantilla: plantillaIdActiva || '', ...flujo, correo: flujo.correo && Boolean(cli.email?.trim()), correoSolo: flujo.correo }, '*');
+  };
   // La extensión lee esta preferencia en el CRM al terminar el envío.
   useEffect(() => { window.postMessage({ fuente: 'admision-st', tipo: 'wsp-crm', activo: conWspCrm }, '*'); }, [conWspCrm]);
   useEffect(() => { setConFicha(leerAdjuntos().ficha); setConMalla(leerAdjuntos().malla); }, [tipo, canal, carreraId]);
@@ -375,7 +380,7 @@ export default function Atender() {
   };
 
   async function enviarWsp(turno) {
-    if (tipificarSolo && !celular && params.get('auto') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'auto-uno', email: cli.email?.trim(), telefono: cli.telefono, tipificar: true }, '*');
+    avisarFlujo();
     if (celular) {
       const archivos = [conFicha && ficha && fichaCarrera && new File([ficha.blob], `${fichaCarrera.nombre}.png`, { type: 'image/png' }), conMalla && malla && new File([malla.blob], malla.nombre, { type: 'application/pdf' })];
       const c = await compartirEnCelular(texto, archivos);
@@ -416,7 +421,7 @@ export default function Atender() {
     const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] };
     let r;
     const usaWeb = outlookWeb || params.get('owa') === '1' || params.get('auto') === '1';
-    if (usaWeb && params.get('auto') !== '1' && (correoSolo || tipificarSolo)) window.postMessage({ fuente: 'admision-st', tipo: 'auto-uno', email: cli.email?.trim(), telefono: cli.telefono, correo: correoSolo, tipificar: tipificarSolo }, '*');
+    if (usaWeb && params.get('auto') !== '1') { avisarFlujo(); if (correoSolo) window.postMessage({ fuente: 'admision-st', tipo: 'auto-uno', email: cli.email?.trim(), telefono: cli.telefono, correo: true }, '*'); }
     if (usaWeb) r = await abrirEnOutlookWeb({ ...datosCorreo, nombre: cli.nombre, telefono: cli.telefono });
     else r = await abrirEnOutlook(await armarEml(datosCorreo), nombreEml(asunto));
     avisar(r.motivo);
@@ -521,19 +526,11 @@ export default function Atender() {
   // valores, descuentos y ahorro; si no, un acceso directo para cotizar la carrera elegida.
   const plantillaCotizar = mensajesCanal.find((p) => ['cotizacion', 'propuesta'].includes(p.categoria));
   const cotizacion = carrera && (tipo === 'propuesta' ? (
-    <section className="at-cotiza" aria-label="Cotización">
-      <header><h3>Cotización</h3>{valor && <EstadoDato estado={valor.estado} />}</header>
-      <div className="at-cotiza-vig">
-        <span>Válida por</span>
-        <div className="at-seg" role="group" aria-label="Vigencia de la cotización">{[24, 48].map((h) => { const on = Number(cond.validez || 24) === h; return <button key={h} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, validez: h })}>{h} horas</button>; })}</div>
-      </div>
+    <section className="at-cotiza" aria-label="Cotizador">
+      <header><h3><Icono n="calculadora" t={17} /> Cotizador</h3>{valor && <EstadoDato estado={valor.estado} />}</header>
+      <p className="at-cotiza-carrera">{carrera.nombre}</p>
+      <div className="at-cotiza-paso"><span className="at-cotiza-n">1</span> Elige las condiciones</div>
       {campana && <div className="at-cotiza-camp"><span><b>Campaña {campana.porcentaje}%</b> · {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}</span>{Number(cond.descArancel) !== campana.porcentaje && <button type="button" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar</button>}<small>{campana.condicion}</small></div>}
-      <dl className="at-cotiza-filas">
-        <div className="principal"><dt>Mensualidad{k?.cuota ? ` · ${k.cuotas} cuotas` : ''}</dt><dd>{k?.cuota ? <>{k.da ? <s>{pesos(Math.round(k.arancel / k.cuotas))}</s> : null}{pesos(k.cuota)}</> : 'Por confirmar'}</dd></div>
-        <div><dt>Matrícula</dt><dd>{k?.matricula != null ? <>{k.dm ? <s>{pesos(k.matricula)}</s> : null}{pesos(k.matriculaFinal)}</> : 'Por confirmar'}</dd></div>
-        <div><dt>Arancel anual</dt><dd>{k?.arancel != null ? <>{k.da ? <s>{pesos(k.arancel)}</s> : null}{pesos(k.arancelFinal)}</> : 'Por confirmar'}</dd></div>
-        {k?.ahorro > 0 && <div className="ahorro"><dt>Ahorro primer año</dt><dd>{pesos(k.ahorro)}</dd></div>}
-      </dl>
       {valor && <div className="at-cotiza-desc">
         <h4>Descuento en arancel</h4>
         {DESC.aplica(valor) ? <>
@@ -547,13 +544,26 @@ export default function Atender() {
           </div>
         )}
       </div>}
+      <div className="at-cotiza-vig">
+        <span>Válida por</span>
+        <div className="at-seg" role="group" aria-label="Vigencia de la cotización">{[24, 48].map((h) => { const on = Number(cond.validez || 24) === h; return <button key={h} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, validez: h })}>{h} horas</button>; })}</div>
+      </div>
+      <div className="at-cotiza-paso"><span className="at-cotiza-n">2</span> Resultado</div>
+      <div className="at-cotiza-res">
+      <dl className="at-cotiza-filas">
+        <div className="principal"><dt>Mensualidad{k?.cuota ? ` · ${k.cuotas} cuotas` : ''}</dt><dd>{k?.cuota ? <>{k.da ? <s>{pesos(Math.round(k.arancel / k.cuotas))}</s> : null}{pesos(k.cuota)}</> : 'Por confirmar'}</dd></div>
+        <div><dt>Matrícula</dt><dd>{k?.matricula != null ? <>{k.dm ? <s>{pesos(k.matricula)}</s> : null}{pesos(k.matriculaFinal)}</> : 'Por confirmar'}</dd></div>
+        <div><dt>Arancel anual</dt><dd>{k?.arancel != null ? <>{k.da ? <s>{pesos(k.arancel)}</s> : null}{pesos(k.arancelFinal)}</> : 'Por confirmar'}</dd></div>
+        {k?.ahorro > 0 && <div className="ahorro"><dt>Ahorro primer año</dt><dd>{pesos(k.ahorro)}</dd></div>}
+      </dl>
+      </div>
     </section>
   ) : plantillaCotizar && (
-    <button type="button" className="at-cotiza-ir" onClick={() => elegirPlantilla(plantillaCotizar)}>
-      <span className="at-cotiza-ir-t">Cotización</span>
-      <b>Cotizar {carrera.nombre}</b>
-      <small>{campana ? `Campaña vigente: ${campana.porcentaje}% · ` : ''}valores, descuentos y PDF</small>
-    </button>
+    <div className="at-cotiza-ir">
+      <div className="at-cotiza-ir-cab"><Icono n="calculadora" t={18} /><b>Cotizador</b></div>
+      <p>Calcula mensualidad, matrícula y arancel de <b>{carrera.nombre}</b> con descuentos{campana ? ` (campaña vigente ${campana.porcentaje}%)` : ''}.</p>
+      <button type="button" className="btn pri" onClick={() => elegirPlantilla(plantillaCotizar)}>Abrir cotizador</button>
+    </div>
   ));
   const preguntas = (gen?.pide ?? []).map((x) => (
     <section key={x.id} className="at-bloque">
@@ -570,8 +580,6 @@ export default function Atender() {
     <div className="at-incluye" role="group" aria-label="Qué incluye el envío">
       {canal === 'outlook' && <label className="at-check" title="Redacta el correo en Outlook web (outlook.cloud.microsoft) en vez de abrir el Outlook de escritorio. Tú revisas y presionas Enviar."><input type="checkbox" checked={outlookWeb} onChange={(e) => { setOutlookWeb(e.target.checked); guardarAdjunto('outlookWeb', e.target.checked); }} /> Outlook web</label>}
       {canal === 'outlook' && outlookWeb && <label className="at-check" title="Outlook web presiona Enviar solo para este destinatario."><input type="checkbox" checked={correoSolo} onChange={(e) => { setCorreoSolo(e.target.checked); guardarAdjunto('correoSolo', e.target.checked); }} /> Enviar solo</label>}
-      {canal === 'whatsapp' && <label className="at-check" title="Cuando presiones Enviar en WhatsApp, te llevo al CRM y tipifico ahí como Contactado, a la vista."><input type="checkbox" checked={tipificarSolo} onChange={(e) => { setTipificarSolo(e.target.checked); guardarAdjunto('tipificarSolo', e.target.checked); }} /> Tipificar solo</label>}
-      {canal === 'outlook' && outlookWeb && <label className="at-check" title="Cuando se envíe el correo, el CRM tipifica solo como Contactado y agenda."><input type="checkbox" checked={tipificarSolo} onChange={(e) => { setTipificarSolo(e.target.checked); guardarAdjunto('tipificarSolo', e.target.checked); }} /> Tipificar solo</label>}
       {canal === 'whatsapp' && <label className="at-check" title="Al enviar, la extensión te deja destacado en el CRM el botón verde de plantilla de este lead. Tú lo presionas."><input type="checkbox" checked={conWspCrm} onChange={(e) => { setConWspCrm(e.target.checked); guardarAdjunto('wspCrm', e.target.checked); }} /> También WhatsApp CRM</label>}
       {fichaCarrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
       {fichaCarrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
@@ -585,6 +593,19 @@ export default function Atender() {
       <button type="button" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)} title="Copiar el texto"><Icono n="copiar" t={15} /> Copiar</button>
       {tipo === 'propuesta' && carrera && <button type="button" disabled={ocupado} onClick={accion(pdf)} title="Propuesta en PDF"><Icono n="documento" t={15} /> PDF</button>}
     </div>
+  );
+  // Flujo uno a uno: se elige aquí; la extensión lo hace solo apenas envías el primer mensaje.
+  const flujoUnoUI = !celular && params.get('auto') !== '1' && (
+    <details className="at-flujo" open={flujo.abierto ?? false} onToggle={(e) => cambiarFlujo('abierto', e.currentTarget.open)}>
+      <summary><b>Flujo después de enviar</b><span>{[flujo.wspCrm && 'WhatsApp CRM', flujo.correo && 'correo', flujo.tipificar && 'tipificar', flujo.cerrar && 'cerrar ficha'].filter(Boolean).join(' · ') || 'nada automático'}</span></summary>
+      <p>Cuando envíes el primer mensaje, la extensión hace sola lo que marques, a la vista en el CRM:</p>
+      <div className="at-flujo-op">
+        {<label className="at-check"><input type="checkbox" checked={flujo.wspCrm} onChange={(e) => cambiarFlujo('wspCrm', e.target.checked)} /> Plantilla del WhatsApp del CRM</label>}
+        {canal === 'whatsapp' && <label className="at-check" title={cli.email ? '' : 'Este postulante no tiene correo'}><input type="checkbox" checked={flujo.correo} disabled={!cli.email} onChange={(e) => cambiarFlujo('correo', e.target.checked)} /> Correo por Outlook web (se envía solo)</label>}
+        <label className="at-check"><input type="checkbox" checked={flujo.tipificar} onChange={(e) => cambiarFlujo('tipificar', e.target.checked)} /> Tipificar Contactado en el CRM</label>
+        <label className="at-check"><input type="checkbox" checked={flujo.cerrar} onChange={(e) => cambiarFlujo('cerrar', e.target.checked)} /> Cerrar la ficha del lead</label>
+      </div>
+    </details>
   );
   const barraHerramientas = <div className="at-barra">{canales}{opcionesEnvio}</div>;
 
@@ -654,7 +675,7 @@ export default function Atender() {
       <header className="at-cliente">{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}</header>
       {colTroncal}
       <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>
-      <section className="at-centro">{barraHerramientas}{vistaPrevia}{barraEnvio}</section>
+      <section className="at-centro">{barraHerramientas}{flujoUnoUI}{vistaPrevia}{barraEnvio}</section>
     </div>
   );
 }

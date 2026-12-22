@@ -245,3 +245,5 @@ Pendiente:
 
 - Uno a uno: «Tipificar solo» marcado por defecto: al detectar Enviar (WhatsApp o Outlook web) el CRM se pone al frente y tipifica a la vista.
 
+- Uno a uno: bloque «Flujo después de enviar» en Enviar información (plantilla WhatsApp CRM, correo Outlook web, tipificar, cerrar ficha; se recuerda). Mensaje flujo-uno → admisiongoFlujoUno; recorrido.js encadena los pasos al detectar el primer envío. Cotizador rehecho como calculadora: 1) condiciones, 2) resultado; acceso «Cotizador · Abrir cotizador».
+

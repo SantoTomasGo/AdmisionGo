@@ -98,6 +98,14 @@
     window.postMessage({ fuente: 'admision-st-ext', tipo: 'eml-recibido', id }, '*');
     pedir({ tipo: 'st-eml', nombre, eml }, (r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'eml-listo', id, ...(r || {}) }, '*'));
   });
+  // Flujo uno a uno completo: AdmisionGo manda qué pasos hacer después del primer envío.
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'flujo-uno') return;
+    const { tipo: _t, fuente: _f, ...f } = event.data;
+    const cambios = { admisiongoFlujoUno: { ...f, hasta: Date.now() + 20 * 60000 } };
+    if (f.correoSolo && f.email) cambios.admisiongoCorreoAuto = { email: f.email, hasta: Date.now() + 20 * 60000 };
+    chrome.storage.local.set(cambios).catch(() => {});
+  });
   // Uno a uno semiautomático: el ejecutivo marca «Enviar el correo solo» y/o «Tipificar solo en el CRM».
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'auto-uno') return;

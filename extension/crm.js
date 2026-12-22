@@ -174,7 +174,8 @@
     if (envio.medio !== 'correo' && !envio.preparado) prepararWspCrm(envio);
     // Uno a uno con «Tipificar solo en el CRM»: apenas se confirma el envío, el CRM se pone al frente y tipifica.
     if (!envio.preparado) {
-      const { admisiongoTipificarAuto: a } = await chrome.storage.local.get('admisiongoTipificarAuto').catch(() => ({}));
+      const { admisiongoTipificarAuto: a, admisiongoFlujoUno: fu } = await chrome.storage.local.get(['admisiongoTipificarAuto', 'admisiongoFlujoUno']).catch(() => ({}));
+      if (fu && fu.hasta > Date.now()) return;
       const coincide = a && a.hasta > Date.now() && ((a.email && envio.email && a.email.trim().toLowerCase() === envio.email.trim().toLowerCase()) || (a.telefono && envio.telefono && mismoTelefono(a.telefono, envio.telefono)));
       if (coincide) {
         await chrome.storage.local.remove('admisiongoTipificarAuto').catch(() => {});

@@ -299,6 +299,32 @@
   })();
   function enRemarketingCarga() { return location.pathname.replace(/\/+$/, '') === '/remarketing'; }
 
+  // ---------- Flujo uno a uno (se configura en AdmisionGo → Enviar información) ----------
+  // Apenas el ejecutivo envía el primer mensaje (WhatsApp Web o correo), se hacen solos los pasos que marcó:
+  // plantilla del WhatsApp del CRM, correo por Outlook web, tipificar y cerrar la ficha. Todo a la vista.
+  let flujoUnoEnCurso = false;
+  async function flujoUno(envio) {
+    const f = await leer('admisiongoFlujoUno', null);
+    if (!f || f.hasta < Date.now() || corriendo || flujoUnoEnCurso || envio?.preparado || envio?.hecho) return;
+    const coincide = (f.email && envio.email && f.email.toLowerCase() === String(envio.email).toLowerCase()) || (f.telefono && envio.telefono && mismoTelefono(f.telefono, envio.telefono));
+    if (!coincide) return;
+    flujoUnoEnCurso = true;
+    await chrome.storage.local.remove('admisiongoFlujoUno').catch(() => {});
+    const lead = { nombre: f.nombre, telefono: f.telefono, email: f.email, carrera: f.carrera, plantilla: f.plantilla };
+    try {
+      await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
+      log('flujo uno a uno', `${lead.nombre}: ${envio.medio === 'correo' ? 'correo' : 'WhatsApp'} enviado; sigo con lo que marcaste`);
+      await pausa(1200);
+      if (f.wspCrm && envio.medio !== 'correo-crm') await porWhatsAppCrm(lead);
+      if (f.correo && envio.medio !== 'correo' && lead.email) await porCorreo(lead);
+      if (f.tipificar) await tipificarLead(lead);
+      if (f.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); await cerrarPanel(); }
+      log('flujo uno a uno', `${lead.nombre}: listo`);
+    } catch (e) { log('flujo uno a uno', `${lead.nombre}: ${e.message}`); }
+    finally { flujoUnoEnCurso = false; }
+  }
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoUltimoEnvio?.newValue) flujoUno(c.admisiongoUltimoEnvio.newValue); });
+
   // ---------- Recorrido ----------
   // El recorrido masivo parte siempre desde la vista Remarketing del CRM (ícono azul «ST» de arriba):
   // es la que funciona para todos, también para los ejecutivos de troncal (decisión de Eduardo, 22-12-2026).
