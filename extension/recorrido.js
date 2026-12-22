@@ -233,7 +233,11 @@
     }
     // Regla: el lead no se deja sin tipificar. Si la vía automática falla, se espera a que lo tipifiques
     // tú en el CRM (el estado del panel pasa a Contactado) o presiones Siguiente.
-    const tipificado = () => /\bContactado\b/.test(textoDe(panel()) || '') && !dialogoAgendar();
+    // Ojo: el panel muestra el historial («Contactado → Reasignación Histórica»), así que se mira solo el
+    // selector de estado actual, no todo el texto del panel (antes eso lo daba por tipificado sin hacer nada).
+    const ESTADOS = /^(Nuevo|Contactado|En Proceso|Reasignación Histórica|No interesado|Matriculado|Finalizado)$/i;
+    const estadoActual = () => { const p = panel(); const b = p && Array.from(p.querySelectorAll('button[role="combobox"], select')).find((e) => visible(e) && ESTADOS.test(e.tagName === 'SELECT' ? (e.selectedOptions[0]?.textContent || '').trim() : textoDe(e))); return b ? (b.tagName === 'SELECT' ? b.selectedOptions[0].textContent.trim() : textoDe(b)) : ''; };
+    const tipificado = () => /^Contactado$/i.test(estadoActual()) && !dialogoAgendar();
     // En el recorrido, "Agendar y cambiar estado" se confirma solo (crm.js lee autoConfirmar).
     C.autoConfirmar = true;
     try {

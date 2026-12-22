@@ -255,3 +255,5 @@ Pendiente:
 
 - Correo Outlook web: la banda superior (verde + logo + ADMISIÓN 2027) va como una sola imagen PNG; Outlook en modo oscuro aclaraba el fondo verde y el logo quedaba en un recuadro.
 
+- Recorrido: no tipificaba porque daba por «Contactado» al ver esa palabra en el historial del panel («Contactado → Reasignación Histórica»); ahora mira solo el selector de estado actual.
+
