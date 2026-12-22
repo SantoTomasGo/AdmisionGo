@@ -243,3 +243,5 @@ Pendiente:
 - Outlook web: siempre abre un correo NUEVO (no reutiliza borradores abiertos), todo se busca dentro de ese correo, elige «Usar esta dirección», borra el cuerpo antes de pegar y el logo va sobre fondo verde opaco (modo oscuro).
 - Cotizador: vigencia 24/48 h (cond.validez, por defecto 24) que se agrega al texto, correo y WhatsApp de la propuesta; panel sobrio (tarjeta blanca, filas, sin degradados).
 
+- Uno a uno: «Tipificar solo» marcado por defecto: al detectar Enviar (WhatsApp o Outlook web) el CRM se pone al frente y tipifica a la vista.
+
