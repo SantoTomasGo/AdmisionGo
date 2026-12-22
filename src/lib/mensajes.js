@@ -67,7 +67,8 @@ const sinEnlaces = (s) => String(s ?? '')
 
 // Devuelve { asunto, texto, html, faltan: [] }. Nunca inventa: lo que falta queda listado en "faltan".
 export function generar({ tipo, canal, postulante = {}, carrera = null, valores = [], perfil = {}, plantillas = [], condiciones = {}, mensaje = '', extra = {} }) {
-  const firmaHtml = perfil?.firma_html || firmaSimple(perfil);
+  // Una sola firma para todos: la institucional (se ignora cualquier firma pegada antes).
+  const firmaHtml = firmaSimple(perfil);
   if (tipo === 'propuesta' && carrera) {
     const valor = elegirValor(valores, { sede: postulante.sede, jornada: postulante.jornada });
     const datos = { cliente: postulante, carrera, valor, condiciones, mensaje, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, correo: perfil?.correo } };

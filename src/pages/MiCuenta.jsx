@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { perfil as api } from '../lib/datos.js';
 import { modoLocal } from '../lib/datos.js';
 import { firmaInstitucional } from '../lib/firma.js';
@@ -9,7 +9,6 @@ import Icono from '../components/Icono.jsx';
 export default function MiCuenta() {
   const { perfil, setPerfil, avisar } = useApp();
   const [p, setP] = useState(perfil);
-  const firmaRef = useRef(null);
   const set = (k) => (e) => setP({ ...p, [k]: e.target.value });
 
   async function fotoComprimida(file) {
@@ -43,25 +42,10 @@ export default function MiCuenta() {
   }
 
   async function guardar() {
-    const firma_html = firmaRef.current?.innerHTML.trim() ? firmaRef.current.innerHTML : '';
-    setPerfil(await api.guardar({ ...p, firma_html }));
+    setPerfil(await api.guardar({ ...p, firma_html: '' }));
     avisar('Datos guardados');
   }
-  function importarFirma(e) {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    if (!['image/png', 'image/jpeg'].includes(file.type)) { avisar('Selecciona una imagen PNG o JPG'); return; }
-    if (file.size > 5 * 1024 * 1024) { avisar('La firma PNG/JPG no puede superar 5 MB'); return; }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (!firmaRef.current || typeof reader.result !== 'string') return;
-      firmaRef.current.innerHTML = `<img src="${reader.result}" alt="Firma institucional" style="display:block;max-width:520px;height:auto">`;
-      avisar('Firma PNG/JPG importada. Presiona Guardar');
-    };
-    reader.onerror = () => avisar('No se pudo leer la firma PNG');
-    reader.readAsDataURL(file);
-  }
+
   function descargar() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([exportarRespaldo()], { type: 'application/json' }));
@@ -100,13 +84,9 @@ export default function MiCuenta() {
           </div>
         </div>
         <h2 className="mt">Firma de tus correos</h2>
-        <p className="suave">Por defecto tus correos llevan la <b>firma institucional</b>: tus datos de arriba y el banner de acreditación de Santo Tomás. Así se ve:</p>
+        <p className="suave">Todos usamos la misma <b>firma institucional</b>: se arma sola con tus datos de arriba y el banner de acreditación de Santo Tomás. Así se ve en tus correos:</p>
         <div className="firma-vista" dangerouslySetInnerHTML={{ __html: firmaInstitucional(p) }} />
-        <p className="suave">Si prefieres otra firma, pégala aquí (reemplaza la institucional). Déjalo vacío para usar la institucional.</p>
-        <div ref={firmaRef} className="firma-pegar" contentEditable suppressContentEditableWarning dangerouslySetInnerHTML={{ __html: perfil.firma_html || '' }} />
         <div className="fila">
-          <label className="btn">Importar firma PNG/JPG<input type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" onChange={importarFirma} hidden /></label>
-          {(p.firma_html || firmaRef.current?.innerHTML) && <button type="button" className="btn" onClick={() => { if (firmaRef.current) firmaRef.current.innerHTML = ''; setP({ ...p, firma_html: '' }); }}>Quitar firma</button>}
           <button className="btn pri" onClick={guardar}><Icono n="guardar" t={16} /> Guardar</button>
         </div>
       </section>

@@ -224,3 +224,5 @@ Pendiente:
 
 - Recorrido/correo: fondo.js abre AdmisionGo con ?v=… cuando lead.auto (recarga real; con solo el # la pestaña seguía en 2.13.76 y bajaba .eml). owa.js: botón «Nuevo» (split button) del Outlook web dic-2026.
 
+- Firma única: todos usan la firma institucional (mensajes.js ignora firma_html; Mi cuenta ya no permite pegar ni importar otra).
+
