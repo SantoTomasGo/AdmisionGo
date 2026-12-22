@@ -64,9 +64,10 @@ async function fuentes() {
 }
 
 // base: URL absoluta o relativa de la plataforma. Devuelve un Blob PNG.
-export const ESTILOS_FICHA = [['B', 'Blanco editorial'], ['A', 'Panel verde'], ['C', 'Foto completa']];
+export const ESTILOS_FICHA = [['D', 'Tarjetas (diseño Canva)'], ['B', 'Blanco editorial'], ['A', 'Panel verde'], ['C', 'Foto completa']];
+export const ESTILO_FICHA_DEFECTO = 'D';
 
-export async function componerFicha({ carrera, valor, condiciones, base, estilo = 'B', genero = null }) {
+export async function componerFicha({ carrera, valor, condiciones, base, estilo = ESTILO_FICHA_DEFECTO, genero = null }) {
   const d = datosFicha({ carrera, valor, condiciones });
   const raiz = base ?? '';
   const [foto, logo] = await Promise.all([
@@ -163,7 +164,65 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
   };
 
   const recortar = (v, min, max) => Math.max(min, Math.min(max, v));
-  if (estilo === 'A') {
+  const centrado = (t, y, font, color) => { c.font = font; c.fillStyle = color; c.fillText(t, (W - c.measureText(t).width) / 2, y); };
+  const espCentrado = (t, y, font, color, track = 2.5) => esp((W - espLen(t, font, track)) / 2, y, t, font, color, track);
+  if (estilo === 'D') {
+    // D · tarjetas (propuesta hecha en Canva, aprobada por Eduardo el 22-12): foto arriba con la etiqueta coral,
+    // título centrado, tres tarjetas con los datos, valores con la cuota en coral y botón blanco.
+    const TARJ = '#0B4A41', LABT = '#2FBFA9';
+    const tarjetas = [['Título', d.titulo], ...d.datos.filter(([k]) => k !== 'Modalidad')].slice(0, 3);
+    const bloque = (y0) => {
+      let y = y0;
+      // Título centrado (hasta 2 líneas; se achica si no cabe).
+      let tit = `700 104px ${OSW}`, paso = 112, lineas = envolver(d.nombre.toUpperCase(), tit, W - 2 * M);
+      for (let t = 96; lineas.length > 2 && t >= 64; t -= 8) { tit = `700 ${t}px ${OSW}`; paso = Math.round(t * 1.08); lineas = envolver(d.nombre.toUpperCase(), tit, W - 2 * M); }
+      for (const l of lineas) { centrado(l, y, tit, BLANCO); y += paso; }
+      y += 22;
+      centrado(d.institucion, y, `400 34px ${RO}`, BLANCO); y += 70;
+      // Tarjetas de datos, del mismo alto.
+      const gap = 18, n = tarjetas.length, tw = (W - 2 * 60 - gap * (n - 1)) / n, FV = `700 32px ${RC}`;
+      const contenidos = tarjetas.map(([, v]) => envolver(v, FV, tw - 36).slice(0, 4));
+      const th = 64 + Math.max(...contenidos.map((ls) => ls.length)) * 38 + 22;
+      tarjetas.forEach(([k], i) => {
+        const x = 60 + i * (tw + gap);
+        c.fillStyle = TARJ; c.beginPath(); c.roundRect(x, y, tw, th, 22); c.fill();
+        const lab = k.toUpperCase();
+        esp(x + (tw - espLen(lab, LAB, 1.5)) / 2, y + 22, lab, LAB, LABT, 1.5);
+        c.font = FV; c.fillStyle = BLANCO;
+        contenidos[i].forEach((l, j) => c.fillText(l, x + (tw - c.measureText(l).width) / 2, y + 62 + j * 38));
+      });
+      y += th + 34;
+      if (d.valores.length) {
+        espCentrado(d.tituloValores.replace(' · ', ' '), y, LAB, CORAL, 2); y += 48;
+        const cw = (W - 2 * 60) / d.valores.length;
+        d.valores.forEach(([k, v, antes], i) => {
+          const cx = 60 + i * cw + cw / 2;
+          if (i) { c.fillStyle = '#1F6B60'; c.fillRect(60 + i * cw - 1, y + 4, 2, 100); }
+          c.font = `400 28px ${RO}`; c.fillStyle = CLARO; const kw = c.measureText(k).width; c.fillText(k, cx - kw / 2, y);
+          const ultimo = i === d.valores.length - 1 && d.valores.length === 3;
+          c.font = `700 58px ${OSW}`; c.fillStyle = ultimo ? CORAL : BLANCO; const vw = c.measureText(v).width; c.fillText(v, cx - vw / 2, y + 40);
+          if (antes) { c.font = `400 22px ${RO}`; c.fillStyle = SUAVE; const aw = c.measureText(antes).width; c.fillText(antes, cx - aw / 2, y + 110); c.fillRect(cx - aw / 2, y + 122, aw, 2); }
+        });
+        y += d.valores.some(([, , a]) => a) ? 150 : 124;
+      }
+      c.fillStyle = '#1F6B60'; c.fillRect(60, y, W - 120, 2); y += 28;
+      // Botón blanco a todo el ancho.
+      c.fillStyle = BLANCO; c.beginPath(); c.roundRect(60, y, W - 120, 80, 40); c.fill();
+      espCentrado('RESPÓNDEME Y TE ASESORO', y + 20, `700 36px ${RC}`, OSCURO, 1.5); y += 80 + 22;
+      if (d.nota) { centrado(d.nota, y, `400 25px ${RO}`, BLANCO); y += 36; }
+      return y - y0;
+    };
+    const alto = medir(bloque);
+    const FH = recortar(H - alto - 60, 480, 1020);
+    c.fillStyle = OSCURO; c.fillRect(0, 0, W, H);
+    const horizontal = foto && foto.naturalWidth > foto.naturalHeight;
+    foto_(horizontal ? 0 : 150, 118, FH - 118); bandaLogo();
+    // Etiqueta coral montada sobre el borde inferior de la foto.
+    const et = d.etiqueta, ew = espLen(et, `700 27px ${RC}`, 2) + 80;
+    c.fillStyle = CORAL; c.beginPath(); c.roundRect(60, FH - 34, ew, 66, 33); c.fill();
+    esp(100, FH - 16, et, `700 27px ${RC}`, OSCURO, 2);
+    bloque(FH + 66);
+  } else if (estilo === 'A') {
     // A · panel verde: foto arriba hasta donde empieza el texto, que queda pegado abajo.
     const bloque = (y0) => {
       let y = y0;

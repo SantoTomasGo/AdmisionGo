@@ -5,7 +5,7 @@ import '../theme/atender.css';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
 import { TIPOS, generar, ordenarPlantillas, plantillaPara } from '../lib/mensajes.js';
-import { componerFicha, blobABase64, ESTILOS_FICHA } from '../lib/ficha.js';
+import { componerFicha, blobABase64, ESTILOS_FICHA, ESTILO_FICHA_DEFECTO } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
@@ -42,7 +42,7 @@ const vistaWsp = (t) => escHtml(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replac
 
 export default function Atender() {
   const { carreras, perfil, setPerfil, plantillas, avisar } = useApp();
-  const estilo = perfil?.estilo_ficha ?? 'B';
+  const estilo = perfil?.estilo_ficha ?? ESTILO_FICHA_DEFECTO;
   const nav = useNavigate();
   const [params] = useSearchParams();
   const queryKey = params.toString();
