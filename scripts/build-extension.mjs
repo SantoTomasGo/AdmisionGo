@@ -28,5 +28,8 @@ if (process.argv.includes('--pages')) {
   await mkdir('dist/ext', { recursive: true });
   await cp('dist-ext/extension.zip', 'dist/ext/extension.zip');
   await cp('dist-ext/version.json', 'dist/ext/version.json');
+  // Versión de la web publicada: la lee PUBLICAR_ADMISIONGO.bat para confirmar que Pages terminó.
+  const web = JSON.parse(await readFile('package.json', 'utf8')).version;
+  await writeFile('dist/version-web.json', JSON.stringify({ version: web }));
 }
 console.log(`dist-ext/extension.zip listo (versión ${version})`);
