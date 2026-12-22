@@ -31,14 +31,17 @@
   async function redactar(m) {
     const notas = [];
     // 1) Correo nuevo.
-    let para = buscar(PARA);
-    if (!para) {
-      const nuevo = buscar(NUEVO) || Array.from(document.querySelectorAll('button')).find((b) => visible(b) && /^Nuevo( correo)?$/i.test((b.innerText || '').trim()));
-      if (!nuevo) throw new Error('no encontré el botón «Nuevo correo» de Outlook web');
-      nuevo.click();
-      para = await esperar(() => buscar(PARA));
-      if (!para) throw new Error('Outlook web no abrió el correo nuevo');
-    }
+    // Siempre un correo NUEVO: nunca se escribe sobre un borrador que ya estaba abierto (se mezclaban correos).
+    const previos = new Set(Array.from(document.querySelectorAll(PARA.join(','))));
+    const nuevo = buscar(NUEVO) || Array.from(document.querySelectorAll('button')).find((b) => visible(b) && /^Nuevo( correo)?$/i.test((b.innerText || '').trim()));
+    if (!nuevo) throw new Error('no encontré el botón «Nuevo» de Outlook web');
+    nuevo.click();
+    const para = await esperar(() => Array.from(document.querySelectorAll(PARA.join(','))).find((e) => visible(e) && !previos.has(e)));
+    if (!para) throw new Error('Outlook web no abrió el correo nuevo');
+    // Todo lo demás se busca dentro de ESTE correo (el contenedor que tiene su Para y su cuerpo).
+    let caja = para.parentElement;
+    while (caja && caja !== document.body && !caja.querySelector(CUERPO.join(','))) caja = caja.parentElement;
+    const dentro = (lista) => { for (const s of lista) { const e = Array.from((caja || document).querySelectorAll(s)).find(visible); if (e) return e; } return null; };
     await pausa(500);
     // 2) Destinatario: se escribe y se cierra con ";" para que Outlook lo convierta en contacto.
     // Solo el correo, sin «;» ni espacios: Outlook lo convierte en contacto con Enter (o al salir del campo).
@@ -47,19 +50,25 @@
       para.focus();
       document.execCommand('insertText', false, destino);
       await pausa(1200);
-      for (const t of ['keydown', 'keyup']) para.dispatchEvent(new KeyboardEvent(t, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-      await pausa(700);
+      // Outlook ofrece «Usar esta dirección: …»: se elige esa opción; si no aparece, Enter.
+      const usar = await esperar(() => Array.from(document.querySelectorAll('[role="option"], [role="menuitem"], button, div')).find((e) => visible(e) && e.children.length < 4 && /^Usar esta direcci[oó]n/i.test((e.innerText || '').trim())), 2500);
+      if (usar) usar.click();
+      else for (const t of ['keydown', 'keyup']) para.dispatchEvent(new KeyboardEvent(t, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+      await pausa(900);
       // Si quedó texto suelto con caracteres de más (p. ej. «correo;»), se limpia.
       const suelto = (para.innerText || '').trim();
       if (/[;,]\s*$/.test(suelto)) { para.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, destino); await pausa(600); }
     }
     // 3) Asunto.
-    const asunto = buscar(ASUNTO);
+    const asunto = dentro(ASUNTO);
     if (asunto) fijarInput(asunto, m.asunto || ''); else notas.push('escribe tú el asunto');
     // 4) Cuerpo (HTML con logo, banner y firma incrustados).
-    const cuerpo = buscar(CUERPO);
+    const cuerpo = dentro(CUERPO);
     if (!cuerpo) throw new Error('no encontré el cuerpo del mensaje en Outlook web');
+    // El cuerpo nuevo trae la firma automática de Outlook u otro contenido: se borra antes de pegar.
     cuerpo.focus();
+    document.execCommand('selectAll'); document.execCommand('delete');
+    await pausa(300);
     const dt = new DataTransfer(); dt.setData('text/html', m.html || ''); dt.setData('text/plain', m.texto || '');
     cuerpo.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
     const muestra = String(m.texto || '').replace(/\s+/g, ' ').trim().slice(0, 25);
@@ -80,7 +89,7 @@
     if (!puede || notas.length) {
       chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'correo', preparado: true, email: m.para, nombre: m.nombre, telefono: m.telefono, texto: m.texto }).catch(() => {});
       avisar('correo listo', notas.length ? `revisa: ${notas.join(', ')}; luego presiona Enviar` : 'revisa y presiona Enviar');
-      vigilarEnvio(m);
+      vigilarEnvio(m, para);
       return { ok: true, enviado: false, notas };
     }
     await chrome.storage.local.remove('admisiongoCorreoAuto').catch(() => {});
@@ -89,23 +98,23 @@
     // y se reintenta (clic y, si no, Ctrl+Enter) hasta que el correo se cierre.
     let ok = false;
     for (let intento = 0; intento < 4 && !ok; intento++) {
-      const enviar = await esperar(() => { const b = buscar(ENVIAR); return b && b.getAttribute('aria-disabled') !== 'true' && !b.disabled ? b : null; }, 20000);
+      const enviar = await esperar(() => { const b = dentro(ENVIAR) || buscar(ENVIAR); return b && b.getAttribute('aria-disabled') !== 'true' && !b.disabled ? b : null; }, 20000);
       if (enviar) enviar.click();
       else cuerpo.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', ctrlKey: true, bubbles: true, cancelable: true }));
-      ok = await esperar(() => !buscar(PARA), 8000);
+      ok = await esperar(() => !para.isConnected || !visible(para), 8000);
     }
-    if (!ok) { avisar('correo listo', 'no pude presionar Enviar; presiónalo tú y el recorrido sigue solo'); vigilarEnvio(m); return { ok: true, enviado: false, notas: ['presiona Enviar'] }; }
+    if (!ok) { avisar('correo listo', 'no pude presionar Enviar; presiónalo tú y el recorrido sigue solo'); vigilarEnvio(m, para); return { ok: true, enviado: false, notas: ['presiona Enviar'] }; }
     chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'correo', preparado: false, email: m.para, nombre: m.nombre, telefono: m.telefono, texto: m.texto }).catch(() => {});
     avisar('correo enviado', `${m.para}; vuelvo al CRM para tipificar`);
     return { ok: true, enviado: true };
   }
 
   // Uno a uno: cuando el ejecutivo presiona Enviar (se cierra el correo), se ofrece tipificar en el CRM.
-  function vigilarEnvio(m) {
+  function vigilarEnvio(m, el) {
     const fin = Date.now() + 15 * 60000;
     const t = setInterval(() => {
       if (Date.now() > fin) return clearInterval(t);
-      if (!buscar(PARA)) {
+      if (el ? (!el.isConnected || !visible(el)) : !buscar(PARA)) {
         clearInterval(t);
         chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'correo', preparado: false, email: m.para, nombre: m.nombre, telefono: m.telefono, texto: m.texto }).catch(() => {});
       }

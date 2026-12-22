@@ -240,3 +240,6 @@ Pendiente:
 - Outlook web: destinatario sin «;» ni caracteres extra; se confirma con Enter y se limpia si queda texto suelto.
 - Uno a uno semiautomático: checks «Enviar solo» (Outlook web) y «Tipificar solo» (WhatsApp y Outlook web) → mensaje auto-uno → storage admisiongoCorreoAuto / admisiongoTipificarAuto (10 min); crm.js tipifica solo al confirmarse el envío.
 
+- Outlook web: siempre abre un correo NUEVO (no reutiliza borradores abiertos), todo se busca dentro de ese correo, elige «Usar esta dirección», borra el cuerpo antes de pegar y el logo va sobre fondo verde opaco (modo oscuro).
+- Cotizador: vigencia 24/48 h (cond.validez, por defecto 24) que se agrega al texto, correo y WhatsApp de la propuesta; panel sobrio (tarjeta blanca, filas, sin degradados).
+

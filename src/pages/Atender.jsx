@@ -34,7 +34,7 @@ const guardarAdjunto = (k, v) => localStorage.setItem('st-admision-adjuntos', JS
 // "Quitar saludo inicial" se recuerda por contacto durante 24 horas (después vuelve el saludo).
 const claveSaludo = (c) => { const k = String(c?.telefono || '').replace(/\D/g, '').slice(-9) || String(c?.email || '').trim().toLowerCase(); return k ? `st-admision-saludo-${k}` : ''; };
 const leerSaludo = (c) => { try { const m = JSON.parse(localStorage.getItem(claveSaludo(c)) || 'null'); return m && dentroDeUltimas24Horas(m.fecha) ? m.valor : null; } catch { return null; } };
-const SIN_CONDICIONES = { descArancel: '', descMatricula: '' };
+const SIN_CONDICIONES = { descArancel: '', descMatricula: '', validez: 24 };
 const tipoDeUrl = (params) => {
   const t = params.get('remarketing') === '1' ? 'remarketing' : params.get('tipo');
   return t === 'cotizacion' ? 'propuesta' : t;
@@ -521,18 +521,18 @@ export default function Atender() {
   const plantillaCotizar = mensajesCanal.find((p) => ['cotizacion', 'propuesta'].includes(p.categoria));
   const cotizacion = carrera && (tipo === 'propuesta' ? (
     <section className="at-cotiza" aria-label="Cotización">
-      <header><span className="at-cotiza-tag">Cotización</span>{valor && <EstadoDato estado={valor.estado} />}</header>
-      {campana && <div className="at-cotiza-camp"><b>Campaña {campana.porcentaje}%</b> del {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}{Number(cond.descArancel) !== campana.porcentaje && <button type="button" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar</button>}<small>{campana.condicion}</small></div>}
-      <div className="at-cotiza-cuota">
-        <span>Mensualidad</span>
-        <b>{k?.cuota ? pesos(k.cuota) : 'Por confirmar'}</b>
-        {k?.cuota && <small>{k.cuotas} cuotas{k.da ? ` · antes ${pesos(Math.round(k.arancel / k.cuotas))}` : ''}</small>}
+      <header><h3>Cotización</h3>{valor && <EstadoDato estado={valor.estado} />}</header>
+      <div className="at-cotiza-vig">
+        <span>Válida por</span>
+        <div className="at-seg" role="group" aria-label="Vigencia de la cotización">{[24, 48].map((h) => { const on = Number(cond.validez || 24) === h; return <button key={h} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, validez: h })}>{h} horas</button>; })}</div>
       </div>
-      <dl>
+      {campana && <div className="at-cotiza-camp"><span><b>Campaña {campana.porcentaje}%</b> · {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}</span>{Number(cond.descArancel) !== campana.porcentaje && <button type="button" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar</button>}<small>{campana.condicion}</small></div>}
+      <dl className="at-cotiza-filas">
+        <div className="principal"><dt>Mensualidad{k?.cuota ? ` · ${k.cuotas} cuotas` : ''}</dt><dd>{k?.cuota ? <>{k.da ? <s>{pesos(Math.round(k.arancel / k.cuotas))}</s> : null}{pesos(k.cuota)}</> : 'Por confirmar'}</dd></div>
         <div><dt>Matrícula</dt><dd>{k?.matricula != null ? <>{k.dm ? <s>{pesos(k.matricula)}</s> : null}{pesos(k.matriculaFinal)}</> : 'Por confirmar'}</dd></div>
         <div><dt>Arancel anual</dt><dd>{k?.arancel != null ? <>{k.da ? <s>{pesos(k.arancel)}</s> : null}{pesos(k.arancelFinal)}</> : 'Por confirmar'}</dd></div>
+        {k?.ahorro > 0 && <div className="ahorro"><dt>Ahorro primer año</dt><dd>{pesos(k.ahorro)}</dd></div>}
       </dl>
-      {k?.ahorro > 0 && <p className="at-cotiza-ahorro">Ahorra {pesos(k.ahorro)} el primer año</p>}
       {valor && <div className="at-cotiza-desc">
         <h4>Descuento en arancel</h4>
         {DESC.aplica(valor) ? <>
@@ -549,7 +549,7 @@ export default function Atender() {
     </section>
   ) : plantillaCotizar && (
     <button type="button" className="at-cotiza-ir" onClick={() => elegirPlantilla(plantillaCotizar)}>
-      <span className="at-cotiza-tag">Cotización</span>
+      <span className="at-cotiza-ir-t">Cotización</span>
       <b>Cotizar {carrera.nombre}</b>
       <small>{campana ? `Campaña vigente: ${campana.porcentaje}% · ` : ''}valores, descuentos y PDF</small>
     </button>

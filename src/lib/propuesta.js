@@ -44,6 +44,15 @@ function filasValores(k) {
   return f;
 }
 
+// Vigencia de la cotización (la elige el ejecutivo: 24 o 48 horas desde que se prepara).
+export function textoVigencia(condiciones, ahora = new Date()) {
+  const h = Number(condiciones?.validez);
+  if (![24, 48].includes(h)) return '';
+  const hasta = new Date(ahora.getTime() + h * 3600000);
+  const f = hasta.toLocaleString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  return `Esta cotización es válida por ${h} horas (hasta el ${f}).`;
+}
+
 export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, ejecutivo }) {
   const k = calcular(valor, condiciones);
   const l = [`Hola ${primerNombre(cliente?.nombre) || ''}:`.replace(' :', ':'), ''];
@@ -51,6 +60,7 @@ export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, 
   for (const [a, b] of filasFicha(carrera)) l.push(`• ${a}: ${b}`);
   if (k) { l.push(''); for (const [a, b] of filasValores(k)) l.push(`• ${a}: ${b}`); }
   else l.push('', '• Valores: por confirmar con la lista oficial vigente.');
+  if (k && textoVigencia(condiciones)) l.push('', textoVigencia(condiciones));
   l.push('', '¿Te ayudo a reservar tu cupo?');
   if (ejecutivo?.nombre) l.push('', ejecutivo.nombre, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
   return l.join('\n');
@@ -74,6 +84,7 @@ ${filasFicha(carrera).map(fila).join('')}
 ${k ? filasValores(k).map(fila).join('') : fila(['Valores', 'Por confirmar con la lista oficial vigente'])}
 ${destacado}
 </table>
+${k && textoVigencia(condiciones) ? `<p style="margin:12px 0 0;font-size:10pt;color:#00362F"><b>${esc(textoVigencia(condiciones))}</b></p>` : ''}
 ${seccionesCorreo(carrera, valor)}
 <p style="margin:18px 0 0">¿Te ayudo a reservar tu cupo? Responde este correo o escríbeme por WhatsApp y lo dejamos listo.</p>
 ${firma}
@@ -126,6 +137,7 @@ export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaj
     if (k.cuota) l.push(`• *Mensualidad: ${k.cuotas} cuotas de ${pesos(k.cuota)}* aprox.`);
     if (k.ahorro > 0) l.push(`✅ Ahorras *${pesos(k.ahorro)}* con tus descuentos`);
   } else l.push('💳 Valores: por confirmar con la lista oficial vigente.');
+  if (k && textoVigencia(condiciones)) l.push('', `⏳ _${textoVigencia(condiciones)}_`);
   l.push('', '¿Te ayudo a reservar tu cupo? 🙌');
   if (ejecutivo?.nombre) l.push('', `*${ejecutivo.nombre}*`, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
   return l.join('\n');
