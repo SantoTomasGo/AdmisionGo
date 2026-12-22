@@ -251,3 +251,5 @@ Pendiente:
 
 - Outlook web: espera el botón «Nuevo» hasta 25 s (atajo N si no); tras soltar la malla pulsa «Adjuntar como alternativa» (OneDrive la dejaba como enlace) y, al enviar, «Enviar de todos modos» si aparece el aviso.
 
+- Atender: «Nuevo» limpia de verdad (también carrera del CRM y los datos del enlace) y enfoca el nombre. Botón «Enviar todo» (WhatsApp + correo por Outlook web con ficha y malla) para cualquier cliente con teléfono y correo, también uno nuevo sin CRM.
+

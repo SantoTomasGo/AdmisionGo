@@ -362,6 +362,15 @@ export default function Atender() {
   }
 
   // Evita dobles clics y que un error deje la pantalla esperando para siempre.
+  const [encadenarCorreo, setEncadenarCorreo] = useState(false);
+  const forzarWeb = useRef(false);
+  const enviarTodo = async (turno) => {
+    await enviarWsp(turno);
+    if (turno !== cliente.current) return;
+    forzarWeb.current = true;
+    setEncadenarCorreo(true);
+    setCanal('outlook');
+  };
   const accion = (fn) => async () => {
     if (enCurso.current) return;
     const turno = cliente.current;
@@ -418,7 +427,8 @@ export default function Atender() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
     const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] };
     let r;
-    const usaWeb = outlookWeb || params.get('owa') === '1' || params.get('auto') === '1';
+    const usaWeb = outlookWeb || forzarWeb.current || params.get('owa') === '1' || params.get('auto') === '1';
+    forzarWeb.current = false;
     if (usaWeb && params.get('auto') !== '1') { avisarFlujo(); if (correoSolo) window.postMessage({ fuente: 'admision-st', tipo: 'auto-uno', email: cli.email?.trim(), telefono: cli.telefono, correo: true }, '*'); }
     if (usaWeb) r = await abrirEnOutlookWeb({ ...datosCorreo, nombre: cli.nombre, telefono: cli.telefono });
     else r = await abrirEnOutlook(await armarEml(datosCorreo), nombreEml(asunto));
@@ -443,7 +453,7 @@ export default function Atender() {
   }
 
   // ---------- Pantalla: todo a la vista, sin desplazar la página ----------
-  const limpiar = () => { nuevoCliente(); setPost(null); setCli(NUEVO); setCarreraId(null); setQ(''); setFrase(''); };
+  const limpiar = () => { nuevoCliente(); setPost(null); setCli(NUEVO); setCarreraId(null); setCarreraCrm(''); setQ(''); setFrase(''); setEncadenarCorreo(false); if (params.toString()) nav('/atender', { replace: true }); setTimeout(() => document.getElementById('at-nombre')?.focus(), 50); };
   const soltarCarrera = () => { setCarreraId(null); setCarreraCrm(''); setQ(''); setVerCarreras(true); };
   const elegirCarrera = (id) => { setCarreraId(id); setVerCarreras(false); };
   const sinPerderFoco = (e) => e.preventDefault(); // el clic en una lista no debe cerrarla antes de elegir
@@ -649,6 +659,13 @@ export default function Atender() {
     return () => clearTimeout(t);
   });
   const aviso = falta ? '' : bloqueo ? bloqueo.replace(' en el paso 2', '').replace('Completa en el paso 3:', 'Completa:') : faltaTelefono ? 'Agrega el teléfono para enviar por WhatsApp.' : '';
+  // «Enviar todo», segundo paso: con el canal ya en Outlook y el correo armado, se abre en Outlook web.
+  useEffect(() => {
+    if (!encadenarCorreo || canal !== 'outlook' || ocupado || !gen || falta) return undefined;
+    const t = setTimeout(() => { setEncadenarCorreo(false); forzarWeb.current = true; accion(abrirOutlook)(); }, 1500);
+    return () => clearTimeout(t);
+  }, [encadenarCorreo, canal, ocupado, gen, falta]); // eslint-disable-line react-hooks/exhaustive-deps
+  const puedeTodo = canal === 'whatsapp' && !celular && Boolean(cli.email?.trim()) && !faltaTelefono;
   const barraEnvio = (
     <footer className="at-envio">
       {carreraCrm && !carrera && carreras.length > 0 && conValores && <p className="at-aviso">El CRM indica «{carreraCrm}» y no hay una coincidencia segura en el catálogo online. Elige la carrera para incluir ficha, valores y malla.</p>}
@@ -659,7 +676,8 @@ export default function Atender() {
       {herramientas}
       <div className="at-acciones">
         {canal === 'whatsapp'
-          ? <button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button>
+          ? <>{puedeTodo && <button type="button" className="btn grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(enviarTodo)} title="Prepara el WhatsApp y después el correo por Outlook web, con ficha y malla"><Icono n="enviar" /> Enviar todo</button>}
+            <button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
       </div>
     </footer>
