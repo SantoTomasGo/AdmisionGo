@@ -269,6 +269,8 @@
     const cerrado = await esperar(() => !dialogo.isConnected || !visible(dialogo), 10 * 60000, 400);
     b.remove();
     if (!cerrado) return setCapsule('aviso', 'el popup sigue abierto');
+    // Siempre: la misma nota también en el bloque «Notas» del panel del lead.
+    await agregarNotaPanel(envio.texto);
     const ok = await esperar(() => /\bContactado\b/.test(textoDe(panel())), 6000);
     if (ok) {
       setCapsule('tipificado', `Contactado · ${medio} · agendado para mañana`);
@@ -277,6 +279,25 @@
       envioPendiente = null; botonTipificar?.remove(); botonTipificar = null;
     }
     else setCapsule('aviso', 'el popup se cerró; revisa que el estado diga Contactado');
+  }
+
+  // Bloque «Notas» del panel del lead (textarea «Agregar una nota...» + botón «Agregar Nota»).
+  async function agregarNotaPanel(texto) {
+    if (!texto) return false;
+    const caja = await esperar(() => Array.from((panel() || document).querySelectorAll('textarea')).find((t) => visible(t) && /Agregar una nota/i.test(t.placeholder || '')), 8000);
+    if (!caja) { setCapsule('aviso', 'no encontré «Notas» del lead; pega la nota tú (botón Copiar nota)'); return false; }
+    const bloque = caja.closest('.rounded-lg') || caja.parentElement?.parentElement || panel();
+    const inicio = texto.trim().slice(0, 60);
+    if (inicio && Array.from(bloque.querySelectorAll('p')).some((x) => textoDe(x).includes(inicio))) return true; // ya estaba
+    await marcar(caja, 'nota del lead', 'pegando la nota en «Notas»');
+    caja.focus();
+    fijarValor(caja, texto);
+    const boton = await esperar(() => Array.from(bloque.querySelectorAll('button')).find((b) => /^Agregar Nota$/i.test(textoDe(b)) && !b.disabled), 5000);
+    if (!boton) { setCapsule('aviso', 'la nota quedó escrita en «Notas»; presiona Agregar Nota'); return false; }
+    clic(boton);
+    const ok = await esperar(() => !caja.isConnected || caja.value === '', 8000);
+    setCapsule(ok ? 'nota agregada' : 'aviso', ok ? 'también quedó en «Notas» del lead' : 'revisa que la nota quedó en «Notas»');
+    return Boolean(ok);
   }
 
   // Un intento a la vez; si falla, el mismo botón queda como "Reintentar tipificación".

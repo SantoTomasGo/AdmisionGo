@@ -265,3 +265,5 @@ Pendiente:
 
 - Después de cada envío real (WhatsApp o correo) fondo.js pone al frente la pestaña del CRM (ya no depende de crm.js); whatsapp.js también detecta el clic en Enviar/Enter. Cuenta regresiva visible (m:ss · sigo trabajando) en todas las esperas del recorrido y en la pausa antes del envío automático.
 
+- CRM: después de tipificar, la misma nota se pega siempre también en el bloque «Notas» del panel del lead (textarea «Agregar una nota...» + «Agregar Nota»); no la repite si ya está.
+
