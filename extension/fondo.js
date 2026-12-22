@@ -51,6 +51,12 @@ async function platformTab() {
 
 async function abrirOReutilizarAdmisionGo(url) {
   const tab = await platformTab();
+  // Si la copia local está abierta, se usa esa aunque el enlace venga con la dirección publicada.
+  if (tab?.url && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(tab.url) && url.startsWith(BASE_PAGES)) {
+    const base = new URL(tab.url).origin + '/';
+    url = base + url.slice(BASE_PAGES.length);
+    baseAdmisionGo = base; chrome.storage.local.set({ admisiongoBase: base }).catch(() => {});
+  }
   if (tab?.id != null) {
     await chrome.tabs.update(tab.id, { url, active: true });
     if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });

@@ -4,7 +4,7 @@
 import { abrirPlataforma } from './lib/plataforma.js'; // import principal
 import { TIPOS, generar, llevaFicha } from './lib/mensajes.js';
 import { componerFicha, blobABase64 } from './lib/ficha.js';
-import { PLATAFORMA } from './lib/plataforma.js';
+import { PLATAFORMA_PUBLICADA, basePlataforma } from './lib/plataforma.js';
 import { DESC } from './lib/descuentos.js';
 import { calcular } from './lib/propuesta.js';
 import { elegirValor, duracionTexto } from './lib/plantillas.js';
@@ -211,7 +211,7 @@ function verPostulante(id) {
               let imagen = null;
               if (llevaFicha(carrera, est.tipo)) {
                 aviso('Preparando la ficha de la carrera…');
-                const blob = await componerFicha({ carrera, valor: est.tipo === 'propuesta' ? elegirValor(valores, {}) : null, condiciones: est.cond, base: PLATAFORMA, estilo: db.perfil?.estilo_ficha ?? 'D', genero: generoPostulante(p) }).catch(() => null);
+                const blob = await componerFicha({ carrera, valor: est.tipo === 'propuesta' ? elegirValor(valores, {}) : null, condiciones: est.cond, base: await basePlataforma(), estilo: db.perfil?.estilo_ficha ?? 'D', genero: generoPostulante(p) }).catch(() => null);
                 if (blob) imagen = { datos: await blobABase64(blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` };
               }
               chrome.runtime.sendMessage({ tipo: 'st-whatsapp', id: uid(), telefono: telefonoWhatsApp(p.telefono), texto: gen.texto, imagen }, (r) => aviso(r?.motivo ?? 'Mensaje copiado'));
@@ -288,7 +288,7 @@ async function revisarVersion() {
   if (!gestionada) {
     t.textContent = 'Esta copia no se actualiza sola. Instálala una vez con el instalador (2 minutos).';
     b.textContent = 'Ver cómo';
-    b.onclick = async () => { await chrome.tabs.create({ url: `${PLATAFORMA}ext/` }); window.close(); };
+    b.onclick = async () => { await chrome.tabs.create({ url: `${PLATAFORMA_PUBLICADA}ext/` }); window.close(); };
     return;
   }
   if (r?.enDisco) {
