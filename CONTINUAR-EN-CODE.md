@@ -281,3 +281,5 @@ Pendiente:
 
 - Outlook web: ignora la misma solicitud repetida en 3 min y reconoce el borrador abierto por la burbuja del destinatario (no solo el texto del campo); antes daba «no abrió el correo nuevo» con el correo ya armado.
 
+- Cápsula: lugar fijo por página (CRM abajo-izquierda, WhatsApp arriba-derecha, AdmisionGo izquierda sobre la mitad baja), sin arrastre; botón «A» para tamaño compacto. Reloj de espera: botón para pasar a píldora compacta (se recuerda).
+

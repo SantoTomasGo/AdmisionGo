@@ -64,13 +64,21 @@
   // Cuenta regresiva visible en la cápsula: el ejecutivo ve que la extensión sigue trabajando.
   const reloj = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   // Tarjeta grande en pantalla durante las esperas: reloj, barra de avance y una frase que tranquiliza.
+  let relojChico = false;
+  leer('admisiongoRelojChico', false).then((v) => { relojChico = Boolean(v); }).catch(() => {});
   function pantallaEspera(titulo, restante = 0, total = 1, detalle = '') {
     let d = document.getElementById('admisiongo-espera');
     if (!titulo) { d?.remove(); return; }
     if (!d) {
       d = document.createElement('div'); d.id = 'admisiongo-espera';
-      d.innerHTML = '<style>#admisiongo-espera{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2147483646;width:min(440px,92vw);background:#004F45;color:#fff;border-radius:16px;padding:14px 18px 16px;box-shadow:0 12px 32px rgba(0,0,0,.28);font-family:Roboto,Arial,sans-serif;border-bottom:4px solid #F26549}#admisiongo-espera .t{font:600 13px/1.3 Roboto,Arial,sans-serif;letter-spacing:.3px;opacity:.92;display:flex;align-items:center;gap:8px}#admisiongo-espera .t i{width:9px;height:9px;border-radius:50%;background:#F26549;animation:agLatido 1.2s ease-in-out infinite}#admisiongo-espera .r{font:700 34px/1.1 "Oswald","Roboto Condensed",Arial,sans-serif;margin:6px 0 8px}#admisiongo-espera .b{height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}#admisiongo-espera .b span{display:block;height:100%;background:#F26549;border-radius:9px;transition:width 1s linear}#admisiongo-espera .d{font-size:12px;opacity:.85;margin-top:8px;line-height:1.35}@keyframes agLatido{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}</style><div class="t"><i></i><span></span></div><div class="r"></div><div class="b"><span></span></div><div class="d"></div>';
+      d.innerHTML = '<style>#admisiongo-espera{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2147483646;width:min(440px,92vw);background:#004F45;color:#fff;border-radius:16px;padding:14px 18px 16px;box-shadow:0 12px 32px rgba(0,0,0,.28);font-family:Roboto,Arial,sans-serif;border-bottom:4px solid #F26549}#admisiongo-espera .t{font:600 13px/1.3 Roboto,Arial,sans-serif;letter-spacing:.3px;opacity:.92;display:flex;align-items:center;gap:8px}#admisiongo-espera .t i{width:9px;height:9px;border-radius:50%;background:#F26549;animation:agLatido 1.2s ease-in-out infinite}#admisiongo-espera .r{font:700 34px/1.1 "Oswald","Roboto Condensed",Arial,sans-serif;margin:6px 0 8px}#admisiongo-espera .b{height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}#admisiongo-espera .b span{display:block;height:100%;background:#F26549;border-radius:9px;transition:width 1s linear}#admisiongo-espera .d{font-size:12px;opacity:.85;margin-top:8px;line-height:1.35}#admisiongo-espera .x{position:absolute;top:8px;right:10px;border:0;border-radius:6px;background:rgba(255,255,255,.16);color:#fff;font:700 11px Arial;padding:3px 7px;cursor:pointer}#admisiongo-espera.chico{width:auto;min-width:170px;padding:6px 12px 8px;border-radius:999px;top:10px}#admisiongo-espera.chico .t span,#admisiongo-espera.chico .d{display:none}#admisiongo-espera.chico .t{position:absolute;left:12px;top:12px}#admisiongo-espera.chico .r{font-size:17px;margin:0 30px 4px 18px}#admisiongo-espera.chico .b{height:4px}#admisiongo-espera.chico .x{top:6px;right:8px}@keyframes agLatido{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}</style><div class="t"><i></i><span></span></div><div class="r"></div><div class="b"><span></span></div><div class="d"></div><button type="button" class="x" title="Reloj compacto / grande"></button>';
       document.body.append(d);
+      // Grande o compacto (se recuerda): el compacto es una píldora con el tiempo y la barra.
+      const x = d.querySelector('.x');
+      const poner = (chico) => { d.classList.toggle('chico', chico); x.textContent = chico ? '⤢' : '–'; };
+      poner(relojChico);
+      x.onclick = (e) => { e.stopPropagation(); relojChico = !relojChico; poner(relojChico); guardar('admisiongoRelojChico', relojChico); };
+      for (const t of ['pointerdown', 'mousedown', 'focusin']) d.addEventListener(t, (e) => e.stopPropagation());
     }
     d.querySelector('.t span').textContent = titulo;
     d.querySelector('.r').textContent = reloj(restante);

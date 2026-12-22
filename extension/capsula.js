@@ -1,10 +1,17 @@
 // Cápsula única de AdmisionGo: la misma en la plataforma, el CRM y WhatsApp.
-// - Posición (relativa a la ventana) y minimizado se comparten: si la mueves en una página, queda igual en todas.
+// - Posición fija por página (decisión de Eduardo, 22-12-2026): CRM abajo a la izquierda, WhatsApp arriba a la
+//   derecha, AdmisionGo a la izquierda sobre la mitad baja. Siempre en el mismo lugar; no se arrastra.
+// - Tamaño normal o compacto (botón «A»), y minimizado: se comparten entre páginas.
 // - El registro (log) es uno solo para todo el flujo: cada página escribe en él a través de fondo.js.
 // - Los botones son propios de cada página (zona), pero viven dentro de la misma cápsula.
 (() => {
   'use strict';
   const CLAVE_POS = 'admisiongoCapsula', CLAVE_LOG = 'admisiongoLog';
+  const LUGAR = {
+    crm: { left: '30px', bottom: '8px', top: 'auto', right: 'auto' },
+    whatsapp: { right: '20px', top: '76px', left: 'auto', bottom: 'auto' },
+    plataforma: { left: '12px', bottom: '200px', top: 'auto', right: 'auto' },
+  };
   const VERDE = '#004f45', ROJO = '#8b1e2d';
 
   function crear(pagina) {
@@ -12,15 +19,16 @@
     const version = chrome.runtime.getManifest().version;
     const caja = document.createElement('aside');
     caja.dataset.admisiongoCapsula = pagina;
-    caja.innerHTML = '<div data-cab><b></b><span data-acc><button type="button" data-ver title="Ver el registro de todo el flujo">log</button><button type="button" data-min></button></span></div>'
+    caja.innerHTML = '<div data-cab><b></b><span data-acc><button type="button" data-tam title="Tamaño compacto / normal">A</button><button type="button" data-ver title="Ver el registro de todo el flujo">log</button><button type="button" data-min></button></span></div>'
       + '<div data-cuerpo><div data-texto></div><div data-zona></div><ol data-log></ol><button type="button" data-copiar>Copiar log</button></div>';
     Object.assign(caja.style, { position: 'fixed', left: '14px', bottom: '14px', zIndex: '2147483647', width: '290px', padding: '8px 10px', borderRadius: '10px', background: VERDE, color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 20px #0004', userSelect: 'none' });
     const $ = (s) => caja.querySelector(s);
     $('[data-cab] b').textContent = `AdmisionGo ${version}`;
-    Object.assign($('[data-cab]').style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'move', font: '600 12px Arial,sans-serif' });
+    Object.assign($('[data-cab]').style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'default', font: '600 12px Arial,sans-serif' });
     $('[data-acc]').style.cssText = 'display:flex;gap:4px';
     const chico = { border: 0, borderRadius: '5px', padding: '0 7px', background: '#d9fdd3', color: VERDE, font: '700 12px Arial', lineHeight: '18px', cursor: 'pointer' };
-    Object.assign($('[data-ver]').style, chico); Object.assign($('[data-min]').style, chico);
+    Object.assign($('[data-ver]').style, chico); Object.assign($('[data-min]').style, chico); Object.assign($('[data-tam]').style, chico);
+    Object.assign(caja.style, LUGAR[pagina] || LUGAR.crm);
     $('[data-texto]').style.cssText = 'margin-top:5px;line-height:1.35;font-weight:600';
     const zona = $('[data-zona]');
     zona.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
@@ -35,22 +43,27 @@
       caja.dataset.min = si ? '1' : '0';
       $('[data-min]').textContent = si ? '+' : '−';
       $('[data-cuerpo]').style.display = si ? 'none' : 'block';
-      caja.style.width = si ? 'auto' : '290px';
+      caja.style.width = si ? 'auto' : (caja.dataset.compacta === '1' ? '215px' : '290px');
     };
-    const ubicar = (fx, fy) => {
-      const left = Math.max(4, Math.min(innerWidth - caja.offsetWidth - 4, fx * innerWidth));
-      const top = Math.max(4, Math.min(innerHeight - caja.offsetHeight - 4, fy * innerHeight));
-      Object.assign(caja.style, { left: `${left}px`, top: `${top}px`, right: 'auto', bottom: 'auto' });
+    // Compacta: más angosta, letra y botones más chicos.
+    const compactar = (si) => {
+      caja.dataset.compacta = si ? '1' : '0';
+      caja.style.font = si ? '11px Arial,sans-serif' : '13px Arial,sans-serif';
+      caja.style.padding = si ? '6px 8px' : '8px 10px';
+      $('[data-tam]').textContent = si ? 'A+' : 'A';
+      zona.querySelectorAll('button').forEach((b) => { b.style.padding = si ? '3px 6px' : '6px 9px'; b.style.fontSize = si ? '10.5px' : '12px'; });
+      plegar(caja.dataset.min === '1');
     };
     let pos = null;
     const guardar = () => {
       const r = caja.getBoundingClientRect();
-      pos = { fx: r.left / innerWidth, fy: r.top / innerHeight, min: caja.dataset.min === '1' };
+      pos = { fx: r.left / innerWidth, fy: r.top / innerHeight, min: caja.dataset.min === '1', compacta: caja.dataset.compacta === '1' };
       chrome.storage.local.set({ [CLAVE_POS]: pos }).catch(() => {});
     };
-    const aplicar = (p) => { if (!p) return; pos = p; plegar(Boolean(p.min)); if (Number.isFinite(p.fx) && Number.isFinite(p.fy)) ubicar(p.fx, p.fy); };
+    const aplicar = (p) => { if (!p) return; pos = p; compactar(Boolean(p.compacta)); plegar(Boolean(p.min)); Object.assign(caja.style, LUGAR[pagina] || LUGAR.crm); };
 
     $('[data-min]').onclick = (e) => { e.stopPropagation(); plegar(caja.dataset.min !== '1'); guardar(); };
+    $('[data-tam]').onclick = (e) => { e.stopPropagation(); compactar(caja.dataset.compacta !== '1'); guardar(); };
     $('[data-ver]').onclick = (e) => { e.stopPropagation(); verLog = !verLog; if (verLog) plegar(false); pintar(); };
     copiar.onclick = async (e) => {
       e.stopPropagation();
@@ -58,15 +71,7 @@
       try { await navigator.clipboard.writeText(texto); copiar.textContent = 'Log copiado ✓'; } catch { copiar.textContent = 'No se pudo copiar'; }
       setTimeout(() => { copiar.textContent = 'Copiar log'; }, 1800);
     };
-    $('[data-cab]').onpointerdown = (e) => {
-      if (e.target.closest('button')) return;
-      const r = caja.getBoundingClientRect(); const dx = e.clientX - r.left, dy = e.clientY - r.top;
-      const mover = (ev) => ubicar((ev.clientX - dx) / innerWidth, (ev.clientY - dy) / innerHeight);
-      const soltar = () => { removeEventListener('pointermove', mover); guardar(); };
-      addEventListener('pointermove', mover); addEventListener('pointerup', soltar, { once: true });
-      e.preventDefault();
-    };
-    addEventListener('resize', () => { if (pos) ubicar(pos.fx, pos.fy); });
+    // Sin arrastre: la cápsula queda siempre en el lugar fijo de esta página.
 
     const NOMBRES = { plataforma: 'web', crm: 'CRM', whatsapp: 'WhatsApp', flujo: 'flujo' };
     const linea = (x) => `${new Date(x.t).toLocaleTimeString('es-CL')} [${NOMBRES[x.pagina] ?? x.pagina}] ${x.detail ? `${x.stage}: ${x.detail}` : x.stage}`;
@@ -99,6 +104,7 @@
       Object.assign(b.style, { border: 0, borderRadius: '6px', padding: '6px 9px', cursor: 'pointer', font: '600 12px Arial,sans-serif', textAlign: 'left', background: principal ? '#F26549' : '#d9fdd3', color: principal ? '#fff' : VERDE });
       b.addEventListener('mousedown', (e) => e.preventDefault()); // no borra selecciones de la página
       b.addEventListener('click', (e) => { e.stopPropagation(); accion(b); });
+      if (caja.dataset.compacta === '1') { b.style.padding = '3px 6px'; b.style.fontSize = '10.5px'; }
       zona.appendChild(b);
       return b;
     };
