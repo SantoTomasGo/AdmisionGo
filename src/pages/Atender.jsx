@@ -1,3 +1,4 @@
+/* global __VERSION_WEB__ */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi } from '../lib/datos.js';
@@ -402,13 +403,13 @@ export default function Atender() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
     const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] };
     let r;
-    if (outlookWeb || params.get('owa') === '1') r = await abrirEnOutlookWeb({ ...datosCorreo, nombre: cli.nombre, telefono: cli.telefono });
+    if (outlookWeb || params.get('owa') === '1' || params.get('auto') === '1') r = await abrirEnOutlookWeb({ ...datosCorreo, nombre: cli.nombre, telefono: cli.telefono });
     else r = await abrirEnOutlook(await armarEml(datosCorreo), nombreEml(asunto));
     avisar(r.motivo);
     if (!r.ok) return;
     // La extensión ofrece tipificar en el CRM con "Correo" como medio y este texto como nota.
     // Con Outlook web, la extensión avisa sola cuando el correo se envía de verdad.
-    if (!outlookWeb && params.get('owa') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
+    if (!outlookWeb && params.get('owa') !== '1' && params.get('auto') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
     await registrar('outlook');
   }
   async function pdf() {
@@ -581,9 +582,16 @@ export default function Atender() {
   // Recorrido de la base (extensión): con auto=1 el envío se PREPARA solo cuando todo está listo.
   // Nunca se envía: en WhatsApp el ejecutivo presiona Enter y en Outlook presiona Enviar.
   const autoHecho = useRef('');
+  const [versionOk, setVersionOk] = useState(params.get('auto') !== '1');
+  useEffect(() => {
+    if (params.get('auto') !== '1') return;
+    fetch(`version-web.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json())
+      .then((v) => { if (v?.version && v.version !== __VERSION_WEB__) location.reload(); else setVersionOk(true); })
+      .catch(() => setVersionOk(true));
+  }, [queryKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const clavesAuto = `${params.get('flujo') || ''}|${cli.telefono}|${cli.email}`;
   useEffect(() => {
-    if (params.get('auto') !== '1' || celular || autoHecho.current === clavesAuto) return undefined;
+    if (params.get('auto') !== '1' || !versionOk || celular || autoHecho.current === clavesAuto) return undefined;
     if (ocupado || falta || bloqueo || !texto) return undefined;
     // Pestaña reutilizada: esperar a que en pantalla estén los datos de ESTE lead, no los del anterior.
     if ((params.get('telefono') || '') !== cli.telefono || (params.get('email') || '') !== cli.email) return undefined;

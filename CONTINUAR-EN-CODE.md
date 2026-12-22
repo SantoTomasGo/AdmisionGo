@@ -216,3 +216,5 @@ Pendiente:
 - Recorrido: ventana previa en el CRM para elegir gestiones (gWeb, gCrm, gCorreo, tipificar, cerrar); cada paso pone su pestaña al frente (mostrarTab en fondo.js) y la cápsula muestra «lead N · nombre · paso». WhatsApp dic-2026: botón «Enviar 1 seleccionado»; envío detectado por filas conv-msg.
 - Sin WhatsApp: whatsapp.js detecta «El número … no está en WhatsApp», pulsa OK y avisa (st-sin-whatsapp). fondo.js lo anota en el registro personal (observaciones «Sin WhatsApp»). El recorrido sigue de inmediato con el correo si hay email y la nota de la tipificación en el CRM empieza con «Sin WhatsApp».
 
+- Recorrido: el correo va siempre por Outlook web (auto=1), nunca .eml/escritorio. Atender con auto=1 compara version-web.json y recarga la pestaña si quedó con una versión vieja antes de preparar.
+
