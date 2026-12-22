@@ -94,7 +94,7 @@ async function b64Blob(blob) {
 
 export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, fichaBlob, bannerBlobs = [], adjuntos = [] }) {
   const bannerCids = bannerBlobs.map((_blob, i) => `banner-${i + 1}@admision-st`);
-  // La ficha se genera con nombre, carrera, valores y gÃ©nero. Debe quedar
+  // La ficha se genera con nombre, carrera, valores y género. Debe quedar
   // referenciada en el HTML con el mismo CID del archivo adjunto.
   const contenido = prepararImagenesHtml(htmlCorreo({
     cuerpo,

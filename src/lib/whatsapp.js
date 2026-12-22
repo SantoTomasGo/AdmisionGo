@@ -17,11 +17,11 @@ export async function enviarWhatsApp(telefono, texto, imagen = null, documento =
   }
   const id = Math.random().toString(36).slice(2);
   return new Promise((ok) => {
-    const t = setTimeout(() => { removeEventListener('message', fn); ok({ ok: false, motivo: 'WhatsApp no respondió. El mensaje está copiado: pégalo con Ctrl+V.' }); }, 90000);
+    const t = setTimeout(() => { removeEventListener('message', fn); ok({ ok: false, motivo: 'WhatsApp no respondió. El mensaje está copiado: pégalo con Ctrl+V.' }); }, 150000);
     function fn(e) {
       if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.id !== id) return;
       clearTimeout(t); removeEventListener('message', fn);
-      ok(e.data.ok ? { ok: true, motivo: e.data.motivo ?? 'Chat abierto con el mensaje listo: revisa y presiona Enter.' } : { ok: false, motivo: `${e.data.motivo ?? 'No se pudo abrir el chat'}. El mensaje está copiado.` });
+      ok(e.data.ok ? { ok: true, motivo: e.data.motivo ?? 'Chat abierto con el mensaje listo: revisa y presiona Enter.' } : { ok: false, motivo: `${String(e.data.motivo ?? 'No se pudo abrir el chat').replace(/\.$/, '')}. El mensaje está copiado.` });
     }
     addEventListener('message', fn);
     window.postMessage({ fuente: 'admision-st', tipo: 'whatsapp', id, telefono: numero, texto, imagen, documento }, '*');

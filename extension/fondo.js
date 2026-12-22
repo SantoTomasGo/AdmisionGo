@@ -1,6 +1,30 @@
 const WSP = 'https://web.whatsapp.com/*';
 const workflows = new Map();
 
+// Chrome apaga este proceso tras unos segundos sin uso y se pierde la memoria: los vínculos entre
+// pestañas (nunca los mensajes ni archivos) se guardan mientras el navegador esté abierto.
+function recordar(w) {
+  chrome.storage.session.set({ [`flujo:${w.id}`]: { id: w.id, crmTabId: w.crmTabId ?? null, originTabId: w.originTabId ?? null, waTabId: w.waTabId ?? null } }).catch(() => {});
+}
+async function buscarFlujo(id) {
+  if (!id) return null;
+  if (workflows.has(id)) return workflows.get(id);
+  const clave = `flujo:${id}`;
+  const w = (await chrome.storage.session.get(clave).catch(() => ({})))[clave] ?? null;
+  if (w) workflows.set(id, w);
+  return w;
+}
+
+// Al instalarse o actualizarse, las pestañas ya abiertas quedan con la versión anterior y sin conexión.
+// Se conectan de nuevo sin recargarlas, para no interrumpir la atención.
+chrome.runtime.onInstalled.addListener(async () => {
+  for (const { matches, js } of chrome.runtime.getManifest().content_scripts) {
+    for (const tab of await chrome.tabs.query({ url: matches })) {
+      if (!tab.discarded) chrome.scripting.executeScript({ target: { tabId: tab.id }, files: js }).catch(() => {});
+    }
+  }
+});
+
 function stage(w, stage, detail = '') {
   w.stage = stage;
   if (w.originTabId != null) chrome.tabs.sendMessage(w.originTabId, { tipo: 'st-stage', id: w.id, stage, detail }).catch(() => {});
@@ -9,7 +33,9 @@ function stage(w, stage, detail = '') {
 
 async function platformTab() {
   const tabs = await chrome.tabs.query({ url: ['https://santotomasgo.github.io/AdmisionGo/*', 'http://localhost/*', 'http://127.0.0.1/*'] });
-  return tabs.find((t) => t.active) || tabs[0] || null;
+  // La página del instalador (/ext/) no es el cotizador: no se reemplaza.
+  const app = tabs.filter((t) => !/\/AdmisionGo\/ext\//.test(t.url ?? ''));
+  return app.find((t) => t.active) || app[0] || null;
 }
 
 async function abrirOReutilizarAdmisionGo(url) {
@@ -20,14 +46,6 @@ async function abrirOReutilizarAdmisionGo(url) {
     return tab;
   }
   return chrome.tabs.create({ url, active: true });
-}
-
-function limpiarFlujosActivos(exceptId = '') {
-  for (const [id, w] of workflows) {
-    if (id === exceptId) continue;
-    stage(w, 'Reemplazado', 'se recibió un cliente nuevo desde el CRM');
-  }
-  workflows.clear();
 }
 
 async function sendStageToOrigin(w, stageName, detail = '') {
@@ -46,16 +64,24 @@ async function findOrOpenWhatsApp(w) {
   return tab;
 }
 
-async function waitForWhatsAppScript(tabId, timeout = 30000) {
-  const until = Date.now() + timeout;
-  while (Date.now() < until) {
-    try {
-      const r = await chrome.tabs.sendMessage(tabId, { tipo: 'st-ping' });
-      if (r?.listo) return true;
-    } catch {}
+async function ping(tabId) {
+  try { return await chrome.tabs.sendMessage(tabId, { tipo: 'st-ping' }); } catch { return null; }
+}
+// distintaDe: marca de la página anterior, para no confundirla con la que se está cargando.
+async function waitForWhatsAppScript(tabId, timeout = 30000, distintaDe = null) {
+  const inicio = Date.now();
+  let inyectado = false;
+  while (Date.now() - inicio < timeout) {
+    const r = await ping(tabId);
+    if (r?.listo && (!distintaDe || r.marca !== distintaDe)) return r;
+    // Pestaña abierta antes de instalar la extensión: se conecta aquí.
+    if (!r && !inyectado && Date.now() - inicio > 3000) {
+      inyectado = true;
+      await chrome.scripting.executeScript({ target: { tabId }, files: ['whatsapp.js'] }).catch(() => {});
+    }
     await new Promise((resolve) => setTimeout(resolve, 300));
   }
-  return false;
+  return null;
 }
 
 function prepareImage(x) {
@@ -64,7 +90,7 @@ function prepareImage(x) {
 }
 
 async function guardarLeadCrm(lead, origen) {
-  if (!lead?.nombre || !lead?.telefono) return;
+  if (!lead?.nombre || !(lead.telefono || lead.email)) return;
   const { admisiongoCrmHistorial = [] } = await chrome.storage.local.get('admisiongoCrmHistorial');
   const clave = `${lead.telefono}|${lead.email}|${lead.carrera}`;
   const entrada = { ...lead, clave, origen: origen || '', mapeado_at: new Date().toISOString() };
@@ -73,17 +99,27 @@ async function guardarLeadCrm(lead, origen) {
 }
 
 function urlAdmisionGo(lead) {
-  const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', tipo: 'seguimiento', canal: 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
+  const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', mes_interes: lead.mes_interes || '', tipo: 'seguimiento', canal: 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
   return `https://santotomasgo.github.io/AdmisionGo/#/atender?${query}`;
 }
 
 async function execute(w) {
   const tab = await findOrOpenWhatsApp(w);
-  if (!await waitForWhatsAppScript(tab.id)) throw new Error('WhatsApp Web todavía está cargando. Espera a que aparezcan tus chats y vuelve a intentar.');
+  const listo = await waitForWhatsAppScript(tab.id);
+  if (!listo) throw new Error('WhatsApp Web todavía está cargando. Espera a que aparezcan tus chats y vuelve a intentar.');
   const request = { tipo: 'st-abrir-chat', id: w.id, telefono: w.telefono, texto: w.texto, imagen: prepareImage(w.imagen), documento: w.documento?.datos ? w.documento : null };
-  let response;
-  try { response = await chrome.tabs.sendMessage(tab.id, request); }
-  catch (e) { throw new Error(`No pude comunicarme con WhatsApp Web: ${e.message}`); }
+  const pedir = async (extra = {}) => {
+    try { return await chrome.tabs.sendMessage(tab.id, { ...request, ...extra }); }
+    catch (e) { throw new Error(`No pude comunicarme con WhatsApp Web: ${e.message}`); }
+  };
+  let response = await pedir();
+  if (response?.usarEnlace) {
+    // "Nuevo chat" no mostró el número (pasa con contactos guardados): mismo chat, misma pestaña.
+    stage(w, 'WhatsApp', 'abriendo el chat por el número en la misma pestaña');
+    await chrome.tabs.update(tab.id, { url: `https://web.whatsapp.com/send?phone=${String(w.telefono).replace(/\D/g, '')}` });
+    if (!await waitForWhatsAppScript(tab.id, 60000, listo.marca)) throw new Error('WhatsApp Web no terminó de cargar el chat.');
+    response = await pedir({ chatAbierto: true });
+  }
   if (!response?.ok) throw new Error(response?.motivo || 'WhatsApp no pudo abrir el chat');
   return response;
 }
@@ -99,8 +135,12 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     return true;
   }
   if (m?.tipo === 'st-platform-ready') {
-    const w = m.flujo ? workflows.get(m.flujo) : null;
-    if (w) { w.originTabId = sender.tab?.id ?? w.originTabId; stage(w, 'AdmisionGo abierta', 'ficha lista para revisar'); }
+    buscarFlujo(m.flujo).then((w) => {
+      if (!w) return;
+      w.originTabId = sender.tab?.id ?? w.originTabId;
+      recordar(w);
+      stage(w, 'AdmisionGo abierta', 'ficha lista para revisar');
+    });
     return false;
   }
   if (m?.tipo === 'st-crm-lead') {
@@ -109,187 +149,57 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     return false;
   }
   if (m?.tipo === 'st-open-admisiongo' && typeof m.url === 'string' && m.url.startsWith('https://santotomasgo.github.io/AdmisionGo/')) {
-    limpiarFlujosActivos();
+    workflows.clear();
     abrirOReutilizarAdmisionGo(m.url).catch(() => {});
     return false;
   }
   if (m?.tipo === 'st-open-admisiongo' && m.lead) {
-    limpiarFlujosActivos();
+    workflows.clear();
     const flujo = `crm-${crypto.randomUUID()}`;
     const lead = { ...m.lead, flujo };
     const w = { id: flujo, crmTabId: sender.tab?.id ?? null, lead, stage: 'CRM mapeado' };
     workflows.set(flujo, w);
+    recordar(w);
     stage(w, 'Datos guardados', 'abriendo AdmisionGo');
     guardarLeadCrm(lead, m.origen).then(() => abrirOReutilizarAdmisionGo(urlAdmisionGo(lead))).catch((e) => stage(w, 'error', e.message));
     return false;
   }
   if (m?.tipo === 'st-whatsapp') {
-    const linked = m.crmFlowId ? workflows.get(m.crmFlowId) : null;
-    // El vínculo CRM vive en memoria y puede perderse cuando Edge recarga la
-    // extensión. AdmisionGo ya trae los datos completos del cliente, por lo que
-    // la solicitud actual es suficiente para continuar de forma segura.
-    const w = linked
-      ? Object.assign(linked, m, { originTabId: sender.tab?.id ?? linked.originTabId })
-      : { ...m, originTabId: sender.tab?.id ?? m.originTabId, stage: 'solicitud recibida' };
-    workflows.set(w.id, w);
-    stage(w, 'solicitud recibida');
-    execute(w).then((r) => respond({ ok: true, motivo: r.motivo || 'Imagen visible; esperando envío manual.' })).catch((e) => { stage(w, 'error', `${w.stage}: ${e.message}`); respond({ ok: false, motivo: `${w.stage}: ${e.message}` }); });
+    // El vínculo con el CRM es opcional: AdmisionGo ya trae los datos completos del cliente.
+    (async () => {
+      const linked = await buscarFlujo(m.crmFlowId);
+      const w = { ...m, id: m.id || crypto.randomUUID(), crmTabId: linked?.crmTabId ?? null, originTabId: sender.tab?.id ?? linked?.originTabId ?? null };
+      workflows.set(w.id, w);
+      stage(w, 'solicitud recibida');
+      try {
+        const r = await execute(w);
+        respond({ ok: true, motivo: r.motivo || 'Imagen visible; esperando envío manual.' });
+      } catch (e) {
+        stage(w, 'error', e.message);
+        respond({ ok: false, motivo: e.message });
+      } finally {
+        recordar(w);
+        w.imagen = null; w.documento = null; // no retener archivos en memoria
+      }
+    })();
     return true;
   }
   if (m?.tipo === 'st-prepare-malla') {
-    const w = workflows.get(m.id);
-    if (!w) return false;
-    chrome.tabs.sendMessage(w.waTabId, { tipo: 'st-preparar-malla', documento: w.documento }).catch((e) => stage(w, 'error', `malla: ${e.message}`));
+    // La malla viaja con la solicitud: funciona aunque haya pasado un rato desde el envío.
+    buscarFlujo(m.id).then(async (previo) => {
+      const w = previo ?? { id: m.id };
+      w.originTabId = sender.tab?.id ?? w.originTabId;
+      try {
+        const tab = await findOrOpenWhatsApp(w);
+        if (!await waitForWhatsAppScript(tab.id)) throw new Error('WhatsApp Web todavía está cargando');
+        await chrome.tabs.sendMessage(tab.id, { tipo: 'st-preparar-malla', id: m.id, documento: m.documento });
+      } catch (e) { stage(w, 'error', `malla: ${e.message}`); }
+    });
     return false;
   }
   if (m?.tipo === 'st-stage-from-wa') {
-    const w = workflows.get(m.id);
-    if (w) stage(w, m.stage, m.detail);
+    buscarFlujo(m.id).then((w) => { if (w) stage(w, m.stage, m.detail); });
     return false;
   }
   return false;
  });
-/*
-const WSP = 'https://web.whatsapp.com/*';
-const workflows = new Map();
-
-function stage(w, stage, detail = '') {
-  w.stage = stage;
-  if (w.originTabId != null) chrome.tabs.sendMessage(w.originTabId, { tipo: 'st-stage', id: w.id, stage, detail }).catch(() => {});
-  if (w.crmTabId != null) chrome.tabs.sendMessage(w.crmTabId, { tipo: 'st-stage', id: w.id, stage, detail }).catch(() => {});
-}
-
-async function platformTab() {
-  const tabs = await chrome.tabs.query({ url: ['https://santotomasgo.github.io/AdmisionGo/*', 'http://localhost/*', 'http://127.0.0.1/*'] });
-  return tabs.find((t) => t.active) || tabs[0] || null;
-}
-
-async function abrirOReutilizarAdmisionGo(url) {
-  const tab = await platformTab();
-  if (tab?.id != null) {
-    await chrome.tabs.update(tab.id, { url, active: true });
-    if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
-    return tab;
-  }
-  return chrome.tabs.create({ url, active: true });
-}
-
-function limpiarFlujosActivos(exceptId = '') {
-  for (const [id, w] of workflows) {
-    if (id === exceptId) continue;
-    stage(w, 'Reemplazado', 'se recibió un cliente nuevo desde el CRM');
-  }
-  workflows.clear();
-}
-
-async function sendStageToOrigin(w, stageName, detail = '') {
-  if (w.originTabId == null) { const t = await platformTab(); w.originTabId = t?.id ?? null; }
-  stage(w, stageName, detail);
-}
-
-async function findOrOpenWhatsApp(w) {
-  let tabs = await chrome.tabs.query({ url: WSP });
-  let tab = tabs.find((t) => t.active) || tabs[0];
-  if (!tab) tab = await chrome.tabs.create({ url: 'https://web.whatsapp.com/', active: true });
-  await chrome.tabs.update(tab.id, { active: true });
-  if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
-  w.waTabId = tab.id;
-  await sendStageToOrigin(w, 'WhatsApp Web encontrado');
-  return tab;
-}
-
-async function waitForWhatsAppScript(tabId, timeout = 30000) {
-  const until = Date.now() + timeout;
-  while (Date.now() < until) {
-    try {
-      const r = await chrome.tabs.sendMessage(tabId, { tipo: 'st-ping' });
-      if (r?.listo) return true;
-    } catch {}
-    await new Promise((resolve) => setTimeout(resolve, 300));
-  }
-  return false;
-}
-
-function prepareImage(x) {
-  if (!x?.datos) return null;
-  return { datos: x.datos, tipo: x.tipo || 'image/png', nombre: x.nombre || 'ficha.png' };
-}
-
-async function guardarLeadCrm(lead, origen) {
-  if (!lead?.nombre || !lead?.telefono) return;
-  const { admisiongoCrmHistorial = [] } = await chrome.storage.local.get('admisiongoCrmHistorial');
-  const clave = `${lead.telefono}|${lead.email}|${lead.carrera}`;
-  const entrada = { ...lead, clave, origen: origen || '', mapeado_at: new Date().toISOString() };
-  const siguiente = [entrada, ...admisiongoCrmHistorial.filter((x) => x.clave !== clave)].slice(0, 500);
-  await chrome.storage.local.set({ admisiongoCrmHistorial: siguiente, admisiongoUltimoLead: entrada });
-}
-
-function urlAdmisionGo(lead) {
-  const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', tipo: 'seguimiento', canal: 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
-  return `https://santotomasgo.github.io/AdmisionGo/#/atender?${query}`;
-}
-
-async function execute(w) {
-  const tab = await findOrOpenWhatsApp(w);
-  if (!await waitForWhatsAppScript(tab.id)) throw new Error('WhatsApp Web todavía está cargando. Espera a que aparezcan tus chats y vuelve a intentar.');
-  const request = { tipo: 'st-abrir-chat', id: w.id, telefono: w.telefono, texto: w.texto, imagen: prepareImage(w.imagen), documento: w.documento?.datos ? w.documento : null };
-  let response;
-  try { response = await chrome.tabs.sendMessage(tab.id, request); }
-  catch (e) { throw new Error(`No pude comunicarme con WhatsApp Web: ${e.message}`); }
-  if (!response?.ok) throw new Error(response?.motivo || 'WhatsApp no pudo abrir el chat');
-  return response;
-}
-
-*/
-chrome.runtime.onMessage.addListener((m, sender, respond) => {
-  if (m?.tipo === 'st-platform-ready') {
-    const w = m.flujo ? workflows.get(m.flujo) : null;
-    if (w) { w.originTabId = sender.tab?.id ?? w.originTabId; stage(w, 'AdmisionGo abierta', 'ficha lista para revisar'); }
-    return false;
-  }
-  if (m?.tipo === 'st-crm-lead') {
-    guardarLeadCrm(m.lead, m.origen).catch(() => {});
-    if (sender.tab?.id != null) chrome.tabs.sendMessage(sender.tab.id, { tipo: 'st-stage', stage: 'CRM mapeado', detail: 'historial guardado' }).catch(() => {});
-    return false;
-  }
-  if (m?.tipo === 'st-open-admisiongo' && typeof m.url === 'string' && m.url.startsWith('https://santotomasgo.github.io/AdmisionGo/')) {
-    limpiarFlujosActivos();
-    abrirOReutilizarAdmisionGo(m.url).catch(() => {});
-    return false;
-  }
-  if (m?.tipo === 'st-open-admisiongo' && m.lead) {
-    limpiarFlujosActivos();
-    const flujo = `crm-${crypto.randomUUID()}`;
-    const lead = { ...m.lead, flujo };
-    const w = { id: flujo, crmTabId: sender.tab?.id ?? null, lead, stage: 'CRM mapeado' };
-    workflows.set(flujo, w);
-    stage(w, 'Datos guardados', 'abriendo AdmisionGo');
-    guardarLeadCrm(lead, m.origen).then(() => abrirOReutilizarAdmisionGo(urlAdmisionGo(lead))).catch((e) => stage(w, 'error', e.message));
-    return false;
-  }
-  if (m?.tipo === 'st-whatsapp') {
-    const linked = m.crmFlowId ? workflows.get(m.crmFlowId) : null;
-    // El vínculo CRM vive en memoria y puede perderse cuando Edge recarga la
-    // extensión. AdmisionGo ya trae los datos completos del cliente, por lo que
-    // la solicitud actual es suficiente para continuar de forma segura.
-    const w = linked
-      ? Object.assign(linked, m, { originTabId: sender.tab?.id ?? linked.originTabId })
-      : { ...m, originTabId: sender.tab?.id ?? m.originTabId, stage: 'solicitud recibida' };
-    workflows.set(w.id, w);
-    stage(w, 'solicitud recibida');
-    execute(w).then((r) => respond({ ok: true, motivo: r.motivo || 'Imagen visible; esperando envío manual.' })).catch((e) => { stage(w, 'error', `${w.stage}: ${e.message}`); respond({ ok: false, motivo: `${w.stage}: ${e.message}` }); });
-    return true;
-  }
-  if (m?.tipo === 'st-prepare-malla') {
-    const w = workflows.get(m.id);
-    if (!w) return false;
-    chrome.tabs.sendMessage(w.waTabId, { tipo: 'st-preparar-malla', documento: w.documento }).catch((e) => stage(w, 'error', `malla: ${e.message}`));
-    return false;
-  }
-  if (m?.tipo === 'st-stage-from-wa') {
-    const w = workflows.get(m.id);
-    if (w) stage(w, m.stage, m.detail);
-    return false;
-  }
-  return false;
-});

@@ -1,6 +1,10 @@
 (function () {
-  if (window.__admisionGoWhatsApp322) return;
-  window.__admisionGoWhatsApp322 = true;
+  // Tras una actualización este archivo se vuelve a cargar: se reemplaza la cápsula antigua.
+  const viva = () => { try { return Boolean(chrome.runtime?.id); } catch { return false; } };
+  if (window.__admisionGoWhatsAppViva?.()) return;
+  window.__admisionGoWhatsAppViva = viva;
+  const MARCA = crypto.randomUUID();
+  document.getElementById('admisiongo-whatsapp-flow-322')?.remove();
   const EXT_VERSION = chrome.runtime.getManifest().version;
 
   const wait = (fn, ms = 15000, step = 150) => new Promise((resolve) => {
@@ -18,7 +22,8 @@
   const visible = (element) => Boolean(element && element.getClientRects().length);
   const label = (element) => `${element?.getAttribute?.('aria-label') || ''} ${element?.getAttribute?.('title') || ''} ${element?.innerText || ''} ${element?.getAttribute?.('data-testid') || ''} ${element?.getAttribute?.('data-icon') || ''}`.toLowerCase();
   const valueOf = (element) => element?.isContentEditable ? (element.innerText || '') : (element?.value || '');
-  const comparableText = (value) => String(value ?? '').replace(/\r\n/g, '\n').replace(/\u200b/g, '').replace(/\u00a0/g, ' ').trim();
+  // El editor agrega sus propios saltos entre párrafos: se compara el contenido, no los espacios.
+  const comparableText = (value) => String(value ?? '').replace(/\r\n/g, '\n').replace(/[\u200b\ufeff]/g, '').replace(/\s+/g, ' ').trim();
   const textoUnico = (value) => {
     const text = String(value ?? '').replace(/\r\n/g, '\n');
     if (text.length % 2 === 0) {
@@ -200,9 +205,21 @@
     if (window.PointerEvent) target.dispatchEvent(new PointerEvent('pointerup', event));
     target.dispatchEvent(new MouseEvent('mouseup', event));
     target.click();
-    return Boolean(await wait(() => messageBox() || !newChatDrawer(), 5000, 150));
+    return true;
   };
+  const comparable = (t) => String(t ?? '').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/\((?:Tú|You)\)/gi, '').replace(/\s+/g, ' ').trim().toLowerCase();
   const header = () => document.querySelector('#main header')?.innerText || '';
+  // Confirma que el chat a la vista es el del cliente y no el que estaba abierto antes.
+  const esChatDe = (number, lineasFila, previo) => {
+    if (!messageBox()) return false;
+    const actual = header();
+    if (digits(actual).includes(number.slice(-8))) return true;
+    const cab = actual.split('\n').map(comparable).filter(Boolean);
+    if (lineasFila.some((l) => l.length > 2 && cab.includes(l))) return true;
+    // Solo el título: el subtítulo ("en línea") cambia solo.
+    const titulo = (t) => comparable(t.split('\n').find((l) => l.trim()) ?? '');
+    return !newChatDrawer() && Boolean(titulo(actual)) && titulo(previo) !== titulo(actual);
+  };
 
   async function waitForSession(id) {
     report(id, '1/8', 'comprobando sesión de WhatsApp');
@@ -211,29 +228,43 @@
     return false;
   }
 
+  // Devuelve true, o lanza un error. usarEnlace indica que conviene abrir el chat por su número.
   async function selectFromNewChat(id, number) {
+    const falla = (paso, motivo) => {
+      report(id, paso, motivo, true);
+      if (preview() && captionBox()) throw new Error('Hay una ficha anterior sin enviar en WhatsApp. Envíala o ciérrala y vuelve a intentar.');
+      throw Object.assign(new Error(`No pude abrir el chat: ${motivo}`), { usarEnlace: true });
+    };
+    const previo = header();
     report(id, '3/8', 'no se usará el buscador general; buscando el botón Nuevo chat (+)');
     const button = await wait(newChatButton, 10000);
-    if (!button) { report(id, '3/8', 'no encontré el botón Nuevo chat (+)', true); return false; }
-    if (!click(button)) { report(id, '3/8', 'no pude pulsar Nuevo chat', true); return false; }
+    if (!button) falla('3/8', 'no encontré el botón Nuevo chat (+)');
+    if (!newChatDrawer() && !click(button)) falla('3/8', 'no pude pulsar Nuevo chat');
     report(id, '3/8', 'Nuevo chat abierto');
     const box = await wait(dialogSearchBox, 5000);
-    if (!box) { report(id, '4/8', 'no apareció el buscador de Nuevo chat', true); return false; }
+    if (!box) falla('4/8', 'no apareció el buscador de Nuevo chat');
     report(id, '4/8', 'buscador de Nuevo chat confirmado');
-    if (!await write(box, number)) { report(id, '4/8', 'el número no quedó escrito en Nuevo chat', true); return false; }
+    if (!await write(box, number)) falla('4/8', 'el número no quedó escrito en Nuevo chat');
     report(id, '4/8', `número escrito en Nuevo chat: ${number}`);
-    const result = await wait(() => resultRow(number), 10000);
-    if (!result) { report(id, '5/8', 'WhatsApp no mostró un contacto para ese número', true); return false; }
+    const result = await wait(() => resultRow(number), 8000);
+    if (!result) falla('5/8', 'WhatsApp no mostró un contacto para ese número');
+    const lineas = (result.innerText || '').split('\n').map(comparable).filter(Boolean);
     report(id, '5/8', 'contacto encontrado en Nuevo chat; pulsando el número');
-    if (!await clickResult(result, number, id)) { report(id, '5/8', 'pulsé todos los elementos del resultado, pero WhatsApp no abrió el chat', true); return false; }
-    report(id, '5/8', 'resultado pulsado; esperando que abra el chat');
-    if (!await wait(() => messageBox(), 10000)) { report(id, '6/8', 'el chat no terminó de abrir', true); return false; }
-    report(id, '6/8', 'chat abierto');
+    if (!await clickResult(result, number, id)) falla('5/8', 'no pude pulsar el resultado');
+    // Si ya estaba abierto el mismo chat, WhatsApp lo vuelve a dibujar al cerrar el panel: se espera ese cierre.
+    await wait(() => !newChatDrawer(), 3000);
+    if (!await wait(() => esChatDe(number, lineas, previo), 10000)) falla('6/8', 'el chat del cliente no terminó de abrir');
+    report(id, '6/8', 'chat del cliente confirmado');
     return true;
   }
 
-  async function openChat(id, number) {
-    return selectFromNewChat(id, number);
+  async function openChat(id, number, chatAbierto) {
+    if (!chatAbierto) return selectFromNewChat(id, number);
+    // Página recién cargada con send?phone: el único chat posible es el del número pedido.
+    report(id, '6/8', 'esperando el chat abierto por número');
+    if (!await wait(messageBox, 30000, 300)) throw new Error('WhatsApp no abrió el chat. Revisa que el número tenga WhatsApp.');
+    report(id, '6/8', 'chat del cliente confirmado');
+    return true;
   }
 
   async function clearDraft(id) {
@@ -250,9 +281,9 @@
     const clip = await wait(() => Array.from(document.querySelectorAll('#main button,[role="button"],[data-testid],[data-icon]')).find((e) => visible(e) && /(adjuntar|attach|clip)/i.test(label(e))), 8000);
     if (!clip) throw new Error(`No encontré el botón Adjuntar para ${labelText}`);
     click(clip); report(id, '7/8', 'menú Adjuntar abierto');
-    const option = await wait(() => Array.from(document.querySelectorAll('[role="menuitem"],button,[role="button"]')).find((e) => visible(e) && /(fotos y videos|photos and videos|documento|document)/i.test(label(e))), 5000);
+    const option = await wait(() => Array.from(document.querySelectorAll('[role="menuitem"],button,[role="button"]')).find((e) => visible(e) && /(documento|document)/i.test(label(e))), 5000);
     if (option) click(option);
-    const input = await wait(() => Array.from(document.querySelectorAll('input[type="file"]')).find((e) => !e.disabled), 8000);
+    const input = await wait(() => { const l = Array.from(document.querySelectorAll('input[type="file"]')).filter((e) => !e.disabled); return l.find((e) => !e.accept || /\*$|\*,|pdf/i.test(e.accept) && !/^(image|video)/i.test(e.accept)); }, 8000);
     if (!input) throw new Error(`WhatsApp no mostró el selector para ${labelText}`);
     const bytes = Uint8Array.from(atob(file.datos), (c) => c.charCodeAt(0));
     const transfer = new DataTransfer();
@@ -269,9 +300,8 @@
     const bytes = Uint8Array.from(atob(file.datos), (c) => c.charCodeAt(0));
     const blob = new Blob([bytes], { type });
     const imageFile = new File([blob], file.nombre || 'ficha.png', { type });
-    if (!navigator.clipboard?.write || !window.ClipboardItem) throw new Error('El navegador no permite copiar la ficha al portapapeles');
-    report(id, '8/8', 'copiando ficha de AdmisionGo al portapapeles');
-    await navigator.clipboard.write([new ClipboardItem({ [type]: blob })]);
+    // La copia es solo un respaldo: si el navegador la bloquea, igual se pega la ficha.
+    try { await navigator.clipboard.write([new ClipboardItem({ [type]: blob })]); } catch { report(id, '8/8', 'el navegador bloqueó el respaldo en el portapapeles; continúo'); }
     const box = await wait(messageBox, 10000);
     if (!box) throw new Error('No encontré la caja del chat para pegar la ficha');
     const transfer = new DataTransfer();
@@ -291,7 +321,7 @@
     const number = digits(p.telefono);
     if (number.length < 8) throw new Error('El número no es válido');
     if (!await waitForSession(p.id)) throw new Error('WhatsApp Web no está listo');
-    if (!await openChat(p.id, number)) throw new Error('No pude abrir el chat del número');
+    await openChat(p.id, number, p.chatAbierto);
     await clearDraft(p.id);
     if (p.imagen?.datos) {
       // La imagen abre la vista previa con su propio campo de caption. Escribimos
@@ -316,9 +346,19 @@
     return { ok: true, motivo: 'Flujo preparado y confirmado; revisa y envía manualmente.' };
   }
 
+  // Una solicitud a la vez: dos clientes nunca escriben al mismo tiempo en WhatsApp.
+  let cola = Promise.resolve();
   chrome.runtime.onMessage.addListener((m, _sender, respond) => {
-    if (m?.tipo === 'st-ping') { respond({ listo: true }); return false; }
-    if (m?.tipo === 'st-abrir-chat') { workflow(m).then(respond).catch((e) => { fallbackButtons(m); report(m.id, 'error', e.message, true); respond({ ok: false, motivo: e.message }); }); return true; }
+    if (m?.tipo === 'st-ping') { respond({ listo: true, marca: MARCA }); return false; }
+    if (m?.tipo === 'st-abrir-chat') {
+      cola = cola.then(() => workflow(m)).then(respond, (e) => {
+        if (e.usarEnlace && !m.chatAbierto) { respond({ ok: false, usarEnlace: true, motivo: e.message }); return; }
+        fallbackButtons(m);
+        report(m.id, 'error', e.message, true);
+        respond({ ok: false, motivo: e.message });
+      });
+      return true;
+    }
     if (m?.tipo === 'st-preparar-malla') {
       if (!m.documento?.datos) { report(m.id, 'error', 'No se seleccionó una malla PDF', true); return false; }
       attachFile(m.id, m.documento, 'la malla PDF').then(() => report(m.id, 'malla preparada', 'revisa y presiona Enviar')).catch((e) => report(m.id, 'error', `malla: ${e.message}`, true));

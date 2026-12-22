@@ -1,0 +1,64 @@
+# Continuar en Code: arreglos del flujo CRM → AdmisionGo → WhatsApp
+
+Preparado el 21-12-2026. Complementa a CLAUDE.md, que sigue mandando.
+
+## Estado
+
+- Rama: `arreglos-flujo-crm` (sale de `main`, commit b029bf7).
+- Versiones preparadas: web 2.13.54 y extensión 3.0.37.
+- NO está publicado. La web sigue en 2.13.53 y la extensión en 3.0.36.
+- Pages solo publica desde `main`: no unir la rama sin el visto bueno de Eduardo.
+- Pruebas del repositorio: 45 de 45. Compilación correcta.
+- También se probó la extensión real en Chrome con un CRM y un WhatsApp simulados. Falta la prueba con el CRM y el WhatsApp reales. Esa simulación no está en el repositorio.
+
+## Qué estaba fallando y qué se corrigió
+
+### Extensión
+1. `fondo.js` tenía dos receptores iguales: cada orden se ejecutaba dos veces (pestañas dobles y dos escrituras a la vez en WhatsApp). Queda uno.
+2. El botón "Enviar a AdmisionGo" del CRM quedaba apagado y con los datos del cliente anterior. Ahora lee el panel al hacer clic.
+3. `platform.js` leía el flujo una sola vez al abrir la página. Ahora lo lee con cada cliente y limpia los botones flotantes del anterior.
+4. `whatsapp.js` podía dar por abierto el chat anterior. Ahora confirma que sea el chat del cliente antes de escribir.
+5. Si Nuevo chat no muestra el número (contactos guardados), usa la misma pestaña con `web.whatsapp.com/send?phone=`.
+6. Al actualizarse la extensión, las pestañas abiertas se conectan de nuevo sin recargar. Si no se puede, el aviso pide F5.
+7. El mes de interés del CRM ahora sí llega al mensaje.
+8. La lectura del CRM está en `extension/lead.js`. Funciona con el botón, con Ctrl+Shift+A y al copiar el panel completo con Ctrl+C.
+9. La malla PDF busca la opción Documento y no Fotos y videos.
+10. Se repararon las tildes dañadas del popup.
+
+### Web (`src/pages/Atender.jsx` y `src/lib`)
+1. Pantalla en blanco al llegar un cliente nuevo con la ficha del anterior todavía cargada.
+2. Los tres botones de Remarketing no cambiaban el texto si se estaba editando.
+3. Remarketing en Outlook no tenía botones. Usa los mismos textos, con firma y el asunto de Recuperación de prospecto.
+4. El botón marcado es siempre el de la plantilla en uso.
+5. "Cambiar" carrera volvía a elegir la misma.
+6. La carrera del CRM se elegía por una sola palabra parecida. Ahora exige coincidencia clara (`src/lib/carreras.js`); si no la hay, el ejecutivo elige.
+7. Los descuentos y la carrera del cliente anterior ya no pasan al siguiente.
+8. Si WhatsApp falla, no se registra como contacto enviado.
+9. Quitar el saludo dejaba vacío el mensaje de Seguimiento.
+10. No se puede enviar un mensaje que diga "[carrera]".
+11. "Envío de cotización" abre la propuesta con valores, descuentos y PDF.
+12. Los enlaces eliminados dejaban restos como "matriculaonline.".
+13. El mismo teléfono con o sin +56 se reconoce como el mismo postulante.
+
+## Decisiones que Eduardo debe confirmar
+
+- Ctrl+C del panel completo abre el cliente en AdmisionGo automáticamente.
+- "Envío de cotización" usa la propuesta con valores en vez del texto corto de la plantilla.
+- Los correos de Administración Pública vuelven a incluir los cuatro banners de campaña: no aparecían por una tilde dañada en el código.
+
+## Pendiente
+
+1. Probar con el CRM real y WhatsApp Business, con 927690949 y sin presionar Enviar. Cargar dos clientes seguidos.
+2. Si falla, pedir el texto del botón "Copiar log de diagnóstico" de la cápsula, sin datos de postulantes.
+3. El popup no muestra postulantes: ya nada le envía los datos de la plataforma. No se tocó.
+4. Los dos `extension.zip` guardados en el repositorio son 3.0.33. Pages genera el correcto al publicar.
+5. En pantallas angostas el menú superior se corta y no se ve la versión.
+
+## Para publicar, solo con autorización de Eduardo
+
+1. Mostrarle el resumen de cambios.
+2. Correr `npm install --no-audit --no-fund`, `npm test`, `npm run build` y `node scripts/build-extension.mjs --pages`.
+3. No subir cambios de `package-lock.json` que provoque la instalación. El cambio de versión a 2.13.54 ya está incluido.
+4. Unir la rama a `main` y esperar CI y Pages.
+5. Comprobar en la web "Web 2.13.54" y en `/ext/version.json` la 3.0.37.
+6. Actualizar las versiones en CLAUDE.md.

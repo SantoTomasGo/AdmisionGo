@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi } from '../lib/datos.js';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { TIPOS, generar, ordenarPlantillas } from '../lib/mensajes.js';
+import { TIPOS, generar, ordenarPlantillas, plantillaPara } from '../lib/mensajes.js';
 import { componerFicha, blobABase64, ESTILOS_FICHA } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
@@ -19,6 +19,7 @@ const BANNER_RUTAS = [
 import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
 import { enviarWhatsApp, puedeCompartir, compartirEnCelular } from '../lib/whatsapp.js';
 import { cargarMalla } from '../lib/malla.js';
+import { encontrarCarrera, esOnline } from '../lib/carreras.js';
 import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
@@ -28,28 +29,11 @@ const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_in
 const leerConfiguracionAtender = () => {
   try { return JSON.parse(localStorage.getItem('st-admision-config-atender') || 'null') || {}; } catch { return {}; }
 };
-const normalizarCarrera = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const esOnline = (c) => {
-  const datos = [c?.nombre, c?.titulo, ...(c?.modalidades ?? []), ...(c?.sedes ?? [])].join(' ');
-  return /online|distancia|e learning|elearning/i.test(datos) && !/presencial/i.test(datos);
+const SIN_CONDICIONES = { descArancel: '', descMatricula: '' };
+const tipoDeUrl = (params) => {
+  const t = params.get('remarketing') === '1' ? 'remarketing' : params.get('tipo');
+  return t === 'cotizacion' ? 'propuesta' : t;
 };
-function encontrarCarrera(carreras, nombre, conValores = new Set()) {
-  const buscada = normalizarCarrera(nombre);
-  if (!buscada) return null;
-  const candidatas = carreras.filter(esOnline);
-  const exactas = candidatas.filter((c) => normalizarCarrera(c.nombre) === buscada);
-  if (exactas.length) return exactas.sort((a, b) => Number(conValores.has(b.id)) - Number(conValores.has(a.id)))[0];
-  const palabras = new Set(buscada.split(' ').filter((x) => x.length > 2));
-  return candidatas
-    .map((c) => {
-      const nombreCarrera = normalizarCarrera(c.nombre);
-      const coincidencias = nombreCarrera.split(' ').filter((x) => palabras.has(x)).length;
-      const contiene = nombreCarrera.includes(buscada) || buscada.includes(nombreCarrera);
-      return { carrera: c, puntaje: (contiene ? 100 : 0) + coincidencias, valores: conValores.has(c.id) ? 1 : 0 };
-    })
-    .filter((x) => x.puntaje > 0)
-    .sort((a, b) => b.puntaje - a.puntaje || b.valores - a.valores || a.carrera.nombre.localeCompare(b.carrera.nombre, 'es'))[0]?.carrera ?? null;
-}
 const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Vista previa con el formato que WhatsApp muestra (*negrita*, _cursiva_, ~tachado~).
 const vistaWsp = (t) => escHtml(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g, '$1<i>$2</i>').replace(/~([^~\n]+)~/g, '<s>$1</s>').replace(/(https?:\/\/\S+)/g, '<u>$1</u>');
@@ -65,18 +49,21 @@ export default function Atender() {
   const [post, setPost] = useState(null); // postulante existente
   const [cli, setCli] = useState(() => ({ ...NUEVO, ...Object.fromEntries(Object.keys(NUEVO).map((k) => [k, params.get(k) ?? ''])) }));
   const [buscaP, setBuscaP] = useState('');
-  const [q, setQ] = useState(params.get('programa') ?? '');
+  const [q, setQ] = useState('');
   const [carreraId, setCarreraId] = useState(params.get('c'));
   const [valores, setValores] = useState([]);
-  const [conValores, setConValores] = useState(new Set());
+  const [conValores, setConValores] = useState(null); // null = todavía cargando
   const [canal, setCanal] = useState(() => params.get('canal') || configuracionInicial.canal || 'whatsapp');
   const [tipo, setTipo] = useState(() => {
-    if (params.get('remarketing') === '1') return 'remarketing';
-    const t = params.get('tipo') ?? configuracionInicial.tipo ?? 'propuesta';
+    const t = tipoDeUrl(params) ?? configuracionInicial.tipo ?? 'propuesta';
     return t === 'cotizacion' ? 'propuesta' : t;
   });
-  const [modo, setModo] = useState(() => params.get('remarketing') === '1' ? 'remarketing' : configuracionInicial.modo || localStorage.getItem('st-admision-modo') || 'troncal');
-  const [cond, setCond] = useState({ descArancel: '', descMatricula: '' });
+  const [modo, setModo] = useState(() => {
+    const t = tipoDeUrl(params);
+    if (t) return t === 'remarketing' ? 'remarketing' : 'troncal';
+    return configuracionInicial.modo || localStorage.getItem('st-admision-modo') || 'troncal';
+  });
+  const [cond, setCond] = useState(SIN_CONDICIONES);
   const [frase, setFrase] = useState(() => params.get('mensaje') ?? '');
   const [plantillaIdActiva, setPlantillaIdActiva] = useState(() => params.get('plantilla') || configuracionInicial.plantillaId || '');
   const [extra, setExtra] = useState({});
@@ -85,19 +72,54 @@ export default function Atender() {
   const [envio, setEnvio] = useState(null); // respuesta real de la extensión
   const [saludoReciente, setSaludoReciente] = useState(false);
   const [saludoManual, setSaludoManual] = useState(null); // null = decisión automática según el historial
+  const [carreraCrm, setCarreraCrm] = useState(''); // carrera tal como viene del CRM
+  const [ocupado, setOcupado] = useState(false);
+  const enCurso = useRef(false);
+  // Cambia con cada cliente: lo que termine tarde del cliente anterior no debe tocar la pantalla del nuevo.
+  const cliente = useRef(0);
+  const programaResuelto = useRef(null);
   const celular = puedeCompartir();
   const [ficha, setFicha] = useState(null); // { blob, url } imagen de la carrera para WhatsApp
 
+  function nuevoCliente() {
+    cliente.current += 1;
+    enCurso.current = false;
+    setOcupado(false);
+    setEnvio(null);
+    setListo(null);
+    setEditado(null);
+    setExtra({});
+    setCond(SIN_CONDICIONES); // los descuentos son de cada cliente
+    setCarreraCrm('');
+    setConFicha(Boolean(carreraId));
+    setConMalla(true);
+  }
+
   useEffect(() => {
+    let vivo = true;
     postulantes.lista().then((l) => {
+      if (!vivo) return;
       setLista(l);
       const p = l.find((x) => x.id === params.get('p'));
-      if (p) elegirPost(p);
-    });
-    catalogo.todosValores().then((v) => setConValores(new Set(v.map((x) => x.carrera_id))));
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (carreraId) catalogo.valores(carreraId).then(setValores); else setValores([]); }, [carreraId]);
-  useEffect(() => { setEditado(null); setListo(null); }, [carreraId, canal, tipo, cond, frase, cli, extra]);
+      if (!p) return;
+      elegirPost(p);
+      if (params.get('c')) setCarreraId(params.get('c'));
+      const t = tipoDeUrl(params);
+      if (t) { setTipo(t); setModo(t === 'remarketing' ? 'remarketing' : 'troncal'); }
+      if (params.get('canal')) setCanal(params.get('canal'));
+    }).catch((e) => avisar(e.message));
+    return () => { vivo = false; };
+  }, [queryKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    catalogo.todosValores().then((v) => setConValores(new Set(v.map((x) => x.carrera_id)))).catch(() => setConValores(new Set()));
+  }, []);
+  useEffect(() => {
+    let vivo = true;
+    setValores([]);
+    if (carreraId) catalogo.valores(carreraId).then((v) => { if (vivo) setValores(v); }).catch(() => {});
+    return () => { vivo = false; };
+  }, [carreraId]);
+  useEffect(() => { setEditado(null); setListo(null); }, [carreraId, canal, tipo, cond, frase, cli, extra, plantillaIdActiva]);
   useEffect(() => {
     let vivo = true;
     setSaludoReciente(false);
@@ -129,81 +151,66 @@ export default function Atender() {
     const incoming = Object.fromEntries(Object.keys(NUEVO).map((k) => [k, params.get(k) ?? '']));
     const vieneDelCrm = Boolean(incoming.nombre || incoming.telefono || incoming.email || params.get('programa') || params.get('flujo'));
     if (!vieneDelCrm) return;
-    const esRemarketing = params.get('remarketing') === '1';
+    const tipoEntrante = tipoDeUrl(params) || 'propuesta';
+    const esRemarketing = tipoEntrante === 'remarketing';
     const canalEntrante = params.get('canal') || 'whatsapp';
-    const tipoEntrante = esRemarketing ? 'remarketing' : (params.get('tipo') === 'cotizacion' ? 'propuesta' : (params.get('tipo') || 'propuesta'));
     const memoria = leerConfiguracionAtender();
     const plantillaEntrante = params.get('plantilla') || (
-      memoria.canal === canalEntrante && memoria.categoria === (esRemarketing ? 'remarketing' : tipoEntrante)
+      memoria.canal === canalEntrante && memoria.categoria === tipoEntrante
         ? memoria.plantillaId || '' : ''
     );
+    nuevoCliente();
     setCli({ ...NUEVO, ...incoming });
     setPost(null);
     setBuscaP('');
-    setQ(params.get('programa') || '');
+    setQ('');
+    setCarreraCrm(params.get('programa') || '');
     setCarreraId(params.get('c') || null);
     setCanal(canalEntrante);
     setTipo(tipoEntrante);
-    setModo(esRemarketing ? 'remarketing' : (memoria.modo || 'troncal'));
+    setModo(esRemarketing ? 'remarketing' : 'troncal');
     setFrase(params.get('mensaje') || '');
     setPlantillaIdActiva(plantillaEntrante);
-    setExtra({});
-    setEditado(null);
-    setListo(null);
-    setEnvio(null);
-  }, [queryKey]);
+  }, [queryKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const programa = params.get('programa');
-    if (carreraId || !programa || !carreras.length) return;
+    // Se busca una sola vez por cliente: si el ejecutivo presiona "Cambiar", no se vuelve a elegir sola.
+    if (carreraId || !programa || !carreras.length || !conValores || programaResuelto.current === queryKey) return;
+    programaResuelto.current = queryKey;
     const encontrada = encontrarCarrera(carreras, programa, conValores);
-    if (encontrada) { setCarreraId(encontrada.id); setQ(encontrada.nombre); }
-  }, [carreras, carreraId, params, conValores]);
+    if (encontrada) setCarreraId(encontrada.id);
+    else if (carreras.some((c) => esOnline(c) && normalizarTexto(c.nombre).includes(normalizarTexto(programa)))) setQ(programa);
+  }, [carreras, carreraId, params, queryKey, conValores]);
   useEffect(() => {
-    // El mensaje lo construye la plantilla seleccionada; no inyectar una segunda copia.
-    if (params.get('remarketing') !== '__legacy__') return;
-    const nombre = String(perfil.nombre).trim();
-    const primerNombre = String(cli.nombre || '').trim().split(/\s+/)[0] || 'Hola';
-    const programa = params.get('programa') || 'la carrera que te interesaba';
-    const periodo = params.get('mes_interes');
-    setFrase(`Hola ${primerNombre} 👋 Soy ${nombre}, de Santo Tomás.\n\n${periodo ? `Te escribo porque en ${periodo} nos contaste que te interesaba estudiar ${programa}.` : `Hace un tiempo nos contaste que te interesaba estudiar ${programa}.`}\nQuisiera saber si aún mantienes interés en estudiar online.\n\n¿Alguien te alcanzó a contar sobre las becas y la continuidad de estudios?\n\nEstoy retomando tu consulta por ${programa} para saber si todavía necesitas orientación. Si ya no te interesa, no hay problema; solo cuéntame para dejarlo registrado.`);
-  }, [perfil?.nombre, cli.nombre, params, frase]);
-  useEffect(() => {
-    if (params.get('mensaje') || params.get('remarketing') === '1') return;
+    // Lo que pide el enlace (por ejemplo "Contactar" o el CRM) manda sobre lo recordado.
+    if (params.get('mensaje') || tipoDeUrl(params)) return;
     const clave = cli.telefono || cli.email;
     if (!clave || frase) return;
     try {
       const memoria = JSON.parse(localStorage.getItem(`st-admision-memoria-${clave}`) || 'null');
       if (memoria?.modo) setModo(memoria.modo);
       if (memoria?.tipo) setTipo(memoria.tipo);
+      if (memoria?.plantillaId) setPlantillaIdActiva(memoria.plantillaId);
       if (memoria?.frase) setFrase(memoria.frase);
     } catch {}
   }, [cli.telefono, cli.email]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function mensajeRemarketing() {
-    const cliente = String(cli.nombre || 'Hola').trim().split(/\s+/)[0];
-    const ejecutivo = String(perfil?.nombre || 'tu ejecutivo de admisión').trim();
-    const programa = carrera?.nombre || params.get('programa') || 'la carrera que te interesaba';
-    const periodo = params.get('mes_interes');
-    return `Hola ${cliente} 👋 Soy ${ejecutivo}, de Santo Tomás.\n\n${periodo ? `Te escribo porque en ${periodo} nos contaste que te interesaba estudiar ${programa}.` : `Hace un tiempo nos contaste que te interesaba estudiar ${programa}.`}\nQuisiera saber si aún mantienes interés en estudiar online.\n\n¿Alguien te alcanzó a contar sobre las becas y la continuidad de estudios?\n\nEstoy retomando tu consulta por ${programa} para saber si todavía necesitas orientación. Si ya no te interesa, no hay problema; solo cuéntame para dejarlo registrado.`;
-  }
   function cambiarModo(nuevo) {
-    setModo(nuevo);
     const categoria = nuevo === 'remarketing' ? 'remarketing' : 'primer_contacto';
-    const siguiente = plantillas.find((p) => p.canal === canal && p.categoria === categoria);
-    setTipo(categoria);
-    setPlantillaIdActiva(siguiente?.id || '');
-    setFrase('');
+    elegirPlantilla(plantillaPara(plantillas, canal, categoria) ?? { id: '', categoria });
   }
   function elegirPlantilla(p) {
     setPlantillaIdActiva(p.id);
-    setTipo(p.categoria);
+    // "Cotización" es la propuesta con valores: abre descuentos, totales y PDF.
+    setTipo(p.categoria === 'cotizacion' ? 'propuesta' : p.categoria);
     setModo(p.categoria === 'remarketing' ? 'remarketing' : 'troncal');
     setFrase('');
+    setEditado(null); // el botón siempre responde, aunque se estuviera editando otro texto
   }
   function guardarMemoria() {
     const clave = cli.telefono || cli.email;
     if (!clave) return;
-    localStorage.setItem(`st-admision-memoria-${clave}`, JSON.stringify({ modo, tipo, frase, carrera: carrera?.nombre || '', fecha: new Date().toISOString() }));
+    localStorage.setItem(`st-admision-memoria-${clave}`, JSON.stringify({ modo, tipo, frase, plantillaId: plantillaActiva?.id || '', carrera: carrera?.nombre || '', fecha: new Date().toISOString() }));
   }
 
   // Ficha de la carrera (imagen base + logo + valores con descuento), compuesta en el momento.
@@ -213,7 +220,7 @@ export default function Atender() {
   // al seleccionar una carrera, también en propuestas con valores; se puede quitar manualmente.
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
-  useEffect(() => { setConFicha(Boolean(carreraId)); setConMalla(true); }, [tipo, canal, carreraId, post?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setConFicha(Boolean(carreraId)); setConMalla(true); }, [tipo, canal, carreraId]);
   useEffect(() => {
     let vivo = true;
     const car = carreras.find((c) => c.id === carreraId);
@@ -226,7 +233,7 @@ export default function Atender() {
   }, [carreras, carreraId, tipo, cond, valores, estilo, generoFicha, conFicha]);
   // Malla curricular oficial (PDF): se adjunta siempre que la carrera la tenga.
   const [malla, setMalla] = useState(null);
-  useEffect(() => { let vivo = true; setMalla(null); const car = carreras.find((c) => c.id === carreraId); if (car) cargarMalla(car).then((m) => { if (vivo) setMalla(m); }); return () => { vivo = false; }; }, [carreras, carreraId]);
+  useEffect(() => { let vivo = true; setMalla(null); const car = carreras.find((c) => c.id === carreraId); if (car) cargarMalla(car).then((m) => { if (vivo) setMalla(m); }).catch(() => {}); return () => { vivo = false; }; }, [carreras, carreraId]);
   // Logo oficial en PNG para el correo (Outlook no muestra SVG).
   const [logo, setLogo] = useState(null);
   useEffect(() => { logoPng().then((blob) => setLogo({ blob, url: URL.createObjectURL(blob) })).catch(() => {}); }, []);
@@ -243,9 +250,10 @@ export default function Atender() {
   }, []);
 
   function elegirPost(p) {
+    nuevoCliente();
     setPost(p);
-    setCli({ nombre: p.nombre ?? '', telefono: p.telefono ?? '', email: p.email ?? '', rut: p.rut ?? '', genero: p.genero ?? '' });
-    if (p.carrera_id) setCarreraId(p.carrera_id);
+    setCli({ ...NUEVO, nombre: p.nombre ?? '', telefono: p.telefono ?? '', email: p.email ?? '', rut: p.rut ?? '', genero: p.genero ?? '' });
+    setCarreraId(p.carrera_id || null); // nunca arrastrar la carrera del cliente anterior
     setBuscaP('');
   }
 
@@ -253,33 +261,46 @@ export default function Atender() {
   const valor = elegirValor(valores, {});
   const k = calcular(valor, cond);
   const tipoInfo = TIPOS.find((t) => t.id === tipo);
+  const tieneValores = (id) => Boolean(conValores?.has(id));
   const opciones = useMemo(() => {
     const n = normalizarTexto(q);
     return carreras.filter((c) => esOnline(c) && (!n || normalizarTexto(`${c.nombre} ${c.titulo ?? ''} ${c.institucion}`).includes(n)))
-      .sort((a, b) => Number(conValores.has(b.id)) - Number(conValores.has(a.id)) || a.nombre.localeCompare(b.nombre, 'es')).slice(0, 60);
-  }, [carreras, q, conValores]);
+      .sort((a, b) => Number(tieneValores(b.id)) - Number(tieneValores(a.id)) || a.nombre.localeCompare(b.nombre, 'es')).slice(0, 60);
+  }, [carreras, q, conValores]); // eslint-disable-line react-hooks/exhaustive-deps
   const coinciden = buscaP.length > 1 ? lista.filter((p) => normalizarTexto(`${p.nombre} ${p.rut ?? ''} ${p.telefono ?? ''}`).includes(normalizarTexto(buscaP))).slice(0, 6) : [];
 
-  const postulante = { ...(post ?? {}), ...cli };
-  const plantillaMemoria = (() => {
-    try { return JSON.parse(localStorage.getItem('st-admision-ultima-config') || 'null'); } catch { return null; }
-  })();
-  const plantillaId = plantillaIdActiva || (params.get('remarketing') === '1' && plantillaMemoria?.categoria === 'remarketing' ? plantillaMemoria.plantillaId : '');
+  const postulante = { ...(post ?? {}), ...cli, ...(carreraCrm ? { carrera_texto: carreraCrm } : {}) };
   const mensajesCanal = useMemo(() => plantillas.filter((p) => p.canal === canal).sort(ordenarPlantillas), [plantillas, canal]);
   const mensajesTroncal = mensajesCanal.filter((p) => p.categoria !== 'remarketing');
-  const mensajesRemarketing = mensajesCanal.filter((p) => p.categoria === 'remarketing');
-  const falta = !cli.nombre.trim() ? 'el nombre del postulante' : (tipoInfo?.necesitaCarrera && !carrera) ? 'la carrera' : null;
+  // Outlook no tiene remarketing propio: se ofrecen los mismos textos, con asunto y firma de correo.
+  const mensajesRemarketing = useMemo(() => {
+    const todos = plantillas.filter((p) => p.categoria === 'remarketing').sort(ordenarPlantillas);
+    const propios = todos.filter((p) => p.canal === canal);
+    return propios.length ? propios : todos;
+  }, [plantillas, canal]);
+  // La plantilla que realmente se usa es la que se marca en los botones.
+  const plantillaActiva = tipo === 'propuesta'
+    ? (() => { const l = mensajesCanal.filter((p) => ['propuesta', 'cotizacion'].includes(p.categoria)); return l.find((p) => p.id === plantillaIdActiva) ?? l[0]; })()
+    : plantillaPara(plantillas, canal, tipo, plantillaIdActiva);
+  const plantillaId = plantillaActiva?.id ?? '';
+  // En remarketing basta el nombre de la carrera que trae el CRM, aunque no esté en el catálogo online.
+  const faltaCarrera = tipoInfo?.necesitaCarrera && !carrera && !(tipo === 'remarketing' && carreraCrm);
+  const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera ? 'elegir la carrera (paso 2)' : null;
   // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
   // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
   const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: cond, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
-  const bloqueo = pendientes.length && editado === null ? `Completa en el paso 3: ${pendientes.map((x) => x.label.toLowerCase()).join(', ')}.` : '';
+  // Nunca dejar enviar un mensaje con "[carrera]" sin completar.
+  const sinCarrera = (gen?.faltan ?? []).some((x) => /carrera|valores/i.test(x));
+  const bloqueo = editado !== null ? '' : sinCarrera ? 'Este mensaje nombra la carrera: elígela en el paso 2.'
+    : pendientes.length ? `Completa en el paso 3: ${pendientes.map((x) => x.label.toLowerCase()).join(', ')}.` : '';
   const textoBase = editado ?? gen?.texto ?? '';
   const omitirSaludo = saludoManual === null ? saludoReciente : saludoManual;
   const texto = omitirSaludo ? quitarSaludoInicial(textoBase) : textoBase;
 
   async function registrar(medio) {
+    const turno = cliente.current;
     if (cli.rut && !validarRut(cli.rut)) { avisar('El RUT no es válido'); return null; }
     let p = post;
     if (!p) {
@@ -298,33 +319,54 @@ export default function Atender() {
       await propuestas.guardar({ postulante_id: p.id, titulo: `Propuesta ${carrera.nombre}`, datos: { fecha: new Date().toISOString(), postulante: { nombre: p.nombre, rut: p.rut, email: p.email, telefono: p.telefono }, items: [item], beneficios: [], mensaje: frase, ejecutivo: { nombre: perfil.nombre, cargo: perfil.cargo, telefono: perfil.telefono, correo: perfil.correo, sede: perfil.sede } } });
     }
     await interacciones.registrar({ postulante_id: p.id, canal: medio, tipo, asunto: gen.asunto || tipoInfo?.nombre, contenido: texto });
-    if (tieneSaludoInicial(texto)) setSaludoReciente(true);
     guardarMemoria();
+    if (turno !== cliente.current) return p; // ya se cargó otro cliente: queda registrado, sin tocar la pantalla
+    if (tieneSaludoInicial(texto)) setSaludoReciente(true);
     setPost(p);
     setListo({ post: p });
     postulantes.lista().then(setLista);
     return p;
   }
 
-  async function enviarWsp() {
+  // Evita dobles clics y que un error deje la pantalla esperando para siempre.
+  const accion = (fn) => async () => {
+    if (enCurso.current) return;
+    const turno = cliente.current;
+    enCurso.current = true;
+    setOcupado(true);
+    try { await fn(turno); }
+    catch (e) {
+      const motivo = `No se pudo completar: ${e?.message || 'error inesperado'}`;
+      avisar(motivo);
+      if (turno === cliente.current) setEnvio({ ok: false, motivo });
+    } finally {
+      if (turno === cliente.current) { enCurso.current = false; setOcupado(false); }
+    }
+  };
+
+  async function enviarWsp(turno) {
     if (celular) {
-      const archivos = [conFicha && ficha && new File([ficha.blob], `${carrera.nombre}.png`, { type: 'image/png' }), conMalla && malla && new File([malla.blob], malla.nombre, { type: 'application/pdf' })];
-      avisar((await compartirEnCelular(texto, archivos)).motivo);
-      await registrar('whatsapp');
+      const archivos = [conFicha && ficha && carrera && new File([ficha.blob], `${carrera.nombre}.png`, { type: 'image/png' }), conMalla && malla && new File([malla.blob], malla.nombre, { type: 'application/pdf' })];
+      const c = await compartirEnCelular(texto, archivos);
+      avisar(c.motivo);
+      if (c.ok) await registrar('whatsapp');
       return;
     }
-    let fichaEnvio = ficha;
-    if (conFicha && !fichaEnvio && carrera) {
-      const blob = await componerFicha({ carrera, valor: tipo === 'propuesta' ? valor : null, condiciones: cond, estilo, genero: generoFicha }).catch(() => null);
-      if (blob) fichaEnvio = { blob };
-    }
+    setEnvio({ ok: null, motivo: 'Preparando el mensaje…' });
+    // Se compone al enviar: así la ficha siempre corresponde a la carrera y los valores en pantalla.
+    const blob = conFicha && carrera ? await componerFicha({ carrera, valor: tipo === 'propuesta' ? valor : null, condiciones: cond, estilo, genero: generoFicha }).catch(() => ficha?.blob ?? null) : null;
+    const fichaEnvio = blob ? { blob } : null;
+    // La malla puede seguir cargando: se espera en vez de omitirla.
+    const mallaEnvio = conMalla && carrera ? (malla ?? await cargarMalla(carrera).catch(() => null)) : null;
     const imagen = conFicha && fichaEnvio ? { datos: await blobABase64(fichaEnvio.blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` } : null;
-    const documento = conMalla && malla ? { datos: await blobABase64(malla.blob), tipo: 'application/pdf', nombre: malla.nombre } : null;
+    const documento = mallaEnvio ? { datos: await blobABase64(mallaEnvio.blob), tipo: 'application/pdf', nombre: mallaEnvio.nombre } : null;
+    if (turno !== cliente.current) return;
     setEnvio({ ok: null, motivo: 'Abriendo el chat en tu WhatsApp…' });
     const r = await enviarWhatsApp(cli.telefono, texto, imagen, documento);
-    setEnvio(r);
+    if (turno === cliente.current) setEnvio(r);
     avisar(r.motivo);
-    await registrar('whatsapp');
+    // Si WhatsApp falló no hubo contacto: no se anota en el historial ni se quita el saludo al reintentar.
+    if (r.ok || r.sinExtension) await registrar('whatsapp');
   }
   async function copiar() {
     const ok = canal === 'outlook' ? await copiarHtml(editado ? textoComoHtml(editado) : gen.html, texto) : await copiarTexto(texto);
@@ -337,9 +379,9 @@ export default function Atender() {
     avisar(ok ? 'Ficha PNG copiada. Pégala con Ctrl+V en WhatsApp.' : 'No se pudo copiar la ficha PNG. Revisa el permiso del portapapeles.');
   }
   // Correo listo en Outlook: destinatario, asunto, logo, ficha y firma. El ejecutivo revisa y envía.
-  // Estos cuatro banners son de la campaÃ±a de AdministraciÃ³n PÃºblica.
-  // No deben aparecer automÃ¡ticamente en carreras distintas.
-  const bannersDeCampana = /administraci[oÃ³]n p[uÃº]blica/i.test(carrera?.nombre ?? '') ? banners : [];
+  // Estos cuatro banners son de la campaña de Administración Pública.
+  // No deben aparecer automáticamente en carreras distintas.
+  const bannersDeCampana = /administraci[oó]n p[uú]blica/i.test(carrera?.nombre ?? '') ? banners : [];
   const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion], banners: bannersDeCampana.map((x) => x.url) });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
@@ -367,7 +409,7 @@ export default function Atender() {
         <section className="paso">
           <h2><span>1</span> Postulante</h2>
           {post ? (
-            <div className="elegido"><b>{post.nombre}</b><button className="link" onClick={() => { setPost(null); setCli(NUEVO); }}>Cambiar</button></div>
+            <div className="elegido"><b>{post.nombre}</b><button className="link" onClick={() => { nuevoCliente(); setPost(null); setCli(NUEVO); }}>Cambiar</button></div>
           ) : (
             <div className="buscar-p">
               <input value={buscaP} onChange={(e) => setBuscaP(e.target.value)} placeholder="Buscar postulante ya registrado" />
@@ -386,15 +428,16 @@ export default function Atender() {
         <section className="paso">
           <h2><span>2</span> Carrera</h2>
           {carrera ? (
-            <div className="elegido"><span className="badge">{carrera.institucion}</span><b>{carrera.nombre}</b><button className="link" onClick={() => setCarreraId(null)}>Cambiar</button></div>
+            <div className="elegido"><span className="badge">{carrera.institucion}</span><b>{carrera.nombre}</b><button className="link" onClick={() => { setCarreraId(null); setCarreraCrm(''); setQ(''); }}>Cambiar</button></div>
           ) : <>
+            {carreraCrm && carreras.length > 0 && conValores && <p className="nota-p">El CRM indica «{carreraCrm}». No encontré una coincidencia segura en el catálogo online: elige la carrera de la lista para incluir ficha, valores y malla.</p>}
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Escribe la carrera" />
             <div className="programas">
               {opciones.map((c) => (
                 <button key={c.id} className="programa" onClick={() => setCarreraId(c.id)}>
                   <span className="badge">{c.institucion}</span>
                   <span className="p-nombre">{c.nombre}</span>
-                  <span className="p-meta">{[duracionTexto(c), c.modalidades?.join(', ')].filter(Boolean).join(' · ')}{conValores.has(c.id) ? ' · con valores' : ''}</span>
+                  <span className="p-meta">{[duracionTexto(c), c.modalidades?.join(', ')].filter(Boolean).join(' · ')}{tieneValores(c.id) ? ' · con valores' : ''}</span>
                 </button>
               ))}
             </div>
@@ -429,6 +472,7 @@ export default function Atender() {
               </div>
             </div>
           </div>
+          {falta && <p className="nota-p">Para ver este mensaje falta {falta}.</p>}
           {tipo === 'propuesta' && valor && (DESC.aplica(valor) ? (
             <div className="descuentos">
               <span>Campaña de arancel</span>
@@ -486,15 +530,15 @@ export default function Atender() {
                   <iframe title="Vista previa del correo" className="correo-marco" srcDoc={htmlCorreo({ ...correoDatos(), logo: logo?.url, ficha: conFicha ? ficha?.url : null, malla: conMalla && Boolean(malla) })} onLoad={(e) => { const d = e.target.contentDocument; if (d) e.target.style.height = `${d.documentElement.scrollHeight + 4}px`; }} /></div>}
           <div className="acciones">
             {canal === 'whatsapp' ? <>
-              <button className="btn wsp grande" disabled={(!celular && !telefonoWhatsApp(cli.telefono)) || Boolean(bloqueo)} onClick={enviarWsp} title={celular || telefonoWhatsApp(cli.telefono) ? '' : 'Agrega el teléfono en el paso 1'}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : 'Enviar por WhatsApp'}</button>
-              <button className="btn" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="copiar" t={16} /> Copiar mensaje</button>
-              {ficha && <button className="btn" disabled={Boolean(bloqueo)} onClick={copiarFicha}><Icono n="copiar" t={16} /> Copiar ficha PNG</button>}
-              {ficha && <a className="btn" href={ficha.url} download={`${carrera.nombre}.png`}><Icono n="documento" t={16} /> Descargar ficha</a>}
+              <button className="btn wsp grande" disabled={ocupado || (!celular && !telefonoWhatsApp(cli.telefono)) || Boolean(bloqueo)} onClick={accion(enviarWsp)} title={celular || telefonoWhatsApp(cli.telefono) ? '' : 'Agrega el teléfono en el paso 1'}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button>
+              <button className="btn" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)}><Icono n="copiar" t={16} /> Copiar mensaje</button>
+              {ficha && carrera && <button className="btn" disabled={Boolean(bloqueo)} onClick={copiarFicha}><Icono n="copiar" t={16} /> Copiar ficha PNG</button>}
+              {ficha && carrera && <a className="btn" href={ficha.url} download={`${carrera.nombre}.png`}><Icono n="documento" t={16} /> Descargar ficha</a>}
             </> : <>
-              <button className="btn pri grande" disabled={Boolean(bloqueo)} onClick={abrirOutlook}><Icono n="correo" /> Abrir en Outlook</button>
-              <button className="btn" disabled={Boolean(bloqueo)} onClick={copiar}><Icono n="copiar" t={16} /> Copiar correo</button>
+              <button className="btn pri grande" disabled={ocupado || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>
+              <button className="btn" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)}><Icono n="copiar" t={16} /> Copiar correo</button>
             </>}
-            {tipo === 'propuesta' && carrera && <button className="btn" onClick={pdf}><Icono n="documento" t={16} /> Propuesta en PDF</button>}
+            {tipo === 'propuesta' && carrera && <button className="btn" disabled={ocupado} onClick={accion(pdf)}><Icono n="documento" t={16} /> Propuesta en PDF</button>}
             {editado === null ? <button className="btn" onClick={() => setEditado(texto)}><Icono n="editar" t={16} /> Editar texto</button> : <button className="btn" onClick={() => setEditado(null)}>Volver al texto original</button>}
           </div>
           {bloqueo && <p className="nota-p">{bloqueo}</p>}
@@ -503,7 +547,7 @@ export default function Atender() {
           {listo && (
             <div className="hecho">
               <Icono n="check" /> <span>Guardado en el historial de <Link to={`/postulantes/${listo.post.id}`}>{listo.post.nombre}</Link>. ¿Cuándo lo vuelves a contactar?</span>
-              <div className="fila">{[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} className="btn peq" onClick={() => proximo(d)}>{t}</button>)}</div>
+              <div className="fila">{[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} className="btn peq" onClick={accion(() => proximo(d))}>{t}</button>)}</div>
             </div>
           )}
         </>}

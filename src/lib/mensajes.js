@@ -43,12 +43,12 @@ export const ordenarPlantillas = (a, b) => {
   return categoria(a) - categoria(b) || String(a.nombre ?? '').localeCompare(String(b.nombre ?? ''), 'es');
 };
 
-function plantillaPara(plantillas, canal, tipo, plantillaId = '') {
+// Plantilla que se usará. Si el canal no tiene mensajes de ese tipo, se toma la del otro canal.
+export function plantillaPara(plantillas, canal, tipo, plantillaId = '') {
   const de = (c) => plantillas.filter((p) => p.canal === c && p.categoria === tipo);
-  const elegida = de(canal).find((p) => p.id === plantillaId);
-  if (elegida) return elegida;
-  const propias = (l) => l.find((p) => p.owner) ?? l.find((p) => p.favorita) ?? l[0];
-  return propias(de(canal)) ?? propias(de(canal === 'whatsapp' ? 'outlook' : 'whatsapp'));
+  const propias = de(canal);
+  const lista = propias.length ? propias : de(canal === 'whatsapp' ? 'outlook' : 'whatsapp');
+  return lista.find((p) => p.id === plantillaId) ?? lista.find((p) => p.owner) ?? lista.find((p) => p.favorita) ?? lista[0];
 }
 
 const firmaSimple = (perfil) => (perfil?.nombre
@@ -61,7 +61,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const sinEnlaces = (s) => String(s ?? '')
   .replace(/^\s*(?:[📄📎]\s*)?Malla\s*:\s*\S+\s*$/gim, '')
   .replace(/^\s*Puedes revisar la malla curricular[^\n]*$/gim, '')
-  .replace(/https?:\/\/\S+|www\.\S+|\b[\w-]+\.(?:cl|com|org)(?:\/\S*)?/gi, '')
+  // Se quita el enlace completo junto con el "en" o ":" que lo introduce; los correos se conservan.
+  .replace(/(?:[ \t]+en[ \t]+|:[ \t]*|[ \t]+)?(?<![@\w.-])(?:https?:\/\/\S+|www\.\S+|(?:[\w-]+\.)+(?:cl|com|org)\b(?:\/\S*)?)/gi, '')
   .replace(/\n{3,}/g, '\n\n').trim();
 
 // Devuelve { asunto, texto, html, faltan: [] }. Nunca inventa: lo que falta queda listado en "faltan".
@@ -76,20 +77,23 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
   }
   const tpl = plantillaPara(plantillas, canal, tipo, extra.plantilla_id);
   if (!tpl) return { asunto: '', texto: '', html: '', faltan: ['mensaje'], pide: [] };
+  // Remarketing no tiene versión de correo: usa el asunto del correo de "Recuperación de prospecto" y la firma.
+  const asuntoTpl = tpl.asunto || (canal === 'outlook' && tipo === 'remarketing' ? plantillas.find((p) => p.canal === 'outlook' && p.categoria === 'reactivacion')?.asunto : '') || '';
+  const cuerpoTpl = canal === 'outlook' && tpl.canal !== 'outlook' && !tpl.cuerpo.includes('{{firma}}') ? `${tpl.cuerpo}\n\n{{firma}}` : tpl.cuerpo;
   const base = construirContexto({ postulante, carrera, valores, perfil });
-  const usados = campos(`${tpl.asunto ?? ''} ${tpl.cuerpo}`);
+  const usados = campos(`${asuntoTpl} ${cuerpoTpl}`);
   const pide = usados.filter((k) => PREGUNTAS[k]).map((k) => ({ id: k, ...PREGUNTAS[k], valor: extra[k] ?? base[k] ?? '' }));
   const ctx = { ...base };
   for (const p of pide) {
     const v = Array.isArray(p.valor) ? p.valor.map((d) => `- ${d}`).join('\n') : String(p.valor ?? '').trim();
     ctx[p.id] = v || null;
   }
-  let texto = renderizar(tpl.cuerpo, { ...ctx, firma: canal === 'outlook' ? '§FIRMA§' : ctx.firma });
+  let texto = renderizar(cuerpoTpl, { ...ctx, firma: canal === 'outlook' ? '§FIRMA§' : ctx.firma });
   texto = sinEnlaces(texto);
   if (mensaje?.trim()) texto = texto.replace(/\n\n/, `\n\n${mensaje.trim()}\n\n`);
   const faltan = [...new Set([...texto.matchAll(/\[([a-záéíóúñ ]+)\]/gi)].map((m) => m[1]))];
   if (canal === 'whatsapp') return { asunto: '', texto: paraWhatsApp(texto), html: '', faltan, pide };
-  const asunto = tpl.asunto ? renderizar(tpl.asunto, ctx) : '';
+  const asunto = asuntoTpl ? renderizar(asuntoTpl, ctx) : '';
   const html = textoAHtml(texto).replace(/<p[^>]*>§FIRMA§<\/p>|§FIRMA§/, firmaHtml);
   return { asunto, texto: texto.replace('§FIRMA§', ctx.firma), html, firma: firmaHtml, faltan, pide };
 }

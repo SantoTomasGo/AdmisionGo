@@ -1,6 +1,6 @@
-﻿// Acceso rÃ¡pido de la extensiÃ³n: postulantes, carreras, mensajes y gestiones sin abrir la plataforma.
-// Los datos vienen de la plataforma (la copia la deja el content script); lo que se registra aquÃ­
-// se guarda como "pendiente" y la plataforma lo incorpora apenas estÃ¡ abierta.
+// Acceso rápido de la extensión: postulantes, carreras, mensajes y gestiones sin abrir la plataforma.
+// Los datos vienen de la plataforma (la copia la deja el content script); lo que se registra aquí
+// se guarda como "pendiente" y la plataforma lo incorpora apenas está abierta.
 import { abrirPlataforma } from './lib/plataforma.js'; // import principal
 import { portapapeles } from './lib/conectores.js';
 import { normalizarRut, validarRut } from './lib/rut.js';
@@ -91,12 +91,12 @@ function inicio() {
     .sort((a, b) => a.proximo_seguimiento.localeCompare(b.proximo_seguimiento)) : [];
   const ult = db ? historial().slice(0, 5) : [];
   poner(vista, 
-    !db && h('section', { class: 'tarjeta' }, h('h2', {}, 'Conecta tus datos'), h('p', {}, 'Abre la plataforma una vez y aquÃ­ verÃ¡s tus postulantes, carreras y mensajes.'), h('button', { class: 'pri', onclick: () => ir('') }, 'Abrir la plataforma')),
+    !db && h('section', { class: 'tarjeta' }, h('h2', {}, 'Conecta tus datos'), h('p', {}, 'Abre la plataforma una vez y aquí verás tus postulantes, carreras y mensajes.'), h('button', { class: 'pri', onclick: () => ir('') }, 'Abrir la plataforma')),
     db && h('div', { class: 'accesos' },
-      h('button', { onclick: () => ir('atender') }, h('b', {}, 'Enviar informaciÃ³n'), h('span', {}, 'Propuesta, WhatsApp o correo')),
+      h('button', { onclick: () => ir('atender') }, h('b', {}, 'Enviar información'), h('span', {}, 'Propuesta, WhatsApp o correo')),
       h('button', { onclick: () => listaPostulantes() }, h('b', {}, 'Mis postulantes'), h('span', {}, `${db.postulantes.length} registrados`))),
     hoy.length > 0 && h('section', { class: 'tarjeta' }, h('h2', {}, `Para contactar hoy (${hoy.length})`), h('ul', { class: 'lista' }, hoy.slice(0, 5).map(filaPostulante))),
-    ult.length > 0 && h('section', { class: 'tarjeta' }, h('h2', {}, 'Ãšltimos movimientos'), h('ul', { class: 'lista' }, ult.map((m) => movimiento(m, true)))),
+    ult.length > 0 && h('section', { class: 'tarjeta' }, h('h2', {}, 'Últimos movimientos'), h('ul', { class: 'lista' }, ult.map((m) => movimiento(m, true)))),
     pegarDatos(),
   );
 }
@@ -104,15 +104,15 @@ function inicio() {
 function pegarDatos() {
   let datos = {};
   const chips = h('div', { class: 'chips' });
-  const ta = h('textarea', { rows: 3, placeholder: 'Pega aquÃ­ los datos que copiaste del correo, CRM o WhatsApp', oninput: () => {
+  const ta = h('textarea', { rows: 3, placeholder: 'Pega aquí los datos que copiaste del correo, CRM o WhatsApp', oninput: () => {
     datos = portapapeles.extraerDeTexto(ta.value);
-    const et = { nombre: 'Nombre', rut: 'RUT', telefono: 'TelÃ©fono', email: 'Correo' };
+    const et = { nombre: 'Nombre', rut: 'RUT', telefono: 'Teléfono', email: 'Correo' };
     chips.replaceChildren(...Object.entries(et).filter(([k]) => datos[k]).map(([k, t]) => h('span', {}, `${t}: ${datos[k]}`)));
   } });
-  return h('section', { class: 'tarjeta' }, h('h2', {}, 'Â¿Tienes los datos de un cliente copiados?'), ta, chips,
+  return h('section', { class: 'tarjeta' }, h('h2', {}, '¿Tienes los datos de un cliente copiados?'), ta, chips,
     h('button', { class: 'pri', onclick: () => {
       if (!ta.value.trim()) return aviso('Pega primero los datos del cliente');
-      if (datos.rut && !validarRut(datos.rut)) return aviso('El RUT copiado no es vÃ¡lido');
+      if (datos.rut && !validarRut(datos.rut)) return aviso('El RUT copiado no es válido');
       const q = new URLSearchParams(Object.entries({ ...datos, rut: datos.rut ? normalizarRut(datos.rut) : '' }).filter(([, v]) => v));
       ir(`atender?${q}`);
     } }, 'Preparar propuesta con estos datos'));
@@ -121,20 +121,20 @@ function pegarDatos() {
 function filaPostulante(p) {
   const c = carreraDe(p.carrera_id);
   return h('li', { class: 'item', onclick: () => verPostulante(p.id) },
-    h('div', {}, h('b', {}, p.nombre), h('span', {}, [c?.nombre, p.telefono].filter(Boolean).join(' Â· ') || 'Sin carrera elegida')),
+    h('div', {}, h('b', {}, p.nombre), h('span', {}, [c?.nombre, p.telefono].filter(Boolean).join(' · ') || 'Sin carrera elegida')),
     h('em', { class: `etapa e-${p.estado ?? 'nuevo'}` }, ESTADOS_POSTULANTE[p.estado ?? 'nuevo'] ?? p.estado));
 }
 
 function filaCarrera(c) {
   return h('li', { class: 'item', onclick: () => verCarrera(c.id) },
-    h('div', {}, h('b', {}, c.nombre), h('span', {}, [INSTITUCIONES[c.institucion] ?? c.institucion, duracionTexto(c)].filter(Boolean).join(' Â· '))),
+    h('div', {}, h('b', {}, c.nombre), h('span', {}, [INSTITUCIONES[c.institucion] ?? c.institucion, duracionTexto(c)].filter(Boolean).join(' · '))),
     h('em', { class: 'inst' }, c.institucion));
 }
 
 function listaPostulantes() {
   const l = [...db.postulantes].sort((a, b) => String(b.updated_at).localeCompare(a.updated_at));
   poner(vista, volver(), h('section', { class: 'tarjeta' }, h('h2', {}, 'Mis postulantes'),
-    l.length ? h('ul', { class: 'lista' }, l.slice(0, 40).map(filaPostulante)) : h('p', {}, 'AÃºn no registras postulantes. Se guardan solos al enviarles informaciÃ³n.'),
+    l.length ? h('ul', { class: 'lista' }, l.slice(0, 40).map(filaPostulante)) : h('p', {}, 'Aún no registras postulantes. Se guardan solos al enviarles información.'),
     h('button', { onclick: () => ir('postulantes') }, 'Ver todos en la plataforma')));
 }
 
@@ -147,28 +147,28 @@ function buscar(texto) {
   poner(vista, 
     ps.length > 0 && h('section', { class: 'tarjeta' }, h('h2', {}, 'Postulantes'), h('ul', { class: 'lista' }, ps.map(filaPostulante))),
     cs.length > 0 && h('section', { class: 'tarjeta' }, h('h2', {}, 'Carreras'), h('ul', { class: 'lista' }, cs.map(filaCarrera))),
-    !ps.length && !cs.length && h('section', { class: 'tarjeta' }, h('p', {}, `No encontrÃ© â€œ${texto}â€.`),
-      h('button', { class: 'pri', onclick: () => ir(`atender?nombre=${encodeURIComponent(texto)}`) }, `Registrar a â€œ${texto}â€ y enviarle informaciÃ³n`)),
+    !ps.length && !cs.length && h('section', { class: 'tarjeta' }, h('p', {}, `No encontré “${texto}”.`),
+      h('button', { class: 'pri', onclick: () => ir(`atender?nombre=${encodeURIComponent(texto)}`) }, `Registrar a “${texto}” y enviarle información`)),
   );
 }
 
-const volver = () => h('button', { class: 'volver', onclick: () => inicio() }, 'â€¹ Volver');
+const volver = () => h('button', { class: 'volver', onclick: () => inicio() }, '‹ Volver');
 
 function verCarrera(id) {
   const c = carreraDe(id);
   const v = elegirValor(valoresDe(id), {});
   const k = calcular(v, {});
-  const datos = [['InstituciÃ³n', INSTITUCIONES[c.institucion] ?? c.institucion], ['TÃ­tulo', c.titulo], ['DuraciÃ³n', duracionTexto(c)], ['Modalidad', c.modalidades?.join(', ')], ['Jornada', c.jornadas?.join(', ')]].filter(([, x]) => x);
-  const resumen = [c.nombre, ...datos.map(([a, b]) => `${a}: ${b}`), v && k && `MatrÃ­cula: ${pesos(v.matricula)}`, v && k && `Arancel anual: ${pesos(v.arancel_anual)}`, k?.cuota && `Mensualidad: ${pesos(k.cuota)} x ${k.cuotas}`].filter(Boolean).join('\n');
+  const datos = [['Institución', INSTITUCIONES[c.institucion] ?? c.institucion], ['Título', c.titulo], ['Duración', duracionTexto(c)], ['Modalidad', c.modalidades?.join(', ')], ['Jornada', c.jornadas?.join(', ')]].filter(([, x]) => x);
+  const resumen = [c.nombre, ...datos.map(([a, b]) => `${a}: ${b}`), v && k && `Matrícula: ${pesos(v.matricula)}`, v && k && `Arancel anual: ${pesos(v.arancel_anual)}`, k?.cuota && `Mensualidad: ${pesos(k.cuota)} x ${k.cuotas}`].filter(Boolean).join('\n');
   poner(vista, volver(), h('section', { class: 'tarjeta' },
     h('h1', {}, c.nombre),
     h('dl', { class: 'datos' }, datos.map(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])),
     v ? h('div', { class: 'valores' },
-      h('div', {}, h('span', {}, 'MatrÃ­cula'), h('b', {}, pesos(v.matricula) ?? 'Por confirmar')),
+      h('div', {}, h('span', {}, 'Matrícula'), h('b', {}, pesos(v.matricula) ?? 'Por confirmar')),
       h('div', {}, h('span', {}, 'Arancel anual'), h('b', {}, pesos(v.arancel_anual) ?? 'Por confirmar')),
       k?.cuota && h('div', { class: 'dest' }, h('span', {}, 'Mensualidad'), h('b', {}, `${pesos(k.cuota)} x ${k.cuotas}`)),
-      h('small', {}, [ESTADOS_DATO[v.estado]?.etiqueta, v.anio && `AÃ±o ${v.anio}`].filter(Boolean).join(' Â· ')))
-      : h('p', { class: 'nota' }, 'Los valores de esta carrera no son pÃºblicos. ConfÃ­rmalos antes de enviar una propuesta.'),
+      h('small', {}, [ESTADOS_DATO[v.estado]?.etiqueta, v.anio && `Año ${v.anio}`].filter(Boolean).join(' · ')))
+      : h('p', { class: 'nota' }, 'Los valores de esta carrera no son públicos. Confírmalos antes de enviar una propuesta.'),
     h('div', { class: 'botones' },
       h('button', { class: 'pri', onclick: () => ir(`atender?c=${encodeURIComponent(id)}`) }, 'Enviar a un postulante'),
       h('button', { onclick: async () => aviso((await copiarTexto(resumen)) ? 'Resumen copiado' : 'No se pudo copiar') }, 'Copiar resumen'),
@@ -182,7 +182,7 @@ function verPostulante(id) {
   const valores = carrera ? valoresDe(carrera.id) : [];
   const est = { canal: telefonoWhatsApp(p.telefono) ? 'whatsapp' : 'outlook', tipo: carrera ? 'propuesta' : 'seguimiento', cond: { descArancel: '', descMatricula: '' }, extra: {} };
   const zona = h('div');
-  const nota = h('textarea', { rows: 2, placeholder: 'Ej.: LlamÃ©, pide la malla. Volver a llamar el viernes' });
+  const nota = h('textarea', { rows: 2, placeholder: 'Ej.: Llamé, pide la malla. Volver a llamar el viernes' });
 
   async function registrarEnvio(medio, gen) {
     const avanza = est.tipo === 'propuesta' ? 'cotizado' : 'contactado';
@@ -201,14 +201,14 @@ function verPostulante(id) {
 
     poner(zona, 
       h('div', { class: 'canales' }, [['whatsapp', 'WhatsApp'], ['outlook', 'Correo Outlook']].map(([c, t]) => h('button', { class: est.canal === c ? 'on' : '', onclick: () => { est.canal = c; pintar(); } }, t))),
-      h('label', { class: 'campo' }, 'Â¿QuÃ© le envÃ­as?',
+      h('label', { class: 'campo' }, '¿Qué le envías?',
         h('select', { onchange: (e) => { est.tipo = e.target.value; pintar(); } }, tiposVisibles.map((t) => h('option', { value: t.id, selected: t.id === est.tipo }, t.nombre)))),
       valor && h('div', { class: 'dos' },
         ...(DESC.aplica(valor)
-          ? [h('label', { class: 'campo' }, 'CampaÃ±a de arancel', h('select', { onchange: (e) => { est.cond.descArancel = e.target.value; pintar(); } }, DESC.campana_arancel.map((n) => h('option', { value: n ? String(n) : '', ...(Number(est.cond.descArancel || 0) === n ? { selected: true } : {}) }, n ? `${n}%` : 'Sin descuento')))),
+          ? [h('label', { class: 'campo' }, 'Campaña de arancel', h('select', { onchange: (e) => { est.cond.descArancel = e.target.value; pintar(); } }, DESC.campana_arancel.map((n) => h('option', { value: n ? String(n) : '', ...(Number(est.cond.descArancel || 0) === n ? { selected: true } : {}) }, n ? `${n}%` : 'Sin descuento')))),
             h('label', { class: 'campo' }, h('input', { type: 'checkbox', ...(Number(est.cond.descMatricula) === DESC.matricula_contado.porcentaje ? { checked: true } : {}), onchange: (e) => { est.cond.descMatricula = e.target.checked ? String(DESC.matricula_contado.porcentaje) : ''; pintar(); } }), ` ${DESC.matricula_contado.nombre}`)]
           : [h('label', { class: 'campo' }, 'Descuento arancel %', h('input', { type: 'number', min: 0, max: 100, value: est.cond.descArancel, placeholder: '0', onchange: (e) => { est.cond.descArancel = e.target.value; pintar(); } })),
-            h('label', { class: 'campo' }, 'Descuento matrÃ­cula %', h('input', { type: 'number', min: 0, max: 100, value: est.cond.descMatricula, placeholder: '0', onchange: (e) => { est.cond.descMatricula = e.target.value; pintar(); } }))])),
+            h('label', { class: 'campo' }, 'Descuento matrícula %', h('input', { type: 'number', min: 0, max: 100, value: est.cond.descMatricula, placeholder: '0', onchange: (e) => { est.cond.descMatricula = e.target.value; pintar(); } }))])),
       (gen.pide ?? []).map((x) => h('label', { class: 'campo' }, x.label,
         x.opciones
           ? h('div', { class: 'opciones' }, x.opciones.map((o) => {
@@ -224,17 +224,17 @@ function verPostulante(id) {
       h('div', { class: 'botones' },
         est.canal === 'whatsapp'
           ? [
-            h('button', { class: 'wsp', disabled: !tel || falta.length > 0, title: tel ? '' : 'Este postulante no tiene telÃ©fono', onclick: async () => {
+            h('button', { class: 'wsp', disabled: !tel || falta.length > 0, title: tel ? '' : 'Este postulante no tiene teléfono', onclick: async () => {
               await registrarEnvio('whatsapp', gen);
               await copiarTexto(gen.texto);
-              aviso('Abriendo el chat en WhatsApp Webâ€¦');
+              aviso('Abriendo el chat en WhatsApp Web…');
               let imagen = null;
               if (llevaFicha(carrera, est.tipo)) {
-                aviso('Preparando la ficha de la carreraâ€¦');
+                aviso('Preparando la ficha de la carrera…');
                 const blob = await componerFicha({ carrera, valor: est.tipo === 'propuesta' ? elegirValor(valores, {}) : null, condiciones: est.cond, base: PLATAFORMA, estilo: db.perfil?.estilo_ficha ?? 'B', genero: generoPostulante(p) }).catch(() => null);
                 if (blob) imagen = { datos: await blobABase64(blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` };
               }
-              chrome.runtime.sendMessage({ tipo: 'st-whatsapp', telefono: p.telefono, texto: gen.texto, imagen }, (r) => aviso(r?.motivo ?? 'Mensaje copiado'));
+              chrome.runtime.sendMessage({ tipo: 'st-whatsapp', id: uid(), telefono: telefonoWhatsApp(p.telefono), texto: gen.texto, imagen }, (r) => aviso(r?.motivo ?? 'Mensaje copiado'));
             } }, 'Enviar por WhatsApp'),
             h('button', { disabled: falta.length > 0, onclick: async () => { if (await copiarTexto(gen.texto)) { await registrarEnvio('whatsapp', gen); aviso('Mensaje copiado'); verPostulante(p.id); } } }, 'Copiar mensaje'),
           ]
@@ -243,25 +243,25 @@ function verPostulante(id) {
             gen.asunto && h('button', { onclick: async () => aviso((await copiarTexto(gen.asunto)) ? 'Asunto copiado' : 'No se pudo copiar') }, 'Copiar asunto'),
           ],
         est.tipo === 'propuesta' && carrera && h('button', { onclick: () => ir(`atender?p=${encodeURIComponent(p.id)}&c=${encodeURIComponent(carrera.id)}&tipo=propuesta&canal=${est.canal}`) }, 'Propuesta en PDF')),
-      !tel && est.canal === 'whatsapp' && h('p', { class: 'nota' }, 'Para enviar por WhatsApp, agrega su telÃ©fono en la plataforma.'),
+      !tel && est.canal === 'whatsapp' && h('p', { class: 'nota' }, 'Para enviar por WhatsApp, agrega su teléfono en la plataforma.'),
     );
   }
 
   function seguimiento() {
-    const caja = h('div', { class: 'hecho' }, h('p', {}, 'Guardado en su historial. Â¿CuÃ¡ndo lo vuelves a contactar?'),
-      h('div', { class: 'botones' }, [['MaÃ±ana', 1], ['En 3 dÃ­as', 3], ['En una semana', 7]].map(([t, d]) => h('button', { onclick: async () => {
+    const caja = h('div', { class: 'hecho' }, h('p', {}, 'Guardado en su historial. ¿Cuándo lo vuelves a contactar?'),
+      h('div', { class: 'botones' }, [['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => h('button', { onclick: async () => {
         const f = new Date(); f.setDate(f.getDate() + d); f.setHours(10, 0, 0, 0);
         await encolar({ op: 'postulante', id: p.id, cambios: { proximo_seguimiento: f.toISOString() } });
-        aviso(`Te lo recordarÃ© el ${f.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' })}`);
+        aviso(`Te lo recordaré el ${f.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' })}`);
         verPostulante(p.id);
       } }, t))));
     zona.append(caja);
   }
 
   async function gestion(canal) {
-    if (!nota.value.trim()) return aviso('Escribe quÃ© pasÃ³ en la gestiÃ³n');
+    if (!nota.value.trim()) return aviso('Escribe qué pasó en la gestión');
     await encolar({ op: 'interaccion', fila: { id: uid(), postulante_id: p.id, canal, tipo: 'gestion', contenido: nota.value.trim() } });
-    aviso('GestiÃ³n registrada');
+    aviso('Gestión registrada');
     verPostulante(p.id);
   }
 
@@ -269,13 +269,13 @@ function verPostulante(id) {
   poner(vista, volver(),
     h('section', { class: 'tarjeta cab-p' },
       h('h1', {}, p.nombre),
-      h('p', {}, [carrera?.nombre, ESTADOS_POSTULANTE[p.estado ?? 'nuevo']].filter(Boolean).join(' Â· ')),
-      h('p', { class: 'contacto' }, [p.telefono, p.email].filter(Boolean).join(' Â· ') || 'Sin telÃ©fono ni correo'),
+      h('p', {}, [carrera?.nombre, ESTADOS_POSTULANTE[p.estado ?? 'nuevo']].filter(Boolean).join(' · ')),
+      h('p', { class: 'contacto' }, [p.telefono, p.email].filter(Boolean).join(' · ') || 'Sin teléfono ni correo'),
       h('button', { class: 'link', onclick: () => ir(`postulantes/${encodeURIComponent(p.id)}`) }, 'Abrir su ficha completa')),
-    h('section', { class: 'tarjeta' }, h('h2', {}, 'Enviar informaciÃ³n'), zona),
-    h('section', { class: 'tarjeta' }, h('h2', {}, 'Registrar gestiÃ³n'), nota,
+    h('section', { class: 'tarjeta' }, h('h2', {}, 'Enviar información'), zona),
+    h('section', { class: 'tarjeta' }, h('h2', {}, 'Registrar gestión'), nota,
       h('div', { class: 'botones' }, h('button', { onclick: () => gestion('llamada') }, 'Fue una llamada'), h('button', { onclick: () => gestion('nota') }, 'Guardar como nota'))),
-    hist.length > 0 && h('section', { class: 'tarjeta' }, h('h2', {}, 'Ãšltimos movimientos'), h('ul', { class: 'lista' }, hist.map((m) => movimiento(m, false)))),
+    hist.length > 0 && h('section', { class: 'tarjeta' }, h('h2', {}, 'Últimos movimientos'), h('ul', { class: 'lista' }, hist.map((m) => movimiento(m, false)))),
   );
   pintar();
 }
@@ -287,13 +287,13 @@ $('q').oninput = () => { clearTimeout(tBus); tBus = setTimeout(() => buscar($('q
 $('q').onkeydown = (e) => { if (e.key === 'Escape' && $('q').value) { e.preventDefault(); inicio(); } };
 
 await cargar();
-$('hola').textContent = [db?.perfil?.nombre && `Hola, ${db.perfil.nombre.split(' ')[0]}`, `VersiÃ³n ${chrome.runtime.getManifest().version}`].filter(Boolean).join(' Â· ');
+$('hola').textContent = [db?.perfil?.nombre && `Hola, ${db.perfil.nombre.split(' ')[0]}`, `Versión ${chrome.runtime.getManifest().version}`].filter(Boolean).join(' · ');
 $('q').disabled = !db;
 inicio();
 $('q').focus();
 
-// VersiÃ³n nueva publicada: solo un aviso. La instala Windows en segundo plano y la extensiÃ³n la activa
-// cuando el ejecutivo no estÃ¡ atendiendo: nunca abre pestaÃ±as ni recarga WhatsApp o la plataforma.
+// Versión nueva publicada: solo un aviso. La instala Windows en segundo plano y la extensión la activa
+// cuando el ejecutivo no está atendiendo: nunca abre pestañas ni recarga WhatsApp o la plataforma.
 const mayor = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
 chrome.runtime.sendMessage({ tipo: 'st-revisar-version' }).catch(() => {});
 const gestionada = await fetch(chrome.runtime.getURL('actualizador.json')).then((r) => r.ok).catch(() => false);
@@ -304,9 +304,9 @@ async function enDisco() {
 if (!gestionada) {
   // Copia cargada desde otra carpeta (por ejemplo, un .zip antiguo): no se puede actualizar sola.
   $('nueva').hidden = false;
-  $('nueva-t').textContent = 'Esta copia no se actualiza sola. InstÃ¡lala una vez con el instalador (2 minutos).';
+  $('nueva-t').textContent = 'Esta copia no se actualiza sola. Instálala una vez con el instalador (2 minutos).';
   $('nueva-b').hidden = false;
-  $('nueva-b').textContent = 'Ver cÃ³mo';
+  $('nueva-b').textContent = 'Ver cómo';
   $('nueva-b').onclick = async () => {
     const [t] = await chrome.tabs.query({ url: `${PLATAFORMA}ext/*` });
     if (t) { await chrome.tabs.update(t.id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); } else await chrome.tabs.create({ url: `${PLATAFORMA}ext/` });
@@ -314,44 +314,44 @@ if (!gestionada) {
   };
 } else if ((vweb && mayor(vweb, chrome.runtime.getManifest().version)) || await enDisco()) {
   $('nueva').hidden = false;
-  $('nueva-t').textContent = `VersiÃ³n ${vweb ?? 'nueva'} disponible. Se activa sola cuando no estÃ©s atendiendo.`;
+  $('nueva-t').textContent = `Versión ${vweb ?? 'nueva'} disponible. Se activa sola cuando no estés atendiendo.`;
   $('nueva-b').hidden = false;
   $('nueva-b').textContent = 'Actualizar ahora';
   $('nueva-b').onclick = actualizarAhora;
 }
 
-// "Actualizar ahora": si la versiÃ³n nueva ya estÃ¡ en la carpeta, se activa al instante; si no, se pide a
-// Windows que la baje (en segundo plano, sin ventanas) y se activa apenas llega. No abre pestaÃ±as ni
+// "Actualizar ahora": si la versión nueva ya está en la carpeta, se activa al instante; si no, se pide a
+// Windows que la baje (en segundo plano, sin ventanas) y se activa apenas llega. No abre pestañas ni
 // recarga WhatsApp ni la plataforma.
 async function actualizarAhora() {
   const b = $('nueva-b');
   b.disabled = true;
   if (await enDisco()) {
-    $('nueva-t').textContent = 'Activando la versiÃ³n nuevaâ€¦';
+    $('nueva-t').textContent = 'Activando la versión nueva…';
     try {
       const r = await chrome.runtime.sendMessage({ tipo: 'st-activar' });
-      if (!r?.ok) throw new Error('La extensiÃ³n no confirmÃ³ la activaciÃ³n');
+      if (!r?.ok) throw new Error('La extensión no confirmó la activación');
     } catch {
       b.disabled = false;
       $('nueva-t').textContent = 'No se pudo activar. Cierra y vuelve a abrir Edge; luego prueba de nuevo.';
     }
     return;
   }
-  $('nueva-t').textContent = 'Descargandoâ€¦ si Edge pregunta por "Admision ST", presiona Abrir.';
-  // Chrome no permite que una extensiÃƒÂ³n cargada desde ZIP o sin empaquetar
+  $('nueva-t').textContent = 'Descargando… si Edge pregunta por "Admision ST", presiona Abrir.';
+  // Chrome no permite que una extensión cargada desde ZIP o sin empaquetar
   // reemplace sus propios archivos. Abrimos el instalador oficial.
   await chrome.tabs.create({ url: `${PLATAFORMA}ext/` });
   b.disabled = false;
   return;
   for (let i = 0; i < 60; i++) {
     await new Promise((r) => setTimeout(r, 2000));
-    if (await enDisco()) { $('nueva-t').textContent = 'Activando la versiÃ³n nuevaâ€¦'; chrome.runtime.sendMessage({ tipo: 'st-activar' }); return; }
+    if (await enDisco()) { $('nueva-t').textContent = 'Activando la versión nueva…'; chrome.runtime.sendMessage({ tipo: 'st-activar' }); return; }
   }
   b.disabled = false;
-  $('nueva-t').textContent = 'No llegÃ³ todavÃ­a. Haz doble clic en "Actualizar Admision ST" del escritorio; luego se activa sola.';
+  $('nueva-t').textContent = 'No llegó todavía. Haz doble clic en "Actualizar Admision ST" del escritorio; luego se activa sola.';
 }
 
 const [wa] = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
-$('wsp').textContent = wa ? 'WhatsApp Web abierto: los mensajes se escriben en esa pestaÃ±a.' : 'Abre WhatsApp Web para enviar mensajes sin pestaÃ±as nuevas.';
+$('wsp').textContent = wa ? 'WhatsApp Web abierto: los mensajes se escriben en esa pestaña.' : 'Abre WhatsApp Web para enviar mensajes sin pestañas nuevas.';
 $('wsp').classList.toggle('ok', Boolean(wa));
-// Acceso rÃ¡pido de la extensiÃ³n: postulantes, carreras, mensajes y gestiones sin abrir la plataforma.
+// Acceso rápido de la extensión: postulantes, carreras, mensajes y gestiones sin abrir la plataforma.

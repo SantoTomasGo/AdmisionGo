@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { HashRouter, MemoryRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom';
 import { supabase, configurado } from './lib/supabase.js';
 import { catalogo, perfil as perfilApi, plantillas as plApi } from './lib/datos.js';
@@ -59,7 +59,8 @@ function Plataforma() {
   const [plantillas, setPlantillas] = useState([]);
   const [toast, setToast] = useState(null);
 
-  const avisar = useCallback((m) => { setToast(m); setTimeout(() => setToast(null), 3200); }, []);
+  const relojAviso = useRef(null);
+  const avisar = useCallback((m) => { setToast(m); clearTimeout(relojAviso.current); relojAviso.current = setTimeout(() => setToast(null), 3200); }, []);
   const recargarCatalogo = useCallback(() => catalogo.carreras().then(setCarreras).catch((e) => avisar(e.message)), [avisar]);
   const recargarPlantillas = useCallback(() => plApi.lista().then((lista) => {
     const tieneBase = lista.some((p) => p.canal === 'whatsapp' && p.categoria === 'primer_contacto_general');

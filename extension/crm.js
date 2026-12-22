@@ -1,13 +1,13 @@
 (() => {
   'use strict';
-  if (window.__ADMISIONGO_CRM_STOL__) return;
-  window.__ADMISIONGO_CRM_STOL__ = true;
+  // Al actualizarse la extensión este archivo se vuelve a cargar en la pestaña abierta: la copia
+  // anterior queda sin conexión y la más nueva (última marca) es la única que responde.
+  const marca = crypto.randomUUID();
+  const vigente = () => document.documentElement.dataset.admisiongoCrmInstancia === marca;
+  document.documentElement.dataset.admisiongoCrmInstancia = marca;
+  document.querySelectorAll('#admisiongo-crm-status, [data-admisiongo-crm-fallback], button[data-admisiongo-crm]').forEach((e) => e.remove());
 
-  const ADMISIONGO = 'https://santotomasgo.github.io/AdmisionGo/atender';
-  const phoneRe = /(?:\+?56\s?)?9[\s-]?\d{4}[\s-]?\d{4}/;
-  const emailRe = /[\w.+-]+@[\w-]+\.[\w.-]+/;
-  const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
-  const firstMatch = (value, re) => clean(value.match(re)?.[0] ?? '');
+  const { leer, esPanel } = globalThis.AdmisionGoLead;
   const capsule = document.createElement('aside');
   capsule.id = 'admisiongo-crm-status';
   capsule.textContent = 'AdmisionGo · CRM listo';
@@ -18,94 +18,83 @@
     if (message?.tipo === 'st-stage') setCapsule(message.stage, message.detail);
   });
 
-  function nextValue(lines, label) {
-    const index = lines.findIndex((line) => line.toLowerCase() === label.toLowerCase());
-    return index >= 0 ? lines.slice(index + 1).find(Boolean) ?? '' : '';
+  // Nunca falla en silencio: si la extensión perdió la conexión, lo dice en pantalla.
+  function avisarExtension(mensaje) {
+    const sinConexion = () => setCapsule('error', 'la extensión se actualizó. Recarga esta página con F5 y vuelve a intentar.');
+    try { chrome.runtime.sendMessage(mensaje).catch((e) => { if (/invalidated|establish connection/i.test(e?.message ?? '')) sinConexion(); }); } catch { sinConexion(); }
   }
 
-  function leadFromText(raw, nameHint = '') {
-    const lines = String(raw || '').split(/\r?\n/).map(clean).filter(Boolean);
-    const name = clean(nameHint || lines[0]);
-    const text = lines.join('\n');
-    const email = firstMatch(text, emailRe);
-    const telefono = firstMatch(text, phoneRe).replace(/[\s-]/g, '');
-    const fuente = clean(text.match(/Fuente:\s*([^\n]+)/i)?.[1]);
-    const carrera = nextValue(lines, 'Carrera de Interés');
-    const fechaOriginal = text.match(/Fecha de creación original:\s*(\d{1,2})[-/](\d{1,2})[-/](\d{4})/i);
-    const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    const mes_interes = fechaOriginal ? meses[Number(fechaOriginal[2]) - 1] : '';
-    const estado = lines.find((line) => /^(Nuevo|Contactado|En Proceso|Reasignación Histórica|No interesado|Matriculado|Finalizado)$/i.test(line)) ?? '';
-    if (!name || !telefono) return null;
-    return { nombre: name, telefono, email, carrera, mes_interes, estado, fuente, detalleVisible: text.slice(0, 30000) };
-  }
+  const visible = (e) => e.getClientRects().length > 0;
+  const panel = () => Array.from(document.querySelectorAll('[role="dialog"], [aria-modal="true"]')).filter(visible).at(-1) ?? null;
+  const leadDelPanel = (dialog) => (dialog ? leer(dialog.innerText || '', dialog.querySelector('h2')?.textContent) : null);
+  const claveDe = (lead) => `${lead.nombre}|${lead.telefono}|${lead.email}|${lead.carrera}`;
 
-  function leadFromDialog(dialog) {
-    return leadFromText(dialog.innerText || '', dialog.querySelector('h2')?.textContent);
-  }
-
-  function mensajeRemarketing(lead) {
-    const carrera = lead.carrera ? ` la carrera de *${lead.carrera}*` : '';
-    return `Te contacto para retomar tu interés en Santo Tomás${carrera}. Quiero ayudarte con información actualizada, resolver tus dudas y orientarte con los próximos pasos. ¿Te gustaría que te envíe la propuesta y los requisitos?`;
-  }
-
-  function mapearEnSegundoPlano(lead) {
-    setCapsule('CRM detectado', `${lead.nombre} · guardando ficha`);
-    chrome.runtime.sendMessage({ tipo: 'st-crm-lead', lead, origen: location.href }).catch(() => {});
-  }
-
+  let ultimo = { clave: '', hora: 0 };
   function abrirAdmisionGo(lead) {
-    setCapsule('CRM mapeado', 'enviando a AdmisionGo');
-    chrome.runtime.sendMessage({ tipo: 'st-open-admisiongo', lead, origen: location.href }).catch(() => {});
+    // Un doble clic (o Ctrl+C repetido) no debe abrir dos veces al mismo cliente.
+    const clave = claveDe(lead);
+    if (ultimo.clave === clave && Date.now() - ultimo.hora < 1500) return;
+    ultimo = { clave, hora: Date.now() };
+    setCapsule('CRM mapeado', `${lead.nombre} · enviando a AdmisionGo`);
+    avisarExtension({ tipo: 'st-open-admisiongo', lead, origen: location.href });
   }
 
   function mapearActual() {
-    const dialog = document.querySelector('[role="dialog"], [aria-modal="true"]');
-    const seleccion = window.getSelection()?.toString().trim();
-    const lead = dialog ? leadFromDialog(dialog) : leadFromText(seleccion);
-    if (!lead) {
-      alert('Selecciona el panel completo del lead y vuelve a presionar Ctrl+Shift+A.');
-      return;
-    }
-    mapearEnSegundoPlano(lead);
+    const lead = leadDelPanel(panel()) ?? leer(window.getSelection()?.toString());
+    if (!lead) return setCapsule('error', 'no encontré nombre y teléfono o correo. Selecciona el panel completo del lead y vuelve a intentar.');
     abrirAdmisionGo(lead);
   }
 
   function instalarBotonRespaldo() {
-    if (document.querySelector('[data-admisiongo-crm-fallback]')) return;
     const boton = document.createElement('button');
     boton.type = 'button';
     boton.dataset.admisiongoCrmFallback = 'true';
     boton.textContent = 'Mapear CRM → AdmisionGo';
-    boton.title = 'También puedes seleccionar el panel y usar Ctrl+Shift+A';
+    boton.title = 'También puedes seleccionar el panel y usar Ctrl+C o Ctrl+Shift+A';
     Object.assign(boton.style, { position: 'fixed', right: '18px', bottom: '18px', zIndex: '2147483647', padding: '10px 13px', border: 0, borderRadius: '9px', background: '#004f45', color: '#fff', font: '600 13px Arial,sans-serif', cursor: 'pointer', boxShadow: '0 3px 14px #0004' });
+    // Sin esto, el clic en el botón borraría la selección antes de leerla.
+    boton.addEventListener('mousedown', (e) => e.preventDefault());
     boton.addEventListener('click', mapearActual);
     document.documentElement.appendChild(boton);
   }
 
+  // El CRM reutiliza el mismo panel para varios clientes: los datos se leen al hacer clic, no antes.
   function instalarBoton() {
-    const dialog = document.querySelector('[role="dialog"]');
-    if (!dialog || dialog.querySelector('[data-admisiongo-crm]')) return;
-    const lead = leadFromDialog(dialog);
+    if (!vigente()) return;
+    const dialog = panel();
+    const lead = leadDelPanel(dialog);
     if (!lead) return;
-    const key = `${lead.telefono}|${lead.email}|${lead.carrera}`;
-    if (dialog.dataset.admisiongoLeadKey !== key) {
-      dialog.dataset.admisiongoLeadKey = key;
-      mapearEnSegundoPlano(lead);
+    const clave = claveDe(lead);
+    if (dialog.dataset.admisiongoLeadKey !== clave) {
+      dialog.dataset.admisiongoLeadKey = clave;
+      setCapsule('CRM detectado', lead.nombre);
+      avisarExtension({ tipo: 'st-crm-lead', lead, origen: location.href });
     }
+    if (dialog.querySelector('button[data-admisiongo-crm]')) return;
     const boton = document.createElement('button');
     boton.type = 'button';
     boton.dataset.admisiongoCrm = 'true';
     boton.textContent = 'Enviar a AdmisionGo';
     Object.assign(boton.style, { margin: '10px 0', padding: '9px 12px', border: 0, borderRadius: '8px', background: '#004f45', color: '#fff', fontWeight: '600', cursor: 'pointer' });
     boton.title = 'Prepara un mensaje de remarketing con los datos de este lead';
-    boton.addEventListener('click', () => { boton.disabled = true; boton.textContent = 'Abriendo AdmisionGo…'; abrirAdmisionGo(lead); });
+    boton.addEventListener('click', mapearActual);
     const heading = dialog.querySelector('h2');
     (heading?.parentElement ?? dialog).appendChild(boton);
   }
 
-  new MutationObserver(instalarBoton).observe(document.body, { childList: true, subtree: true });
+  let espera = null;
+  new MutationObserver(() => { if (espera) return; espera = setTimeout(() => { espera = null; instalarBoton(); }, 150); })
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
   document.addEventListener('keydown', (event) => {
-    if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'a') { event.preventDefault(); mapearActual(); }
+    if (vigente() && event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'a') { event.preventDefault(); mapearActual(); }
+  });
+  // Seleccionar todo el panel y copiarlo (Ctrl+C) también lo mapea.
+  document.addEventListener('copy', () => {
+    if (!vigente()) return;
+    const texto = window.getSelection()?.toString() ?? '';
+    if (!esPanel(texto)) return;
+    const lead = leadDelPanel(panel()) ?? leer(texto);
+    if (lead) abrirAdmisionGo(lead);
   });
   instalarBotonRespaldo();
   instalarBoton();
