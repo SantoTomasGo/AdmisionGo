@@ -1,0 +1,33 @@
+name: Vista previa (sin publicar)
+# Compila las ramas de trabajo y guarda el resultado en la rama "vista-previa".
+# VER_VISTA_PREVIA.bat la descarga con Git y la abre en http://localhost:5173 sin tocar la web publicada.
+on:
+  push:
+    branches: ['trabajo/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vista-previa
+  cancel-in-progress: true
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm install --no-audit --no-fund
+      - run: npx vitest run
+      - run: npm run build
+      - run: node scripts/build-extension.mjs --pages
+      - name: Guardar en la rama vista-previa
+        run: |
+          cd dist
+          echo "${GITHUB_REF_NAME} ${GITHUB_SHA}" > ORIGEN.txt
+          git init -q -b vista-previa
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Vista previa de ${GITHUB_REF_NAME} (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vista-previa
