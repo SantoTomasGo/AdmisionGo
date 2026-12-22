@@ -63,6 +63,17 @@
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
   };
+  // Ritmo visible: cada campo se marca en coral y se espera un momento para que el ejecutivo vea el paso.
+  const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function marcar(el, paso, detalle) {
+    setCapsule(paso, detalle);
+    if (!el) { await pausa(700); return; }
+    el.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+    const antes = { o: el.style.outline, oo: el.style.outlineOffset, t: el.style.transition };
+    el.style.transition = 'outline-color .2s'; el.style.outline = '3px solid #F26549'; el.style.outlineOffset = '2px';
+    await pausa(1100);
+    el.style.outline = antes.o; el.style.outlineOffset = antes.oo; el.style.transition = antes.t;
+  }
   const clic = (el) => { el.scrollIntoView?.({ block: 'center' }); for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window })); };
   const opcionVisible = (re) => Array.from(document.querySelectorAll('[role="option"],[role="menuitem"],[role="menuitemradio"],li,button,[data-value]')).find((e) => visible(e) && re.test(textoDe(e)) && !e.closest('#admisiongo-crm-status'));
   const dialogoAgendar = () => Array.from(document.querySelectorAll('[role="dialog"],[aria-modal="true"],form,div')).filter(visible).find((d) => /Agendar pr[oó]xima llamada/i.test(textoDe(d.querySelector('h1,h2,h3,[class*="title"]') || d).slice(0, 80)) && d.querySelector('textarea'));
@@ -100,8 +111,8 @@
   async function llenarAgendamiento(dialogo, envio) {
     const medio = envio.medio === 'correo' ? 'Correo' : 'WhatsApp';
     const reMedio = envio.medio === 'correo' ? /^Correo$/i : /^WhatsApp$/i;
-    setCapsule('agendamiento', `eligiendo ${medio}`);
     const tipo = controlDeEtiqueta(dialogo, /^Tipo$/i);
+    await marcar(tipo, 'paso 2/4 · tipo', `eligiendo ${medio}`);
     if (tipo instanceof HTMLSelectElement) {
       const op = Array.from(tipo.options).find((o) => reMedio.test(o.textContent.trim()));
       if (!op) throw new Error(`el campo Tipo no tiene la opción ${medio}`);
@@ -113,15 +124,17 @@
       clic(op);
     } else throw new Error(`no encontré el campo Tipo; elige ${medio} tú`);
 
-    setCapsule('agendamiento', 'fecha: mañana 09:00');
+    await pausa(500);
     const fecha = dialogo.querySelector('input[type="datetime-local"]') || controlDeEtiqueta(dialogo, /^Fecha y hora$/i);
+    await marcar(fecha, 'paso 3/4 · fecha', 'mañana a las 09:00');
     if (fecha instanceof HTMLInputElement) {
       const valor = fecha.type === 'datetime-local' ? fechaManana() : fechaManana().replace(/^(\d+)-(\d+)-(\d+)T/, '$3-$2-$1 ');
       fijarValor(fecha, valor);
     } else setCapsule('aviso', 'no encontré la fecha; revisa que quede para mañana');
 
-    setCapsule('agendamiento', 'pegando el mensaje enviado en Notas');
+    await pausa(500);
     const nota = dialogo.querySelector('textarea');
+    await marcar(nota, 'paso 4/4 · nota', 'pegando el mensaje enviado');
     if (!nota) throw new Error('no encontré el campo Notas; usa Copiar nota y pégalo tú');
     fijarValor(nota, envio.texto);
     if (nota.value !== envio.texto) throw new Error('la nota no quedó igual al mensaje; usa Copiar nota');
@@ -154,9 +167,9 @@
     if (!mismoCorreo && envio.telefono && lead.telefono && !mismoTelefono(envio.telefono, lead.telefono)) throw new Error(`el panel abierto es de ${lead.nombre}, no de ${envio.nombre || envio.telefono}`);
     let agendar = dialogoAgendar();
     if (!agendar) {
-      setCapsule('estado', `cambiando ${lead.estado || 'estado'} → Contactado`);
       const actual = lead.estado ? Array.from(dialog.querySelectorAll('select,button,[role="combobox"],[role="button"],span,div')).find((e) => visible(e) && textoDe(e) === lead.estado && (e.matches('select,button,[role="combobox"],[role="button"]') || getComputedStyle(e).cursor === 'pointer')) : null;
       const select = Array.from(dialog.querySelectorAll('select')).find((s) => Array.from(s.options).some((o) => /^Contactado$/i.test(o.textContent.trim())));
+      await marcar(select || actual, 'paso 1/4 · estado', `${lead.estado || 'estado actual'} → Contactado`);
       if (select) fijarValor(select, Array.from(select.options).find((o) => /^Contactado$/i.test(o.textContent.trim())).value);
       else if (actual) {
         clic(actual);
