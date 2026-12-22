@@ -651,7 +651,9 @@ export default function Atender() {
       .then((v) => { if (v?.version && v.version !== __VERSION_WEB__) location.reload(); else setVersionOk(true); })
       .catch(() => setVersionOk(true));
   }, [queryKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  const clavesAuto = `${params.get('flujo') || ''}|${cli.telefono}|${cli.email}`;
+  // Incluye el canal: el WhatsApp y el correo del mismo lead son dos envíos automáticos distintos
+  // (antes el correo quedaba bloqueado porque «ya se había hecho» el del WhatsApp).
+  const clavesAuto = `${params.get('flujo') || ''}|${params.get('canal') || canal}|${params.get('owa') || ''}|${cli.telefono}|${cli.email}`;
   useEffect(() => {
     if (params.get('auto') !== '1' || !versionOk || celular || autoHecho.current === clavesAuto) return undefined;
     if (ocupado || falta || bloqueo || !texto) return undefined;
@@ -670,6 +672,13 @@ export default function Atender() {
     const t = setTimeout(() => { if (autoHecho.current !== clavesAuto) window.postMessage({ fuente: 'admision-st', tipo: 'auto-falla', telefono: cli.telefono, email: cli.email, motivo: motivoAuto }, '*'); }, 15000);
     return () => clearTimeout(t);
   }, [motivoAuto, clavesAuto, versionOk]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Red de seguridad: si a los 40 s el envío automático no partió (por cualquier motivo), se avisa a la
+  // extensión para que el recorrido siga con lo siguiente en vez de esperar 4 o 5 minutos sin hacer nada.
+  useEffect(() => {
+    if (params.get('auto') !== '1' || celular) return undefined;
+    const t = setTimeout(() => { if (autoHecho.current !== clavesAuto) window.postMessage({ fuente: 'admision-st', tipo: 'auto-falla', telefono: cli.telefono, email: cli.email, motivo: 'AdmisionGo no alcanzó a preparar el envío' }, '*'); }, 40000);
+    return () => clearTimeout(t);
+  }, [clavesAuto]); // eslint-disable-line react-hooks/exhaustive-deps
   const aviso = falta ? '' : bloqueo ? bloqueo.replace(' en el paso 2', '').replace('Completa en el paso 3:', 'Completa:') : faltaTelefono ? 'Agrega el teléfono para enviar por WhatsApp.' : '';
   // «Enviar todo», segundo paso: con el canal ya en Outlook y el correo armado, se abre en Outlook web.
   useEffect(() => {

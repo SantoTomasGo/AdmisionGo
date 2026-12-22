@@ -20,6 +20,7 @@
 
   let config = { ...DEFECTO };
   let corriendo = false;
+  let flujoUnoEnCurso = false; // declarado arriba: mostrarControles() lo lee al cargar
   let pausado = false;
   let detener = false;
   let siguiente = null; // resuelve la espera actual cuando el ejecutivo presiona "Siguiente"
@@ -489,7 +490,6 @@
   // ---------- Flujo uno a uno (se configura en AdmisionGo → Enviar información) ----------
   // Apenas el ejecutivo envía el primer mensaje (WhatsApp Web o correo), se hacen solos los pasos que marcó:
   // plantilla del WhatsApp del CRM, correo por Outlook web, tipificar y cerrar la ficha. Todo a la vista.
-  let flujoUnoEnCurso = false;
   async function flujoUno(envio) {
     const f = await leer('admisiongoFlujoUno', null);
     if (!f || f.hasta < Date.now() || corriendo || flujoUnoEnCurso || envio?.preparado || envio?.hecho) return;
