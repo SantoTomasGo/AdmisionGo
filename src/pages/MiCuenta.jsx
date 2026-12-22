@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { perfil as api } from '../lib/datos.js';
 import { modoLocal } from '../lib/datos.js';
-import { exportarRespaldo, importarRespaldo } from '../lib/datos-local.js';
+import { exportarRespaldo, importarRespaldo, resumenRespaldo } from '../lib/datos-local.js';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
 
@@ -64,13 +64,21 @@ export default function MiCuenta() {
   function descargar() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([exportarRespaldo()], { type: 'application/json' }));
-    a.download = `copia-admision-${new Date().toLocaleDateString('sv-SE')}.json`;
+    a.download = `respaldo-admisiongo-${new Date().toLocaleDateString('sv-SE')}.json`;
     a.click();
+    avisar('Respaldo descargado: perfil, configuración e historial. Contiene datos de postulantes: guárdalo solo en tus cosas.');
   }
   async function restaurar(e) {
     const f = e.target.files?.[0];
+    e.target.value = '';
     if (!f) return;
-    try { const n = importarRespaldo(await f.text()); avisar(`Copia cargada: ${n} postulantes`); setTimeout(() => window.location.reload(), 900); } catch (err) { avisar(err.message); }
+    try {
+      const texto = await f.text();
+      const r = resumenRespaldo(texto);
+      const fecha = r.fecha ? new Date(r.fecha).toLocaleString('es-CL') : 'sin fecha';
+      if (!window.confirm(`Respaldo del ${fecha}: ${r.postulantes} postulantes, ${r.interacciones} contactos y ${r.config} ajustes.\n\nReemplaza lo que hay en este computador. ¿Cargarlo?`)) return;
+      const n = importarRespaldo(texto); avisar(`Respaldo cargado: ${n} postulantes`); setTimeout(() => window.location.reload(), 900);
+    } catch (err) { avisar(err.message); }
   }
 
   return (
@@ -101,11 +109,11 @@ export default function MiCuenta() {
       </section>
       {modoLocal && (
         <section className="panel">
-          <h2>Copia de seguridad de tus postulantes</h2>
-          <p className="suave">Tus postulantes se guardan en este computador. Descarga una copia cada semana y guárdala en tu OneDrive. Si cambias de computador, carga la copia aquí.</p>
+          <h2>Respaldo: perfil, configuración e historial</h2>
+          <p className="suave">Todo se guarda en este computador. Exporta un respaldo y, en otro PC (o en la versión publicada), impórtalo para seguir donde quedaste: tu perfil y firma, estilos y ajustes, postulantes y contactos. El archivo tiene datos de postulantes: no lo compartas con nadie más.</p>
           <div className="fila">
-            <button className="btn" onClick={descargar}><Icono n="guardar" t={16} /> Descargar copia</button>
-            <label className="btn">Cargar copia<input type="file" accept=".json,application/json" onChange={restaurar} hidden /></label>
+            <button className="btn" onClick={descargar}><Icono n="guardar" t={16} /> Exportar respaldo</button>
+            <label className="btn">Importar respaldo<input type="file" accept=".json,application/json" onChange={restaurar} hidden /></label>
           </div>
         </section>
       )}

@@ -171,6 +171,7 @@
     if (envio.medio === 'correo') setCapsule('correo listo', `${quien}: cuando lo envíes, tipifica como Contactado`);
     else if (envio.preparado) setCapsule('WhatsApp preparado', `${quien}: cuando lo envíes, tipifica como Contactado`);
     else setCapsule('WhatsApp enviado', `${quien}: ¿tipificar como Contactado?`);
+    if (envio.medio !== 'correo' && !envio.preparado) prepararWspCrm(envio);
     if (!botonTipificar) {
       botonTipificar = botonCapsula('Tipificar', () => intentarTipificar(), true);
       botonNota?.remove();
@@ -184,6 +185,28 @@
     }
     botonTipificar.textContent = `Tipificar: Contactado (${medio})`;
     botonTipificar.title = `Contactado · ${medio} · mañana 09:00 · nota = mensaje enviado`;
+  }
+
+  // "También WhatsApp CRM" (check de AdmisionGo): deja destacado el botón verde de plantilla del lead.
+  // Nunca lo presiona: lo presiona el ejecutivo. El envío queda anotado en su registro (leerEnviosCrm).
+  let wspCrmHecho = '';
+  async function prepararWspCrm(envio) {
+    const { admisiongoWspCrm: activo } = await chrome.storage.local.get('admisiongoWspCrm').catch(() => ({}));
+    const clave = `${envio.telefono}|${envio.fecha}`;
+    if (!activo || wspCrmHecho === clave) return;
+    wspCrmHecho = clave;
+    const p = panel();
+    const lead = leadDelPanel(p);
+    if (!p || !lead || (envio.telefono && !mismoTelefono(lead.telefono, envio.telefono))) {
+      setCapsule('WhatsApp CRM', `${envio.nombre || envio.telefono}: abre su panel en el CRM para enviar también la plantilla`); return;
+    }
+    const boton = Array.from(p.querySelectorAll('button')).find((b) => /Iniciar WhatsApp con Plantilla|Enviar plantilla/i.test(textoDe(b)));
+    const bloqueo = (p.innerText || '').match(/L[ií]mite de plantillas alcanzado|Ya no se pueden enviar m[aá]s plantillas|Disponible (?:para reenviar )?en\s*[\dhm ]+/i);
+    if (!boton || boton.disabled || bloqueo) { setCapsule('WhatsApp CRM', `${lead.nombre}: ${bloqueo ? bloqueo[0] : 'no hay botón de plantilla disponible'}`); return; }
+    boton.style.outline = '3px solid #F26549'; boton.style.outlineOffset = '3px';
+    boton.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    await marcar(boton, 'WhatsApp CRM', `${lead.nombre}: presiona el botón verde si quieres enviar también la plantilla del CRM`);
+    boton.addEventListener('click', () => { boton.style.outline = ''; boton.style.outlineOffset = ''; setCapsule('WhatsApp CRM', `${lead.nombre}: plantilla enviada; queda en tu registro`); }, { once: true });
   }
 
   async function llenarAgendamiento(dialogo, envio) {

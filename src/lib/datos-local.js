@@ -102,12 +102,24 @@ function cargar() {
 }
 
 // Respaldo: el usuario descarga o carga su información local como archivo JSON.
-export function exportarRespaldo() { return JSON.stringify({ tipo: 'st-admision-respaldo', fecha: ahora(), datos: cargar() }); }
+// Incluye la configuración del navegador (modo, plantillas, adjuntos, orden, alertas) para cambiar de PC sin partir de cero.
+const esConfig = (k) => k !== CLAVE && (k.startsWith('st-admision-') || k.startsWith('admisiongo_'));
+export function exportarRespaldo() {
+  const config = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (esConfig(k)) config[k] = localStorage.getItem(k); } } catch { /* sin almacenamiento */ }
+  return JSON.stringify({ tipo: 'st-admision-respaldo', version: 2, fecha: ahora(), datos: cargar(), config });
+}
+export function resumenRespaldo(texto) {
+  const j = JSON.parse(texto);
+  if (j?.tipo !== 'st-admision-respaldo' || !j.datos?.postulantes) throw new Error('El archivo no es un respaldo de AdmisionGo.');
+  return { fecha: j.fecha, postulantes: j.datos.postulantes.length, interacciones: (j.datos.interacciones ?? []).length, config: Object.keys(j.config ?? {}).length };
+}
 export function importarRespaldo(texto) {
   const j = JSON.parse(texto);
-  if (j?.tipo !== 'st-admision-respaldo' || !j.datos?.postulantes) throw new Error('El archivo no es un respaldo de esta plataforma.');
+  if (j?.tipo !== 'st-admision-respaldo' || !j.datos?.postulantes) throw new Error('El archivo no es un respaldo de AdmisionGo.');
   db = mezclar(j.datos);
   guardar();
+  try { for (const [k, v] of Object.entries(j.config ?? {})) if (esConfig(k) && typeof v === 'string') localStorage.setItem(k, v); } catch { /* sin almacenamiento */ }
   return db.postulantes.length;
 }
 function guardar() { try { crudo = JSON.stringify(db); localStorage.setItem(CLAVE, crudo); } catch { /* sin almacenamiento: queda en memoria */ } }

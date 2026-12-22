@@ -87,6 +87,11 @@
   // Avisa a la extensión qué AdmisionGo se está usando (publicado o copia local) para abrir siempre el mismo.
   if (!/\/ext\//.test(location.pathname)) pedir({ tipo: 'st-base', base: location.origin + location.pathname });
   // Correo: la extensión guarda el .eml y lo abre en Outlook (evita el aviso de Edge al descargar).
+  // Check "También WhatsApp CRM" de AdmisionGo: el CRM lo lee al terminar un envío.
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'wsp-crm') return;
+    chrome.storage.local.set({ admisiongoWspCrm: Boolean(event.data.activo) }).catch(() => {});
+  });
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'abrir-eml') return;
     const { id, nombre, eml } = event.data;

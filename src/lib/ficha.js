@@ -5,6 +5,7 @@
 import { INSTITUCIONES, pesos } from './formato.js';
 import { calcular } from './propuesta.js';
 import { duracionTexto } from './plantillas.js';
+import { ESTILOS_NUEVOS, dibujarEstilo } from './fichaEstilos.js';
 
 const VERDE = '#004F45', OSCURO = '#00362F', ACENTO = '#008272', CORAL = '#F26549', BLANCO = '#FFFFFF';
 const W = 1080, H = 1620, M = 72;
@@ -74,8 +75,9 @@ async function fuentes() {
 }
 
 // base: URL absoluta o relativa de la plataforma. Devuelve un Blob PNG.
-export const ESTILOS_FICHA = [['D', 'Tarjetas (diseño Canva)'], ['B', 'Blanco editorial'], ['A', 'Panel verde'], ['C', 'Foto completa']];
-export const ESTILO_FICHA_DEFECTO = 'D';
+// Los estilos nuevos (22-12) van primero; los anteriores siguen disponibles.
+export const ESTILOS_FICHA = [...ESTILOS_NUEVOS, ['D', 'Tarjetas (diseño Canva)'], ['B', 'Blanco editorial'], ['A', 'Panel verde'], ['C', 'Foto completa']];
+export const ESTILO_FICHA_DEFECTO = 'F';
 
 export async function componerFicha({ carrera, valor, condiciones, base, estilo = ESTILO_FICHA_DEFECTO, genero = null }) {
   const d = datosFicha({ carrera, valor, condiciones });
@@ -91,6 +93,10 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
   cv.width = W; cv.height = H;
   const real = cv.getContext('2d');
   let c = real;
+  if (ESTILOS_NUEVOS.some(([id]) => id === estilo)) {
+    dibujarEstilo(estilo, { c: real, d, foto, logo, W, H });
+    return new Promise((ok, mal) => cv.toBlob((b) => (b ? ok(b) : mal(new Error('No se pudo crear la imagen'))), 'image/png'));
+  }
   c.textBaseline = 'top';
   // Mide cuánto alto ocupa un bloque de texto dibujándolo en un lienzo aparte:
   // así la foto toma todo el espacio libre y la ficha nunca queda con huecos.
