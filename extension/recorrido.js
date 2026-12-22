@@ -54,7 +54,7 @@
   mostrarControles();
 
   function alternarPausa() { pausado = !pausado; mostrarControles(); log(pausado ? 'recorrido en pausa' : 'recorrido', pausado ? 'presiona Seguir cuando quieras' : 'continuando'); }
-  function parar(motivo) { vivo(null);
+  function parar(motivo) { pantallaEspera(null);
     detener = true; pausado = false;
     if (siguiente) { const s = siguiente; siguiente = null; s('detener'); }
     log('recorrido detenido', motivo);
@@ -63,33 +63,49 @@
   // Espera una señal o que el ejecutivo presione "Siguiente". Respeta la pausa.
   // Cuenta regresiva visible en la cápsula: el ejecutivo ve que la extensión sigue trabajando.
   const reloj = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-  // Reloj en pantalla: se publica una sola vez por espera en admisiongoVivo y la cápsula de CADA página
-  // (CRM, WhatsApp, AdmisionGo, Outlook) dibuja el reloj grande y la cuenta regresiva por su cuenta.
-  const vivo = (titulo, ms = 0, detalle = '') => (titulo
-    ? guardar('admisiongoVivo', { t: Date.now(), titulo, fin: Date.now() + ms, total: ms, detalle })
-    : chrome.storage.local.remove('admisiongoVivo').catch(() => {}));
-  const may = (x) => (x ? x[0].toUpperCase() + x.slice(1) : x);
+  // Tarjeta grande en pantalla durante las esperas: reloj, barra de avance y una frase que tranquiliza.
+  let relojChico = false;
+  leer('admisiongoRelojChico', false).then((v) => { relojChico = Boolean(v); }).catch(() => {});
+  function pantallaEspera(titulo, restante = 0, total = 1, detalle = '') {
+    let d = document.getElementById('admisiongo-espera');
+    if (!titulo) { d?.remove(); return; }
+    if (!d) {
+      d = document.createElement('div'); d.id = 'admisiongo-espera';
+      d.innerHTML = '<style>#admisiongo-espera{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2147483646;width:min(300px,90vw);background:#004F45;color:#fff;border-radius:12px;padding:9px 13px 11px;box-shadow:0 12px 32px rgba(0,0,0,.28);font-family:Roboto,Arial,sans-serif;border-bottom:4px solid #F26549}#admisiongo-espera .t{font:600 11.5px/1.3 Roboto,Arial,sans-serif;letter-spacing:.3px;opacity:.92;display:flex;align-items:center;gap:8px}#admisiongo-espera .t i{width:9px;height:9px;border-radius:50%;background:#F26549;animation:agLatido 1.2s ease-in-out infinite}#admisiongo-espera .r{font:700 24px/1.1 "Oswald","Roboto Condensed",Arial,sans-serif;margin:3px 0 6px}#admisiongo-espera .b{height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}#admisiongo-espera .b span{display:block;height:100%;background:#F26549;border-radius:9px;transition:width 1s linear}#admisiongo-espera .d{font-size:11px;opacity:.85;margin-top:6px;line-height:1.35}#admisiongo-espera .x{position:absolute;top:8px;right:10px;border:0;border-radius:6px;background:rgba(255,255,255,.16);color:#fff;font:700 11px Arial;padding:3px 7px;cursor:pointer}#admisiongo-espera.chico{width:auto;min-width:170px;padding:6px 12px 8px;border-radius:999px;top:10px}#admisiongo-espera.chico .t span,#admisiongo-espera.chico .d{display:none}#admisiongo-espera.chico .t{position:absolute;left:12px;top:12px}#admisiongo-espera.chico .r{font-size:17px;margin:0 30px 4px 18px}#admisiongo-espera.chico .b{height:4px}#admisiongo-espera.chico .x{top:6px;right:8px}@keyframes agLatido{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}</style><div class="t"><i></i><span></span></div><div class="r"></div><div class="b"><span></span></div><div class="d"></div><button type="button" class="x" title="Reloj compacto / grande"></button>';
+      document.body.append(d);
+      // Grande o compacto (se recuerda): el compacto es una píldora con el tiempo y la barra.
+      const x = d.querySelector('.x');
+      const poner = (chico) => { d.classList.toggle('chico', chico); x.textContent = chico ? '⤢' : '–'; };
+      poner(relojChico);
+      x.onclick = (e) => { e.stopPropagation(); relojChico = !relojChico; poner(relojChico); guardar('admisiongoRelojChico', relojChico); };
+      for (const t of ['pointerdown', 'mousedown', 'focusin']) d.addEventListener(t, (e) => e.stopPropagation());
+    }
+    d.querySelector('.t span').textContent = titulo;
+    d.querySelector('.r').textContent = reloj(restante);
+    d.querySelector('.b span').style.width = `${Math.min(100, Math.max(0, 100 - (restante / total) * 100))}%`;
+    d.querySelector('.d').textContent = detalle;
+  }
   async function esperaVisible(ms, titulo, detalle = '') {
     const fin = Date.now() + ms;
-    if (ms >= 4000) vivo(may(titulo), ms, detalle ? `${may(detalle)}. La extensión sigue trabajando.` : 'La extensión sigue trabajando.');
     while (Date.now() < fin && !detener) {
+      if (!pausado) { log(`⏳ ${titulo}`, `${reloj(fin - Date.now())}${detalle ? ` · ${detalle}` : ''} · sigo trabajando`); if (ms >= 4000) pantallaEspera(titulo[0].toUpperCase() + titulo.slice(1), fin - Date.now(), ms, detalle ? `${detalle[0].toUpperCase()}${detalle.slice(1)}. Sigo trabajando.` : 'Sigo trabajando.'); }
       await pausa(Math.min(1000, Math.max(50, fin - Date.now())));
     }
-    if (ms >= 4000) vivo(null);
+    pantallaEspera(null);
   }
   const esperarO = (condicion, ms = 30 * 60000, aviso = '') => new Promise((ok) => {
     const fin = Date.now() + ms;
     siguiente = ok;
-    if (aviso) { log('⏳ esperando', `${aviso} (hasta ${reloj(ms)})`); vivo(`Esperando ${aviso}`, ms, 'La extensión sigue atenta: avanza sola apenas esté listo.'); }
-    const fuera = (v) => { siguiente = null; if (aviso) vivo(null); return ok(v); };
+    let ultimoAviso = 0;
     const vuelta = async () => {
-      if (siguiente !== ok) { if (aviso) vivo(null); return; }
-      if (detener) return fuera('detener');
+      if (siguiente !== ok) return;
+      if (aviso && !pausado && Date.now() - ultimoAviso >= 1000) { ultimoAviso = Date.now(); log(`⏳ ${aviso}`, `espero hasta ${reloj(fin - Date.now())} más · sigo atento`); }
+      if (detener) { siguiente = null; return ok('detener'); }
       if (!pausado) {
         let r = false; try { r = await condicion(); } catch {}
-        if (r) return fuera(r);
+        if (r) { siguiente = null; return ok(r); }
       }
-      if (Date.now() > fin) return fuera('tiempo');
+      if (Date.now() > fin) { siguiente = null; return ok('tiempo'); }
       setTimeout(vuelta, 700);
     };
     vuelta();
@@ -209,13 +225,12 @@
     }
     const listo = (cont.ultimo || 0) + esperaS * 1000;
     const total = Math.max(1000, listo - Date.now());
-    if (listo > Date.now()) {
+    while (Date.now() < listo && !detener) {
       const titulo = larga ? 'Pausa larga para cuidar tu WhatsApp' : 'Ritmo humano para evitar bloqueos';
-      log(`⏳ ${titulo.toLowerCase()}`, `siguiente chat en ${reloj(total)}`);
-      vivo(titulo, total, 'La extensión sigue trabajando: espera a propósito para que WhatsApp vea un ritmo normal.');
+      if (!pausado) { log(`⏳ ${titulo.toLowerCase()}`, `siguiente chat en ${reloj(listo - Date.now())} · sigo trabajando`); pantallaEspera(titulo, listo - Date.now(), total, 'La extensión sigue trabajando: espera a propósito para que WhatsApp vea un ritmo normal.'); }
+      await pausa(1000);
     }
-    while (Date.now() < listo && !detener) await pausa(1000);
-    vivo(null);
+    pantallaEspera(null);
     if (larga) cont.proximaLarga = cont.n + azar(7, 13);
     return { ok: !detener, cont };
   }
@@ -228,6 +243,10 @@
 
   // ---------- Un lead ----------
   async function porWhatsAppWeb(lead) {
+    // El lead pasa al tiro a AdmisionGo (cotizador) para que lo veas; la espera es solo antes de enviar el WhatsApp.
+    abrirAdmisionGo({ ...lead, canal: 'whatsapp' });
+    await pausa(1600);
+    await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
     const t = await turnoWhatsApp();
     if (!t.ok) { if (t.motivo) parar(t.motivo); return false; }
     const desde = Date.now();
@@ -322,13 +341,13 @@
     try {
       for (let intento = 1; intento <= 2 && !tipificado(); intento += 1) {
         await intentarTipificar();
-        if (dialogoAgendar()) { log('tipificar', 'confirmando "Agendar y cambiar estado"…'); await esperarO(() => !dialogoAgendar(), 60000, 'que se confirme el agendamiento'); }
+        if (dialogoAgendar()) { log('tipificar', 'confirmando "Agendar y cambiar estado"…'); await esperarO(() => !dialogoAgendar(), 60000); }
         await pausa(1500);
       }
     } finally { C.autoConfirmar = false; }
     if (!tipificado()) {
       log('falta tipificar', `${lead.nombre}: tipifícalo tú como Contactado en el CRM. El recorrido sigue cuando quede tipificado (o presiona Siguiente)`);
-      await esperarO(tipificado, 30 * 60000, `que ${lead.nombre} quede tipificado como Contactado`);
+      await esperarO(tipificado);
     }
   }
 
@@ -432,7 +451,7 @@
     if (!elegido) return log('recorrido', 'cancelado');
     config = { ...config, ...elegido };
     guardar('admisiongoRecorridoConfig', config);
-    corriendo = true; pausado = false; detener = false; mostrarControles(); vivo(null);
+    corriendo = true; pausado = false; detener = false; mostrarControles();
     caja.style.display = 'none';
     const hechos = new Set();
     const gestiones = [config.gWeb && 'WhatsApp Web', config.gCrm && 'WhatsApp CRM', config.gCorreo && 'correo', 'tipificar', config.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');

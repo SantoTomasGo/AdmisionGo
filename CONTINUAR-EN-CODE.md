@@ -287,3 +287,5 @@ Pendiente:
 
 - Reloj de espera compartido: recorrido.js publica cada espera una vez en admisiongoVivo y la cápsula de cada página (CRM, WhatsApp, AdmisionGo) dibuja el reloj grande y la cuenta regresiva. Ahora también en las esperas del envío de WhatsApp, del correo y de la tipificación. El log ya no guarda una línea por segundo (borraba el historial en 3 min).
 
+- Vuelve el reloj aparte (como 3.0.86/3.0.88, en la pestaña del CRM), más chico por defecto (300 px) y con la píldora compacta. Se quita el reloj dentro de la cápsula (3.0.89). Recorrido: el lead pasa a AdmisionGo de inmediato; la espera al azar es solo antes de enviar el WhatsApp.
+
