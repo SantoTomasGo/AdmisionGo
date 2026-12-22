@@ -29,7 +29,13 @@ import { dentroDeUltimas24Horas, quitarSaludoInicial, tieneSaludoInicial } from 
 const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '' };
 const leerConfiguracionAtender = () => {
   try { return JSON.parse(localStorage.getItem('st-admision-config-atender') || 'null') || {}; } catch { return {}; }
-};
+}
+// Los checks recuerdan la última elección del ejecutivo (en este navegador).
+const leerAdjuntos = () => { try { return { ficha: true, malla: true, ...JSON.parse(localStorage.getItem('st-admision-adjuntos') || '{}') }; } catch { return { ficha: true, malla: true }; } };
+const guardarAdjunto = (k, v) => localStorage.setItem('st-admision-adjuntos', JSON.stringify({ ...leerAdjuntos(), [k]: v }));
+// "Quitar saludo inicial" se recuerda por contacto durante 24 horas (después vuelve el saludo).
+const claveSaludo = (c) => { const k = String(c?.telefono || '').replace(/\D/g, '').slice(-9) || String(c?.email || '').trim().toLowerCase(); return k ? `st-admision-saludo-${k}` : ''; };
+const leerSaludo = (c) => { try { const m = JSON.parse(localStorage.getItem(claveSaludo(c)) || 'null'); return m && dentroDeUltimas24Horas(m.fecha) ? m.valor : null; } catch { return null; } };
 const SIN_CONDICIONES = { descArancel: '', descMatricula: '' };
 const tipoDeUrl = (params) => {
   const t = params.get('remarketing') === '1' ? 'remarketing' : params.get('tipo');
@@ -93,8 +99,8 @@ export default function Atender() {
     setExtra({});
     setCond(SIN_CONDICIONES); // los descuentos son de cada cliente
     setCarreraCrm('');
-    setConFicha(Boolean(carreraId));
-    setConMalla(true);
+    setConFicha(Boolean(carreraId) && leerAdjuntos().ficha);
+    setConMalla(leerAdjuntos().malla);
   }
 
   useEffect(() => {
@@ -125,7 +131,7 @@ export default function Atender() {
   useEffect(() => {
     let vivo = true;
     setSaludoReciente(false);
-    setSaludoManual(null);
+    setSaludoManual(leerSaludo(cli));
     const buscar = async () => {
       const ids = post?.id
         ? [post.id]
@@ -218,7 +224,7 @@ export default function Atender() {
   // al seleccionar una carrera, también en propuestas con valores; se puede quitar manualmente.
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
-  useEffect(() => { setConFicha(Boolean(carreraId)); setConMalla(true); }, [tipo, canal, carreraId]);
+  useEffect(() => { setConFicha(Boolean(carreraId) && leerAdjuntos().ficha); setConMalla(leerAdjuntos().malla); }, [tipo, canal, carreraId]);
   useEffect(() => {
     let vivo = true;
     const car = carreras.find((c) => c.id === carreraId);
@@ -459,7 +465,7 @@ export default function Atender() {
       {items.map((p) => <button key={p.id} type="button" aria-pressed={plantillaId === p.id} title={p.nombre} className={plantillaId === p.id ? 'on' : ''} onClick={() => elegirPlantilla(p)}>{p.nombre.replace(/^Remarketing · /, '')}</button>)}
     </div>
   );
-  const mensajes = <nav className="at-mensajes" aria-label="Mensajes">{canales}{grupo('Troncal', 'troncal', mensajesTroncal)}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}</nav>;
+  const colTroncal = <nav className="at-col at-mensajes" aria-label="Mensajes troncales">{grupo('Troncal', 'troncal', mensajesTroncal)}</nav>;
 
   const valoresCarrera = tipo === 'propuesta' && carrera && (
     <section className="at-valores">
@@ -497,15 +503,22 @@ export default function Atender() {
         : <input aria-label={x.label} value={x.valor} onChange={(e) => setExtra({ ...extra, [x.id]: e.target.value })} placeholder={x.ejemplo} />}
     </section>
   ));
-  const opcionesEnvio = (carrera || tieneSaludoInicial(textoBase)) && (
-    <section className="at-bloque at-incluye">
-      <h3>Qué incluye</h3>
-      {carrera && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => setConFicha(e.target.checked)} /> Ficha gráfica</label>}
+  const opcionesEnvio = (
+    <div className="at-incluye" role="group" aria-label="Qué incluye el envío">
+      {carrera && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
       {carrera && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
-      {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => setConMalla(e.target.checked)} /> {malla ? 'Malla PDF' : 'Malla PDF (aún no disponible)'}</label>}
-      {tieneSaludoInicial(textoBase) && <label className="at-check"><input type="checkbox" checked={omitirSaludo} onChange={(e) => setSaludoManual(e.target.checked)} /> <span>Quitar saludo inicial{saludoReciente && <small>Ya hubo contacto en las últimas 24 horas</small>}</span></label>}
-    </section>
+      {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto('malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
+      {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={omitirSaludo} onChange={(e) => { setSaludoManual(e.target.checked); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Sin saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
+    </div>
   );
+  const herramientas = !falta && (
+    <div className="at-herr">
+      {editado === null ? <button type="button" onClick={() => setEditado(texto)} title="Editar el texto"><Icono n="editar" t={15} /> Editar</button> : <button type="button" onClick={() => setEditado(null)}>Volver al original</button>}
+      <button type="button" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)} title="Copiar el texto"><Icono n="copiar" t={15} /> Copiar</button>
+      {tipo === 'propuesta' && carrera && <button type="button" disabled={ocupado} onClick={accion(pdf)} title="Propuesta en PDF"><Icono n="documento" t={15} /> PDF</button>}
+    </div>
+  );
+  const barraHerramientas = <div className="at-barra">{canales}{opcionesEnvio}{herramientas}</div>;
 
   const vistaPrevia = falta ? (
     <div className="at-vista at-espera"><Icono n="mensajes" t={30} /><p>Falta {falta.replace(/ \(paso \d\)/, '')}.</p></div>
@@ -537,11 +550,6 @@ export default function Atender() {
       {listo && <div className="at-aviso ok"><span>Guardado en <Link to={`/postulantes/${listo.post.id}`}>{listo.post.nombre}</Link>. ¿Cuándo lo vuelves a contactar?</span>
         {[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} type="button" onClick={accion(() => proximo(d))}>{t}</button>)}</div>}
       <div className="at-acciones">
-        {!falta && <>
-          {editado === null ? <button type="button" className="btn" onClick={() => setEditado(texto)}><Icono n="editar" t={16} /> Editar</button> : <button type="button" className="btn" onClick={() => setEditado(null)}>Volver al original</button>}
-          <button type="button" className="btn" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)}><Icono n="copiar" t={16} /> Copiar</button>
-          {tipo === 'propuesta' && carrera && <button type="button" className="btn" disabled={ocupado} onClick={accion(pdf)}><Icono n="documento" t={16} /> PDF</button>}
-        </>}
         {canal === 'whatsapp'
           ? <button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button>
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
@@ -549,28 +557,14 @@ export default function Atender() {
     </footer>
   );
 
-  if (params.get('vista') === 'b') return (
-    <div className="at at-b">
-      <aside className="at-cliente">
-        <div className="at-cab"><h1>Cliente en línea</h1>{botonNuevo}</div>
-        {campoNombre}
-        <div className="dos">{campoTelefono}{campoTrato}</div>
-        {campoCorreo}
-        {campoCarrera}
-        {valoresCarrera}
-        {descuentos}
-        {preguntas}
-      </aside>
-      <section className="at-centro">{opcionesEnvio}{vistaPrevia}{barraEnvio}</section>
-      {mensajes}
-    </div>
-  );
+  // Cliente arriba; Troncal y Remarketing en dos columnas; mensaje al centro con sus opciones
+  // arriba y el botón de enviar siempre visible abajo a la derecha.
   return (
-    <div className="at at-a">
+    <div className="at">
       <header className="at-cliente">{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}</header>
-      {mensajes}
-      <aside className="at-ajustes">{valoresCarrera}{descuentos}{preguntas}{opcionesEnvio}</aside>
-      <section className="at-centro">{vistaPrevia}{barraEnvio}</section>
+      {colTroncal}
+      <aside className="at-col at-lado">{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{valoresCarrera}{descuentos}{preguntas}</aside>
+      <section className="at-centro">{barraHerramientas}{vistaPrevia}{barraEnvio}</section>
     </div>
   );
 }

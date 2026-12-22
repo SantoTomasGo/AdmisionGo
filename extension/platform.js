@@ -12,12 +12,54 @@
   const flujoActual = () => new URLSearchParams(location.hash.includes('?') ? location.hash.slice(location.hash.indexOf('?') + 1) : location.search).get('flujo') || null;
   document.documentElement.dataset.admisionExt = extensionVersion;
   document.documentElement.dataset.admisionGoExtension = 'ready';
+  // Cápsula del flujo: se arrastra por su encabezado, se minimiza con − y recuerda posición y estado.
+  // Parte abajo a la izquierda para no tapar el botón Enviar de la plataforma.
   const status = document.createElement('aside');
   status.id = 'admisiongo-extension-322-status';
-  status.textContent = `AdmisionGo WhatsApp ${extensionVersion} · extensión detectada`;
-  Object.assign(status.style, { position: 'fixed', right: '18px', bottom: '18px', zIndex: '2147483647', width: '300px', padding: '12px 14px', borderRadius: '12px', background: '#004f45', color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 24px #0004' });
+  status.innerHTML = '<div data-cab><b></b><button type="button" data-min></button></div><div data-texto></div><div data-botones></div>';
+  Object.assign(status.style, { position: 'fixed', left: '14px', bottom: '14px', zIndex: '2147483647', width: '270px', padding: '8px 10px', borderRadius: '10px', background: '#004f45', color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 20px #0004', userSelect: 'none' });
+  const cab = status.querySelector('[data-cab]');
+  Object.assign(cab.style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'move', font: '600 12px Arial,sans-serif', opacity: '.9' });
+  cab.querySelector('b').textContent = `AdmisionGo ${extensionVersion}`;
+  const minimizar = cab.querySelector('[data-min]');
+  Object.assign(minimizar.style, { border: 0, borderRadius: '5px', padding: '0 7px', background: '#d9fdd3', color: '#004f45', font: '700 14px Arial', lineHeight: '18px', cursor: 'pointer' });
+  const textoEstado = status.querySelector('[data-texto]');
+  textoEstado.style.cssText = 'margin-top:4px;line-height:1.35';
+  const botones = status.querySelector('[data-botones]');
+  botones.style.cssText = 'display:flex;flex-direction:column;gap:5px;margin-top:6px';
+  const plegar = (si) => {
+    status.dataset.min = si ? '1' : '0';
+    minimizar.textContent = si ? '+' : '−';
+    minimizar.title = si ? 'Mostrar detalle' : 'Minimizar';
+    textoEstado.style.display = si ? 'none' : 'block';
+    botones.style.display = si || !botones.children.length ? 'none' : 'flex';
+    status.style.width = si ? 'auto' : '270px';
+  };
+  const guardar = () => { const r = status.getBoundingClientRect(); chrome.storage.local.set({ admisiongoPlataformaCapsula: { left: r.left, top: r.top, min: status.dataset.min === '1' } }).catch(() => {}); };
+  const ubicar = (left, top) => {
+    status.style.left = `${Math.max(4, Math.min(innerWidth - status.offsetWidth - 4, left))}px`;
+    status.style.top = `${Math.max(4, Math.min(innerHeight - status.offsetHeight - 4, top))}px`;
+    status.style.right = 'auto'; status.style.bottom = 'auto';
+  };
+  minimizar.onclick = (e) => { e.stopPropagation(); plegar(status.dataset.min !== '1'); guardar(); };
+  cab.onpointerdown = (e) => {
+    if (e.target === minimizar) return;
+    const r = status.getBoundingClientRect(); const dx = e.clientX - r.left, dy = e.clientY - r.top;
+    const mover = (ev) => ubicar(ev.clientX - dx, ev.clientY - dy);
+    const soltar = () => { removeEventListener('pointermove', mover); guardar(); };
+    addEventListener('pointermove', mover); addEventListener('pointerup', soltar, { once: true });
+    e.preventDefault();
+  };
   document.documentElement.appendChild(status);
-  const setStatus = (stage, detail = '') => { status.textContent = detail ? `${stage}: ${detail}` : stage; status.style.background = stage === 'error' ? '#8b1e2d' : '#004f45'; };
+  plegar(false);
+  chrome.storage.local.get('admisiongoPlataformaCapsula').then(({ admisiongoPlataformaCapsula: m }) => {
+    if (!m) return;
+    plegar(Boolean(m.min));
+    if (Number.isFinite(m.left) && Number.isFinite(m.top)) ubicar(m.left, m.top);
+  }).catch(() => {});
+  addEventListener('resize', () => { if (status.style.top) ubicar(parseFloat(status.style.left), parseFloat(status.style.top)); });
+  const setStatus = (stage, detail = '') => { textoEstado.textContent = detail ? `${stage}: ${detail}` : stage; status.style.background = stage === 'error' ? '#8b1e2d' : '#004f45'; if (stage === 'error' && status.dataset.min === '1') plegar(false); };
+  setStatus('extensión conectada');
   let workflowId = null;
   let mallaButton = null;
   let fichaButton = null;
@@ -38,9 +80,9 @@
     fichaButton.type = 'button';
     fichaButton.dataset.admisiongoFlotante = 'ficha';
     fichaButton.textContent = 'Copiar ficha PNG';
-    Object.assign(fichaButton.style, { position: 'fixed', right: '18px', bottom: '76px', zIndex: '2147483647', padding: '10px 12px', border: 0, borderRadius: '9px', background: '#087f5b', color: '#fff', font: '600 13px Arial', cursor: 'pointer' });
+    Object.assign(fichaButton.style, { padding: '7px 10px', border: 0, borderRadius: '7px', background: '#d9fdd3', color: '#004f45', font: '600 12px Arial', cursor: 'pointer', textAlign: 'left' });
     fichaButton.onclick = async () => { fichaButton.disabled = true; try { await copiarFicha(); fichaButton.textContent = 'Ficha PNG copiada ✓ · copiar otra vez'; } catch (e) { setStatus('error', e.message); } finally { if (fichaButton) fichaButton.disabled = false; } };
-    document.documentElement.appendChild(fichaButton);
+    botones.appendChild(fichaButton); plegar(status.dataset.min === '1');
   };
   const showMalla = () => {
     if (mallaButton || !mallaActual) return;
@@ -48,11 +90,11 @@
     mallaButton.type = 'button';
     mallaButton.dataset.admisiongoFlotante = 'malla';
     mallaButton.textContent = 'Preparar malla PDF en WhatsApp';
-    Object.assign(mallaButton.style, { position: 'fixed', right: '18px', bottom: '122px', zIndex: '2147483647', padding: '10px 12px', border: 0, borderRadius: '9px', background: '#087f5b', color: '#fff', font: '600 13px Arial', cursor: 'pointer' });
+    Object.assign(mallaButton.style, { padding: '7px 10px', border: 0, borderRadius: '7px', background: '#d9fdd3', color: '#004f45', font: '600 12px Arial', cursor: 'pointer', textAlign: 'left' });
     mallaButton.onclick = () => { mallaButton.disabled = true; pedir({ tipo: 'st-prepare-malla', id: workflowId, documento: mallaActual }); };
-    document.documentElement.appendChild(mallaButton);
+    botones.appendChild(mallaButton); plegar(false); // la malla requiere atención: se muestra
   };
-  const hideMalla = () => { if (mallaButton) { mallaButton.remove(); mallaButton = null; } };
+  const hideMalla = () => { if (mallaButton) { mallaButton.remove(); mallaButton = null; plegar(status.dataset.min === '1'); } };
   // Cada cliente parte con sus propios botones: nunca quedan los del anterior.
   const limpiarBotones = () => { hideMalla(); if (fichaButton) { fichaButton.remove(); fichaButton = null; } fichaActual = null; mallaActual = null; };
   const SIN_CONEXION = 'La extensión se actualizó. Recarga esta página con F5 y vuelve a enviar.';
