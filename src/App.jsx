@@ -67,10 +67,26 @@ function Plataforma() {
     const tieneBase = lista.some((p) => p.canal === 'whatsapp' && p.categoria === 'primer_contacto_general');
     setPlantillas(tieneBase ? lista : [...lista, PLANTILLA_PRIMER_CONTACTO_SIN_CARRERA]);
   }).catch(() => {}), []);
+  const [actualizando, setActualizando] = useState('');
   const limpiarCacheAplicacion = useCallback(async () => {
-    // Solo elimina cachés técnicas del navegador. No toca localStorage,
-    // IndexedDB ni ningún dato de Supabase (historial, postulantes, perfiles
-    // o usuarios), que deben conservarse siempre.
+    // Actualiza a la fuerza la extensión y la web. Solo elimina cachés técnicas del navegador:
+    // no toca localStorage, IndexedDB ni ningún dato (historial, postulantes, perfiles).
+    // 1) Extensión: si está instalada, se le pide bajar y activar la última versión y se espera su respuesta.
+    if (document.documentElement.dataset.admisionExt) {
+      setActualizando('Actualizando extensión…');
+      await new Promise((listo) => {
+        const fin = setTimeout(() => { window.removeEventListener('message', m); listo(); }, 4 * 60000);
+        function m(e) {
+          if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.tipo !== 'actualizar-estado') return;
+          if (e.data.detalle) setActualizando(e.data.detalle);
+          if (e.data.fin) { clearTimeout(fin); window.removeEventListener('message', m); setTimeout(listo, 1500); }
+        }
+        window.addEventListener('message', m);
+        window.postMessage({ fuente: 'admision-st', tipo: 'actualizar-todo' }, '*');
+      });
+    }
+    // 2) Web: se borran cachés y se recarga pidiendo la página nueva al servidor (no la del navegador).
+    setActualizando('Actualizando web…');
     const limite = new Promise((resolve) => setTimeout(resolve, 2000));
     try {
       await Promise.race([Promise.all([
@@ -78,7 +94,9 @@ function Plataforma() {
         navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then((registros) => Promise.all(registros.map((r) => r.unregister()))) : Promise.resolve(),
       ]), limite]);
     } finally {
-      window.location.reload();
+      const u = new URL(window.location.href);
+      u.searchParams.set('v', Date.now());
+      window.location.replace(u.toString());
     }
   }, []);
 
@@ -116,8 +134,8 @@ function Plataforma() {
           <nav aria-label="Navegación principal">{MENU.map(([to, ic, t]) => <NavLink key={to} to={to} end={to === '/'}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
           <div className="barra-acciones">
           <Version />
-          <button className="boton-cache" type="button" onClick={limpiarCacheAplicacion} title="Actualiza solo los archivos de la aplicación; conserva todos los datos">
-            <Icono n="actualizar" t={16} /> <span>Actualizar aplicación</span>
+          <button className="boton-cache" type="button" onClick={limpiarCacheAplicacion} disabled={Boolean(actualizando)} title="Fuerza la última versión de la web y de la extensión; conserva todos los datos">
+            <Icono n="actualizar" t={16} /> <span>{actualizando || 'Actualizar aplicación'}</span>
           </button>
           <NavLink to="/mi-cuenta" className="cuenta" title="Mi cuenta"><span className="avatar-cuenta">{perfil.foto_data ? <img src={perfil.foto_data} alt="" /> : (perfil.nombre || 'Mi cuenta').split(' ').slice(0, 2).map(x => x[0]).join('').toUpperCase()}</span><span>{perfil.nombre?.split(' ')[0] || 'Mi cuenta'}</span></NavLink>
           </div>

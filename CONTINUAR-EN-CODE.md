@@ -154,3 +154,10 @@ Pendiente:
 - Probar en el CRM real que Tipo = WhatsApp ya no se queda pegado.
 - Fotos de las demás carreras: Canva se quedó sin créditos. Las de Prevención de Riesgos (mujer y hombre) y Contador/a quedaron generadas en Canva (MAHednu9tgc, MAHedtL32XI, MAHednsC840), pero falta exportarlas en tamaño completo.
 - Planilla personal tipo Excel.
+
+## 3.0.55 / web 2.13.66 (22-12-2026)
+- El botón "Actualizar aplicación" fuerza ambas actualizaciones:
+  1. Le pide a la extensión bajar la última versión publicada y activarla (si ya está en la carpeta, la activa al tiro). Si está al día, lo dice.
+  2. Borra las cachés técnicas y recarga la web pidiendo la página nueva al servidor (?v=…).
+- Los datos no se tocan.
+- La espera máxima por la extensión es de 4 minutos. Si no llega, la web se recarga igual y la cápsula indica usar "Actualizar Admision ST" del escritorio.

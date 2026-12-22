@@ -237,9 +237,10 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     return true;
   }
   if (m?.tipo === 'st-actualizar') {
-    actualizarConWindows();
-    respond?.({ ok: true });
-    return false;
+    if (!m.forzar) { actualizarConWindows(); respond?.({ ok: true }); return false; }
+    // Forzado desde el botón de la web: responde cuando la versión nueva está lista, justo antes de activarla.
+    actualizarConWindows({ forzar: true, responder: respond });
+    return true;
   }
   if (m?.tipo === 'st-tipificar-ir') {
     // Desde cualquier cápsula: lleva al CRM y empieza la tipificación ahí.
@@ -284,7 +285,20 @@ async function revisarVersion() {
   return { actual, publicada, enDisco };
 }
 // Pide a Windows (enlace admisionst:// del instalador) que baje la versión nueva y la activa al llegar.
-async function actualizarConWindows() {
+async function actualizarConWindows({ forzar = false, responder = null } = {}) {
+  const responde = (x) => { try { responder?.(x); } catch {} responder = null; };
+  const activar = async (nueva) => {
+    registrar({ t: Date.now(), pagina: 'flujo', stage: 'actualizada', detail: `versión ${nueva} activada` });
+    await chrome.storage.local.remove(['version_web']).catch(() => {});
+    responde({ ok: true, version: nueva });
+    setTimeout(() => chrome.runtime.reload(), 800);
+  };
+  if (forzar) {
+    const yaEnDisco = await versionEnDisco();
+    if (yaEnDisco) return activar(yaEnDisco);
+    const { actual, publicada } = await revisarVersion();
+    if (!publicada || !mayorVersion(publicada, actual)) return responde({ alDia: true, version: actual });
+  }
   registrar({ t: Date.now(), pagina: 'flujo', stage: 'actualizando', detail: 'Windows está descargando la versión nueva' });
   let ayudante = null;
   try { ayudante = await chrome.tabs.create({ url: 'admisionst://actualizar', active: true }); } catch {}
@@ -293,13 +307,11 @@ async function actualizarConWindows() {
     const nueva = await versionEnDisco();
     if (nueva) {
       if (ayudante?.id != null) chrome.tabs.remove(ayudante.id).catch(() => {});
-      registrar({ t: Date.now(), pagina: 'flujo', stage: 'actualizada', detail: `versión ${nueva} activada` });
-      await chrome.storage.local.remove(['version_web']).catch(() => {});
-      setTimeout(() => chrome.runtime.reload(), 300);
-      return;
+      return activar(nueva);
     }
   }
   if (ayudante?.id != null) chrome.tabs.remove(ayudante.id).catch(() => {});
+  responde({ error: 'La extensión no se pudo bajar: haz doble clic en "Actualizar Admision ST" del escritorio' });
   registrar({ t: Date.now(), pagina: 'flujo', stage: 'error', detail: 'la actualización no llegó: haz doble clic en "Actualizar Admision ST" del escritorio' });
 }
 chrome.runtime.onStartup?.addListener(() => { revisarVersion(); });

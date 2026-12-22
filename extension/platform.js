@@ -84,6 +84,18 @@
   });
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRegistroExterno?.newValue?.length) setTimeout(entregarExternos, 1500); });
   setTimeout(entregarExternos, 3000);
+  // Botón "Actualizar aplicación" de la web: fuerza la extensión a la última versión publicada.
+  window.addEventListener('message', (event) => {
+    if (event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'actualizar-todo') return;
+    const avisar = (detalle, fin = false) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'actualizar-estado', detalle, fin }, '*');
+    if (!vigente()) return avisar('', true);
+    avisar('Revisando extensión…');
+    pedir({ tipo: 'st-actualizar', forzar: true }, (r) => {
+      if (r?.alDia) return avisar(`Extensión ${r.version} al día`, true);
+      if (r?.error) return avisar(r.error, true);
+      avisar(`Activando extensión ${r?.version || ''}…`, true);
+    });
+  });
   window.addEventListener('message', (event) => {
     if (vigente() && event.source === window && event.data?.fuente === 'admision-st' && event.data.tipo === 'correo-enviado') {
       const { nombre, telefono, email, texto } = event.data;
