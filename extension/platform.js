@@ -12,54 +12,10 @@
   const flujoActual = () => new URLSearchParams(location.hash.includes('?') ? location.hash.slice(location.hash.indexOf('?') + 1) : location.search).get('flujo') || null;
   document.documentElement.dataset.admisionExt = extensionVersion;
   document.documentElement.dataset.admisionGoExtension = 'ready';
-  // Cápsula del flujo: se arrastra por su encabezado, se minimiza con − y recuerda posición y estado.
-  // Parte abajo a la izquierda para no tapar el botón Enviar de la plataforma.
-  const status = document.createElement('aside');
-  status.id = 'admisiongo-extension-322-status';
-  status.innerHTML = '<div data-cab><b></b><button type="button" data-min></button></div><div data-texto></div><div data-botones></div>';
-  Object.assign(status.style, { position: 'fixed', left: '14px', bottom: '14px', zIndex: '2147483647', width: '270px', padding: '8px 10px', borderRadius: '10px', background: '#004f45', color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 20px #0004', userSelect: 'none' });
-  const cab = status.querySelector('[data-cab]');
-  Object.assign(cab.style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'move', font: '600 12px Arial,sans-serif', opacity: '.9' });
-  cab.querySelector('b').textContent = `AdmisionGo ${extensionVersion}`;
-  const minimizar = cab.querySelector('[data-min]');
-  Object.assign(minimizar.style, { border: 0, borderRadius: '5px', padding: '0 7px', background: '#d9fdd3', color: '#004f45', font: '700 14px Arial', lineHeight: '18px', cursor: 'pointer' });
-  const textoEstado = status.querySelector('[data-texto]');
-  textoEstado.style.cssText = 'margin-top:4px;line-height:1.35';
-  const botones = status.querySelector('[data-botones]');
-  botones.style.cssText = 'display:flex;flex-direction:column;gap:5px;margin-top:6px';
-  const plegar = (si) => {
-    status.dataset.min = si ? '1' : '0';
-    minimizar.textContent = si ? '+' : '−';
-    minimizar.title = si ? 'Mostrar detalle' : 'Minimizar';
-    textoEstado.style.display = si ? 'none' : 'block';
-    botones.style.display = si || !botones.children.length ? 'none' : 'flex';
-    status.style.width = si ? 'auto' : '270px';
-  };
-  const guardar = () => { const r = status.getBoundingClientRect(); chrome.storage.local.set({ admisiongoPlataformaCapsula: { left: r.left, top: r.top, min: status.dataset.min === '1' } }).catch(() => {}); };
-  const ubicar = (left, top) => {
-    status.style.left = `${Math.max(4, Math.min(innerWidth - status.offsetWidth - 4, left))}px`;
-    status.style.top = `${Math.max(4, Math.min(innerHeight - status.offsetHeight - 4, top))}px`;
-    status.style.right = 'auto'; status.style.bottom = 'auto';
-  };
-  minimizar.onclick = (e) => { e.stopPropagation(); plegar(status.dataset.min !== '1'); guardar(); };
-  cab.onpointerdown = (e) => {
-    if (e.target === minimizar) return;
-    const r = status.getBoundingClientRect(); const dx = e.clientX - r.left, dy = e.clientY - r.top;
-    const mover = (ev) => ubicar(ev.clientX - dx, ev.clientY - dy);
-    const soltar = () => { removeEventListener('pointermove', mover); guardar(); };
-    addEventListener('pointermove', mover); addEventListener('pointerup', soltar, { once: true });
-    e.preventDefault();
-  };
-  document.documentElement.appendChild(status);
-  plegar(false);
-  chrome.storage.local.get('admisiongoPlataformaCapsula').then(({ admisiongoPlataformaCapsula: m }) => {
-    if (!m) return;
-    plegar(Boolean(m.min));
-    if (Number.isFinite(m.left) && Number.isFinite(m.top)) ubicar(m.left, m.top);
-  }).catch(() => {});
-  addEventListener('resize', () => { if (status.style.top) ubicar(parseFloat(status.style.left), parseFloat(status.style.top)); });
-  const setStatus = (stage, detail = '') => { textoEstado.textContent = detail ? `${stage}: ${detail}` : stage; status.style.background = stage === 'error' ? '#8b1e2d' : '#004f45'; if (stage === 'error' && status.dataset.min === '1') plegar(false); };
-  setStatus('extensión conectada');
+  // Cápsula única (capsula.js): misma posición, estado y registro en la web, el CRM y WhatsApp.
+  const cap = globalThis.AdmisionGoCapsula.crear('plataforma');
+  const setStatus = (stage, detail = '') => cap.estado(stage, detail);
+  const botones = cap.zona;
   let workflowId = null;
   let mallaButton = null;
   let fichaButton = null;
@@ -82,7 +38,7 @@
     fichaButton.textContent = 'Copiar ficha PNG';
     Object.assign(fichaButton.style, { padding: '7px 10px', border: 0, borderRadius: '7px', background: '#d9fdd3', color: '#004f45', font: '600 12px Arial', cursor: 'pointer', textAlign: 'left' });
     fichaButton.onclick = async () => { fichaButton.disabled = true; try { await copiarFicha(); fichaButton.textContent = 'Ficha PNG copiada ✓ · copiar otra vez'; } catch (e) { setStatus('error', e.message); } finally { if (fichaButton) fichaButton.disabled = false; } };
-    botones.appendChild(fichaButton); plegar(status.dataset.min === '1');
+    botones.appendChild(fichaButton);
   };
   const showMalla = () => {
     if (mallaButton || !mallaActual) return;
@@ -92,9 +48,9 @@
     mallaButton.textContent = 'Preparar malla PDF en WhatsApp';
     Object.assign(mallaButton.style, { padding: '7px 10px', border: 0, borderRadius: '7px', background: '#d9fdd3', color: '#004f45', font: '600 12px Arial', cursor: 'pointer', textAlign: 'left' });
     mallaButton.onclick = () => { mallaButton.disabled = true; pedir({ tipo: 'st-prepare-malla', id: workflowId, documento: mallaActual }); };
-    botones.appendChild(mallaButton); plegar(false); // la malla requiere atención: se muestra
+    botones.appendChild(mallaButton); cap.abrir(); // la malla requiere atención: se muestra
   };
-  const hideMalla = () => { if (mallaButton) { mallaButton.remove(); mallaButton = null; plegar(status.dataset.min === '1'); } };
+  const hideMalla = () => { if (mallaButton) { mallaButton.remove(); mallaButton = null; } };
   // Cada cliente parte con sus propios botones: nunca quedan los del anterior.
   const limpiarBotones = () => { hideMalla(); if (fichaButton) { fichaButton.remove(); fichaButton = null; } fichaActual = null; mallaActual = null; };
   const SIN_CONEXION = 'La extensión se actualizó. Recarga esta página con F5 y vuelve a enviar.';
@@ -106,7 +62,6 @@
   chrome.runtime.onMessage.addListener((message) => {
     if (message?.tipo !== 'st-stage') return;
     workflowId = message.id || workflowId;
-    setStatus(message.stage, message.detail);
     if (message.stage === 'texto enviado; puedes preparar la malla') showMalla();
     if (message.stage === 'malla preparada') hideMalla();
     if (message.stage === 'error' && mallaButton) mallaButton.disabled = false; // se puede reintentar

@@ -8,64 +8,11 @@
   document.querySelectorAll('#admisiongo-crm-status, [data-admisiongo-crm-fallback], button[data-admisiongo-crm]').forEach((e) => e.remove());
 
   const { leer, esPanel, fechaManana, mismoTelefono } = globalThis.AdmisionGoLead;
-  // Cápsula del CRM: se arrastra por su encabezado, se minimiza y recuerda posición y estado.
-  const capsule = document.createElement('aside');
-  capsule.id = 'admisiongo-crm-status';
-  capsule.innerHTML = '<div data-cab><b>AdmisionGo · CRM</b><button type="button" data-min></button></div><div data-cuerpo><div data-texto>CRM listo</div><div data-botones></div><ol data-log></ol></div>';
-  Object.assign(capsule.style, { position: 'fixed', right: '18px', bottom: '68px', zIndex: '2147483647', width: '280px', padding: '8px 10px', borderRadius: '10px', background: '#004f45', color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 4px 18px #0004', userSelect: 'none' });
-  const cab = capsule.querySelector('[data-cab]');
-  Object.assign(cab.style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'move', font: '600 12px Arial,sans-serif', opacity: '.9' });
-  const minimizar = cab.querySelector('[data-min]');
-  Object.assign(minimizar.style, { border: 0, borderRadius: '5px', padding: '0 7px', background: '#d9fdd3', color: '#004f45', font: '700 14px Arial', lineHeight: '18px', cursor: 'pointer' });
-  const textoEstado = capsule.querySelector('[data-texto]');
-  textoEstado.style.cssText = 'margin-top:4px;line-height:1.35';
-  const cuerpo = capsule.querySelector('[data-cuerpo]');
-  const zonaBotones = capsule.querySelector('[data-botones]');
-  zonaBotones.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
-  const listaLog = capsule.querySelector('[data-log]');
-  listaLog.style.cssText = 'display:none;max-height:140px;overflow:auto;margin:8px 0 0;padding:6px 6px 6px 22px;background:#0003;border-radius:6px;font:11px/1.35 Consolas,monospace';
-  const plegar = (si) => { capsule.dataset.min = si ? '1' : '0'; minimizar.textContent = si ? '+' : '−'; cuerpo.style.display = si ? 'none' : 'block'; capsule.style.width = si ? 'auto' : '280px'; };
-  const guardar = () => { const r = capsule.getBoundingClientRect(); chrome.storage.local.set({ admisiongoCrmCapsula: { left: r.left, top: r.top, min: capsule.dataset.min === '1' } }).catch(() => {}); };
-  const ubicar = (left, top) => {
-    capsule.style.left = `${Math.max(4, Math.min(innerWidth - capsule.offsetWidth - 4, left))}px`;
-    capsule.style.top = `${Math.max(4, Math.min(innerHeight - capsule.offsetHeight - 4, top))}px`;
-    capsule.style.right = 'auto'; capsule.style.bottom = 'auto';
-  };
-  minimizar.onclick = (e) => { e.stopPropagation(); plegar(capsule.dataset.min !== '1'); guardar(); };
-  cab.onpointerdown = (e) => {
-    if (e.target === minimizar) return;
-    const r = capsule.getBoundingClientRect(); const dx = e.clientX - r.left, dy = e.clientY - r.top;
-    const mover = (ev) => ubicar(ev.clientX - dx, ev.clientY - dy);
-    const soltar = () => { removeEventListener('pointermove', mover); guardar(); };
-    addEventListener('pointermove', mover); addEventListener('pointerup', soltar, { once: true });
-    e.preventDefault();
-  };
-  document.documentElement.appendChild(capsule);
-  plegar(false);
-  chrome.storage.local.get('admisiongoCrmCapsula').then(({ admisiongoCrmCapsula: m }) => {
-    if (!m) return;
-    plegar(Boolean(m.min));
-    if (Number.isFinite(m.left) && Number.isFinite(m.top)) ubicar(m.left, m.top);
-  }).catch(() => {});
-  // Registro de todo lo que pasa (se puede copiar para reportar un error).
-  const log = [];
-  const setCapsule = (stage, detail = '') => {
-    const linea = detail ? `${stage}: ${detail}` : stage;
-    textoEstado.textContent = linea;
-    log.push(`${new Date().toLocaleTimeString('es-CL')} ${linea}`); if (log.length > 200) log.shift();
-    const li = document.createElement('li'); li.textContent = log.at(-1); listaLog.appendChild(li); listaLog.scrollTop = listaLog.scrollHeight;
-    capsule.style.background = stage === 'error' ? '#8b1e2d' : '#004f45';
-    if (stage === 'error') plegar(false);
-  };
-  const botonCapsula = (texto, accion, principal = false) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = texto;
-    Object.assign(b.style, { border: 0, borderRadius: '6px', padding: '5px 8px', cursor: 'pointer', font: '600 12px Arial,sans-serif', background: principal ? '#F26549' : '#d9fdd3', color: principal ? '#fff' : '#004f45' });
-    b.addEventListener('mousedown', (e) => e.preventDefault()); // no borra la selección del panel
-    b.addEventListener('click', (e) => { e.stopPropagation(); accion(b); });
-    zonaBotones.appendChild(b);
-    return b;
-  };
+  // Cápsula única (capsula.js): la misma de la web y WhatsApp, con un solo registro del flujo.
+  const cap = globalThis.AdmisionGoCapsula.crear('crm');
+  const setCapsule = (stage, detail = '') => cap.estado(stage, detail);
+  const plegar = () => cap.abrir();
+  const botonCapsula = (texto, accion, principal = false) => cap.boton(texto, accion, { principal });
   const copiar = async (texto, que) => {
     try { await navigator.clipboard.writeText(texto); setCapsule('copiado', que); } catch { setCapsule('error', `no pude copiar ${que}`); }
   };
@@ -100,8 +47,6 @@
   // Botones fijos dentro de la cápsula (antes era un botón flotante aparte que tapaba el CRM).
   function instalarBotonesCapsula() {
     botonCapsula('Mapear → AdmisionGo', mapearActual).title = 'También: selecciona el panel y Ctrl+C, o Ctrl+Shift+A';
-    botonCapsula('Ver log', (b) => { const ver = listaLog.style.display === 'none'; listaLog.style.display = ver ? 'block' : 'none'; b.textContent = ver ? 'Ocultar log' : 'Ver log'; });
-    botonCapsula('Copiar log', () => copiar(log.join('\n'), 'el log'));
   }
 
   // ---------- Tipificar después de enviar por WhatsApp ----------

@@ -21,7 +21,7 @@ import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
 import { dentroDeUltimas24Horas, quitarSaludoInicial, tieneSaludoInicial } from '../lib/saludos.js';
 
-const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '' };
+const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '', anio_interes: '' };
 const leerConfiguracionAtender = () => {
   try { return JSON.parse(localStorage.getItem('st-admision-config-atender') || 'null') || {}; } catch { return {}; }
 }

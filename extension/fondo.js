@@ -25,8 +25,19 @@ chrome.runtime.onInstalled.addListener(async () => {
   }
 });
 
-function stage(w, stage, detail = '') {
+// Registro único del flujo (lo muestran todas las cápsulas). Se escribe en orden, uno a la vez.
+let colaLog = Promise.resolve();
+function registrar(entrada) {
+  colaLog = colaLog.then(async () => {
+    const { admisiongoLog: l = [] } = await chrome.storage.local.get('admisiongoLog');
+    l.push(entrada);
+    await chrome.storage.local.set({ admisiongoLog: l.slice(-200) });
+  }).catch(() => {});
+}
+
+function stage(w, stage, detail = '', { log = true } = {}) {
   w.stage = stage;
+  if (log) registrar({ t: Date.now(), pagina: 'flujo', stage, detail: String(detail ?? '') });
   if (w.originTabId != null) chrome.tabs.sendMessage(w.originTabId, { tipo: 'st-stage', id: w.id, stage, detail }).catch(() => {});
   if (w.crmTabId != null) chrome.tabs.sendMessage(w.crmTabId, { tipo: 'st-stage', id: w.id, stage, detail }).catch(() => {});
 }
@@ -99,7 +110,7 @@ async function guardarLeadCrm(lead, origen) {
 }
 
 function urlAdmisionGo(lead) {
-  const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', mes_interes: lead.mes_interes || '', tipo: 'seguimiento', canal: 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
+  const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', mes_interes: lead.mes_interes || '', anio_interes: lead.anio_interes || '', tipo: 'seguimiento', canal: 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
   return `https://santotomasgo.github.io/AdmisionGo/#/atender?${query}`;
 }
 
@@ -145,7 +156,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   }
   if (m?.tipo === 'st-crm-lead') {
     guardarLeadCrm(m.lead, m.origen).catch(() => {});
-    if (sender.tab?.id != null) chrome.tabs.sendMessage(sender.tab.id, { tipo: 'st-stage', stage: 'CRM mapeado', detail: 'historial guardado' }).catch(() => {});
+    registrar({ t: Date.now(), pagina: 'crm', stage: 'CRM mapeado', detail: 'historial guardado' });
     return false;
   }
   if (m?.tipo === 'st-open-admisiongo' && typeof m.url === 'string' && m.url.startsWith('https://santotomasgo.github.io/AdmisionGo/')) {
@@ -211,8 +222,14 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return true;
   }
+  if (m?.tipo === 'st-log' && m.entrada) {
+    registrar(m.entrada);
+    respond?.({ ok: true });
+    return false;
+  }
   if (m?.tipo === 'st-stage-from-wa') {
-    buscarFlujo(m.id).then((w) => { if (w) stage(w, m.stage, m.detail); });
+    // WhatsApp ya lo anotó en el registro; aquí solo se avisa a las otras páginas.
+    buscarFlujo(m.id).then((w) => { if (w) stage(w, m.stage, m.detail, { log: false }); });
     return false;
   }
   return false;

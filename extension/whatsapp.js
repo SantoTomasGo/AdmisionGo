@@ -36,73 +36,16 @@
   };
   const messageBox = () => Array.from(document.querySelectorAll('#main footer [contenteditable="true"][role="textbox"], #main footer div[contenteditable="true"]')).find(visible);
 
-  function capsule() {
-    let box = document.getElementById('admisiongo-whatsapp-flow-322');
-    if (box) return box;
-    box = document.createElement('aside');
-    box.id = 'admisiongo-whatsapp-flow-322';
-    box.innerHTML = `<div data-head><strong>AdmisionGo · WhatsApp ${EXT_VERSION}</strong><button type="button" data-toggle aria-label="Expandir cápsula">+</button></div><div data-current>Iniciando…</div><div data-actions></div><button type="button" data-copy-log>Copiar log de diagnóstico</button><ol data-log></ol>`;
-    Object.assign(box.style, { position: 'fixed', bottom: '18px', right: '18px', zIndex: '2147483647', width: '320px', maxHeight: '560px', overflow: 'auto', padding: '10px 12px', borderRadius: '12px', background: '#073b35', color: '#fff', font: '13px Segoe UI,Arial,sans-serif', boxShadow: '0 5px 24px #0008', userSelect: 'none' });
-    chrome.storage.local.get('admisiongoCapsulaPosicion').then(({ admisiongoCapsulaPosicion }) => {
-      if (!admisiongoCapsulaPosicion) return;
-      if (Number.isFinite(admisiongoCapsulaPosicion.left) && Number.isFinite(admisiongoCapsulaPosicion.top)) {
-        box.style.left = `${Math.max(4, Math.min(window.innerWidth - box.offsetWidth - 4, admisiongoCapsulaPosicion.left))}px`;
-        box.style.top = `${Math.max(4, Math.min(window.innerHeight - box.offsetHeight - 4, admisiongoCapsulaPosicion.top))}px`;
-        box.style.right = 'auto'; box.style.bottom = 'auto';
-      }
-    }).catch(() => {});
-    const head = box.querySelector('[data-head]');
-    Object.assign(head.style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'move' });
-    box.querySelector('strong').style.display = 'block';
-    const toggle = box.querySelector('[data-toggle]');
-    Object.assign(toggle.style, { border: '0', borderRadius: '6px', padding: '1px 7px', background: '#d9fdd3', color: '#073b35', cursor: 'pointer', font: '700 16px Arial', lineHeight: '18px' });
-    const current = box.querySelector('[data-current]');
-    current.style.cssText = 'margin-top:5px;font-weight:600';
-    const setCollapsed = (collapsed) => {
-      box.dataset.minimized = collapsed ? 'true' : 'false';
-      toggle.textContent = collapsed ? '+' : '−';
-      toggle.setAttribute('aria-label', collapsed ? 'Expandir cápsula' : 'Minimizar cápsula');
-      current.style.display = collapsed ? 'none' : 'block';
-      box.querySelector('[data-actions]').style.display = collapsed ? 'none' : 'flex';
-      box.querySelector('[data-copy-log]').style.display = collapsed ? 'none' : 'inline-block';
-      box.querySelector('[data-log]').style.display = collapsed ? 'none' : 'block';
-    };
-    toggle.onclick = (event) => { event.stopPropagation(); setCollapsed(box.dataset.minimized !== 'true'); };
-    head.onpointerdown = (event) => {
-      if (event.target === toggle) return;
-      const rect = box.getBoundingClientRect();
-      const dx = event.clientX - rect.left, dy = event.clientY - rect.top;
-      box.style.left = `${rect.left}px`; box.style.top = `${rect.top}px`; box.style.right = 'auto'; box.style.bottom = 'auto';
-      const move = (e) => { box.style.left = `${Math.max(4, Math.min(window.innerWidth - box.offsetWidth - 4, e.clientX - dx))}px`; box.style.top = `${Math.max(4, Math.min(window.innerHeight - box.offsetHeight - 4, e.clientY - dy))}px`; };
-      const stop = () => {
-        document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', stop);
-        const finalRect = box.getBoundingClientRect();
-        chrome.storage.local.set({ admisiongoCapsulaPosicion: { left: finalRect.left, top: finalRect.top } }).catch(() => {});
-      };
-      document.addEventListener('pointermove', move); document.addEventListener('pointerup', stop, { once: true });
-      event.preventDefault();
-    };
-    box.querySelector('[data-actions]').style.cssText = 'display:flex;flex-wrap:wrap;gap:5px;margin-top:9px';
-    const copy = box.querySelector('[data-copy-log]');
-    Object.assign(copy.style, { marginTop: '8px', border: '1px solid #b8e8d7', borderRadius: '7px', padding: '6px 8px', background: '#d9fdd3', color: '#073b35', cursor: 'pointer', font: '600 12px Arial' });
-    copy.onclick = async () => {
-      const current = box.querySelector('[data-current]')?.textContent || '';
-      const entries = Array.from(box.querySelectorAll('[data-log] li')).map((item) => item.textContent);
-      try {
-        await navigator.clipboard.writeText([`AdmisionGo WhatsApp ${chrome.runtime.getManifest().version}`, current, ...entries].filter(Boolean).join('\n'));
-        copy.textContent = 'Log copiado ✓';
-        setTimeout(() => { copy.textContent = 'Copiar log de diagnóstico'; }, 1800);
-      } catch { copy.textContent = 'No se pudo copiar el log'; }
-    };
-    box.querySelector('[data-log]').style.cssText = 'margin:8px 0 0;padding-left:20px;line-height:1.45';
-    document.documentElement.appendChild(box);
-    setCollapsed(true);
-    return box;
-  }
+  // Cápsula única (capsula.js): la misma de la web y el CRM, con un solo registro del flujo.
+  const cap = globalThis.AdmisionGoCapsula.crear('whatsapp');
+  const respaldo = document.createElement('div');
+  respaldo.style.cssText = 'display:flex;flex-wrap:wrap;gap:5px';
+  cap.zona.appendChild(respaldo);
 
   function fallbackButtons(p) {
-    const actions = capsule().querySelector('[data-actions]');
+    const actions = respaldo;
     actions.replaceChildren();
+    cap.abrir();
     const button = (title, action) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = title;
@@ -121,13 +64,9 @@
   }
 
   function show(stage, detail = '', color = '#073b35') {
-    const box = capsule();
-    box.style.background = color;
-    box.querySelector('[data-current]').textContent = detail ? `${stage}: ${detail}` : stage;
-    const item = document.createElement('li');
-    item.textContent = detail ? `${stage}: ${detail}` : stage;
-    box.querySelector('[data-log]').prepend(item);
+    cap.estado(color === '#8b1e2d' && stage !== 'error' ? 'error' : stage, color === '#8b1e2d' && stage !== 'error' ? `${stage}: ${detail}` : detail);
   }
+
 
   // Siempre manda la última orden: si llega otra mientras una está en curso, la anterior se detiene.
   let ordenActual = null;

@@ -1,0 +1,118 @@
+// Cápsula única de AdmisionGo: la misma en la plataforma, el CRM y WhatsApp.
+// - Posición (relativa a la ventana) y minimizado se comparten: si la mueves en una página, queda igual en todas.
+// - El registro (log) es uno solo para todo el flujo: cada página escribe en él a través de fondo.js.
+// - Los botones son propios de cada página (zona), pero viven dentro de la misma cápsula.
+(() => {
+  'use strict';
+  const CLAVE_POS = 'admisiongoCapsula', CLAVE_LOG = 'admisiongoLog';
+  const VERDE = '#004f45', ROJO = '#8b1e2d';
+
+  function crear(pagina) {
+    document.querySelectorAll('[data-admisiongo-capsula]').forEach((e) => e.remove());
+    const version = chrome.runtime.getManifest().version;
+    const caja = document.createElement('aside');
+    caja.dataset.admisiongoCapsula = pagina;
+    caja.innerHTML = '<div data-cab><b></b><span data-acc><button type="button" data-ver title="Ver el registro de todo el flujo">log</button><button type="button" data-min></button></span></div>'
+      + '<div data-cuerpo><div data-texto></div><div data-zona></div><ol data-log></ol><button type="button" data-copiar>Copiar log</button></div>';
+    Object.assign(caja.style, { position: 'fixed', left: '14px', bottom: '14px', zIndex: '2147483647', width: '290px', padding: '8px 10px', borderRadius: '10px', background: VERDE, color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 20px #0004', userSelect: 'none' });
+    const $ = (s) => caja.querySelector(s);
+    $('[data-cab] b').textContent = `AdmisionGo ${version}`;
+    Object.assign($('[data-cab]').style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'move', font: '600 12px Arial,sans-serif' });
+    $('[data-acc]').style.cssText = 'display:flex;gap:4px';
+    const chico = { border: 0, borderRadius: '5px', padding: '0 7px', background: '#d9fdd3', color: VERDE, font: '700 12px Arial', lineHeight: '18px', cursor: 'pointer' };
+    Object.assign($('[data-ver]').style, chico); Object.assign($('[data-min]').style, chico);
+    $('[data-texto]').style.cssText = 'margin-top:5px;line-height:1.35;font-weight:600';
+    const zona = $('[data-zona]');
+    zona.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
+    const lista = $('[data-log]');
+    lista.style.cssText = 'display:none;max-height:180px;overflow:auto;margin:8px 0 0;padding:6px 6px 6px 24px;background:#0003;border-radius:6px;font:11px/1.4 Consolas,monospace;user-select:text';
+    const copiar = $('[data-copiar]');
+    Object.assign(copiar.style, { ...chico, display: 'none', marginTop: '6px', padding: '4px 8px' });
+    let entradas = [];
+    let verLog = false;
+
+    const plegar = (si) => {
+      caja.dataset.min = si ? '1' : '0';
+      $('[data-min]').textContent = si ? '+' : '−';
+      $('[data-cuerpo]').style.display = si ? 'none' : 'block';
+      caja.style.width = si ? 'auto' : '290px';
+    };
+    const ubicar = (fx, fy) => {
+      const left = Math.max(4, Math.min(innerWidth - caja.offsetWidth - 4, fx * innerWidth));
+      const top = Math.max(4, Math.min(innerHeight - caja.offsetHeight - 4, fy * innerHeight));
+      Object.assign(caja.style, { left: `${left}px`, top: `${top}px`, right: 'auto', bottom: 'auto' });
+    };
+    let pos = null;
+    const guardar = () => {
+      const r = caja.getBoundingClientRect();
+      pos = { fx: r.left / innerWidth, fy: r.top / innerHeight, min: caja.dataset.min === '1' };
+      chrome.storage.local.set({ [CLAVE_POS]: pos }).catch(() => {});
+    };
+    const aplicar = (p) => { if (!p) return; pos = p; plegar(Boolean(p.min)); if (Number.isFinite(p.fx) && Number.isFinite(p.fy)) ubicar(p.fx, p.fy); };
+
+    $('[data-min]').onclick = (e) => { e.stopPropagation(); plegar(caja.dataset.min !== '1'); guardar(); };
+    $('[data-ver]').onclick = (e) => { e.stopPropagation(); verLog = !verLog; if (verLog) plegar(false); pintar(); };
+    copiar.onclick = async (e) => {
+      e.stopPropagation();
+      const texto = [`AdmisionGo ${version}`, ...entradas.map(linea)].join('\n');
+      try { await navigator.clipboard.writeText(texto); copiar.textContent = 'Log copiado ✓'; } catch { copiar.textContent = 'No se pudo copiar'; }
+      setTimeout(() => { copiar.textContent = 'Copiar log'; }, 1800);
+    };
+    $('[data-cab]').onpointerdown = (e) => {
+      if (e.target.closest('button')) return;
+      const r = caja.getBoundingClientRect(); const dx = e.clientX - r.left, dy = e.clientY - r.top;
+      const mover = (ev) => ubicar((ev.clientX - dx) / innerWidth, (ev.clientY - dy) / innerHeight);
+      const soltar = () => { removeEventListener('pointermove', mover); guardar(); };
+      addEventListener('pointermove', mover); addEventListener('pointerup', soltar, { once: true });
+      e.preventDefault();
+    };
+    addEventListener('resize', () => { if (pos) ubicar(pos.fx, pos.fy); });
+
+    const NOMBRES = { plataforma: 'web', crm: 'CRM', whatsapp: 'WhatsApp', flujo: 'flujo' };
+    const linea = (x) => `${new Date(x.t).toLocaleTimeString('es-CL')} [${NOMBRES[x.pagina] ?? x.pagina}] ${x.detail ? `${x.stage}: ${x.detail}` : x.stage}`;
+    function pintar() {
+      const ultima = entradas.at(-1);
+      $('[data-texto]').textContent = ultima ? (ultima.detail ? `${ultima.stage}: ${ultima.detail}` : ultima.stage) : 'lista';
+      const error = ultima?.stage === 'error';
+      caja.style.background = error ? ROJO : VERDE;
+      if (error && caja.dataset.min === '1') plegar(false);
+      lista.style.display = verLog ? 'block' : 'none';
+      copiar.style.display = verLog ? 'inline-block' : 'none';
+      if (verLog) {
+        lista.replaceChildren(...entradas.slice(-60).map((x) => { const li = document.createElement('li'); li.textContent = linea(x); if (x.stage === 'error') li.style.color = '#ffb3b3'; return li; }));
+        lista.scrollTop = lista.scrollHeight;
+      }
+    }
+
+    // Escribe en el registro compartido (fondo.js lo ordena). Si la extensión perdió la conexión,
+    // se muestra igual aquí, para que nunca falle en silencio.
+    function estado(stage, detail = '') {
+      const entrada = { t: Date.now(), pagina, stage, detail: String(detail ?? '') };
+      try {
+        chrome.runtime.sendMessage({ tipo: 'st-log', entrada }).catch(() => { entradas.push(entrada); pintar(); });
+      } catch { entradas.push({ ...entrada, stage: 'error', detail: 'la extensión se actualizó: recarga esta página con F5' }); pintar(); }
+    }
+
+    const boton = (texto, accion, { principal = false } = {}) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = texto;
+      Object.assign(b.style, { border: 0, borderRadius: '6px', padding: '6px 9px', cursor: 'pointer', font: '600 12px Arial,sans-serif', textAlign: 'left', background: principal ? '#F26549' : '#d9fdd3', color: principal ? '#fff' : VERDE });
+      b.addEventListener('mousedown', (e) => e.preventDefault()); // no borra selecciones de la página
+      b.addEventListener('click', (e) => { e.stopPropagation(); accion(b); });
+      zona.appendChild(b);
+      return b;
+    };
+
+    document.documentElement.appendChild(caja);
+    plegar(false);
+    chrome.storage.local.get([CLAVE_POS, CLAVE_LOG]).then((r) => { aplicar(r[CLAVE_POS]); const l = r[CLAVE_LOG] ?? []; if (l.length >= entradas.length) entradas = l; pintar(); }).catch(() => pintar());
+    chrome.storage.onChanged.addListener((cambios, area) => {
+      if (area !== 'local') return;
+      if (cambios[CLAVE_POS]) aplicar(cambios[CLAVE_POS].newValue);
+      if (cambios[CLAVE_LOG]) { entradas = cambios[CLAVE_LOG].newValue ?? []; pintar(); }
+    });
+    return { estado, boton, zona, abrir: () => { plegar(false); guardar(); }, caja };
+  }
+
+  globalThis.AdmisionGoCapsula = { crear };
+})();

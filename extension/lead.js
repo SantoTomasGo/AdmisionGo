@@ -47,6 +47,7 @@
       nombre, telefono, email,
       carrera: valorDe(lines, 'Carrera de Interés'),
       mes_interes: fecha ? MESES[Number(fecha[2]) - 1] ?? '' : '',
+      anio_interes: fecha ? fecha[3] : '',
       estado: lines.find((l) => ESTADO.test(l)) ?? '',
       fuente: clean(text.match(/Fuente:\s*([^\n]+)/i)?.[1]),
       detalleVisible: text.slice(0, 30000),

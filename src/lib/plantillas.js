@@ -109,6 +109,7 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
     telefono: postulante.telefono,
     email: postulante.email,
     mes_interes: postulante.mes_interes,
+    anio_interes: postulante.anio_interes,
     carrera: carrera?.nombre ?? postulante.carrera_texto,
     institucion: institucion,
     institucion_nombre: institucion ? INSTITUCIONES[institucion] : null,

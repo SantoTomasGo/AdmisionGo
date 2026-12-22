@@ -7,7 +7,7 @@ const PANEL = 'Ana Prueba Soto\nContactado\n+56 9 1111 2222\nana@ejemplo.test\nC
 
 describe('lectura del lead del CRM', () => {
   it('lee el panel completo', () => {
-    expect(leer(PANEL)).toMatchObject({ nombre: 'Ana Prueba Soto', telefono: '+56911112222', email: 'ana@ejemplo.test', carrera: 'Servicio Social', mes_interes: 'marzo', fuente: 'Web', estado: 'Contactado' });
+    expect(leer(PANEL)).toMatchObject({ nombre: 'Ana Prueba Soto', telefono: '+56911112222', email: 'ana@ejemplo.test', carrera: 'Servicio Social', mes_interes: 'marzo', anio_interes: '2026', fuente: 'Web', estado: 'Contactado' });
   });
   it('con "seleccionar todo" no toma el menú como nombre', () => {
     expect(leer(`Inicio Leads Reportes\nBuscar contacto\n${PANEL}`).nombre).toBe('Ana Prueba Soto');
