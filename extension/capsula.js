@@ -120,6 +120,18 @@
       botonTipificar.textContent = envio.fallo ? `Reintentar tipificación (${medio})` : `Tipificar en CRM: Contactado (${medio})`;
     };
     chrome.storage.local.get('admisiongoUltimoEnvio').then((r) => revisarEnvio(r.admisiongoUltimoEnvio)).catch(() => {});
+    // Mientras corre el recorrido, en las otras páginas (WhatsApp, AdmisionGo) también hay «Detener todo».
+    let botonDetener = null;
+    const revisarRecorrido = (si) => {
+      if (pagina === 'crm') return;
+      if (!si) { botonDetener?.remove(); botonDetener = null; return; }
+      if (!botonDetener) {
+        botonDetener = boton('⏹ Detener todo', () => { chrome.storage.local.set({ admisiongoDetenerTodo: Date.now(), admisiongoRecorriendo: false }).catch(() => {}); chrome.storage.local.remove(['admisiongoEnvioAuto', 'admisiongoCorreoAuto', 'admisiongoFlujoUno']).catch(() => {}); estado('recorrido detenido', 'detenido por ti desde esta página'); });
+        Object.assign(botonDetener.style, { background: '#8b1e2d', color: '#fff' });
+      }
+    };
+    chrome.storage.local.get('admisiongoRecorriendo').then((r) => revisarRecorrido(r.admisiongoRecorriendo)).catch(() => {});
+    chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRecorriendo) revisarRecorrido(c.admisiongoRecorriendo.newValue); });
     chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoUltimoEnvio) revisarEnvio(c.admisiongoUltimoEnvio.newValue); });
 
     // Los paneles del CRM (Radix) se cierran ante un clic o foco "afuera": la cápsula no deja

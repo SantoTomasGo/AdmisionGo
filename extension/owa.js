@@ -85,6 +85,8 @@
       const suelto = (para.innerText || '').trim();
       if (/[;,]\s*$/.test(suelto)) { para.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, destino); await pausa(600); }
     }
+    const corte = () => { if (detenidoEn >= (m.llegada || 0)) throw new Error('detenido por ti'); };
+    corte();
     avisar('correo', 'escribiendo el asunto y el mensaje…');
     // 3) Asunto.
     const asunto = dentro(ASUNTO);
@@ -138,6 +140,7 @@
       return { ok: true, enviado: false, notas };
     }
     await chrome.storage.local.remove('admisiongoCorreoAuto').catch(() => {});
+    corte();
     avisar('correo', `enviando a ${destino}…`);
     await pausa(1000 + Math.random() * 1000);
     // Outlook deja Enviar desactivado mientras procesa imágenes y adjuntos: se espera a que se active
@@ -171,6 +174,10 @@
   }
 
   let cola = Promise.resolve();
+  // Detener (desde cualquier página) corta lo que está en cola y lo que se está escribiendo.
+  let detenidoEn = 0;
+  chrome.storage.local.get('admisiongoDetenerTodo').then((r) => { detenidoEn = r.admisiongoDetenerTodo || 0; }).catch(() => {});
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoDetenerTodo?.newValue) { detenidoEn = c.admisiongoDetenerTodo.newValue; avisar('detenido', 'corté el correo en curso y los que estaban en cola'); } });
   // Misma solicitud dos veces (dos pestañas de AdmisionGo o un reintento): la segunda se ignora 3 minutos.
   const recientes = new Map();
   chrome.runtime.onMessage.addListener((m, _s, responder) => {
@@ -179,7 +186,8 @@
     const clave = `${String(m.para || '').trim().toLowerCase()}|${String(m.asunto || '').trim()}`;
     if (Date.now() - (recientes.get(clave) || 0) < 3 * 60000) { responder({ ok: true, duplicado: true }); return false; }
     recientes.set(clave, Date.now());
-    cola = cola.then(() => redactar(m)).then(responder, (e) => { avisar('error', e.message); responder({ ok: false, motivo: e.message }); });
+    const llegada = Date.now();
+    cola = cola.then(() => { if (detenidoEn >= llegada) throw new Error('detenido por ti'); m.llegada = llegada; return redactar(m); }).then(responder, (e) => { avisar('error', e.message); responder({ ok: false, motivo: e.message }); });
     return true;
   });
 })();

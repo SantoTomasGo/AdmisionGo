@@ -52,17 +52,29 @@
   const mostrarControles = () => {
     bPlay.textContent = !corriendo ? '▶ Iniciar recorrido' : pausado ? '▶ Seguir' : '⏸ Pausar';
     bSig.style.display = corriendo ? '' : 'none';
-    bStop.style.display = corriendo ? '' : 'none';
+    bStop.style.display = corriendo || flujoUnoEnCurso ? '' : 'none';
     bAlto.style.display = corriendo ? '' : 'none';
   };
   mostrarControles();
 
   function alternarPausa() { pausado = !pausado; mostrarControles(); log(pausado ? 'recorrido en pausa' : 'recorrido', pausado ? 'presiona Seguir cuando quieras' : 'continuando'); }
+  // Detener mata TODO: el recorrido, el flujo uno a uno, la espera en curso, lo que está en cola y los
+  // envíos ya autorizados en WhatsApp Web y Outlook (cada página escucha admisiongoDetenerTodo).
   function parar(motivo) { pantallaEspera(null);
+    const yaDetenido = detener && !corriendo && !flujoUnoEnCurso;
     detener = true; pausado = false;
     if (siguiente) { const s = siguiente; siguiente = null; s('detener'); }
-    log('recorrido detenido', motivo);
+    C.autoConfirmar = false;
+    chrome.storage.local.remove(['admisiongoEnvioAuto', 'admisiongoCorreoAuto', 'admisiongoFlujoUno', 'admisiongoIniciarEnRemarketing', 'admisiongoTipificarAuto']).catch(() => {});
+    if (!yaDetenido) guardar('admisiongoDetenerTodo', Date.now());
+    if (!yaDetenido) log('recorrido detenido', `${motivo}. Corté todo lo pendiente (WhatsApp, correo, tipificación y cola)`);
+    mostrarControles();
   }
+  guardar('admisiongoRecorriendo', false); // al cargar el CRM no hay recorrido en marcha
+  // Detener presionado en otra página (WhatsApp, AdmisionGo, Outlook): aquí también se corta.
+  chrome.storage.onChanged.addListener((c, area) => {
+    if (area === 'local' && c.admisiongoDetenerTodo?.newValue && (corriendo || flujoUnoEnCurso) && !detener) parar('detenido desde otra página');
+  });
 
   // Espera una señal o que el ejecutivo presione "Siguiente". Respeta la pausa.
   // Cuenta regresiva visible en la cápsula: el ejecutivo ve que la extensión sigue trabajando.
@@ -343,12 +355,13 @@
     // En el recorrido, "Agendar y cambiar estado" se confirma solo (crm.js lee autoConfirmar).
     C.autoConfirmar = true;
     try {
-      for (let intento = 1; intento <= 2 && !tipificado(); intento += 1) {
+      for (let intento = 1; intento <= 2 && !tipificado() && !detener; intento += 1) {
         await intentarTipificar();
         if (dialogoAgendar()) { log('tipificar', 'confirmando "Agendar y cambiar estado"…'); await esperarO(() => !dialogoAgendar(), 60000); }
         await pausa(1500);
       }
     } finally { C.autoConfirmar = false; }
+    if (detener) return;
     if (!tipificado()) {
       log('falta tipificar', `${lead.nombre}: tipifícalo tú como Contactado en el CRM. El recorrido sigue cuando quede tipificado (o presiona Siguiente)`);
       await esperarO(tipificado);
@@ -482,20 +495,21 @@
     if (!f || f.hasta < Date.now() || corriendo || flujoUnoEnCurso || envio?.preparado || envio?.hecho) return;
     const coincide = (f.email && envio.email && f.email.toLowerCase() === String(envio.email).toLowerCase()) || (f.telefono && envio.telefono && mismoTelefono(f.telefono, envio.telefono));
     if (!coincide) return;
-    flujoUnoEnCurso = true;
+    flujoUnoEnCurso = true; detener = false; mostrarControles();
     await chrome.storage.local.remove('admisiongoFlujoUno').catch(() => {});
     const lead = { nombre: f.nombre, telefono: f.telefono, email: f.email, carrera: f.carrera, plantilla: f.plantilla };
     try {
       await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
       log('flujo uno a uno', `${lead.nombre}: ${envio.medio === 'correo' ? 'correo' : 'WhatsApp'} enviado; sigo con lo que marcaste`);
       await pausa(1200);
-      if (f.wspCrm && envio.medio !== 'correo-crm') await porWhatsAppCrm(lead);
-      if (f.correo && envio.medio !== 'correo' && lead.email) await porCorreo(lead);
+      if (!detener && f.wspCrm && envio.medio !== 'correo-crm') await porWhatsAppCrm(lead);
+      if (!detener && f.correo && envio.medio !== 'correo' && lead.email) await porCorreo(lead);
+      if (detener) return;
       await tipificarLead(lead); // es ley: siempre se tipifica
-      if (f.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); await cerrarPanel(); }
+      if (!detener && f.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); await cerrarPanel(); }
       log('flujo uno a uno', `${lead.nombre}: listo`);
     } catch (e) { log('flujo uno a uno', `${lead.nombre}: ${e.message}`); }
-    finally { flujoUnoEnCurso = false; }
+    finally { flujoUnoEnCurso = false; mostrarControles(); }
   }
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoUltimoEnvio?.newValue) flujoUno(c.admisiongoUltimoEnvio.newValue); });
 
@@ -517,7 +531,7 @@
     if (!elegido) return log('recorrido', 'cancelado');
     config = { ...config, ...elegido };
     guardar('admisiongoRecorridoConfig', config);
-    corriendo = true; pausado = false; detener = false; mostrarControles();
+    corriendo = true; pausado = false; detener = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
     caja.style.display = 'none';
     const hechos = new Set();
     const gestiones = [config.gWeb && 'WhatsApp Web', config.gCrm && 'WhatsApp CRM', config.gCorreo && 'correo', 'tipificar', config.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');
@@ -565,7 +579,7 @@
     } catch (e) {
       log('error', `recorrido: ${e.message}`);
     } finally {
-      corriendo = false; siguiente = null; mostrarControles();
+      corriendo = false; siguiente = null; mostrarControles(); guardar('admisiongoRecorriendo', false); pantallaEspera(null);
     }
   }
 

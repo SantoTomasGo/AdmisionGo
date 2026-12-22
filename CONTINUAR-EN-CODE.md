@@ -293,3 +293,5 @@ Pendiente:
 
 - Outlook web: avisa cada paso en pantalla (abriendo, destinatario, asunto y mensaje, adjunto, subida, envío); toma al tiro el Para vacío del correo nuevo (antes esperaba 12 s); envía con 1–2 s de pausa (sin espera larga).
 
+- Detener mata todo: recorrido, flujo uno a uno (ahora también tiene Detener), espera en curso, envío autorizado en WhatsApp Web (corta la cuenta regresiva), correos en cola y en curso en Outlook, y tipificación. Señal compartida admisiongoDetenerTodo; botón «⏹ Detener todo» también en WhatsApp y AdmisionGo mientras corre.
+

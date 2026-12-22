@@ -394,8 +394,11 @@
     await chrome.storage.local.remove('admisiongoEnvioAuto').catch(() => {});
     // Pausa humana antes de enviar, con cuenta regresiva visible.
     const finPausa = Date.now() + 2500 + Math.random() * 3500;
-    while (Date.now() < finPausa) { show('⏳ pausa humana', `envío en ${Math.ceil((finPausa - Date.now()) / 1000)} s · sigo trabajando`); await new Promise((r) => setTimeout(r, Math.min(1000, Math.max(50, finPausa - Date.now())))); }
-    if (ordenActual !== p.id) return;
+    const inicio = Date.now();
+    const detenido = async () => ((await chrome.storage.local.get('admisiongoDetenerTodo').catch(() => ({}))).admisiongoDetenerTodo || 0) >= inicio - 3000;
+    while (Date.now() < finPausa) {
+      if (await detenido()) { show('recorrido detenido', 'no envío: lo detuviste'); return; } show('⏳ pausa humana', `envío en ${Math.ceil((finPausa - Date.now()) / 1000)} s · sigo trabajando`); await new Promise((r) => setTimeout(r, Math.min(1000, Math.max(50, finPausa - Date.now())))); }
+    if (ordenActual !== p.id || await detenido()) return;
     const avisos = Array.from(document.querySelectorAll('[role="dialog"], [data-animate-modal-popup="true"]')).map((e) => e.innerText || '').join(' ');
     if (AVISO.test(avisos)) { report(p.id, 'aviso', 'WhatsApp muestra un aviso: no envío', true); return; }
     const b = botonEnviar();
