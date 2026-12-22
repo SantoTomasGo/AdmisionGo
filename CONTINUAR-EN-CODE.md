@@ -269,3 +269,5 @@ Pendiente:
 
 - Ventana de la extensión: el selector de plataforma ahora es un interruptor animado «Usar copia local» (apagado = publicada).
 
+- Recorrido: al terminar los leads de la página presiona «Siguiente» de la paginación del CRM y sigue (se detiene en la última página).
+

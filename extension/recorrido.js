@@ -138,6 +138,23 @@
     return { tr, nombre: celdas.find((t) => /[a-záéíóúñ]{2,}\s+[a-záéíóúñ]{2,}/i.test(t) && !/@/.test(t)) || '', telefono: celdas.find((t) => /^\+?\d{8,12}$/.test(t.replace(/\s/g, ''))) || '', estado: celdas.find((t) => /^(Nuevo|Contactado|En Proceso|Reasignaci[oó]n Hist[oó]rica|No interesado|Matriculado|Finalizado|No contesta)$/i.test(t)) || '' };
   };
 
+  // Botón «Siguiente» de la paginación del CRM («Anterior · 2 de 24 · Siguiente»).
+  async function paginaSiguiente() {
+    await cerrarPanel();
+    const boton = Array.from(document.querySelectorAll('button, a')).find((b) => visible(b) && /^Siguiente$/i.test(textoDe(b)) && !b.disabled && b.getAttribute('aria-disabled') !== 'true' && !b.closest('[role="dialog"]'));
+    if (!boton) return false;
+    const huella = () => filas().map((tr) => textoDe(tr).slice(0, 40)).join('|');
+    const antes = huella();
+    const pag = (textoDe(boton.parentElement) || '').match(/(\d+)\s*de\s*(\d+)/);
+    if (pag && Number(pag[1]) >= Number(pag[2])) return false;
+    await marcar(boton, 'siguiente página', pag ? `paso a la página ${Number(pag[1]) + 1} de ${pag[2]}` : 'paso a la página siguiente');
+    clic(boton);
+    const cambio = await esperar(() => filas().length && huella() !== antes, 15000);
+    if (!cambio) return false;
+    await esperaVisible(azar(2000, 4000), 'cargando la página', 'sigo con los leads de esta página');
+    return true;
+  }
+
   async function cerrarPanel() {
     const p = panel();
     if (!p) return;
@@ -390,7 +407,12 @@
         while (pausado && !detener) await pausa(500);
         if (detener) break;
         const f = filas().map(datosFila).find((x) => x.telefono && !hechos.has(x.telefono.replace(/\D/g, '')) && !(config.saltarContactados && /^Contactado$/i.test(x.estado)) && !(config.saltarTrabajados && reciente(trabajadoEl(x))));
-        if (!f) { log('recorrido terminado', 'no quedan leads en esta página. Pasa a la siguiente página y presiona Iniciar'); break; }
+        if (!f) {
+          // Página trabajada: pasa sola a la siguiente página del CRM y sigue.
+          if (await paginaSiguiente()) continue;
+          log('recorrido terminado', 'no quedan leads por trabajar en ninguna página');
+          break;
+        }
         hechos.add(f.telefono.replace(/\D/g, ''));
         const lead = await abrirLead(f);
         if (!lead) { log('aviso', `no pude abrir a ${f.nombre}; sigo con el siguiente`); continue; }
