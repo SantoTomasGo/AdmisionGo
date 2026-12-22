@@ -13,9 +13,22 @@
   const setCapsule = (stage, detail = '') => cap.estado(stage, detail);
   const plegar = () => cap.abrir();
   const botonCapsula = (texto, accion, principal = false) => cap.boton(texto, accion, { principal });
+  // Copia aunque el CRM tenga un cuadro abierto: ese cuadro atrapa el foco, así que el respaldo
+  // crea el texto temporal DENTRO del cuadro y devuelve el foco donde estaba.
   const copiar = async (texto, que) => {
-    try { await navigator.clipboard.writeText(texto); setCapsule('copiado', que); } catch { setCapsule('error', `no pude copiar ${que}`); }
+    if (!texto) return setCapsule('error', `no tengo ${que}: vuelve a preparar el envío en AdmisionGo`);
+    try { await navigator.clipboard.writeText(texto); return setCapsule('copiado', que); } catch {}
+    const previo = document.activeElement;
+    const destino = Array.from(document.querySelectorAll('[role="dialog"]')).filter(visible).at(-1) || document.body;
+    const ta = document.createElement('textarea');
+    ta.value = texto; ta.setAttribute('readonly', '');
+    Object.assign(ta.style, { position: 'fixed', top: '0', left: '0', opacity: '0', pointerEvents: 'none' });
+    destino.appendChild(ta); ta.focus(); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    ta.remove(); previo?.focus?.();
+    setCapsule(ok ? 'copiado' : 'error', ok ? que : `no pude copiar ${que}`);
   };
+  const textoNota = async () => envioPendiente?.texto || (await chrome.storage.local.get('admisiongoUltimoEnvio').catch(() => ({}))).admisiongoUltimoEnvio?.texto || '';
 
   // Nunca falla en silencio: si la extensión perdió la conexión, lo dice en pantalla.
   function avisarExtension(mensaje) {
@@ -116,7 +129,13 @@
     else setCapsule('WhatsApp enviado', `${quien}: ¿tipificar como Contactado?`);
     if (!botonTipificar) {
       botonTipificar = botonCapsula('Tipificar', () => intentarTipificar(), true);
-      botonCapsula('Copiar nota', () => copiar(envioPendiente?.texto || '', 'la nota'));
+      botonCapsula('Copiar nota', async () => {
+        const texto = await textoNota();
+        // Si el cuadro "Agendar próxima llamada" está abierto, la nota va directo a Notas.
+        const nota = dialogoAgendar()?.querySelector('textarea');
+        if (nota && texto) { fijarValor(nota, texto); await marcar(nota, 'nota', 'pegada en Notas'); }
+        await copiar(texto, 'la nota');
+      });
     }
     botonTipificar.textContent = `Tipificar: Contactado (${medio})`;
     botonTipificar.title = `Contactado · ${medio} · mañana 09:00 · nota = mensaje enviado`;
