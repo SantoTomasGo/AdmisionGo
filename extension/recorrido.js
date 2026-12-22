@@ -3,14 +3,14 @@
   // Recorrido de la base (CRM): lead por lead, abre el contacto, PREPARA el envío por el medio elegido
   // y tipifica. Nunca envía: en WhatsApp Web el ejecutivo presiona Enter, en el CRM presiona
   // "Iniciar WhatsApp con Plantilla" y en Outlook presiona Enviar.
-  // Para cuidar el WhatsApp del ejecutivo: ritmo humano entre chats, pausa larga cada 15 mensajes,
+  // Para cuidar el WhatsApp del ejecutivo: ritmo humano entre chats, pausa larga cada 10 mensajes,
   // límite diario y alto inmediato si WhatsApp muestra cualquier aviso de restricción.
   const C = globalThis.AdmisionGoCrm;
   if (!C) return;
   const { cap, setCapsule, botonCapsula, marcar, pausa, clic, esperar, panel, leadDelPanel, textoDe, visible, dialogoAgendar, intentarTipificar, mismoTelefono, abrirAdmisionGo } = C;
 
   const MEDIOS = [['web', 'WhatsApp Web'], ['crm', 'WhatsApp del CRM'], ['correo', 'Correo (Outlook)'], ['web+correo', 'WhatsApp Web + correo'], ['crm+correo', 'WhatsApp CRM + correo']];
-  const DEFECTO = { medio: 'web', limite: 60, min: 45, max: 90, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
+  const DEFECTO = { medio: 'web', limite: 40, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
   const hoy = () => new Date().toLocaleDateString('sv-SE');
   const azar = (a, b) => Math.round(a + Math.random() * (b - a));
   const leer = async (k, d) => (await chrome.storage.local.get(k).catch(() => ({})))[k] ?? d;
@@ -161,8 +161,8 @@
     const d = await leer('admisiongoWspDiario', {});
     const cont = d.fecha === hoy() ? d : { fecha: hoy(), n: 0, ultimo: 0 };
     if (cont.n >= config.limite) return { ok: false, motivo: `llegaste al límite de ${config.limite} WhatsApp Web de hoy` };
-    const larga = cont.n > 0 && cont.n % 15 === 0;
-    const esperaS = larga ? azar(300, 480) : azar(config.min, config.max);
+    const larga = cont.n > 0 && cont.n % 10 === 0;
+    const esperaS = larga ? azar(360, 600) : azar(config.min, config.max);
     const listo = (cont.ultimo || 0) + esperaS * 1000;
     while (Date.now() < listo && !detener) {
       if (!pausado) log(larga ? 'pausa larga (cuida tu WhatsApp)' : 'ritmo humano', `siguiente chat en ${Math.ceil((listo - Date.now()) / 1000)} s`);
@@ -183,11 +183,12 @@
     if (!t.ok) { if (t.motivo) parar(t.motivo); return false; }
     const desde = Date.now();
     abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true });
-    log('WhatsApp Web', `${lead.nombre}: preparando… presiona Enter en WhatsApp para enviar`);
-    const r = await esperarO(envioNuevo(desde, 'whatsapp', true));
+    log('WhatsApp Web', `${lead.nombre}: preparando… cuando esté listo, presiona Enviar (➤, marcado en coral) o Enter. El recorrido sigue solo apenas lo envías.`);
+    // Espera máximo 4 minutos; si no lo envías (o no se detecta), sigue sin contarlo ni tipificarlo.
+    const r = await esperarO(envioNuevo(desde, 'whatsapp', true), 4 * 60000);
     if (r === 'detener') return false;
     if (r && typeof r === 'object') { await contarWhatsApp(t.cont); return true; }
-    log('sin envío', `${lead.nombre}: no se detectó el envío; sigo con el siguiente`);
+    log('sin envío', `${lead.nombre}: no se envió en 4 minutos; queda pendiente y sigo con el siguiente`);
     return false;
   }
 

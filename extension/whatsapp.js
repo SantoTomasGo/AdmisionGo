@@ -322,6 +322,7 @@
     if (p.documento?.datos) report(p.id, 'texto enviado; puedes preparar la malla');
     // Se ofrece tipificar ya (por si la detección del envío falla); al detectar el envío se confirma.
     chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'whatsapp', preparado: true, id: p.id, telefono: p.telefono, texto: solicitudTexto.get(p.id) || '' }).catch(() => {});
+    destacarEnviar();
     vigilarEnvio(p, salientes());
     return { ok: true, motivo: 'Flujo preparado y confirmado; revisa y envía manualmente.' };
   }
@@ -345,6 +346,14 @@
     }, 1000);
   }
   const solicitudTexto = new Map();
+  // Marca en coral el botón Enviar (➤) para que el ejecutivo lo encuentre al tiro. No lo presiona.
+  function destacarEnviar() {
+    const b = Array.from(document.querySelectorAll('[aria-label="Enviar"], [data-icon="send"], [data-icon="wds-ic-send-filled"]'))
+      .map((e) => e.closest('[role="button"], button') || e).find((e) => e.getClientRects().length);
+    if (!b) return;
+    b.style.outline = '4px solid #F26549'; b.style.outlineOffset = '4px'; b.style.borderRadius = '50%';
+    setTimeout(() => { b.style.outline = ''; b.style.outlineOffset = ''; }, 5 * 60000);
+  }
 
   // Una solicitud a la vez: dos clientes nunca escriben al mismo tiempo en WhatsApp.
   let cola = Promise.resolve();
