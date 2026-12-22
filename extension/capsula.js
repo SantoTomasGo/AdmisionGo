@@ -111,7 +111,7 @@
       if (!vigente || pagina === 'crm') { botonTipificar?.remove(); botonTipificar = null; return; }
       const medio = envio.medio === 'correo' ? 'Correo' : 'WhatsApp';
       if (!botonTipificar) botonTipificar = boton('', () => { try { chrome.runtime.sendMessage({ tipo: 'st-tipificar-ir' }).catch(() => {}); } catch {} }, { principal: true });
-      botonTipificar.textContent = `Tipificar en CRM: Contactado (${medio})`;
+      botonTipificar.textContent = envio.fallo ? `Reintentar tipificación (${medio})` : `Tipificar en CRM: Contactado (${medio})`;
     };
     chrome.storage.local.get('admisiongoUltimoEnvio').then((r) => revisarEnvio(r.admisiongoUltimoEnvio)).catch(() => {});
     chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoUltimoEnvio) revisarEnvio(c.admisiongoUltimoEnvio.newValue); });

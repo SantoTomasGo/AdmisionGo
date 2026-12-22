@@ -115,7 +115,7 @@
     else if (envio.preparado) setCapsule('WhatsApp preparado', `${quien}: cuando lo envíes, tipifica como Contactado`);
     else setCapsule('WhatsApp enviado', `${quien}: ¿tipificar como Contactado?`);
     if (!botonTipificar) {
-      botonTipificar = botonCapsula('Tipificar', () => tipificar().catch((e) => setCapsule('error', e.message)), true);
+      botonTipificar = botonCapsula('Tipificar', () => intentarTipificar(), true);
       botonCapsula('Copiar nota', () => copiar(envioPendiente?.texto || '', 'la nota'));
     }
     botonTipificar.textContent = `Tipificar: Contactado (${medio})`;
@@ -171,6 +171,19 @@
     else setCapsule('aviso', 'el popup se cerró; revisa que el estado diga Contactado');
   }
 
+  // Un intento a la vez; si falla, el mismo botón queda como "Reintentar tipificación".
+  let tipificando = false;
+  async function intentarTipificar() {
+    if (tipificando) return setCapsule('aviso', 'ya estoy tipificando; espera a que termine');
+    tipificando = true;
+    if (botonTipificar) botonTipificar.disabled = true;
+    try { await tipificar(); }
+    catch (e) {
+      setCapsule('error', `${e.message} · puedes presionar Reintentar`);
+      if (botonTipificar) botonTipificar.textContent = 'Reintentar tipificación';
+      chrome.storage.local.get('admisiongoUltimoEnvio').then(({ admisiongoUltimoEnvio: e }) => { if (e && !e.hecho) chrome.storage.local.set({ admisiongoUltimoEnvio: { ...e, fallo: true } }); }).catch(() => {});
+    } finally { tipificando = false; if (botonTipificar) botonTipificar.disabled = false; }
+  }
   async function tipificar() {
     const guardado = (await chrome.storage.local.get('admisiongoUltimoEnvio').catch(() => ({}))).admisiongoUltimoEnvio;
     const envio = envioPendiente || (guardado && !guardado.hecho ? guardado : null);
@@ -212,12 +225,12 @@
     if (!d || d === ultimoPopup || !envioPendiente) return;
     ultimoPopup = d;
     if (d.querySelector('textarea')?.value) return;
-    llenarAgendamiento(d, envioPendiente).catch((e) => setCapsule('error', e.message));
+    llenarAgendamiento(d, envioPendiente).catch((e) => { setCapsule('error', `${e.message} · puedes presionar Reintentar`); if (botonTipificar) botonTipificar.textContent = 'Reintentar tipificación'; });
   }
 
   chrome.runtime.onMessage.addListener((m) => {
     if (m?.tipo === 'st-ofrecer-tipificar') ofrecerTipificar(m.envio);
-    if (m?.tipo === 'st-tipificar' && vigente()) tipificar().catch((e) => setCapsule('error', e.message));
+    if (m?.tipo === 'st-tipificar' && vigente()) intentarTipificar();
   });
   chrome.storage.local.get('admisiongoUltimoEnvio').then(({ admisiongoUltimoEnvio: e }) => ofrecerTipificar(e)).catch(() => {});
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoUltimoEnvio?.newValue && vigente()) ofrecerTipificar(c.admisiongoUltimoEnvio.newValue); });
