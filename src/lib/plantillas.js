@@ -85,13 +85,25 @@ export const DOCUMENTOS_BASE = [
   'Licencia de Enseñanza Media (original o descargada desde el sitio del MINEDUC)',
   'Concentración de Notas de Enseñanza Media',
 ];
+export const REQUISITO_EDAD = 'Ser mayor de 18 años';
+export const DOCUMENTOS_CONTINUIDAD = [
+  'Certificado de título técnico de nivel superior (original o fotocopia legalizada, con nota de titulación)',
+  'Concentración de notas del título técnico',
+];
+// Lista única para todos los mensajes (decisión de Eduardo, 22-12-2026): mayor de 18 para todos,
+// los 3 documentos base, los de continuidad solo en planes de continuidad y la PAES solo en Universidad.
+export function requisitosMatricula(carrera = null, institucion = carrera?.institucion ?? null) {
+  const l = [REQUISITO_EDAD, ...DOCUMENTOS_BASE];
+  if (carrera?.continuidad_estudios) l.push(...DOCUMENTOS_CONTINUIDAD);
+  if (institucion === 'UST' && !carrera?.continuidad_estudios) l.push('Resultados PAES 2026 o 2025 (solo Universidad)');
+  return l;
+}
 
 export function construirContexto({ postulante = {}, carrera = null, valores = [], perfil = {}, beneficios = [] } = {}) {
   const valor = elegirValor(valores, { sede: postulante.sede, jornada: postulante.jornada });
   const textoSituacion = normalizarTexto(`${postulante.situacion_academica ?? ''} ${postulante.experiencia_laboral ?? ''} ${postulante.disponibilidad ?? ''}`);
   const institucion = carrera?.institucion ?? postulante.institucion ?? null;
-  const docs = [...DOCUMENTOS_BASE];
-  if (institucion === 'UST') docs.push('Resultados PAES 2026 o 2025 (solo Universidad)');
+  const docs = requisitosMatricula(carrera, institucion);
 
   const benef = beneficios.filter((b) => b.estado !== 'desactualizado' && (!b.institucion || b.institucion === institucion));
   const firma = perfil.firma_texto || [perfil.nombre, perfil.cargo, perfil.institucion_firma, perfil.sede && `Sede ${perfil.sede}`, perfil.telefono, perfil.correo].filter(Boolean).join('\n');

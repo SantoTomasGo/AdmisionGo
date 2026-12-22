@@ -3,14 +3,14 @@ import { firmaInstitucional } from './firma.js';
 // postulante + carrera + tipo de mensaje. Lo usan la plataforma y la extensión.
 import { construirContexto, renderizar, textoAHtml, paraWhatsApp } from './plantillas.js';
 import { propuestaHtml, propuestaTexto, propuestaWhatsApp } from './propuesta.js';
-import { elegirValor, campos, DOCUMENTOS_BASE } from './plantillas.js';
+import { elegirValor, campos, DOCUMENTOS_BASE, DOCUMENTOS_CONTINUIDAD } from './plantillas.js';
 
 // Datos que solo el ejecutivo conoce: se piden en pantalla con nombres simples.
 export const PREGUNTAS = {
   consulta: { label: '¿Qué te preguntó? (opcional)', opcional: true, ejemplo: 'Ej.: horarios de clases' },
   objeciones: { label: '¿Cuál es su duda? (opcional)', opcional: true, ejemplo: 'Ej.: el valor de la mensualidad' },
   respuesta: { label: 'Tu respuesta', largo: true, ejemplo: 'Escribe lo que le quieres responder' },
-  documentos_pendientes: { label: 'Documentos que le faltan', opciones: [...DOCUMENTOS_BASE, 'Resultados PAES 2026 o 2025 (solo Universidad)'] },
+  documentos_pendientes: { label: 'Documentos que le faltan', opciones: [...DOCUMENTOS_BASE, ...DOCUMENTOS_CONTINUIDAD.map((d) => `${d} (continuidad)`), 'Resultados PAES 2026 o 2025 (solo Universidad)'] },
 };
 
 // Mensajes que van con la ficha de la carrera (imagen) por WhatsApp.

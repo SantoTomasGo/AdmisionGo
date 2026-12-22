@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { renderizar, construirContexto, elegirValor, textoAHtml, campos } from '../src/lib/plantillas.js';
+import { renderizar, construirContexto, elegirValor, textoAHtml, campos, requisitosMatricula } from '../src/lib/plantillas.js';
 
 const carrera = { nombre: 'Ingeniería Civil Industrial', institucion: 'UST', titulo: 'Ingeniero/a Civil Industrial', duracion_semestres: 11, modalidades: ['Presencial'], jornadas: ['Diurna'] };
 
@@ -59,5 +59,22 @@ describe('HTML Outlook', () => {
     const h = textoAHtml('Hola\n\n- uno\n- dos\n\nVer https://x.cl');
     expect(h).toContain('<ul');
     expect(h).toContain('<a href="https://x.cl">');
+  });
+});
+
+describe('requisitos de matrícula (lista única)', () => {
+  it('pide mayor de 18 y los 3 documentos a todos', () => {
+    const l = requisitosMatricula({ institucion: 'IP' });
+    expect(l[0]).toBe('Ser mayor de 18 años');
+    expect(l).toHaveLength(4);
+    expect(l.join(' ')).not.toMatch(/PAES|título técnico/);
+  });
+  it('continuidad suma el certificado de título y sus notas, sin PAES', () => {
+    const l = requisitosMatricula({ institucion: 'UST', continuidad_estudios: true });
+    expect(l.join(' ')).toMatch(/título técnico/);
+    expect(l.join(' ')).not.toMatch(/PAES/);
+  });
+  it('PAES solo en Universidad regular', () => {
+    expect(requisitosMatricula({ institucion: 'UST' }).join(' ')).toMatch(/PAES/);
   });
 });

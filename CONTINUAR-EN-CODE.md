@@ -259,3 +259,5 @@ Pendiente:
 
 - Tipificar es ley: después de cada envío (uno a uno y recorrido) siempre tipifica; si el lead no está en la lista, lo busca con el buscador del CRM y lo abre. Uno a uno: todo marcado por defecto (nuevas claves flujoUno2/outlookWeb2/correoSolo2), incluso «Enviar el WhatsApp solo» (admisiongoEnvioAuto desde platform.js).
 
+- Requisitos de matrícula en una lista única (requisitosMatricula): mayor de 18 para todos, cédula/pasaporte, licencia EM, concentración de notas EM; continuidad suma certificado de título técnico y sus notas; PAES solo UST regular. Aplicado a Información de matrícula (WSP/correo), recordatorios, Remarketing · Requisitos (ahora lista los documentos) y propuesta (WSP, texto y correo).
+
