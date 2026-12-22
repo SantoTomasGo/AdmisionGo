@@ -325,12 +325,16 @@
 
   // Detecta que el ejecutivo presionó Enviar (aparece un mensaje saliente nuevo en el chat) para
   // ofrecer la tipificación en el CRM. No envía nada: solo observa durante 15 minutos.
-  const salientes = () => document.querySelectorAll('#main .message-out, #main [data-id^="true_"]').length;
+  // Varias señales, porque WhatsApp cambia su HTML: burbujas salientes, ids "true_…" e íconos de
+  // reloj/visto que solo tienen los mensajes propios. Basta que una aumente.
+  const SENALES = ['#main .message-out', '#main [data-id^="true_"]', '#main [data-icon="msg-time"], #main [data-icon="msg-check"], #main [data-icon="msg-dblcheck"], #main [data-icon="msg-dblcheck-ack"]'];
+  const salientes = () => SENALES.map((s) => document.querySelectorAll(s).length);
   function vigilarEnvio(p, antes) {
     const fin = Date.now() + 15 * 60000;
     const t = setInterval(() => {
       if (ordenActual !== p.id || Date.now() > fin) { clearInterval(t); return; }
-      if (salientes() > antes) {
+      const ahora = salientes();
+      if (ahora.some((n, i) => n > antes[i])) {
         clearInterval(t);
         chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'whatsapp', id: p.id, telefono: p.telefono, texto: solicitudTexto.get(p.id) || '' }).catch(() => {});
         show('enviado', 'puedes tipificar en el CRM', '#073b35');

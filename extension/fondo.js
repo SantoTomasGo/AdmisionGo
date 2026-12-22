@@ -222,6 +222,17 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return true;
   }
+  if (m?.tipo === 'st-tipificar-ir') {
+    // Desde cualquier cápsula: lleva al CRM y empieza la tipificación ahí.
+    (async () => {
+      const [tab] = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+      if (!tab) { registrar({ t: Date.now(), pagina: 'flujo', stage: 'error', detail: 'abre el CRM con el lead para tipificar' }); return; }
+      await chrome.tabs.update(tab.id, { active: true });
+      if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
+      chrome.tabs.sendMessage(tab.id, { tipo: 'st-tipificar' }).catch(() => registrar({ t: Date.now(), pagina: 'flujo', stage: 'error', detail: 'recarga el CRM con F5 y presiona Tipificar otra vez' }));
+    })();
+    return false;
+  }
   if (m?.tipo === 'st-log' && m.entrada) {
     registrar(m.entrada);
     respond?.({ ok: true });

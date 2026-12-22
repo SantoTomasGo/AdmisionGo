@@ -103,6 +103,19 @@
       return b;
     };
 
+    // Botón compartido: apenas hay un envío por tipificar, aparece en TODAS las páginas.
+    // Desde la web o WhatsApp lleva al CRM y ahí completa la tipificación.
+    let botonTipificar = null;
+    const revisarEnvio = (envio) => {
+      const vigente = envio && !envio.hecho && Date.now() - (envio.fecha || 0) < 3 * 3600000;
+      if (!vigente || pagina === 'crm') { botonTipificar?.remove(); botonTipificar = null; return; }
+      const medio = envio.medio === 'correo' ? 'Correo' : 'WhatsApp';
+      if (!botonTipificar) botonTipificar = boton('', () => { try { chrome.runtime.sendMessage({ tipo: 'st-tipificar-ir' }).catch(() => {}); } catch {} }, { principal: true });
+      botonTipificar.textContent = `Tipificar en CRM: Contactado (${medio})`;
+    };
+    chrome.storage.local.get('admisiongoUltimoEnvio').then((r) => revisarEnvio(r.admisiongoUltimoEnvio)).catch(() => {});
+    chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoUltimoEnvio) revisarEnvio(c.admisiongoUltimoEnvio.newValue); });
+
     document.documentElement.appendChild(caja);
     plegar(false);
     chrome.storage.local.get([CLAVE_POS, CLAVE_LOG]).then((r) => { aplicar(r[CLAVE_POS]); const l = r[CLAVE_LOG] ?? []; if (l.length >= entradas.length) entradas = l; pintar(); }).catch(() => pintar());

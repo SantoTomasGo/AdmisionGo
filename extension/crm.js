@@ -81,7 +81,7 @@
   let envioPendiente = null;
   let botonTipificar = null;
   async function ofrecerTipificar(envio) {
-    if (!envio?.texto || Date.now() - (envio.fecha || 0) > 3 * 3600000) return;
+    if (!envio?.texto || envio.hecho || Date.now() - (envio.fecha || 0) > 3 * 3600000) return;
     envioPendiente = envio;
     plegar(false);
     const medio = envio.medio === 'correo' ? 'Correo' : 'WhatsApp';
@@ -135,12 +135,17 @@
     b.remove();
     if (!cerrado) return setCapsule('aviso', 'el popup sigue abierto');
     const ok = await esperar(() => /\bContactado\b/.test(textoDe(panel())), 6000);
-    if (ok) { setCapsule('tipificado', `Contactado · ${medio} · agendado para mañana`); envioPendiente = null; botonTipificar?.remove(); botonTipificar = null; }
+    if (ok) {
+      setCapsule('tipificado', `Contactado · ${medio} · agendado para mañana`);
+      chrome.storage.local.set({ admisiongoUltimoEnvio: { ...envio, hecho: true } }).catch(() => {});
+      envioPendiente = null; botonTipificar?.remove(); botonTipificar = null;
+    }
     else setCapsule('aviso', 'el popup se cerró; revisa que el estado diga Contactado');
   }
 
   async function tipificar() {
-    const envio = envioPendiente;
+    const guardado = (await chrome.storage.local.get('admisiongoUltimoEnvio').catch(() => ({}))).admisiongoUltimoEnvio;
+    const envio = envioPendiente || (guardado && !guardado.hecho ? guardado : null);
     if (!envio) throw new Error('no hay un envío reciente para tipificar');
     const dialog = panel();
     const lead = leadDelPanel(dialog);
@@ -178,8 +183,12 @@
     llenarAgendamiento(d, envioPendiente).catch((e) => setCapsule('error', e.message));
   }
 
-  chrome.runtime.onMessage.addListener((m) => { if (m?.tipo === 'st-ofrecer-tipificar') ofrecerTipificar(m.envio); });
+  chrome.runtime.onMessage.addListener((m) => {
+    if (m?.tipo === 'st-ofrecer-tipificar') ofrecerTipificar(m.envio);
+    if (m?.tipo === 'st-tipificar' && vigente()) tipificar().catch((e) => setCapsule('error', e.message));
+  });
   chrome.storage.local.get('admisiongoUltimoEnvio').then(({ admisiongoUltimoEnvio: e }) => ofrecerTipificar(e)).catch(() => {});
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoUltimoEnvio?.newValue && vigente()) ofrecerTipificar(c.admisiongoUltimoEnvio.newValue); });
 
   // El CRM reutiliza el mismo panel para varios clientes: los datos se leen al hacer clic, no antes.
   function instalarBoton() {
