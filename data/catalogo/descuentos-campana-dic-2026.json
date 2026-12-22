@@ -1,0 +1,61 @@
+{
+  "_procedencia": {
+    "fuente": "Correo interno de Admisión a los ejecutivos de Sede Online, reenviado por Eduardo el 22-12-2026",
+    "fecha_consulta": "2026-12-22",
+    "estado": "oficial",
+    "nota": "Tabla de descuentos de campaña para las 2 semanas indicadas. Texto del correo: es el descuento que se puede ofrecer contra contrato enviado en sistema y con firma."
+  },
+  "condicion": "Contra contrato enviado en sistema y con firma.",
+  "tramos": [
+    {
+      "desde": "2026-12-21",
+      "hasta": "2026-12-27",
+      "porcentaje": 15
+    },
+    {
+      "desde": "2026-12-28",
+      "hasta": "2027-01-03",
+      "porcentaje": 20
+    }
+  ],
+  "carreras": [
+    "Contabilidad General",
+    "Ingeniería en Administración de Empresas",
+    "Psicopedagogía",
+    "Servicio Social",
+    "Técnico en Minería y Metalurgia",
+    "Ingeniería en Informática P/C",
+    "Técnico en Administración Pública",
+    "Ingeniería en Inteligencia Artificial Aplicada P/C",
+    "Ingeniería en Gestión de Medio Ambiente",
+    "Ingeniería en Ciberseguridad P/C",
+    "Dirección y Gestión de Empresas Gastronómicas P/C",
+    "Ingeniería en Finanzas",
+    "Ingeniería Industrial",
+    "Administración Pública",
+    "Analista Programador",
+    "Contador Auditor",
+    "Ingeniería en Administración de Recursos Humanos",
+    "Ingeniería en Automatización e Instrumentación Industrial",
+    "Ingeniería en Comercio Exterior",
+    "Ingeniería en Geomensura",
+    "Ingeniería en Informática",
+    "Ingeniería en Prevención de Riesgos",
+    "Técnico en Administración",
+    "Técnico en Administración de Recursos Humanos",
+    "Técnico en Administración Logística",
+    "Técnico en Comercio Exterior",
+    "Técnico en Educación Inclusiva y Diversidad",
+    "Técnico en Educación Parvularia y Básica",
+    "Técnico en Trabajo Social",
+    "Ingeniería en Logística",
+    "Ingeniería en Marketing Digital",
+    "Técnico en Automatización e Instrumentación Industrial",
+    "Contador Auditor/PC",
+    "Ingeniería en Administración de Empresas /PC",
+    "Ingeniería en Administración de Recursos Humanos/PC",
+    "Ingeniería en Logística/PC",
+    "Ingeniería en Prevención de Riesgos/PC",
+    "Servicio Social/PC"
+  ]
+}

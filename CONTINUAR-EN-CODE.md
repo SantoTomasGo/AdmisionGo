@@ -226,3 +226,5 @@ Pendiente:
 
 - Firma única: todos usan la firma institucional (mensajes.js ignora firma_html; Mi cuenta ya no permite pegar ni importar otra).
 
+- Descuentos de campaña (correo de Admisión 22-12-2026): data/catalogo/descuentos-campana-dic-2026.json + src/lib/campana.js. 15% del 21-12 al 27-12 y 20% del 28-12 al 03-01, solo contra contrato enviado y firmado. Lámina cuadrada «Novedad» en Inicio; en la propuesta se propone solo. Geomensura: el correo dice sin P/C y el catálogo solo tiene P/C → no se aplica (confirmar).
+

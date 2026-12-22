@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { CAMPANA, tramoVigente, proximoTramo, fechaCorta } from '../lib/campana.js';
 import { Link, useNavigate } from 'react-router-dom';
 import { postulantes, interacciones } from '../lib/datos.js';
 import { useApp } from '../components/comunes.jsx';
@@ -247,6 +248,29 @@ function Embudo({ lista }) {
   );
 }
 
+// Novedad: descuentos de campaña (correo de Admisión del 22-12-2026), en una lámina cuadrada.
+function Novedad() {
+  const hoy = tramoVigente();
+  const prox = proximoTramo();
+  const [ver, setVer] = useState(false);
+  if (!hoy && !prox) return null;
+  return (
+    <section className="ini-nov">
+      <article className="nov-lamina" aria-label="Novedad: descuentos de campaña">
+        <span className="nov-tag">Novedad</span>
+        <h2>Descuentos de campaña</h2>
+        <p className="nov-sub">Sede Online · {CAMPANA.carreras.length} carreras</p>
+        <div className="nov-tramos">
+          {CAMPANA.tramos.map((t) => <div key={t.desde} className={hoy?.desde === t.desde ? 'on' : ''}><b>{t.porcentaje}%</b><span>{fechaCorta(t.desde)} al {fechaCorta(t.hasta)}</span>{hoy?.desde === t.desde && <i>vigente</i>}</div>)}
+        </div>
+        <p className="nov-cond">{CAMPANA.condicion}</p>
+        <button type="button" className="nov-ver" onClick={() => setVer(!ver)}>{ver ? 'Ocultar carreras' : 'Ver carreras'}</button>
+      </article>
+      {ver && <div className="card nov-lista"><h3>Carreras con descuento</h3><ul>{CAMPANA.carreras.map((c) => <li key={c}>{c}</li>)}</ul><p className="suave peq">Fuente: correo de Admisión a los ejecutivos. En «Enviar información» → Propuesta el descuento se propone solo.</p></div>}
+    </section>
+  );
+}
+
 export default function Inicio() {
   const { perfil, carreras } = useApp();
   const [lista, setLista] = useState([]);
@@ -281,6 +305,7 @@ export default function Inicio() {
         </div>
         <Buscador lista={lista} carreras={carreras} />
       </section>
+      <Novedad />
       <Kpis k={k} />
       <section className="ini-grid">
         <Agenda pend={pend} total={lista.length} proximo={proximo} />

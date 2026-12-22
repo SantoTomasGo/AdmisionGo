@@ -528,3 +528,24 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .rec-fijas { background: #EAF5F2; border: 1px solid #B9DCD3; border-radius: 10px; padding: 12px 14px; color: #00362F; margin: 8px 0 12px; }
 .rec-fijas ul { margin: 6px 0 6px 18px; padding: 0; }
 .rec-fijas li { margin: 3px 0; }
+.at-campana { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: #FFF1EC; border: 1px solid #F26549; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; color: #00362F; }
+.at-campana small { flex-basis: 100%; color: #7a3b2c; }
+.at-campana .btn { margin-left: auto; }
+.ini-nov { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; margin: 4px 0 18px; }
+.nov-lamina { position: relative; width: 340px; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 26px 24px; border-radius: 18px; color: #fff; overflow: hidden; display: flex; flex-direction: column;
+  background: radial-gradient(circle at 110% -10%, #009C88 0 34%, transparent 35%), linear-gradient(150deg, #004F45, #00362F); box-shadow: 0 12px 30px #00362f40; }
+.nov-lamina::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #F26549; }
+.nov-tag { align-self: flex-start; background: #F26549; color: #fff; font: 700 11px 'Roboto Condensed', Roboto, sans-serif; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.nov-lamina h2 { font: 600 30px/1.05 Oswald, 'Roboto Condensed', sans-serif; text-transform: uppercase; margin: 14px 0 4px; color: #fff; }
+.nov-sub { margin: 0 0 14px; opacity: .85; font-size: 13px; }
+.nov-tramos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nov-tramos div { background: #ffffff14; border: 1px solid #ffffff30; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; }
+.nov-tramos div.on { background: #fff; color: #00362F; border-color: #fff; }
+.nov-tramos b { font: 600 40px/1 Oswald, sans-serif; }
+.nov-tramos span { font-size: 12px; margin-top: 4px; }
+.nov-tramos i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #F26549; margin-top: 2px; }
+.nov-cond { margin: auto 0 8px; font-size: 12.5px; line-height: 1.35; }
+.nov-ver { align-self: flex-start; background: transparent; color: #fff; border: 1px solid #ffffff80; border-radius: 999px; padding: 5px 12px; font-size: 12px; cursor: pointer; margin-bottom: 6px; }
+.nov-lista { flex: 1; min-width: 260px; max-height: 340px; overflow: auto; }
+.nov-lista ul { columns: 2; margin: 6px 0; padding-left: 18px; font-size: 13px; }
+@media (max-width: 700px) { .nov-lamina { width: 100%; } .nov-lista ul { columns: 1; } }

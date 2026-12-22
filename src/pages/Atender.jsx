@@ -1,4 +1,5 @@
 /* global __VERSION_WEB__ */
+import { descuentoCampana, fechaCorta } from '../lib/campana.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi } from '../lib/datos.js';
@@ -275,6 +276,11 @@ export default function Atender() {
   const fichaCarrera = carrera ?? (canal === 'whatsapp' ? fichaGeneral(modo) : null);
   const valor = elegirValor(valores, {});
   const k = calcular(valor, cond);
+  // Campaña vigente (correo de Admisión): se propone sola en la propuesta si la carrera está en la lista.
+  const campana = descuentoCampana(carrera?.nombre);
+  useEffect(() => {
+    if (tipo === 'propuesta' && campana) setCond((c) => (c.descArancel ? c : { ...c, descArancel: String(campana.porcentaje) }));
+  }, [carrera?.id, tipo, campana?.porcentaje]); // eslint-disable-line react-hooks/exhaustive-deps
   const tipoInfo = TIPOS.find((t) => t.id === tipo);
   const tieneValores = (id) => Boolean(conValores?.has(id));
   const opciones = useMemo(() => {
@@ -516,6 +522,11 @@ export default function Atender() {
   const descuentos = tipo === 'propuesta' && valor && (
     <section className="at-bloque">
       <h3>Descuentos</h3>
+      {campana && <div className="at-campana">
+        <b>Campaña vigente: {campana.porcentaje}%</b> <span>del {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}</span>
+        <small>{campana.condicion}</small>
+        {Number(cond.descArancel) !== campana.porcentaje && <button type="button" className="btn" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar {campana.porcentaje}%</button>}
+      </div>}
       {DESC.aplica(valor) ? <>
         <div className="at-seg at-desc" role="group" aria-label="Descuento en arancel">{DESC.campana_arancel.map((n) => { const on = Number(cond.descArancel || 0) === n; return <button key={n} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, descArancel: n ? String(n) : '' })}>{n ? `${n}%` : 'Sin'}</button>; })}</div>
         <label className="at-check"><input type="checkbox" checked={Number(cond.descMatricula) === DESC.matricula_contado.porcentaje} onChange={(e) => setCond({ ...cond, descMatricula: e.target.checked ? String(DESC.matricula_contado.porcentaje) : '' })} /> {DESC.matricula_contado.nombre}</label>
