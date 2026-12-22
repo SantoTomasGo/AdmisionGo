@@ -112,7 +112,7 @@ echo Subido. Esperando que GitHub publique la web %WEB% (puede tardar 2 a 5 minu
 for /L %%i in (1,1,30) do (
   call :publicada "%WEB_URL%version-web.json" WEB_PUB
   if "!WEB_PUB!"=="%WEB%" goto listo
-  timeout /t 20 /nobreak >nul
+  ping -n 20 127.0.0.1 >nul
   <nul set /p "=."
 )
 echo.
