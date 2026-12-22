@@ -10,7 +10,7 @@
   const { cap, setCapsule, botonCapsula, marcar, pausa, clic, esperar, panel, leadDelPanel, textoDe, visible, dialogoAgendar, intentarTipificar, mismoTelefono, abrirAdmisionGo } = C;
 
   const MEDIOS = [['web', 'WhatsApp Web'], ['crm', 'WhatsApp del CRM'], ['correo', 'Correo (Outlook)'], ['web+correo', 'WhatsApp Web + correo'], ['crm+correo', 'WhatsApp CRM + correo']];
-  const DEFECTO = { medio: 'web', limite: 60, min: 45, max: 90, saltarContactados: true };
+  const DEFECTO = { medio: 'web', limite: 60, min: 45, max: 90, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
   const hoy = () => new Date().toLocaleDateString('sv-SE');
   const azar = (a, b) => Math.round(a + Math.random() * (b - a));
   const leer = async (k, d) => (await chrome.storage.local.get(k).catch(() => ({})))[k] ?? d;
@@ -33,22 +33,26 @@
   for (const [v, t] of MEDIOS) selMedio.append(new Option(t, v));
   const inLimite = campo('number', DEFECTO.limite), inMin = campo('number', DEFECTO.min, '40px'), inMax = campo('number', DEFECTO.max, '40px');
   const chkSaltar = campo('checkbox', ''); chkSaltar.style.width = 'auto';
+  const chkTrab = campo('checkbox', ''); chkTrab.style.width = 'auto';
   const espera = document.createElement('span'); espera.append(inMin, ' a ', inMax, ' s');
   const nota = document.createElement('p');
   Object.assign(nota.style, { margin: '6px 0 0', opacity: '.85', fontSize: '11px', lineHeight: '1.35' });
   nota.textContent = 'Plantilla: la que tengas elegida en AdmisionGo (puedes cambiarla durante el recorrido). Nada se envía solo.';
-  caja.append(fila('Medio', selMedio), fila('Límite WhatsApp Web hoy', inLimite), fila('Espera entre chats', espera), fila('Saltar ya Contactados', chkSaltar), nota);
+  caja.append(fila('Medio', selMedio), fila('Límite WhatsApp Web hoy', inLimite), fila('Espera entre chats', espera), fila('Saltar ya Contactados', chkSaltar), fila('Saltar trabajados (7 días)', chkTrab), nota);
   cap.zona.appendChild(caja);
 
   const leerFormulario = () => {
-    config = { medio: selMedio.value, limite: Math.max(1, +inLimite.value || DEFECTO.limite), min: Math.max(20, +inMin.value || DEFECTO.min), max: Math.max(+inMin.value + 5, +inMax.value || DEFECTO.max), saltarContactados: chkSaltar.checked };
+    config = { ...config, medio: selMedio.value, limite: Math.max(1, +inLimite.value || DEFECTO.limite), min: Math.max(20, +inMin.value || DEFECTO.min), max: Math.max(+inMin.value + 5, +inMax.value || DEFECTO.max), saltarContactados: chkSaltar.checked, saltarTrabajados: chkTrab.checked };
     guardar('admisiongoRecorridoConfig', config);
   };
-  for (const c of [selMedio, inLimite, inMin, inMax, chkSaltar]) c.addEventListener('change', leerFormulario);
-  leer('admisiongoRecorridoConfig', DEFECTO).then((c) => {
+  for (const c of [selMedio, inLimite, inMin, inMax, chkSaltar, chkTrab]) c.addEventListener('change', leerFormulario);
+  const aplicarConfig = (c) => {
     config = { ...DEFECTO, ...c };
-    selMedio.value = config.medio; inLimite.value = config.limite; inMin.value = config.min; inMax.value = config.max; chkSaltar.checked = config.saltarContactados;
-  });
+    selMedio.value = config.medio; inLimite.value = config.limite; inMin.value = config.min; inMax.value = config.max; chkSaltar.checked = config.saltarContactados; chkTrab.checked = config.saltarTrabajados;
+  };
+  leer('admisiongoRecorridoConfig', DEFECTO).then(aplicarConfig);
+  // Si se cambia desde AdmisionGo (o en otra pestaña), la cápsula y el recorrido en curso lo toman al tiro.
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRecorridoConfig?.newValue) aplicarConfig(c.admisiongoRecorridoConfig.newValue); });
 
   const bConfig = botonCapsula('Recorrido de la base ⚙', () => { caja.style.display = caja.style.display === 'none' ? 'block' : 'none'; });
   const bPlay = botonCapsula('▶ Iniciar recorrido', () => (corriendo ? alternarPausa() : iniciar()), true);
@@ -87,6 +91,49 @@
 
   // ---------- Bandeja ----------
   const filas = () => Array.from(document.querySelectorAll('table tbody tr')).filter(visible);
+  // Trabajados: leads a los que ya les escribiste (registro de AdmisionGo, envíos y tipificaciones).
+  let trabajados = {};
+  leer('admisiongoTrabajados', {}).then((t) => { trabajados = t; marcarBandeja(); });
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoTrabajados) { trabajados = c.admisiongoTrabajados.newValue || {}; marcarBandeja(); } });
+  const trabajadoEl = (f) => { const t = String(f.telefono || '').replace(/\D/g, '').slice(-9); return (t.length === 9 && trabajados[t]) || null; };
+  const reciente = (iso) => iso && Date.now() - new Date(iso).getTime() < (config.diasTrabajado || 7) * 86400000;
+  const fechaCorta = (iso) => new Date(iso).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' });
+  function marcarBandeja() {
+    for (const tr of filas()) {
+      const f = datosFila(tr);
+      if (!f.telefono) continue;
+      const celda = Array.from(tr.cells).find((c) => textoDe(c) === f.nombre || textoDe(c).startsWith(f.nombre)) || tr.cells[1];
+      if (!celda) continue;
+      let m = celda.querySelector('.ag-marca');
+      if (!m) { m = document.createElement('span'); m.className = 'ag-marca'; Object.assign(m.style, { display: 'inline-block', marginLeft: '6px', padding: '0 6px', borderRadius: '999px', font: '700 10px Arial,sans-serif', verticalAlign: 'middle', whiteSpace: 'nowrap' }); celda.appendChild(m); }
+      const t = trabajadoEl(f);
+      const txt = t ? `✓ trabajado ${fechaCorta(t)}` : '● pendiente';
+      if (m.textContent !== txt) { m.textContent = txt; Object.assign(m.style, t ? { background: '#d7f5e8', color: '#00654f' } : { background: '#fde3dc', color: '#b03a1c' }); m.title = t ? 'Ya le escribiste desde AdmisionGo' : 'Aún no le has escrito desde AdmisionGo'; }
+    }
+  }
+  setInterval(marcarBandeja, 2500);
+  // Plan del recorrido: qué lead se recorre y cuál se salta (y por qué).
+  function plan() {
+    return filas().map(datosFila).filter((f) => f.telefono).map((f) => {
+      const t = trabajadoEl(f);
+      const motivo = config.saltarContactados && /^Contactado$/i.test(f.estado) ? 'ya está Contactado en el CRM'
+        : config.saltarTrabajados && reciente(t) ? `trabajado el ${fechaCorta(t)}` : '';
+      return { nombre: f.nombre, telefono: f.telefono, estado: f.estado, trabajado: t, va: !motivo, motivo };
+    });
+  }
+  chrome.runtime.onMessage.addListener((m, _s, responder) => {
+    if (m?.tipo !== 'st-recorrido') return false;
+    (async () => {
+      const d = await leer('admisiongoWspDiario', {});
+      const hechosHoy = d.fecha === hoy() ? d.n : 0;
+      if (m.accion === 'vista') return responder({ config, leads: plan(), wspHoy: hechosHoy, corriendo, pausado });
+      if (m.accion === 'iniciar') { if (!corriendo) iniciar(); else if (pausado) alternarPausa(); return responder({ ok: true, corriendo: true }); }
+      if (m.accion === 'pausar') { if (corriendo && !pausado) alternarPausa(); return responder({ ok: true }); }
+      if (m.accion === 'detener') { if (corriendo) parar('detenido desde AdmisionGo'); return responder({ ok: true }); }
+      return responder({ error: 'acción desconocida' });
+    })();
+    return true;
+  });
   const datosFila = (tr) => {
     const celdas = Array.from(tr.cells).map((c) => textoDe(c));
     return { tr, nombre: celdas.find((t) => /[a-záéíóúñ]{2,}\s+[a-záéíóúñ]{2,}/i.test(t) && !/@/.test(t)) || '', telefono: celdas.find((t) => /^\+?\d{8,12}$/.test(t.replace(/\s/g, ''))) || '', estado: celdas.find((t) => /^(Nuevo|Contactado|En Proceso|Reasignaci[oó]n Hist[oó]rica|No interesado|Matriculado|Finalizado|No contesta)$/i.test(t)) || '' };
@@ -208,7 +255,7 @@
       while (!detener) {
         while (pausado && !detener) await pausa(500);
         if (detener) break;
-        const f = filas().map(datosFila).find((x) => x.telefono && !hechos.has(x.telefono.replace(/\D/g, '')) && !(config.saltarContactados && /^Contactado$/i.test(x.estado)));
+        const f = filas().map(datosFila).find((x) => x.telefono && !hechos.has(x.telefono.replace(/\D/g, '')) && !(config.saltarContactados && /^Contactado$/i.test(x.estado)) && !(config.saltarTrabajados && reciente(trabajadoEl(x))));
         if (!f) { log('recorrido terminado', 'no quedan leads en esta página. Pasa a la siguiente página y presiona Iniciar'); break; }
         hechos.add(f.telefono.replace(/\D/g, ''));
         const lead = await abrirLead(f);

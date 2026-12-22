@@ -91,6 +91,24 @@
     window.postMessage({ fuente: 'admision-st-ext', tipo: 'eml-recibido', id }, '*');
     pedir({ tipo: 'st-eml', nombre, eml }, (r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'eml-listo', id, ...(r || {}) }, '*'));
   });
+  // Registro de AdmisionGo -> lista de leads trabajados (teléfono/correo y fecha), para marcar la bandeja del CRM.
+  window.addEventListener('message', async (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'trabajados') return;
+    const { admisiongoTrabajados: t = {} } = await chrome.storage.local.get('admisiongoTrabajados').catch(() => ({}));
+    for (const [k, f] of Object.entries(event.data.items || {})) if (!t[k] || t[k] < f) t[k] = f;
+    await chrome.storage.local.set({ admisiongoTrabajados: t }).catch(() => {});
+  });
+  // Recorrido de la base controlado desde AdmisionGo.
+  window.addEventListener('message', async (event) => {
+    if (event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'recorrido') return;
+    const { id, accion, config } = event.data;
+    const responder = (r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'recorrido-respuesta', id, ...(r || {}) }, '*');
+    if (!vigente()) return responder({ error: 'La extensión se actualizó: recarga esta página.' });
+    if (accion === 'leer-config') return responder({ config: (await chrome.storage.local.get('admisiongoRecorridoConfig').catch(() => ({}))).admisiongoRecorridoConfig || null });
+    if (config) await chrome.storage.local.set({ admisiongoRecorridoConfig: config }).catch(() => {});
+    if (accion === 'guardar') return responder({ ok: true });
+    pedir({ tipo: 'st-recorrido', accion }, (r, err) => responder(r || { error: err || 'sin respuesta de la extensión' }));
+  });
   // Botón "Actualizar aplicación" de la web: fuerza la extensión a la última versión publicada.
   window.addEventListener('message', (event) => {
     if (event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'actualizar-todo') return;

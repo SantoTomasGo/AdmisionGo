@@ -242,6 +242,11 @@
     const item = { id: `tip|${String(envio.telefono || envio.email).replace(/\s/g, '')}|${ahora.toISOString().slice(0, 16)}`, tipificacion: true, canal: envio.medio === 'correo' ? 'outlook' : 'whatsapp', nombre: envio.nombre, telefono: envio.telefono, email: envio.email, asunto: `Tipificado en CRM: Contactado · ${medio}`, contenido: `Contactado por ${medio}; próximo contacto agendado para mañana en el CRM.`, fecha: ahora.toISOString() };
     const { admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get('admisiongoRegistroExterno').catch(() => ({}));
     await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, item].slice(-500) }).catch(() => {});
+    const { admisiongoTrabajados: t = {} } = await chrome.storage.local.get('admisiongoTrabajados').catch(() => ({}));
+    const tel = String(envio.telefono ?? '').replace(/\D/g, '').slice(-9);
+    if (tel.length === 9) t[tel] = ahora.toISOString();
+    if (envio.email) t[`e:${envio.email.trim().toLowerCase()}`] = ahora.toISOString();
+    await chrome.storage.local.set({ admisiongoTrabajados: t }).catch(() => {});
   }
   async function intentarTipificar() {
     if (tipificando) return setCapsule('aviso', 'ya estoy tipificando; espera a que termine');

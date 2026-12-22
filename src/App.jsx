@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { HashRouter, MemoryRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom';
 import { supabase, configurado } from './lib/supabase.js';
-import { catalogo, perfil as perfilApi, plantillas as plApi } from './lib/datos.js';
+import { catalogo, perfil as perfilApi, plantillas as plApi, postulantes as postApi, interacciones as intApi } from './lib/datos.js';
 import { AppCtx } from './components/comunes.jsx';
 import Icono from './components/Icono.jsx';
 import Version from './components/Version.jsx';
@@ -10,6 +10,7 @@ import Inicio from './pages/Inicio.jsx';
 import Atender from './pages/Atender.jsx';
 import Postulantes from './pages/Postulantes.jsx';
 import Postulante from './pages/Postulante.jsx';
+import Recorrido from './pages/Recorrido.jsx';
 import Catalogo from './pages/Catalogo.jsx';
 import Plantillas from './pages/Plantillas.jsx';
 import Propuesta from './pages/Propuesta.jsx';
@@ -121,7 +122,22 @@ function Plataforma() {
       if (ids.length) window.dispatchEvent(new Event('st-datos-externos'));
     };
     window.addEventListener('message', m);
-    return () => { window.removeEventListener('st-datos-externos', f); window.removeEventListener('message', m); };
+    // Lista de leads ya trabajados (teléfono/correo + fecha de la última gestión) para que la extensión
+    // marque la bandeja del CRM como "trabajado" o "pendiente".
+    const trabajados = () => Promise.all([postApi.lista(), intApi.ultimas()]).then(([l, u]) => {
+      const items = {};
+      for (const p of l) {
+        const f = u[p.id]?.created_at; if (!f) continue;
+        const t = String(p.telefono ?? '').replace(/\D/g, '').slice(-9);
+        if (t.length === 9) items[t] = f;
+        if (p.email) items[`e:${p.email.trim().toLowerCase()}`] = f;
+      }
+      window.postMessage({ fuente: 'admision-st', tipo: 'trabajados', items }, '*');
+    }).catch(() => {});
+    const t0 = setTimeout(trabajados, 3000);
+    const ti = setInterval(trabajados, 5 * 60000);
+    window.addEventListener('st-datos-externos', trabajados);
+    return () => { clearTimeout(t0); clearInterval(ti); window.removeEventListener('st-datos-externos', trabajados); window.removeEventListener('st-datos-externos', f); window.removeEventListener('message', m); };
   }, []);
 
   if (!perfil) return <div className="vacio">Cargando…</div>;
@@ -148,6 +164,7 @@ function Plataforma() {
             <Route path="/atender" element={<Atender />} />
             <Route path="/postulantes" element={<Postulantes />} />
             <Route path="/postulantes/:id" element={<Postulante />} />
+            <Route path="/recorrido" element={<Recorrido />} />
             <Route path="/carreras" element={<Catalogo />} />
             <Route path="/mensajes" element={<Plantillas />} />
             <Route path="/propuesta/:id" element={<Propuesta />} />

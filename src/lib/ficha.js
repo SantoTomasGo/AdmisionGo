@@ -112,9 +112,22 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
       const dw = foto.naturalWidth * e, dh = foto.naturalHeight * e;
       c.drawImage(foto, (W - dw) / 2, yDestino - Math.max(0, Math.min(y0Base, dh - alto)), dw, dh);
     } else {
+      // Sin foto propia de la carrera: composición gráfica institucional (nunca una foto ajena).
       const g = c.createLinearGradient(0, yDestino, W, yDestino + alto);
-      g.addColorStop(0, ACENTO); g.addColorStop(1, OSCURO);
+      g.addColorStop(0, '#009C88'); g.addColorStop(.55, ACENTO); g.addColorStop(1, OSCURO);
       c.fillStyle = g; c.fillRect(0, yDestino, W, alto);
+      // Círculos concéntricos y trama diagonal suaves.
+      c.globalAlpha = .13; c.strokeStyle = '#ffffff'; c.lineWidth = 3;
+      for (let r = 120; r < 1400; r += 90) { c.beginPath(); c.arc(W * .86, yDestino + alto * .18, r, 0, Math.PI * 2); c.stroke(); }
+      c.globalAlpha = .07; c.lineWidth = 2;
+      for (let x = -alto; x < W; x += 34) { c.beginPath(); c.moveTo(x, yDestino + alto); c.lineTo(x + alto, yDestino); c.stroke(); }
+      // Iniciales de la carrera, grandes y translúcidas.
+      const ini = String(d.nombre || '').split(/\s+/).filter((w) => w.length > 3 && !/^(carrera|t[eé]cnico|ingenier[ií]a|en|de|del|la|las|los|y|para)$/i.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'ST';
+      c.globalAlpha = .16; c.fillStyle = '#ffffff'; c.font = `700 ${Math.round(alto * .62)}px ${OSW}`;
+      c.textBaseline = 'alphabetic'; c.fillText(ini, M - 10, yDestino + alto * .86);
+      // Acento coral.
+      c.globalAlpha = 1; c.fillStyle = '#F26549'; c.beginPath(); c.arc(W - M - 40, yDestino + alto - 70, 22, 0, Math.PI * 2); c.fill();
+      c.globalAlpha = 1;
     }
     c.restore();
   };

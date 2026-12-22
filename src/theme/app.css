@@ -502,3 +502,25 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .marca-dup { display: inline-block; margin-left: .4rem; padding: 0 .4rem; border-radius: 999px; background: #fdecea; color: #b3261e; font-size: .7rem; font-weight: 700; vertical-align: middle; cursor: help; }
 .alerta-seg { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; padding: .6rem .9rem; border-radius: 10px; background: #fff7f4; border: 1px solid #F26549; color: #00362F; }
 .alerta-seg .lnk { font: inherit; background: none; border: 0; padding: 0; color: #c2410c; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* Recorrido de la base */
+.rec-grid { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .rec-grid { grid-template-columns: 1fr; } }
+.rec-config { display: flex; flex-direction: column; gap: 10px; }
+.rec-config label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; }
+.rec-config label.rec-check { flex-direction: row; align-items: center; gap: 6px; font-weight: 400; flex-wrap: wrap; }
+.rec-config select, .rec-config input[type=number] { padding: 6px 8px; border: 1px solid var(--borde); border-radius: 8px; font: inherit; }
+.rec-rango { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+.rec-rango input { width: 72px; }
+.rec-error { color: var(--bad); font-weight: 600; }
+.rec-resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.rec-resumen div { background: #f3f7f6; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; }
+.rec-resumen b { font: 700 24px Oswald, sans-serif; color: #004F45; }
+.rec-resumen .ok b { color: #008272; } .rec-resumen .sal b { color: #F26549; }
+.rec-resumen span { font-size: 12px; color: #4b5d5a; }
+.rec-como { margin: 0 0 10px; }
+.rec-tabla { max-height: 52vh; overflow: auto; margin-bottom: 10px; }
+.rec-tabla td span.suave { display: block; }
+.rec-salta { opacity: .55; }
+.rec-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.rec-tag.t { background: #d7f5e8; color: #00654f; } .rec-tag.p { background: #fde3dc; color: #b03a1c; } .rec-tag.va { background: #004F45; color: #fff; }

@@ -218,6 +218,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       const w = await buscarFlujo(m.id);
       const envio = { id: m.id ?? null, medio: m.medio || 'whatsapp', preparado: Boolean(m.preparado), telefono: m.telefono || w?.telefono || '', email: m.email || '', nombre: m.nombre || w?.nombre || w?.lead?.nombre || '', texto: m.texto || w?.texto || '', fecha: Date.now() };
       await chrome.storage.local.set({ admisiongoUltimoEnvio: envio }).catch(() => {});
+      if (!envio.preparado) anotarTrabajado(envio);
       const tabs = w?.crmTabId != null ? [{ id: w.crmTabId }] : await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
       for (const t of tabs) chrome.tabs.sendMessage(t.id, { tipo: 'st-ofrecer-tipificar', envio }).catch(() => {});
       if (w && !envio.preparado) stage(w, 'enviado', 'puedes tipificar en el CRM');
@@ -234,6 +235,17 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   }
   if (m?.tipo === 'st-revisar-version') {
     revisarVersion().then(respond, () => respond({}));
+    return true;
+  }
+  if (m?.tipo === 'st-recorrido') {
+    // AdmisionGo controla el recorrido que corre en la pestaña del CRM (vista previa, iniciar, pausar, detener).
+    (async () => {
+      const [tab] = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+      if (!tab) return respond({ error: 'Abre el CRM en la bandeja de leads (filtrada como quieras) y vuelve a intentar.' });
+      if (m.accion === 'iniciar') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+      try { respond(await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion: m.accion })); }
+      catch { respond({ error: 'El CRM no responde: recarga la pestaña del CRM (F5) y vuelve a intentar.' }); }
+    })();
     return true;
   }
   if (m?.tipo === 'st-eml' && m.eml) {
@@ -270,6 +282,16 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   return false;
  });
 
+
+// ---------- Leads ya trabajados (para marcar la bandeja del CRM) ----------
+const claveTel = (t) => { const d = String(t ?? '').replace(/\D/g, '').slice(-9); return d.length === 9 ? d : null; };
+async function anotarTrabajado({ telefono, email }) {
+  const { admisiongoTrabajados: t = {} } = await chrome.storage.local.get('admisiongoTrabajados').catch(() => ({}));
+  const ahora = new Date().toISOString();
+  if (claveTel(telefono)) t[claveTel(telefono)] = ahora;
+  if (email) t[`e:${email.trim().toLowerCase()}`] = ahora;
+  await chrome.storage.local.set({ admisiongoTrabajados: t }).catch(() => {});
+}
 
 // ---------- Correo .eml ----------
 // Se guarda en Descargas\Admision y se abre con Outlook. Si Edge no deja abrirlo solo, queda guardado.

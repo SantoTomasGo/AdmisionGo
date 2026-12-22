@@ -107,6 +107,7 @@ export default function Postulantes() {
         <h1>Seguimiento de postulantes</h1>
         <div className="fila">
           {lista.length > 0 && <button className="btn" onClick={descargar}><Icono n="guardar" t={16} /> Descargar a Excel</button>}
+          <button className="btn" onClick={() => nav('/recorrido')}><Icono n="enviar" t={16} /> Recorrido de la base</button>
           <button className="btn pri" onClick={() => nav('/atender')}><Icono n="mas" t={16} /> Atender postulante nuevo</button>
         </div>
       </div>

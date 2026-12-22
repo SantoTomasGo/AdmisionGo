@@ -175,3 +175,17 @@ Pendiente:
 - Fotos:
   - Canva sin créditos; Figma probado, pero las imágenes se ven dibujadas: no usar.
   - Se sugirieron los conectores Unsplash (fotos reales) y Adobe (Firefly).
+
+## 3.0.57 / web 2.13.68 (22-12-2026)
+- Recorrido de la base desde AdmisionGo (#/recorrido, botón en Postulantes):
+  - configura medio, límite, espera y qué saltar;
+  - "Ver qué va a recorrer" lista los leads de la bandeja del CRM con Irá/Salta y el motivo, más el tiempo estimado;
+  - se puede iniciar, pausar y detener;
+  - la configuración se comparte con la cápsula del CRM.
+- Bandeja del CRM: cada lead se marca "✓ trabajado dd/mm" o "● pendiente", según el registro de AdmisionGo (que se sincroniza cada 5 minutos), los envíos y las tipificaciones. El recorrido salta los trabajados en los últimos N días (7 por defecto).
+- Ficha sin foto propia: composición gráfica institucional (degradado, círculos, trama e iniciales de la carrera).
+- Fotos:
+  - prompts listos en docs/prompts-chatgpt-laminas.md (35 carreras, 2 fotos por lámina);
+  - el ejecutivo guarda las láminas en Documentos\Santo Tomás\Laminas;
+  - se recortan con: python scripts/recortar-laminas.py "<carpeta>" (salen en 1080x1620 con enfoque).
+- Pendiente: textos nuevos del remarketing sin carrera, a la espera de la aprobación de Eduardo.
