@@ -291,3 +291,5 @@ Pendiente:
 
 - Recorrido: alto programado (sin alto / después de X horas / a una hora fija / tras N leads). Se elige en la ventana de inicio y se cambia durante la ejecución con «⏱ Alto» en la cápsula (incluye «Detener al terminar este lead»). Nunca corta un lead a medias.
 
+- Outlook web: avisa cada paso en pantalla (abriendo, destinatario, asunto y mensaje, adjunto, subida, envío); toma al tiro el Para vacío del correo nuevo (antes esperaba 12 s); envía con 1–2 s de pausa (sin espera larga).
+

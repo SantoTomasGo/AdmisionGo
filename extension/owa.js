@@ -30,6 +30,7 @@
 
   async function redactar(m) {
     const notas = [];
+    avisar('correo', `${m.nombre || m.para}: abriendo un correo nuevo…`);
     // 1) Correo nuevo.
     // Siempre un correo NUEVO: nunca se escribe sobre un borrador que ya estaba abierto (se mezclaban correos).
     const previos = new Set(Array.from(document.querySelectorAll(PARA.join(','))));
@@ -47,8 +48,8 @@
     const tieneDestino = (e) => destinoBase && ((filaPara(e).innerText || '') + ' ' + Array.from(filaPara(e).querySelectorAll('[aria-label],[title]')).map((x) => `${x.getAttribute('aria-label') || ''} ${x.getAttribute('title') || ''}`).join(' ')).toLowerCase().includes(destinoBase);
     // 1º un Para nuevo; 2º uno vacío (Outlook a veces reutiliza el mismo); 3º un borrador abierto que ya es
     // para este mismo destinatario (quedó de un intento anterior): se reutiliza en vez de fallar.
-    let para = await esperar(() => visibles().find((e) => !previos.has(e)), 12000)
-      || visibles().find((e) => !(e.innerText || '').trim())
+    // Sin esperar de más: sirve el Para nuevo o uno vacío (Outlook a veces reutiliza el mismo campo).
+    let para = await esperar(() => visibles().find((e) => !previos.has(e)) || visibles().find((e) => !(e.innerText || '').trim()), 12000)
       || visibles().find(tieneDestino);
     if (!para) throw new Error('Outlook web no abrió el correo nuevo (cierra el borrador abierto y reintenta)');
     const reutilizado = tieneDestino(para);
@@ -60,6 +61,7 @@
     // 2) Destinatario: se escribe y se cierra con ";" para que Outlook lo convierta en contacto.
     // Solo el correo, sin «;» ni espacios: Outlook lo convierte en contacto con Enter (o al salir del campo).
     const destino = String(m.para || '').trim().replace(/[;,\s]+$/g, '').replace(/^[;,\s]+/g, '');
+    avisar('correo', `escribiendo el destinatario ${destino}…`);
     if (destino && !reutilizado) {
       para.focus();
       document.execCommand('insertText', false, destino);
@@ -83,6 +85,7 @@
       const suelto = (para.innerText || '').trim();
       if (/[;,]\s*$/.test(suelto)) { para.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, destino); await pausa(600); }
     }
+    avisar('correo', 'escribiendo el asunto y el mensaje…');
     // 3) Asunto.
     const asunto = dentro(ASUNTO);
     if (asunto) fijarInput(asunto, m.asunto || ''); else notas.push('escribe tú el asunto');
@@ -102,6 +105,7 @@
     }
     // 5) Adjuntos (malla PDF): se sueltan sobre el cuerpo como si se arrastraran.
     for (const a of m.adjuntos || []) {
+      avisar('correo', `adjuntando «${a.nombre}»…`);
       const f = aArchivo(a), d = new DataTransfer(); d.items.add(f);
       for (const tipo of ['dragenter', 'dragover', 'drop']) cuerpo.dispatchEvent(new DragEvent(tipo, { dataTransfer: d, bubbles: true, cancelable: true }));
       const base = a.nombre.replace(/\.[^.]+$/, '').slice(0, 20);
@@ -118,6 +122,7 @@
     }
     // Antes de enviar se espera a que la malla termine de subir (sin barras de progreso ni «Cargando»).
     if ((m.adjuntos || []).length) {
+      avisar('correo', 'esperando que termine de subir la malla…');
       await pausa(1500);
       const subiendo = () => Array.from((caja || document).querySelectorAll('[role="progressbar"], [aria-busy="true"]')).some(visible) || /Cargando|Subiendo|Uploading/i.test((caja || document.body).innerText || '');
       if (!await esperar(() => !subiendo(), 90000)) notas.push('espera a que termine de subir la malla');
@@ -133,7 +138,8 @@
       return { ok: true, enviado: false, notas };
     }
     await chrome.storage.local.remove('admisiongoCorreoAuto').catch(() => {});
-    await pausa(2000 + Math.random() * 2500);
+    avisar('correo', `enviando a ${destino}…`);
+    await pausa(1000 + Math.random() * 1000);
     // Outlook deja Enviar desactivado mientras procesa imágenes y adjuntos: se espera a que se active
     // y se reintenta (clic y, si no, Ctrl+Enter) hasta que el correo se cierre.
     let ok = false;
