@@ -5,7 +5,7 @@ import '../theme/atender.css';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
 import { TIPOS, generar, ordenarPlantillas, plantillaPara } from '../lib/mensajes.js';
-import { componerFicha, blobABase64, ESTILOS_FICHA, ESTILO_FICHA_DEFECTO } from '../lib/ficha.js';
+import { componerFicha, blobABase64, fichaGeneral, ESTILOS_FICHA, ESTILO_FICHA_DEFECTO } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
@@ -98,7 +98,7 @@ export default function Atender() {
     setExtra({});
     setCond(SIN_CONDICIONES); // los descuentos son de cada cliente
     setCarreraCrm('');
-    setConFicha(Boolean(carreraId) && leerAdjuntos().ficha);
+    setConFicha(leerAdjuntos().ficha);
     setConMalla(leerAdjuntos().malla);
   }
 
@@ -228,17 +228,18 @@ export default function Atender() {
   const arrastrando = useRef(null);
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
-  useEffect(() => { setConFicha(Boolean(carreraId) && leerAdjuntos().ficha); setConMalla(leerAdjuntos().malla); }, [tipo, canal, carreraId]);
+  useEffect(() => { setConFicha(leerAdjuntos().ficha); setConMalla(leerAdjuntos().malla); }, [tipo, canal, carreraId]);
   useEffect(() => {
     let vivo = true;
-    const car = carreras.find((c) => c.id === carreraId);
+    // Sin carrera elegida, la ficha general (foto propia de la lámina 13, sin valores).
+    const car = carreras.find((c) => c.id === carreraId) ?? (canal === 'whatsapp' ? fichaGeneral(modo) : null);
     if (!car || !conFicha) { setFicha(null); return undefined; }
     const v = elegirValor(valores, {});
     componerFicha({ carrera: car, valor: tipo === 'propuesta' ? v : null, condiciones: cond, estilo, genero: generoFicha })
       .then((blob) => { if (vivo) setFicha((prev) => { if (prev) URL.revokeObjectURL(prev.url); return { blob, url: URL.createObjectURL(blob) }; }); })
       .catch(() => { if (vivo) setFicha(null); });
     return () => { vivo = false; };
-  }, [carreras, carreraId, tipo, cond, valores, estilo, generoFicha, conFicha]);
+  }, [carreras, carreraId, tipo, cond, valores, estilo, generoFicha, conFicha, canal, modo]);
   // Malla curricular oficial (PDF): se adjunta siempre que la carrera la tenga.
   const [malla, setMalla] = useState(null);
   useEffect(() => { let vivo = true; setMalla(null); const car = carreras.find((c) => c.id === carreraId); if (car) cargarMalla(car).then((m) => { if (vivo) setMalla(m); }).catch(() => {}); return () => { vivo = false; }; }, [carreras, carreraId]);
@@ -266,6 +267,7 @@ export default function Atender() {
   }
 
   const carrera = carreras.find((c) => c.id === carreraId) ?? null;
+  const fichaCarrera = carrera ?? (canal === 'whatsapp' ? fichaGeneral(modo) : null);
   const valor = elegirValor(valores, {});
   const k = calcular(valor, cond);
   const tipoInfo = TIPOS.find((t) => t.id === tipo);
@@ -358,7 +360,7 @@ export default function Atender() {
 
   async function enviarWsp(turno) {
     if (celular) {
-      const archivos = [conFicha && ficha && carrera && new File([ficha.blob], `${carrera.nombre}.png`, { type: 'image/png' }), conMalla && malla && new File([malla.blob], malla.nombre, { type: 'application/pdf' })];
+      const archivos = [conFicha && ficha && fichaCarrera && new File([ficha.blob], `${fichaCarrera.nombre}.png`, { type: 'image/png' }), conMalla && malla && new File([malla.blob], malla.nombre, { type: 'application/pdf' })];
       const c = await compartirEnCelular(texto, archivos);
       avisar(c.motivo);
       if (c.ok) await registrar('whatsapp');
@@ -366,11 +368,11 @@ export default function Atender() {
     }
     setEnvio({ ok: null, motivo: 'Preparando el mensaje…' });
     // Se compone al enviar: así la ficha siempre corresponde a la carrera y los valores en pantalla.
-    const blob = conFicha && carrera ? await componerFicha({ carrera, valor: tipo === 'propuesta' ? valor : null, condiciones: cond, estilo, genero: generoFicha }).catch(() => ficha?.blob ?? null) : null;
+    const blob = conFicha && fichaCarrera ? await componerFicha({ carrera: fichaCarrera, valor: tipo === 'propuesta' ? valor : null, condiciones: cond, estilo, genero: generoFicha }).catch(() => ficha?.blob ?? null) : null;
     const fichaEnvio = blob ? { blob } : null;
     // La malla puede seguir cargando: se espera en vez de omitirla.
     const mallaEnvio = conMalla && carrera ? (malla ?? await cargarMalla(carrera).catch(() => null)) : null;
-    const imagen = conFicha && fichaEnvio ? { datos: await blobABase64(fichaEnvio.blob), tipo: 'image/png', nombre: `${carrera.nombre}.png` } : null;
+    const imagen = conFicha && fichaEnvio ? { datos: await blobABase64(fichaEnvio.blob), tipo: 'image/png', nombre: `${fichaCarrera.nombre}.png` } : null;
     const documento = mallaEnvio ? { datos: await blobABase64(mallaEnvio.blob), tipo: 'application/pdf', nombre: mallaEnvio.nombre } : null;
     if (turno !== cliente.current) return;
     setEnvio({ ok: null, motivo: 'Abriendo el chat en tu WhatsApp…' });
@@ -530,8 +532,8 @@ export default function Atender() {
   ));
   const opcionesEnvio = (
     <div className="at-incluye" role="group" aria-label="Qué incluye el envío">
-      {carrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
-      {carrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
+      {fichaCarrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
+      {fichaCarrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
       {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto('malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
       {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={omitirSaludo} onChange={(e) => { setSaludoManual(e.target.checked); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Sin saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
     </div>
@@ -551,9 +553,9 @@ export default function Atender() {
     <textarea className="at-vista at-editor" aria-label="Texto del mensaje" value={editado} onChange={(e) => setEditado(e.target.value)} />
   ) : canal === 'whatsapp' ? (
     <div className="at-vista at-chat">
-      {ficha && carrera && <figure>
-        <img src={ficha.url} alt={`Ficha de ${carrera.nombre}`} />
-        <figcaption><button type="button" onClick={copiarFicha}><Icono n="copiar" t={14} /> Copiar</button><a href={ficha.url} download={`${carrera.nombre}.png`}><Icono n="documento" t={14} /> Descargar</a></figcaption>
+      {ficha && fichaCarrera && <figure>
+        <img src={ficha.url} alt={`Ficha de ${fichaCarrera.nombre}`} />
+        <figcaption><button type="button" onClick={copiarFicha}><Icono n="copiar" t={14} /> Copiar</button><a href={ficha.url} download={`${fichaCarrera.nombre}.png`}><Icono n="documento" t={14} /> Descargar</a></figcaption>
       </figure>}
       <div className="at-burbuja" tabIndex={0} role="region" aria-label="Mensaje" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} />
     </div>

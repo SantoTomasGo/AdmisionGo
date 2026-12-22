@@ -196,3 +196,11 @@ Pendiente:
   - docs/prompts-chatgpt-laminas.md trae 12 láminas para 24 escenas;
   - docs/laminas-mapa.json indica a qué carreras va cada fila;
   - se recortan con: python scripts/recortar-laminas.py "C:\Users\eperez26\Documents\Santo Tomás\Laminas".
+
+## 22-12-2026 — modo local, fotos y ficha sin carrera
+
+- Red corporativa bloquea santotomasgo.github.io para Eduardo (TI autorizó uso local; responsable de vacaciones). Nota para TI: NOTA-PARA-TI.md.
+- Modo local: workflow `sitio-compilado.yml` compila la web en la rama `sitio-compilado`; `Documentos\Santo Tomás\AdmisionGo.bat` (acceso directo con ícono en el escritorio) la baja y la sirve en http://localhost:5174 con `scripts/servir.mjs`. Probado: carga, extensión conectada, CRM → "Enviar a AdmisionGo" llena los datos en localhost.
+- Extensión 3.0.59/3.0.60: popup "Ir a la plataforma" y enlaces del CRM prefieren la pestaña localhost si está abierta. Para quien no usa local, nada cambia.
+- Fotos propias (ChatGPT, láminas 01–13 en `Documentos\Santo Tomás\Laminas`, mapa en docs/laminas-mapa.json, recorte con scripts/recortar-laminas.py): 24 carreras Online hombre/mujer + fotos generales.
+- Ficha sin carrera: `fichaGeneral(modo)` en src/lib/ficha.js (foto general/estudiar-online o general/remarketing, sin valores ni duración). Pendiente probar envío real a 927690949 sin presionar Enviar.

@@ -16,7 +16,18 @@ export const RUTA_LOGO = 'logos/logo-st-horizontal.svg';
 // Sin foto propia de la carrera se usa la foto de su área (personas, sin logos); nunca otra imagen.
 
 // Datos de la ficha (sin dibujar): sirve para pruebas y para revisar qué se va a mostrar.
+// Ficha para leads sin carrera: foto propia (lámina 13) y solo datos generales, sin valores ni duración.
+// modo 'remarketing' usa la foto del adulto en su trabajo; el resto, la del adulto estudiando en casa.
+export const fichaGeneral = (modo) => ({
+  id: modo === 'remarketing' ? 'general/remarketing' : 'general/estudiar-online',
+  general: true, nombre: 'Estudia online', institucion: '', modalidades: ['Online'],
+});
+
 export function datosFicha({ carrera, valor, condiciones = {} }) {
+  if (carrera?.general) {
+    return { nombre: carrera.nombre, institucion: 'Santo Tomás', etiqueta: 'ADMISIÓN 2027', rotuloTitulo: 'Carreras', titulo: 'Técnicas y profesionales',
+      datos: [['Modalidad', 'Online'], ['Horario', 'Compatible con tu trabajo']], valores: [], tituloValores: null, nota: null };
+  }
   const online = (carrera.modalidades ?? []).some((m) => /online/i.test(m));
   const continuidad = Boolean(carrera.continuidad_estudios) || /continuidad/i.test(carrera.nombre);
   const nombre = carrera.nombre.replace(/\s*[–-]\s*(Carrera Online|Continuidad.*)$/i, '').trim();
@@ -144,7 +155,7 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     return y + 26;
   };
   const hechos = (y, color, colk) => {
-    for (const [k, v] of [['Título', d.titulo], ...d.datos.filter(([k2]) => k2 !== 'Modalidad')]) {
+    for (const [k, v] of [[d.rotuloTitulo ?? 'Título', d.titulo], ...d.datos.filter(([k2]) => k2 !== 'Modalidad')]) {
       c.font = TXT; c.fillStyle = colk; c.fillText(k, M, y);
       c.font = TXTB; c.fillStyle = color;
       const ls = envolver(v, TXTB, W - 2 * M - 230);
@@ -183,7 +194,7 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     // D · tarjetas (propuesta hecha en Canva, aprobada por Eduardo el 22-12): foto arriba con la etiqueta coral,
     // título centrado, tres tarjetas con los datos, valores con la cuota en coral y botón blanco.
     const TARJ = '#0B4A41', LABT = '#2FBFA9';
-    const tarjetas = [['Título', d.titulo], ...d.datos.filter(([k]) => k !== 'Modalidad')].slice(0, 3);
+    const tarjetas = [[d.rotuloTitulo ?? 'Título', d.titulo], ...d.datos.filter(([k]) => k !== 'Modalidad')].slice(0, 3);
     const bloque = (y0) => {
       let y = y0;
       // Título centrado (hasta 2 líneas; se achica si no cabe).
