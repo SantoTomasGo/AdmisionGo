@@ -228,3 +228,5 @@ Pendiente:
 
 - Descuentos de campaña (correo de Admisión 22-12-2026): data/catalogo/descuentos-campana-dic-2026.json + src/lib/campana.js. 15% del 21-12 al 27-12 y 20% del 28-12 al 03-01, solo contra contrato enviado y firmado. Lámina cuadrada «Novedad» en Inicio; en la propuesta se propone solo. Geomensura: el correo dice sin P/C y el catálogo solo tiene P/C → no se aplica (confirmar).
 
+- Outlook web: logo SVG → PNG (Outlook web no muestra SVG incrustado, salía blanco). owa.js espera Enviar activo y reintenta (clic / Ctrl+Enter) hasta que se cierre el correo; si no, el ejecutivo presiona y el recorrido sigue. Tras el correo el recorrido vuelve al CRM (st-enfocar) para tipificar.
+

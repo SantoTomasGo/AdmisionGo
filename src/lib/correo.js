@@ -157,9 +157,22 @@ export const nombreEml = (asunto) => `${String(asunto || 'Correo Admision').norm
 // Outlook web: la extensión redacta el correo en la pestaña de Outlook web (outlook.cloud.microsoft).
 // html lleva las imágenes como data: (logo, banner y firma); adjuntos = [{ nombre, blob }].
 const aDataUrl = (blob) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ok(null); r.readAsDataURL(blob); });
+// Outlook web no muestra imágenes SVG incrustadas (el logo salía como un recuadro blanco): se pasan a PNG.
+async function imagenParaCorreo(blob) {
+  if (!blob) return null;
+  if (!/svg/i.test(blob.type || '')) return aDataUrl(blob);
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+    const ancho = 520, alto = Math.round(ancho * ((img.naturalHeight || 1) / (img.naturalWidth || 1)));
+    const c = document.createElement('canvas'); c.width = ancho; c.height = alto || 120;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  } catch { return null; } finally { URL.revokeObjectURL(url); }
+}
 export async function abrirEnOutlookWeb({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], nombre, telefono }) {
   if (!document.documentElement.dataset.admisionExt) return { ok: false, motivo: 'Para usar Outlook web necesitas la extensión de AdmisionGo activa.' };
-  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, malla: adjuntos.length > 0, logo: logoBlob ? await aDataUrl(logoBlob) : null, banner: bannerBlob ? await aDataUrl(bannerBlob) : null });
+  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, malla: adjuntos.length > 0, logo: await imagenParaCorreo(logoBlob), banner: await imagenParaCorreo(bannerBlob) });
   const adj = [];
   for (const a of adjuntos) if (a?.blob) adj.push({ nombre: a.nombre, tipo: a.blob.type || 'application/pdf', datos: (await aDataUrl(a.blob)).split(',')[1] });
   const id = `owa-${Date.now()}`;

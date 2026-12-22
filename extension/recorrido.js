@@ -193,6 +193,9 @@
     abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true, owa: true });
     log('correo', `${lead.nombre}: preparando el correo (Outlook web lo envía solo; en Outlook de escritorio, preséntalo tú)`);
     const r = await esperarO(envioNuevo(desde, 'correo', false), 5 * 60000);
+    // Enviado (o no): de vuelta al CRM para tipificar y seguir con el siguiente lead.
+    await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
+    if (r && typeof r === 'object') log('correo', `${lead.nombre}: correo enviado; tipificando en el CRM`);
     return Boolean(r && typeof r === 'object');
   }
 

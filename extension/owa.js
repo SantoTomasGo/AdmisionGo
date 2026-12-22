@@ -74,13 +74,19 @@
     }
     await chrome.storage.local.remove('admisiongoCorreoAuto').catch(() => {});
     await pausa(2000 + Math.random() * 2500);
-    const enviar = buscar(ENVIAR);
-    if (!enviar) { avisar('correo listo', 'no encontré Enviar; presiónalo tú'); vigilarEnvio(m); return { ok: true, enviado: false, notas: ['presiona Enviar'] }; }
-    enviar.click();
-    const ok = await esperar(() => !buscar(PARA), 15000);
-    if (ok) chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'correo', preparado: false, email: m.para, nombre: m.nombre, telefono: m.telefono, texto: m.texto }).catch(() => {});
-    avisar(ok ? 'correo enviado' : 'correo', ok ? m.para : 'no pude confirmar el envío; revisa Outlook');
-    return { ok: true, enviado: Boolean(ok) };
+    // Outlook deja Enviar desactivado mientras procesa imágenes y adjuntos: se espera a que se active
+    // y se reintenta (clic y, si no, Ctrl+Enter) hasta que el correo se cierre.
+    let ok = false;
+    for (let intento = 0; intento < 4 && !ok; intento++) {
+      const enviar = await esperar(() => { const b = buscar(ENVIAR); return b && b.getAttribute('aria-disabled') !== 'true' && !b.disabled ? b : null; }, 20000);
+      if (enviar) enviar.click();
+      else cuerpo.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', ctrlKey: true, bubbles: true, cancelable: true }));
+      ok = await esperar(() => !buscar(PARA), 8000);
+    }
+    if (!ok) { avisar('correo listo', 'no pude presionar Enviar; presiónalo tú y el recorrido sigue solo'); vigilarEnvio(m); return { ok: true, enviado: false, notas: ['presiona Enviar'] }; }
+    chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'correo', preparado: false, email: m.para, nombre: m.nombre, telefono: m.telefono, texto: m.texto }).catch(() => {});
+    avisar('correo enviado', `${m.para}; vuelvo al CRM para tipificar`);
+    return { ok: true, enviado: true };
   }
 
   // Uno a uno: cuando el ejecutivo presiona Enviar (se cierra el correo), se ofrece tipificar en el CRM.
