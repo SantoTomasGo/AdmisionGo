@@ -315,3 +315,18 @@ const [wa] = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
 $('wsp').textContent = wa ? 'WhatsApp Web abierto: los mensajes se escriben en esa pestaña.' : 'Abre WhatsApp Web para enviar mensajes sin pestañas nuevas.';
 $('wsp').classList.toggle('ok', Boolean(wa));
 // Acceso rápido de la extensión: postulantes, carreras, mensajes y gestiones sin abrir la plataforma.
+
+// Plataforma de los flujos: publicada por defecto; la copia local es una opción para bloqueos temporales.
+chrome.storage.local.get(['admisiongoSitio', 'admisiongoBaseLocal']).then(({ admisiongoSitio: s, admisiongoBaseLocal: b }) => {
+  const actual = s === 'local' ? 'local' : 'publicada';
+  document.querySelectorAll('input[name="sitio"]').forEach((i) => {
+    i.checked = i.value === actual;
+    i.onchange = async () => {
+      await chrome.storage.local.set({ admisiongoSitio: i.value });
+      const msg = document.getElementById('msg');
+      if (msg) msg.textContent = i.value === 'local'
+        ? `Los flujos usarán la copia local (${b || 'http://localhost:5174/'}). Abre AdmisionGo con el ícono del escritorio.`
+        : 'Los flujos usarán la plataforma publicada.';
+    };
+  });
+}).catch(() => {});

@@ -19,6 +19,11 @@
   <div id="msg"></div>
   <div id="nueva" class="nueva" hidden><span id="nueva-t"></span><button id="nueva-b" hidden></button></div>
   <button id="abrir" hidden>Abrir plataforma</button>
+  <fieldset id="sitio" class="sitio">
+    <legend>Plataforma que usan los flujos</legend>
+    <label><input type="radio" name="sitio" value="publicada"> Publicada (normal)</label>
+    <label><input type="radio" name="sitio" value="local"> Copia local, solo si la red bloquea la publicada</label>
+  </fieldset>
   <script type="module" src="popup.js"></script>
 </body>
 </html>

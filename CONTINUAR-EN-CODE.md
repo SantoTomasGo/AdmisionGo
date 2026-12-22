@@ -261,3 +261,5 @@ Pendiente:
 
 - Requisitos de matrícula en una lista única (requisitosMatricula): mayor de 18 para todos, cédula/pasaporte, licencia EM, concentración de notas EM; continuidad suma certificado de título técnico y sus notas; PAES solo UST regular. Aplicado a Información de matrícula (WSP/correo), recordatorios, Remarketing · Requisitos (ahora lista los documentos) y propuesta (WSP, texto y correo).
 
+- Extensión: opción «Plataforma que usan los flujos» en la ventana de la extensión: Publicada (por defecto) o Copia local (bloqueos temporales). Antes la extensión cambiaba sola a la última pestaña cargada (st-base) o a la local si había una abierta, y los flujos quedaban repartidos entre las dos.
+

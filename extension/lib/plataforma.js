@@ -4,11 +4,9 @@ export const PLATAFORMA_PUBLICADA = 'https://santotomasgo.github.io/AdmisionGo/'
 export let PLATAFORMA = PLATAFORMA_PUBLICADA;
 export async function basePlataforma() {
   try {
-    // Si hay una copia local abierta, manda esa; si no, la última usada; si no, la publicada.
-    const [local] = await chrome.tabs.query({ url: ['http://localhost/*', 'http://127.0.0.1/*'] });
-    if (local?.url) { PLATAFORMA = new URL(local.url).origin + '/'; return PLATAFORMA; }
-    const { admisiongoBase: b } = await chrome.storage.local.get('admisiongoBase');
-    if (b) PLATAFORMA = b;
+    // La que eligió el ejecutivo: publicada (por defecto) o copia local (bloqueos temporales).
+    const { admisiongoSitio: s, admisiongoBaseLocal: b } = await chrome.storage.local.get(['admisiongoSitio', 'admisiongoBaseLocal']);
+    PLATAFORMA = s === 'local' ? (b || 'http://localhost:5174/') : PLATAFORMA_PUBLICADA;
   } catch { /* sin acceso: publicada */ }
   return PLATAFORMA;
 }

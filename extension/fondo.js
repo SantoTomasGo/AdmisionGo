@@ -46,22 +46,15 @@ async function platformTab() {
   const tabs = await chrome.tabs.query({ url: ['https://santotomasgo.github.io/AdmisionGo/*', 'http://localhost/*', 'http://127.0.0.1/*'] });
   // La página del instalador (/ext/) no es el cotizador: no se reemplaza.
   const app = tabs.filter((t) => !/\/AdmisionGo\/ext\//.test(t.url ?? ''));
-  // La copia local (localhost) manda sobre la publicada: la publicada puede estar bloqueada por la red.
-  const local = app.filter((t) => /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(t.url ?? ''));
-  const lista = local.length ? local : app;
+  // Se usa solo la que eligió el ejecutivo en la extensión: la publicada (por defecto) o la copia local
+  // (opción para bloqueos temporales de la red). Nunca se mezclan las dos en un mismo flujo.
+  const lista = app.filter((t) => esLocal(t.url) === (sitio === 'local'));
   return lista.find((t) => t.active) || lista[0] || null;
 }
 
 async function abrirOReutilizarAdmisionGo(url) {
   const tab = await platformTab();
-  // Si la copia local está abierta, se usa esa aunque el enlace venga con la dirección publicada.
-  // Sin pestaña local abierta pero con la copia local como la última usada: se abre la local.
-  if (!(tab?.url && /^http:\/\/(localhost|127\.0\.0\.1)/.test(tab.url)) && url.startsWith(BASE_PAGES) && baseAdmisionGo !== BASE_PAGES) url = baseAdmisionGo + url.slice(BASE_PAGES.length);
-  if (tab?.url && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(tab.url) && url.startsWith(BASE_PAGES)) {
-    const base = new URL(tab.url).origin + '/';
-    url = base + url.slice(BASE_PAGES.length);
-    baseAdmisionGo = base; chrome.storage.local.set({ admisiongoBase: base }).catch(() => {});
-  }
+  url = aSitio(url);
   if (tab?.id != null) {
     await chrome.tabs.update(tab.id, { url, active: true });
     if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
@@ -131,8 +124,24 @@ async function guardarLeadCrm(lead, origen) {
 
 // Dirección de AdmisionGo: la publicada o la copia local (http://localhost) si es la última que se usó.
 const BASE_PAGES = 'https://santotomasgo.github.io/AdmisionGo/';
-let baseAdmisionGo = BASE_PAGES;
-chrome.storage.local.get('admisiongoBase').then(({ admisiongoBase: b }) => { if (b) baseAdmisionGo = b; }).catch(() => {});
+// Opción del ejecutivo (ventana de la extensión): 'publicada' por defecto o 'local' ante bloqueos temporales.
+let sitio = 'publicada';
+let baseLocal = 'http://localhost:5174/';
+const esLocal = (u) => /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u ?? '');
+chrome.storage.local.get(['admisiongoSitio', 'admisiongoBaseLocal']).then((r) => { if (r.admisiongoSitio === 'local') sitio = 'local'; if (esLocal(r.admisiongoBaseLocal)) baseLocal = r.admisiongoBaseLocal; }).catch(() => {});
+chrome.storage.onChanged.addListener((c, area) => {
+  if (area !== 'local') return;
+  if (c.admisiongoSitio) sitio = c.admisiongoSitio.newValue === 'local' ? 'local' : 'publicada';
+  if (esLocal(c.admisiongoBaseLocal?.newValue)) baseLocal = c.admisiongoBaseLocal.newValue;
+});
+const baseActual = () => (sitio === 'local' ? baseLocal : BASE_PAGES);
+// Pasa cualquier enlace de AdmisionGo (publicado o local) a la dirección elegida.
+function aSitio(url) {
+  let resto = null;
+  if (url.startsWith(BASE_PAGES)) resto = url.slice(BASE_PAGES.length);
+  else if (esLocal(url)) resto = url.replace(/^http:\/\/[^/]+\//, '');
+  return resto == null ? url : baseActual() + resto;
+}
 const baseValida = (u) => typeof u === 'string' && (u.startsWith(BASE_PAGES) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u));
 function urlAdmisionGo(lead) {
   const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', mes_interes: lead.mes_interes || '', anio_interes: lead.anio_interes || '', tipo: 'seguimiento', canal: lead.canal || 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
@@ -142,8 +151,8 @@ function urlAdmisionGo(lead) {
   if (lead.owa) query.set('owa', '1'); // recorrido: correo por Outlook web
   // En el recorrido la pestaña se carga de nuevo (?v=…): si cambiara solo el #, seguiría con la versión
   // vieja en memoria (la que bajaba un .eml en vez de usar Outlook web). Entre leads no hay envío en curso.
-  if (lead.auto) return `${baseAdmisionGo}?v=${Date.now()}#/atender?${query}`;
-  return `${baseAdmisionGo}#/atender?${query}`;
+  if (lead.auto) return `${baseActual()}?v=${Date.now()}#/atender?${query}`;
+  return `${baseActual()}#/atender?${query}`;
 }
 
 async function execute(w) {
@@ -192,8 +201,8 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     return false;
   }
   if (m?.tipo === 'st-base' && baseValida(m.base) && !/\/ext\//.test(m.base)) {
-    baseAdmisionGo = m.base;
-    chrome.storage.local.set({ admisiongoBase: m.base }).catch(() => {});
+    // Solo se recuerda el puerto de la copia local; qué dirección se usa lo decide la opción del ejecutivo.
+    if (esLocal(m.base)) { baseLocal = new URL(m.base).origin + '/'; chrome.storage.local.set({ admisiongoBaseLocal: baseLocal }).catch(() => {}); }
     return false;
   }
   if (m?.tipo === 'st-open-admisiongo' && typeof m.url === 'string' && baseValida(m.url)) {
