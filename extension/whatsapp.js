@@ -332,7 +332,7 @@
   // ofrecer la tipificación en el CRM. No envía nada: solo observa durante 15 minutos.
   // Varias señales, porque WhatsApp cambia su HTML: burbujas salientes, ids "true_…" e íconos de
   // reloj/visto que solo tienen los mensajes propios. Basta que una aumente.
-  const SENALES = ['#main .message-out', '#main [data-id^="true_"]', '#main [data-icon="msg-time"], #main [data-icon="msg-check"], #main [data-icon="msg-dblcheck"], #main [data-icon="msg-dblcheck-ack"]'];
+  const SENALES = ['#main [data-testid^="conv-msg-"]', '#main .message-out', '#main [data-id^="true_"]', '#main [data-icon="msg-time"], #main [data-icon="msg-check"], #main [data-icon="msg-dblcheck"], #main [data-icon="msg-dblcheck-ack"]'];
   const salientes = () => SENALES.map((s) => document.querySelectorAll(s).length);
   function vigilarEnvio(p, antes) {
     const fin = Date.now() + 15 * 60000;
@@ -347,6 +347,17 @@
     }, 1000);
   }
   const solicitudTexto = new Map();
+  // Botón Enviar de WhatsApp (dic-2026): en la vista previa de la ficha se llama «Enviar 1 seleccionado»
+  // (div role=button con el ícono <title>ic-send-filled</title>); en el chat, «Enviar».
+  function botonEnviar() {
+    const vis = (e) => e && e.getClientRects().length;
+    const directo = Array.from(document.querySelectorAll('[role="button"][aria-label^="Enviar"], button[aria-label^="Enviar"], [aria-label="Send"], [data-icon="send"], [data-icon="wds-ic-send-filled"]'))
+      .map((e) => e.closest('[role="button"], button') || e).find(vis);
+    if (directo) return directo;
+    const t = Array.from(document.querySelectorAll('svg title')).find((x) => /^(wds-)?ic-send(-filled)?$/.test(x.textContent.trim()));
+    const b = t?.closest('[role="button"], button');
+    return vis(b) ? b : null;
+  }
   // Recorrido automático (decisión de Eduardo, 22-12-2026): presiona Enviar solo si el recorrido lo
   // autorizó para este número en los últimos 4 minutos, y nunca si WhatsApp muestra un aviso.
   const nueve = (x) => String(x || '').replace(/\D/g, '').slice(-9);
@@ -358,16 +369,14 @@
     if (ordenActual !== p.id) return;
     const avisos = Array.from(document.querySelectorAll('[role="dialog"], [data-animate-modal-popup="true"]')).map((e) => e.innerText || '').join(' ');
     if (AVISO.test(avisos)) { report(p.id, 'aviso', 'WhatsApp muestra un aviso: no envío', true); return; }
-    const b = Array.from(document.querySelectorAll('[aria-label="Enviar"], [data-icon="send"], [data-icon="wds-ic-send-filled"]'))
-      .map((e) => e.closest('[role="button"], button') || e).find((e) => e.getClientRects().length);
+    const b = botonEnviar();
     if (!b) { report(p.id, 'aviso', 'no encontré el botón Enviar; presiónalo tú', true); return; }
     b.click();
     report(p.id, 'enviado', 'enviado por el recorrido');
   }
   // Marca en coral el botón Enviar (➤) para que el ejecutivo lo encuentre al tiro. No lo presiona.
   function destacarEnviar() {
-    const b = Array.from(document.querySelectorAll('[aria-label="Enviar"], [data-icon="send"], [data-icon="wds-ic-send-filled"]'))
-      .map((e) => e.closest('[role="button"], button') || e).find((e) => e.getClientRects().length);
+    const b = botonEnviar();
     if (!b) return;
     b.style.outline = '4px solid #F26549'; b.style.outlineOffset = '4px'; b.style.borderRadius = '50%';
     setTimeout(() => { b.style.outline = ''; b.style.outlineOffset = ''; }, 5 * 60000);
