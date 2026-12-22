@@ -253,3 +253,5 @@ Pendiente:
 
 - Atender: «Nuevo» limpia de verdad (también carrera del CRM y los datos del enlace) y enfoca el nombre. Botón «Enviar todo» (WhatsApp + correo por Outlook web con ficha y malla) para cualquier cliente con teléfono y correo, también uno nuevo sin CRM.
 
+- Correo Outlook web: la banda superior (verde + logo + ADMISIÓN 2027) va como una sola imagen PNG; Outlook en modo oscuro aclaraba el fondo verde y el logo quedaba en un recuadro.
+

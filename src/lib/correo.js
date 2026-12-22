@@ -21,7 +21,7 @@ export async function logoPng(base = '') {
 // HTML del correo (estándar de correo profesional: tabla de 640 px, estilos en línea, texto real y no imagen).
 // Estructura: banda verde con el logo oficial · banner de la carrera · mensaje · adjunto · firma · pie.
 // logo y banner son direcciones de imagen (cid: en el .eml, blob: en la vista previa).
-export function htmlCorreo({ cuerpo, firma = '', logo, banner, carrera, institucion, malla = false }) {
+export function htmlCorreo({ cuerpo, firma = '', logo, banner, carrera, institucion, malla = false, cabecera = null }) {
   const corte = firma ? cuerpo.lastIndexOf(firma) : -1;
   const texto = corte >= 0 ? cuerpo.slice(0, corte) : cuerpo;
   const F = "font-family:Roboto,'Segoe UI',Arial,Helvetica,sans-serif";
@@ -38,11 +38,11 @@ export function htmlCorreo({ cuerpo, firma = '', logo, banner, carrera, instituc
 <body style="margin:0;padding:0;background:#EEF2F0;-webkit-text-size-adjust:100%">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EEF2F0" style="background:#EEF2F0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px;max-width:100%;background:#FFFFFF;border-collapse:separate;border-radius:10px;overflow:hidden">
-<tr><td bgcolor="${VERDE}" style="background:${VERDE};padding:18px 40px">
+${cabecera ? `<tr><td style="padding:0;line-height:0"><img src="${cabecera}" width="640" alt="Santo Tomás · Admisión 2027" style="display:block;width:640px;max-width:100%;height:auto;border:0"></td></tr>` : `<tr><td bgcolor="${VERDE}" style="background:${VERDE};padding:18px 40px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td valign="middle">${logo ? `<img src="${logo}" width="140" alt="Santo Tomás" style="display:block;width:140px;height:auto;border:0">` : `<span style="${F};font-size:18px;color:#FFFFFF;font-weight:bold">Santo Tomás</span>`}</td>
 <td valign="middle" align="right" style="${F};font-size:11px;letter-spacing:1.5px;color:#B9DCD5;font-weight:bold">ADMISIÓN 2027</td>
-</tr></table></td></tr>
+</tr></table></td></tr>`}
 ${bannerHtml}
 <tr><td style="padding:32px 40px 16px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
 ${adjunto}
@@ -173,9 +173,30 @@ async function imagenParaCorreo(blob, fondo = null) {
     return c.toDataURL('image/png');
   } catch { return null; } finally { URL.revokeObjectURL(url); }
 }
+// Banda superior como UNA imagen (verde, logo y «ADMISIÓN 2027»): Outlook en modo oscuro aclara los
+// fondos de color del correo, pero no cambia una imagen. Así se ve igual que en la vista previa.
+async function cabeceraCorreo(logoBlob) {
+  const esc = 2, W = 640 * esc, pad = 40 * esc, anchoLogo = 140 * esc;
+  let img = null;
+  if (logoBlob) {
+    const url = URL.createObjectURL(logoBlob);
+    try { img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; }); } catch { img = null; } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  }
+  const altoLogo = img ? Math.round(anchoLogo * ((img.naturalHeight || 1) / (img.naturalWidth || 1))) : 28 * esc;
+  const H = altoLogo + 36 * esc;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#004F45'; g.fillRect(0, 0, W, H);
+  if (img) g.drawImage(img, pad, (H - altoLogo) / 2, anchoLogo, altoLogo);
+  else { g.fillStyle = '#FFFFFF'; g.font = `bold ${18 * esc}px Arial`; g.textBaseline = 'middle'; g.fillText('Santo Tomás', pad, H / 2); }
+  g.fillStyle = '#B9DCD5'; g.font = `bold ${11 * esc}px Arial`; g.textBaseline = 'middle'; g.textAlign = 'right';
+  const txt = 'ADMISIÓN 2027'; let x = W - pad;
+  for (let i = txt.length - 1; i >= 0; i--) { g.fillText(txt[i], x, H / 2); x -= g.measureText(txt[i]).width + 1.5 * esc; }
+  return c.toDataURL('image/png');
+}
 export async function abrirEnOutlookWeb({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], nombre, telefono }) {
   if (!document.documentElement.dataset.admisionExt) return { ok: false, motivo: 'Para usar Outlook web necesitas la extensión de AdmisionGo activa.' };
-  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, malla: adjuntos.length > 0, logo: await imagenParaCorreo(logoBlob, '#004F45'), banner: await imagenParaCorreo(bannerBlob) });
+  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, malla: adjuntos.length > 0, logo: await imagenParaCorreo(logoBlob, '#004F45'), cabecera: await cabeceraCorreo(logoBlob).catch(() => null), banner: await imagenParaCorreo(bannerBlob) });
   const adj = [];
   for (const a of adjuntos) if (a?.blob) adj.push({ nombre: a.nombre, tipo: a.blob.type || 'application/pdf', datos: (await aDataUrl(a.blob)).split(',')[1] });
   const id = `owa-${Date.now()}`;
