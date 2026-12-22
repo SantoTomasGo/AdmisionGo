@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 await rm('dist-ext', { recursive: true, force: true });
 await mkdir('dist-ext/extension', { recursive: true });
 await cp('extension', 'dist-ext/extension', { recursive: true });
-for (const f of ['rut.js', 'formato.js', 'plantillas.js', 'propuesta.js', 'mensajes.js', 'ficha.js', 'nombres.js']) await cp(`src/lib/${f}`, `dist-ext/extension/lib/${f}`);
+for (const f of ['rut.js', 'formato.js', 'plantillas.js', 'propuesta.js', 'mensajes.js', 'ficha.js', 'contexto.js', 'nombres.js']) await cp(`src/lib/${f}`, `dist-ext/extension/lib/${f}`);
 // Descuentos (dato secundario de MÍMIR): el JSON se incrusta en un módulo para la extensión.
 {
   const src = await readFile('src/lib/descuentos.js', 'utf8');

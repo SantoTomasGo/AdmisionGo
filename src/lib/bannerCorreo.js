@@ -1,22 +1,15 @@
 // Banner superior del correo (600×220, dibujado al doble para pantallas nítidas).
-// Cambia según el contexto de la carrera: usa la foto del área (banners/contexto/<area>.jpg) si existe;
-// si no, la foto base de la carrera; si no, la foto institucional de respaldo.
+// Cambia según la carrera: su foto base; si no tiene, la foto de su área (banners/contexto/<area>.jpg);
+// si tampoco existe, solo el fondo verde institucional (nunca una imagen ajena).
 // Solo muestra datos que ya existen en la plataforma: nombre, institución y modalidad.
 import { INSTITUCIONES } from './formato.js';
-import { rutaBase, RUTA_FOTO_RESPALDO } from './ficha.js';
+import { rutaBase } from './ficha.js';
+import { contextoCarrera, rutaContexto } from './contexto.js';
 
-const VERDE = '#004F45', OSCURO = '#00362F', CORAL = '#F26549';
+const VERDE = '#004F45', CORAL = '#F26549';
 const W = 1200, H = 440;
 
-// Cuatro contextos de carrera. El orden importa: el primero que coincide gana.
-export const CONTEXTOS = [
-  ['salud', /enfermer|salud|kinesi|nutrici|odonto|fonoaudi|terapia|farmac|laboratorio|radiolog|param[eé]dic|podolog|obstetr|medic/i],
-  ['tecnologia', /inform[aá]tic|program|ingenier|automatiz|electr[oó]n|el[eé]ctric|mec[aá]nic|miner|redes|ciberseg|datos|inteligencia artificial|construcci|industrial|telecom|computaci|software|log[ií]stic|prevenci[oó]n de riesgos/i],
-  ['social', /educaci|p[aá]rvul|pedagog|trabajo social|psicolog|derecho|jur[ií]dic|social|deporte|entrenador|asistente de la educaci|criminal|seguridad p/i],
-  ['negocios', /./],
-];
-export const contextoCarrera = (nombre = '') => CONTEXTOS.find(([, re]) => re.test(nombre))?.[0] ?? 'negocios';
-export const rutaContexto = (contexto) => `banners/contexto/${contexto}.jpg`;
+export { contextoCarrera } from './contexto.js';
 
 async function cargarImagen(url) {
   const r = await fetch(url, { cache: 'no-cache' });
@@ -29,10 +22,10 @@ export async function componerBannerCorreo({ carrera, genero = null, base = '' }
   const online = (carrera?.modalidades ?? []).some((m) => /online/i.test(m));
   const nombre = (carrera?.nombre ?? '').replace(/\s*[–-]\s*(Carrera Online|Continuidad.*)$/i, '').trim();
   const contexto = contextoCarrera(nombre);
-  const foto = await cargarImagen(base + rutaContexto(contexto))
-    .catch(() => (carrera ? cargarImagen(base + rutaBase(carrera, genero)) : Promise.reject()))
+  // Foto: la propia de la carrera; si no tiene, la de su área; si no hay, solo el fondo verde.
+  const foto = await (carrera ? cargarImagen(base + rutaBase(carrera, genero)) : Promise.reject())
     .catch(() => (carrera ? cargarImagen(base + rutaBase(carrera)) : Promise.reject()))
-    .catch(() => cargarImagen(base + RUTA_FOTO_RESPALDO))
+    .catch(() => cargarImagen(base + rutaContexto(contexto)))
     .catch(() => null);
   if (document.fonts) await Promise.all(['700 64px Oswald', '700 22px "Roboto Condensed"', '400 26px "Roboto Condensed"'].map((f) => document.fonts.load(f).catch(() => null)));
 

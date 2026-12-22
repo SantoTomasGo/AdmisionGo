@@ -20,12 +20,13 @@ describe('correo profesional', () => {
 
 describe('contexto de la carrera para el banner', () => {
   it.each([
-    ['Técnico en Enfermería', 'salud'],
-    ['Analista Programador', 'tecnologia'],
-    ['Técnico en Automatización e Instrumentación', 'tecnologia'],
-    ['Educación Parvularia', 'social'],
-    ['Trabajo Social', 'social'],
-    ['Administración Pública', 'negocios'],
-    ['Contador Auditor', 'negocios'],
+    ['Técnico en Enfermería', 'salud-ciencias-sociales'],
+    ['Servicio Social', 'salud-ciencias-sociales'],
+    ['Analista Programador', 'tecnologia-ingenieria'],
+    ['Técnico en Automatización e Instrumentación', 'tecnologia-ingenieria'],
+    ['Educación Parvularia', 'administracion-educacion'],
+    ['Administración Pública', 'administracion-educacion'],
+    ['Contador Auditor', 'administracion-educacion'],
+    ['Derecho', 'general'],
   ])('%s → %s', (nombre, esperado) => expect(contextoCarrera(nombre)).toBe(esperado));
 });
