@@ -154,12 +154,14 @@ export default function Atender() {
     const incoming = Object.fromEntries(Object.keys(NUEVO).map((k) => [k, params.get(k) ?? '']));
     const vieneDelCrm = Boolean(incoming.nombre || incoming.telefono || incoming.email || params.get('programa') || params.get('flujo'));
     if (!vieneDelCrm) return;
-    const tipoEntrante = tipoDeUrl(params) || 'propuesta';
-    const esRemarketing = tipoEntrante === 'remarketing';
-    const canalEntrante = params.get('canal') || 'whatsapp';
+    // Lo que el CRM pide explícitamente manda; lo que no pide se toma de la última configuración del ejecutivo.
     const memoria = leerConfiguracionAtender();
+    const tipoPedido = tipoDeUrl(params);
+    const tipoEntrante = tipoPedido || memoria.tipo || 'propuesta';
+    const esRemarketing = tipoPedido ? tipoPedido === 'remarketing' : (memoria.modo === 'remarketing');
+    const canalEntrante = params.get('canal') || memoria.canal || 'whatsapp';
     const plantillaEntrante = params.get('plantilla') || (
-      memoria.canal === canalEntrante && memoria.categoria === tipoEntrante
+      memoria.canal === canalEntrante && (!tipoPedido || memoria.categoria === tipoEntrante)
         ? memoria.plantillaId || '' : ''
     );
     nuevoCliente();

@@ -21,7 +21,9 @@ describe('correo profesional', () => {
 describe('contexto de la carrera para el banner', () => {
   it.each([
     ['Técnico en Enfermería', 'salud-ciencias-sociales'],
-    ['Servicio Social', 'salud-ciencias-sociales'],
+    ['Servicio Social', 'general'],
+    ['Trabajo Social', 'general'],
+    ['Psicología', 'general'],
     ['Analista Programador', 'tecnologia-ingenieria'],
     ['Técnico en Automatización e Instrumentación', 'tecnologia-ingenieria'],
     ['Educación Parvularia', 'administracion-educacion'],

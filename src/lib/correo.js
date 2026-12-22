@@ -18,7 +18,7 @@ export async function logoPng(base = '') {
   } finally { URL.revokeObjectURL(url); }
 }
 
-// HTML del correo (estándar de correo profesional: tabla de 600 px, estilos en línea, texto real y no imagen).
+// HTML del correo (estándar de correo profesional: tabla de 640 px, estilos en línea, texto real y no imagen).
 // Estructura: banda verde con el logo oficial · banner de la carrera · mensaje · adjunto · firma · pie.
 // logo y banner son direcciones de imagen (cid: en el .eml, blob: en la vista previa).
 export function htmlCorreo({ cuerpo, firma = '', logo, banner, carrera, institucion, malla = false }) {
@@ -27,7 +27,7 @@ export function htmlCorreo({ cuerpo, firma = '', logo, banner, carrera, instituc
   const F = "font-family:Roboto,'Segoe UI',Arial,Helvetica,sans-serif";
   const alt = carrera ? `${carrera}${institucion ? ` · ${institucion}` : ''}` : 'Admisión 2027 · Santo Tomás';
   const bannerHtml = banner
-    ? `<tr><td style="padding:0;line-height:0;font-size:0"><img src="${banner}" width="600" alt="${esc(alt)}" style="display:block;width:600px;max-width:100%;height:auto;border:0"></td></tr>`
+    ? `<tr><td style="padding:0;line-height:0;font-size:0"><img src="${banner}" width="640" alt="${esc(alt)}" style="display:block;width:640px;max-width:100%;height:auto;border:0"></td></tr>`
     : '';
   const adjunto = malla
     ? `<tr><td style="padding:4px 40px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #D7E3DF;border-radius:8px"><tr>
@@ -37,7 +37,7 @@ export function htmlCorreo({ cuerpo, firma = '', logo, banner, carrera, instituc
   return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><title>${esc(alt)}</title></head>
 <body style="margin:0;padding:0;background:#EEF2F0;-webkit-text-size-adjust:100%">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EEF2F0" style="background:#EEF2F0"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:#FFFFFF;border-collapse:separate;border-radius:10px;overflow:hidden">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px;max-width:100%;background:#FFFFFF;border-collapse:separate;border-radius:10px;overflow:hidden">
 <tr><td bgcolor="${VERDE}" style="background:${VERDE};padding:18px 40px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td valign="middle">${logo ? `<img src="${logo}" width="140" alt="Santo Tomás" style="display:block;width:140px;height:auto;border:0">` : `<span style="${F};font-size:18px;color:#FFFFFF;font-weight:bold">Santo Tomás</span>`}</td>
