@@ -262,7 +262,13 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       const envio = { id: m.id ?? null, medio: m.medio || 'whatsapp', preparado: Boolean(m.preparado), telefono: m.telefono || w?.telefono || '', email: m.email || '', nombre: m.nombre || w?.nombre || w?.lead?.nombre || '', texto: m.texto || w?.texto || '', fecha: Date.now() };
       await chrome.storage.local.set({ admisiongoUltimoEnvio: envio }).catch(() => {});
       if (!envio.preparado) anotarTrabajado(envio);
-      const tabs = w?.crmTabId != null ? [{ id: w.crmTabId }] : await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+      const crm = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+      const tabs = w?.crmTabId != null ? [{ id: w.crmTabId }] : crm;
+      // Después de cada envío real el CRM pasa al frente, siempre: el ejecutivo ve la tipificación.
+      if (!envio.preparado) {
+        const destino = crm.find((t) => t.id === w?.crmTabId) || crm.find((t) => /\/remarketing/.test(t.url || '')) || crm.find((t) => t.active) || crm[0];
+        if (destino) await mostrarTab(destino);
+      }
       for (const t of tabs) chrome.tabs.sendMessage(t.id, { tipo: 'st-ofrecer-tipificar', envio }).catch(() => {});
       if (w && !envio.preparado) stage(w, 'enviado', 'puedes tipificar en el CRM');
       respond?.({ ok: true });

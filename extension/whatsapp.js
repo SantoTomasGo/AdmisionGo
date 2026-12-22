@@ -353,11 +353,21 @@
   const salientes = () => SENALES.map((s) => document.querySelectorAll(s).length);
   function vigilarEnvio(p, antes) {
     const fin = Date.now() + 15 * 60000;
+    // Segunda señal: el clic en Enviar o Enter en la caja (por si WhatsApp cambia sus burbujas).
+    let presionado = 0;
+    const alPresionar = (e) => {
+      if (e.type === 'keydown' && (e.key !== 'Enter' || e.shiftKey)) return;
+      if (e.type === 'click') { const b = botonEnviar(); if (!b || !(b === e.target || b.contains(e.target))) return; }
+      presionado = Date.now();
+    };
+    document.addEventListener('click', alPresionar, true);
+    document.addEventListener('keydown', alPresionar, true);
     const t = setInterval(() => {
-      if (ordenActual !== p.id || Date.now() > fin) { clearInterval(t); return; }
+      if (ordenActual !== p.id || Date.now() > fin) { clearInterval(t); document.removeEventListener('click', alPresionar, true); document.removeEventListener('keydown', alPresionar, true); return; }
       const ahora = salientes();
-      if (ahora.some((n, i) => n > antes[i])) {
+      if (ahora.some((n, i) => n > antes[i]) || (presionado && Date.now() - presionado > 2500)) {
         clearInterval(t);
+        document.removeEventListener('click', alPresionar, true); document.removeEventListener('keydown', alPresionar, true);
         chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'whatsapp', id: p.id, telefono: p.telefono, texto: solicitudTexto.get(p.id) || '' }).catch(() => {});
         show('enviado', 'puedes tipificar en el CRM', '#073b35');
       }
@@ -382,7 +392,9 @@
     const { admisiongoEnvioAuto: a } = await chrome.storage.local.get('admisiongoEnvioAuto').catch(() => ({}));
     if (!a || a.hasta < Date.now() || !nueve(p.telefono) || nueve(a.telefono) !== nueve(p.telefono)) return;
     await chrome.storage.local.remove('admisiongoEnvioAuto').catch(() => {});
-    await new Promise((r) => setTimeout(r, 2500 + Math.random() * 3500)); // pausa humana antes de enviar
+    // Pausa humana antes de enviar, con cuenta regresiva visible.
+    const finPausa = Date.now() + 2500 + Math.random() * 3500;
+    while (Date.now() < finPausa) { show('⏳ pausa humana', `envío en ${Math.ceil((finPausa - Date.now()) / 1000)} s · sigo trabajando`); await new Promise((r) => setTimeout(r, Math.min(1000, Math.max(50, finPausa - Date.now())))); }
     if (ordenActual !== p.id) return;
     const avisos = Array.from(document.querySelectorAll('[role="dialog"], [data-animate-modal-popup="true"]')).map((e) => e.innerText || '').join(' ');
     if (AVISO.test(avisos)) { report(p.id, 'aviso', 'WhatsApp muestra un aviso: no envío', true); return; }

@@ -263,3 +263,5 @@ Pendiente:
 
 - Extensión: opción «Plataforma que usan los flujos» en la ventana de la extensión: Publicada (por defecto) o Copia local (bloqueos temporales). Antes la extensión cambiaba sola a la última pestaña cargada (st-base) o a la local si había una abierta, y los flujos quedaban repartidos entre las dos.
 
+- Después de cada envío real (WhatsApp o correo) fondo.js pone al frente la pestaña del CRM (ya no depende de crm.js); whatsapp.js también detecta el clic en Enviar/Enter. Cuenta regresiva visible (m:ss · sigo trabajando) en todas las esperas del recorrido y en la pausa antes del envío automático.
+

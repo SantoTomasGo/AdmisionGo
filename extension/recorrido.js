@@ -61,11 +61,22 @@
   }
 
   // Espera una señal o que el ejecutivo presione "Siguiente". Respeta la pausa.
-  const esperarO = (condicion, ms = 30 * 60000) => new Promise((ok) => {
+  // Cuenta regresiva visible en la cápsula: el ejecutivo ve que la extensión sigue trabajando.
+  const reloj = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  async function esperaVisible(ms, titulo, detalle = '') {
+    const fin = Date.now() + ms;
+    while (Date.now() < fin && !detener) {
+      if (!pausado) log(`⏳ ${titulo}`, `${reloj(fin - Date.now())}${detalle ? ` · ${detalle}` : ''} · sigo trabajando`);
+      await pausa(Math.min(1000, Math.max(50, fin - Date.now())));
+    }
+  }
+  const esperarO = (condicion, ms = 30 * 60000, aviso = '') => new Promise((ok) => {
     const fin = Date.now() + ms;
     siguiente = ok;
+    let ultimoAviso = 0;
     const vuelta = async () => {
       if (siguiente !== ok) return;
+      if (aviso && !pausado && Date.now() - ultimoAviso >= 1000) { ultimoAviso = Date.now(); log(`⏳ ${aviso}`, `espero hasta ${reloj(fin - Date.now())} más · sigo atento`); }
       if (detener) { siguiente = null; return ok('detener'); }
       if (!pausado) {
         let r = false; try { r = await condicion(); } catch {}
@@ -154,7 +165,7 @@
     const esperaS = larga ? azar(360, 600) : azar(config.min, config.max);
     const listo = (cont.ultimo || 0) + esperaS * 1000;
     while (Date.now() < listo && !detener) {
-      if (!pausado) log(larga ? 'pausa larga (cuida tu WhatsApp)' : 'ritmo humano', `siguiente chat en ${Math.ceil((listo - Date.now()) / 1000)} s`);
+      if (!pausado) log(larga ? '⏳ pausa larga para cuidar tu WhatsApp' : '⏳ ritmo humano para evitar bloqueos', `siguiente chat en ${reloj(listo - Date.now())} · sigo trabajando`);
       await pausa(1000);
     }
     return { ok: !detener, cont };
@@ -176,7 +187,7 @@
     abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true });
     log('WhatsApp Web', `${lead.nombre}: preparando y enviando…`);
     const sinWsp = async () => { const s = await leer('admisiongoSinWhatsApp', null); return s && s.fecha >= desde && s.telefono.slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? 'sinwsp' : false; };
-    const r = await esperarO(async () => (await sinWsp()) || envioNuevo(desde, 'whatsapp', true)(), 4 * 60000);
+    const r = await esperarO(async () => (await sinWsp()) || envioNuevo(desde, 'whatsapp', true)(), 4 * 60000, `WhatsApp de ${lead.nombre}`);
     await chrome.storage.local.remove('admisiongoEnvioAuto').catch(() => {});
     if (r === 'sinwsp') { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); lead.sinWhatsApp = true; log('sin WhatsApp', `${lead.nombre}: el número no está en WhatsApp; anotado en tu registro${lead.email ? ' y sigo con el correo' : ''}`); return false; }
     if (r === 'detener') return false;
@@ -194,7 +205,7 @@
     await guardar('admisiongoCorreoAuto', { email: lead.email, hasta: Date.now() + 5 * 60000 });
     abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true, owa: true });
     log('correo', `${lead.nombre}: preparando el correo (Outlook web lo envía solo; en Outlook de escritorio, preséntalo tú)`);
-    const r = await esperarO(envioNuevo(desde, 'correo', false), 5 * 60000);
+    const r = await esperarO(envioNuevo(desde, 'correo', false), 5 * 60000, `correo de ${lead.nombre}`);
     // Enviado (o no): de vuelta al CRM para tipificar y seguir con el siguiente lead.
     await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
     if (r && typeof r === 'object') log('correo', `${lead.nombre}: correo enviado; tipificando en el CRM`);
@@ -209,12 +220,12 @@
     const bloqueo = p && (p.innerText || '').match(/L[ií]mite de plantillas alcanzado|Ya no se pueden enviar m[aá]s plantillas|Disponible (?:para reenviar )?en\s*[\dhm ]+/i);
     if (!boton || boton.disabled || bloqueo) { log('WhatsApp CRM', `${lead.nombre}: ${bloqueo ? bloqueo[0] : 'no hay botón de plantilla'}; sigo con el siguiente`); await pausa(1500); return false; }
     await marcar(boton, 'WhatsApp CRM', `${lead.nombre}: enviando la plantilla del CRM`);
-    await pausa(azar(1500, 3500));
+    await esperaVisible(azar(1500, 3500), 'pausa humana', 'antes de la plantilla del CRM');
     if (detener) return false;
     clic(boton);
     // El CRM pide confirmar: «¿Enviar plantilla de WhatsApp?» → «Sí, enviar plantilla».
     const si = await esperar(() => Array.from(document.querySelectorAll('[role="alertdialog"] button, [role="dialog"] button')).find((b) => visible(b) && /S[ií],?\s*enviar plantilla/i.test(textoDe(b))), 8000);
-    if (si) { await pausa(azar(900, 1800)); if (detener) return false; clic(si); await esperar(() => !si.isConnected || !visible(si), 10000); }
+    if (si) { await esperaVisible(azar(900, 1800), 'pausa humana', 'confirmando la plantilla'); if (detener) return false; clic(si); await esperar(() => !si.isConnected || !visible(si), 10000); }
     else { log('WhatsApp CRM', `${lead.nombre}: no apareció la confirmación de la plantilla; sigo`); return false; }
     log('WhatsApp CRM', `${lead.nombre}: plantilla enviada`);
     await guardar('admisiongoUltimoEnvio', { id: null, medio: 'whatsapp', preparado: false, telefono: lead.telefono, email: lead.email || '', nombre: lead.nombre, texto: 'WhatsApp del CRM: plantilla enviada', fecha: Date.now() });
@@ -402,7 +413,7 @@
         if (detener) break;
         // Cierra la ficha lateral de este cliente antes de pasar al siguiente.
         if (config.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); paso('cerrando la ficha'); await cerrarPanel(); }
-        await pausa(azar(1200, 2500));
+        await esperaVisible(azar(1200, 2500), 'pausa humana', 'paso al siguiente lead');
       }
     } catch (e) {
       log('error', `recorrido: ${e.message}`);
