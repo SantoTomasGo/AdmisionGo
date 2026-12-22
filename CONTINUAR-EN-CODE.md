@@ -77,3 +77,17 @@ Preparado el 21-12-2026. Complementa a CLAUDE.md, que sigue mandando.
 - Nuevo `PUBLICAR_ADMISIONGO.bat`: muestra versiones locales y publicadas, ofrece guardar cambios, une `origin/main`, ofrece subir versión de web/extensión (`scripts/subir-version.mjs`), pide escribir PUBLICAR, sube la rama y `HEAD:main`, y espera a que Pages muestre la versión nueva (`/version-web.json`, lo genera `build-extension.mjs --pages`).
 - `2_SUBIR_A_GITHUB.bat` (antiguo) es riesgoso: hace `checkout -B main`, `add -A` y borra rebases detenidos. Preferir el nuevo.
 - Pendiente: prueba real de 3.0.38 con CRM y WhatsApp reales (927690949, sin Enviar), elegir diseño A o B y pulir. Nada publicado en main todavía.
+
+## 22-12-2026 (tarde): fichas, correo, memoria y publicación
+
+Hecho y comprobado en la vista previa (localhost con la rama `vista-previa`, 1366x650):
+- Ficha de WhatsApp: ya no usa `og.jpg` (era el aviso de la app). Orden de foto: base de la carrera según género → base de la carrera → foto del área (`public/banners/contexto/<area>.jpg`) → degradado verde. Los estilos Blanco, Panel y Foto calculan el alto del texto y la foto llena el resto: sin huecos.
+- Áreas (`src/lib/contexto.js`): salud-ciencias-sociales (solo salud: la foto tiene ropa clínica), tecnologia-ingenieria, administracion-educacion, general (Trabajo Social, Servicio Social, Psicología y el resto).
+- Las 4 fotos de área salen de los banners de Codex, recortadas sin el logo generado por IA.
+- Fotos base propias: Administración Pública (hombre y mujer) y Analista Programador (hombre).
+- Correo: banner superior generado por contexto (`src/lib/bannerCorreo.js`), tabla de 640 px, malla como tarjeta adjunta.
+- Memoria: al entrar desde el CRM sin canal/tipo ya no se resetea a WhatsApp/Propuesta/Troncal; se usa la última configuración del ejecutivo. Checks de Ficha/Malla guardados; "Sin saludo" por contacto durante 24 h; cápsulas de la extensión movibles y con posición guardada.
+
+Fotos pendientes: `docs/laminas-fotos-chatgpt.md` trae 37 prompts (una imagen por carrera con hombre | mujer). Guardar cada imagen como `<INST>__<slug>.png` y ejecutar `python scripts/recortar-laminas.py "<carpeta>"`. Para regenerar la lista: `node scripts/laminas-fotos.mjs`.
+
+Pendiente: prueba real en WhatsApp con 927690949 (sin enviar) y limpieza de carpetas (esperando OK de Eduardo).
