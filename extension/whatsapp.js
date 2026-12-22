@@ -378,6 +378,8 @@
       report(p.id, '8/8', 'texto preparado; revisa y presiona Enviar');
     }
     if (p.documento?.datos) report(p.id, 'texto enviado; puedes preparar la malla');
+    // Se ofrece tipificar ya (por si la detección del envío falla); al detectar el envío se confirma.
+    chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'whatsapp', preparado: true, id: p.id, telefono: p.telefono, texto: solicitudTexto.get(p.id) || '' }).catch(() => {});
     vigilarEnvio(p, salientes());
     return { ok: true, motivo: 'Flujo preparado y confirmado; revisa y envía manualmente.' };
   }
@@ -391,7 +393,7 @@
       if (ordenActual !== p.id || Date.now() > fin) { clearInterval(t); return; }
       if (salientes() > antes) {
         clearInterval(t);
-        chrome.runtime.sendMessage({ tipo: 'st-enviado-wa', id: p.id, telefono: p.telefono, texto: solicitudTexto.get(p.id) || '' }).catch(() => {});
+        chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'whatsapp', id: p.id, telefono: p.telefono, texto: solicitudTexto.get(p.id) || '' }).catch(() => {});
         show('enviado', 'puedes tipificar en el CRM', '#073b35');
       }
     }, 1000);

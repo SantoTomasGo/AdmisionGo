@@ -389,6 +389,8 @@ export default function Atender() {
     const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] });
     const r = await abrirEnOutlook(eml, nombreEml(asunto));
     avisar(r.motivo);
+    // La extensión ofrece tipificar en el CRM con "Correo" como medio y este texto como nota.
+    window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
     await registrar('outlook');
   }
   async function pdf() {

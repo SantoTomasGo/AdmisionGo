@@ -139,27 +139,34 @@
     if (!envio?.texto || Date.now() - (envio.fecha || 0) > 3 * 3600000) return;
     envioPendiente = envio;
     plegar(false);
-    setCapsule('WhatsApp enviado', `${envio.nombre || envio.telefono}: ¿tipificar como Contactado?`);
+    const medio = envio.medio === 'correo' ? 'Correo' : 'WhatsApp';
+    const quien = envio.nombre || envio.telefono || envio.email;
+    if (envio.medio === 'correo') setCapsule('correo listo', `${quien}: cuando lo envíes, tipifica como Contactado`);
+    else if (envio.preparado) setCapsule('WhatsApp preparado', `${quien}: cuando lo envíes, tipifica como Contactado`);
+    else setCapsule('WhatsApp enviado', `${quien}: ¿tipificar como Contactado?`);
     if (!botonTipificar) {
-      botonTipificar = botonCapsula('Tipificar: Contactado', () => tipificar().catch((e) => setCapsule('error', e.message)), true);
+      botonTipificar = botonCapsula('Tipificar', () => tipificar().catch((e) => setCapsule('error', e.message)), true);
       botonCapsula('Copiar nota', () => copiar(envioPendiente?.texto || '', 'la nota'));
     }
-    botonTipificar.title = 'Contactado · WhatsApp · mañana 09:00 · nota = mensaje enviado';
+    botonTipificar.textContent = `Tipificar: Contactado (${medio})`;
+    botonTipificar.title = `Contactado · ${medio} · mañana 09:00 · nota = mensaje enviado`;
   }
 
   async function llenarAgendamiento(dialogo, envio) {
-    setCapsule('agendamiento', 'eligiendo WhatsApp');
+    const medio = envio.medio === 'correo' ? 'Correo' : 'WhatsApp';
+    const reMedio = envio.medio === 'correo' ? /^Correo$/i : /^WhatsApp$/i;
+    setCapsule('agendamiento', `eligiendo ${medio}`);
     const tipo = controlDeEtiqueta(dialogo, /^Tipo$/i);
     if (tipo instanceof HTMLSelectElement) {
-      const op = Array.from(tipo.options).find((o) => /whats/i.test(o.textContent));
-      if (!op) throw new Error('el campo Tipo no tiene la opción WhatsApp');
+      const op = Array.from(tipo.options).find((o) => reMedio.test(o.textContent.trim()));
+      if (!op) throw new Error(`el campo Tipo no tiene la opción ${medio}`);
       fijarValor(tipo, op.value);
     } else if (tipo) {
       clic(tipo);
-      const op = await esperar(() => opcionVisible(/^WhatsApp$/i), 3000);
-      if (!op) throw new Error('no encontré WhatsApp en el campo Tipo; elígelo tú');
+      const op = await esperar(() => opcionVisible(reMedio), 3000);
+      if (!op) throw new Error(`no encontré ${medio} en el campo Tipo; elígelo tú`);
       clic(op);
-    } else throw new Error('no encontré el campo Tipo; elige WhatsApp tú');
+    } else throw new Error(`no encontré el campo Tipo; elige ${medio} tú`);
 
     setCapsule('agendamiento', 'fecha: mañana 09:00');
     const fecha = dialogo.querySelector('input[type="datetime-local"]') || controlDeEtiqueta(dialogo, /^Fecha y hora$/i);
@@ -183,7 +190,7 @@
     b.remove();
     if (!cerrado) return setCapsule('aviso', 'el popup sigue abierto');
     const ok = await esperar(() => /\bContactado\b/.test(textoDe(panel())), 6000);
-    if (ok) { setCapsule('tipificado', 'Contactado · WhatsApp · agendado para mañana'); envioPendiente = null; botonTipificar?.remove(); botonTipificar = null; }
+    if (ok) { setCapsule('tipificado', `Contactado · ${medio} · agendado para mañana`); envioPendiente = null; botonTipificar?.remove(); botonTipificar = null; }
     else setCapsule('aviso', 'el popup se cerró; revisa que el estado diga Contactado');
   }
 
@@ -193,7 +200,8 @@
     const dialog = panel();
     const lead = leadDelPanel(dialog);
     if (!lead) throw new Error('abre el panel del lead en el CRM y vuelve a presionar Tipificar');
-    if (envio.telefono && lead.telefono && !mismoTelefono(envio.telefono, lead.telefono)) throw new Error(`el panel abierto es de ${lead.nombre}, no del número enviado (${envio.telefono})`);
+    const mismoCorreo = envio.email && lead.email && envio.email.trim().toLowerCase() === lead.email.trim().toLowerCase();
+    if (!mismoCorreo && envio.telefono && lead.telefono && !mismoTelefono(envio.telefono, lead.telefono)) throw new Error(`el panel abierto es de ${lead.nombre}, no de ${envio.nombre || envio.telefono}`);
     let agendar = dialogoAgendar();
     if (!agendar) {
       setCapsule('estado', `cambiando ${lead.estado || 'estado'} → Contactado`);

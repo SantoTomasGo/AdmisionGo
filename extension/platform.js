@@ -112,6 +112,13 @@
     if (message.stage === 'error' && mallaButton) mallaButton.disabled = false; // se puede reintentar
   });
   window.addEventListener('message', (event) => {
+    if (vigente() && event.source === window && event.data?.fuente === 'admision-st' && event.data.tipo === 'correo-enviado') {
+      const { nombre, telefono, email, texto } = event.data;
+      pedir({ tipo: 'st-enviado', medio: 'correo', nombre, telefono, email, texto }, () => {});
+      setStatus('correo listo', 'en el CRM puedes tipificar como Contactado (Correo)');
+    }
+  });
+  window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'whatsapp' || !event.data.id) return;
     const { id, telefono, texto, imagen, documento } = event.data;
     limpiarBotones();
