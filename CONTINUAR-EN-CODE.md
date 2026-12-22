@@ -279,3 +279,5 @@ Pendiente:
 
 - Recorrido: ritmo variable por día (factor 0,85–1,4, tope 24–30, pausa larga 6–12 min cada 7–13 mensajes, pausas extra al azar); tarjeta grande en pantalla con reloj y barra de avance durante las esperas.
 
+- Outlook web: ignora la misma solicitud repetida en 3 min y reconoce el borrador abierto por la burbuja del destinatario (no solo el texto del campo); antes daba «no abrió el correo nuevo» con el correo ya armado.
+

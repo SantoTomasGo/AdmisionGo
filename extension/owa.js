@@ -42,13 +42,16 @@
     }
     const destinoBase = String(m.para || '').trim().replace(/[;,\s]+$/g, '').toLowerCase();
     const visibles = () => Array.from(document.querySelectorAll(PARA.join(','))).filter(visible);
+    // El destinatario ya convertido en contacto queda fuera del campo editable: se mira toda la fila «Para».
+    const filaPara = (e) => { let x = e; for (let i = 0; i < 4 && x?.parentElement; i++) x = x.parentElement; return x || e; };
+    const tieneDestino = (e) => destinoBase && ((filaPara(e).innerText || '') + ' ' + Array.from(filaPara(e).querySelectorAll('[aria-label],[title]')).map((x) => `${x.getAttribute('aria-label') || ''} ${x.getAttribute('title') || ''}`).join(' ')).toLowerCase().includes(destinoBase);
     // 1º un Para nuevo; 2º uno vacío (Outlook a veces reutiliza el mismo); 3º un borrador abierto que ya es
     // para este mismo destinatario (quedó de un intento anterior): se reutiliza en vez de fallar.
     let para = await esperar(() => visibles().find((e) => !previos.has(e)), 12000)
       || visibles().find((e) => !(e.innerText || '').trim())
-      || visibles().find((e) => destinoBase && (e.innerText || '').toLowerCase().includes(destinoBase));
+      || visibles().find(tieneDestino);
     if (!para) throw new Error('Outlook web no abrió el correo nuevo (cierra el borrador abierto y reintenta)');
-    const reutilizado = destinoBase && (para.innerText || '').toLowerCase().includes(destinoBase);
+    const reutilizado = tieneDestino(para);
     // Todo lo demás se busca dentro de ESTE correo (el contenedor que tiene su Para y su cuerpo).
     let caja = para.parentElement;
     while (caja && caja !== document.body && !caja.querySelector(CUERPO.join(','))) caja = caja.parentElement;
@@ -162,9 +165,14 @@
   }
 
   let cola = Promise.resolve();
+  // Misma solicitud dos veces (dos pestañas de AdmisionGo o un reintento): la segunda se ignora 3 minutos.
+  const recientes = new Map();
   chrome.runtime.onMessage.addListener((m, _s, responder) => {
     if (m?.tipo === 'st-owa-ping') { responder({ listo: true }); return false; }
     if (m?.tipo !== 'st-owa-redactar') return false;
+    const clave = `${String(m.para || '').trim().toLowerCase()}|${String(m.asunto || '').trim()}`;
+    if (Date.now() - (recientes.get(clave) || 0) < 3 * 60000) { responder({ ok: true, duplicado: true }); return false; }
+    recientes.set(clave, Date.now());
     cola = cola.then(() => redactar(m)).then(responder, (e) => { avisar('error', e.message); responder({ ok: false, motivo: e.message }); });
     return true;
   });
