@@ -104,6 +104,8 @@
     const { tipo: _t, fuente: _f, ...f } = event.data;
     const cambios = { admisiongoFlujoUno: { ...f, hasta: Date.now() + 20 * 60000 } };
     if (f.correoSolo && f.email) cambios.admisiongoCorreoAuto = { email: f.email, hasta: Date.now() + 20 * 60000 };
+    // «Enviar el WhatsApp solo» del uno a uno (decisión de Eduardo, 22-12-2026): whatsapp.js presiona Enviar para este número.
+    if (f.wspAuto && f.telefono) cambios.admisiongoEnvioAuto = { telefono: f.telefono, hasta: Date.now() + 4 * 60000 };
     chrome.storage.local.set(cambios).catch(() => {});
   });
   // Uno a uno semiautomático: el ejecutivo marca «Enviar el correo solo» y/o «Tipificar solo en el CRM».

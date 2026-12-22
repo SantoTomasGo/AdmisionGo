@@ -230,16 +230,17 @@ export default function Atender() {
   const arrastrando = useRef(null);
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
-  const [outlookWeb, setOutlookWeb] = useState(() => Boolean(leerAdjuntos().outlookWeb));
+  const [outlookWeb, setOutlookWeb] = useState(() => leerAdjuntos().outlookWeb2 !== false); // por defecto activo (decisión de Eduardo, 22-12-2026)
   // Uno a uno semiautomático (lo elige el ejecutivo): el correo de Outlook web se envía solo y/o
   // el CRM tipifica solo como Contactado apenas se confirma el envío.
-  const [correoSolo, setCorreoSolo] = useState(() => Boolean(leerAdjuntos().correoSolo));
+  const [correoSolo, setCorreoSolo] = useState(() => leerAdjuntos().correoSolo2 !== false);
   // Flujo uno a uno: qué hace la extensión sola después del primer envío (lo elige el ejecutivo; se recuerda).
-  const [flujo, setFlujo] = useState(() => ({ wspCrm: false, correo: false, tipificar: true, cerrar: false, abierto: true, ...(leerAdjuntos().flujoUno || {}) }));
-  const cambiarFlujo = (k, v) => { const n = { ...flujo, [k]: v }; setFlujo(n); guardarAdjunto('flujoUno', n); };
+  // Por defecto todo activo; tipificar es obligatorio siempre (decisión de Eduardo, 22-12-2026).
+  const [flujo, setFlujo] = useState(() => ({ wspAuto: true, wspCrm: true, correo: true, cerrar: true, abierto: true, ...(leerAdjuntos().flujoUno2 || {}), tipificar: true }));
+  const cambiarFlujo = (k, v) => { const n = { ...flujo, [k]: v, tipificar: true }; setFlujo(n); guardarAdjunto('flujoUno2', n); };
   const avisarFlujo = () => {
-    if (params.get('auto') === '1' || celular || !(flujo.wspCrm || flujo.correo || flujo.tipificar || flujo.cerrar)) return;
-    window.postMessage({ fuente: 'admision-st', tipo: 'flujo-uno', nombre: cli.nombre, telefono: cli.telefono, email: cli.email?.trim() || '', carrera: carrera?.nombre || '', plantilla: plantillaIdActiva || '', ...flujo, correo: flujo.correo && Boolean(cli.email?.trim()), correoSolo: flujo.correo }, '*');
+    if (params.get('auto') === '1' || celular) return;
+    window.postMessage({ fuente: 'admision-st', tipo: 'flujo-uno', nombre: cli.nombre, telefono: cli.telefono, email: cli.email?.trim() || '', carrera: carrera?.nombre || '', plantilla: plantillaIdActiva || '', ...flujo, correo: flujo.correo && Boolean(cli.email?.trim()), correoSolo: flujo.correo || (canal === 'outlook' && correoSolo), tipificar: true, wspAuto: canal === 'whatsapp' && flujo.wspAuto }, '*');
   };
   // La extensión lee esta preferencia en el CRM al terminar el envío.
   useEffect(() => { setConFicha(leerAdjuntos().ficha); setConMalla(leerAdjuntos().malla); }, [tipo, canal, carreraId]);
@@ -586,8 +587,8 @@ export default function Atender() {
   ));
   const opcionesEnvio = (
     <div className="at-incluye" role="group" aria-label="Qué incluye el envío">
-      {canal === 'outlook' && <label className="at-check" title="Redacta el correo en Outlook web (outlook.cloud.microsoft) en vez de abrir el Outlook de escritorio. Tú revisas y presionas Enviar."><input type="checkbox" checked={outlookWeb} onChange={(e) => { setOutlookWeb(e.target.checked); guardarAdjunto('outlookWeb', e.target.checked); }} /> Outlook web</label>}
-      {canal === 'outlook' && outlookWeb && <label className="at-check" title="Outlook web presiona Enviar solo para este destinatario."><input type="checkbox" checked={correoSolo} onChange={(e) => { setCorreoSolo(e.target.checked); guardarAdjunto('correoSolo', e.target.checked); }} /> Enviar solo</label>}
+      {canal === 'outlook' && <label className="at-check" title="Redacta el correo en Outlook web (outlook.cloud.microsoft) en vez de abrir el Outlook de escritorio. Tú revisas y presionas Enviar."><input type="checkbox" checked={outlookWeb} onChange={(e) => { setOutlookWeb(e.target.checked); guardarAdjunto('outlookWeb2', e.target.checked); }} /> Outlook web</label>}
+      {canal === 'outlook' && outlookWeb && <label className="at-check" title="Outlook web presiona Enviar solo para este destinatario."><input type="checkbox" checked={correoSolo} onChange={(e) => { setCorreoSolo(e.target.checked); guardarAdjunto('correoSolo2', e.target.checked); }} /> Enviar solo</label>}
       {fichaCarrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
       {fichaCarrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
       {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto('malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
@@ -604,12 +605,13 @@ export default function Atender() {
   // Flujo uno a uno: se elige aquí; la extensión lo hace solo apenas envías el primer mensaje.
   const flujoUnoUI = !celular && params.get('auto') !== '1' && (
     <details className="at-flujo" open={flujo.abierto ?? false} onToggle={(e) => cambiarFlujo('abierto', e.currentTarget.open)}>
-      <summary><b>Flujo después de enviar</b><span>{[flujo.wspCrm && 'WhatsApp CRM', flujo.correo && 'correo', flujo.tipificar && 'tipificar', flujo.cerrar && 'cerrar ficha'].filter(Boolean).join(' · ') || 'nada automático'}</span></summary>
-      <p>Cuando envíes el primer mensaje, la extensión hace sola lo que marques, a la vista en el CRM:</p>
+      <summary><b>Flujo después de enviar</b><span>{[canal === 'whatsapp' && flujo.wspAuto && 'WhatsApp solo', flujo.wspCrm && 'WhatsApp CRM', flujo.correo && 'correo', flujo.tipificar && 'tipificar', flujo.cerrar && 'cerrar ficha'].filter(Boolean).join(' · ') || 'nada automático'}</span></summary>
+      <p>Después de cada envío la extensión te lleva al CRM y hace sola lo marcado, a la vista. Tipificar es obligatorio:</p>
       <div className="at-flujo-op">
+        {canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={flujo.wspAuto} onChange={(e) => cambiarFlujo('wspAuto', e.target.checked)} /> Enviar el WhatsApp solo</label>}
         {<label className="at-check"><input type="checkbox" checked={flujo.wspCrm} onChange={(e) => cambiarFlujo('wspCrm', e.target.checked)} /> Plantilla del WhatsApp del CRM</label>}
         {canal === 'whatsapp' && <label className="at-check" title={cli.email ? '' : 'Este postulante no tiene correo'}><input type="checkbox" checked={flujo.correo} disabled={!cli.email} onChange={(e) => cambiarFlujo('correo', e.target.checked)} /> Correo por Outlook web (se envía solo)</label>}
-        <label className="at-check"><input type="checkbox" checked={flujo.tipificar} onChange={(e) => cambiarFlujo('tipificar', e.target.checked)} /> Tipificar Contactado en el CRM</label>
+        <label className="at-check" title="Siempre se tipifica después de enviar"><input type="checkbox" checked disabled /> Tipificar Contactado en el CRM (siempre)</label>
         <label className="at-check"><input type="checkbox" checked={flujo.cerrar} onChange={(e) => cambiarFlujo('cerrar', e.target.checked)} /> Cerrar la ficha del lead</label>
       </div>
     </details>

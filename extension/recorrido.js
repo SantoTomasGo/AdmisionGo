@@ -222,14 +222,29 @@
     return true;
   }
 
+  // Si el lead no está en la página, se busca por teléfono (o correo) en el buscador del CRM, a la vista.
+  async function buscarEnCrm(lead) {
+    const caja = Array.from(document.querySelectorAll('input[type="search"], input[placeholder]')).find((i) => visible(i) && !i.closest('[role="dialog"]') && /buscar|search/i.test(`${i.placeholder} ${i.getAttribute('aria-label') || ''}`));
+    if (!caja) return null;
+    const clave = String(lead.telefono || '').replace(/\D/g, '').slice(-9) || lead.email || lead.nombre;
+    await marcar(caja, 'buscando', `${lead.nombre} (${clave})`);
+    const fijar = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    caja.focus(); fijar.call(caja, clave);
+    caja.dispatchEvent(new Event('input', { bubbles: true })); caja.dispatchEvent(new Event('change', { bubbles: true }));
+    caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+    return esperar(() => filas().map(datosFila).find((x) => mismoTelefono(x.telefono, lead.telefono) || (lead.email && textoDe(x.tr).toLowerCase().includes(lead.email.toLowerCase()))), 10000);
+  }
+
   async function tipificarLead(lead) {
     await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
     await pausa(800);
     // El panel pudo cerrarse mientras estabas en WhatsApp: se vuelve a abrir el mismo lead.
     const abierto = leadDelPanel(panel());
     if (!abierto || !mismoTelefono(abierto.telefono, lead.telefono)) {
-      const f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, lead.telefono));
+      let f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, lead.telefono));
+      if (!f) f = await buscarEnCrm(lead);
       if (f) await abrirLead(f);
+      else log('buscando', `${lead.nombre}: no lo encontré en la lista del CRM; ábrelo tú y lo tipifico`);
     }
     // Regla: el lead no se deja sin tipificar. Si la vía automática falla, se espera a que lo tipifiques
     // tú en el CRM (el estado del panel pasa a Contactado) o presiones Siguiente.
@@ -268,7 +283,7 @@
       const chk = (clave, texto, ayuda) => {
         const l = document.createElement('label');
         Object.assign(l.style, { display: 'flex', gap: '10px', alignItems: 'flex-start', padding: '8px 10px', margin: '4px 0', borderRadius: '10px', background: '#EEF6F4', cursor: 'pointer' });
-        const i = document.createElement('input'); i.type = 'checkbox'; i.checked = Boolean(config[clave]); i.dataset.clave = clave; i.style.marginTop = '3px';
+        const i = document.createElement('input'); i.type = 'checkbox'; i.checked = clave === 'tipificar' || Boolean(config[clave]); i.disabled = clave === 'tipificar'; i.dataset.clave = clave; i.style.marginTop = '3px';
         l.append(i); const t = document.createElement('span'); t.innerHTML = `<b>${texto}</b><br><span style="font-size:12px;color:#4b6b66">${ayuda}</span>`; l.append(t);
         v.append(l); return i;
       };
@@ -276,7 +291,7 @@
         chk('gWeb', 'WhatsApp Web', 'Envía la ficha y el mensaje de la plantilla elegida en AdmisionGo.'),
         chk('gCrm', 'WhatsApp del CRM', 'Presiona la plantilla del botón verde (si el lead tiene plantillas disponibles).'),
         chk('gCorreo', 'Correo por Outlook web', 'Redacta y envía el correo en outlook.cloud.microsoft (si el lead tiene correo).'),
-        chk('tipificar', 'Tipificar en el CRM', 'Contactado + medio + mañana 09:00 + nota con el mensaje, y confirma "Agendar y cambiar estado".'),
+        chk('tipificar', 'Tipificar en el CRM (siempre)', 'Obligatorio después de cada envío. Contactado + medio + mañana 09:00 + nota con el mensaje, y confirma "Agendar y cambiar estado".'),
         chk('cerrar', 'Cerrar la ficha del lead', 'Al terminar cada lead, antes de pasar al siguiente.'),
       ];
       const ritmo = document.createElement('p');
@@ -327,7 +342,7 @@
       await pausa(1200);
       if (f.wspCrm && envio.medio !== 'correo-crm') await porWhatsAppCrm(lead);
       if (f.correo && envio.medio !== 'correo' && lead.email) await porCorreo(lead);
-      if (f.tipificar) await tipificarLead(lead);
+      await tipificarLead(lead); // es ley: siempre se tipifica
       if (f.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); await cerrarPanel(); }
       log('flujo uno a uno', `${lead.nombre}: listo`);
     } catch (e) { log('flujo uno a uno', `${lead.nombre}: ${e.message}`); }
@@ -356,7 +371,7 @@
     corriendo = true; pausado = false; detener = false; mostrarControles();
     caja.style.display = 'none';
     const hechos = new Set();
-    const gestiones = [config.gWeb && 'WhatsApp Web', config.gCrm && 'WhatsApp CRM', config.gCorreo && 'correo', config.tipificar && 'tipificar', config.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');
+    const gestiones = [config.gWeb && 'WhatsApp Web', config.gCrm && 'WhatsApp CRM', config.gCorreo && 'correo', 'tipificar', config.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');
     log('recorrido', `${gestiones} · ${filas().length} leads en pantalla`);
     let n = 0;
     try {
@@ -383,7 +398,7 @@
           if (e && !/^Sin WhatsApp/.test(e.texto || '')) await guardar('admisiongoUltimoEnvio', { ...e, texto: `Sin WhatsApp: el número ${lead.telefono} no está en WhatsApp. Contactado por correo.\n\n${e.texto || ''}` });
         }
         if (detener) break;
-        if (contactado && config.tipificar) { paso('tipificando en el CRM'); await tipificarLead(lead); }
+        if (contactado) { paso('tipificando en el CRM'); await tipificarLead(lead); } // es ley: siempre se tipifica
         if (detener) break;
         // Cierra la ficha lateral de este cliente antes de pasar al siguiente.
         if (config.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); paso('cerrando la ficha'); await cerrarPanel(); }

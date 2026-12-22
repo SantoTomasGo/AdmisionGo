@@ -257,3 +257,5 @@ Pendiente:
 
 - Recorrido: no tipificaba porque daba por «Contactado» al ver esa palabra en el historial del panel («Contactado → Reasignación Histórica»); ahora mira solo el selector de estado actual.
 
+- Tipificar es ley: después de cada envío (uno a uno y recorrido) siempre tipifica; si el lead no está en la lista, lo busca con el buscador del CRM y lo abre. Uno a uno: todo marcado por defecto (nuevas claves flujoUno2/outlookWeb2/correoSolo2), incluso «Enviar el WhatsApp solo» (admisiongoEnvioAuto desde platform.js).
+
