@@ -232,6 +232,10 @@ export default function Atender() {
   const [conMalla, setConMalla] = useState(true);
   const [conWspCrm, setConWspCrm] = useState(() => Boolean(leerAdjuntos().wspCrm));
   const [outlookWeb, setOutlookWeb] = useState(() => Boolean(leerAdjuntos().outlookWeb));
+  // Uno a uno semiautomático (lo elige el ejecutivo): el correo de Outlook web se envía solo y/o
+  // el CRM tipifica solo como Contactado apenas se confirma el envío.
+  const [correoSolo, setCorreoSolo] = useState(() => Boolean(leerAdjuntos().correoSolo));
+  const [tipificarSolo, setTipificarSolo] = useState(() => Boolean(leerAdjuntos().tipificarSolo));
   // La extensión lee esta preferencia en el CRM al terminar el envío.
   useEffect(() => { window.postMessage({ fuente: 'admision-st', tipo: 'wsp-crm', activo: conWspCrm }, '*'); }, [conWspCrm]);
   useEffect(() => { setConFicha(leerAdjuntos().ficha); setConMalla(leerAdjuntos().malla); }, [tipo, canal, carreraId]);
@@ -370,6 +374,7 @@ export default function Atender() {
   };
 
   async function enviarWsp(turno) {
+    if (tipificarSolo && !celular && params.get('auto') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'auto-uno', email: cli.email?.trim(), telefono: cli.telefono, tipificar: true }, '*');
     if (celular) {
       const archivos = [conFicha && ficha && fichaCarrera && new File([ficha.blob], `${fichaCarrera.nombre}.png`, { type: 'image/png' }), conMalla && malla && new File([malla.blob], malla.nombre, { type: 'application/pdf' })];
       const c = await compartirEnCelular(texto, archivos);
@@ -409,7 +414,9 @@ export default function Atender() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
     const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] };
     let r;
-    if (outlookWeb || params.get('owa') === '1' || params.get('auto') === '1') r = await abrirEnOutlookWeb({ ...datosCorreo, nombre: cli.nombre, telefono: cli.telefono });
+    const usaWeb = outlookWeb || params.get('owa') === '1' || params.get('auto') === '1';
+    if (usaWeb && params.get('auto') !== '1' && (correoSolo || tipificarSolo)) window.postMessage({ fuente: 'admision-st', tipo: 'auto-uno', email: cli.email?.trim(), telefono: cli.telefono, correo: correoSolo, tipificar: tipificarSolo }, '*');
+    if (usaWeb) r = await abrirEnOutlookWeb({ ...datosCorreo, nombre: cli.nombre, telefono: cli.telefono });
     else r = await abrirEnOutlook(await armarEml(datosCorreo), nombreEml(asunto));
     avisar(r.motivo);
     if (!r.ok) return;
@@ -561,6 +568,9 @@ export default function Atender() {
   const opcionesEnvio = (
     <div className="at-incluye" role="group" aria-label="Qué incluye el envío">
       {canal === 'outlook' && <label className="at-check" title="Redacta el correo en Outlook web (outlook.cloud.microsoft) en vez de abrir el Outlook de escritorio. Tú revisas y presionas Enviar."><input type="checkbox" checked={outlookWeb} onChange={(e) => { setOutlookWeb(e.target.checked); guardarAdjunto('outlookWeb', e.target.checked); }} /> Outlook web</label>}
+      {canal === 'outlook' && outlookWeb && <label className="at-check" title="Outlook web presiona Enviar solo para este destinatario."><input type="checkbox" checked={correoSolo} onChange={(e) => { setCorreoSolo(e.target.checked); guardarAdjunto('correoSolo', e.target.checked); }} /> Enviar solo</label>}
+      {canal === 'whatsapp' && <label className="at-check" title="Cuando envíes el WhatsApp, el CRM tipifica solo como Contactado y agenda."><input type="checkbox" checked={tipificarSolo} onChange={(e) => { setTipificarSolo(e.target.checked); guardarAdjunto('tipificarSolo', e.target.checked); }} /> Tipificar solo</label>}
+      {canal === 'outlook' && outlookWeb && <label className="at-check" title="Cuando se envíe el correo, el CRM tipifica solo como Contactado y agenda."><input type="checkbox" checked={tipificarSolo} onChange={(e) => { setTipificarSolo(e.target.checked); guardarAdjunto('tipificarSolo', e.target.checked); }} /> Tipificar solo</label>}
       {canal === 'whatsapp' && <label className="at-check" title="Al enviar, la extensión te deja destacado en el CRM el botón verde de plantilla de este lead. Tú lo presionas."><input type="checkbox" checked={conWspCrm} onChange={(e) => { setConWspCrm(e.target.checked); guardarAdjunto('wspCrm', e.target.checked); }} /> También WhatsApp CRM</label>}
       {fichaCarrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
       {fichaCarrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}

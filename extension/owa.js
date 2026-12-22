@@ -41,7 +41,18 @@
     }
     await pausa(500);
     // 2) Destinatario: se escribe y se cierra con ";" para que Outlook lo convierta en contacto.
-    if (m.para) { para.focus(); document.execCommand('insertText', false, `${m.para};`); await pausa(800); }
+    // Solo el correo, sin «;» ni espacios: Outlook lo convierte en contacto con Enter (o al salir del campo).
+    const destino = String(m.para || '').trim().replace(/[;,\s]+$/g, '').replace(/^[;,\s]+/g, '');
+    if (destino) {
+      para.focus();
+      document.execCommand('insertText', false, destino);
+      await pausa(1200);
+      for (const t of ['keydown', 'keyup']) para.dispatchEvent(new KeyboardEvent(t, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+      await pausa(700);
+      // Si quedó texto suelto con caracteres de más (p. ej. «correo;»), se limpia.
+      const suelto = (para.innerText || '').trim();
+      if (/[;,]\s*$/.test(suelto)) { para.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, destino); await pausa(600); }
+    }
     // 3) Asunto.
     const asunto = buscar(ASUNTO);
     if (asunto) fijarInput(asunto, m.asunto || ''); else notas.push('escribe tú el asunto');

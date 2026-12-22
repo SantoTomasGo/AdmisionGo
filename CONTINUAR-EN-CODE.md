@@ -236,3 +236,7 @@ Pendiente:
 
 - Postulantes: botón «N gestiones ›» en Última gestión despliega un historial cronológico (agrupado por día, hora + canal + asunto/texto), animado con extensión y retracción, diseño plano sin degradados. interacciones.conteos() en local y supabase.
 
+- Recorrido: parte siempre desde https://www.crmstol.com/remarketing (si no está ahí, navega y parte solo al cargar; bandera admisiongoIniciarEnRemarketing).
+- Outlook web: destinatario sin «;» ni caracteres extra; se confirma con Enter y se limpia si queda texto suelto.
+- Uno a uno semiautomático: checks «Enviar solo» (Outlook web) y «Tipificar solo» (WhatsApp y Outlook web) → mensaje auto-uno → storage admisiongoCorreoAuto / admisiongoTipificarAuto (10 min); crm.js tipifica solo al confirmarse el envío.
+

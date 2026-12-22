@@ -289,8 +289,28 @@
     });
   }
 
+  (async () => {
+    const t = await leer('admisiongoIniciarEnRemarketing', 0);
+    if (!t || Date.now() - t > 2 * 60000 || !enRemarketingCarga()) return;
+    await chrome.storage.local.remove('admisiongoIniciarEnRemarketing').catch(() => {});
+    log('recorrido', 'vista Remarketing abierta; esperando la lista de leads');
+    if (await esperar(() => filas().length > 0, 30000)) iniciar();
+    else log('recorrido', 'la lista de Remarketing no cargó; filtra la bandeja y presiona Iniciar');
+  })();
+  function enRemarketingCarga() { return location.pathname.replace(/\/+$/, '') === '/remarketing'; }
+
   // ---------- Recorrido ----------
+  // El recorrido masivo parte siempre desde la vista Remarketing del CRM (ícono azul «ST» de arriba):
+  // es la que funciona para todos, también para los ejecutivos de troncal (decisión de Eduardo, 22-12-2026).
+  const RUTA_REMARKETING = '/remarketing';
+  const enRemarketing = () => location.pathname.replace(/\/+$/, '') === RUTA_REMARKETING;
   async function iniciar() {
+    if (!enRemarketing()) {
+      await guardar('admisiongoIniciarEnRemarketing', Date.now());
+      log('recorrido', 'voy a la vista Remarketing del CRM; el recorrido parte solo al cargar');
+      location.href = `${location.origin}${RUTA_REMARKETING}`;
+      return;
+    }
     config = { ...config, ...FIJO };
     if (!filas().length) return log('recorrido', 'abre la bandeja del CRM con la lista de leads (filtrada como quieras) y vuelve a presionar Iniciar');
     const elegido = await preguntarGestiones();

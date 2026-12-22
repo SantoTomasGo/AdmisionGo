@@ -98,6 +98,16 @@
     window.postMessage({ fuente: 'admision-st-ext', tipo: 'eml-recibido', id }, '*');
     pedir({ tipo: 'st-eml', nombre, eml }, (r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'eml-listo', id, ...(r || {}) }, '*'));
   });
+  // Uno a uno semiautomático: el ejecutivo marca «Enviar el correo solo» y/o «Tipificar solo en el CRM».
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'auto-uno') return;
+    const { email, telefono, correo, tipificar } = event.data;
+    const hasta = Date.now() + 10 * 60000;
+    const cambios = {};
+    if (correo && email) cambios.admisiongoCorreoAuto = { email, hasta };
+    if (tipificar) cambios.admisiongoTipificarAuto = { email: email || '', telefono: telefono || '', hasta };
+    chrome.storage.local.set(cambios).catch(() => {});
+  });
   // Correo por Outlook web: AdmisionGo manda el correo armado y la extensión lo redacta en Outlook web.
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'outlook-web') return;

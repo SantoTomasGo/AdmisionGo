@@ -172,6 +172,20 @@
     else if (envio.preparado) setCapsule('WhatsApp preparado', `${quien}: cuando lo envíes, tipifica como Contactado`);
     else setCapsule('WhatsApp enviado', `${quien}: ¿tipificar como Contactado?`);
     if (envio.medio !== 'correo' && !envio.preparado) prepararWspCrm(envio);
+    // Uno a uno con «Tipificar solo en el CRM»: apenas se confirma el envío, el CRM se pone al frente y tipifica.
+    if (!envio.preparado) {
+      const { admisiongoTipificarAuto: a } = await chrome.storage.local.get('admisiongoTipificarAuto').catch(() => ({}));
+      const coincide = a && a.hasta > Date.now() && ((a.email && envio.email && a.email.trim().toLowerCase() === envio.email.trim().toLowerCase()) || (a.telefono && envio.telefono && mismoTelefono(a.telefono, envio.telefono)));
+      if (coincide) {
+        await chrome.storage.local.remove('admisiongoTipificarAuto').catch(() => {});
+        await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
+        setTimeout(async () => {
+          const C = globalThis.AdmisionGoCrm; const previo = C?.autoConfirmar;
+          if (C) C.autoConfirmar = true;
+          try { await intentarTipificar(); } finally { if (C) C.autoConfirmar = previo; }
+        }, 1500);
+      }
+    }
     if (!botonTipificar) {
       botonTipificar = botonCapsula('Tipificar', () => intentarTipificar(), true);
       botonNota?.remove();
