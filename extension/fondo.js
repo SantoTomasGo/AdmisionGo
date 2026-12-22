@@ -75,12 +75,21 @@ async function sendStageToOrigin(w, stageName, detail = '') {
   stage(w, stageName, detail);
 }
 
+// Pone al frente la pestaña que está trabajando (restaura la ventana si estaba minimizada):
+// así el ejecutivo ve en todo momento qué hace el recorrido.
+async function mostrarTab(tab) {
+  if (!tab?.id) return;
+  await chrome.tabs.update(tab.id, { active: true }).catch(() => {});
+  if (tab.windowId == null) return;
+  const v = await chrome.windows.get(tab.windowId).catch(() => null);
+  await chrome.windows.update(tab.windowId, { focused: true, ...(v?.state === 'minimized' ? { state: 'normal' } : {}) }).catch(() => {});
+}
+
 async function findOrOpenWhatsApp(w) {
   let tabs = await chrome.tabs.query({ url: WSP });
   let tab = tabs.find((t) => t.active) || tabs[0];
   if (!tab) tab = await chrome.tabs.create({ url: 'https://web.whatsapp.com/', active: true });
-  await chrome.tabs.update(tab.id, { active: true });
-  if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
+  await mostrarTab(tab);
   w.waTabId = tab.id;
   await sendStageToOrigin(w, 'WhatsApp Web encontrado');
   return tab;
@@ -130,6 +139,7 @@ function urlAdmisionGo(lead) {
   // Recorrido de la base: plantilla elegida y preparación automática (sin enviar).
   if (lead.plantilla) query.set('plantilla', lead.plantilla);
   if (lead.auto) query.set('auto', '1');
+  if (lead.owa) query.set('owa', '1'); // recorrido: correo por Outlook web
   return `${baseAdmisionGo}#/atender?${query}`;
 }
 
@@ -249,8 +259,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   }
   if (m?.tipo === 'st-enfocar' && sender.tab?.id != null) {
     // El recorrido vuelve a la pestaña del CRM para tipificar.
-    chrome.tabs.update(sender.tab.id, { active: true }).catch(() => {});
-    if (sender.tab.windowId != null) chrome.windows.update(sender.tab.windowId, { focused: true }).catch(() => {});
+    mostrarTab(sender.tab);
     respond?.({ ok: true });
     return false;
   }
@@ -275,7 +284,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       const URLS = ['https://outlook.cloud.microsoft/*', 'https://outlook.office.com/*', 'https://outlook.office365.com/*'];
       let [tab] = await chrome.tabs.query({ url: URLS });
       if (!tab) tab = await chrome.tabs.create({ url: 'https://outlook.cloud.microsoft/mail/', active: true });
-      else { await chrome.tabs.update(tab.id, { active: true }); await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+      else await mostrarTab(tab);
       // Espera a que Outlook y el script de la extensión estén listos (hasta 40 s).
       let listo = false;
       for (let i = 0; i < 80 && !listo; i++) { listo = Boolean(await chrome.tabs.sendMessage(tab.id, { tipo: 'st-owa-ping' }).catch(() => null)); if (!listo) await new Promise((r) => setTimeout(r, 500)); }

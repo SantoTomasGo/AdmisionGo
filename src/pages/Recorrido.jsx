@@ -63,7 +63,7 @@ export default function Recorrido() {
   return (
     <div className="col">
       <div className="titulo-fila"><h1>Recorrido de la base</h1></div>
-      <p className="suave">Recorre los leads que tengas en pantalla en la bandeja del CRM, uno por uno. Envía el WhatsApp (y, si lo eliges, la plantilla del WhatsApp del CRM), tipifica como Contactado, cierra la ficha y sigue con el siguiente. Puedes pausar o detener cuando quieras.</p>
+      <p className="suave">Recorre los leads que tengas en pantalla en la bandeja del CRM, uno por uno. Envía el WhatsApp (y, si lo eliges, la plantilla del WhatsApp del CRM), tipifica como Contactado, cierra la ficha y sigue con el siguiente. Al presionar Iniciar, en el CRM se abre una ventana para elegir qué gestiones hace (WhatsApp Web, WhatsApp del CRM, correo por Outlook web, tipificar, cerrar ficha). Cada pestaña se pone al frente mientras trabaja. Puedes pausar o detener cuando quieras.</p>
 
       <div className="rec-grid">
         <div className="card rec-config">

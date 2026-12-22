@@ -11,7 +11,7 @@
   const { cap, setCapsule, botonCapsula, marcar, pausa, clic, esperar, panel, leadDelPanel, textoDe, visible, dialogoAgendar, intentarTipificar, mismoTelefono, abrirAdmisionGo } = C;
 
   const MEDIOS = [['web', 'WhatsApp Web'], ['crm', 'WhatsApp del CRM'], ['correo', 'Correo (Outlook)'], ['web+crm', 'WhatsApp Web + WhatsApp CRM'], ['web+correo', 'WhatsApp Web + correo'], ['crm+correo', 'WhatsApp CRM + correo'], ['web+crm+correo', 'WhatsApp Web + CRM + correo']];
-  const DEFECTO = { medio: 'web', limite: 30, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
+  const DEFECTO = { medio: 'web', gWeb: true, gCrm: false, gCorreo: false, tipificar: true, cerrar: true, limite: 30, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
   const hoy = () => new Date().toLocaleDateString('sv-SE');
   const azar = (a, b) => Math.round(a + Math.random() * (b - a));
   const leer = async (k, d) => (await chrome.storage.local.get(k).catch(() => ({})))[k] ?? d;
@@ -150,6 +150,7 @@
   }
 
   async function abrirLead(f) {
+    await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); // el CRM al frente
     await cerrarPanel();
     await marcar(f.tr, 'abriendo contacto', f.nombre);
     clic(f.tr.cells[1] || f.tr);
@@ -200,7 +201,7 @@
     const desde = Date.now();
     // Con Outlook web activo en AdmisionGo, owa.js envía solo a este destinatario (5 minutos).
     await guardar('admisiongoCorreoAuto', { email: lead.email, hasta: Date.now() + 5 * 60000 });
-    abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true });
+    abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true, owa: true });
     log('correo', `${lead.nombre}: preparando el correo (Outlook web lo envía solo; en Outlook de escritorio, preséntalo tú)`);
     const r = await esperarO(envioNuevo(desde, 'correo', false), 5 * 60000);
     return Boolean(r && typeof r === 'object');
@@ -250,15 +251,66 @@
     }
   }
 
+  // ---------- Ventana previa: qué gestiones hace este recorrido ----------
+  function preguntarGestiones() {
+    return new Promise((listo) => {
+      const fondo = document.createElement('div');
+      Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: 2147483647, background: 'rgba(0,30,26,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Arial,sans-serif' });
+      const v = document.createElement('div');
+      Object.assign(v.style, { width: 'min(460px, 92vw)', background: '#fff', color: '#00362F', borderRadius: '16px', padding: '22px 24px', boxShadow: '0 20px 60px #0006', borderTop: '6px solid #F26549' });
+      const lista = filas().map(datosFila);
+      const van = lista.filter((x) => x.telefono && !(config.saltarContactados && /^Contactado$/i.test(x.estado)) && !(config.saltarTrabajados && reciente(trabajadoEl(x)))).length;
+      v.innerHTML = `<h2 style="margin:0 0 4px;font:700 20px Arial">Recorrido de la base</h2>
+        <p style="margin:0 0 14px;color:#4b6b66">${lista.length} leads en pantalla · irá a ${van} (salta contactados y trabajados).</p>
+        <b style="display:block;margin:6px 0">¿Qué gestiones hago en cada lead?</b>`;
+      const chk = (clave, texto, ayuda) => {
+        const l = document.createElement('label');
+        Object.assign(l.style, { display: 'flex', gap: '10px', alignItems: 'flex-start', padding: '8px 10px', margin: '4px 0', borderRadius: '10px', background: '#EEF6F4', cursor: 'pointer' });
+        const i = document.createElement('input'); i.type = 'checkbox'; i.checked = Boolean(config[clave]); i.dataset.clave = clave; i.style.marginTop = '3px';
+        l.append(i); const t = document.createElement('span'); t.innerHTML = `<b>${texto}</b><br><span style="font-size:12px;color:#4b6b66">${ayuda}</span>`; l.append(t);
+        v.append(l); return i;
+      };
+      const cajas = [
+        chk('gWeb', 'WhatsApp Web', 'Envía la ficha y el mensaje de la plantilla elegida en AdmisionGo.'),
+        chk('gCrm', 'WhatsApp del CRM', 'Presiona la plantilla del botón verde (si el lead tiene plantillas disponibles).'),
+        chk('gCorreo', 'Correo por Outlook web', 'Redacta y envía el correo en outlook.cloud.microsoft (si el lead tiene correo).'),
+        chk('tipificar', 'Tipificar en el CRM', 'Contactado + medio + mañana 09:00 + nota con el mensaje, y confirma "Agendar y cambiar estado".'),
+        chk('cerrar', 'Cerrar la ficha del lead', 'Al terminar cada lead, antes de pasar al siguiente.'),
+      ];
+      const ritmo = document.createElement('p');
+      Object.assign(ritmo.style, { margin: '12px 0 0', fontSize: '12px', color: '#4b6b66' });
+      ritmo.innerHTML = `Cuidado de tu WhatsApp: máximo <b>${config.limite}</b> hoy, ${config.min}–${config.max} s entre chats, pausa larga cada 10 y alto ante cualquier aviso. Lo cambias en ⚙.`;
+      const err = document.createElement('p'); Object.assign(err.style, { color: '#c0392b', margin: '8px 0 0', fontSize: '13px' });
+      const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' });
+      const boton = (t, pri) => { const b = document.createElement('button'); b.textContent = t; Object.assign(b.style, { border: 0, borderRadius: '999px', padding: '10px 18px', font: '700 14px Arial', cursor: 'pointer', background: pri ? '#004F45' : '#E3EEEB', color: pri ? '#fff' : '#00362F' }); return b; };
+      const cancelar = boton('Cancelar'), comenzar = boton('▶ Comenzar', true);
+      pie.append(cancelar, comenzar); v.append(ritmo, err, pie); fondo.append(v);
+      for (const t of ['pointerdown', 'mousedown', 'click', 'keydown', 'focusin']) fondo.addEventListener(t, (e) => e.stopPropagation());
+      document.documentElement.appendChild(fondo);
+      cancelar.onclick = () => { fondo.remove(); listo(null); };
+      comenzar.onclick = () => {
+        const r = Object.fromEntries(cajas.map((i) => [i.dataset.clave, i.checked]));
+        if (!r.gWeb && !r.gCrm && !r.gCorreo) { err.textContent = 'Elige al menos un envío (WhatsApp Web, WhatsApp del CRM o correo).'; return; }
+        fondo.remove();
+        listo({ ...r, medio: [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+') });
+      };
+    });
+  }
+
   // ---------- Recorrido ----------
   async function iniciar() {
     leerFormulario();
     if (!filas().length) return log('recorrido', 'abre la bandeja del CRM con la lista de leads (filtrada como quieras) y vuelve a presionar Iniciar');
+    const elegido = await preguntarGestiones();
+    if (!elegido) return log('recorrido', 'cancelado');
+    config = { ...config, ...elegido };
+    guardar('admisiongoRecorridoConfig', config);
     corriendo = true; pausado = false; detener = false; mostrarControles();
     caja.style.display = 'none';
     const hechos = new Set();
-    const nombreMedio = MEDIOS.find(([v]) => v === config.medio)?.[1];
-    log('recorrido', `${nombreMedio} · ${filas().length} leads en pantalla`);
+    const gestiones = [config.gWeb && 'WhatsApp Web', config.gCrm && 'WhatsApp CRM', config.gCorreo && 'correo', config.tipificar && 'tipificar', config.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');
+    log('recorrido', `${gestiones} · ${filas().length} leads en pantalla`);
+    let n = 0;
     try {
       while (!detener) {
         while (pausado && !detener) await pausa(500);
@@ -268,18 +320,19 @@
         hechos.add(f.telefono.replace(/\D/g, ''));
         const lead = await abrirLead(f);
         if (!lead) { log('aviso', `no pude abrir a ${f.nombre}; sigo con el siguiente`); continue; }
-        const medio = config.medio; // se lee en cada lead: puedes cambiarlo durante el recorrido
+        n += 1;
+        const paso = (t) => log(`lead ${n} · ${lead.nombre}`, t);
         let contactado = false;
-        if (medio.startsWith('web')) contactado = await porWhatsAppWeb(lead) || contactado;
+        if (config.gWeb) { paso('WhatsApp Web'); contactado = await porWhatsAppWeb(lead) || contactado; }
         if (detener) break;
-        if (medio.includes('crm')) contactado = await porWhatsAppCrm(lead) || contactado;
+        if (config.gCrm) { paso('WhatsApp del CRM'); contactado = await porWhatsAppCrm(lead) || contactado; }
         if (detener) break;
-        if (medio.includes('correo')) contactado = await porCorreo(lead) || contactado;
+        if (config.gCorreo) { paso('correo por Outlook web'); contactado = await porCorreo(lead) || contactado; }
         if (detener) break;
-        if (contactado) await tipificarLead(lead);
+        if (contactado && config.tipificar) { paso('tipificando en el CRM'); await tipificarLead(lead); }
         if (detener) break;
         // Cierra la ficha lateral de este cliente antes de pasar al siguiente.
-        await cerrarPanel();
+        if (config.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); paso('cerrando la ficha'); await cerrarPanel(); }
         await pausa(azar(1200, 2500));
       }
     } catch (e) {

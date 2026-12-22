@@ -402,13 +402,13 @@ export default function Atender() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
     const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] };
     let r;
-    if (outlookWeb) r = await abrirEnOutlookWeb({ ...datosCorreo, nombre: cli.nombre, telefono: cli.telefono });
+    if (outlookWeb || params.get('owa') === '1') r = await abrirEnOutlookWeb({ ...datosCorreo, nombre: cli.nombre, telefono: cli.telefono });
     else r = await abrirEnOutlook(await armarEml(datosCorreo), nombreEml(asunto));
     avisar(r.motivo);
     if (!r.ok) return;
     // La extensión ofrece tipificar en el CRM con "Correo" como medio y este texto como nota.
     // Con Outlook web, la extensión avisa sola cuando el correo se envía de verdad.
-    if (!outlookWeb) window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
+    if (!outlookWeb && params.get('owa') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
     await registrar('outlook');
   }
   async function pdf() {
