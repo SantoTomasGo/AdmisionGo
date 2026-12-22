@@ -40,7 +40,7 @@
   }
 
   const visible = (e) => e.getClientRects().length > 0;
-  const panel = () => Array.from(document.querySelectorAll('[role="dialog"], [aria-modal="true"]')).filter(visible).at(-1) ?? null;
+  const panel = () => Array.from(document.querySelectorAll('[role="dialog"], [aria-modal="true"]')).filter((d) => visible(d) && !/Agendar pr[oó]xima llamada/i.test(textoDe(d.querySelector('h2')) || '')).at(-1) ?? null;
   const leadDelPanel = (dialog) => (dialog ? leer(dialog.innerText || '', dialog.querySelector('h2')?.textContent) : null);
   const claveDe = (lead) => `${lead.nombre}|${lead.telefono}|${lead.email}|${lead.carrera}`;
 
@@ -100,6 +100,16 @@
     el.dispatchEvent(new MouseEvent('mouseup', { ...base, buttons: 0 }));
     el.dispatchEvent(new MouseEvent('click', { ...base, buttons: 0 }));
   };
+  // Opciones de un menú Radix: con "mouse" eligen al soltar, pero descartan una suelta sin movimiento
+  // justo después de abrir (eso dejaba el menú abierto sin elegir). Como toque, eligen en el click.
+  const elegirOpcion = (el) => {
+    el.scrollIntoView?.({ block: 'nearest' });
+    const r = el.getBoundingClientRect();
+    const base = { bubbles: true, cancelable: true, composed: true, view: window, button: 0, pointerId: 2, pointerType: 'touch', isPrimary: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 };
+    el.dispatchEvent(new PointerEvent('pointerdown', { ...base, buttons: 1 }));
+    el.dispatchEvent(new PointerEvent('pointerup', { ...base, buttons: 0 }));
+    el.dispatchEvent(new MouseEvent('click', { ...base, buttons: 0 }));
+  };
   // Opciones del menú abierto: primero las de Radix ([role=option]); si no hay, cualquier elemento visible.
   const opcionVisible = (re) => {
     const fuera = (e) => visible(e) && re.test(textoDe(e)) && !e.closest('[data-admisiongo-capsula]');
@@ -120,6 +130,7 @@
   };
 
   let envioPendiente = null;
+  let botonNota = null;
   let botonTipificar = null;
   async function ofrecerTipificar(envio) {
     if (!envio?.texto || envio.hecho || Date.now() - (envio.fecha || 0) > 3 * 3600000) return;
@@ -132,7 +143,8 @@
     else setCapsule('WhatsApp enviado', `${quien}: ¿tipificar como Contactado?`);
     if (!botonTipificar) {
       botonTipificar = botonCapsula('Tipificar', () => intentarTipificar(), true);
-      botonCapsula('Copiar nota', async () => {
+      botonNota?.remove();
+      botonNota = botonCapsula('Copiar nota', async () => {
         const texto = await textoNota();
         // Si el cuadro "Agendar próxima llamada" está abierto, la nota va directo a Notas.
         const nota = dialogoAgendar()?.querySelector('textarea');
@@ -158,7 +170,9 @@
       const op = await esperar(() => opcionVisible(reMedio), 3000);
       if (!op) throw new Error(`no encontré ${medio} en el campo Tipo; elígelo tú`);
       await marcar(op, 'paso 2/4 · tipo', medio);
-      clic(op);
+      elegirOpcion(op);
+      await pausa(400);
+      if (!reMedio.test(textoDe(tipo))) throw new Error(`no pude elegir ${medio} en Tipo; elígelo tú y presiona Reintentar`);
     } else throw new Error(`no encontré el campo Tipo; elige ${medio} tú`);
 
     await pausa(500);
@@ -210,6 +224,8 @@
     const guardado = (await chrome.storage.local.get('admisiongoUltimoEnvio').catch(() => ({}))).admisiongoUltimoEnvio;
     const envio = envioPendiente || (guardado && !guardado.hecho ? guardado : null);
     if (!envio) throw new Error('no hay un envío reciente para tipificar');
+    const abierto = dialogoAgendar();
+    if (abierto) return llenarAgendamiento(abierto, envio);
     const dialog = panel();
     const lead = leadDelPanel(dialog);
     if (!lead) throw new Error('abre el panel del lead en el CRM y vuelve a presionar Tipificar');
@@ -227,7 +243,7 @@
       else if (actual) {
         clic(actual);
         const op = await esperar(() => opcionVisible(/^Contactado$/i), 3000);
-        if (op) { await marcar(op, 'paso 1/4 · estado', 'eligiendo Contactado'); clic(op); }
+        if (op) { await marcar(op, 'paso 1/4 · estado', 'eligiendo Contactado'); elegirOpcion(op); }
         else setCapsule('aviso', 'no vi la opción Contactado en el menú');
       }
       agendar = await esperar(dialogoAgendar, 6000);
