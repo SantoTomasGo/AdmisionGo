@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { HashRouter, MemoryRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom';
 import { supabase, configurado } from './lib/supabase.js';
+import { cargarBannerFirma } from './lib/firma.js';
 import { catalogo, perfil as perfilApi, plantillas as plApi, postulantes as postApi, interacciones as intApi } from './lib/datos.js';
 import { AppCtx } from './components/comunes.jsx';
 import Icono from './components/Icono.jsx';
@@ -102,7 +103,7 @@ function Plataforma() {
   }, []);
 
   useEffect(() => {
-    perfilApi.mio().then(setPerfil).catch((e) => avisar(e.message));
+    cargarBannerFirma().finally(() => perfilApi.mio().then(setPerfil).catch((e) => avisar(e.message)));
     recargarCatalogo();
     recargarPlantillas();
   }, [recargarCatalogo, recargarPlantillas, avisar]);

@@ -218,3 +218,5 @@ Pendiente:
 
 - Recorrido: el correo va siempre por Outlook web (auto=1), nunca .eml/escritorio. Atender con auto=1 compara version-web.json y recarga la pestaña si quedó con una versión vieja antes de preparar.
 
+- Firma institucional (src/lib/firma.js): plantilla de Eduardo con datos del perfil + banner public/firmas/acreditacion-st.jpg (incrustado). Mi cuenta muestra la vista previa y suma el campo Dirección.
+

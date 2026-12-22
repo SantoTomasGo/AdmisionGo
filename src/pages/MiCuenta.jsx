@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { perfil as api } from '../lib/datos.js';
 import { modoLocal } from '../lib/datos.js';
+import { firmaInstitucional } from '../lib/firma.js';
 import { exportarRespaldo, importarRespaldo, resumenRespaldo } from '../lib/datos-local.js';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
@@ -88,7 +89,7 @@ export default function MiCuenta() {
         <h2>Mis datos para la firma</h2>
         <div className="dos"><label>Nombre y apellido<input value={p.nombre ?? ''} onChange={set('nombre')} /></label><label>Cargo<input value={p.cargo ?? ''} onChange={set('cargo')} /></label></div>
         <div className="dos"><label>Sede<input value={p.sede ?? ''} onChange={set('sede')} /></label><label>Teléfono o WhatsApp<input value={p.telefono ?? ''} onChange={set('telefono')} /></label></div>
-        <label>Correo institucional<input value={p.correo ?? ''} onChange={set('correo')} /></label>
+        <div className="dos"><label>Correo institucional<input value={p.correo ?? ''} onChange={set('correo')} /></label><label>Dirección de tu sede (opcional)<input value={p.direccion ?? ''} onChange={set('direccion')} placeholder="Ej.: Av. Andrés Bello 2711, Las Condes" /></label></div>
         <h2 className="mt">Tu foto de usuario</h2>
         <p className="suave">Se recorta al centro y se guarda como una miniatura privada para tu avatar de AdmisionGo.</p>
         <div className="foto-perfil-editor">
@@ -99,7 +100,9 @@ export default function MiCuenta() {
           </div>
         </div>
         <h2 className="mt">Firma de tus correos</h2>
-        <p className="suave">Si tienes la firma oficial con logo, ábrela en Outlook, cópiala y pégala aquí. Si lo dejas vacío, se usa una firma con tus datos.</p>
+        <p className="suave">Por defecto tus correos llevan la <b>firma institucional</b>: tus datos de arriba y el banner de acreditación de Santo Tomás. Así se ve:</p>
+        <div className="firma-vista" dangerouslySetInnerHTML={{ __html: firmaInstitucional(p) }} />
+        <p className="suave">Si prefieres otra firma, pégala aquí (reemplaza la institucional). Déjalo vacío para usar la institucional.</p>
         <div ref={firmaRef} className="firma-pegar" contentEditable suppressContentEditableWarning dangerouslySetInnerHTML={{ __html: perfil.firma_html || '' }} />
         <div className="fila">
           <label className="btn">Importar firma PNG/JPG<input type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" onChange={importarFirma} hidden /></label>

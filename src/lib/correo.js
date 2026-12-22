@@ -46,7 +46,7 @@ export function htmlCorreo({ cuerpo, firma = '', logo, banner, carrera, instituc
 ${bannerHtml}
 <tr><td style="padding:32px 40px 16px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
 ${adjunto}
-${firma ? `<tr><td style="padding:16px 40px 32px;${F};font-size:14px;line-height:1.5;color:#1F2A28"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:3px solid #F26549;padding-left:14px">${firma}</td></tr></table></td></tr>` : '<tr><td style="padding:0 0 24px"></td></tr>'}
+${firma ? (/data-firma="institucional"/.test(firma) ? `<tr><td style="padding:20px 40px 32px">${firma}</td></tr>` : `<tr><td style="padding:16px 40px 32px;${F};font-size:14px;line-height:1.5;color:#1F2A28"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:3px solid #F26549;padding-left:14px">${firma}</td></tr></table></td></tr>`) : '<tr><td style="padding:0 0 24px"></td></tr>'}
 <tr><td bgcolor="#F5F8F7" style="background:#F5F8F7;padding:18px 40px;border-top:1px solid #E1EAE7;${F};font-size:12px;line-height:1.5;color:#6B7773">Recibes este correo porque conversaste con tu ejecutivo de admisión de Santo Tomás. Responde a este mismo correo para continuar tu proceso.</td></tr>
 </table></td></tr></table></body></html>`;
 }

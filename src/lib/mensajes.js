@@ -1,3 +1,4 @@
+import { firmaInstitucional } from './firma.js';
 // Genera el contenido final de una comunicación (WhatsApp u Outlook) a partir de:
 // postulante + carrera + tipo de mensaje. Lo usan la plataforma y la extensión.
 import { construirContexto, renderizar, textoAHtml, paraWhatsApp } from './plantillas.js';
@@ -51,9 +52,8 @@ export function plantillaPara(plantillas, canal, tipo, plantillaId = '') {
   return lista.find((p) => p.id === plantillaId) ?? lista.find((p) => p.owner) ?? lista.find((p) => p.favorita) ?? lista[0];
 }
 
-const firmaSimple = (perfil) => (perfil?.nombre
-  ? `<p style="font-family:Arial,sans-serif;font-size:10.5pt;color:#222;margin:14px 0 0"><b style="color:#004F45">${esc(perfil.nombre)}</b><br>${esc([perfil.cargo || 'Admisión', perfil.institucion_firma || 'Santo Tomás'].join(' · '))}${perfil.sede ? `<br>Sede ${esc(perfil.sede)}` : ''}${[perfil.telefono, perfil.correo].filter(Boolean).length ? `<br>${esc([perfil.telefono, perfil.correo].filter(Boolean).join(' · '))}` : ''}</p>`
-  : '');
+// Sin firma pegada en Mi cuenta: firma institucional con los datos del ejecutivo y el banner de acreditación.
+const firmaSimple = (perfil) => firmaInstitucional(perfil);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // Las comunicaciones mantienen al postulante dentro de la conversación:
