@@ -285,3 +285,5 @@ Pendiente:
 
 - Atender: la vista previa del correo conserva su scroll al cambiar valores del cotizador; columna del cotizador más ancha (360/430 px) y resultado destacado.
 
+- Reloj de espera compartido: recorrido.js publica cada espera una vez en admisiongoVivo y la cápsula de cada página (CRM, WhatsApp, AdmisionGo) dibuja el reloj grande y la cuenta regresiva. Ahora también en las esperas del envío de WhatsApp, del correo y de la tipificación. El log ya no guarda una línea por segundo (borraba el historial en 3 min).
+
