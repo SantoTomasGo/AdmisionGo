@@ -155,20 +155,8 @@ export const nombreEml = (asunto) => `${String(asunto || 'Correo Admision').norm
 // Abre el correo: con la extensión, se guarda y se abre directo en Outlook; sin ella, se descarga el .eml
 // (al hacer clic en la descarga se abre en Outlook).
 export async function abrirEnOutlook(eml, nombre) {
-  const datos = b64Texto(eml);
-  if (document.documentElement.dataset.admisionExt) {
-    const id = Math.random().toString(36).slice(2);
-    const r = await new Promise((ok) => {
-      const t = setTimeout(() => { removeEventListener('message', fn); ok(null); }, 20000);
-      function fn(e) {
-        if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.id !== id) return;
-        clearTimeout(t); removeEventListener('message', fn); ok(e.data);
-      }
-      addEventListener('message', fn);
-      window.postMessage({ fuente: 'admision-st', tipo: 'correo', id, nombre, datos }, '*');
-    });
-    if (r?.ok) return r;
-  }
+  // Descarga directa e inmediata. (Antes esperaba hasta 20 s una respuesta de la extensión
+  // que nunca llegaba, y por eso el correo tardaba tanto.)
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([eml], { type: 'message/rfc822' }));
   a.download = nombre;

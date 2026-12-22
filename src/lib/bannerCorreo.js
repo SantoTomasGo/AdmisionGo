@@ -65,5 +65,5 @@ export async function componerBannerCorreo({ carrera, genero = null, base = '' }
   for (const l of lineas) { c.fillText(l, X, y); y += Math.round(t * 1.12); }
   c.font = `400 26px ${RC}`; c.fillStyle = '#B9DCD5';
   c.fillText(carrera ? (INSTITUCIONES[carrera.institucion] ?? carrera.institucion ?? 'Santo Tomás') : 'Santo Tomás', X, Math.min(y + 12, H - 56));
-  return new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.88));
+  return new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.82));
 }
