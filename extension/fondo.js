@@ -110,7 +110,10 @@ async function guardarLeadCrm(lead, origen) {
 }
 
 function urlAdmisionGo(lead) {
-  const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', mes_interes: lead.mes_interes || '', anio_interes: lead.anio_interes || '', tipo: 'seguimiento', canal: 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
+  const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', mes_interes: lead.mes_interes || '', anio_interes: lead.anio_interes || '', tipo: 'seguimiento', canal: lead.canal || 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
+  // Recorrido de la base: plantilla elegida y preparación automática (sin enviar).
+  if (lead.plantilla) query.set('plantilla', lead.plantilla);
+  if (lead.auto) query.set('auto', '1');
   return `https://santotomasgo.github.io/AdmisionGo/#/atender?${query}`;
 }
 
@@ -221,6 +224,13 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       respond?.({ ok: true });
     })();
     return true;
+  }
+  if (m?.tipo === 'st-enfocar' && sender.tab?.id != null) {
+    // El recorrido vuelve a la pestaña del CRM para tipificar.
+    chrome.tabs.update(sender.tab.id, { active: true }).catch(() => {});
+    if (sender.tab.windowId != null) chrome.windows.update(sender.tab.windowId, { focused: true }).catch(() => {});
+    respond?.({ ok: true });
+    return false;
   }
   if (m?.tipo === 'st-revisar-version') {
     revisarVersion().then(respond, () => respond({}));

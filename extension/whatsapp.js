@@ -369,4 +369,20 @@
     return false;
   });
   show('Conectada', `${EXT_VERSION} · extensión activa; esperando una solicitud de AdmisionGo`);
+
+  // Cuidado de la cuenta: si WhatsApp muestra un aviso de restricción o de spam, se avisa al recorrido
+  // de la base para que se detenga de inmediato (no se sigue preparando chats).
+  const AVISO = /(cuenta|n[uú]mero).{0,40}(restringid|bloquead|suspendid|baneado|inhabilitad)|demasiados mensajes|actividad (inusual|sospechosa)|spam|no puedes enviar mensajes|temporalmente/i;
+  let ultimoAviso = '';
+  const revisarAvisos = () => {
+    for (const d of document.querySelectorAll('[role="dialog"], [data-animate-modal-popup="true"], [data-testid*="popup"]')) {
+      const t = (d.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+      if (t && AVISO.test(t) && t !== ultimoAviso) {
+        ultimoAviso = t;
+        chrome.storage.local.set({ admisiongoAlertaWsp: { texto: t, fecha: Date.now() } }).catch(() => {});
+        show('error', `WhatsApp mostró un aviso: ${t}`);
+      }
+    }
+  };
+  new MutationObserver(() => { clearTimeout(revisarAvisos.t); revisarAvisos.t = setTimeout(revisarAvisos, 600); }).observe(document.body, { childList: true, subtree: true });
 })();

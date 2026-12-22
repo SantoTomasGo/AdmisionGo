@@ -313,4 +313,7 @@
   });
   instalarBotonesCapsula();
   instalarBoton();
+
+  // Herramientas que usa el recorrido de la base (recorrido.js), sin duplicar código.
+  globalThis.AdmisionGoCrm = { vigente, cap, setCapsule, botonCapsula, marcar, pausa, clic, esperar, panel, leadDelPanel, textoDe, visible, dialogoAgendar, intentarTipificar, mismoTelefono, abrirAdmisionGo };
 })();

@@ -123,3 +123,12 @@ Pendiente:
 - Publicar 3.0.47/3.0.48 en main (3.0.46 ya publicada).
 - Planilla personal tipo Excel (filtros, orden, agendamiento con alertas, historial de contacto por teléfono/RUT con aviso de duplicados). Mostrar diseño antes de publicar.
 - Advertencia de Edge al descargar .eml.
+
+## 22-12-2026 · Recorrido de la base (extensión 3.0.51, web 2.13.61)
+
+- extension/recorrido.js (CRM): botones en la cápsula "Recorrido de la base ⚙", "▶ Iniciar recorrido", "Siguiente ⏭", "⏹ Detener".
+- Medios: WhatsApp Web, WhatsApp del CRM (marca "Iniciar WhatsApp con Plantilla"; lo presiona el ejecutivo), Correo, Web+correo, CRM+correo. Se puede cambiar durante el recorrido.
+- Plantilla: la última elegida en AdmisionGo (memoria). Atender acepta auto=1: PREPARA el envío solo, nunca envía.
+- Cuidado de WhatsApp Web: espera variable (45–90 s por defecto), pausa larga cada 15, límite diario (60 por defecto), alto inmediato si whatsapp.js ve un aviso de restricción (admisiongoAlertaWsp).
+- Tras cada envío vuelve al CRM (st-enfocar) y tipifica; el ejecutivo confirma "Agendar y cambiar estado".
+- Probado: simulación con la bandeja guardada (abre lead, pide preparar, detecta envío, cuenta, tipifica). No probado en el CRM real.

@@ -1,0 +1,227 @@
+(() => {
+  'use strict';
+  // Recorrido de la base (CRM): lead por lead, abre el contacto, PREPARA el envío por el medio elegido
+  // y tipifica. Nunca envía: en WhatsApp Web el ejecutivo presiona Enter, en el CRM presiona
+  // "Iniciar WhatsApp con Plantilla" y en Outlook presiona Enviar.
+  // Para cuidar el WhatsApp del ejecutivo: ritmo humano entre chats, pausa larga cada 15 mensajes,
+  // límite diario y alto inmediato si WhatsApp muestra cualquier aviso de restricción.
+  const C = globalThis.AdmisionGoCrm;
+  if (!C) return;
+  const { cap, setCapsule, botonCapsula, marcar, pausa, clic, esperar, panel, leadDelPanel, textoDe, visible, dialogoAgendar, intentarTipificar, mismoTelefono, abrirAdmisionGo } = C;
+
+  const MEDIOS = [['web', 'WhatsApp Web'], ['crm', 'WhatsApp del CRM'], ['correo', 'Correo (Outlook)'], ['web+correo', 'WhatsApp Web + correo'], ['crm+correo', 'WhatsApp CRM + correo']];
+  const DEFECTO = { medio: 'web', limite: 60, min: 45, max: 90, saltarContactados: true };
+  const hoy = () => new Date().toLocaleDateString('sv-SE');
+  const azar = (a, b) => Math.round(a + Math.random() * (b - a));
+  const leer = async (k, d) => (await chrome.storage.local.get(k).catch(() => ({})))[k] ?? d;
+  const guardar = (k, v) => chrome.storage.local.set({ [k]: v }).catch(() => {});
+  const log = (stage, detail) => { setCapsule(stage, detail); };
+
+  let config = { ...DEFECTO };
+  let corriendo = false;
+  let pausado = false;
+  let detener = false;
+  let siguiente = null; // resuelve la espera actual cuando el ejecutivo presiona "Siguiente"
+
+  // ---------- Panel de configuración en la cápsula ----------
+  const caja = document.createElement('div');
+  Object.assign(caja.style, { display: 'none', width: '100%', marginTop: '6px', padding: '8px', borderRadius: '8px', background: '#ffffff1a', font: '12px Arial,sans-serif' });
+  const fila = (etiqueta, control) => { const l = document.createElement('label'); Object.assign(l.style, { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', margin: '4px 0' }); l.append(etiqueta, control); return l; };
+  const campo = (tipo, valor, ancho = '52px') => { const i = document.createElement('input'); i.type = tipo; i.value = valor; Object.assign(i.style, { width: ancho, border: 0, borderRadius: '4px', padding: '3px 5px', font: '12px Arial' }); return i; };
+  const selMedio = document.createElement('select');
+  Object.assign(selMedio.style, { border: 0, borderRadius: '4px', padding: '3px', font: '12px Arial', maxWidth: '170px' });
+  for (const [v, t] of MEDIOS) selMedio.append(new Option(t, v));
+  const inLimite = campo('number', DEFECTO.limite), inMin = campo('number', DEFECTO.min, '40px'), inMax = campo('number', DEFECTO.max, '40px');
+  const chkSaltar = campo('checkbox', ''); chkSaltar.style.width = 'auto';
+  const espera = document.createElement('span'); espera.append(inMin, ' a ', inMax, ' s');
+  const nota = document.createElement('p');
+  Object.assign(nota.style, { margin: '6px 0 0', opacity: '.85', fontSize: '11px', lineHeight: '1.35' });
+  nota.textContent = 'Plantilla: la que tengas elegida en AdmisionGo (puedes cambiarla durante el recorrido). Nada se envía solo.';
+  caja.append(fila('Medio', selMedio), fila('Límite WhatsApp Web hoy', inLimite), fila('Espera entre chats', espera), fila('Saltar ya Contactados', chkSaltar), nota);
+  cap.zona.appendChild(caja);
+
+  const leerFormulario = () => {
+    config = { medio: selMedio.value, limite: Math.max(1, +inLimite.value || DEFECTO.limite), min: Math.max(20, +inMin.value || DEFECTO.min), max: Math.max(+inMin.value + 5, +inMax.value || DEFECTO.max), saltarContactados: chkSaltar.checked };
+    guardar('admisiongoRecorridoConfig', config);
+  };
+  for (const c of [selMedio, inLimite, inMin, inMax, chkSaltar]) c.addEventListener('change', leerFormulario);
+  leer('admisiongoRecorridoConfig', DEFECTO).then((c) => {
+    config = { ...DEFECTO, ...c };
+    selMedio.value = config.medio; inLimite.value = config.limite; inMin.value = config.min; inMax.value = config.max; chkSaltar.checked = config.saltarContactados;
+  });
+
+  const bConfig = botonCapsula('Recorrido de la base ⚙', () => { caja.style.display = caja.style.display === 'none' ? 'block' : 'none'; });
+  const bPlay = botonCapsula('▶ Iniciar recorrido', () => (corriendo ? alternarPausa() : iniciar()), true);
+  const bSig = botonCapsula('Siguiente ⏭', () => { if (siguiente) { const s = siguiente; siguiente = null; s('saltar'); } });
+  const bStop = botonCapsula('⏹ Detener', () => parar('detenido por ti'));
+  const mostrarControles = () => {
+    bPlay.textContent = !corriendo ? '▶ Iniciar recorrido' : pausado ? '▶ Seguir' : '⏸ Pausar';
+    bSig.style.display = corriendo ? '' : 'none';
+    bStop.style.display = corriendo ? '' : 'none';
+  };
+  mostrarControles();
+
+  function alternarPausa() { pausado = !pausado; mostrarControles(); log(pausado ? 'recorrido en pausa' : 'recorrido', pausado ? 'presiona Seguir cuando quieras' : 'continuando'); }
+  function parar(motivo) {
+    detener = true; pausado = false;
+    if (siguiente) { const s = siguiente; siguiente = null; s('detener'); }
+    log('recorrido detenido', motivo);
+  }
+
+  // Espera una señal o que el ejecutivo presione "Siguiente". Respeta la pausa.
+  const esperarO = (condicion, ms = 30 * 60000) => new Promise((ok) => {
+    const fin = Date.now() + ms;
+    siguiente = ok;
+    const vuelta = async () => {
+      if (siguiente !== ok) return;
+      if (detener) { siguiente = null; return ok('detener'); }
+      if (!pausado) {
+        let r = false; try { r = await condicion(); } catch {}
+        if (r) { siguiente = null; return ok(r); }
+      }
+      if (Date.now() > fin) { siguiente = null; return ok('tiempo'); }
+      setTimeout(vuelta, 700);
+    };
+    vuelta();
+  });
+
+  // ---------- Bandeja ----------
+  const filas = () => Array.from(document.querySelectorAll('table tbody tr')).filter(visible);
+  const datosFila = (tr) => {
+    const celdas = Array.from(tr.cells).map((c) => textoDe(c));
+    return { tr, nombre: celdas.find((t) => /[a-záéíóúñ]{2,}\s+[a-záéíóúñ]{2,}/i.test(t) && !/@/.test(t)) || '', telefono: celdas.find((t) => /^\+?\d{8,12}$/.test(t.replace(/\s/g, ''))) || '', estado: celdas.find((t) => /^(Nuevo|Contactado|En Proceso|Reasignaci[oó]n Hist[oó]rica|No interesado|Matriculado|Finalizado|No contesta)$/i.test(t)) || '' };
+  };
+
+  async function cerrarPanel() {
+    const p = panel();
+    if (!p) return;
+    const cerrar = Array.from(p.querySelectorAll('button')).find((b) => /^(close|cerrar)$/i.test((b.getAttribute('aria-label') || textoDe(b) || '').trim()) || b.querySelector('.sr-only') && /close|cerrar/i.test(textoDe(b)));
+    if (cerrar) clic(cerrar);
+    else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
+    await esperar(() => !panel(), 3000);
+  }
+
+  async function abrirLead(f) {
+    await cerrarPanel();
+    await marcar(f.tr, 'abriendo contacto', f.nombre);
+    clic(f.tr.cells[1] || f.tr);
+    const p = await esperar(() => { const d = panel(); const l = leadDelPanel(d); return l && (!f.telefono || mismoTelefono(l.telefono, f.telefono)) ? d : null; }, 8000);
+    return p ? leadDelPanel(p) : null;
+  }
+
+  // ---------- Cuidado del WhatsApp Web ----------
+  async function turnoWhatsApp() {
+    const d = await leer('admisiongoWspDiario', {});
+    const cont = d.fecha === hoy() ? d : { fecha: hoy(), n: 0, ultimo: 0 };
+    if (cont.n >= config.limite) return { ok: false, motivo: `llegaste al límite de ${config.limite} WhatsApp Web de hoy` };
+    const larga = cont.n > 0 && cont.n % 15 === 0;
+    const esperaS = larga ? azar(300, 480) : azar(config.min, config.max);
+    const listo = (cont.ultimo || 0) + esperaS * 1000;
+    while (Date.now() < listo && !detener) {
+      if (!pausado) log(larga ? 'pausa larga (cuida tu WhatsApp)' : 'ritmo humano', `siguiente chat en ${Math.ceil((listo - Date.now()) / 1000)} s`);
+      await pausa(1000);
+    }
+    return { ok: !detener, cont };
+  }
+  async function contarWhatsApp(cont) { await guardar('admisiongoWspDiario', { fecha: hoy(), n: (cont.n || 0) + 1, ultimo: Date.now() }); }
+
+  const envioNuevo = (desde, medio, enviado) => async () => {
+    const e = await leer('admisiongoUltimoEnvio', null);
+    return e && e.fecha >= desde && e.medio === medio && (!enviado || !e.preparado) ? e : false;
+  };
+
+  // ---------- Un lead ----------
+  async function porWhatsAppWeb(lead) {
+    const t = await turnoWhatsApp();
+    if (!t.ok) { if (t.motivo) parar(t.motivo); return false; }
+    const desde = Date.now();
+    abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true });
+    log('WhatsApp Web', `${lead.nombre}: preparando… presiona Enter en WhatsApp para enviar`);
+    const r = await esperarO(envioNuevo(desde, 'whatsapp', true));
+    if (r === 'detener') return false;
+    if (r && typeof r === 'object') { await contarWhatsApp(t.cont); return true; }
+    log('sin envío', `${lead.nombre}: no se detectó el envío; sigo con el siguiente`);
+    return false;
+  }
+
+  async function porCorreo(lead) {
+    if (!lead.email) { log('sin correo', `${lead.nombre} no tiene correo`); return false; }
+    const desde = Date.now();
+    abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true });
+    log('correo', `${lead.nombre}: se descarga el correo; ábrelo y presiona Enviar en Outlook`);
+    const r = await esperarO(envioNuevo(desde, 'correo', false), 5 * 60000);
+    return Boolean(r && typeof r === 'object');
+  }
+
+  async function porWhatsAppCrm(lead) {
+    await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
+    const p = panel();
+    const boton = p && Array.from(p.querySelectorAll('button')).find((b) => /Iniciar WhatsApp con Plantilla/i.test(textoDe(b)));
+    if (!boton) { log('WhatsApp CRM', 'no encontré "Iniciar WhatsApp con Plantilla" en este lead; presiona Siguiente'); await esperarO(() => false); return false; }
+    boton.style.outline = '3px solid #F26549'; boton.style.outlineOffset = '2px';
+    await marcar(boton, 'WhatsApp CRM', `${lead.nombre}: presiona "Iniciar WhatsApp con Plantilla"`);
+    let presionado = false;
+    boton.addEventListener('click', () => { presionado = true; }, { once: true });
+    const r = await esperarO(() => presionado);
+    boton.style.outline = ''; boton.style.outlineOffset = '';
+    if (r !== true) return false;
+    await guardar('admisiongoUltimoEnvio', { id: null, medio: 'whatsapp', preparado: false, telefono: lead.telefono, email: lead.email || '', nombre: lead.nombre, texto: 'WhatsApp del CRM: plantilla enviada', fecha: Date.now() });
+    await pausa(2500);
+    return true;
+  }
+
+  async function tipificarLead(lead) {
+    await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
+    await pausa(800);
+    // El panel pudo cerrarse mientras estabas en WhatsApp: se vuelve a abrir el mismo lead.
+    const abierto = leadDelPanel(panel());
+    if (!abierto || !mismoTelefono(abierto.telefono, lead.telefono)) {
+      const f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, lead.telefono));
+      if (f) await abrirLead(f);
+    }
+    await intentarTipificar();
+    if (!dialogoAgendar()) return;
+    log('tipificar', 'revisa y presiona "Agendar y cambiar estado" (o Siguiente para saltar)');
+    await esperarO(() => !dialogoAgendar());
+  }
+
+  // ---------- Recorrido ----------
+  async function iniciar() {
+    leerFormulario();
+    if (!filas().length) return log('recorrido', 'abre la bandeja del CRM con la lista de leads (filtrada como quieras) y vuelve a presionar Iniciar');
+    corriendo = true; pausado = false; detener = false; mostrarControles();
+    caja.style.display = 'none';
+    const hechos = new Set();
+    const nombreMedio = MEDIOS.find(([v]) => v === config.medio)?.[1];
+    log('recorrido', `${nombreMedio} · ${filas().length} leads en pantalla`);
+    try {
+      while (!detener) {
+        while (pausado && !detener) await pausa(500);
+        if (detener) break;
+        const f = filas().map(datosFila).find((x) => x.telefono && !hechos.has(x.telefono.replace(/\D/g, '')) && !(config.saltarContactados && /^Contactado$/i.test(x.estado)));
+        if (!f) { log('recorrido terminado', 'no quedan leads en esta página. Pasa a la siguiente página y presiona Iniciar'); break; }
+        hechos.add(f.telefono.replace(/\D/g, ''));
+        const lead = await abrirLead(f);
+        if (!lead) { log('aviso', `no pude abrir a ${f.nombre}; sigo con el siguiente`); continue; }
+        const medio = config.medio; // se lee en cada lead: puedes cambiarlo durante el recorrido
+        let contactado = false;
+        if (medio.startsWith('web')) contactado = await porWhatsAppWeb(lead) || contactado;
+        if (detener) break;
+        if (medio.startsWith('crm')) contactado = await porWhatsAppCrm(lead) || contactado;
+        if (detener) break;
+        if (medio.includes('correo')) contactado = await porCorreo(lead) || contactado;
+        if (detener) break;
+        if (contactado) await tipificarLead(lead);
+      }
+    } catch (e) {
+      log('error', `recorrido: ${e.message}`);
+    } finally {
+      corriendo = false; siguiente = null; mostrarControles();
+    }
+  }
+
+  // Alto inmediato si WhatsApp Web muestra un aviso de restricción (lo detecta whatsapp.js).
+  chrome.storage.onChanged.addListener((c, area) => {
+    if (area === 'local' && c.admisiongoAlertaWsp?.newValue && corriendo) parar(`WhatsApp mostró un aviso: «${c.admisiongoAlertaWsp.newValue.texto}». Revisa tu cuenta antes de seguir.`);
+  });
+})();

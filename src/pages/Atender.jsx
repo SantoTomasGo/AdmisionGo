@@ -558,6 +558,20 @@ export default function Atender() {
   );
 
   const faltaTelefono = canal === 'whatsapp' && !celular && !telefonoWhatsApp(cli.telefono);
+  // Recorrido de la base (extensión): con auto=1 el envío se PREPARA solo cuando todo está listo.
+  // Nunca se envía: en WhatsApp el ejecutivo presiona Enter y en Outlook presiona Enviar.
+  const autoHecho = useRef('');
+  const clavesAuto = `${params.get('flujo') || ''}|${cli.telefono}|${cli.email}`;
+  useEffect(() => {
+    if (params.get('auto') !== '1' || celular || autoHecho.current === clavesAuto) return undefined;
+    if (ocupado || falta || bloqueo || !texto) return undefined;
+    // Pestaña reutilizada: esperar a que en pantalla estén los datos de ESTE lead, no los del anterior.
+    if ((params.get('telefono') || '') !== cli.telefono || (params.get('email') || '') !== cli.email) return undefined;
+    if (canal === 'whatsapp' && faltaTelefono) return undefined;
+    if (canal === 'outlook' && !cli.email?.trim()) return undefined;
+    const t = setTimeout(() => { autoHecho.current = clavesAuto; accion(canal === 'whatsapp' ? enviarWsp : abrirOutlook)(); }, 1800);
+    return () => clearTimeout(t);
+  });
   const aviso = falta ? '' : bloqueo ? bloqueo.replace(' en el paso 2', '').replace('Completa en el paso 3:', 'Completa:') : faltaTelefono ? 'Agrega el teléfono para enviar por WhatsApp.' : '';
   const barraEnvio = (
     <footer className="at-envio">
