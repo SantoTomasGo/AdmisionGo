@@ -40,6 +40,9 @@ const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 // Vista previa con el formato que WhatsApp muestra (*negrita*, _cursiva_, ~tachado~).
 const vistaWsp = (t) => escHtml(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g, '$1<i>$2</i>').replace(/~([^~\n]+)~/g, '<s>$1</s>').replace(/(https?:\/\/\S+)/g, '<u>$1</u>');
 
+// El CRM a veces trae la carrera como "Sin especificar": eso no es una carrera.
+const programaCrm = (v) => { const t = String(v ?? '').trim(); return /^(sin especificar|no especificad[ao]|no especifica|sin informaci[oó]n|sin carrera|n\/?a|ninguna?|-+|—)$/i.test(t) ? '' : t; };
+
 export default function Atender() {
   const { carreras, perfil, setPerfil, plantillas, avisar } = useApp();
   const estilo = perfil?.estilo_ficha ?? ESTILO_FICHA_DEFECTO;
@@ -169,7 +172,7 @@ export default function Atender() {
     setPost(null);
     setBuscaP('');
     setQ('');
-    setCarreraCrm(params.get('programa') || '');
+    setCarreraCrm(programaCrm(params.get('programa')));
     setCarreraId(params.get('c') || null);
     setCanal(canalEntrante);
     setTipo(tipoEntrante);
@@ -178,7 +181,7 @@ export default function Atender() {
     setPlantillaIdActiva(plantillaEntrante);
   }, [queryKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    const programa = params.get('programa');
+    const programa = programaCrm(params.get('programa'));
     // Se busca una sola vez por cliente: si el ejecutivo presiona "Cambiar", no se vuelve a elegir sola.
     if (carreraId || !programa || !carreras.length || !conValores || programaResuelto.current === queryKey) return;
     programaResuelto.current = queryKey;
@@ -288,7 +291,9 @@ export default function Atender() {
     : plantillaPara(plantillas, canal, tipo, plantillaIdActiva);
   const plantillaId = plantillaActiva?.id ?? '';
   // En remarketing basta el nombre de la carrera que trae el CRM, aunque no esté en el catálogo online.
-  const faltaCarrera = tipoInfo?.necesitaCarrera && !carrera && !(tipo === 'remarketing' && carreraCrm);
+  // Sin carrera, el remarketing igual sale si la plantilla no la nombra (p. ej. "Retomar contacto" sin carrera);
+  // si la nombra, el bloqueo de más abajo pide elegirla.
+  const faltaCarrera = tipoInfo?.necesitaCarrera && !carrera && tipo !== 'remarketing';
   const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera ? 'elegir la carrera (paso 2)' : null;
   // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
   // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
