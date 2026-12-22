@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 rem AdmisionGo en este computador (http://localhost:5174). Baja la ultima copia compilada
 rem desde la rama "sitio-compilado" del repositorio y la sirve solo para este equipo.
 setlocal
