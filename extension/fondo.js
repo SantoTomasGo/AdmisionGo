@@ -46,12 +46,17 @@ async function platformTab() {
   const tabs = await chrome.tabs.query({ url: ['https://santotomasgo.github.io/AdmisionGo/*', 'http://localhost/*', 'http://127.0.0.1/*'] });
   // La página del instalador (/ext/) no es el cotizador: no se reemplaza.
   const app = tabs.filter((t) => !/\/AdmisionGo\/ext\//.test(t.url ?? ''));
-  return app.find((t) => t.active) || app[0] || null;
+  // La copia local (localhost) manda sobre la publicada: la publicada puede estar bloqueada por la red.
+  const local = app.filter((t) => /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(t.url ?? ''));
+  const lista = local.length ? local : app;
+  return lista.find((t) => t.active) || lista[0] || null;
 }
 
 async function abrirOReutilizarAdmisionGo(url) {
   const tab = await platformTab();
   // Si la copia local está abierta, se usa esa aunque el enlace venga con la dirección publicada.
+  // Sin pestaña local abierta pero con la copia local como la última usada: se abre la local.
+  if (!(tab?.url && /^http:\/\/(localhost|127\.0\.0\.1)/.test(tab.url)) && url.startsWith(BASE_PAGES) && baseAdmisionGo !== BASE_PAGES) url = baseAdmisionGo + url.slice(BASE_PAGES.length);
   if (tab?.url && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(tab.url) && url.startsWith(BASE_PAGES)) {
     const base = new URL(tab.url).origin + '/';
     url = base + url.slice(BASE_PAGES.length);
