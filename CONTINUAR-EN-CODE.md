@@ -277,3 +277,5 @@ Pendiente:
 
 - Recorrido/CRM: el vigilante del popup ya no tipifica en paralelo con el recorrido (pasos y nota salían dos veces y quedaba «presiona Agregar Nota»); la nota se compara sin * ni espacios. Si AdmisionGo no puede preparar el mensaje en 15 s (falta carrera o dato), avisa (auto-falla) y el recorrido sigue con el siguiente en vez de esperar 4 min.
 
+- Recorrido: ritmo variable por día (factor 0,85–1,4, tope 24–30, pausa larga 6–12 min cada 7–13 mensajes, pausas extra al azar); tarjeta grande en pantalla con reloj y barra de avance durante las esperas.
+

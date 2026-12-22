@@ -76,8 +76,9 @@ export default function Recorrido() {
           <div className="rec-fijas">
             <b>Protecciones fijas (no se cambian)</b>
             <ul>
-              <li>Máximo 30 WhatsApp Web por día.</li>
-              <li>60 a 120 segundos al azar entre chats y una pausa de 6 a 10 minutos cada 10 mensajes.</li>
+              <li>Máximo 30 WhatsApp Web por día; cada día el tope cambia solo entre 24 y 30.</li>
+              <li>Ritmo que cambia solo: cada día un perfil distinto, de 1 a 3 minutos al azar entre chats, a veces una pausa extra y una pausa larga de 6 a 12 minutos cada 7 a 13 mensajes. Nunca repite el mismo patrón.</li>
+              <li>Durante cada espera aparece en pantalla un reloj con barra de avance: la extensión sigue trabajando.</li>
               <li>Salta los que ya están «Contactado» y los que trabajaste en los últimos 7 días: nunca escribe dos veces seguidas a la misma persona.</li>
               <li>Se detiene al tiro si WhatsApp muestra cualquier aviso.</li>
             </ul>

@@ -33,7 +33,7 @@
   const FIJO = { limite: 30, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
   const nota = document.createElement('div');
   Object.assign(nota.style, { color: '#fff', fontSize: '11.5px', lineHeight: '1.45' });
-  nota.innerHTML = '<b>Protecciones fijas (no se cambian):</b><br>• Máximo 30 WhatsApp Web por día.<br>• 60 a 120 s al azar entre chats y pausa de 6 a 10 min cada 10 mensajes.<br>• Salta los ya Contactados y los trabajados en los últimos 7 días (nunca escribe dos veces seguidas a la misma persona).<br>• Se detiene al tiro ante cualquier aviso de WhatsApp.<br>Las gestiones (WhatsApp Web, WhatsApp CRM, correo, tipificar) se eligen al presionar Iniciar. La plantilla es la elegida en AdmisionGo.';
+  nota.innerHTML = '<b>Protecciones fijas (no se cambian):</b><br>• Máximo 30 WhatsApp Web por día (cada día un tope distinto entre 24 y 30).<br>• Ritmo que cambia solo: cada día un perfil distinto, esperas de 1 a 3 min al azar entre chats, a veces una pausa extra, y una pausa larga de 6 a 12 min cada 7 a 13 mensajes (nunca el mismo patrón).<br>• Salta los ya Contactados y los trabajados en los últimos 7 días (nunca escribe dos veces seguidas a la misma persona).<br>• Se detiene al tiro ante cualquier aviso de WhatsApp.<br>Las gestiones (WhatsApp Web, WhatsApp CRM, correo, tipificar) se eligen al presionar Iniciar. La plantilla es la elegida en AdmisionGo.';
   caja.append(nota);
   cap.zona.appendChild(caja);
 
@@ -54,7 +54,7 @@
   mostrarControles();
 
   function alternarPausa() { pausado = !pausado; mostrarControles(); log(pausado ? 'recorrido en pausa' : 'recorrido', pausado ? 'presiona Seguir cuando quieras' : 'continuando'); }
-  function parar(motivo) {
+  function parar(motivo) { pantallaEspera(null);
     detener = true; pausado = false;
     if (siguiente) { const s = siguiente; siguiente = null; s('detener'); }
     log('recorrido detenido', motivo);
@@ -63,12 +63,27 @@
   // Espera una señal o que el ejecutivo presione "Siguiente". Respeta la pausa.
   // Cuenta regresiva visible en la cápsula: el ejecutivo ve que la extensión sigue trabajando.
   const reloj = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  // Tarjeta grande en pantalla durante las esperas: reloj, barra de avance y una frase que tranquiliza.
+  function pantallaEspera(titulo, restante = 0, total = 1, detalle = '') {
+    let d = document.getElementById('admisiongo-espera');
+    if (!titulo) { d?.remove(); return; }
+    if (!d) {
+      d = document.createElement('div'); d.id = 'admisiongo-espera';
+      d.innerHTML = '<style>#admisiongo-espera{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2147483646;width:min(440px,92vw);background:#004F45;color:#fff;border-radius:16px;padding:14px 18px 16px;box-shadow:0 12px 32px rgba(0,0,0,.28);font-family:Roboto,Arial,sans-serif;border-bottom:4px solid #F26549}#admisiongo-espera .t{font:600 13px/1.3 Roboto,Arial,sans-serif;letter-spacing:.3px;opacity:.92;display:flex;align-items:center;gap:8px}#admisiongo-espera .t i{width:9px;height:9px;border-radius:50%;background:#F26549;animation:agLatido 1.2s ease-in-out infinite}#admisiongo-espera .r{font:700 34px/1.1 "Oswald","Roboto Condensed",Arial,sans-serif;margin:6px 0 8px}#admisiongo-espera .b{height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}#admisiongo-espera .b span{display:block;height:100%;background:#F26549;border-radius:9px;transition:width 1s linear}#admisiongo-espera .d{font-size:12px;opacity:.85;margin-top:8px;line-height:1.35}@keyframes agLatido{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}</style><div class="t"><i></i><span></span></div><div class="r"></div><div class="b"><span></span></div><div class="d"></div>';
+      document.body.append(d);
+    }
+    d.querySelector('.t span').textContent = titulo;
+    d.querySelector('.r').textContent = reloj(restante);
+    d.querySelector('.b span').style.width = `${Math.min(100, Math.max(0, 100 - (restante / total) * 100))}%`;
+    d.querySelector('.d').textContent = detalle;
+  }
   async function esperaVisible(ms, titulo, detalle = '') {
     const fin = Date.now() + ms;
     while (Date.now() < fin && !detener) {
-      if (!pausado) log(`⏳ ${titulo}`, `${reloj(fin - Date.now())}${detalle ? ` · ${detalle}` : ''} · sigo trabajando`);
+      if (!pausado) { log(`⏳ ${titulo}`, `${reloj(fin - Date.now())}${detalle ? ` · ${detalle}` : ''} · sigo trabajando`); if (ms >= 4000) pantallaEspera(titulo[0].toUpperCase() + titulo.slice(1), fin - Date.now(), ms, detalle ? `${detalle[0].toUpperCase()}${detalle.slice(1)}. Sigo trabajando.` : 'Sigo trabajando.'); }
       await pausa(Math.min(1000, Math.max(50, fin - Date.now())));
     }
+    pantallaEspera(null);
   }
   const esperarO = (condicion, ms = 30 * 60000, aviso = '') => new Promise((ok) => {
     const fin = Date.now() + ms;
@@ -174,20 +189,44 @@
   }
 
   // ---------- Cuidado del WhatsApp Web ----------
+  // Ritmo variable: cada día un perfil nuevo al azar (velocidad, tope diario y cada cuántos mensajes viene la
+  // pausa larga), así nunca se repite el mismo patrón día a día ni semana a semana.
+  async function ritmoDelDia() {
+    let r = await leer('admisiongoRitmo', null);
+    if (!r || r.fecha !== hoy()) {
+      r = { fecha: hoy(), factor: Math.round((0.85 + Math.random() * 0.55) * 100) / 100, limite: azar(24, config.limite), largaEn: azar(7, 13) };
+      await guardar('admisiongoRitmo', r);
+    }
+    return r;
+  }
   async function turnoWhatsApp() {
     const d = await leer('admisiongoWspDiario', {});
     const cont = d.fecha === hoy() ? d : { fecha: hoy(), n: 0, ultimo: 0 };
-    if (cont.n >= config.limite) return { ok: false, motivo: `llegaste al límite de ${config.limite} WhatsApp Web de hoy` };
-    const larga = cont.n > 0 && cont.n % 10 === 0;
-    const esperaS = larga ? azar(360, 600) : azar(config.min, config.max);
+    const r = await ritmoDelDia();
+    const limite = Math.min(config.limite, r.limite);
+    if (cont.n >= limite) return { ok: false, motivo: `llegaste al tope de hoy (${limite} WhatsApp Web; cada día cambia entre 24 y 30)` };
+    const larga = cont.n > 0 && cont.n >= (cont.proximaLarga ?? r.largaEn);
+    let esperaS;
+    if (larga) esperaS = azar(360, 720);
+    else {
+      // Suma de dos azares (más natural que uno solo), ajustada al perfil del día, más segundos sueltos
+      // y, de vez en cuando, una pausa extra como si el ejecutivo se distrajera.
+      const rango = config.max - config.min;
+      esperaS = Math.round((config.min + Math.random() * rango * 0.6 + Math.random() * rango * 0.6) * r.factor + Math.random() * 9);
+      if (Math.random() < 0.18) esperaS += azar(25, 140);
+    }
     const listo = (cont.ultimo || 0) + esperaS * 1000;
+    const total = Math.max(1000, listo - Date.now());
     while (Date.now() < listo && !detener) {
-      if (!pausado) log(larga ? '⏳ pausa larga para cuidar tu WhatsApp' : '⏳ ritmo humano para evitar bloqueos', `siguiente chat en ${reloj(listo - Date.now())} · sigo trabajando`);
+      const titulo = larga ? 'Pausa larga para cuidar tu WhatsApp' : 'Ritmo humano para evitar bloqueos';
+      if (!pausado) { log(`⏳ ${titulo.toLowerCase()}`, `siguiente chat en ${reloj(listo - Date.now())} · sigo trabajando`); pantallaEspera(titulo, listo - Date.now(), total, 'La extensión sigue trabajando: espera a propósito para que WhatsApp vea un ritmo normal.'); }
       await pausa(1000);
     }
+    pantallaEspera(null);
+    if (larga) cont.proximaLarga = cont.n + azar(7, 13);
     return { ok: !detener, cont };
   }
-  async function contarWhatsApp(cont) { await guardar('admisiongoWspDiario', { fecha: hoy(), n: (cont.n || 0) + 1, ultimo: Date.now() }); }
+  async function contarWhatsApp(cont) { await guardar('admisiongoWspDiario', { fecha: hoy(), n: (cont.n || 0) + 1, ultimo: Date.now(), ...(cont.proximaLarga ? { proximaLarga: cont.proximaLarga } : {}) }); }
 
   const envioNuevo = (desde, medio, enviado) => async () => {
     const e = await leer('admisiongoUltimoEnvio', null);
