@@ -9,7 +9,7 @@ import { componerFicha, blobABase64, fichaGeneral, ESTILOS_FICHA, ESTILO_FICHA_D
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
-import { htmlCorreo, armarEml, abrirEnOutlook, nombreEml, logoPng } from '../lib/correo.js';
+import { htmlCorreo, armarEml, abrirEnOutlook, abrirEnOutlookWeb, nombreEml, logoPng } from '../lib/correo.js';
 import { componerBannerCorreo } from '../lib/bannerCorreo.js';
 
 import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
@@ -229,6 +229,7 @@ export default function Atender() {
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
   const [conWspCrm, setConWspCrm] = useState(() => Boolean(leerAdjuntos().wspCrm));
+  const [outlookWeb, setOutlookWeb] = useState(() => Boolean(leerAdjuntos().outlookWeb));
   // La extensión lee esta preferencia en el CRM al terminar el envío.
   useEffect(() => { window.postMessage({ fuente: 'admision-st', tipo: 'wsp-crm', activo: conWspCrm }, '*'); }, [conWspCrm]);
   useEffect(() => { setConFicha(leerAdjuntos().ficha); setConMalla(leerAdjuntos().malla); }, [tipo, canal, carreraId]);
@@ -399,11 +400,15 @@ export default function Atender() {
   const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
-    const eml = await armarEml({ ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] });
-    const r = await abrirEnOutlook(eml, nombreEml(asunto));
+    const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] };
+    let r;
+    if (outlookWeb) r = await abrirEnOutlookWeb({ ...datosCorreo, nombre: cli.nombre, telefono: cli.telefono });
+    else r = await abrirEnOutlook(await armarEml(datosCorreo), nombreEml(asunto));
     avisar(r.motivo);
+    if (!r.ok) return;
     // La extensión ofrece tipificar en el CRM con "Correo" como medio y este texto como nota.
-    window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
+    // Con Outlook web, la extensión avisa sola cuando el correo se envía de verdad.
+    if (!outlookWeb) window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
     await registrar('outlook');
   }
   async function pdf() {
@@ -535,6 +540,7 @@ export default function Atender() {
   ));
   const opcionesEnvio = (
     <div className="at-incluye" role="group" aria-label="Qué incluye el envío">
+      {canal === 'outlook' && <label className="at-check" title="Redacta el correo en Outlook web (outlook.cloud.microsoft) en vez de abrir el Outlook de escritorio. Tú revisas y presionas Enviar."><input type="checkbox" checked={outlookWeb} onChange={(e) => { setOutlookWeb(e.target.checked); guardarAdjunto('outlookWeb', e.target.checked); }} /> Outlook web</label>}
       {canal === 'whatsapp' && <label className="at-check" title="Al enviar, la extensión te deja destacado en el CRM el botón verde de plantilla de este lead. Tú lo presionas."><input type="checkbox" checked={conWspCrm} onChange={(e) => { setConWspCrm(e.target.checked); guardarAdjunto('wspCrm', e.target.checked); }} /> También WhatsApp CRM</label>}
       {fichaCarrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
       {fichaCarrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}

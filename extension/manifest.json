@@ -1,22 +1,86 @@
 {
   "manifest_version": 3,
   "name": "AdmisionGo WhatsApp",
-  "version": "3.0.63",
+  "version": "3.0.64",
   "description": "Mapea leads de CRM STOL y prepara de forma controlada mensajes, fichas y mallas de AdmisionGo.",
-  "action": { "default_popup": "popup.html", "default_title": "AdmisionGo WhatsApp 3.0.63" },
-  "background": { "service_worker": "fondo.js", "type": "module" },
-  "permissions": ["tabs", "scripting", "storage", "clipboardWrite", "alarms", "downloads", "downloads.open"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AdmisionGo WhatsApp 3.0.64"
+  },
+  "background": {
+    "service_worker": "fondo.js",
+    "type": "module"
+  },
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "clipboardWrite",
+    "alarms",
+    "downloads",
+    "downloads.open"
+  ],
   "host_permissions": [
     "https://web.whatsapp.com/*",
     "https://www.crmstol.com/*",
     "https://santotomasgo.github.io/*",
     "http://localhost/*",
-    "http://127.0.0.1/*"
+    "http://127.0.0.1/*",
+    "https://outlook.cloud.microsoft/*",
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*"
   ],
   "content_scripts": [
-    { "matches": ["https://santotomasgo.github.io/AdmisionGo/*", "http://localhost/*", "http://127.0.0.1/*"], "js": ["capsula.js", "platform.js"], "run_at": "document_start" },
-    { "matches": ["https://www.crmstol.com/*"], "js": ["capsula.js", "lead.js", "crm.js", "recorrido.js"], "run_at": "document_idle" },
-    { "matches": ["https://web.whatsapp.com/*"], "js": ["capsula.js", "whatsapp.js"], "run_at": "document_idle" }
+    {
+      "matches": [
+        "https://santotomasgo.github.io/AdmisionGo/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "capsula.js",
+        "platform.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.crmstol.com/*"
+      ],
+      "js": [
+        "capsula.js",
+        "lead.js",
+        "crm.js",
+        "recorrido.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "capsula.js",
+        "whatsapp.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://outlook.cloud.microsoft/*",
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*"
+      ],
+      "js": [
+        "owa.js"
+      ],
+      "run_at": "document_idle"
+    }
   ],
-  "icons": { "16": "iconos/st-16.png", "32": "iconos/st-32.png", "48": "iconos/st-48.png", "128": "iconos/st-128.png" }
+  "icons": {
+    "16": "iconos/st-16.png",
+    "32": "iconos/st-32.png",
+    "48": "iconos/st-48.png",
+    "128": "iconos/st-128.png"
+  }
 }

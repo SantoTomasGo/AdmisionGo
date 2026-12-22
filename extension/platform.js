@@ -98,6 +98,12 @@
     window.postMessage({ fuente: 'admision-st-ext', tipo: 'eml-recibido', id }, '*');
     pedir({ tipo: 'st-eml', nombre, eml }, (r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'eml-listo', id, ...(r || {}) }, '*'));
   });
+  // Correo por Outlook web: AdmisionGo manda el correo armado y la extensión lo redacta en Outlook web.
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'outlook-web') return;
+    const { id, ...correo } = event.data;
+    pedir({ ...correo, tipo: 'st-owa' }, (r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'outlook-web-listo', id, ...(r || { ok: false, motivo: 'la extensión no respondió' }) }, '*'));
+  });
   // Registro de AdmisionGo -> lista de leads trabajados (teléfono/correo y fecha), para marcar la bandeja del CRM.
   window.addEventListener('message', async (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'trabajados') return;

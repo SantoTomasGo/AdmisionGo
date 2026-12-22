@@ -198,8 +198,10 @@
   async function porCorreo(lead) {
     if (!lead.email) { log('sin correo', `${lead.nombre} no tiene correo`); return false; }
     const desde = Date.now();
+    // Con Outlook web activo en AdmisionGo, owa.js envía solo a este destinatario (5 minutos).
+    await guardar('admisiongoCorreoAuto', { email: lead.email, hasta: Date.now() + 5 * 60000 });
     abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true });
-    log('correo', `${lead.nombre}: se descarga el correo; ábrelo y presiona Enviar en Outlook`);
+    log('correo', `${lead.nombre}: preparando el correo (Outlook web lo envía solo; en Outlook de escritorio, preséntalo tú)`);
     const r = await esperarO(envioNuevo(desde, 'correo', false), 5 * 60000);
     return Boolean(r && typeof r === 'object');
   }

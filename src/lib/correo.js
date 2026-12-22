@@ -154,6 +154,29 @@ export const nombreEml = (asunto) => `${String(asunto || 'Correo Admision').norm
 
 // Abre el correo: con la extensión, se guarda y se abre directo en Outlook; sin ella, se descarga el .eml
 // (al hacer clic en la descarga se abre en Outlook).
+// Outlook web: la extensión redacta el correo en la pestaña de Outlook web (outlook.cloud.microsoft).
+// html lleva las imágenes como data: (logo, banner y firma); adjuntos = [{ nombre, blob }].
+const aDataUrl = (blob) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ok(null); r.readAsDataURL(blob); });
+export async function abrirEnOutlookWeb({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], nombre, telefono }) {
+  if (!document.documentElement.dataset.admisionExt) return { ok: false, motivo: 'Para usar Outlook web necesitas la extensión de AdmisionGo activa.' };
+  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, malla: adjuntos.length > 0, logo: logoBlob ? await aDataUrl(logoBlob) : null, banner: bannerBlob ? await aDataUrl(bannerBlob) : null });
+  const adj = [];
+  for (const a of adjuntos) if (a?.blob) adj.push({ nombre: a.nombre, tipo: a.blob.type || 'application/pdf', datos: (await aDataUrl(a.blob)).split(',')[1] });
+  const id = `owa-${Date.now()}`;
+  const r = await new Promise((listo) => {
+    const fin = setTimeout(() => { window.removeEventListener('message', m); listo({ ok: false, motivo: 'Outlook web no respondió a tiempo.' }); }, 90000);
+    function m(e) {
+      if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.tipo !== 'outlook-web-listo' || e.data.id !== id) return;
+      clearTimeout(fin); window.removeEventListener('message', m); listo(e.data);
+    }
+    window.addEventListener('message', m);
+    window.postMessage({ fuente: 'admision-st', tipo: 'outlook-web', id, para, asunto, texto, html, adjuntos: adj, nombre, telefono }, '*');
+  });
+  if (!r.ok) return { ok: false, motivo: `Outlook web: ${r.motivo}` };
+  if (r.enviado) return { ok: true, enviado: true, motivo: 'Correo enviado desde Outlook web.' };
+  return { ok: true, motivo: `Correo listo en Outlook web${r.notas?.length ? ` (revisa: ${r.notas.join(', ')})` : ''}. Revisa y presiona Enviar.` };
+}
+
 export async function abrirEnOutlook(eml, nombre) {
   // Con la extensión: ella guarda el correo y lo abre en Outlook (sin el aviso de Edge "¿es seguro?").
   // Si la extensión no acusa recibo en 1,5 s, se descarga como antes (sin demoras).

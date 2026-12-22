@@ -269,6 +269,22 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return true;
   }
+  // Outlook web: busca (o abre) la pestaña de Outlook y le pide redactar el correo.
+  if (m?.tipo === 'st-owa') {
+    (async () => {
+      const URLS = ['https://outlook.cloud.microsoft/*', 'https://outlook.office.com/*', 'https://outlook.office365.com/*'];
+      let [tab] = await chrome.tabs.query({ url: URLS });
+      if (!tab) tab = await chrome.tabs.create({ url: 'https://outlook.cloud.microsoft/mail/', active: true });
+      else { await chrome.tabs.update(tab.id, { active: true }); await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+      // Espera a que Outlook y el script de la extensión estén listos (hasta 40 s).
+      let listo = false;
+      for (let i = 0; i < 80 && !listo; i++) { listo = Boolean(await chrome.tabs.sendMessage(tab.id, { tipo: 'st-owa-ping' }).catch(() => null)); if (!listo) await new Promise((r) => setTimeout(r, 500)); }
+      if (!listo) return respond({ ok: false, motivo: 'Outlook web no respondió. Ábrelo, inicia sesión y vuelve a intentar.' });
+      const r = await chrome.tabs.sendMessage(tab.id, { ...m, tipo: 'st-owa-redactar' }).catch((e) => ({ ok: false, motivo: e.message }));
+      respond(r || { ok: false, motivo: 'Outlook web no respondió' });
+    })();
+    return true;
+  }
   if (m?.tipo === 'st-eml' && m.eml) {
     abrirEml(m.nombre, m.eml).then(respond, () => respond({}));
     return true;

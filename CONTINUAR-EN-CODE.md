@@ -212,3 +212,4 @@ Pendiente:
 - Cuidado: 30/día sugerido, 60–120 s entre chats, pausa 6–10 min cada 10, alto ante avisos, salta contactados/trabajados.
 - Fichas: estilos E/F/G/H en src/lib/fichaEstilos.js (F por defecto). Respaldo con configuración en Mi cuenta. Check «También WhatsApp CRM» en Enviar información.
 - Pendiente: probar el recorrido real con pocos leads; evaluar Outlook web para envío de correos (Eduardo usa Outlook de escritorio).
+- Outlook web: check «Outlook web» en Enviar información (canal Outlook). extension/owa.js redacta en outlook.cloud.microsoft (Para, Asunto, cuerpo HTML por pegado, malla por arrastre). Uno a uno: el ejecutivo envía; recorrido: envía solo si `admisiongoCorreoAuto` autoriza ese correo por 5 min. Selectores sin probar en el DOM real: probar primero con el correo propio.
