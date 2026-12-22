@@ -143,7 +143,7 @@ export default function Postulantes() {
                         {ETAPAS.map((x) => <option key={x.id} value={x.id}>{x.nombre}</option>)}
                       </select>
                     </td>
-                    <td data-l="Última gestión">{p.ultima ? <><span>{p.ultima.asunto ?? 'Gestión'}</span><span className="suave peq">{fechaHora(p.ultima.created_at)}</span></> : <span className="suave">Sin gestiones</span>}</td>
+                    <td data-l="Última gestión">{p.ultima ? <><span className="pt-gestion"><CanalGestion canal={p.ultima.canal} />{p.ultima.asunto ?? 'Gestión'}</span><span className="suave peq">{fechaHora(p.ultima.created_at)}</span></> : <span className="suave">Sin gestiones</span>}</td>
                     <td data-l="Registrar">
                       <select className="sel-tip" value="" onChange={(ev) => tipificar(p, ev.target.value)} aria-label="Registrar gestión">
                         <option value="">Elegir resultado…</option>
@@ -168,4 +168,12 @@ export default function Postulantes() {
       </>)}
     </div>
   );
+}
+
+// Medio de la última gestión: WhatsApp (verde) o correo Outlook (azul), para ver de un vistazo cómo se contactó.
+const CANALES = { whatsapp: ['whatsapp', 'WhatsApp', 'wsp'], outlook: ['correo', 'Correo (Outlook)', 'mail'], correo: ['correo', 'Correo (Outlook)', 'mail'], llamada: ['telefono', 'Llamada', 'tel'] };
+function CanalGestion({ canal }) {
+  const c = CANALES[canal];
+  if (!c) return null;
+  return <span className={`pt-canal pt-canal-${c[2]}`} title={c[1]} aria-label={c[1]}><Icono n={c[0]} t={14} /></span>;
 }

@@ -489,3 +489,10 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .adjuntos .check input { width: auto; }
 .saludo-control { margin: 8px 0; padding: 8px 10px; border: 1px solid #b9d9d0; border-radius: 9px; background: #f1fbf8; color: #075d52; }
 .saludo-control input { width: auto; }
+
+/* Postulantes: medio de la última gestión */
+.pt-gestion { display: inline-flex; align-items: center; gap: 7px; }
+.pt-canal { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; }
+.pt-canal-wsp { background: #25d366; }
+.pt-canal-mail { background: #0078d4; }
+.pt-canal-tel { background: var(--verde-medio, #008272); }
