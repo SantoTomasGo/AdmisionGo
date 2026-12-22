@@ -33,9 +33,13 @@
     // 1) Correo nuevo.
     // Siempre un correo NUEVO: nunca se escribe sobre un borrador que ya estaba abierto (se mezclaban correos).
     const previos = new Set(Array.from(document.querySelectorAll(PARA.join(','))));
-    const nuevo = buscar(NUEVO) || Array.from(document.querySelectorAll('button')).find((b) => visible(b) && /^Nuevo( correo)?$/i.test((b.innerText || '').trim()));
-    if (!nuevo) throw new Error('no encontré el botón «Nuevo» de Outlook web');
-    nuevo.click();
+    // Outlook web tarda en dibujar la cinta: se espera el botón «Nuevo» hasta 25 s; si no, atajo de teclado N.
+    const nuevo = await esperar(() => buscar(NUEVO) || Array.from(document.querySelectorAll('button')).find((b) => visible(b) && /^Nuevo( correo)?$/i.test((b.innerText || '').trim())), 25000);
+    if (nuevo) nuevo.click();
+    else {
+      document.body.focus();
+      for (const t of ['keydown', 'keyup']) document.body.dispatchEvent(new KeyboardEvent(t, { key: 'n', code: 'KeyN', keyCode: 78, bubbles: true, cancelable: true }));
+    }
     const para = await esperar(() => Array.from(document.querySelectorAll(PARA.join(','))).find((e) => visible(e) && !previos.has(e)));
     if (!para) throw new Error('Outlook web no abrió el correo nuevo');
     // Todo lo demás se busca dentro de ESTE correo (el contenedor que tiene su Para y su cuerpo).
@@ -82,6 +86,9 @@
       for (const tipo of ['dragenter', 'dragover', 'drop']) cuerpo.dispatchEvent(new DragEvent(tipo, { dataTransfer: d, bubbles: true, cancelable: true }));
       const base = a.nombre.replace(/\.[^.]+$/, '').slice(0, 20);
       if (!await esperar(() => ((caja || document.body).innerText || '').includes(base), 30000)) notas.push(`adjunta tú «${a.nombre}»`);
+      // Outlook de la corporación sube los archivos a OneDrive y los deja como enlace: se pide adjuntarlo como copia.
+      const alternativa = await esperar(() => Array.from(document.querySelectorAll('button')).find((b) => visible(b) && /Adjuntar como (alternativa|copia)/i.test((b.innerText || '').trim())), 12000);
+      if (alternativa) { alternativa.click(); await pausa(2500); }
     }
     // Antes de enviar se espera a que la malla termine de subir (sin barras de progreso ni «Cargando»).
     if ((m.adjuntos || []).length) {
@@ -107,6 +114,9 @@
     for (let intento = 0; intento < 4 && !ok; intento++) {
       const enviar = await esperar(() => { const b = dentro(ENVIAR) || buscar(ENVIAR); return b && b.getAttribute('aria-disabled') !== 'true' && !b.disabled ? b : null; }, 20000);
       if (enviar) enviar.click();
+      // Aviso «Guardado: el enlace se ha guardado…» → «Enviar de todos modos».
+      const deTodos = await esperar(() => Array.from(document.querySelectorAll('button')).find((b) => visible(b) && /^Enviar de todos modos$/i.test((b.innerText || '').trim())), 3000);
+      if (deTodos) deTodos.click();
       else cuerpo.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', ctrlKey: true, bubbles: true, cancelable: true }));
       ok = await esperar(() => !para.isConnected || !visible(para), 8000);
     }

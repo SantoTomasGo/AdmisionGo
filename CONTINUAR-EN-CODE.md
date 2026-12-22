@@ -249,3 +249,5 @@ Pendiente:
 
 - Recorrido: confirma «Sí, enviar plantilla» del CRM (se quedaba pegado); tras WhatsApp Web (enviado o sin WhatsApp) vuelve al CRM; crm.js pone el CRM al frente tras cada envío real. Outlook web espera a que la malla termine de subir antes de Enviar.
 
+- Outlook web: espera el botón «Nuevo» hasta 25 s (atajo N si no); tras soltar la malla pulsa «Adjuntar como alternativa» (OneDrive la dejaba como enlace) y, al enviar, «Enviar de todos modos» si aparece el aviso.
+
