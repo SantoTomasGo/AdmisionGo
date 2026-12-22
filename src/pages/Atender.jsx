@@ -230,7 +230,6 @@ export default function Atender() {
   const arrastrando = useRef(null);
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
-  const [conWspCrm, setConWspCrm] = useState(() => Boolean(leerAdjuntos().wspCrm));
   const [outlookWeb, setOutlookWeb] = useState(() => Boolean(leerAdjuntos().outlookWeb));
   // Uno a uno semiautomático (lo elige el ejecutivo): el correo de Outlook web se envía solo y/o
   // el CRM tipifica solo como Contactado apenas se confirma el envío.
@@ -243,7 +242,6 @@ export default function Atender() {
     window.postMessage({ fuente: 'admision-st', tipo: 'flujo-uno', nombre: cli.nombre, telefono: cli.telefono, email: cli.email?.trim() || '', carrera: carrera?.nombre || '', plantilla: plantillaIdActiva || '', ...flujo, correo: flujo.correo && Boolean(cli.email?.trim()), correoSolo: flujo.correo }, '*');
   };
   // La extensión lee esta preferencia en el CRM al terminar el envío.
-  useEffect(() => { window.postMessage({ fuente: 'admision-st', tipo: 'wsp-crm', activo: conWspCrm }, '*'); }, [conWspCrm]);
   useEffect(() => { setConFicha(leerAdjuntos().ficha); setConMalla(leerAdjuntos().malla); }, [tipo, canal, carreraId]);
   useEffect(() => {
     let vivo = true;
@@ -580,7 +578,6 @@ export default function Atender() {
     <div className="at-incluye" role="group" aria-label="Qué incluye el envío">
       {canal === 'outlook' && <label className="at-check" title="Redacta el correo en Outlook web (outlook.cloud.microsoft) en vez de abrir el Outlook de escritorio. Tú revisas y presionas Enviar."><input type="checkbox" checked={outlookWeb} onChange={(e) => { setOutlookWeb(e.target.checked); guardarAdjunto('outlookWeb', e.target.checked); }} /> Outlook web</label>}
       {canal === 'outlook' && outlookWeb && <label className="at-check" title="Outlook web presiona Enviar solo para este destinatario."><input type="checkbox" checked={correoSolo} onChange={(e) => { setCorreoSolo(e.target.checked); guardarAdjunto('correoSolo', e.target.checked); }} /> Enviar solo</label>}
-      {canal === 'whatsapp' && <label className="at-check" title="Al enviar, la extensión te deja destacado en el CRM el botón verde de plantilla de este lead. Tú lo presionas."><input type="checkbox" checked={conWspCrm} onChange={(e) => { setConWspCrm(e.target.checked); guardarAdjunto('wspCrm', e.target.checked); }} /> También WhatsApp CRM</label>}
       {fichaCarrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
       {fichaCarrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
       {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto('malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
