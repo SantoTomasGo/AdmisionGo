@@ -21,9 +21,9 @@ Extensión MV3 independiente para preparar fichas, mensajes y mallas de Admision
 ## Validación estática
 
 - `manifest.json` es JSON válido y todos sus archivos declarados existen.
-- La única ruta activa es `platform.js` → `fondo.js` → `whatsapp.js`.
+- La única ruta activa es `platform.js` → `fondo.js` → `wa-goex.js` (desde 3.1.0, copiado de GoExt de Claro Go: no hay content script en WhatsApp; `fondo.js` inyecta `prepararChat` con `chrome.scripting.executeScript({ func })` en cada envío).
 - Los tres scripts usan el mismo protocolo `st-*`.
-- Se espera explícitamente a que `whatsapp.js` responda `st-ping` antes de enviar la solicitud.
+- Orden: ficha + texto (comentario) como una sola publicación → el ejecutivo envía → recién entonces se pega la malla PDF → el ejecutivo envía. Si el + no abre el chat, la misma pestaña navega a `web.whatsapp.com/send?phone=`.
 - No se envían mensajes automáticamente: cada etapa requiere la acción del ejecutivo.
 
 La prueba con una cuenta real y el DOM real de WhatsApp Web aún requiere validación manual en Chrome/Edge.

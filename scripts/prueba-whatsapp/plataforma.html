@@ -1,0 +1,7 @@
+<!doctype html><html><body><script>
+function enviar(tel, texto, conFicha, conMalla){
+ const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+ const pdf=btoa('%PDF-1.4 prueba');
+ return new Promise(ok=>{const id='t'+Math.random();addEventListener('message',e=>{if(e.data?.fuente==='admision-st-ext'&&e.data.id===id)ok(e.data);});
+ window.postMessage({fuente:'admision-st',tipo:'whatsapp',id,telefono:tel,texto,imagen:conFicha?{datos:png,tipo:'image/png',nombre:'Ficha.png'}:null,documento:conMalla?{datos:pdf,tipo:'application/pdf',nombre:'Malla.pdf'}:null},'*');});}
+</script></body></html>

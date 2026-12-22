@@ -1,0 +1,29 @@
+<!doctype html><html><body>
+<div id="app"><div id="side"><header><button aria-label="Nuevo chat"><span data-icon="new-chat-outline">+</span></button></header>
+<input role="textbox" aria-label="Buscar un chat o iniciar uno nuevo"><div id="pane-side"><div role="listitem"><span title="Otro">Otro 56911112222</span></div></div></div>
+<div id="drawer" tabindex="-1" style="display:none"><div><div><div><div contenteditable="true" id="busca" data-x="nc"></div></div></div></div><div id="res"></div></div>
+<div id="mainwrap"></div><div id="overlay"></div></div>
+<script>
+window.LOG=[];
+const MODO = new URLSearchParams(location.search).get('modo') || localStorage.modo || 'ok';
+const nuevo=document.querySelector('[aria-label="Nuevo chat"]');
+nuevo.onclick=()=>{document.getElementById('drawer').style.display='block';};
+const busca=document.getElementById('busca');
+busca.addEventListener('input',()=>{const r=document.getElementById('res');r.innerHTML='<div role="listitem" tabindex="0">Nuevo grupo</div>';
+ if(MODO==='ok' && busca.textContent.includes('927690949')){const d=document.createElement('div');d.setAttribute('role','listitem');d.innerHTML='<span title="+56 9 2769 0949">+56 9 2769 0949</span>';d.onclick=()=>abrir();r.appendChild(d);}});
+function editor(el){el.addEventListener('paste',e=>{e.preventDefault();const dt=e.clipboardData;
+ if(dt.files.length){const f=dt.files[0];LOG.push('paste-file:'+f.type+':'+f.name);preview(f, el);return;}
+ const t=dt.getData('text/plain');el.textContent+=t;});}
+function abrir(){document.getElementById('drawer').style.display='none';
+ const m=document.getElementById('mainwrap');m.innerHTML='<div id="main"><header>+56 9 2769 0949</header><div id="msgs"></div><footer><div contenteditable="true" role="textbox" data-testid="conversation-compose-box-input"></div></footer></div>';
+ const caja=m.querySelector('footer [contenteditable]');editor(caja);
+ caja.addEventListener('keydown',e=>{if(e.key==='Enter'&&caja.textContent.trim()){msg('texto:'+caja.textContent);caja.textContent='';}});}
+function msg(t){const d=document.createElement('div');d.setAttribute('data-id','m'+Math.random());d.textContent=t;document.getElementById('msgs').appendChild(d);LOG.push('ENVIADO '+t.slice(0,40));}
+function preview(f, desde){const o=document.getElementById('overlay');o.innerHTML='';const w=document.createElement('div');w.id='prev';
+ if(f.type.startsWith('image/')){const i=document.createElement('img');i.src=URL.createObjectURL(f);i.style.width='50px';i.style.height='50px';w.appendChild(i);}else{const s=document.createElement('div');s.textContent='DOC '+f.name;w.appendChild(s);}
+ const c=document.createElement('div');c.contentEditable='true';c.id='caption';c.style.minHeight='10px';editor(c);
+ // WhatsApp copia el borrador de la caja al comentario
+ c.textContent=desde.textContent; w.appendChild(c);
+ const b=document.createElement('button');b.id='enviar';b.textContent='Enviar';b.onclick=()=>{msg((f.type.startsWith('image/')?'FICHA ':'DOC ')+f.name+' | '+c.textContent);o.innerHTML='';};w.appendChild(b);o.appendChild(w);}
+if(MODO==='enlace' && location.pathname.startsWith('/send')) setTimeout(abrir,800);
+</script></body></html>

@@ -65,7 +65,7 @@ Plataforma para ejecutivos de admisión: buscar/registrar postulantes, elegir ca
 - extension/manifest.json: MV3, versión 3.0.36.
 - extension/fondo.js: service worker.
 - extension/puente.js: web ↔ extensión.
-- extension/whatsapp.js: content script WhatsApp.
+- extension/wa-goex.js: funciones que fondo.js inyecta en WhatsApp Web (método GoExt de Claro Go, desde 3.1.0; ya no hay content script en WhatsApp).
 - public/ext/: instalador, version.json y artefactos.
 - public/mallas/: PDFs e índice.
 - data/: catálogo, conocimiento y plantillas.
@@ -154,7 +154,7 @@ No anteponer texto heredado a mensajes categorizados ni crear una segunda caja d
 
 ## 8. WhatsApp técnico
 
-Flujo: Atender.jsx → src/lib/whatsapp.js → postMessage → extension/puente.js → extension/fondo.js → web.whatsapp.com → extension/whatsapp.js.
+Flujo: Atender.jsx → src/lib/whatsapp.js → postMessage → extension/platform.js → extension/fondo.js → executeScript({ func: prepararChat }) de extension/wa-goex.js en la pestaña de web.whatsapp.com (igual que chatRapido/soloLamina de GoExt). La malla se pega sola recién cuando aparece el mensaje enviado en el chat.
 
 DOM conocido:
 - Nuevo chat: aria-label="Nuevo chat".
@@ -164,7 +164,7 @@ DOM conocido:
 - Normalizar títulos por marcas invisibles y "(Tú)".
 - Lexical puede ignorar execCommand('delete'); usar Range y beforeinput.
 
-Si falla WhatsApp real, revisar primero public/ext/whatsapp.json, luego extension/whatsapp.js, y después fondo.js/puente.js.
+Si falla WhatsApp real, revisar extension/wa-goex.js (selectores copiados de GoExt) y fondo.js. public/ext/whatsapp.json ya no se usa desde 3.1.0.
 
 ## 9. Nuevo computador
 
@@ -258,8 +258,7 @@ WhatsApp:
 - src/lib/whatsapp.js
 - extension/puente.js
 - extension/fondo.js
-- extension/whatsapp.js
-- public/ext/whatsapp.json
+- extension/wa-goex.js
 
 Versión/publicación:
 - package.json
