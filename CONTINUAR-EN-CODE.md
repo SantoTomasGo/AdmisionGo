@@ -621,3 +621,6 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - recorrido.js: si sigue sin tipificar, espera 3 min a Eduardo, guarda en `admisiongoPorTipificar` (con el envío) y sigue; botón «📋 Por tipificar (N)» (grupo Tipificar) los retoma.
 - fondo.js: la activación automática de versión no ocurre si `admisiongoRecorriendo` y hay pestaña del CRM (antes cortó el masivo parado).
 - Pendiente de ver en vivo: cuál era el error exacto del CRM (ahora queda escrito en la cápsula).
+
+## 2.13.146 — Bandejas: contacto copiable arriba de cada ficha (23-12-2026)
+- Bandejas.jsx: fila `bj-contacto` con Nombre, Teléfono (+569…, sin espacios), Correo (minúsculas) y RUT (si el CRM lo trae); cada uno copia limpio en un clic y muestra «✓ copiado».

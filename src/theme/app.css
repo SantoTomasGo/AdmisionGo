@@ -746,3 +746,11 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .bj-aldia { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 8px 0; padding: 8px 12px; border-radius: 10px; border: 1px solid #009C88; background: #f3faf8; color: #00362F; font-size: 14px; }
 .bj-aldia.tarde { border-color: #F26549; background: #fff4f0; color: #8a2f14; font-weight: 600; }
 .bj-aldia label { margin-left: auto; font-weight: 400; display: inline-flex; gap: 6px; align-items: center; }
+/* Bandejas: datos de contacto copiables arriba de cada ficha */
+.bj-contacto { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.bj-contacto button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid #cfe3df; border-radius: 999px; background: #f3faf8; color: #00362F; font: 500 13px Roboto, sans-serif; cursor: copy; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bj-contacto button small { color: #008272; font-weight: 600; text-transform: uppercase; font-size: 10px; letter-spacing: .03em; }
+.bj-contacto button span { font-size: 12px; }
+.bj-contacto button:hover { border-color: #009C88; background: #e6f4f1; }
+.bj-contacto button.ok { border-color: #009C88; background: #009C88; color: #fff; }
+.bj-contacto button.ok small { color: #fff; }

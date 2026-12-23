@@ -150,6 +150,21 @@ export default function Bandejas() {
   const maxP = Math.max(1, ...inf.porPlantilla.map(([, n]) => n));
   const alternar = (k, parte) => setAbierto((a) => ({ ...a, [k]: a[k] === parte ? '' : parte }));
 
+  // Datos de contacto arriba de cada ficha, cada uno con copiar limpio en un clic (teléfono +569…, sin espacios).
+  const [copiadoC, setCopiadoC] = useState('');
+  const copiarDato = async (clave, valor) => {
+    try { await navigator.clipboard.writeText(valor); } catch {
+      const t = document.createElement('textarea'); t.value = valor; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    setCopiadoC(clave); setTimeout(() => setCopiadoC((c) => (c === clave ? '' : c)), 1500);
+  };
+  const telLimpio = (t) => { const d = String(t || '').replace(/\D/g, ''); return d.length === 9 ? `+56${d}` : d.length === 11 && d.startsWith('56') ? `+${d}` : d ? `+${d}` : ''; };
+  const contactos = (l) => [
+    ['Nombre', String(l.nombre || '').trim().replace(/\s+/g, ' ')],
+    ['Teléfono', telLimpio(l.telefono)],
+    ['Correo', String(l.email || '').trim().toLowerCase()],
+    ['RUT', String(l.rut || '').trim().replace(/\s+/g, '')],
+  ].filter(([, v]) => v);
   const tarjeta = (l) => {
     const p = PRIORIDADES.find(([id]) => id === l.prioridad);
     const k = `${l.origen}|${nueve(l.telefono)}|${l.carrera}`;
@@ -158,6 +173,9 @@ export default function Bandejas() {
     const ultH = h?.lista?.[0];
     return (
       <li key={k} data-k={k} className={`bj-lead${atendidoHoy(l) ? ' hecho' : ''}${l.noTrabajar ? ' baja' : ''}${foco === k ? ' bj-foco' : ''}`} style={{ '--p': p?.[3] }}>
+        <div className="bj-contacto" aria-label="Datos de contacto">
+          {contactos(l).map(([et, v]) => <button key={et} type="button" className={copiadoC === `${k}|${et}` ? 'ok' : ''} onClick={() => copiarDato(`${k}|${et}`, v)} title={`Copiar ${et.toLowerCase()}: ${v}`}><small>{et}</small> {v} <span>{copiadoC === `${k}|${et}` ? '✓ copiado' : '📋'}</span></button>)}
+        </div>
         <div className="bj-cab">
           <div>
             <b>{l.nombre || l.telefono}</b>
