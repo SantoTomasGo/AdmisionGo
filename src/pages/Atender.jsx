@@ -12,7 +12,7 @@ import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
 import { htmlCorreo, armarEml, abrirEnOutlook, abrirEnOutlookWeb, nombreEml, logoPng, ESTILOS_CORREO, ESTILO_CORREO_DEFECTO } from '../lib/correo.js';
-import { componerBannerCorreo } from '../lib/bannerCorreo.js';
+import { componerBannerCorreo, BANNERS } from '../lib/bannerCorreo.js';
 
 import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
 import { enviarWhatsApp, puedeCompartir, compartirEnCelular } from '../lib/whatsapp.js';
@@ -27,7 +27,9 @@ import { enDias } from '../lib/seguimiento.js';
 const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '', anio_interes: '' };
 // Sin cliente real cargado, la pantalla muestra siempre un cliente de ejemplo con el número de prueba de Eduardo
 // (autorizado por él, 23-12-2026), para que cada ejecutivo vea y configure el flujo completo.
-const EJEMPLO = { ...NUEVO, nombre: 'Cliente de Ejemplo', telefono: '+56927690949', genero: 'n' };
+// 23-12-2026 (Eduardo): el ejemplo viene completo, sin nada ambiguo. Correo en example.com (dominio reservado,
+// nunca llega a nadie) y RUT de prueba 11.111.111-1. Además se elige sola una carrera Online (ver efecto abajo).
+const EJEMPLO = { ...NUEVO, nombre: 'Cliente de Ejemplo', telefono: '+56927690949', email: 'cliente.ejemplo@example.com', rut: '11.111.111-1', genero: 'm', mes_interes: 'Marzo', anio_interes: '2027' };
 const esEjemplo = (c) => c.nombre === EJEMPLO.nombre && c.telefono === EJEMPLO.telefono;
 const leerConfiguracionAtender = () => {
   try { return JSON.parse(localStorage.getItem('st-admision-config-atender') || 'null') || {}; } catch { return {}; }
@@ -61,6 +63,7 @@ export default function Atender() {
   const estilo = perfil?.estilo_ficha ?? ESTILO_FICHA_DEFECTO;
   // El diseño del correo se elige aparte del estilo de la ficha de WhatsApp.
   const estiloCorreo = perfil?.estilo_correo ?? ESTILO_CORREO_DEFECTO;
+  const estiloBanner = perfil?.estilo_banner ?? 'auto';
   const nav = useNavigate();
   const [params] = useSearchParams();
   const queryKey = params.toString();
@@ -96,6 +99,15 @@ export default function Atender() {
   const [carreraCrm, setCarreraCrm] = useState(''); // carrera tal como viene del CRM
   const [ocupado, setOcupado] = useState(false);
   const enCurso = useRef(false);
+  // Con el cliente de ejemplo se elige una carrera Online una sola vez, para que ficha, mensaje y banner se vean completos.
+  const ejemploConCarrera = useRef(false);
+  useEffect(() => {
+    if (ejemploConCarrera.current || carreraId || !carreras.length || !esEjemplo(cli)) return;
+    const online = carreras.filter((c) => (c.modalidades ?? []).some((m) => /online/i.test(m)));
+    const c = online.find((x) => /administraci[oó]n de empresas/i.test(x.nombre)) ?? online[0] ?? carreras[0];
+    ejemploConCarrera.current = true;
+    if (c) setCarreraId(c.id);
+  }, [carreras, carreraId, cli]);
   // Posición del scroll de la vista previa del correo: se conserva al recalcular (cotizador, checks).
   const scrollCorreo = useRef(0);
   // Cambia con cada cliente: lo que termine tarde del cliente anterior no debe tocar la pantalla del nuevo.
@@ -283,11 +295,11 @@ export default function Atender() {
     let vivo = true;
     const car = carreras.find((c) => c.id === carreraId) ?? null;
     if (canal !== 'outlook') return undefined;
-    componerBannerCorreo({ carrera: car, genero: generoFicha, modo, estilo: estiloCorreo })
+    componerBannerCorreo({ carrera: car, genero: generoFicha, modo, estilo: estiloCorreo, banner: estiloBanner })
       .then((blob) => { if (vivo && blob) setBannerCorreo((prev) => { if (prev) URL.revokeObjectURL(prev.url); return { blob, url: URL.createObjectURL(blob) }; }); })
       .catch(() => { if (vivo) setBannerCorreo(null); });
     return () => { vivo = false; };
-  }, [canal, carreras, carreraId, generoFicha, modo, estiloCorreo]);
+  }, [canal, carreras, carreraId, generoFicha, modo, estiloCorreo, estiloBanner]);
 
   function elegirPost(p) {
     nuevoCliente();
@@ -502,7 +514,7 @@ export default function Atender() {
   }
 
   // ---------- Pantalla: todo a la vista, sin desplazar la página ----------
-  const limpiar = () => { nuevoCliente(); setPost(null); setCli(EJEMPLO); setCarreraId(null); setCarreraCrm(''); setQ(''); setFrase(''); setEncadenarCorreo(false); if (params.toString()) nav('/atender', { replace: true }); setTimeout(() => document.getElementById('at-nombre')?.select(), 50); };
+  const limpiar = () => { ejemploConCarrera.current = false; nuevoCliente(); setPost(null); setCli(EJEMPLO); setCarreraId(null); setCarreraCrm(''); setQ(''); setFrase(''); setEncadenarCorreo(false); if (params.toString()) nav('/atender', { replace: true }); setTimeout(() => document.getElementById('at-nombre')?.select(), 50); };
   const soltarCarrera = () => { setCarreraId(null); setCarreraCrm(''); setQ(''); setVerCarreras(true); };
   const elegirCarrera = (id) => { setCarreraId(id); setVerCarreras(false); };
   const sinPerderFoco = (e) => e.preventDefault(); // el clic en una lista no debe cerrarla antes de elegir
@@ -548,9 +560,10 @@ export default function Atender() {
   const botonNuevo = <button type="button" className="at-nuevo" onClick={limpiar} title="Limpia la pantalla para atender a otra persona"><Icono n="mas" t={16} /> Nuevo</button>;
 
   const canales = (
-    <div className="at-seg at-canales">
-      <button type="button" aria-pressed={canal === 'whatsapp'} className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" t={17} /> WhatsApp</button>
-      <button type="button" aria-pressed={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" t={17} /> Outlook</button>
+    // Nivel 1 (23-12-2026, Eduardo): dos categorías grandes, WhatsApp y Correo. Las opciones de cada una van debajo.
+    <div className="at-canales-principal" role="tablist" aria-label="Canal de envío">
+      <button type="button" role="tab" aria-selected={canal === 'whatsapp'} className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" t={19} /> WhatsApp</button>
+      <button type="button" role="tab" aria-selected={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" t={19} /> Correo</button>
     </div>
   );
   // Orden propio del ejecutivo: arrastra un botón para subir los que más usa. Sin orden guardado,
@@ -634,7 +647,8 @@ export default function Atender() {
     </section>
   ));
   const opcionesEnvio = (
-    <div className="at-incluye" role="group" aria-label="Qué incluye el envío">
+    <div className="at-incluye at-sub" role="group" aria-label={canal === 'outlook' ? 'Opciones del correo' : 'Opciones de WhatsApp'}>
+      <span className="at-sub-t">{canal === 'outlook' ? 'Opciones del correo' : 'Opciones de WhatsApp'}</span>
       {/* Interruptor Outlook app ↔ Outlook web (23-12-2026, Eduardo): a la vista se entiende que es uno u otro.
           «Enviar solo» queda siempre en su lugar; con Outlook app se ve apagado porque solo funciona en la web. */}
       {canal === 'outlook' && <div className="at-interruptor" role="radiogroup" aria-label="Dónde se abre el correo">
@@ -644,6 +658,7 @@ export default function Atender() {
       </div>}
       {canal === 'outlook' && <label className={`at-check${outlookWeb ? '' : ' apagado'}`} title={outlookWeb ? 'Outlook web presiona Enviar solo para este destinatario.' : 'Solo funciona con Outlook web'}><input type="checkbox" checked={outlookWeb && correoSolo} disabled={!outlookWeb} onChange={(e) => { setCorreoSolo(e.target.checked); guardarAdjunto('correoSolo2', e.target.checked); }} /> Enviar solo</label>}
       {fichaCarrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
+      {canal === 'outlook' && <label className="at-banner-sel">Banner <select value={estiloBanner} onChange={async (e) => setPerfil(await perfilApi.guardar({ estilo_banner: e.target.value }))}>{BANNERS.map(([id, t]) => <option key={id} value={id}>{t}</option>)}</select></label>}
       {canal === 'outlook' && <div className="at-seg at-estilos" role="group" aria-label="Diseño del correo">{ESTILOS_CORREO.map(([id, t]) => <button key={id} type="button" title={`Diseño del correo: ${t}`} aria-pressed={estiloCorreo === id} className={estiloCorreo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_correo: id }))}>{t.split(' ')[0]}</button>)}</div>}
       {fichaCarrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
       {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto('malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}

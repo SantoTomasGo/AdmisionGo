@@ -451,3 +451,10 @@ Pendiente:
 - Logo más grande en Región, Experiencia, Etiquetas y Revista (≈80–86 px de alto).
 - El verde intenso de la campaña se reemplazó por el turquesa oficial #009C88 (paleta del proyecto).
 - Probado: vista previa con la ficha general «Estudia online» y con una carrera.
+
+## 2.13.120 — Banners de correo nuevos, jerarquía WhatsApp / Correo y ejemplo completo (23-12-2026)
+- Banners de correo (src/lib/bannerCorreo.js) con la gráfica de las fichas: Región (greige, foto B/N con corte diagonal y borde turquesa, ADMISIÓN27), Experiencia (franja verde con título blanco, foto a color), Etiquetas (título en barras oscuras sobre greige y foto). Sin foto pasan a «Solo letras». Sin carrera no repiten «Santo Tomás».
+- Nuevo selector «Banner» en las opciones del correo (perfil.estilo_banner; «Según diseño» usa el mapa por diseño: Clásico→Región, Tarjeta→Experiencia, Boletín→Etiquetas, Destacado→Diagonal, Carta/Elegante→Partido, Minimal→Mitad blanca, Académico→Mitad).
+- Enviar información: nivel 1 = pestañas grandes «WhatsApp» y «Correo» (antes «Outlook»); nivel 2 = panel «Opciones de WhatsApp / Opciones del correo» con borde turquesa; dentro de Correo sigue el interruptor Outlook app ↔ Outlook web.
+- Cliente de ejemplo completo: nombre, +56927690949, correo cliente.ejemplo@example.com (dominio reservado, no llega a nadie), RUT de prueba 11.111.111-1, género masculino, interés marzo 2027, y se elige sola una carrera Online (Administración de Empresas si existe) una vez por ejemplo.
+- Probado: banners en vista previa con carrera y sin foto. Pendiente: revisión de Eduardo en la web.

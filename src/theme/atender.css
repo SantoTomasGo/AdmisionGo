@@ -253,3 +253,16 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-int-pista[data-web="1"]{background:#008272}
 .at-int-pista[data-web="1"] span{left:21px}
 .at-check.apagado{opacity:.45}
+
+/* Jerarquía de envío (23-12-2026, Eduardo): nivel 1 = WhatsApp | Correo (pestañas grandes);
+   nivel 2 = opciones del canal elegido, en un panel claro con borde turquesa y su propio título. */
+.at-barra { flex-direction: column; align-items: stretch; gap: 8px; }
+.at-canales-principal { display: flex; gap: 6px; }
+.at-canales-principal button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px;
+  border: 2px solid #cfe0dc; border-radius: 10px; background: #fff; color: #3f4d4a; font: 700 16px 'Roboto Condensed', Roboto, sans-serif; letter-spacing: .3px; cursor: pointer; }
+.at-canales-principal button:hover { border-color: #009C88; }
+.at-canales-principal button.on { background: #004F45; border-color: #004F45; color: #fff; box-shadow: 0 2px 6px rgba(0, 54, 47, .25); }
+.at-sub { padding: 7px 10px 7px 12px; border-left: 4px solid #009C88; border-radius: 0 8px 8px 0; background: #f3f8f7; }
+.at-sub-t { flex-basis: 100%; font: 700 11px 'Roboto Condensed', Roboto, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #008272; }
+.at-banner-sel { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3f4d4a; white-space: nowrap; }
+.at-banner-sel select { min-height: 26px; padding: 0 6px; border: 1px solid #cfe0dc; border-radius: 6px; background: #fff; font-size: 13px; }
