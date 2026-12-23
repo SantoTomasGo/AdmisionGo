@@ -339,6 +339,12 @@
     if (p.documento?.datos) report(p.id, 'texto enviado; puedes preparar la malla');
     // Se ofrece tipificar ya (por si la detección del envío falla); al detectar el envío se confirma.
     chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'whatsapp', preparado: true, id: p.id, telefono: p.telefono, texto: solicitudTexto.get(p.id) || '' }).catch(() => {});
+    const bajaVista = bajaEnChat();
+    if (bajaVista) {
+      chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: p.telefono, frase: bajaVista, origen: 'whatsapp' }).catch(() => {});
+      report(p.id, '⚠ pidió la baja', `el cliente escribió «${bajaVista}». No lo envíes; borra el texto. Queda en «No contactar»`, true);
+      return { ok: false, motivo: `El cliente pidió la baja («${bajaVista}»): no lo envíes.` };
+    }
     destacarEnviar();
     enviarSiRecorrido(p);
     vigilarEnvio(p, salientes());
@@ -388,6 +394,13 @@
   // Recorrido automático (decisión de Eduardo, 22-12-2026): presiona Enviar solo si el recorrido lo
   // autorizó para este número en los últimos 4 minutos, y nunca si WhatsApp muestra un aviso.
   const nueve = (x) => String(x || '').replace(/\D/g, '').slice(-9);
+  // Pidió la baja: frases del cliente (solo mensajes recibidos) que obligan a no escribirle más.
+  const BAJA = /(d[ae]rme de baja|d[eé]nme de baja|dar de baja|de baja|^\s*(baja|stop|basta)\s*[.!]*\s*$|no me (escriban|escribas|contacten|contactes|llamen|molesten|manden|env[ií]en)|dejen de (escribir|mandar|enviar|llamar|molestar)|no quiero (recibir|que me)|no (me )?(sigan|vuelvan a) (escribi|envi|manda)|(eliminen|borren|eliminar|borrar) mis datos|unsubscribe)/i;
+  function bajaEnChat() {
+    const ins = Array.from(document.querySelectorAll('#main .message-in, #main [class*="message-in"]'));
+    for (const e of ins) { const t = (e.querySelector('.selectable-text, [data-testid="msg-text"]')?.innerText || e.innerText || '').trim(); if (BAJA.test(t)) return t.slice(0, 160); }
+    return '';
+  }
   async function enviarSiRecorrido(p) {
     const { admisiongoEnvioAuto: a } = await chrome.storage.local.get('admisiongoEnvioAuto').catch(() => ({}));
     if (!a || a.hasta < Date.now() || !nueve(p.telefono) || nueve(a.telefono) !== nueve(p.telefono)) return;
@@ -401,6 +414,12 @@
     if (ordenActual !== p.id || await detenido()) return;
     const avisos = Array.from(document.querySelectorAll('[role="dialog"], [data-animate-modal-popup="true"]')).map((e) => e.innerText || '').join(' ');
     if (AVISO.test(avisos)) { report(p.id, 'aviso', 'WhatsApp muestra un aviso: no envío', true); return; }
+    const baja = bajaEnChat();
+    if (baja) {
+      report(p.id, 'pidió la baja', `no envío: el cliente escribió «${baja}». Queda en «No contactar»`, true);
+      chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: p.telefono, frase: baja, origen: 'whatsapp' }).catch(() => {});
+      return;
+    }
     const b = botonEnviar();
     if (!b) { report(p.id, 'aviso', 'no encontré el botón Enviar; presiónalo tú', true); return; }
     b.click();

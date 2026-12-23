@@ -16,7 +16,10 @@ export default function Guia() {
           <li>Abre el CRM en Edge con tu sesión iniciada, y también WhatsApp Web y Outlook web.</li>
           <li>Abre AdmisionGo. Si la red bloquea la web, usa el ícono <b>AdmisionGo Local</b> del escritorio: es la misma plataforma.</li>
           <li>Revisa que arriba diga <b>Extensión ✓</b>. Si no, usa el ícono <b>Actualizar Admision ST</b> y recarga con F5.</li>
-          <li>Ve a <Link to="/bandejas">Bandejas</Link> y presiona <b>Actualizar Outbound y Meta</b>. La extensión abre una pestaña del CRM, lee cada tarjeta (no cambia nada) y vuelve sola.</li>
+          <li>Ve a <Link to="/bandejas">Bandejas</Link> y presiona <b>Leer mis bandejas del CRM (solo lectura)</b>. La extensión abre una pestaña del CRM, abre cada tarjeta, lee la conversación, la cierra y vuelve sola. Verás «tarjeta 12 de 94» en vivo, con <b>Pausar</b> y <b>Detener</b>.</li>
+          <li>En <b>Plan de acción de hoy</b> presiona <b>Empezar: atender uno por uno</b>. Te muestra un cliente a la vez, en este orden: cerrar matrícula, responder a quien te escribió, contactar a quien pidió información y retomar conversaciones. Al terminar cada uno, presiona <b>Listo, siguiente cliente</b>: queda en su historial.</li>
+          <li>Tarjeta en rojo con <b>⛔ No trabajar</b>: pidió la baja. La extensión no le envía nada (ni masivo, ni pendientes, ni WhatsApp, ni plantilla del CRM).</li>
+          <li>¿No sabes qué responder? <b>Preguntarle a Claude qué responder</b> (o ChatGPT, NotebookLM, Gemini) copia la conversación ordenada, la ficha de la carrera de MÍMIR y las reglas. Pega con Ctrl+V en la IA y revisa la respuesta antes de enviarla.</li>
         </ol>
       </S>
 

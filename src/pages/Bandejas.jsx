@@ -2,86 +2,145 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { PRIORIDADES, ordenar, enlaceAtender, nueve } from '../lib/bandejas.js';
+import { PRIORIDADES, ordenar, enlaceAtender, nueve, informe, planDeAccion } from '../lib/bandejas.js';
+import { interacciones } from '../lib/datos.js';
+import { incorporarExternos } from '../lib/registroExterno.js';
+import { contextoIA, DESTINOS } from '../lib/contextoIA.js';
 
-// Bandejas del CRM (Eduardo, 23-12-2026): Outbound y Meta en un solo lugar, ordenadas por urgencia, con
-// qué decir y un botón para atender. Los datos los lee la extensión desde el CRM y quedan solo en este
-// navegador (nunca en GitHub). Sin IA: reglas fijas en src/lib/bandejas.js.
+// Bandejas del CRM (Eduardo, 23-12-2026): Outbound y Meta en un solo lugar, 100% leídas del CRM por la
+// extensión. Muestra a quién atender, qué plantillas recibió cada cliente (cuándo y quién las mandó),
+// quién pidió la baja (bloqueado) y el historial de AdmisionGo. Cada acción queda en el historial del cliente.
 const CLAVE = 'st-admision-bandejas';
-const CLAVE_HECHO = 'st-admision-bandejas-hecho';
 const leerLocal = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const hoy = () => new Date().toLocaleDateString('sv-SE');
 const haceTexto = (ms) => { const min = Math.round((Date.now() - ms) / 60000); return min < 60 ? `hace ${Math.max(1, min)} min` : min < 1440 ? `hace ${Math.round(min / 60)} h` : `hace ${Math.round(min / 1440)} días`; };
 const recorte = (t, n = 160) => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > n ? `${s.slice(0, n)}…` : s; };
+const fecha = (iso) => new Date(iso).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const COLOR_QUIEN = { 'CRM automático': '#8A9A96', 'Tu extensión': '#008272', 'Otros asesores': '#E08A00' };
 
 export default function Bandejas() {
   const { perfil } = useApp();
   const [datos, setDatos] = useState(() => leerLocal(CLAVE, {}));
-  const [hecho, setHecho] = useState(() => { const h = leerLocal(CLAVE_HECHO, {}); return h.fecha === hoy() ? h : { fecha: hoy(), tel: {} }; });
+  const [noContactar, setNoContactar] = useState({});
+  const [enviosExt, setEnviosExt] = useState([]);
+  const [historial, setHistorial] = useState({});
   const [origen, setOrigen] = useState('');
   const [filtro, setFiltro] = useState('');
   const [q, setQ] = useState('');
-  const [abierto, setAbierto] = useState('');
+  const [abierto, setAbierto] = useState({});
   const [aviso, setAviso] = useState('');
   const [conExt, setConExt] = useState(false);
+  const [lectura, setLectura] = useState(null);
+  const [registroLectura, setRegistroLectura] = useState([]);
+  const [mimir, setMimir] = useState({ programas: [] });
+  const [destino, setDestino] = useState(() => localStorage.getItem('st-admision-ia-destino') || 'Claude');
+  const [anonimo, setAnonimo] = useState(true);
+  const [copiado, setCopiado] = useState('');
+  const [enPlan, setEnPlan] = useState(false);
+  const [saltados, setSaltados] = useState([]);
 
+  const cargarHistorial = async () => {
+    try {
+      const todas = await interacciones.todas();
+      const m = {};
+      for (const i of todas) { const k = nueve(i.postulante?.telefono); if (k.length === 9) (m[k] ||= { pid: i.postulante.id, lista: [] }).lista.push(i); }
+      setHistorial(m);
+    } catch { /* sin historial */ }
+  };
   useEffect(() => {
+    cargarHistorial();
     const oir = (e) => {
       if (e.source !== window || e.data?.fuente !== 'admision-st-ext') return;
-      if (e.data.tipo === 'bandejas') {
-        setConExt(true);
-        const b = e.data.bandejas || {};
-        if (Object.keys(b).length) { setDatos(b); localStorage.setItem(CLAVE, JSON.stringify(b)); setAviso(''); }
-      }
-      if (e.data.tipo === 'bandejas-respuesta') setAviso(e.data.ok ? 'Leyendo el CRM en una pestaña aparte (solo lee, no cambia nada). Al terminar vuelve aquí sola y la lista se actualiza.' : (e.data.error || 'La extensión no respondió: actualízala y recarga esta página.'));
+      if (e.data.tipo === 'bandejas') { setConExt(true); const b = e.data.bandejas || {}; if (Object.keys(b).length) { setDatos(b); localStorage.setItem(CLAVE, JSON.stringify(b)); setAviso(''); } }
+      if (e.data.tipo === 'no-contactar') { setNoContactar(e.data.lista || {}); setTimeout(cargarHistorial, 2500); }
+      if (e.data.tipo === 'envios-ext') setEnviosExt(e.data.lista || []);
+      if (e.data.tipo === 'mimir') setMimir(e.data);
+      if (e.data.tipo === 'bandejas-estado' && e.data.estado) { const est = e.data.estado; setLectura(est); setRegistroLectura((a) => (a[0]?.texto === est.texto ? a : [{ hora: new Date(est.fecha).toLocaleTimeString('es-CL'), texto: est.texto }, ...a].slice(0, 60))); }
+      if (e.data.tipo === 'bandejas-respuesta') setAviso(e.data.ok ? 'La extensión abrió el CRM en otra pestaña y está leyendo cada cliente (solo mira, no cambia nada). Cuando termine vuelve sola aquí.' : (e.data.error || 'La extensión no respondió: actualízala y recarga esta página.'));
     };
     window.addEventListener('message', oir);
     window.postMessage({ fuente: 'admision-st', tipo: 'bandejas-pedir' }, '*');
+    window.postMessage({ fuente: 'admision-st', tipo: 'mimir-pedir' }, '*');
     return () => window.removeEventListener('message', oir);
   }, []);
 
   const leer = (cola) => { setAviso('Pidiendo a la extensión que lea el CRM…'); window.postMessage({ fuente: 'admision-st', tipo: 'bandejas-leer', cola }, '*'); };
-  const marcar = (l) => {
-    const k = nueve(l.telefono);
-    const n = { fecha: hoy(), tel: { ...hecho.tel } };
-    if (n.tel[k]) delete n.tel[k]; else n.tel[k] = Date.now();
-    setHecho(n); localStorage.setItem(CLAVE_HECHO, JSON.stringify(n));
+  // Acciones que quedan en el historial del cliente (Seguimiento).
+  const anotar = async (l, asunto, contenido) => {
+    await incorporarExternos([{ id: `bandeja|${nueve(l.telefono)}|${Date.now()}`, canal: 'otro', nombre: l.nombre, telefono: nueve(l.telefono), email: l.email || '', asunto, contenido, carrera: l.carrera, fecha: new Date().toISOString() }]);
+    cargarHistorial();
   };
+  const bloquear = (l, quitar = false) => {
+    if (!quitar && !window.confirm(`¿Dejar a ${l.nombre} en «No contactar»? La extensión no le enviará más WhatsApp, plantillas ni correos.`)) return;
+    window.postMessage({ fuente: 'admision-st', tipo: 'no-contactar', telefono: l.telefono, nombre: l.nombre, email: l.email, frase: quitar ? '' : 'marcado a mano en Bandejas', quitar }, '*');
+    if (!conExt) anotar(l, quitar ? 'Vuelve a ser contactable' : 'No contactar: pidió la baja', quitar ? 'Se quitó de «No contactar».' : 'Marcado a mano en Bandejas.');
+  };
+  const controlLectura = (accion) => window.postMessage({ fuente: 'admision-st', tipo: 'bandejas-control', accion }, '*');
+  const copiarIA = async (l) => {
+    const texto = contextoIA(l, { mimir: mimir.programas || [], ejecutivo: perfil?.nombre || '', anonimo });
+    try { await navigator.clipboard.writeText(texto); } catch { setCopiado('No pude copiar: tu navegador bloqueó el portapapeles.'); return; }
+    localStorage.setItem('st-admision-ia-destino', destino);
+    const url = DESTINOS.find(([n]) => n === destino)?.[1];
+    if (url) window.open(url, '_blank', 'noopener');
+    setCopiado(`Copiado el contexto de ${String(l.nombre).split(' ')[0]} (${texto.length.toLocaleString('es-CL')} caracteres). En ${destino} pega con Ctrl+V y presiona Enter.`);
+    anotar(l, 'Contexto copiado para IA', `Se copió su conversación y la ficha de la carrera para consultar en ${destino}${anonimo ? ' (sin datos personales)' : ''}.`);
+  };
+  const listo = (l) => anotar(l, 'Atendido desde Bandejas', `Revisado en la bandeja ${l.origen === 'meta' ? 'Meta' : 'Outbound'} (columna «${l.columna}»).`);
 
-  const todos = useMemo(() => ordenar(datos, perfil?.nombre || ''), [datos, perfil?.nombre]);
-  const visibles = todos.filter((l) => (!origen || l.origen === origen)
-    && (!q || `${l.nombre} ${l.telefono} ${l.carrera} ${l.email}`.toLowerCase().includes(q.toLowerCase())));
-  const pendientes = visibles.filter((l) => !hecho.tel[nueve(l.telefono)]);
-  const hechos = visibles.filter((l) => hecho.tel[nueve(l.telefono)]);
-  const conteo = Object.fromEntries(PRIORIDADES.map(([id]) => [id, pendientes.filter((l) => l.prioridad === id).length]));
-  const lista = pendientes.filter((l) => (filtro ? l.prioridad === filtro : l.prioridad !== 'cerrado'));
+  const todos = useMemo(() => ordenar(datos, perfil?.nombre || '', noContactar, enviosExt), [datos, perfil?.nombre, noContactar, enviosExt]);
+  const visibles = todos.filter((l) => (!origen || l.origen === origen) && (!q || `${l.nombre} ${l.telefono} ${l.carrera} ${l.email}`.toLowerCase().includes(q.toLowerCase())));
+  const hoyIso = new Date().toISOString().slice(0, 10);
+  const atendidoHoy = (l) => (historial[nueve(l.telefono)]?.lista || []).some((i) => String(i.created_at).slice(0, 10) === hoyIso && i.asunto !== 'Contexto copiado para IA');
+  const conteo = Object.fromEntries(PRIORIDADES.map(([id]) => [id, visibles.filter((l) => l.prioridad === id).length]));
+  const lista = visibles.filter((l) => (filtro ? l.prioridad === filtro : l.prioridad !== 'cerrado'));
+  const inf = informe(visibles);
+  // Plan de acción: pendientes de hoy (no atendidos hoy ni saltados), en orden de prioridad.
+  const plan = planDeAccion(visibles.filter((l) => !atendidoHoy(l)));
+  const colaPlan = plan.cola.filter((l) => !saltados.includes(`${l.origen}|${nueve(l.telefono)}`));
+  const actualPlan = colaPlan[0];
+  const hechosHoy = visibles.filter(atendidoHoy).length;
+  const totalPlan = plan.cola.length + hechosHoy;
+  const horas = (min) => (min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`);
   const fechas = ['outbound', 'meta'].map((o) => datos?.[o]?.fecha && `${o === 'meta' ? 'Meta' : 'Outbound'} ${haceTexto(datos[o].fecha)}`).filter(Boolean);
-  const viejo = ['outbound', 'meta'].some((o) => !datos?.[o]?.fecha || Date.now() - datos[o].fecha > 4 * 3600e3);
+  const maxP = Math.max(1, ...inf.porPlantilla.map(([, n]) => n));
+  const alternar = (k, parte) => setAbierto((a) => ({ ...a, [k]: a[k] === parte ? '' : parte }));
 
   const tarjeta = (l) => {
     const p = PRIORIDADES.find(([id]) => id === l.prioridad);
     const k = `${l.origen}|${nueve(l.telefono)}|${l.carrera}`;
     const ult = l.ultIn || l.ultimoMsg;
+    const h = historial[nueve(l.telefono)];
+    const ultH = h?.lista?.[0];
     return (
-      <li key={k} className="bj-lead" style={{ '--p': p?.[3] }}>
+      <li key={k} className={`bj-lead${atendidoHoy(l) ? ' hecho' : ''}${l.prioridad === 'baja' ? ' baja' : ''}`} style={{ '--p': p?.[3] }}>
         <div className="bj-cab">
           <div>
             <b>{l.nombre || l.telefono}</b>
-            <span className="bj-meta">{[l.carrera, l.origen === 'meta' ? `Meta${l.canal ? ` · ${l.canal}` : ''}` : 'Outbound', `CRM: ${l.columna}`].filter(Boolean).join(' · ')}</span>
+            <span className="bj-meta">{[l.telefono, l.carrera, l.origen === 'meta' ? 'Meta' : 'Outbound', `columna «${l.columna}»`].filter(Boolean).join(' · ')}</span>
           </div>
-          <span className="bj-prio">{p?.[1]}</span>
+          <span className="bj-prio">{l.prioridad === 'baja' ? '⛔ No trabajar' : p?.[1]}</span>
         </div>
-        {ult && <p className="bj-ult">{ult.dir === 'in' ? (ult.formulario ? '📝 Llenó el formulario' : '💬 Escribió') : '↗ Le enviamos'} {ult.hace}: «{recorte(ult.texto)}»</p>}
+        {l.prioridad === 'baja' && <p className="bj-baja">⛔ Pidió la baja: «{recorte(l.baja, 120)}». La extensión ya no le escribe.</p>}
+        {ult && l.prioridad !== 'baja' && <p className="bj-ult">{ult.dir === 'in' ? (ult.formulario ? '📝 Llenó el formulario' : '💬 Te escribió') : '↗ Lo último fue nuestro'} {ult.hace}: «{recorte(ult.texto)}»</p>}
         <p className="bj-sug"><b>Qué hacer:</b> {l.motivo} {l.comoEscribir}</p>
+        <div className="bj-plant">
+          <span>Plantillas recibidas: <b>{l.plantillas.length}</b>{l.sinRespuesta >= 3 ? ` · ⚠ ${l.sinRespuesta} seguidas sin que responda` : ''}</span>
+          {l.plantillas.map((x, i) => <span key={i} className="bj-pl" style={{ '--q': COLOR_QUIEN[x.quien.startsWith('Asesor') ? 'Otros asesores' : x.quien] }} title={x.quien}>{x.nombre.replace(/_/g, ' ')} · {x.hace.replace('hace ', '').replace('alrededor de ', '')} · {x.quien}</span>)}
+        </div>
         {l.asesoresPrevios.length > 0 && <p className="bj-nota">Lo atendió antes: {l.asesoresPrevios.join(', ')}. Preséntate tú y retoma desde donde quedó.</p>}
         {l.ofertas.length > 0 && <p className="bj-nota bj-ojo">Le ofrecieron «{l.ofertas.join('», «')}». Confirma que siga vigente antes de repetirlo.</p>}
+        <p className="bj-nota">En tu AdmisionGo: {ultH ? <>{h.lista.length} registro(s) · último: {ultH.asunto || ultH.canal} ({fecha(ultH.created_at)})</> : 'sin registros todavía'}{atendidoHoy(l) ? ' · ✓ atendido hoy' : ''}</p>
         <div className="bj-acc">
-          {l.prioridad !== 'cerrado' && <Link className="btn pri" to={enlaceAtender(l)}><Icono n="enviar" t={15} /> Atender en Enviar</Link>}
-          <button type="button" className="btn" onClick={() => setAbierto(abierto === k ? '' : k)}><Icono n="mensajes" t={15} /> {abierto === k ? 'Ocultar' : 'Ver'} conversación ({l.mensajes?.length || 0})</button>
-          <button type="button" className="btn" onClick={() => navigator.clipboard?.writeText(l.telefono)}><Icono n="copiar" t={15} /> Copiar teléfono</button>
-          <button type="button" className={`btn${hecho.tel[nueve(l.telefono)] ? ' on' : ''}`} onClick={() => marcar(l)}><Icono n="check" t={15} /> {hecho.tel[nueve(l.telefono)] ? 'Hecho hoy (deshacer)' : 'Marcar hecho hoy'}</button>
+          {!['cerrado', 'baja'].includes(l.prioridad) && <Link className="btn pri" to={enlaceAtender(l)} title="Abre «Enviar información» con este cliente y la plantilla sugerida; al enviar queda tipificado y registrado">Escribirle con la plantilla sugerida</Link>}
+          {l.prioridad !== 'baja' && <button type="button" className="btn" onClick={() => copiarIA(l)} title={`Copia su conversación ordenada, la ficha de la carrera (MÍMIR) y un prompt con las reglas; abre ${destino} para pegarlo`}>Preguntarle a {destino} qué responder</button>}
+          <button type="button" className="btn" onClick={() => alternar(k, 'chat')}>{abierto[k] === 'chat' ? 'Ocultar' : 'Ver'} lo que hablaron en el CRM ({l.mensajes?.length || 0})</button>
+          <button type="button" className="btn" onClick={() => alternar(k, 'hist')}>{abierto[k] === 'hist' ? 'Ocultar' : 'Ver'} historial en AdmisionGo ({h?.lista.length || 0})</button>
+          {!['cerrado', 'baja'].includes(l.prioridad) && <button type="button" className="btn" onClick={() => listo(l)} title="Anota en su historial que lo revisaste hoy">Ya lo atendí (anotar en su historial)</button>}
+          {l.prioridad === 'baja'
+            ? <button type="button" className="btn" onClick={() => bloquear(l, true)} title="Solo si el cliente volvió a pedir información">Volvió a interesarse: permitir escribirle</button>
+            : <button type="button" className="btn bj-rojo" onClick={() => bloquear(l)}>Pidió la baja: no contactar</button>}
         </div>
-        {abierto === k && <ol className="bj-chat">{(l.mensajes || []).map((x, i) => <li key={i} className={x.dir === 'in' ? 'in' : 'out'}><span>{x.dir === 'in' ? (x.formulario ? 'Formulario' : 'Lead') : (x.plantilla ? `Plantilla ${x.plantilla}` : 'Santo Tomás')}{x.canal ? ` · ${x.canal}` : ''} · {x.hace}</span>{x.texto}</li>)}{!l.mensajes?.length && <li className="out"><span>Sin mensajes</span>{(l.avisos || []).join(' ')}</li>}</ol>}
+        {abierto[k] === 'chat' && <ol className="bj-chat">{(l.mensajes || []).map((x, i) => <li key={i} className={x.dir === 'in' ? 'in' : 'out'}><span>{x.dir === 'in' ? (x.formulario ? 'Formulario' : 'Cliente') : (x.plantilla ? `Plantilla ${x.plantilla}` : 'Santo Tomás')}{x.canal ? ` · ${x.canal}` : ''} · {x.hace}</span>{x.texto}</li>)}{!l.mensajes?.length && <li className="out"><span>Sin mensajes</span>{(l.avisos || []).join(' ')}</li>}</ol>}
+        {abierto[k] === 'hist' && <ol className="bj-hist">{(h?.lista || []).map((i) => <li key={i.id}><b>{fecha(i.created_at)}</b> · {i.asunto || i.canal}{i.contenido ? ` — ${recorte(i.contenido, 140)}` : ''}</li>)}{!h && <li>Aún no hay registros de este cliente. Se crean solos al escribirle, tipificar o marcarlo aquí.</li>}{h && <li><Link to={`/postulantes/${h.pid}`}>Abrir su ficha en Seguimiento →</Link></li>}</ol>}
       </li>
     );
   };
@@ -91,30 +150,95 @@ export default function Bandejas() {
       <header className="act-cab">
         <div>
           <h1>Bandejas del CRM</h1>
-          <p>Tus leads de Outbound y Meta ordenados por urgencia, con qué responder. Leídos del CRM por la extensión; quedan solo en este navegador. <Link to="/guia">Guía de uso diario</Link></p>
+          <p>Todo sale del CRM (Outbound y Meta), leído por la extensión: a quién atender, qué plantillas recibió cada cliente y quién las mandó, y quién pidió la baja. Queda solo en este computador. <Link to="/guia">Guía de uso diario</Link></p>
         </div>
         <label className="act-buscar"><Icono n="buscar" t={16} /><input type="search" placeholder="Buscar nombre, teléfono o carrera" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       </header>
 
       <div className="bj-barra">
-        <button type="button" className="btn pri" onClick={() => leer(['outbound', 'meta'])}><Icono n="actualizar" t={16} /> Actualizar Outbound y Meta</button>
-        <button type="button" className="btn" onClick={() => leer(['outbound'])}>Solo Outbound</button>
-        <button type="button" className="btn" onClick={() => leer(['meta'])}>Solo Meta</button>
-        <span className="bj-fecha">{fechas.length ? `Leído: ${fechas.join(' · ')}` : 'Aún no se han leído las bandejas.'}{viejo && fechas.length ? ' · conviene actualizar' : ''}</span>
+        <button type="button" className="btn pri" onClick={() => leer(['outbound', 'meta'])} title="Abre el CRM en otra pestaña, abre cada tarjeta, lee datos y conversación, la cierra y vuelve aquí. No envía ni cambia nada">Leer mis bandejas del CRM (solo lectura)</button>
+        <button type="button" className="btn" onClick={() => leer(['outbound'])}>Leer solo Outbound</button>
+        <button type="button" className="btn" onClick={() => leer(['meta'])}>Leer solo Meta</button>
+        <span className="bj-fecha">{fechas.length ? `Última lectura: ${fechas.join(' · ')}` : 'Aún no se ha leído el CRM.'}</span>
       </div>
       {aviso && <p className="act-cola-aviso">{aviso}</p>}
-      {!conExt && !todos.length && <p className="act-cola-aviso">Necesitas la extensión AdmisionGo activa y la sesión iniciada en el CRM. Luego presiona «Actualizar Outbound y Meta».</p>}
+      {lectura && (
+        <section className={`bj-lectura ${lectura.estado}`}>
+          <div className="bj-lect-cab">
+            <b>{lectura.estado === 'leyendo' ? '🔎 Leyendo el CRM (solo lectura, no envía ni cambia nada)' : lectura.estado === 'pausado' ? '⏸ Lectura en pausa' : lectura.estado === 'detenido' ? '⏹ Lectura detenida' : '✓ Lectura terminada'}</b>
+            {lectura.total > 0 && <span>{lectura.n} de {lectura.total}</span>}
+            {['leyendo', 'pausado'].includes(lectura.estado) && Date.now() - lectura.fecha < 120000 && <>
+              {lectura.estado === 'leyendo' ? <button type="button" className="btn" onClick={() => controlLectura('pausa')}>⏸ Pausar</button> : <button type="button" className="btn pri" onClick={() => controlLectura('seguir')}>▶ Seguir</button>}
+              <button type="button" className="btn bj-rojo" onClick={() => controlLectura('detener')}>⏹ Detener (guarda lo leído)</button>
+            </>}
+          </div>
+          {lectura.total > 0 && <div className="bj-avance"><i style={{ width: `${Math.min(100, (lectura.n / lectura.total) * 100)}%` }} /></div>}
+          <p>{lectura.texto}</p>
+          {registroLectura.length > 1 && <details><summary>Ver registro ({registroLectura.length})</summary><ol className="bj-hist">{registroLectura.map((x, i) => <li key={i}><b>{x.hora}</b> · {x.texto}</li>)}</ol></details>}
+        </section>
+      )}
+      {todos.length > 0 && (
+        <div className="bj-ia">
+          <span>Consultar a la IA:</span>
+          <select value={destino} onChange={(e) => setDestino(e.target.value)}>{DESTINOS.map(([n]) => <option key={n}>{n}</option>)}</select>
+          <label><input type="checkbox" checked={anonimo} onChange={(e) => setAnonimo(e.target.checked)} /> Sin datos personales (solo el primer nombre)</label>
+          <small>{mimir.programas?.length ? `Ficha MÍMIR: ${mimir.programas.length} carreras${mimir.fecha_corte ? `, corte ${mimir.fecha_corte}` : ''}${mimir.aviso ? ` · ${mimir.aviso}` : ''}` : (mimir.error || 'Cargando fichas de MÍMIR desde la extensión…')}</small>
+          {copiado && <p className="act-cola-aviso">{copiado}</p>}
+        </div>
+      )}
+      {!conExt && !todos.length && <p className="act-cola-aviso">Necesitas la extensión activa y la sesión iniciada en el CRM. Luego presiona «Traer del CRM».</p>}
+
+      {todos.length > 0 && (
+        <section className="bj-plan">
+          <div className="bj-plan-cab">
+            <div>
+              <h2>Plan de acción de hoy</h2>
+              <p>{plan.cola.length ? `${plan.cola.length} clientes pendientes · unos ${horas(plan.minutos)} · ${hechosHoy} ya atendidos hoy` : `Todo al día: ${hechosHoy} atendidos hoy.`}</p>
+            </div>
+            {plan.cola.length > 0 && !enPlan && <button type="button" className="btn pri" onClick={() => { setSaltados([]); setEnPlan(true); }}>Empezar: atender uno por uno</button>}
+            {enPlan && <button type="button" className="btn" onClick={() => setEnPlan(false)}>Salir del plan</button>}
+          </div>
+          {totalPlan > 0 && <div className="bj-avance"><i style={{ width: `${(hechosHoy / totalPlan) * 100}%` }} /></div>}
+          <ol className="bj-pasos">
+            {plan.pasos.map((p, i) => <li key={p.id} className={p.clientes.length ? '' : 'vacio'} onClick={() => setFiltro(p.id)}><b>Paso {i + 1}. {p.titulo}</b> · {p.clientes.length} cliente(s){p.clientes.length ? ` · ~${horas(p.minutos)}` : ' · listo'}<small>{p.detalle}</small></li>)}
+            <li className="vacio"><b>No tocar</b> · {conteo.reactivar + conteo.esperar} sin respuesta (el CRM ya les mandó plantillas) · {conteo.baja} pidieron la baja</li>
+          </ol>
+          {enPlan && (actualPlan ? (
+            <div className="bj-plan-actual">
+              <p className="bj-plan-n">Cliente {hechosHoy + saltados.length + 1} de {totalPlan} · {actualPlan.paso}</p>
+              <ul className="bj-lista">{tarjeta(actualPlan)}</ul>
+              <div className="bj-acc">
+                <button type="button" className="btn pri" onClick={() => listo(actualPlan)}>Listo, siguiente cliente →</button>
+                <button type="button" className="btn" onClick={() => setSaltados((a) => [...a, `${actualPlan.origen}|${nueve(actualPlan.telefono)}`])}>Saltar por ahora</button>
+              </div>
+            </div>
+          ) : <p className="act-cola-aviso">Terminaste el plan de hoy{saltados.length ? ` (saltaste ${saltados.length}: siguen en la lista)` : ''}.</p>)}
+        </section>
+      )}
+      {todos.length > 0 && (
+        <section className="bj-informe">
+          <div className="bj-dato"><b>{visibles.length}</b><span>clientes en tus bandejas</span></div>
+          <div className="bj-dato"><b>{inf.total}</b><span>plantillas recibidas en total</span>
+            <div className="bj-barras">{Object.entries(inf.porQuien).map(([qq, n]) => <i key={qq} style={{ flex: n, background: COLOR_QUIEN[qq] }} title={`${qq}: ${n}`} />)}</div>
+            <small>{Object.entries(inf.porQuien).map(([qq, n]) => `${qq} ${n}`).join(' · ')}</small>
+          </div>
+          <div className="bj-dato"><b>{inf.insistidos}</b><span>recibieron 3 o más seguidas sin responder</span></div>
+          <div className="bj-dato bj-rojo-d"><b>{inf.bajas}</b><span>pidieron la baja (bloqueados)</span></div>
+          <div className="bj-dato bj-ancho"><span>Plantillas más enviadas</span>
+            {inf.porPlantilla.slice(0, 4).map(([n, c]) => <div key={n} className="bj-fila"><em>{n.replace(/_/g, ' ')}</em><i style={{ width: `${(c / maxP) * 100}%` }} /><b>{c}</b></div>)}
+          </div>
+        </section>
+      )}
 
       <div className="chips" role="group" aria-label="Origen">
         {[['', 'Todas'], ['outbound', 'Outbound'], ['meta', 'Meta']].map(([id, t]) => <button key={id} type="button" className={`chip${origen === id ? ' on' : ''}`} onClick={() => setOrigen(id)}>{t}</button>)}
       </div>
       <div className="bj-prios">
-        {PRIORIDADES.map(([id, t, d, c]) => <button key={id} type="button" title={d} className={`bj-kpi${filtro === id ? ' on' : ''}`} style={{ '--p': c }} onClick={() => setFiltro(filtro === id ? '' : id)}><b>{conteo[id]}</b><span>{t}</span></button>)}
+        {PRIORIDADES.map(([id, t, d, c]) => <button key={id} type="button" title={d} className={`bj-kpi${filtro === id ? ' on' : ''}`} style={{ '--p': c }} onClick={() => setFiltro(filtro === id ? '' : id)}><b>{conteo[id]}</b><span>{t}</span><small>{d}</small></button>)}
       </div>
 
       <ul className="bj-lista">{lista.map(tarjeta)}</ul>
-      {!lista.length && todos.length > 0 && <p className="vacio">Nada pendiente en este filtro. 🎉</p>}
-      {hechos.length > 0 && <details className="bj-hechos"><summary>Hechos hoy ({hechos.length})</summary><ul className="bj-lista">{hechos.map(tarjeta)}</ul></details>}
+      {!lista.length && todos.length > 0 && <p className="vacio">Nada en este grupo.</p>}
     </div>
   );
 }

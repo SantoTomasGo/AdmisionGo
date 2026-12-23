@@ -100,11 +100,20 @@
   });
   // Bandejas del CRM (Outbound / Meta) para la sección «Bandejas» de AdmisionGo (23-12-2026).
   const publicarBandejas = (b) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'bandejas', bandejas: b || {} }, '*');
+  // «No contactar» (pidieron la baja): AdmisionGo lo muestra en Bandejas y avisa antes de escribirles.
+  const publicarNoContactar = () => chrome.storage.local.get('admisiongoNoContactar').then((r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'no-contactar', lista: r.admisiongoNoContactar || {} }, '*')).catch(() => {});
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoNoContactar) publicarNoContactar(); });
+  const publicarEstadoBandeja = (e) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'bandejas-estado', estado: e || null }, '*');
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoBandejaEstado) publicarEstadoBandeja(c.admisiongoBandejaEstado.newValue); });
+  const publicarEnviosExt = () => chrome.storage.local.get('admisiongoEnviosExt').then((r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'envios-ext', lista: r.admisiongoEnviosExt || [] }, '*')).catch(() => {});
   chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {});
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && 'admisiongoBandejas' in c) publicarBandejas(c.admisiongoBandejas.newValue); });
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st') return;
-    if (event.data.tipo === 'bandejas-pedir') chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {});
+    if (event.data.tipo === 'bandejas-pedir') { chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {}); publicarNoContactar(); publicarEnviosExt(); }
+    if (event.data.tipo === 'bandejas-control') chrome.storage.local.set({ admisiongoBandejaControl: event.data.accion === 'seguir' ? '' : event.data.accion });
+    if (event.data.tipo === 'mimir-pedir') pedir({ tipo: 'st-mimir', forzar: Boolean(event.data.forzar) }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'mimir', ...(r || {}), error: r?.error || err || '' }, '*'));
+    if (event.data.tipo === 'no-contactar') pedir({ tipo: 'st-no-contactar', telefono: event.data.telefono, nombre: event.data.nombre, email: event.data.email, frase: event.data.frase, quitar: Boolean(event.data.quitar), origen: 'manual' }, () => publicarNoContactar());
     if (event.data.tipo === 'bandejas-leer') pedir({ tipo: 'st-bandejas-pedir', cola: event.data.cola }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'bandejas-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
   });
   // «Configuración recomendada» en AdmisionGo: la cápsula olvida tamaño, plegado y lugares propios y vuelve a los recomendados.

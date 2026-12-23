@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { clasificar, ordenar, enlaceAtender } from '../src/lib/bandejas.js';
+import { clasificar, ordenar, enlaceAtender, planDeAccion } from '../src/lib/bandejas.js';
 
 const m = (dir, texto, dias, extra = {}) => ({ dir, texto, dias, hace: `hace ${dias} días`, ...extra });
 
@@ -34,5 +34,13 @@ describe('bandejas del CRM', () => {
     const lista = ordenar({ outbound: { leads: [{ nombre: 'B', telefono: '+56911111111', columna: 'No contesta', mensajes: [m('out', 'x', 80)] }] }, meta: { leads: [{ nombre: 'A', telefono: '+56922222222', columna: 'Respondió', mensajes: [m('in', 'hola?', 0.5)] }] } });
     expect(lista.map((x) => x.nombre)).toEqual(['A', 'B']);
     expect(enlaceAtender(lista[0])).toContain('telefono=%2B56922222222');
+  });
+  it('Meta sin ejecutivo: contactar; baja bloquea; plan ordena', () => {
+    const meta = clasificar({ origen: 'meta', columna: 'Listo para ejecutivo', mensajes: [m('in', 'Completé el formulario', 200, { formulario: true }), m('out', '¡Genial! Ya tenemos tus datos', 200)] });
+    expect(meta.prioridad).toBe('nuevo_interes');
+    const baja = clasificar({ columna: 'En proceso', mensajes: [m('out', 'Hola', 1), m('in', 'Darme de baja', 0.5)] });
+    expect(baja.prioridad).toBe('baja');
+    const plan = planDeAccion([baja, meta, clasificar({ columna: 'En proceso de matrícula', mensajes: [] })]);
+    expect(plan.cola.map((x) => x.prioridad)).toEqual(['matricula', 'nuevo_interes']);
   });
 });

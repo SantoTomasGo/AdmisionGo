@@ -10,6 +10,17 @@
   const RUTAS = { outbound: '/flujo-outbound-sales-managers', meta: '/flujo-meta-sales-managers' };
   const origenActual = () => Object.keys(RUTAS).find((k) => location.pathname.startsWith(RUTAS[k])) || '';
   let leyendo = false;
+  // Avance en vivo (lo muestran la cápsula y AdmisionGo → Bandejas) y control Pausar / Detener.
+  const nombreO = (o) => (o === 'meta' ? 'Meta' : 'Outbound');
+  async function estado(e) { await chrome.storage.local.set({ admisiongoBandejaEstado: { ...e, fecha: Date.now() } }).catch(() => {}); }
+  const control = async () => (await chrome.storage.local.get('admisiongoBandejaControl').catch(() => ({}))).admisiongoBandejaControl || '';
+  // Espera mientras está en pausa; devuelve true si hay que detenerse.
+  async function revisarControl(base) {
+    let c = await control();
+    if (c === 'pausa') { setCapsule('bandejas en pausa', `${base.texto} · presiona Seguir para continuar`); await estado({ ...base, estado: 'pausado' }); }
+    while (c === 'pausa') { await pausa(700); c = await control(); }
+    return c === 'detener';
+  }
 
   // «hace alrededor de 2 horas», «hace 3 meses», «hace 1 día», «hace más de 1 año» → días (aprox.).
   function diasDe(hace) {
@@ -23,6 +34,7 @@
     if (/a[nñ]o/.test(t)) return (n || 1) * 365;
     return null;
   }
+  const BAJA = /(d[ae]rme de baja|d[eé]nme de baja|dar de baja|de baja|^\s*(baja|stop|basta)\s*[.!]*\s*$|no me (escriban|escribas|contacten|contactes|llamen|molesten|manden|env[ií]en)|dejen de (escribir|mandar|enviar|llamar|molestar)|no quiero (recibir|que me)|no (me )?(sigan|vuelvan a) (escribi|envi|manda)|(eliminen|borren|eliminar|borrar) mis datos|unsubscribe)/i;
   const esHace = (l) => /^(hace |hoy|ayer)/i.test(l);
 
   // Cuadro del lead → datos y mensajes. Cada globo del historial es un mensaje: los de la derecha (ml-auto)
@@ -95,8 +107,13 @@
       await C.esperar(() => document.querySelector('main [data-index]') || /Sin leads/.test(document.querySelector('main')?.innerText || ''), 20000);
       await pausa(1200);
       const total = Object.values(conteos()).reduce((a, b) => a + b, 0);
-      setCapsule('bandejas', `leyendo ${origen === 'meta' ? 'Meta' : 'Outbound'}: ${total} tarjetas (solo leo, no cambio nada)`);
+      await chrome.storage.local.set({ admisiongoBandejaControl: '' }).catch(() => {});
+      bPausa.style.display = ''; bDet.style.display = '';
+      setCapsule('bandejas', `leyendo ${nombreO(origen)}: ${total} tarjetas (solo leo, no cambio nada)`);
+      await estado({ origen, n: 0, total, estado: 'leyendo', texto: `${nombreO(origen)}: empezando, ${total} tarjetas (solo lectura)` });
+      let detenido = false;
       for (const { scroller, titulo } of columnas()) {
+        if (detenido) break;
         scroller.scrollTop = 0; await pausa(500);
         let quieto = 0;
         while (quieto < 2) {
@@ -107,7 +124,10 @@
             continue;
           }
           quieto = 0;
+          if (detenido) break;
           for (const it of items) {
+            const base0 = { origen, n: leads.length, total, columna: titulo, texto: `${nombreO(origen)}: tarjeta ${leads.length + 1} de ${total} · columna «${titulo}» · solo lectura` };
+            if (await revisarControl(base0)) { detenido = true; break; }
             vistos.add(`${titulo}#${it.dataset.index}`);
             const lineas = (it.innerText || '').split('\n').map((v) => v.trim()).filter(Boolean);
             const tel = lineas.find((l) => /^\+?\d[\d\s]{7,}$/.test(l)) || '';
@@ -119,8 +139,16 @@
             let detalle = {};
             if (d) { await pausa(700); detalle = leerDialogo(d); }
             await cerrarDialogo();
-            leads.push({ ...base, ...detalle, carrera: detalle.carrera || base.carrera || '' });
-            if (leads.length % 5 === 0) setCapsule('bandejas', `${origen === 'meta' ? 'Meta' : 'Outbound'}: ${leads.length} de ${total} leídas`);
+            const lead = { ...base, ...detalle, carrera: detalle.carrera || base.carrera || '' };
+            // Pidió la baja en cualquier mensaje suyo → queda en «No contactar» y en su historial de AdmisionGo.
+            const msgBaja = (lead.mensajes || []).find((x) => x.dir === 'in' && !x.formulario && BAJA.test(x.texto || ''));
+            if (msgBaja) {
+              lead.baja = msgBaja.texto.slice(0, 160);
+              try { await chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: lead.telefono, nombre: lead.nombre, email: lead.email || '', frase: `${lead.baja} (${msgBaja.hace})`, origen: 'bandejas' }); } catch { /* sin conexión */ }
+            }
+            leads.push(lead);
+            setCapsule('bandejas', `${nombreO(origen)}: ${leads.length} de ${total} leídas`);
+            await estado({ origen, n: leads.length, total, columna: titulo, estado: 'leyendo', texto: `${nombreO(origen)}: tarjeta ${leads.length} de ${total} leída · columna «${titulo}» · solo lectura${lead.baja ? ' · ⛔ pidió la baja' : ''}` });
           }
         }
       }
@@ -128,15 +156,20 @@
       const todo = (await chrome.storage.local.get('admisiongoBandejas').catch(() => ({}))).admisiongoBandejas || {};
       todo[origen] = r;
       await chrome.storage.local.set({ admisiongoBandejas: todo });
-      setCapsule('bandejas listas', `${leads.length} leads de ${origen === 'meta' ? 'Meta' : 'Outbound'} en AdmisionGo → «Bandejas»`);
+      setCapsule(detenido ? 'bandejas detenidas' : 'bandejas listas', `${leads.length} de ${total} leads de ${nombreO(origen)} en AdmisionGo → «Bandejas»${detenido ? ' (detenido por ti: se guardó lo leído)' : ''}`);
+      await estado({ origen, n: leads.length, total, estado: detenido ? 'detenido' : 'listo', texto: `${nombreO(origen)}: ${detenido ? 'detenido por ti' : 'terminado'} · ${leads.length} de ${total} leídas y guardadas` });
+      r.detenido = detenido;
       return r;
     } catch (e) {
       setCapsule('error', `bandejas: ${e.message}`); return null;
-    } finally { leyendo = false; }
+    } finally { leyendo = false; bPausa.style.display = 'none'; bDet.style.display = 'none'; }
   }
 
   // Botón en la cápsula solo en las páginas de bandeja.
   const bLeer = botonCapsula('📥 Llevar bandeja a AdmisionGo', () => { const o = origenActual(); if (o) leerBandeja(o); });
+  const bPausa = botonCapsula('⏸ Pausar lectura', async () => { const c = await control(); await chrome.storage.local.set({ admisiongoBandejaControl: c === 'pausa' ? '' : 'pausa' }); bPausa.textContent = c === 'pausa' ? '⏸ Pausar lectura' : '▶ Seguir lectura'; });
+  const bDet = botonCapsula('⏹ Detener lectura', () => chrome.storage.local.set({ admisiongoBandejaControl: 'detener' }));
+  bPausa.style.display = 'none'; bDet.style.display = 'none';
   bLeer.title = 'Lee todas las tarjetas de esta bandeja (sin cambiar nada) y las muestra ordenadas en AdmisionGo → Bandejas';
   const mostrar = () => { bLeer.style.display = origenActual() ? '' : 'none'; };
   mostrar(); setInterval(mostrar, 1500);
@@ -147,8 +180,8 @@
     if (!p || p.hasta < Date.now() || !p.cola?.length) return;
     const o = origenActual();
     if (o !== p.cola[0]) return;
-    await leerBandeja(o);
-    const resto = p.cola.slice(1);
+    const leido = await leerBandeja(o);
+    const resto = leido?.detenido ? [] : p.cola.slice(1);
     if (resto.length) { await chrome.storage.local.set({ admisiongoBandejaPedido: { ...p, cola: resto } }); location.href = RUTAS[resto[0]]; return; }
     await chrome.storage.local.set({ admisiongoBandejaPedido: { ...p, cola: [], hasta: 0 } });
     try { await chrome.runtime.sendMessage({ tipo: 'st-bandejas-listo' }); } catch { /* sin conexión */ }

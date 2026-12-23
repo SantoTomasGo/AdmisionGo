@@ -170,6 +170,16 @@
   leer('admisiongoTrabajados', {}).then((t) => { trabajados = t; marcarBandeja(); });
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoTrabajados) { trabajados = c.admisiongoTrabajados.newValue || {}; marcarBandeja(); } });
   const trabajadoEl = (f) => { const t = String(f.telefono || '').replace(/\D/g, '').slice(-9); return (t.length === 9 && trabajados[t]) || null; };
+  // No contactar: quienes pidieron la baja (lista de la extensión, la llenan Bandejas, WhatsApp y el masivo).
+  let noContactar = {};
+  leer('admisiongoNoContactar', {}).then((l) => { noContactar = l || {}; });
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoNoContactar) noContactar = c.admisiongoNoContactar.newValue || {}; });
+  const bajaDe = (f) => noContactar[String(f?.telefono || '').replace(/\D/g, '').slice(-9)] || null;
+  // En la ficha del CRM también sale texto nuestro: aquí solo cuentan frases que dice el cliente en primera persona.
+  const BAJA_FICHA = /(d[ae]rme de baja|d[eé]nme de baja|no me (escriban|contacten|llamen|molesten|manden|env[ií]en)|dejen de (escribirme|mandarme|enviarme|llamarme|molestarme)|no quiero (recibir|que me)|(eliminen|borren) mis datos)/i;
+  async function anotarBaja(lead, frase) {
+    await chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: lead.telefono, nombre: lead.nombre, email: lead.email || '', frase, origen: 'masivo' }).catch(() => {});
+  }
   const reciente = (iso) => iso && Date.now() - new Date(iso).getTime() < (config.diasTrabajado || 7) * 86400000;
   const fechaCorta = (iso) => new Date(iso).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' });
   function marcarBandeja() {
@@ -190,7 +200,8 @@
   function plan() {
     return filas().map(datosFila).filter((f) => f.telefono).map((f) => {
       const t = trabajadoEl(f);
-      const motivo = config.saltarContactados && /^Contactado$/i.test(f.estado) ? 'ya está Contactado en el CRM'
+      const b = bajaDe(f);
+      const motivo = b ? `pidió la baja («${b.frase}»)` : config.saltarContactados && /^Contactado$/i.test(f.estado) ? 'ya está Contactado en el CRM'
         : config.saltarTrabajados && reciente(t) ? `trabajado el ${fechaCorta(t)}` : '';
       return { nombre: f.nombre, telefono: f.telefono, estado: f.estado, trabajado: t, va: !motivo, motivo };
     });
@@ -354,6 +365,7 @@
     if (si) { await esperaVisible(azar(900, 1800), 'pausa humana', 'confirmando la plantilla'); if (detener) return false; clic(si); await esperar(() => !si.isConnected || !visible(si), 10000); }
     else { log('WhatsApp CRM', `${lead.nombre}: no apareció la confirmación de la plantilla; sigo`); return false; }
     log('WhatsApp CRM', `${lead.nombre}: plantilla enviada`);
+    chrome.runtime.sendMessage({ tipo: 'st-envio-ext', telefono: lead.telefono, medio: 'plantilla CRM' }).catch(() => {});
     await guardar('admisiongoUltimoEnvio', { id: null, medio: 'whatsapp', preparado: false, telefono: lead.telefono, email: lead.email || '', nombre: lead.nombre, texto: 'WhatsApp del CRM: plantilla enviada', fecha: Date.now() });
     await pausa(2500);
     return true;
@@ -527,7 +539,7 @@
       const v = document.createElement('div');
       Object.assign(v.style, { width: 'min(460px, 92vw)', maxHeight: '92vh', overflowY: 'auto', background: '#fff', color: '#00362F', borderRadius: '16px', padding: '22px 24px', boxShadow: '0 20px 60px #0006', borderTop: '6px solid #F26549' });
       const lista = filas().map(datosFila);
-      const van = lista.filter((x) => x.telefono && !(config.saltarContactados && /^Contactado$/i.test(x.estado)) && !(config.saltarTrabajados && reciente(trabajadoEl(x)))).length;
+      const van = lista.filter((x) => x.telefono && !bajaDe(x) && !(config.saltarContactados && /^Contactado$/i.test(x.estado)) && !(config.saltarTrabajados && reciente(trabajadoEl(x)))).length;
       v.innerHTML = `<h2 style="margin:0 0 4px;font:700 20px Arial">Recorrido de la base</h2>
         <p style="margin:0 0 14px;color:#4b6b66">${lista.length} leads en pantalla · irá a ${van} (salta contactados y trabajados).</p>
         <b style="display:block;margin:6px 0">¿Qué gestiones hago en cada lead?</b>`;
@@ -732,7 +744,7 @@
         while (pausado && !detener) await pausa(500);
         if (detener) break;
         if ((alto.fin && Date.now() >= alto.fin) || (alto.leads && n >= alto.leads)) { parar(`alto programado (${alto.texto}): trabajé ${n} leads. Tu base queda para otro día`); break; }
-        const f = filas().map(datosFila).find((x) => x.telefono && !hechos.has(x.telefono.replace(/\D/g, '')) && !(config.saltarContactados && /^Contactado$/i.test(x.estado)) && !(config.saltarTrabajados && reciente(trabajadoEl(x))));
+        const f = filas().map(datosFila).find((x) => x.telefono && !hechos.has(x.telefono.replace(/\D/g, '')) && !bajaDe(x) && !(config.saltarContactados && /^Contactado$/i.test(x.estado)) && !(config.saltarTrabajados && reciente(trabajadoEl(x))));
         if (!f) {
           // Página trabajada: pasa sola a la siguiente página del CRM y sigue.
           if (await paginaSiguiente()) continue;
@@ -742,6 +754,8 @@
         hechos.add(f.telefono.replace(/\D/g, ''));
         const lead = await abrirLead(f);
         if (!lead) { log('aviso', `no pude abrir a ${f.nombre}; sigo con el siguiente`); continue; }
+        const fraseBaja = ((panel()?.innerText || '').match(BAJA_FICHA) || [])[0];
+        if (fraseBaja) { await anotarBaja(lead, fraseBaja); res.bajas = (res.bajas || 0) + 1; log('no contactar', `${lead.nombre} pidió la baja («${fraseBaja}»): no le escribo y queda en «No contactar»`); await cerrarPanel(); continue; }
         n += 1; res.leads = n;
         const deT = proy.total ? ` de ${Math.max(proy.total, n)}` : '';
         const eta = etaViva(res.inicio, n, Math.max(proy.total, n), proy.por);
@@ -797,7 +811,7 @@
     const min = Math.max(1, Math.round((r.fin - r.inicio) / 60000));
     const filasR = [
       ['Clientes trabajados', r.leads], ['WhatsApp Web enviados', r.web], ['WhatsApp Web en cola', r.cola], ['WhatsApp del CRM enviados', r.crm],
-      ['Correos enviados', r.correo], ['Tipificados Contactado', r.tip], ['Fichas cerradas', r.cerrar], ['Sin WhatsApp (número no está)', r.sinWsp], ['Sin envío (saltados o fallidos)', r.sinContacto],
+      ['Correos enviados', r.correo], ['Tipificados Contactado', r.tip], ['Fichas cerradas', r.cerrar], ['Sin WhatsApp (número no está)', r.sinWsp], ['Sin envío (saltados o fallidos)', r.sinContacto], ['Pidieron la baja (no se les escribió)', r.bajas || 0],
     ].filter(([k, v]) => v || /Clientes|Tipificados/.test(k));
     const fondo = document.createElement('div'); fondo.id = 'ag-resumen';
     Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: '2147483647', background: 'rgba(0,30,26,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Roboto,Arial,sans-serif', pointerEvents: 'auto' });
@@ -940,6 +954,7 @@
         const item = (await leer('admisiongoColaWsp', [])).find((x) => !vistos.has(ultimos9(x.telefono)) && (!soloTel || ultimos9(x.telefono) === ultimos9(soloTel)));
         if (!item) { log('WhatsApp pendientes', 'terminé la cola'); break; }
         vistos.add(ultimos9(item.telefono));
+        if (bajaDe(item)) { log('no contactar', `${item.nombre} pidió la baja: lo saco de la cola sin escribirle`); await guardar('admisiongoColaWsp', (await leer('admisiongoColaWsp', [])).filter((x) => ultimos9(x.telefono) !== ultimos9(item.telefono))); continue; }
         n += 1;
         const totR = Math.max(proy.total, n), etaR = etaViva(inicioR, n, totR, proy.por);
         const paso = (t) => { log(`pendiente ${n} de ${totR} · ${item.nombre}`, `${t} · término estimado ${horaCorta(etaR)}`); publicarEstado({ proceso: 'WhatsApp pendientes', lead: item.nombre, n, total: totR, eta: etaR, paso: t }); };

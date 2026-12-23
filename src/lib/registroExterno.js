@@ -25,6 +25,12 @@ export async function incorporarExternos(items = []) {
         const marca = `Sin WhatsApp (${new Date(it.fecha).toLocaleDateString('es-CL')})`;
         if (!String(p.observaciones || '').includes('Sin WhatsApp')) await postulantes.guardar({ ...p, observaciones: [p.observaciones, marca].filter(Boolean).join(' · ') });
       }
+      if (it.baja) {
+        // Pidió la baja: etapa «Desiste», sin próximo seguimiento y marcado en observaciones.
+        const p = await postulantes.uno(pid);
+        const marca = `NO CONTACTAR: pidió la baja (${new Date(it.fecha).toLocaleDateString('es-CL')})`;
+        await postulantes.guardar({ ...p, estado: 'descartado', proximo_seguimiento: null, observaciones: String(p.observaciones || '').includes('NO CONTACTAR') ? p.observaciones : [marca, p.observaciones].filter(Boolean).join(' · ') });
+      }
       if (it.tipificacion) {
         const p = await postulantes.uno(pid);
         await postulantes.guardar({ ...p, estado: !p.estado || p.estado === 'nuevo' ? 'contactado' : p.estado, proximo_seguimiento: enDias(1, new Date(it.fecha)) });

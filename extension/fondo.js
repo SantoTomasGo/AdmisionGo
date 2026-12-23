@@ -221,9 +221,55 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     guardarLeadCrm(lead, m.origen).then(() => abrirOReutilizarAdmisionGo(urlAdmisionGo(lead))).catch((e) => stage(w, 'error', e.message));
     return false;
   }
+  // «No contactar» (Eduardo, 23-12-2026): quien pidió la baja nunca vuelve a recibir mensajes de la extensión.
+  if (m?.tipo === 'st-envio-ext') { anotarEnvioExt(m); return false; }
+  // MÍMIR (fuente secundaria): ficha comercial de cada carrera Sede Online, para el contexto de IA de AdmisionGo.
+  // Se lee el catálogo que trae la página (script id="catalog") y se guarda 24 h en este computador.
+  if (m?.tipo === 'st-mimir') {
+    (async () => {
+      const { admisiongoMimir: c } = await chrome.storage.local.get('admisiongoMimir').catch(() => ({}));
+      if (c?.programas?.length && !m.forzar && Date.now() - c.fecha < 864e5) return respond(c);
+      try {
+        const html = await (await fetch('https://mimir-stol.victoracosta83.workers.dev/', { cache: 'no-store' })).text();
+        const j = html.match(/<script[^>]*id=["']catalog["'][^>]*>([\s\S]*?)<\/script>/i);
+        const d = JSON.parse(j ? j[1] : '{}');
+        if (!d.programas?.length) throw new Error('MÍMIR no trajo carreras');
+        const r = { fecha: Date.now(), fecha_corte: d.programas[0]?.fecha_corte || '', programas: d.programas };
+        await chrome.storage.local.set({ admisiongoMimir: r });
+        respond(r);
+      } catch (e) { respond(c?.programas?.length ? { ...c, aviso: `no pude actualizar MÍMIR (${e.message}); uso la copia del ${new Date(c.fecha).toLocaleDateString('es-CL')}` } : { error: `No pude leer MÍMIR: ${e.message}` }); }
+    })();
+    return true;
+  }
+  if (m?.tipo === 'st-no-contactar') {
+    (async () => {
+      const { admisiongoNoContactar: l = {} } = await chrome.storage.local.get('admisiongoNoContactar').catch(() => ({}));
+      const k = String(m.telefono || '').replace(/\D/g, '').slice(-9);
+      if (k.length === 9) {
+        const ya = l[k];
+        if (m.quitar) delete l[k]; else l[k] = { fecha: Date.now(), frase: String(m.frase || 'marcado a mano').slice(0, 160), origen: m.origen || 'manual' };
+        await chrome.storage.local.set({ admisiongoNoContactar: l });
+        // Queda en el historial del cliente en AdmisionGo (Seguimiento), con fecha y lo que dijo.
+        if (m.quitar || !ya) {
+          const ahora = new Date().toISOString();
+          const donde = { whatsapp: 'en WhatsApp Web', masivo: 'en la ficha del CRM (masivo)', bandejas: 'en la bandeja del CRM', manual: 'a mano' }[m.origen || 'manual'] || '';
+          const item = m.quitar
+            ? { id: `contactar|${k}|${ahora}`, canal: 'otro', nombre: m.nombre || '', telefono: k, asunto: 'Vuelve a ser contactable', contenido: 'Se quitó de «No contactar»: la extensión puede volver a escribirle.', fecha: ahora }
+            : { id: `baja|${k}`, canal: 'otro', baja: true, nombre: m.nombre || '', telefono: k, email: m.email || '', asunto: 'No contactar: pidió la baja', contenido: `Detectado ${donde}: «${l[k].frase}». La extensión ya no le enviará WhatsApp, plantillas ni correos.`, fecha: ahora };
+          const { admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get('admisiongoRegistroExterno').catch(() => ({}));
+          if (!cola.some((x) => x.id === item.id)) await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, item].slice(-500) }).catch(() => {});
+        }
+      }
+      respond({ ok: k.length === 9 });
+    })();
+    return true;
+  }
   if (m?.tipo === 'st-whatsapp') {
     // El vínculo con el CRM es opcional: AdmisionGo ya trae los datos completos del cliente.
     (async () => {
+      const { admisiongoNoContactar: nc = {} } = await chrome.storage.local.get('admisiongoNoContactar').catch(() => ({}));
+      const baja = nc[String(m.telefono || '').replace(/\D/g, '').slice(-9)];
+      if (baja && !m.forzarBaja) { respond({ ok: false, baja: true, motivo: `No envío: este cliente pidió la baja («${baja.frase}»). Si volvió a pedir información, quítalo de «No contactar» en Bandejas.` }); return; }
       const linked = await buscarFlujo(m.crmFlowId);
       const w = { ...m, id: m.id || crypto.randomUUID(), crmTabId: linked?.crmTabId ?? null, originTabId: sender.tab?.id ?? linked?.originTabId ?? null };
       workflows.set(w.id, w);
@@ -261,6 +307,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       const w = await buscarFlujo(m.id);
       const envio = { id: m.id ?? null, medio: m.medio || 'whatsapp', preparado: Boolean(m.preparado), telefono: m.telefono || w?.telefono || '', email: m.email || '', nombre: m.nombre || w?.nombre || w?.lead?.nombre || '', texto: m.texto || w?.texto || '', fecha: Date.now() };
       await chrome.storage.local.set({ admisiongoUltimoEnvio: envio }).catch(() => {});
+      if (!envio.preparado) anotarEnvioExt({ telefono: envio.telefono, medio: envio.medio });
       if (!envio.preparado) anotarTrabajado(envio);
       const crm = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
       const tabs = w?.crmTabId != null ? [{ id: w.crmTabId }] : crm;
@@ -420,6 +467,13 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
 
 // ---------- Leads ya trabajados (para marcar la bandeja del CRM) ----------
 const claveTel = (t) => { const d = String(t ?? '').replace(/\D/g, '').slice(-9); return d.length === 9 ? d : null; };
+// Registro de lo que envió la extensión (no el CRM solo): AdmisionGo lo usa para decir quién mandó cada plantilla.
+async function anotarEnvioExt({ telefono, medio, plantilla = '' }) {
+  const k = String(telefono || '').replace(/\D/g, '').slice(-9);
+  if (k.length !== 9) return;
+  const { admisiongoEnviosExt: l = [] } = await chrome.storage.local.get('admisiongoEnviosExt').catch(() => ({}));
+  await chrome.storage.local.set({ admisiongoEnviosExt: [...l, { tel: k, medio, plantilla, fecha: Date.now() }].slice(-3000) }).catch(() => {});
+}
 async function anotarTrabajado({ telefono, email }) {
   const { admisiongoTrabajados: t = {} } = await chrome.storage.local.get('admisiongoTrabajados').catch(() => ({}));
   const ahora = new Date().toISOString();
