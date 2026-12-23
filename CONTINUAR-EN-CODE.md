@@ -478,3 +478,7 @@ Pendiente:
 - Terminar flujo: revisa si algo alcanzó a salir justo antes de detener (admisiongoUltimoEnvio) para no repetirlo, busca y abre al cliente en el CRM si no está a la vista, hace solo los pasos que faltaron, tipifica (es ley) y cierra la ficha si estaba marcado. No sigue con la base: el masivo queda detenido hasta ▶.
 - El pendiente se guarda en chrome.storage (admisiongoFlujoPendiente): sobrevive a recargar el CRM. Un masivo nuevo lo reemplaza.
 - No probado en el CRM real (requiere un masivo detenido a mitad); pendiente prueba de Eduardo.
+
+## ext 3.0.114 — Cuadro de resumen al terminar un masivo (23-12-2026)
+- extension/recorrido.js: al terminar el masivo (se acaba la base, alto programado, Detener o error) aparece en el CRM un cuadro con: clientes trabajados, WhatsApp Web enviados / en cola, WhatsApp del CRM, correos, tipificados, fichas cerradas, sin WhatsApp, sin envío; hora de inicio y término, duración, gestiones elegidas y motivo. Si un cliente quedó a medias, lo avisa y remite a «⏯ Terminar flujo». Se guarda en admisiongoUltimoResumen y queda en el log.
+- No probado en el CRM real; pendiente prueba de Eduardo con un masivo corto.
