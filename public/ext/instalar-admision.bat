@@ -21,7 +21,11 @@ for /f "delims=" %%D in ('powershell -NoProfile -Command "[Environment]::GetFold
 if not defined DEST goto error
 if not exist "%BASE%" mkdir "%BASE%"
 set "ZIP=%TEMP%\admision-st-%RANDOM%.zip"
-set "WEB=https://santotomasgo.github.io/AdmisionGo/ext"
+rem Origen de las descargas (23-12-2026): algunas redes corporativas bloquean las descargas desde
+rem santotomasgo.github.io (entregan una pagina de inicio de sesion y el archivo queda vacio).
+rem Se usa primero la copia publicada en GitHub (raw.githubusercontent.com) y github.io queda de respaldo.
+set "WEB=https://raw.githubusercontent.com/SantoTomasGo/AdmisionGo/sitio-compilado/ext"
+set "WEB2=https://santotomasgo.github.io/AdmisionGo/ext"
 
 if not defined SIL echo.
 if not defined SIL echo   Admision Santo Tomas: descargando la version mas nueva...
@@ -29,6 +33,8 @@ if not defined SIL echo   Admision Santo Tomas: descargando la version mas nueva
 rem Redes corporativas: curl no siempre puede consultar la revocacion del certificado (CRYPT_E_NO_REVOCATION_CHECK).
 rem --ssl-no-revoke solo omite esa consulta (el certificado se sigue validando). Si curl falla, se usa PowerShell.
 curl.exe -fsSL --ssl-no-revoke "%WEB%/extension.zip?v=%RANDOM%%RANDOM%" -o "%ZIP%"
+if errorlevel 1 del /q "%ZIP%" 2>nul
+if not exist "%ZIP%" curl.exe -fsSL --ssl-no-revoke "%WEB2%/extension.zip?v=%RANDOM%%RANDOM%" -o "%ZIP%"
 if errorlevel 1 del /q "%ZIP%" 2>nul
 if not exist "%ZIP%" powershell -NoProfile -Command "[Net.ServicePointManager]::SecurityProtocol='Tls12'; Invoke-WebRequest -UseBasicParsing -Uri '%WEB%/extension.zip?v=%RANDOM%' -OutFile '%ZIP%'" >nul 2>&1
 if not exist "%ZIP%" goto error
@@ -57,15 +63,27 @@ set "ACT=%BASE%\actualizar-admision.bat"
 >>"%ACT%" echo title Admision Santo Tomas
 >>"%ACT%" echo del /q "%%TEMP%%\instalar-admision.bat" 2^>nul
 >>"%ACT%" echo curl.exe -fsSL --ssl-no-revoke "%WEB%/instalar-admision.bat?v=%%RANDOM%%%%RANDOM%%" -o "%%TEMP%%\instalar-admision.bat"
+>>"%ACT%" echo if errorlevel 1 curl.exe -fsSL --ssl-no-revoke "%WEB2%/instalar-admision.bat?v=%%RANDOM%%" -o "%%TEMP%%\instalar-admision.bat"
 >>"%ACT%" echo if errorlevel 1 powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing -Uri '%WEB%/instalar-admision.bat' -OutFile '%%TEMP%%\instalar-admision.bat'" ^>nul 2^>^&1
 >>"%ACT%" echo if not exist "%%TEMP%%\instalar-admision.bat" goto sinred
 >>"%ACT%" echo call "%%TEMP%%\instalar-admision.bat" %%* ^& exit /b
 >>"%ACT%" echo :sinred
 >>"%ACT%" echo if /i "%%~1"=="/silencioso" exit /b 1
 >>"%ACT%" echo echo.
->>"%ACT%" echo echo   No se pudo descargar desde santotomasgo.github.io. Vuelve a intentarlo en unos minutos.
+>>"%ACT%" echo echo   No se pudo descargar desde GitHub. Vuelve a intentarlo en unos minutos.
 >>"%ACT%" echo timeout /t 8 ^>nul
 
+rem Registro compartido entre Edge y Chrome + acceso directo AdmisionGo con su icono oficial (23-12-2026).
+rem Se repite en cada actualizacion: asi autoriza tambien los navegadores donde se cargue la extension despues.
+if not exist "%BASE%\registro" mkdir "%BASE%\registro"
+curl.exe -fsSL --ssl-no-revoke "%WEB%/registro-host.ps1?v=%RANDOM%" -o "%BASE%\registro\registro-host.ps1"
+if errorlevel 1 curl.exe -fsSL --ssl-no-revoke "%WEB2%/registro-host.ps1?v=%RANDOM%" -o "%BASE%\registro\registro-host.ps1"
+curl.exe -fsSL --ssl-no-revoke "%WEB%/configurar-admision.ps1?v=%RANDOM%" -o "%BASE%\configurar-admision.ps1"
+if errorlevel 1 curl.exe -fsSL --ssl-no-revoke "%WEB2%/configurar-admision.ps1?v=%RANDOM%" -o "%BASE%\configurar-admision.ps1"
+curl.exe -fsSL --ssl-no-revoke "%WEB%/admisiongo.ico?v=%RANDOM%" -o "%BASE%\admisiongo.ico"
+if errorlevel 1 curl.exe -fsSL --ssl-no-revoke "%WEB2%/admisiongo.ico?v=%RANDOM%" -o "%BASE%\admisiongo.ico"
+if not exist "%BASE%\configurar-admision.ps1" powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing -Uri '%WEB%/configurar-admision.ps1' -OutFile '%BASE%\configurar-admision.ps1'; Invoke-WebRequest -UseBasicParsing -Uri '%WEB%/registro-host.ps1' -OutFile '%BASE%\registro\registro-host.ps1'; Invoke-WebRequest -UseBasicParsing -Uri '%WEB%/admisiongo.ico' -OutFile '%BASE%\admisiongo.ico'" >nul 2>&1
+if defined SIL powershell -NoProfile -ExecutionPolicy Bypass -File "%BASE%\configurar-admision.ps1" -Destino "%DEST%" -Base "%BASE%" -Web "%WEB2%" -Silencioso >nul 2>&1
 if defined SIL goto fin
 
 rem Lanzador silencioso para la tarea programada (sin abrir ninguna ventana)
@@ -90,12 +108,14 @@ echo   LISTO: Admision Santo Tomas version %VER%
 echo   Carpeta: Documentos\Santo Tomas\Extension Admision
 echo.
 echo   Desde ahora la extension se actualiza sola.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%BASE%\configurar-admision.ps1" -Destino "%DEST%" -Base "%BASE%" -Web "%WEB2%"
 echo.
-echo   SI ES LA PRIMERA VEZ (o venias del .zip):
-echo     1. En Edge abre  edge://extensions  y activa "Modo de desarrollador".
-echo     2. Si tenias la version anterior, quitala.
+echo   SI ES LA PRIMERA VEZ (o venias del .zip), en CADA navegador (Edge y Chrome):
+echo     1. Abre  edge://extensions  (Edge)  o  chrome://extensions  (Chrome) y activa "Modo de desarrollador".
+echo     2. Si tenias otra copia de AdmisionGo, quitala.
 echo     3. Presiona "Cargar desempaquetada", pega con Ctrl+V y elige "Seleccionar carpeta".
-echo        (la ruta de la carpeta ya esta copiada)
+echo        (la ruta de la carpeta ya esta copiada; es la misma para Edge y Chrome)
+echo     4. Vuelve a ejecutar este instalador: activa el registro compartido en ese navegador.
 echo.
 echo   SI YA LA TENIAS INSTALADA DESDE AQUI: no hagas nada, se activa sola.
 echo.
@@ -106,7 +126,7 @@ exit /b 0
 :error
 if defined SIL exit /b 1
 echo.
-echo   No se pudo descargar la extension desde santotomasgo.github.io.
+echo   No se pudo descargar la extension desde GitHub.
 echo   Si estas en la red de la oficina, vuelve a intentarlo en unos minutos.
 echo   Si sigue igual, avisale a Eduardo con una foto de esta ventana.
 pause

@@ -306,3 +306,28 @@ Pendiente:
   - Investigación guardada en docs/investigacion/ (bloqueos de WhatsApp y mensajes con llamado a la acción).
   - Pendiente: lector de la bandeja de WhatsApp Web (propuesto a Eduardo, esperando decisión), bajar el tope diario de WhatsApp Web.
 - 23-12-2026 · web 2.13.104 / extensión 3.0.98: antes de cada masivo, el CRM muestra el mensaje que les llegará a los clientes (por canal: WhatsApp Web y/o correo), en marco neón azul, con «Mantener y comenzar» o «Cambiar». Cambiar abre AdmisionGo (#/atender?resaltar=whatsapp|outlook) con la plantilla recordada en neón; al elegir otra hay cuenta regresiva de 10 s y vuelve al CRM y el masivo sigue. AdmisionGo ahora recuerda la plantilla por canal (st-admision-config-atender-<canal>) y deja la vista del mensaje en st-admision-vista-<canal>; platform.js la copia a chrome.storage (admisiongoVistaMensajes). Simulador de carga OK; no probado en el CRM real.
+
+## 23-12-2026 — Web 2.13.105 / extensión 3.0.99
+- Hecho:
+  - Barra superior idéntica en todas las secciones: se reserva siempre el espacio de la barra de desplazamiento, los nombres son cortos (Enviar, Carreras, Mensajes) con el nombre completo al pasar el mouse, y la sección activa solo cambia de color.
+  - Chrome: el instalador se bajaba vacío (0 bytes → «No se puede ejecutar esta aplicación») porque el filtro corporativo bloquea las descargas desde santotomasgo.github.io. El mismo bloqueo impedía que el actualizador funcionara (por eso Chrome no se actualizaba).
+    - Instalador y actualizador bajan ahora desde raw.githubusercontent.com/…/sitio-compilado/ext, con github.io de respaldo.
+    - Botón «Instalador oficial» en la cabecera de AdmisionGo y en /ext/: baja el texto, lo revisa (@echo off) y lo guarda desde la página.
+    - Instrucciones para Edge y Chrome (misma carpeta).
+  - Ícono oficial de AdmisionGo (la «A» del logo actual) en la extensión (iconos/admisiongo-*.png) y admisiongo.ico. El instalador crea el acceso «AdmisionGo» en el escritorio con ese ícono. Eduardo hará un logo nuevo en ChatGPT; cuando llegue, reemplazar estos archivos.
+  - Registro compartido entre navegadores (nunca borra):
+    - Conector local registro-host.ps1, registrado para Edge y Chrome por configurar-admision.ps1. Ese script corre con el instalador y con cada actualización.
+    - Archivo común: Documentos\Santo Tomás\AdmisionGo Datos\registro-compartido.json, con copia diaria en «respaldos».
+    - La web, cada 20 s, une el archivo con lo del navegador (importarRespaldo/unirDatos) y escribe la unión con control de versión (rev).
+    - El estado se ve en la cabecera: «Registro compartido ✓» o «Registro solo en este navegador».
+  - «Enviar información» siempre muestra un «Cliente de Ejemplo» con el número de prueba +56927690949 (autorizado por Eduardo) cuando no hay un cliente real. Al escribir un nombre o teléfono, se reemplaza por completo.
+- Probado de verdad:
+  - Conector con un script que imita a Chrome: lectura por partes de ~1 MB igual al original, escritura, conflicto de versión rechazado y copia diaria.
+  - El ID de la extensión calculado desde la carpeta coincide con el que usa Edge.
+  - Los .ps1 no tienen errores de sintaxis.
+  - raw.githubusercontent.com sí descarga desde esta red (github.io no).
+- Pendiente:
+  - Probar el instalador completo en Chrome y Edge.
+  - Comprobar en real el registro compartido entre los dos navegadores.
+  - Comprobar la barra en Chrome.
+  - Integrar el logo nuevo cuando Eduardo lo entregue.

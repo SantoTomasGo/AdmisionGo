@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { escucharRegistro } from '../lib/registroCompartido.js';
+import { descargarInstalador } from '../lib/instalador.js';
 
 /* global __VERSION_WEB__ */
 const mayor = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
@@ -7,6 +9,8 @@ const mayor = (a, b) => { const x = String(a).split('.').map(Number), y = String
 export default function Version() {
   const [ext, setExt] = useState(() => document.documentElement.dataset.admisionExt ?? null);
   const [publicada, setPublicada] = useState(null);
+  const [registro, setRegistro] = useState(null);
+  useEffect(() => escucharRegistro(setRegistro), []);
   useEffect(() => {
     const t = setInterval(() => setExt(document.documentElement.dataset.admisionExt ?? null), 2000);
     fetch(`ext/version.json?v=${Date.now()}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => setPublicada(j?.version ?? null)).catch(() => {});
@@ -23,6 +27,8 @@ export default function Version() {
           ? <span className="atrasada" title="Se instala sola en segundo plano y se activa cuando no estés atendiendo. No tienes que hacer nada.">Extensión {ext} · llega la {publicada}</span>
           : <span className="ok">Extensión {ext} ✓</span>)
         : <a href="ext/" target="_blank" rel="noreferrer" className="atrasada">Instalar extensión</a>}
+      {ext && registro && <span className={registro.activo ? 'ok' : 'atrasada'} title={registro.error ? `${registro.texto} (${registro.error})` : 'Edge y Chrome suman sus registros en un archivo común de tu carpeta Documentos. Nunca se borra nada.'}>{registro.activo ? 'Registro compartido ✓' : 'Registro solo en este navegador'}</span>}
+      <a href="ext/instalar-admision.bat" className="instalador" onClick={(e) => { e.preventDefault(); descargarInstalador().then((ok) => { if (!ok) window.open('ext/', '_blank'); }); }} title="Baja el instalador oficial: instala o repara la extensión (Edge y Chrome), el registro compartido y el acceso directo AdmisionGo">Instalador oficial</a>
     </div>
   );
 }

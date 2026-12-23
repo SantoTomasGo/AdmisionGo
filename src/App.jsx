@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { HashRouter, MemoryRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom';
 import { supabase, configurado } from './lib/supabase.js';
 import { cargarBannerFirma } from './lib/firma.js';
-import { catalogo, perfil as perfilApi, plantillas as plApi, postulantes as postApi, interacciones as intApi } from './lib/datos.js';
+import { modoLocal, catalogo, perfil as perfilApi, plantillas as plApi, postulantes as postApi, interacciones as intApi } from './lib/datos.js';
 import { AppCtx } from './components/comunes.jsx';
 import Icono from './components/Icono.jsx';
 import Version from './components/Version.jsx';
@@ -20,6 +20,7 @@ import MiCuenta from './pages/MiCuenta.jsx';
 import GuiaFuentes from './pages/GuiaFuentes.jsx';
 import Bienvenida from './pages/Bienvenida.jsx';
 import { incorporarExternos } from './lib/registroExterno.js';
+import { iniciarRegistroCompartido } from './lib/registroCompartido.js';
 import logoAdmisionGo from './assets/logo-admisiongo.svg';
 
 const PLANTILLA_PRIMER_CONTACTO_SIN_CARRERA = {
@@ -49,13 +50,14 @@ export default function App() {
   return <HashRouter><Plataforma /></HashRouter>;
 }
 
+// [ruta, ícono, nombre en la barra (corto, para que la barra sea idéntica en todas las secciones), nombre completo]
 const MENU = [
-  ['/', 'inicio', 'Inicio'],
-  ['/atender', 'enviar', 'Enviar información'],
-  ['/postulantes', 'personas', 'Postulantes'],
-  ['/actividad', 'tendencia', 'Actividad'],
-  ['/carreras', 'birrete', 'Carreras y valores'],
-  ['/mensajes', 'mensajes', 'Mensajes listos'],
+  ['/', 'inicio', 'Inicio', 'Inicio'],
+  ['/atender', 'enviar', 'Enviar', 'Enviar información'],
+  ['/postulantes', 'personas', 'Postulantes', 'Postulantes'],
+  ['/actividad', 'tendencia', 'Actividad', 'Actividad'],
+  ['/carreras', 'birrete', 'Carreras', 'Carreras y valores'],
+  ['/mensajes', 'mensajes', 'Mensajes', 'Mensajes listos'],
 ];
 
 function Plataforma() {
@@ -109,6 +111,8 @@ function Plataforma() {
     recargarCatalogo();
     recargarPlantillas();
   }, [recargarCatalogo, recargarPlantillas, avisar]);
+  // Registro compartido entre navegadores (solo en modo local: los datos viven en el navegador).
+  useEffect(() => { if (modoLocal) iniciarRegistroCompartido(); }, []);
 
   const ctx = { perfil, setPerfil, carreras, recargarCatalogo, plantillas, recargarPlantillas, avisar, esEditor: perfil?.rol === 'editor' };
   // Lo registrado desde la extensión aparece sin recargar, solo en pantallas de consulta
@@ -150,7 +154,7 @@ function Plataforma() {
       <header className="barra no-print">
         <div className="barra-in">
           <NavLink to="/" className="marca" aria-label="AdmisiónGo!"><img src={logoAdmisionGo} alt="AdmisiónGo!" /></NavLink>
-          <nav aria-label="Navegación principal">{MENU.map(([to, ic, t]) => <NavLink key={to} to={to} end={to === '/'}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
+          <nav aria-label="Navegación principal">{MENU.map(([to, ic, t, largo]) => <NavLink key={to} to={to} end={to === '/'} title={largo} aria-label={largo}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
           <div className="barra-acciones">
           <Version />
           <button className="boton-cache" type="button" onClick={limpiarCacheAplicacion} disabled={Boolean(actualizando)} title="Fuerza la última versión de la web y de la extensión; conserva todos los datos">

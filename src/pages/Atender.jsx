@@ -25,6 +25,10 @@ import { dentroDeUltimas24Horas, quitarSaludoInicial, tieneSaludoInicial } from 
 import { enDias } from '../lib/seguimiento.js';
 
 const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '', anio_interes: '' };
+// Sin cliente real cargado, la pantalla muestra siempre un cliente de ejemplo con el número de prueba de Eduardo
+// (autorizado por él, 23-12-2026), para que cada ejecutivo vea y configure el flujo completo.
+const EJEMPLO = { ...NUEVO, nombre: 'Cliente de Ejemplo', telefono: '+56927690949', genero: 'n' };
+const esEjemplo = (c) => c.nombre === EJEMPLO.nombre && c.telefono === EJEMPLO.telefono;
 const leerConfiguracionAtender = () => {
   try { return JSON.parse(localStorage.getItem('st-admision-config-atender') || 'null') || {}; } catch { return {}; }
 };
@@ -63,7 +67,7 @@ export default function Atender() {
   const configuracionInicial = leerConfiguracionAtender();
   const [lista, setLista] = useState([]);
   const [post, setPost] = useState(null); // postulante existente
-  const [cli, setCli] = useState(() => ({ ...NUEVO, ...Object.fromEntries(Object.keys(NUEVO).map((k) => [k, params.get(k) ?? ''])) }));
+  const [cli, setCli] = useState(() => (Object.keys(NUEVO).some((k) => params.get(k)) ? { ...NUEVO, ...Object.fromEntries(Object.keys(NUEVO).map((k) => [k, params.get(k) ?? ''])) } : EJEMPLO));
   const [buscaP, setBuscaP] = useState('');
   const [q, setQ] = useState('');
   const [verCarreras, setVerCarreras] = useState(false);
@@ -509,16 +513,16 @@ export default function Atender() {
   }
 
   // ---------- Pantalla: todo a la vista, sin desplazar la página ----------
-  const limpiar = () => { nuevoCliente(); setPost(null); setCli(NUEVO); setCarreraId(null); setCarreraCrm(''); setQ(''); setFrase(''); setEncadenarCorreo(false); if (params.toString()) nav('/atender', { replace: true }); setTimeout(() => document.getElementById('at-nombre')?.focus(), 50); };
+  const limpiar = () => { nuevoCliente(); setPost(null); setCli(EJEMPLO); setCarreraId(null); setCarreraCrm(''); setQ(''); setFrase(''); setEncadenarCorreo(false); if (params.toString()) nav('/atender', { replace: true }); setTimeout(() => document.getElementById('at-nombre')?.select(), 50); };
   const soltarCarrera = () => { setCarreraId(null); setCarreraCrm(''); setQ(''); setVerCarreras(true); };
   const elegirCarrera = (id) => { setCarreraId(id); setVerCarreras(false); };
   const sinPerderFoco = (e) => e.preventDefault(); // el clic en una lista no debe cerrarla antes de elegir
 
   const campoNombre = (
     <div className="at-campo at-nombre">
-      <label htmlFor="at-nombre">Postulante</label>
-      <input id="at-nombre" autoComplete="off" value={cli.nombre} placeholder="Nombre, o busca uno registrado"
-        onChange={(e) => { setCli({ ...cli, nombre: e.target.value }); setBuscaP(post ? '' : e.target.value); }}
+      <label htmlFor="at-nombre">Postulante{esEjemplo(cli) && <span className="at-ejemplo" title="Cliente de ejemplo con el número de prueba: sirve para ver y configurar todo. Escribe un nombre o teléfono para atender a alguien real.">ejemplo · número de prueba</span>}</label>
+      <input id="at-nombre" autoComplete="off" value={cli.nombre} placeholder="Nombre, o busca uno registrado" onFocus={(e) => { if (esEjemplo(cli)) e.target.select(); }}
+        onChange={(e) => { setCli(esEjemplo(cli) ? { ...NUEVO, nombre: e.target.value } : { ...cli, nombre: e.target.value }); setBuscaP(post ? '' : e.target.value); }}
         onBlur={() => { setBuscaP(''); setCli((c) => ({ ...c, nombre: capitalizar(c.nombre) })); }} />
       {coinciden.length > 0 && <div className="at-lista" onMouseDown={sinPerderFoco}>
         <p>Ya registrados</p>
@@ -526,7 +530,7 @@ export default function Atender() {
       </div>}
     </div>
   );
-  const campoTelefono = <div className="at-campo at-tel"><label htmlFor="at-tel">Teléfono</label><input id="at-tel" value={cli.telefono} onChange={(e) => setCli({ ...cli, telefono: e.target.value })} placeholder="WhatsApp" inputMode="tel" /></div>;
+  const campoTelefono = <div className="at-campo at-tel"><label htmlFor="at-tel">Teléfono</label><input id="at-tel" value={cli.telefono} onFocus={(e) => { if (esEjemplo(cli)) e.target.select(); }} onChange={(e) => setCli(esEjemplo(cli) ? { ...NUEVO, telefono: e.target.value } : { ...cli, telefono: e.target.value })} placeholder="WhatsApp" inputMode="tel" /></div>;
   const campoCorreo = <div className="at-campo at-mail"><label htmlFor="at-mail">Correo</label><input id="at-mail" value={cli.email} onChange={(e) => setCli({ ...cli, email: e.target.value })} placeholder="Opcional para WhatsApp" type="email" /></div>;
   const trato = generoPostulante(cli) ?? 'n';
   const campoTrato = (

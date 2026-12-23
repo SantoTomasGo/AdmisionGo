@@ -618,3 +618,12 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .act-asunto { margin: 4px 0 0; font-size: 13px; color: #4b5b57; }
 .act-item details summary { cursor: pointer; font-size: 12.5px; color: #008272; margin-top: 4px; }
 .act-item pre { white-space: pre-wrap; font: 13px/1.5 Roboto, sans-serif; background: #F5F8F7; padding: 8px 10px; border-radius: 8px; margin: 6px 0 0; }
+
+/* Barra superior idéntica en todas las secciones (23-12-2026):
+   - el espacio de la barra de desplazamiento queda siempre reservado (antes, las páginas largas movían todo);
+   - nombres cortos que siempre caben y la sección activa no cambia de tamaño (solo de color). */
+html { overflow-y: scroll; scrollbar-gutter: stable; }
+.barra nav { justify-content: center; gap: 2px; }
+.barra nav a { flex: 0 0 auto; padding: 9px 11px; gap: 6px; font-size: 14px; }
+.barra nav a.active { box-shadow: none; }
+@media (max-width: 1320px) { .barra nav a { padding: 9px 8px; font-size: 13px; } }

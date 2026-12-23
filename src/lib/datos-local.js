@@ -109,6 +109,17 @@ export function exportarRespaldo() {
   try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (esConfig(k)) config[k] = localStorage.getItem(k); } } catch { /* sin almacenamiento */ }
   return JSON.stringify({ tipo: 'st-admision-respaldo', version: 2, fecha: ahora(), datos: cargar(), config });
 }
+// Registro compartido entre navegadores (23-12-2026): lo mismo que el respaldo, pero solo lo personal
+// (postulantes, gestiones, propuestas, perfil y lo creado aquí); el catálogo viene del repositorio.
+export function exportarCompartido() {
+  const d = cargar();
+  const solo = (t) => (d[t] ?? []).filter((x) => x.local);
+  const datos = { postulantes: d.postulantes, interacciones: d.interacciones, propuestas: d.propuestas, registro: d.registro, perfil: d.perfil,
+    carreras: solo('carreras'), valores: solo('valores'), beneficios: solo('beneficios'), conocimiento: solo('conocimiento'), plantillas: solo('plantillas') };
+  const config = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (esConfig(k)) config[k] = localStorage.getItem(k); } } catch { /* sin almacenamiento */ }
+  return JSON.stringify({ tipo: 'st-admision-respaldo', version: 2, fecha: ahora(), datos, config });
+}
 export function resumenRespaldo(texto) {
   const j = JSON.parse(texto);
   if (j?.tipo !== 'st-admision-respaldo' || !j.datos?.postulantes) throw new Error('El archivo no es un respaldo de AdmisionGo.');

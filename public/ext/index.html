@@ -34,20 +34,38 @@ code{background:#eaf4f1;color:var(--verde);padding:1px 6px;border-radius:6px}
   <section class="paso"><span class="n">1</span><div>
     <h2>Descarga el instalador y ábrelo</h2>
     <p>Haz doble clic en el archivo descargado. Si Windows muestra un aviso azul, presiona <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</p>
-    <a class="btn" href="instalar-admision.bat" download>Descargar instalador</a>
+    <a class="btn" id="bajar" href="instalar-admision.bat" download>Descargar instalador</a>
     <p class="nota">No pide claves ni permisos de administrador. Deja la extensión en <code>Documentos\Santo Tomás\Extension Admision</code> y la mantiene al día sola.</p>
   </div></section>
   <section class="paso"><span class="n">2</span><div>
-    <h2>Cárgala en Edge (solo la primera vez)</h2>
+    <h2>Cárgala en Edge y en Chrome (solo la primera vez)</h2>
     <ol>
-      <li>Abre <code>edge://extensions</code> y activa <b>Modo de desarrollador</b>.</li>
+      <li>Abre <code>edge://extensions</code> (Edge) o <code>chrome://extensions</code> (Chrome) y activa <b>Modo de desarrollador</b>. Es la misma carpeta para los dos.</li>
       <li>Si tenías una versión anterior de “Admisión Santo Tomás”, quítala.</li>
       <li>Presiona <b>Cargar desempaquetada</b>, pega con <b>Ctrl+V</b> (la ruta ya quedó copiada) y elige <b>Seleccionar carpeta</b>.</li>
     </ol>
   </div></section>
   <section class="paso"><span class="n">3</span><div>
     <h2>Listo: se actualiza sola</h2>
-    <p>Cada 30 minutos Windows revisa en segundo plano si hay versión nueva, sin abrir ventanas. La extensión la activa sola cuando no estás atendiendo (al abrir Edge o tras unos minutos sin uso), sin recargar WhatsApp ni la plataforma. Si quieres actualizar al tiro, usa el acceso <b>Actualizar Admision ST</b> del escritorio.</p>
+    <p>Cada 30 minutos Windows revisa en segundo plano si hay versión nueva, sin abrir ventanas. La extensión la activa sola cuando no estás atendiendo (al abrir el navegador o tras unos minutos sin uso), sin recargar WhatsApp ni la plataforma. Si quieres actualizar al tiro, usa el acceso <b>Actualizar Admision ST</b> del escritorio.</p>
   </div></section>
 </main>
+<script>
+  // Algunas redes bloquean descargas desde github.io (el .bat queda vacío): se baja desde GitHub y se guarda desde aquí.
+  document.getElementById('bajar').addEventListener('click', async (e) => {
+    e.preventDefault();
+    for (const url of ['https://raw.githubusercontent.com/SantoTomasGo/AdmisionGo/sitio-compilado/ext/instalar-admision.bat', 'instalar-admision.bat']) {
+      try {
+        const r = await fetch(url + '?v=' + Date.now(), { cache: 'no-store' });
+        const t = r.ok ? await r.text() : '';
+        if (!t.startsWith('@echo off')) continue;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([t.replace(/\r?\n/g, '\r\n')], { type: 'application/octet-stream' }));
+        a.download = 'instalar-admision.bat'; document.body.append(a); a.click(); a.remove();
+        return;
+      } catch (err) { /* siguiente */ }
+    }
+    location.href = 'instalar-admision.bat';
+  });
+</script>
 </body></html>

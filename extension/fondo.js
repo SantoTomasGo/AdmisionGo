@@ -288,6 +288,15 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return false;
   }
+  // Registro compartido entre navegadores (23-12-2026): AdmisionGo lee y escribe un archivo común por el
+  // conector local que deja el instalador oficial (cl.admisionst.registro). Sin conector, responde el motivo.
+  if (m?.tipo === 'st-registro') {
+    chrome.runtime.sendNativeMessage('cl.admisionst.registro', m.pedido || {}, (r) => {
+      const error = chrome.runtime.lastError?.message;
+      respond?.(error ? { ok: false, sinConector: true, motivo: error } : (r || { ok: false, motivo: 'sin respuesta del conector' }));
+    });
+    return true;
+  }
   // Antes del masivo, «Cambiar» en el CRM: abre AdmisionGo con la plantilla recordada en marco neón.
   if (m?.tipo === 'st-cambiar-plantilla') {
     abrirOReutilizarAdmisionGo(`${baseActual()}#/atender?resaltar=${m.canal === 'outlook' ? 'outlook' : 'whatsapp'}&t=${Date.now()}`).then(() => respond?.({ ok: true }), (e) => respond?.({ error: e.message }));

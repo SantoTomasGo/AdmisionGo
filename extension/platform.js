@@ -86,6 +86,12 @@
   setTimeout(entregarExternos, 3000);
   // Avisa a la extensión qué AdmisionGo se está usando (publicado o copia local) para abrir siempre el mismo.
   if (!/\/ext\//.test(location.pathname)) pedir({ tipo: 'st-base', base: location.origin + location.pathname });
+  // Registro compartido entre navegadores: AdmisionGo pide leer/escribir el archivo común.
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'registro-compartido') return;
+    const { id, pedido } = event.data;
+    pedir({ tipo: 'st-registro', pedido }, (r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'registro-compartido-respuesta', id, ...(r || { ok: false, motivo: 'la extensión no respondió' }) }, '*'));
+  });
   // Mensaje recordado por canal (Atender lo deja en localStorage): se copia a la extensión para que el CRM
   // muestre antes de cada masivo qué les llegará a los clientes (23-12-2026).
   let vistaPrevia = '';
