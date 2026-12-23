@@ -6,6 +6,7 @@ import { PRIORIDADES, ordenar, enlaceAtender, nueve, informe, planDeAccion } fro
 import { interacciones } from '../lib/datos.js';
 import { incorporarExternos } from '../lib/registroExterno.js';
 import { contextoIA, DESTINOS } from '../lib/contextoIA.js';
+import { enviarWhatsApp } from '../lib/whatsapp.js';
 
 // Bandejas del CRM (Eduardo, 23-12-2026): Outbound y Meta en un solo lugar, 100% leídas del CRM por la
 // extensión. Muestra a quién atender, qué plantillas recibió cada cliente (cuándo y quién las mandó),
@@ -76,6 +77,28 @@ export default function Bandejas() {
   };
   const controlLectura = (accion) => window.postMessage({ fuente: 'admision-st', tipo: 'bandejas-control', accion }, '*');
   const [iaPor, setIaPor] = useState({});
+  // Volver desde «Enviar información»: el cliente que se estaba trabajando queda destacado con neón.
+  const [foco, setFoco] = useState(() => { try { const f = JSON.parse(sessionStorage.getItem('st-bandeja-foco') || 'null'); return f && Date.now() - f.t < 6 * 3600000 ? f.k : ''; } catch { return ''; } });
+  const marcarFoco = (k) => { setFoco(k); try { sessionStorage.setItem('st-bandeja-foco', JSON.stringify({ k, t: Date.now() })); } catch { /* sin almacenamiento */ } };
+  useEffect(() => {
+    if (!foco) return undefined;
+    const t = setTimeout(() => document.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 400);
+    return () => clearTimeout(t);
+  }, [foco, datos]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Responder por WhatsApp Web pegando la respuesta de la IA (o escribiéndola). Nunca se envía sola.
+  const [respIA, setRespIA] = useState({});
+  const [estadoWsp, setEstadoWsp] = useState({});
+  const formatoIA = (t) => String(t || '').replace(/\r/g, '').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/__(.+?)__/g, '_$1_').replace(/^#{1,6}\s*/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+  const pegarIA = async (k) => { try { const t = await navigator.clipboard.readText(); setRespIA((a) => ({ ...a, [k]: formatoIA(t) })); } catch { setEstadoWsp((a) => ({ ...a, [k]: 'El navegador no dejó leer lo copiado: pégalo con Ctrl+V en el cuadro.' })); } };
+  const prepararWsp = async (l, k) => {
+    const texto = formatoIA(respIA[k]);
+    if (!texto) return;
+    marcarFoco(k);
+    setEstadoWsp((a) => ({ ...a, [k]: 'Preparando en WhatsApp Web…' }));
+    const r = await enviarWhatsApp(l.telefono, texto);
+    setEstadoWsp((a) => ({ ...a, [k]: r.motivo }));
+    await anotar(l, 'Respuesta preparada en WhatsApp Web', `${l.metaCerrada ? 'Ventana de Meta cerrada: se respondió por WhatsApp Web. ' : ''}${r.ok ? 'Mensaje listo en el chat (lo envía el ejecutivo).' : `No se pudo preparar: ${r.motivo}`}\n\n${texto}`);
+  };
   const copiarIA = async (l, destino) => {
     const texto = contextoIA(l, { mimir: mimir.programas || [], ejecutivo: perfil?.nombre || '', anonimo });
     try { await navigator.clipboard.writeText(texto); } catch { setCopiado('No pude copiar: tu navegador bloqueó el portapapeles.'); return; }
@@ -111,7 +134,7 @@ export default function Bandejas() {
     const h = historial[nueve(l.telefono)];
     const ultH = h?.lista?.[0];
     return (
-      <li key={k} className={`bj-lead${atendidoHoy(l) ? ' hecho' : ''}${l.noTrabajar ? ' baja' : ''}`} style={{ '--p': p?.[3] }}>
+      <li key={k} data-k={k} className={`bj-lead${atendidoHoy(l) ? ' hecho' : ''}${l.noTrabajar ? ' baja' : ''}${foco === k ? ' bj-foco' : ''}`} style={{ '--p': p?.[3] }}>
         <div className="bj-cab">
           <div>
             <b>{l.nombre || l.telefono}</b>
@@ -122,6 +145,7 @@ export default function Bandejas() {
         {l.prioridad === 'baja' && <p className="bj-baja">⛔ Pidió la baja: «{recorte(l.baja, 120)}». La extensión ya no le escribe.</p>}
         {l.prioridad === 'auto' && <p className="bj-baja">⛔ Respuesta automática de otra empresa: «{recorte(l.auto.texto, 120)}» ({l.auto.hace}). No es el cliente respondiendo.</p>}
         {ult && !l.noTrabajar && <p className="bj-ult">{ult.dir === 'in' ? (ult.formulario ? '📝 Llenó el formulario' : '💬 Te escribió') : '↗ Lo último fue nuestro'} {ult.hace}: «{recorte(ult.texto)}»</p>}
+        {l.metaCerrada && <p className="bj-aviso">⚠ Ventana de mensajería de Meta cerrada: el cliente debe escribir primero por Instagram/Messenger. Respóndele por <b>WhatsApp Web</b>.</p>}
         <p className="bj-sug"><b>Qué hacer:</b> {l.motivo} {l.comoEscribir}</p>
         <div className="bj-plant">
           <span>Plantillas recibidas: <b>{l.plantillas.length}</b>{l.sinRespuesta >= 3 ? ` · ⚠ ${l.sinRespuesta} seguidas sin que responda` : ''}</span>
@@ -133,8 +157,10 @@ export default function Bandejas() {
         <div className="bj-acc">
           {l.noTrabajar && <button type="button" className="btn" disabled title="No se trabaja: pidió la baja o contestó un bot">Escribirle con la plantilla sugerida</button>}
           {l.noTrabajar && <button type="button" className="btn" disabled>Preguntarle a {destino} qué responder</button>}
-          {!['cerrado'].includes(l.prioridad) && !l.noTrabajar && <Link className="btn pri" to={enlaceAtender(l)} title="Abre «Enviar información» con este cliente y la plantilla sugerida; al enviar queda tipificado y registrado">Escribirle con la plantilla sugerida</Link>}
+          {!['cerrado'].includes(l.prioridad) && !l.noTrabajar && <Link className="btn pri" to={enlaceAtender(l)} onClick={() => marcarFoco(k)} title="Abre «Enviar información» con este cliente y la plantilla sugerida; al enviar queda tipificado y registrado">Escribirle con la plantilla sugerida</Link>}
           {!l.noTrabajar && <span className="bj-ia-tarjeta"><select value={iaPor[k] || destino} onChange={(e) => setIaPor((a) => ({ ...a, [k]: e.target.value }))} title="Elige en qué IA consultar por este cliente">{DESTINOS.map(([n]) => <option key={n}>{n}</option>)}</select><button type="button" className="btn" onClick={() => copiarIA(l, iaPor[k] || destino)} title="Copia su conversación ordenada, la ficha de la carrera (MÍMIR) y un prompt con las reglas; abre la IA elegida para pegarlo">Preguntarle a {iaPor[k] || destino} qué responder</button></span>}
+          <Link className="btn" to={enlaceAtender(l)} onClick={() => marcarFoco(k)} title="Lleva sus datos a «Enviar información» para responderle desde AdmisionGo; con «Volver a Bandejas» regresas aquí con este cliente destacado">Responder desde AdmisionGo</Link>
+          {!l.noTrabajar && <button type="button" className={`btn${l.metaCerrada ? ' pri' : ''}`} onClick={() => { alternar(k, 'wsp'); marcarFoco(k); }} title="Pega la respuesta de la IA (o escríbela) y queda lista en WhatsApp Web; tú presionas Enviar. Queda en su historial">✍ Responder por WhatsApp Web</button>}
           <a className="btn" href={`https://www.crmstol.com/${l.origen === 'meta' ? 'flujo-meta-sales-managers' : 'flujo-outbound-sales-managers'}`} target="_blank" rel="noopener noreferrer" onClick={() => window.postMessage({ fuente: 'admision-st', tipo: 'crm-buscar', telefono: l.telefono, nombre: l.nombre, origen: l.origen }, '*')} title="Abre la bandeja del CRM en otra pestaña; la extensión busca a este cliente y abre su ficha (solo lectura)">Abrir en el CRM ↗</a>
           <button type="button" className="btn" onClick={() => alternar(k, 'chat')}>{abierto[k] === 'chat' ? 'Ocultar' : 'Ver'} lo que hablaron en el CRM ({l.mensajes?.length || 0})</button>
           <button type="button" className="btn" onClick={() => alternar(k, 'hist')}>{abierto[k] === 'hist' ? 'Ocultar' : 'Ver'} historial en AdmisionGo ({h?.lista.length || 0})</button>
@@ -144,6 +170,17 @@ export default function Bandejas() {
             ? <button type="button" className="btn" onClick={() => bloquear(l, true)} title="Solo si el cliente volvió a pedir información">Volvió a interesarse: permitir escribirle</button>
             : <button type="button" className="btn bj-rojo" onClick={() => bloquear(l)}>Pidió la baja: no contactar</button>}
         </div>
+        {abierto[k] === 'wsp' && (
+          <div className="bj-wsp">
+            <p>1) En la IA copia solo el mensaje sugerido · 2) presiona «Pegar lo copiado» (corrige ** a * y separa los bloques) · 3) revisa · 4) «Preparar en WhatsApp Web». No se envía solo: tú presionas Enviar. Queda anotado en su historial.</p>
+            <textarea rows={7} value={respIA[k] || ''} onChange={(e) => setRespIA((a) => ({ ...a, [k]: e.target.value }))} placeholder="Pega aquí la respuesta de la IA (Ctrl+V) o escríbela" />
+            <div className="bj-acc">
+              <button type="button" className="btn" onClick={() => pegarIA(k)}>📋 Pegar lo copiado</button>
+              <button type="button" className="btn pri" disabled={!respIA[k]?.trim()} onClick={() => prepararWsp(l, k)}>Preparar en WhatsApp Web</button>
+              {estadoWsp[k] && <small>{estadoWsp[k]}</small>}
+            </div>
+          </div>
+        )}
         {abierto[k] === 'chat' && <ol className="bj-chat">{(l.mensajes || []).map((x, i) => <li key={i} className={x.dir === 'in' ? 'in' : 'out'}><span>{x.dir === 'in' ? (x.formulario ? 'Formulario' : 'Cliente') : (x.plantilla ? `Plantilla ${x.plantilla}` : 'Santo Tomás')}{x.canal ? ` · ${x.canal}` : ''} · {x.hace}</span>{x.texto}</li>)}{!l.mensajes?.length && <li className="out"><span>Sin mensajes</span>{(l.avisos || []).join(' ')}</li>}</ol>}
         {abierto[k] === 'hist' && <ol className="bj-hist">{(h?.lista || []).map((i) => <li key={i.id}><b>{fecha(i.created_at)}</b> · {i.asunto || i.canal}{i.contenido ? ` — ${recorte(i.contenido, 140)}` : ''}</li>)}{!h && <li>Aún no hay registros de este cliente. Se crean solos al escribirle, tipificar o marcarlo aquí.</li>}{h && <li><Link to={`/postulantes/${h.pid}`}>Abrir su ficha en Seguimiento →</Link></li>}</ol>}
       </li>

@@ -15,7 +15,7 @@
   const cap = globalThis.AdmisionGoCapsula.crear('crm');
   const setCapsule = (stage, detail = '') => cap.estado(stage, detail);
   const plegar = () => cap.abrir();
-  const botonCapsula = (texto, accion, principal = false) => cap.boton(texto, accion, { principal });
+  const botonCapsula = (texto, accion, op = false) => cap.boton(texto, accion, typeof op === 'object' && op ? op : { principal: Boolean(op) });
   // Copia aunque el CRM tenga un cuadro abierto: ese cuadro atrapa el foco, así que el respaldo
   // crea el texto temporal DENTRO del cuadro y devuelve el foco donde estaba.
   const copiar = async (texto, que) => {
@@ -62,7 +62,7 @@
 
   // Botones fijos dentro de la cápsula (antes era un botón flotante aparte que tapaba el CRM).
   function instalarBotonesCapsula() {
-    botonCapsula('Mapear → AdmisionGo', mapearActual).title = 'También: selecciona el panel y Ctrl+C, o Ctrl+Shift+A';
+    botonCapsula('Mapear → AdmisionGo', mapearActual, { grupo: 'Ficha del lead' }).title = 'También: selecciona el panel y Ctrl+C, o Ctrl+Shift+A';
   }
 
   // ---------- Tipificar después de enviar por WhatsApp ----------
@@ -190,7 +190,7 @@
       }
     }
     if (!botonTipificar) {
-      botonTipificar = botonCapsula('Tipificar', () => intentarTipificar(), true);
+      botonTipificar = botonCapsula('Tipificar', () => intentarTipificar(), { principal: true, grupo: 'Tipificar' });
       botonNota?.remove();
       botonNota = botonCapsula('Copiar nota', async () => {
         const texto = await textoNota();

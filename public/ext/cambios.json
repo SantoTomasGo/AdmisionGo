@@ -2,6 +2,15 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.124",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Cápsula ordenada por grupos: «Bandeja y respuestas», «Recorrido y masivo», «Ficha del lead», «Tipificar» y «Responder con IA».",
+        "WhatsApp Web: botón «📋 Pegar respuesta de la IA». Toma lo copiado, pasa la negrita doble a simple, separa los bloques y lo deja en el chat abierto. No envía: tú presionas Enviar. Queda en el registro.",
+        "Lee el aviso «Ventana de mensajería de Meta cerrada» de las tarjetas de Meta."
+      ]
+    },
+    {
       "version": "3.0.123",
       "fecha": "2026-12-23",
       "cambios": [

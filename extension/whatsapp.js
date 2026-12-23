@@ -473,4 +473,26 @@
     }
   };
   new MutationObserver(() => { clearTimeout(revisarAvisos.t); revisarAvisos.t = setTimeout(revisarAvisos, 600); }).observe(document.body, { childList: true, subtree: true });
+  // «Pegar respuesta de la IA»: toma lo copiado desde Claude/ChatGPT/etc., lo deja con formato de WhatsApp
+  // (negrita con un asterisco, bloques separados) y lo escribe en el chat abierto. No envía: tú presionas Enviar.
+  // Queda en el registro de AdmisionGo del cliente (si el chat muestra su número).
+  const formatoIA = (t) => String(t || '').replace(/\r/g, '').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/__(.+?)__/g, '_$1_')
+    .replace(/^#{1,6}\s*/gm, '').replace(/^\s*[-•]\s+/gm, '• ').replace(/\n{3,}/g, '\n\n').trim();
+  cap.boton('📋 Pegar respuesta de la IA', async () => {
+    let texto = '';
+    try { texto = formatoIA(await navigator.clipboard.readText()); } catch { show('error', 'el navegador no dejó leer lo copiado: pega con Ctrl+V', '#8b1e2d'); return; }
+    if (!texto) { show('error', 'no hay nada copiado: copia primero la respuesta de la IA', '#8b1e2d'); return; }
+    const box = messageBox();
+    if (!box) { show('error', 'abre primero el chat del cliente', '#8b1e2d'); return; }
+    const baja = bajaEnChat();
+    if (baja) { show('⚠ pidió la baja', `el cliente escribió «${baja}». No le respondas`, '#8b1e2d'); return; }
+    if (!await write(box, texto)) { show('error', 'no pude escribir en el chat: pega con Ctrl+V', '#8b1e2d'); return; }
+    destacarEnviar();
+    const titulo = (document.querySelector('#main header span[title]')?.getAttribute('title') || document.querySelector('#main header')?.innerText.split('\n')[0] || '').trim();
+    const tel = titulo.replace(/\D/g, '').length >= 8 ? titulo.replace(/\D/g, '') : '';
+    show('respuesta IA pegada', `${titulo || 'chat abierto'}: revisa y presiona Enviar`);
+    const ahora = new Date().toISOString();
+    const item = { id: `ia|${tel || titulo}|${Date.now()}`, canal: 'whatsapp', nombre: tel ? '' : titulo, telefono: tel, asunto: 'Respuesta de IA preparada en WhatsApp Web', contenido: texto.slice(0, 1500), fecha: ahora };
+    try { const { admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get('admisiongoRegistroExterno'); await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, item].slice(-500) }); } catch { /* sin conexión */ }
+  }, { grupo: 'Responder con IA' });
 })();

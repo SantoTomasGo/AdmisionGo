@@ -49,4 +49,9 @@ describe('bandejas del CRM', () => {
     expect(l.noTrabajar).toBe(true);
     expect(planDeAccion([l]).cola.length).toBe(0);
   });
+  it('Meta con ventana cerrada: responder por WhatsApp Web', () => {
+    const l = clasificar({ origen: 'meta', columna: 'Listo para ejecutivo', avisos: ['Ventana de mensajería de Meta cerrada — el lead debe escribir primero o continúa por WhatsApp.'], mensajes: [m('in', 'Hola, quiero información', 30)] });
+    expect(l.metaCerrada).toBe(true);
+    expect(l.comoEscribir).toContain('WhatsApp Web');
+  });
 });

@@ -90,7 +90,10 @@ export function clasificar(l, miNombre = '', noContactar = {}, enviosExt = []) {
   // Ventana de 24 h de WhatsApp: abierta solo si el lead escribió hace menos de un día.
   const ventanaAbierta = Boolean(ultIn && (ultIn.dias ?? 99) < 1);
   const sinWhatsApp = (l.avisos || []).some((a) => /aún no tiene conversación/i.test(a));
+  // Meta: la ventana de Messenger/Instagram se cerró → se le escribe por WhatsApp Web.
+  const metaCerrada = l.origen === 'meta' && (l.avisos || []).some((a) => /ventana de mensajer[ií]a de meta cerrada|debe escribir primero/i.test(a));
   const comoEscribir = ['cerrado', 'esperar', 'baja', 'auto'].includes(prioridad) ? ''
+    : metaCerrada ? 'Ventana de Meta cerrada (Instagram/Messenger): respóndele por WhatsApp Web, con «Responder por WhatsApp Web».'
     : ventanaAbierta ? 'Ventana de 24 h abierta: responde en el chat del CRM.'
     : sinWhatsApp ? 'No tiene conversación de WhatsApp: escríbele por WhatsApp Web o invítalo desde el CRM.'
     : 'Ventana cerrada: parte con la plantilla del CRM o por WhatsApp Web.';
@@ -100,7 +103,7 @@ export function clasificar(l, miNombre = '', noContactar = {}, enviosExt = []) {
   const ofertas = [...new Set(ms.filter((m) => m.dir === 'out').flatMap((m) => (m.texto || '').match(/\d{1,3} ?% [^.,\n]{0,40}/g) || []))].slice(0, 3);
   if (prioridad === 'baja') { categoria = ''; motivo = `Pidió la baja: «${baja}». No le escribas.`; }
   if (prioridad === 'auto') { categoria = ''; motivo = 'Le contestó un mensaje automático de WhatsApp Business (otra empresa o número equivocado), no una persona. No lo trabajes.'; }
-  return { ...l, baja, auto, noTrabajar: ['baja', 'auto'].includes(prioridad), plantillas, sinRespuesta, prioridad, categoria, motivo, ultimoMsg, ultIn, ultForm, ultOut, ventanaAbierta, sinWhatsApp, comoEscribir, asesoresPrevios, ofertas };
+  return { ...l, metaCerrada, baja, auto, noTrabajar: ['baja', 'auto'].includes(prioridad), plantillas, sinRespuesta, prioridad, categoria, motivo, ultimoMsg, ultIn, ultForm, ultOut, ventanaAbierta, sinWhatsApp, comoEscribir, asesoresPrevios, ofertas };
 }
 
 // Une Outbound y Meta, quita duplicados (mismo teléfono y carrera) y ordena por urgencia.

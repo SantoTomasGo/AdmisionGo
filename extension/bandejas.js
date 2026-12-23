@@ -199,9 +199,9 @@
   }
 
   // Botón en la cápsula solo en las páginas de bandeja.
-  const bLeer = botonCapsula('📥 Llevar bandeja a AdmisionGo', () => { const o = origenActual(); if (o) leerBandeja(o, 'rapido'); });
-  const bPausa = botonCapsula('⏸ Pausar lectura', async () => { const c = await control(); await chrome.storage.local.set({ admisiongoBandejaControl: c === 'pausa' ? '' : 'pausa' }); bPausa.textContent = c === 'pausa' ? '⏸ Pausar lectura' : '▶ Seguir lectura'; });
-  const bDet = botonCapsula('⏹ Detener lectura', () => chrome.storage.local.set({ admisiongoBandejaControl: 'detener' }));
+  const bLeer = botonCapsula('📥 Llevar bandeja a AdmisionGo', () => { const o = origenActual(); if (o) leerBandeja(o, 'rapido'); }, { grupo: 'Bandeja y respuestas' });
+  const bPausa = botonCapsula('⏸ Pausar lectura', async () => { const c = await control(); await chrome.storage.local.set({ admisiongoBandejaControl: c === 'pausa' ? '' : 'pausa' }); bPausa.textContent = c === 'pausa' ? '⏸ Pausar lectura' : '▶ Seguir lectura'; }, { grupo: 'Bandeja y respuestas' });
+  const bDet = botonCapsula('⏹ Detener lectura', () => chrome.storage.local.set({ admisiongoBandejaControl: 'detener' }), { grupo: 'Bandeja y respuestas' });
   bPausa.style.display = 'none'; bDet.style.display = 'none';
   bLeer.title = 'Lee todas las tarjetas de esta bandeja (sin cambiar nada) y las muestra ordenadas en AdmisionGo → Bandejas';
   const mostrar = () => { bLeer.style.display = origenActual() ? '' : 'none'; };

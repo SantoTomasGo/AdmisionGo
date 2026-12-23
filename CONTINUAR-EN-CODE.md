@@ -578,3 +578,10 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Causa probable: «Abrir en el CRM» (3.0.121) deja `admisiongoCrmBuscar` 2 min; si no lo consume su pestaña, la pestaña que abre la lectura de bandeja lo tomaba y escribía el teléfono en el buscador del CRM → la bandeja se veía filtrada → se guardó una lectura con 0 clientes encima de la buena.
 - Arreglo en extension/bandejas.js: limpia el buscador antes de leer; el buscar no actúa si hay pedido de lectura activo o se está leyendo; no guarda lecturas sospechosas (0 tarjetas, buscador con texto o < 50 % de la anterior) y conserva la anterior; respaldo `admisiongoBandejasRespaldo[origen]` antes de reemplazar.
 - La lectura buena anterior se perdió (no existía respaldo): hay que repetir una «Actualización profunda».
+
+## 2.13.139 / ext 3.0.124 — Responder desde cada tarjeta, Meta cerrada por WhatsApp Web, cápsula agrupada (23-12-2026)
+- Bandejas, cada tarjeta (incluidas las rojas): «Responder desde AdmisionGo» → «Enviar información» con sus datos (flujo=bandeja). En Atender aparece «← Volver a Bandejas»; al volver, la tarjeta queda con borde neón y centrada (sessionStorage `st-bandeja-foco`, 6 h).
+- «✍ Responder por WhatsApp Web» (tarjetas trabajables): cuadro para pegar la respuesta de la IA («📋 Pegar lo copiado» corrige ** → * y separa bloques) → «Preparar en WhatsApp Web» (enviarWhatsApp; el ejecutivo presiona Enviar). Anota «Respuesta preparada en WhatsApp Web» con el texto en su historial.
+- src/lib/bandejas.js `metaCerrada` (aviso «Ventana de mensajería de Meta cerrada…»): aviso amarillo en la tarjeta y «Qué hacer» indica WhatsApp Web; el botón queda destacado.
+- Extensión: capsula.js `boton(..., { grupo })` agrupa botones con título (grupo vacío se oculta). Grupos: Bandeja y respuestas, Recorrido y masivo, Ficha del lead, Tipificar, Responder con IA. whatsapp.js «📋 Pegar respuesta de la IA» (lee portapapeles, formato WhatsApp, escribe en el chat abierto, revisa baja, registro `ia|…` en admisiongoRegistroExterno).
+- public/ext/cambios.json actualizado. tests/bandejas.test.js 9/9 (Node).

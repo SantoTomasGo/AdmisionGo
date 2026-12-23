@@ -43,24 +43,24 @@
   // Si se cambia desde AdmisionGo (o en otra pestaña), la cápsula y el recorrido en curso lo toman al tiro.
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRecorridoConfig?.newValue) aplicarConfig(c.admisiongoRecorridoConfig.newValue); });
 
-  const bConfig = botonCapsula('Recorrido de la base ⚙', () => { caja.style.display = caja.style.display === 'none' ? 'block' : 'none'; });
-  const bPlay = botonCapsula('▶ Iniciar recorrido', () => (corriendo ? alternarPausa() : iniciar()), true);
-  const bSig = botonCapsula('Siguiente ⏭', () => { if (siguiente) { const s = siguiente; siguiente = null; s('saltar'); } });
-  const bStop = botonCapsula('⏹ Detener', () => parar('detenido por ti'));
+  const bConfig = botonCapsula('Recorrido de la base ⚙', () => { caja.style.display = caja.style.display === 'none' ? 'block' : 'none'; }, { grupo: 'Recorrido y masivo' });
+  const bPlay = botonCapsula('▶ Iniciar recorrido', () => (corriendo ? alternarPausa() : iniciar()), { principal: true, grupo: 'Recorrido y masivo' });
+  const bSig = botonCapsula('Siguiente ⏭', () => { if (siguiente) { const s = siguiente; siguiente = null; s('saltar'); } }, { grupo: 'Recorrido y masivo' });
+  const bStop = botonCapsula('⏹ Detener', () => parar('detenido por ti'), { grupo: 'Recorrido y masivo' });
   let altoActual = () => 0;
-  const bAlto = botonCapsula('⏱ Alto', () => cambiarAlto(altoActual()));
+  const bAlto = botonCapsula('⏱ Alto', () => cambiarAlto(altoActual()), { grupo: 'Recorrido y masivo' });
   bAlto.title = 'Programa cuándo se detiene solo el recorrido (horas, hora fija o cantidad de leads)';
   // WhatsApp Web en cola (decisión de Eduardo, 23-12-2026): de día se hace todo lo demás y el WhatsApp Web
   // queda pendiente; fuera de la oficina se repasa la cola buscando cada lead en el buscador del CRM.
   let nCola = 0;
-  const bCola = botonCapsula('📨 WhatsApp pendientes', () => repasoCola());
+  const bCola = botonCapsula('📨 WhatsApp pendientes', () => repasoCola(), { grupo: 'Recorrido y masivo' });
   bCola.title = 'Envía los WhatsApp Web que dejaste en cola, buscando cada lead en el buscador del CRM, y los tipifica';
   // Flujo a medias (23-12-2026, Eduardo): si el masivo se detiene en medio de un cliente, queda guardado qué
   // pasos le faltaban y la cápsula ofrece «Terminar flujo de …» (hace solo lo que faltó) o «Dejar así».
   let pendienteFlujo = null;
-  const bTerm = botonCapsula('⏯ Terminar flujo', () => terminarPendiente(), true);
+  const bTerm = botonCapsula('⏯ Terminar flujo', () => terminarPendiente(), { principal: true, grupo: 'Recorrido y masivo' });
   bTerm.title = 'Completa solo los pasos que le faltaron al último cliente (WhatsApp, correo, tipificar, cerrar ficha)';
-  const bDejar = botonCapsula('Dejar así', () => ponerPendiente(null));
+  const bDejar = botonCapsula('Dejar así', () => ponerPendiente(null), { grupo: 'Recorrido y masivo' });
   bDejar.title = 'Olvida el flujo a medias de ese cliente';
   const textoTerm = (a) => `⏯ Terminar flujo de ${String(a.lead.nombre || 'cliente').split(/\s+/).slice(0, 2).join(' ')}`;
   function ponerPendiente(a) {

@@ -178,14 +178,29 @@
       } catch { entradas.push({ ...entrada, stage: 'error', detail: 'la extensión se actualizó: recarga esta página con F5' }); pintar(); }
     }
 
-    const boton = (texto, accion, { principal = false } = {}) => {
+    // Grupos: los botones de un mismo flujo quedan juntos bajo un título chico (Bandeja y respuestas,
+    // Recorrido y masivo, Tipificar…). Un grupo sin botones visibles se oculta solo.
+    const grupos = new Map();
+    const grupoDe = (nombre) => {
+      if (!nombre) return zona;
+      if (grupos.has(nombre)) return grupos.get(nombre).cuerpo;
+      const g = document.createElement('div');
+      g.style.cssText = 'flex-basis:100%;display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px';
+      const t = document.createElement('div'); t.textContent = nombre;
+      t.style.cssText = 'font:700 10px Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.75';
+      const cuerpo = document.createElement('div'); cuerpo.style.cssText = 'display:flex;flex-wrap:wrap;gap:5px';
+      g.append(t, cuerpo); zona.appendChild(g); grupos.set(nombre, { g, cuerpo });
+      return cuerpo;
+    };
+    setInterval(() => { for (const { g, cuerpo } of grupos.values()) g.style.display = Array.from(cuerpo.children).some((b) => b.style.display !== 'none') ? 'flex' : 'none'; }, 800);
+    const boton = (texto, accion, { principal = false, grupo = '' } = {}) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = texto;
       Object.assign(b.style, { border: 0, borderRadius: '6px', padding: '6px 9px', cursor: 'pointer', font: '600 12px Arial,sans-serif', textAlign: 'left', background: principal ? '#F26549' : '#d9fdd3', color: principal ? '#fff' : VERDE });
       b.addEventListener('mousedown', (e) => e.preventDefault()); // no borra selecciones de la página
       b.addEventListener('click', (e) => { e.stopPropagation(); accion(b); });
       if (caja.dataset.compacta === '1') { b.style.padding = '3px 6px'; b.style.fontSize = '10.5px'; }
-      zona.appendChild(b);
+      grupoDe(grupo).appendChild(b);
       return b;
     };
 
