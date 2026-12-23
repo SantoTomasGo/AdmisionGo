@@ -219,8 +219,11 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-cotiza-vig { flex-wrap: wrap; }
 
 /* Con cotizador abierto: columna central más ancha y resultado destacado */
-@media (min-width: 1001px) { .at.at-cotizando { grid-template-columns: 200px 360px minmax(0, 1fr); } }
-@media (min-width: 1500px) { .at.at-cotizando { grid-template-columns: 220px 430px minmax(0, 1fr); } }
+/* La columna de Cotizador/Remarketing tiene SIEMPRE el ancho del cotizador (Eduardo, 23-12-2026): nada cambia de tamaño en medio de la gestión. */
+@media (min-width: 1001px) { .at, .at.at-cotizando { grid-template-columns: 200px 360px minmax(0, 1fr); } }
+@media (min-width: 1500px) { .at, .at.at-cotizando { grid-template-columns: 220px 430px minmax(0, 1fr); } }
+.at-cotiza-cerrar { align-self: flex-start; }
+.at-cotiza-cerrar svg { transform: rotate(180deg); }
 .at-cotizando .at-cotiza { gap: 14px; padding: 16px 18px 18px; }
 .at-cotizando .at-cotiza .at-desc { gap: 6px; }
 .at-cotizando .at-cotiza .at-desc button { min-height: 34px; font-size: 13px; border-radius: 8px; }

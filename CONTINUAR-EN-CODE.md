@@ -482,3 +482,7 @@ Pendiente:
 ## ext 3.0.114 — Cuadro de resumen al terminar un masivo (23-12-2026)
 - extension/recorrido.js: al terminar el masivo (se acaba la base, alto programado, Detener o error) aparece en el CRM un cuadro con: clientes trabajados, WhatsApp Web enviados / en cola, WhatsApp del CRM, correos, tipificados, fichas cerradas, sin WhatsApp, sin envío; hora de inicio y término, duración, gestiones elegidas y motivo. Si un cliente quedó a medias, lo avisa y remite a «⏯ Terminar flujo». Se guarda en admisiongoUltimoResumen y queda en el log.
 - No probado en el CRM real; pendiente prueba de Eduardo con un masivo corto.
+
+## 2.13.123 — Columna del cotizador con ancho fijo y «Cerrar cotizador» (23-12-2026)
+- src/theme/atender.css: la columna del medio (Cotizador + Remarketing) tiene siempre el ancho del cotizador (360 px; 430 px desde 1500 px). Ya no se ensancha al abrirlo.
+- src/pages/Atender.jsx: «Cerrar cotizador» bajo el nombre de la carrera, en el mismo lugar donde está «Abrir cotizador». Vuelve al mensaje que estaba elegido antes de abrirlo (o al primero troncal si no había).

@@ -100,6 +100,7 @@ export default function Atender() {
   const [carreraCrm, setCarreraCrm] = useState(''); // carrera tal como viene del CRM
   const [ocupado, setOcupado] = useState(false);
   const enCurso = useRef(false);
+  const antesCotizar = useRef(null); // mensaje que estaba elegido antes de abrir el cotizador
   // Con el cliente de ejemplo se elige una carrera Online una sola vez, para que ficha, mensaje y banner se vean completos.
   const ejemploConCarrera = useRef(false);
   useEffect(() => {
@@ -596,10 +597,18 @@ export default function Atender() {
   // Cotización: protagonista de la columna derecha (arriba de Remarketing). Con propuesta activa muestra
   // valores, descuentos y ahorro; si no, un acceso directo para cotizar la carrera elegida.
   const plantillaCotizar = mensajesCanal.find((p) => ['cotizacion', 'propuesta'].includes(p.categoria));
+  function cerrarCotizador() {
+    const previa = antesCotizar.current && mensajesCanal.find((p) => p.id === antesCotizar.current.id);
+    const p = previa ?? mensajesCanal.find((x) => !['propuesta', 'cotizacion'].includes(x.categoria) && x.categoria !== 'remarketing') ?? mensajesCanal.find((x) => !['propuesta', 'cotizacion'].includes(x.categoria));
+    antesCotizar.current = null;
+    if (p) elegirPlantilla(p);
+  }
   const cotizacion = carrera && (tipo === 'propuesta' ? (
     <section className="at-cotiza" aria-label="Cotizador">
       <header><h3><Icono n="calculadora" t={17} /> Cotizador</h3>{valor && <EstadoDato estado={valor.estado} />}</header>
       <p className="at-cotiza-carrera">{carrera.nombre}</p>
+      {/* Cerrar en el mismo lugar donde estaba «Abrir cotizador» (Eduardo, 23-12-2026): vuelve al mensaje anterior. */}
+      <button type="button" className="btn at-cotiza-cerrar" onClick={cerrarCotizador}><Icono n="flecha" t={15} /> Cerrar cotizador</button>
       <div className="at-cotiza-paso"><span className="at-cotiza-n">1</span> Elige las condiciones</div>
       {campana && <div className="at-cotiza-camp"><span><b>Campaña {campana.porcentaje}%</b> · {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}</span>{Number(cond.descArancel) !== campana.porcentaje && <button type="button" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar</button>}<small>{campana.condicion}</small></div>}
       {valor && <div className="at-cotiza-desc">
@@ -633,7 +642,7 @@ export default function Atender() {
     <div className="at-cotiza-ir">
       <div className="at-cotiza-ir-cab"><Icono n="calculadora" t={18} /><b>Cotizador</b></div>
       <p>Calcula mensualidad, matrícula y arancel de <b>{carrera.nombre}</b> con descuentos{campana ? ` (campaña vigente ${campana.porcentaje}%)` : ''}.</p>
-      <button type="button" className="btn pri" onClick={() => elegirPlantilla(plantillaCotizar)}>Abrir cotizador</button>
+      <button type="button" className="btn pri" onClick={() => { antesCotizar.current = plantillaActiva && !['propuesta', 'cotizacion'].includes(plantillaActiva.categoria) ? plantillaActiva : null; elegirPlantilla(plantillaCotizar); }}>Abrir cotizador</button>
     </div>
   ));
   const preguntas = (gen?.pide ?? []).map((x) => (
