@@ -7,7 +7,7 @@ const OSW = 'Oswald, "Arial Narrow", sans-serif', RC = '"Roboto Condensed", "Ari
 const CTA = 'RESPÓNDEME Y TE ASESORO';
 
 // 23-12-2026 (Eduardo): sin Polaroid (informal); nueva Diagonal curva; Revista y Duotono sin teñir las caras; menos verde.
-export const ESTILOS_NUEVOS = [['E', 'Revista'], ['F', 'Flotante (tarjeta blanca)'], ['G', 'Diagonal'], ['L', 'Curva (diagonal curva)'], ['J', 'Grises (blanco y negro)'], ['K', 'Portada']];
+export const ESTILOS_NUEVOS = [['E', 'Revista'], ['F', 'Flotante (tarjeta blanca)'], ['G', 'Diagonal'], ['J', 'Grises (blanco y negro)'], ['K', 'Portada']];
 // Sombra neutra (casi negra, apenas verdosa) para oscurecer fotos sin teñir la piel de verde.
 const SOMBRA = (a) => `rgba(12,22,21,${a})`;
 
