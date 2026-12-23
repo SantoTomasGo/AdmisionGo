@@ -13,6 +13,17 @@
     whatsapp: { right: '20px', top: '76px', left: 'auto', bottom: 'auto' },
     plataforma: { left: '12px', bottom: '200px', top: 'auto', right: 'auto' },
   };
+  // En AdmisionGo, un lugar de partida por sección para que no estorbe (decisión de Eduardo, 23-12-2026);
+  // en «Enviar» parte minimizada. Igual se arrastra y se recuerda por sección.
+  const LUGAR_WEB = {
+    actividad: { right: '40px', bottom: '36px', top: 'auto', left: 'auto' },
+    mensajes: { right: '40px', top: '136px', left: 'auto', bottom: 'auto' },
+    carreras: { right: '170px', top: '124px', left: 'auto', bottom: 'auto' },
+    postulantes: { right: '130px', top: '330px', left: 'auto', bottom: 'auto' },
+    atender: { right: '140px', top: '72px', left: 'auto', bottom: 'auto' },
+  };
+  const MINIMIZADA_EN = new Set(['atender']);
+  const seccionWeb = () => (location.hash.replace(/^#\/?/, '').split(/[?/]/)[0] || 'inicio');
   const VERDE = '#004f45', ROJO = '#8b1e2d';
 
   function crear(pagina) {
@@ -29,7 +40,10 @@
     $('[data-acc]').style.cssText = 'display:flex;gap:4px';
     const chico = { border: 0, borderRadius: '5px', padding: '0 7px', background: '#d9fdd3', color: VERDE, font: '700 12px Arial', lineHeight: '18px', cursor: 'pointer' };
     Object.assign($('[data-ver]').style, chico); Object.assign($('[data-min]').style, chico); Object.assign($('[data-tam]').style, chico);
-    Object.assign(caja.style, LUGAR[pagina] || LUGAR.crm);
+    // Clave del lugar: la página; en AdmisionGo, además, la sección.
+    const claveLugar = () => (pagina === 'plataforma' ? `plataforma:${seccionWeb()}` : pagina);
+    const lugarFijo = () => (pagina === 'plataforma' ? LUGAR_WEB[seccionWeb()] : null) || LUGAR[pagina] || LUGAR.crm;
+    Object.assign(caja.style, lugarFijo());
     $('[data-texto]').style.cssText = 'margin-top:5px;line-height:1.35;font-weight:600';
     const zona = $('[data-zona]');
     zona.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
@@ -65,7 +79,7 @@
     // Lugar elegido por el ejecutivo en esta página (fracción de la ventana); si no hay, el lugar fijo.
     let lugar = null;
     const ubicar = () => {
-      if (!lugar) { Object.assign(caja.style, { left: '', right: '', top: '', bottom: '' }, LUGAR[pagina] || LUGAR.crm); return; }
+      if (!lugar) { Object.assign(caja.style, { left: '', right: '', top: '', bottom: '' }, lugarFijo()); return; }
       const r = caja.getBoundingClientRect();
       const x = Math.min(Math.max(0, lugar.fx * innerWidth), Math.max(0, innerWidth - r.width));
       const y = Math.min(Math.max(0, lugar.fy * innerHeight), Math.max(0, innerHeight - Math.min(r.height, 60)));
@@ -73,7 +87,7 @@
     };
     const guardarLugar = async (l) => {
       const { [CLAVE_LUGAR]: todos = {} } = await chrome.storage.local.get(CLAVE_LUGAR).catch(() => ({}));
-      if (l) todos[pagina] = l; else delete todos[pagina];
+      const k = claveLugar(); if (l) todos[k] = l; else delete todos[k];
       chrome.storage.local.set({ [CLAVE_LUGAR]: todos }).catch(() => {});
     };
     // Arrastre desde cualquier zona que no sea un botón, un campo, un enlace o el texto del log.
@@ -102,7 +116,8 @@
     $('[data-cab]').title = 'Arrástrala desde aquí (o cualquier zona sin botones). Doble clic: vuelve a su lugar fijo';
     addEventListener('resize', () => ubicar());
 
-    $('[data-min]').onclick = (e) => { e.stopPropagation(); plegar(caja.dataset.min !== '1'); guardar(); };
+    // En «Enviar» abrir o minimizar es solo para esa vez: no cambia la preferencia de las otras secciones.
+    $('[data-min]').onclick = (e) => { e.stopPropagation(); plegar(caja.dataset.min !== '1'); if (!(pagina === 'plataforma' && MINIMIZADA_EN.has(seccionWeb()))) guardar(); };
     $('[data-tam]').onclick = (e) => { e.stopPropagation(); compactar(caja.dataset.compacta !== '1'); guardar(); };
     $('[data-ver]').onclick = (e) => { e.stopPropagation(); verLog = !verLog; if (verLog) plegar(false); pintar(); };
     copiar.onclick = async (e) => {
@@ -179,11 +194,16 @@
     for (const t of ['pointerdown', 'mousedown', 'touchstart', 'focusin']) caja.addEventListener(t, (e) => e.stopPropagation());
     document.documentElement.appendChild(caja);
     plegar(false);
-    chrome.storage.local.get([CLAVE_POS, CLAVE_LOG, CLAVE_LUGAR]).then((r) => { lugar = r[CLAVE_LUGAR]?.[pagina] ?? null; ubicar(); aplicar(r[CLAVE_POS]); const l = r[CLAVE_LOG] ?? []; if (l.length >= entradas.length) entradas = l; pintar(); }).catch(() => pintar());
+    // AdmisionGo es una sola página con secciones (#/...): al cambiar de sección cambia el lugar y, en «Enviar»,
+    // parte minimizada (sin tocar la preferencia general; el «+» la abre).
+    let lugares = {};
+    const seccionMin = () => { if (pagina === 'plataforma') plegar(MINIMIZADA_EN.has(seccionWeb()) ? true : Boolean(pos?.min)); };
+    if (pagina === 'plataforma') addEventListener('hashchange', () => { lugar = lugares[claveLugar()] ?? null; seccionMin(); ubicar(); });
+    chrome.storage.local.get([CLAVE_POS, CLAVE_LOG, CLAVE_LUGAR]).then((r) => { lugares = r[CLAVE_LUGAR] || {}; lugar = lugares[claveLugar()] ?? null; ubicar(); aplicar(r[CLAVE_POS]); seccionMin(); const l = r[CLAVE_LOG] ?? []; if (l.length >= entradas.length) entradas = l; pintar(); }).catch(() => pintar());
     chrome.storage.onChanged.addListener((cambios, area) => {
       if (area !== 'local') return;
       if (cambios[CLAVE_POS]) aplicar(cambios[CLAVE_POS].newValue);
-      if (cambios[CLAVE_LUGAR]) { lugar = cambios[CLAVE_LUGAR].newValue?.[pagina] ?? null; ubicar(); }
+      if (cambios[CLAVE_LUGAR]) { lugares = cambios[CLAVE_LUGAR].newValue || {}; lugar = lugares[claveLugar()] ?? null; ubicar(); }
       if (cambios[CLAVE_LOG]) { entradas = cambios[CLAVE_LOG].newValue ?? []; pintar(); }
     });
     return { estado, boton, zona, abrir: () => { plegar(false); guardar(); }, caja };

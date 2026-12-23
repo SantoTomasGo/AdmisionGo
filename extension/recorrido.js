@@ -533,10 +533,15 @@
       const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
       const boton = (t, color, texto = '#fff') => { const b = document.createElement('button'); b.textContent = t; Object.assign(b.style, { border: 0, borderRadius: '999px', padding: '10px 18px', font: '700 14px Arial', cursor: 'pointer', background: color, color: texto }); return b; };
       const cerrar = (r) => { clearInterval(vigila); fondo.remove(); listo(r); };
-      let vigila = null;
-      const pintar = (vistas) => {
-        v.innerHTML = `<h2 style="margin:0 0 4px;font:700 20px Arial">Esto les llegará a los clientes</h2>
-          <p style="margin:0 0 12px;color:#4b6b66;font-size:13px">Plantilla recordada en AdmisionGo. Si no es la que quieres, presiona «Cambiar» y elígela allá; vuelvo solo al CRM.</p>`;
+      let vigila = null, cambios = 0;
+      // cambiado = volvió de AdmisionGo tras cambiar parámetros: es la tercera confirmación («ya configuré todo»).
+      const pintar = (vistas, cambiado = false) => {
+        Object.assign(v.style, { width: 'min(620px, 94vw)', textAlign: 'left', padding: '20px 22px' });
+        v.innerHTML = cambiado
+          ? `<h2 style="margin:0 0 4px;font:700 20px Arial">¿Ya configuraste todo?</h2>
+          <p style="margin:0 0 12px;color:#4b6b66;font-size:13px">Así quedó lo que les llegará a los clientes después de tus cambios. Si está bien, confirma y parto; si falta algo, vuelve a cambiar parámetros.</p>`
+          : `<h2 style="margin:0 0 4px;font:700 20px Arial">Esto les llegará a los clientes</h2>
+          <p style="margin:0 0 12px;color:#4b6b66;font-size:13px">Plantilla recordada en AdmisiónGo!. Si quieres ajustar algo (plantilla, diseño, ficha), presiona «Cambiar parámetros»: te llevo allá y el inicio siempre se da aquí, en el CRM.</p>`;
         for (const [canal, nombre] of canales) {
           const x = vistas?.[canal];
           const caja = document.createElement('div');
@@ -544,21 +549,21 @@
           caja.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px"><b style="font-size:15px">${esc(nombre)}</b><span style="font-size:12px;color:#1F5FB8;font-weight:700">${x ? `${esc(x.plantilla)} · ${x.modo === 'remarketing' ? 'Remarketing' : 'Troncal'}` : 'sin plantilla recordada'}</span></div>`
             + (x ? `${x.asunto ? `<div style="font-size:12.5px;margin-bottom:4px"><b>Asunto:</b> ${esc(x.asunto)}</div>` : ''}<pre style="white-space:pre-wrap;margin:0;max-height:210px;overflow:auto;background:#F2F7FF;border-radius:8px;padding:9px 11px;font:13px/1.45 Arial,sans-serif;color:#1d2b33">${esc(x.texto)}</pre><div style="font-size:11.5px;color:#6b7f8c;margin-top:5px">${x.ejemplo ? `Ejemplo armado con el último lead que viste (${esc(x.ejemplo)}); a cada cliente le llega con sus datos.` : 'Los [campos] se completan con los datos de cada cliente.'} Elegida ${new Date(x.fecha).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}.</div>`
               : '<p style="margin:0;font-size:13px;color:#8a3b22">AdmisionGo todavía no tiene una plantilla recordada para este canal. Presiona «Cambiar» y elígela.</p>');
-          const cambiar = boton('Cambiar', '#2F8CFF'); cambiar.style.marginTop = '8px';
+          const cambiar = boton('Cambiar parámetros', '#2F8CFF'); cambiar.style.marginTop = '8px';
           cambiar.onclick = () => esperarCambio(canal, nombre);
           caja.append(cambiar); v.append(caja);
         }
         const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '4px' });
-        const cancelar = boton('Cancelar', '#E3EEEB', '#00362F'), mantener = boton('✓ Mantener y comenzar', '#004F45');
-        cancelar.onclick = () => cerrar(false); mantener.onclick = () => cerrar(true);
+        const cancelar = boton('Cancelar', '#E3EEEB', '#00362F'), mantener = boton(cambiado ? '✓ Ya configuré todo · Comenzar' : '▶ Comenzar', '#004F45');
+        cancelar.onclick = () => cerrar(false); mantener.onclick = () => (cambiado ? cuentaRegresiva() : cerrar(true));
         pie.append(cancelar, mantener); v.append(pie);
       };
       const esperarCambio = async (canal, nombre) => {
         const t0 = Date.now();
-        v.innerHTML = `<h2 style="margin:0 0 6px;font:700 19px Arial">Elige el mensaje en AdmisionGo</h2><p style="margin:0 0 14px;color:#4b6b66">Te llevé a AdmisionGo con el mensaje de ${esc(nombre)} en marco azul. Ajusta lo que quieras con calma y presiona «Continuar» allá: vuelvo aquí y parto con una cuenta 3, 2, 1.</p>`;
+        v.innerHTML = `<h2 style="margin:0 0 6px;font:700 19px Arial">Elige el mensaje en AdmisionGo</h2><p style="margin:0 0 14px;color:#4b6b66">Te llevé a AdmisionGo con el mensaje de ${esc(nombre)} en marco azul. Ajusta lo que quieras con calma y presiona «Listo, volver al CRM» allá. Nada parte hasta que lo confirmes aquí.</p>`;
         const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px' });
         const volver = boton('Volver sin cambiar', '#E3EEEB', '#00362F'), cancelar = boton('Cancelar masivo', '#8b1e2d');
-        volver.onclick = async () => { clearInterval(vigila); pintar(await leer('admisiongoVistaMensajes', {})); };
+        volver.onclick = async () => { clearInterval(vigila); pintar(await leer('admisiongoVistaMensajes', {}), cambios > 0); };
         cancelar.onclick = () => cerrar(false);
         pie.append(volver, cancelar); v.append(pie);
         log('recorrido', `cambiando el mensaje de ${nombre} en AdmisionGo`);
@@ -568,8 +573,10 @@
           const c = await leer('admisiongoPlantillaConfirmada', null);
           if (!c || c.t < t0) return;
           clearInterval(vigila);
-          log('recorrido', `mensaje de ${nombre}: «${c.plantilla || 'elegido'}». Cuenta 3, 2, 1`);
-          cuentaRegresiva();
+          cambios += 1;
+          log('recorrido', `parámetros de ${nombre} listos («${c.plantilla || 'elegido'}»). Falta tu confirmación para partir`);
+          await pausa(600); // AdmisionGo alcanza a guardar el mensaje recordado
+          pintar(await leer('admisiongoVistaMensajes', {}), true);
         }, 700);
       };
       // Cuenta 3, 2, 1 en medio de la pantalla, con «Cancelar»; al llegar a cero, parte el masivo.
@@ -588,7 +595,6 @@
           setTimeout(() => cerrar(true), 600);
         }, 1000);
         cancelar.onclick = () => { clearInterval(reloj); log('recorrido', 'masivo cancelado en la cuenta regresiva'); cerrar(false); };
-        chrome.runtime.sendMessage({ tipo: 'st-ir-crm' }).catch(() => {});
       };
       leer('admisiongoVistaMensajes', {}).then(pintar);
     });

@@ -7,7 +7,7 @@ const OSW = 'Oswald, "Arial Narrow", sans-serif', RC = '"Roboto Condensed", "Ari
 const CTA = 'RESPÓNDEME Y TE ASESORO';
 
 // 23-12-2026 (Eduardo): sin Polaroid (informal); nueva Diagonal curva; Revista y Duotono sin teñir las caras; menos verde.
-export const ESTILOS_NUEVOS = [['E', 'Revista'], ['F', 'Flotante (tarjeta blanca)'], ['G', 'Diagonal'], ['L', 'Diagonal curva'], ['J', 'Duotono suave'], ['K', 'Mosaico']];
+export const ESTILOS_NUEVOS = [['E', 'Revista'], ['F', 'Flotante (tarjeta blanca)'], ['G', 'Diagonal'], ['L', 'Diagonal curva'], ['J', 'Blanco y negro'], ['K', 'Mosaico']];
 // Sombra neutra (casi negra, apenas verdosa) para oscurecer fotos sin teñir la piel de verde.
 const SOMBRA = (a) => `rgba(12,22,21,${a})`;
 
@@ -163,8 +163,8 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     bloque(FH + 70);
     c.fillStyle = CORAL; c.fillRect(0, H - 14, W, 14);
   } else if (estilo === 'J') {
-    // J · Duotono suave: la foto en dos tonos atenuados (se recupera parte del color real para que la piel
-    // no quede verde) y todo el texto en el panel blanco de abajo: nada tapa la cara.
+    // J · Blanco y negro (antes Duotono): la foto en escala de grises, sin tinte verde, y todo el texto en el
+    // panel blanco de abajo: nada tapa la cara.
     const PAD = 56;
     const bloque = (y0) => {
       let y = y0 + PAD;
@@ -188,9 +188,8 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     cubrir(0, 0, W, y0 + 60, 0.08);
     if (foto) {
       c.save();
-      c.globalCompositeOperation = 'saturation'; c.globalAlpha = .75; c.fillStyle = '#808080'; c.fillRect(0, 0, W, y0 + 60);
-      c.globalCompositeOperation = 'multiply'; c.globalAlpha = .35; c.fillStyle = '#9FD9CF'; c.fillRect(0, 0, W, y0 + 60);
-      c.globalCompositeOperation = 'screen'; c.globalAlpha = .45; c.fillStyle = '#1E3A36'; c.fillRect(0, 0, W, y0 + 60);
+      // Escala de grises pura (23-12-2026, Eduardo): sin tinte verde sobre la foto.
+      c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(0, 0, W, y0 + 60);
       c.restore();
     }
     const g = c.createLinearGradient(0, 0, 0, 200); g.addColorStop(0, SOMBRA(.55)); g.addColorStop(1, SOMBRA(0)); c.fillStyle = g; c.fillRect(0, 0, W, 200);

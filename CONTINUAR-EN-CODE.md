@@ -387,3 +387,19 @@ Pendiente:
 ## 23-12-2026 — Web 2.13.109 (barra superior en «Enviar»)
 - Causa: atender.css tenía una regla antigua (body:has(.at)) que achicaba la barra a 58 px y le quitaba la caja del menú, solo en «Enviar». La prueba anterior no la detectó porque se hizo sin perfil (todas las secciones mostraban la bienvenida).
 - Arreglo: se quitó esa regla; la sección «Enviar» calcula su alto con la barra normal (88 px).
+
+## 23-12-2026 — Web 2.13.110 / extensión 3.0.104
+- Hecho:
+  - Cápsula en AdmisiónGo!: un lugar de partida por sección.
+    - Actividad: abajo a la derecha.
+    - Mensajes: arriba a la derecha.
+    - Carreras y Postulantes: a la derecha.
+    - Enviar: arriba a la derecha y minimizada.
+    - Igual se arrastra y se recuerda por sección (clave plataforma:<sección>).
+    - En Enviar, abrirla o minimizarla no cambia la preferencia de las otras secciones.
+  - Ficha «Duotono» pasa a «Blanco y negro»: escala de grises pura, sin tinte verde.
+  - Masivo: el botón es «Cambiar parámetros» y lleva a AdmisiónGo!. Allá se usa «Listo, volver al CRM →» y nada parte desde ahí.
+  - De vuelta en el CRM aparece la tercera confirmación, «¿Ya configuraste todo?», con el mensaje actualizado. Al confirmar «✓ Ya configuré todo · Comenzar» viene la cuenta 3-2-1 con Cancelar.
+  - Sin cambios, el botón es solo «▶ Comenzar».
+- Probado: vista previa del Blanco y negro con una foto real; el build pasó el control de imports.
+- Pendiente de prueba real: la cápsula en cada sección y el flujo de confirmación del masivo en el CRM.

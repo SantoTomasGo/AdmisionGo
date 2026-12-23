@@ -756,8 +756,8 @@ export default function Atender() {
   return (
     <div className={`at${carrera && tipo === 'propuesta' ? ' at-cotizando' : ''}${neon ? ' at-con-neon' : ''}`}>
       {neon && <div className="at-masivo-aviso" role="status">
-        <b>Masivo en pausa:</b> {plantillaId && plantillaId !== neon.inicial ? <>elegiste «{plantillaActiva?.nombre}».</> : <>este es el mensaje {neon.canal === 'outlook' ? 'de correo' : 'de WhatsApp'} que les llegará a los clientes (marco azul).</>} Ajusta lo que quieras con calma; nada parte hasta que presiones Continuar.
-        <button type="button" className="btn pri" onClick={volverAlCrm}>Continuar →</button>
+        <b>Masivo en pausa:</b> {plantillaId && plantillaId !== neon.inicial ? <>elegiste «{plantillaActiva?.nombre}».</> : <>este es el mensaje {neon.canal === 'outlook' ? 'de correo' : 'de WhatsApp'} que les llegará a los clientes (marco azul).</>} Ajusta lo que quieras con calma (plantilla, diseño, ficha). El masivo no parte desde aquí: lo confirmas en el CRM.
+        <button type="button" className="btn pri" onClick={volverAlCrm}>Listo, volver al CRM →</button>
       </div>}
       <header className="at-cliente">{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}</header>
       {colTroncal}
