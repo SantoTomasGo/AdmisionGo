@@ -94,10 +94,10 @@ export default function MiCuenta() {
       {modoLocal && (
         <section className="panel">
           <h2>Estilo y preferencias de WhatsApp y correo</h2>
-          <p className="suave">Solo configuración (estilo de ficha, diseño y banner del correo, Outlook app o web, qué se adjunta, flujo después de enviar y orden de plantillas). No incluye postulantes, mensajes ni tu firma.
+          <p className="suave">Solo configuración (estilo de ficha, diseño y banner del correo, Outlook app o web, qué se adjunta, flujo después de enviar; la cápsula vuelve a su lugar recomendado). No cambia si trabajas en troncal o remarketing, ni incluye postulantes, mensajes ni tu firma.
             {' '}Ahora usas: <b>{{ recomendada: 'la configuración recomendada', propia: 'tu propia selección', archivo: 'una configuración cargada desde archivo' }[origenPreferencias()] || 'tu propia selección'}</b>.</p>
           <div className="fila">
-            <button className="btn pri" onClick={async () => { if (!confirm('¿Cargar la configuración recomendada? Reemplaza tus estilos y opciones de WhatsApp y correo (no toca postulantes ni firma).')) return; try { await usarRecomendadas(); location.reload(); } catch (e) { avisar(e.message); } }}><Icono n="actualizar" t={16} /> Usar configuración recomendada</button>
+            <button className="btn pri" onClick={async () => { if (!confirm('¿Cargar la configuración recomendada? Reemplaza tus estilos y opciones de WhatsApp y correo (no toca postulantes ni firma).')) return; try { await usarRecomendadas(); setTimeout(() => location.reload(), 500); } catch (e) { avisar(e.message); } }}><Icono n="actualizar" t={16} /> Usar configuración recomendada</button>
             <button className="btn" onClick={() => { mantenerPropias(); avisar('Listo: se mantiene tu propia selección'); }}>Mantener la mía</button>
             <button className="btn" onClick={() => exportarPreferencias().then(() => avisar('Preferencias descargadas: preferencias-admisiongo.json'))}><Icono n="guardar" t={16} /> Respaldar mis preferencias</button>
             <label className="btn">Cargar preferencias<input type="file" accept=".json,application/json" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { await aplicarPreferencias(JSON.parse(await f.text())); location.reload(); } catch (err) { avisar(err.message); } }} /></label>

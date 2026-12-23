@@ -15,14 +15,18 @@
   };
   // En AdmisionGo, un lugar de partida por sección para que no estorbe (decisión de Eduardo, 23-12-2026);
   // en «Enviar» parte minimizada. Igual se arrastra y se recuerda por sección.
+  // Configuración recomendada = la de Eduardo en su Edge (capturas del 23-12-2026, ventana de 1920 px):
+  // en Inicio abierta al centro; en el resto minimizada cerca del borde derecho. Se arrastra y se recuerda por sección;
+  // «Configuración recomendada» en AdmisionGo borra lo recordado y vuelve a estos lugares.
   const LUGAR_WEB = {
-    actividad: { right: '40px', bottom: '36px', top: 'auto', left: 'auto' },
-    mensajes: { right: '40px', top: '136px', left: 'auto', bottom: 'auto' },
-    carreras: { right: '170px', top: '124px', left: 'auto', bottom: 'auto' },
-    postulantes: { right: '130px', top: '330px', left: 'auto', bottom: 'auto' },
-    atender: { right: '140px', top: '72px', left: 'auto', bottom: 'auto' },
+    inicio: { right: '975px', top: '584px', left: 'auto', bottom: 'auto' },
+    atender: { right: '150px', top: '280px', left: 'auto', bottom: 'auto' },
+    postulantes: { right: '136px', top: '356px', left: 'auto', bottom: 'auto' },
+    actividad: { right: '686px', top: '196px', left: 'auto', bottom: 'auto' },
+    carreras: { right: '160px', top: '158px', left: 'auto', bottom: 'auto' },
+    mensajes: { right: '138px', top: '168px', left: 'auto', bottom: 'auto' },
   };
-  const MINIMIZADA_EN = new Set(['atender']);
+  const MINIMIZADA_EN = new Set(['atender', 'postulantes', 'actividad', 'carreras', 'mensajes']);
   const seccionWeb = () => (location.hash.replace(/^#\/?/, '').split(/[?/]/)[0] || 'inicio');
   const VERDE = '#004f45', ROJO = '#8b1e2d';
 

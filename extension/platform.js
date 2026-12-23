@@ -87,6 +87,11 @@
   // Avisa a la extensión qué AdmisionGo se está usando (publicado o copia local) para abrir siempre el mismo.
   if (!/\/ext\//.test(location.pathname)) pedir({ tipo: 'st-base', base: location.origin + location.pathname });
   // Registro compartido entre navegadores: AdmisionGo pide leer/escribir el archivo común.
+  // «Configuración recomendada» en AdmisionGo: la cápsula olvida tamaño, plegado y lugares propios y vuelve a los recomendados.
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'capsula-recomendada') return;
+    chrome.storage.local.remove(['admisiongoCapsula', 'admisiongoCapsulaLugar']).catch(() => {});
+  });
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'registro-compartido') return;
     const { id, pedido } = event.data;

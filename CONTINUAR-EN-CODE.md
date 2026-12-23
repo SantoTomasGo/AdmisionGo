@@ -465,3 +465,10 @@ Pendiente:
 - Primera vez en un navegador sin preferencias: se carga sola la recomendada (App.jsx, recarga una vez salvo auto=1). Quien ya usaba AdmisionGo queda con «propia».
 - Mi cuenta: «Usar configuración recomendada», «Mantener la mía», «Respaldar mis preferencias», «Cargar preferencias». En Enviar información, botón chico «Configuración recomendada» en el panel de opciones.
 - Las preferencias de la extensión (posición de la cápsula, recorrido) no entran: viven en la extensión.
+
+## 2.13.122 / ext 3.0.112 — Configuración recomendada = la de Eduardo (23-12-2026)
+- public/preferencias-recomendadas.json con lo de sus capturas: ficha Etiquetas (N, también nuevo valor por defecto), Ficha y Malla PDF marcadas, Outlook web + Enviar solo, correo Clásico con banner «Según diseño», flujo después de enviar todo marcado.
+- El respaldo ya NO toca troncal/remarketing, plantilla ni orden de plantillas: solo st-admision-adjuntos y perfil.estilo_ficha/estilo_correo/estilo_banner.
+- Cápsula (extension/capsula.js): lugares recomendados por sección según sus capturas (Inicio abierta al centro; Enviar, Postulantes, Actividad, Carreras y Mensajes minimizada a la derecha). «Configuración recomendada» envía capsula-recomendada y platform.js borra lo recordado (admisiongoCapsula, admisiongoCapsulaLugar).
+- Botón disponible en Enviar información (panel de opciones) y en Mi cuenta (ficha de usuario).
+- Nota: el navegador integrado de Claude Code tiene bloqueado github-pages por política corporativa; la verificación visual la hace Eduardo en su Edge.

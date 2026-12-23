@@ -7,8 +7,9 @@
 import { perfil as perfilApi } from './datos.js';
 
 // Claves de localStorage que son solo configuración (las de saludos, memorias por contacto y vistas con texto quedan fuera).
-const CLAVES = ['st-admision-adjuntos', 'st-admision-modo', 'st-admision-config-atender', 'st-admision-config-atender-whatsapp',
-  'st-admision-config-atender-outlook', 'st-admision-orden-plantillas', 'st-admision-mensajes-canal', 'st-admision-ultima-config'];
+// Solo estilos y opciones de envío de WhatsApp y correo (Eduardo, 23-12-2026): NO entra la preferencia troncal /
+// remarketing de cada ejecutivo, ni la plantilla, ni el orden propio de plantillas.
+const CLAVES = ['st-admision-adjuntos'];
 const CAMPOS_PERFIL = ['estilo_ficha', 'estilo_correo', 'estilo_banner'];
 const ORIGEN = 'stpref-origen'; // fuera de los prefijos del respaldo general
 
@@ -35,6 +36,8 @@ export async function aplicarPreferencias(j, origen = 'archivo') {
   const perfil = Object.fromEntries(Object.entries(j.perfil ?? {}).filter(([k, v]) => CAMPOS_PERFIL.includes(k) && typeof v === 'string'));
   if (Object.keys(perfil).length) await perfilApi.guardar(perfil);
   try { localStorage.setItem(ORIGEN, origen); } catch { /* sin almacenamiento */ }
+  // La extensión vuelve la cápsula a su lugar y estilo recomendados (si está instalada).
+  if (origen === 'recomendada') window.postMessage({ fuente: 'admision-st', tipo: 'capsula-recomendada' }, '*');
 }
 
 export async function recomendadas() {

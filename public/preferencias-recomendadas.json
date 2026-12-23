@@ -1,11 +1,10 @@
 {
   "tipo": "preferencias-admisiongo",
   "version": 1,
-  "nota": "Configuración recomendada para ejecutivos nuevos. Se reemplaza por la exportada desde el Edge de Eduardo (Mi cuenta → Respaldar mis preferencias).",
-  "fecha": "2026-12-23T00:00:00.000Z",
+  "nota": "Configuración recomendada = la de Eduardo en su Edge (capturas del 23-12-2026). Solo estilos y opciones de envío de WhatsApp y correo; no incluye troncal/remarketing. La ubicación y el estilo de la cápsula van en la extensión (capsula.js).",
+  "fecha": "2026-12-23T12:19:00.000Z",
   "local": {
-    "st-admision-adjuntos": "{\"ficha\":true,\"malla\":true,\"outlookWeb2\":true,\"correoSolo2\":true,\"flujoUno2\":{\"wspAuto\":true,\"wspCrm\":true,\"correo\":true,\"cerrar\":true,\"abierto\":true}}",
-    "st-admision-modo": "troncal"
+    "st-admision-adjuntos": "{\"ficha\":true,\"malla\":true,\"outlookWeb2\":true,\"correoSolo2\":true,\"flujoUno2\":{\"wspAuto\":true,\"wspCrm\":true,\"correo\":true,\"cerrar\":true,\"abierto\":true}}"
   },
-  "perfil": { "estilo_ficha": "R", "estilo_correo": "clasico", "estilo_banner": "auto" }
+  "perfil": { "estilo_ficha": "N", "estilo_correo": "clasico", "estilo_banner": "auto" }
 }

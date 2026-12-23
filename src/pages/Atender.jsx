@@ -650,7 +650,7 @@ export default function Atender() {
   const opcionesEnvio = (
     <div className="at-incluye at-sub" role="group" aria-label={canal === 'outlook' ? 'Opciones del correo' : 'Opciones de WhatsApp'}>
       <span className="at-sub-t">{canal === 'outlook' ? 'Opciones del correo' : 'Opciones de WhatsApp'}
-        <button type="button" className="at-reiniciar" title="Vuelve a la configuración recomendada de WhatsApp y correo (no toca postulantes ni firma). Para respaldar la tuya: Mi cuenta." onClick={async () => { if (!confirm('¿Volver a la configuración recomendada de WhatsApp y correo?')) return; try { await usarRecomendadas(); location.reload(); } catch (e) { avisar(e.message); } }}><Icono n="actualizar" t={12} /> Configuración recomendada</button></span>
+        <button type="button" className="at-reiniciar" title="Vuelve a la configuración recomendada de WhatsApp y correo (no toca postulantes ni firma). Para respaldar la tuya: Mi cuenta." onClick={async () => { if (!confirm('¿Volver a la configuración recomendada de WhatsApp y correo?')) return; try { await usarRecomendadas(); setTimeout(() => location.reload(), 500); } catch (e) { avisar(e.message); } }}><Icono n="actualizar" t={12} /> Configuración recomendada</button></span>
       {/* Interruptor Outlook app ↔ Outlook web (23-12-2026, Eduardo): a la vista se entiende que es uno u otro.
           «Enviar solo» queda siempre en su lugar; con Outlook app se ve apagado porque solo funciona en la web. */}
       {canal === 'outlook' && <div className="at-interruptor" role="radiogroup" aria-label="Dónde se abre el correo">

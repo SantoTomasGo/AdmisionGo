@@ -111,7 +111,7 @@ function Plataforma() {
     // Primera vez en este navegador: carga la configuración recomendada (la de Eduardo) antes de leer el perfil.
     // Si cargó algo y no viene de un envío automático del CRM, recarga una vez para que todas las pantallas la tomen.
     cargarBannerFirma().catch(() => {}).then(() => (modoLocal ? iniciarPreferencias() : false))
-      .then((cargo) => { if (cargo && !/auto=1/.test(location.hash)) { location.reload(); return; } return perfilApi.mio().then(setPerfil); })
+      .then((cargo) => { if (cargo && !/auto=1/.test(location.hash)) { setTimeout(() => location.reload(), 500); return; } return perfilApi.mio().then(setPerfil); })
       .catch((e) => avisar(e.message));
     recargarCatalogo();
     recargarPlantillas();
