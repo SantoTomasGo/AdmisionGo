@@ -266,3 +266,6 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-sub-t { flex-basis: 100%; font: 700 11px 'Roboto Condensed', Roboto, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #008272; }
 .at-banner-sel { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3f4d4a; white-space: nowrap; }
 .at-banner-sel select { min-height: 26px; padding: 0 6px; border: 1px solid #cfe0dc; border-radius: 6px; background: #fff; font-size: 13px; }
+.at-sub-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.at-reiniciar { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid #cfe0dc; border-radius: 999px; background: #fff; color: #008272; font: 700 10.5px 'Roboto Condensed', Roboto, sans-serif; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; }
+.at-reiniciar:hover { border-color: #009C88; background: #eaf5f3; }

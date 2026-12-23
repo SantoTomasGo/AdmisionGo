@@ -458,3 +458,10 @@ Pendiente:
 - Enviar información: nivel 1 = pestañas grandes «WhatsApp» y «Correo» (antes «Outlook»); nivel 2 = panel «Opciones de WhatsApp / Opciones del correo» con borde turquesa; dentro de Correo sigue el interruptor Outlook app ↔ Outlook web.
 - Cliente de ejemplo completo: nombre, +56927690949, correo cliente.ejemplo@example.com (dominio reservado, no llega a nadie), RUT de prueba 11.111.111-1, género masculino, interés marzo 2027, y se elige sola una carrera Online (Administración de Empresas si existe) una vez por ejemplo.
 - Probado: banners en vista previa con carrera y sin foto. Pendiente: revisión de Eduardo en la web.
+
+## 2.13.121 — Respaldo de estilo y preferencias + configuración recomendada (23-12-2026)
+- src/lib/preferencias.js: exporta/carga SOLO configuración de WhatsApp y correo (localStorage: adjuntos, modo, config-atender, orden de plantillas, canal de Mensajes, última config; perfil: estilo_ficha, estilo_correo, estilo_banner). Nunca postulantes, saludos por contacto, vistas con texto ni firma.
+- public/preferencias-recomendadas.json: configuración por defecto para ejecutivos nuevos. Hoy tiene los valores por defecto acordados (ficha Región, correo Clásico, banner según diseño, Outlook web, Enviar solo, flujo completo). PENDIENTE: reemplazarla por el archivo que exporte Eduardo desde su Edge (Mi cuenta → Respaldar mis preferencias).
+- Primera vez en un navegador sin preferencias: se carga sola la recomendada (App.jsx, recarga una vez salvo auto=1). Quien ya usaba AdmisionGo queda con «propia».
+- Mi cuenta: «Usar configuración recomendada», «Mantener la mía», «Respaldar mis preferencias», «Cargar preferencias». En Enviar información, botón chico «Configuración recomendada» en el panel de opciones.
+- Las preferencias de la extensión (posición de la cápsula, recorrido) no entran: viven en la extensión.

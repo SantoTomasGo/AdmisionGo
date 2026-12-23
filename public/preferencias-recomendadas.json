@@ -1,0 +1,11 @@
+{
+  "tipo": "preferencias-admisiongo",
+  "version": 1,
+  "nota": "Configuración recomendada para ejecutivos nuevos. Se reemplaza por la exportada desde el Edge de Eduardo (Mi cuenta → Respaldar mis preferencias).",
+  "fecha": "2026-12-23T00:00:00.000Z",
+  "local": {
+    "st-admision-adjuntos": "{\"ficha\":true,\"malla\":true,\"outlookWeb2\":true,\"correoSolo2\":true,\"flujoUno2\":{\"wspAuto\":true,\"wspCrm\":true,\"correo\":true,\"cerrar\":true,\"abierto\":true}}",
+    "st-admision-modo": "troncal"
+  },
+  "perfil": { "estilo_ficha": "R", "estilo_correo": "clasico", "estilo_banner": "auto" }
+}
