@@ -305,7 +305,7 @@ async function pintarFlujos() {
   const fila = (icono, titulo, detalle, clase = '') => h('li', { class: `flujo ${clase}` }, h('span', { class: 'ico' }, icono), h('div', {}, h('b', {}, titulo), detalle && h('small', {}, detalle)));
   const items = [];
   if (enCurso) items.push(fila(e.pausado ? '⏸' : h('span', { class: 'giro' }, '⟳'), `${e.proceso || (e.flujoUno ? 'Uno a uno' : 'Masivo')}${e.pausado ? ' · en pausa' : ' · en curso'}`,
-    [e.lead && `👤 ${e.lead}${e.n ? ` (n.º ${e.n})` : ''}`, e.paso, e.alto && `Alto programado: ${e.alto}`].filter(Boolean).join(' · '), e.pausado ? 'pausa' : 'activo'));
+    [e.lead && `👤 ${e.lead}${e.n ? ` (${e.n}${e.total ? ` de ${e.total}` : ''})` : ''}`, e.eta && `término estimado ${new Date(e.eta).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}`, e.paso, e.alto && `Alto programado: ${e.alto}`].filter(Boolean).join(' · '), e.pausado ? 'pausa' : 'activo'));
   if (cola) items.push(fila('📨', `WhatsApp Web en cola: ${cola}`, 'Se envían con «WhatsApp pendientes» en la cápsula del CRM.'));
   if (unoPend) items.push(fila('⏳', 'Uno a uno programado', `${r.admisiongoFlujoUno.nombre || 'cliente'}: sigue apenas envíes el primer mensaje.`));
   if (pendWsp) items.push(fila('💬', 'WhatsApp Web autorizado', 'Esperando para enviarse en la pestaña de WhatsApp.'));

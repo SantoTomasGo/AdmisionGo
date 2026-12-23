@@ -497,3 +497,10 @@ Pendiente:
 - recorrido.js: el cuadro de resumen va fuera del body (el panel lateral del CRM bloqueaba los clics) y se cierra con «Entendido», Esc o clic fuera.
 - capsula.js: al expandirse/crecer se corre lo justo para verse completa (translate, sin cambiar el lugar guardado) y con scroll si es más alta que la ventana.
 - No probado en vivo; pendiente prueba de Eduardo.
+
+## 2.13.125 / ext 3.0.117 — Avance «n de total», hora estimada de término y AdmisionGo Local para todos (23-12-2026)
+- recorrido.js: antes de partir el masivo o «WhatsApp pendientes» calcula cuántos clientes se trabajarán (alto por cantidad; por hora = los que caben; sin alto = los de la página; recortado por el tope diario de WhatsApp) y a qué hora terminaría, con las mismas pausas que aplica turnoWhatsApp (ritmo del día, pausa larga cada 7–13, distracciones) más ~30 s por cliente de CRM y ~45 s por correo. Lo deja en el log; si termina después de las 21:00 pide confirmar (recomienda poner un alto antes).
+- Durante el flujo: «lead 3 de 20 · … · término estimado HH:MM» (usa el promedio real desde el 2.º cliente). El menú de la extensión muestra «(3 de 20)» y el término estimado.
+- public/ext/admisiongo-local.ps1 (nuevo): AdmisionGo Local sin Git ni Node. Baja la rama sitio-compilado desde codeload.github.com (~170 MB, solo si cambió el commit: marca .version-local), la deja en Documentos\Santo Tomás\AdmisionGo Local y la sirve en http://localhost:5174 con HttpListener (sin administrador). Probado en este PC: primera vez 28 s, después 4 s; sirve index, ext/version.json, 404 y tipos correctos.
+- instalar-admision.bat: baja admisiongo-local.ps1 a %LOCALAPPDATA%\AdmisionST y crea el acceso «AdmisionGo Local» en el escritorio. Los datos de la copia local quedan en su propio origen (localhost); el registro compartido de la extensión los une con la web.
+- Pendiente: prueba de Eduardo del aviso de proyección y del acceso directo en un PC nuevo.

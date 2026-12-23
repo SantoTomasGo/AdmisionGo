@@ -428,6 +428,42 @@
   // Nunca corta un lead a medias: el alto se aplica antes de abrir el siguiente.
   let alto = { fin: 0, leads: 0, texto: '' };
   const horaCorta = (t) => new Date(t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+  // ---------- Proyección de término (Eduardo, 23-12-2026) ----------
+  // Con las mismas pausas que aplica turnoWhatsApp (ritmo del día, pausa larga cada 7–13, distracciones) se
+  // estima cuánto tarda cada cliente y a qué hora terminaría. Es un promedio: el azar puede mover unos minutos.
+  const HORA_TARDE = 21; // después de esta hora se advierte (molesta a los clientes y aumenta los reportes)
+  async function segundosPorCliente(g) {
+    const r = await ritmoDelDia().catch(() => ({ factor: 1, largaEn: 10 }));
+    let s = 30; // abrir el cliente, tipificar y cerrar ficha
+    if (g.gWeb && !g.wspCola) { const rango = config.max - config.min; s += (config.min + rango * 0.6) * r.factor + 4.5 + 0.18 * 82 + 540 / (r.largaEn || 10) + 25; }
+    if (g.gCrm) s += 12;
+    if (g.gCorreo) s += 45;
+    return Math.round(s);
+  }
+  async function wspQuedanHoy() {
+    const d = await leer('admisiongoWspDiario', {}); const r = await ritmoDelDia().catch(() => ({ limite: config.limite }));
+    return Math.max(0, Math.min(config.limite, r.limite) - (d.fecha === hoy() ? d.n || 0 : 0));
+  }
+  // total: clientes que se trabajarán (si se sabe); por: s/cliente. Devuelve total, hora de término y aviso.
+  async function proyectar(g, a, base) {
+    const por = await segundosPorCliente(g);
+    let total = base, nota = '';
+    if (a.leads) total = base ? Math.min(base, a.leads) : a.leads;
+    if (a.fin) { const caben = Math.max(1, Math.floor((a.fin - Date.now()) / 1000 / por)); total = base ? Math.min(base, caben) : caben; nota = ` (los que caben hasta ${horaCorta(a.fin)})`; }
+    if (g.gWeb && !g.wspCola) { const q = await wspQuedanHoy(); if (q < total) { total = q; nota = ` (tope diario de WhatsApp: te quedan ${q} hoy)`; } }
+    const fin = Date.now() + total * por * 1000;
+    const tarde = new Date(fin).getHours() >= HORA_TARDE || new Date(fin).getDate() !== new Date().getDate();
+    return { total, por, fin, nota, tarde };
+  }
+  const textoProy = (p) => `${p.total} clientes${p.nota} · ~${Math.round(p.por / 60 * 10) / 10} min c/u · terminaría cerca de las ${horaCorta(p.fin)}`;
+  // Estimado en vivo: con ≥2 clientes hechos usa el promedio real; si no, el teórico.
+  const etaViva = (inicio, n, total, por) => { if (!total) return 0; const prom = n >= 2 ? (Date.now() - inicio) / (n - 1) : por * 1000; return Date.now() + Math.max(0, total - n + 1) * prom; };
+  async function avisarProyeccion(p, que) {
+    log('proyección', `${que}: ${textoProy(p)}`);
+    if (!p.tarde) return true;
+    return confirm(`AdmisionGo · ${que}\n\nProyección: ${textoProy(p)}.\n\nEso es después de las ${HORA_TARDE}:00: los mensajes muy tarde molestan a los clientes y aumentan los reportes y el riesgo de bloqueo.\n\nRecomendado: Cancelar y poner un alto (⏱) más temprano.\n¿Iniciar igual?`);
+  }
+
   function calcularAlto(a, inicio = Date.now(), hechos = 0) {
     if (a?.modo === 'horas') { const fin = inicio + Number(a.horas || 3) * 3600000; return { fin, leads: 0, texto: `después de ${a.horas} h (a las ${horaCorta(fin)})` }; }
     if (a?.modo === 'hora' && /^\d{1,2}:\d{2}$/.test(a.hora || '')) {
@@ -674,6 +710,10 @@
     if (!await confirmarMensajes(elegido)) return log('recorrido', 'cancelado');
     config = { ...config, ...elegido };
     guardar('admisiongoRecorridoConfig', config);
+    const base0 = plan().filter((x) => x.va).length;
+    let proy = await proyectar(config, calcularAlto(config.alto), calcularAlto(config.alto).leads || calcularAlto(config.alto).fin ? 0 : base0);
+    if (!calcularAlto(config.alto).leads && !calcularAlto(config.alto).fin) proy.nota = ' en esta página (si hay más páginas, sigue con ellas)' + proy.nota;
+    if (!await avisarProyeccion(proy, 'Masivo')) return log('recorrido', 'cancelado: proyección muy tarde');
     corriendo = true; pausado = false; detener = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
     caja.style.display = 'none';
     const hechos = new Set();
@@ -703,7 +743,9 @@
         const lead = await abrirLead(f);
         if (!lead) { log('aviso', `no pude abrir a ${f.nombre}; sigo con el siguiente`); continue; }
         n += 1; res.leads = n;
-        const paso = (t) => { log(`lead ${n} · ${lead.nombre}`, t); publicarEstado({ proceso: 'Masivo', lead: lead.nombre, n, paso: t }); };
+        const deT = proy.total ? ` de ${Math.max(proy.total, n)}` : '';
+        const eta = etaViva(res.inicio, n, Math.max(proy.total, n), proy.por);
+        const paso = (t) => { log(`lead ${n}${deT} · ${lead.nombre}`, `${t}${eta ? ` · término estimado ${horaCorta(eta)}` : ''}`); publicarEstado({ proceso: 'Masivo', lead: lead.nombre, n, total: proy.total ? Math.max(proy.total, n) : 0, eta, paso: t }); };
         let contactado = false;
         actual = { lead: copiaLead(lead), desde: Date.now(), hecho: {}, contactado: false, cfg: { gWeb: config.gWeb, wspCola: config.wspCola, gCrm: config.gCrm, gCorreo: config.gCorreo, cerrar: config.cerrar } };
         if (config.gWeb && config.wspCola) { const nc = await encolarWsp(lead); res.cola += 1; paso(`WhatsApp Web en cola para después (${nc} pendientes)`); await pausa(800); }
@@ -879,6 +921,10 @@
     if (!cola0.length) return log('WhatsApp pendientes', soloTel ? 'ese cliente ya no está en la cola' : 'no hay WhatsApp en cola');
     const elegido = soloTel ? { alto: null } : await preguntarRepaso(cola0);
     if (!elegido) return;
+    const altoR = calcularAlto(elegido.alto);
+    const proy = await proyectar({ gWeb: true }, altoR, altoR.leads || altoR.fin ? cola0.length : cola0.length);
+    if (!soloTel && !await avisarProyeccion(proy, 'WhatsApp pendientes')) return log('WhatsApp pendientes', 'cancelado: proyección muy tarde');
+    const inicioR = Date.now();
     corriendo = true; pausado = false; detener = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
     caja.style.display = 'none';
     let n = 0;
@@ -895,7 +941,8 @@
         if (!item) { log('WhatsApp pendientes', 'terminé la cola'); break; }
         vistos.add(ultimos9(item.telefono));
         n += 1;
-        const paso = (t) => { log(`pendiente ${n} · ${item.nombre}`, t); publicarEstado({ proceso: 'WhatsApp pendientes', lead: item.nombre, n, paso: t }); };
+        const totR = Math.max(proy.total, n), etaR = etaViva(inicioR, n, totR, proy.por);
+        const paso = (t) => { log(`pendiente ${n} de ${totR} · ${item.nombre}`, `${t} · término estimado ${horaCorta(etaR)}`); publicarEstado({ proceso: 'WhatsApp pendientes', lead: item.nombre, n, total: totR, eta: etaR, paso: t }); };
         paso('buscando en el buscador del CRM');
         await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
         let f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, item.telefono));
