@@ -1,3 +1,4 @@
+import './celular.js';
 const WSP = 'https://web.whatsapp.com/*';
 const workflows = new Map();
 

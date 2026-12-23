@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
   "name": "AdmisionGo WhatsApp",
-  "version": "3.0.127",
+  "version": "3.0.128",
   "description": "Mapea leads de CRM STOL y prepara de forma controlada mensajes, fichas y mallas de AdmisionGo.",
   "action": {
     "default_popup": "popup.html",
     "default_icon": { "16": "iconos/admisiongo-16.png", "32": "iconos/admisiongo-32.png", "48": "iconos/admisiongo-48.png" },
-    "default_title": "AdmisionGo WhatsApp 3.0.127"
+    "default_title": "AdmisionGo WhatsApp 3.0.128"
   },
   "background": {
     "service_worker": "fondo.js",
@@ -20,7 +20,8 @@
     "alarms",
     "downloads",
     "downloads.open",
-    "nativeMessaging"
+    "nativeMessaging",
+    "identity"
   ],
   "host_permissions": [
     "https://web.whatsapp.com/*",
@@ -30,7 +31,8 @@
     "http://127.0.0.1/*",
     "https://outlook.cloud.microsoft/*",
     "https://outlook.office.com/*",
-    "https://outlook.office365.com/*"
+    "https://outlook.office365.com/*",
+    "https://www.googleapis.com/*"
   ],
   "content_scripts": [
     {

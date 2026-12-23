@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#004F45">
+<meta name="robots" content="noindex">
+<title>AdmisionGo Celular</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../logos/admisiongo-icono.png">
+<link rel="apple-touch-icon" href="../logos/admisiongo-icono.png">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<style>
+  :root { --v1:#004F45; --v2:#00362F; --v3:#008272; --v4:#009C88; --coral:#F26549; --gris:#5b6b68; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Roboto, system-ui, sans-serif; background:#f3f6f5; color:#1d2b28; }
+  header { background: var(--v1); color:#fff; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; position: sticky; top:0; z-index:2; }
+  header h1 { font-family: Oswald, sans-serif; font-weight:500; font-size:20px; margin:0; letter-spacing:.3px; }
+  header p { margin:2px 0 0; font-size:13px; opacity:.85; }
+  main { padding: 12px 12px 40px; max-width: 640px; margin: 0 auto; }
+  .tarjeta { background:#fff; border-radius:12px; padding:12px 14px; margin-bottom:12px; box-shadow:0 1px 3px #0001; }
+  .tarjeta h2 { font-family: Oswald, sans-serif; font-weight:500; font-size:16px; margin:0 0 8px; color: var(--v2); }
+  .cifras { display:grid; grid-template-columns: repeat(2, 1fr); gap:8px; }
+  .cifra { background:#eef5f3; border-radius:10px; padding:8px 10px; }
+  .cifra b { display:block; font-size:22px; color: var(--v1); }
+  .cifra span { font-size:12px; color: var(--gris); }
+  .estado { display:inline-block; padding:3px 8px; border-radius:20px; font-size:12px; font-weight:500; }
+  .on { background:#d9f2ec; color: var(--v1); } .off { background:#eee; color:#555; } .tarde { background:#fde3dd; color:#a3321c; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { padding:8px 0; border-top:1px solid #edf0ef; font-size:14px; }
+  li:first-child { border-top:0; }
+  li small { display:block; color: var(--gris); font-size:12px; margin-top:2px; }
+  .baja { opacity:.55; } .resp { border-left:3px solid var(--coral); padding-left:8px; }
+  a.tel { color: var(--v3); text-decoration:none; font-weight:500; }
+  button { font: inherit; font-weight:500; border:0; border-radius:10px; padding:12px 16px; background: var(--v3); color:#fff; width:100%; }
+  button.sec { background:#e3ece9; color: var(--v2); }
+  .aviso { font-size:13px; color: var(--gris); }
+  details summary { cursor:pointer; font-weight:500; color: var(--v2); padding:4px 0; }
+</style>
+</head>
+<body>
+<header><h1>AdmisionGo · Celular</h1><p id="sub">Tu resumen del PC, sin abrir nada más</p></header>
+<main id="app"><div class="tarjeta"><p class="aviso">Cargando…</p></div></main>
+<script>
+const ALCANCE = 'https://www.googleapis.com/auth/drive.appdata';
+const $app = document.getElementById('app'), $sub = document.getElementById('sub');
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hora = (t) => t ? new Date(t).toLocaleString('es-CL', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+const hace = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'recién' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; };
+const tel = (t) => { const d = String(t || '').replace(/\D/g, '').slice(-9); return d.length === 9 ? `<a class="tel" href="tel:+56${d}">+56 ${d}</a>` : ''; };
+let cliente = null, token = sessionStorage.getItem('tk') || '', vence = Number(sessionStorage.getItem('tkv') || 0);
+
+function pantallaConectar(msg) {
+  $app.innerHTML = `<div class="tarjeta"><h2>Conecta tu cuenta de Google</h2>
+    <p class="aviso">Usa la misma cuenta con que conectaste «📱 Celular» en la extensión del PC. Solo se lee el resumen privado que guarda la extensión.</p>
+    ${msg ? `<p class="aviso" style="color:#a3321c">${esc(msg)}</p>` : ''}
+    <button id="con">Conectar con Google</button></div>`;
+  document.getElementById('con').onclick = () => pedirToken(true);
+}
+
+function pedirToken(interactivo) {
+  if (!cliente) return pantallaConectar('Google aún no carga: espera un segundo y vuelve a presionar.');
+  cliente.callback = (r) => {
+    if (r.error || !r.access_token) return pantallaConectar(r.error ? `Google respondió: ${r.error}` : '');
+    token = r.access_token; vence = Date.now() + (r.expires_in || 3600) * 1000;
+    sessionStorage.setItem('tk', token); sessionStorage.setItem('tkv', vence); localStorage.setItem('conectado', '1');
+    cargar();
+  };
+  cliente.requestAccessToken({ prompt: interactivo ? 'consent' : '' });
+}
+
+async function drive(url) {
+  const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  if (r.status === 401) { token = ''; sessionStorage.removeItem('tk'); throw new Error('401'); }
+  if (!r.ok) throw new Error(`Drive ${r.status}`);
+  return r.json();
+}
+
+async function cargar() {
+  if (!token || vence < Date.now() + 30000) return localStorage.getItem('conectado') ? pedirToken(false) : pantallaConectar();
+  try {
+    const l = await drive(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent("name='admisiongo-celular.json'")}&fields=files(id,modifiedTime)`);
+    const id = l.files?.[0]?.id;
+    if (!id) { $app.innerHTML = `<div class="tarjeta"><h2>Aún no hay resumen</h2><p class="aviso">En el PC, abre la extensión y presiona «📱 Celular». Después se actualiza solo cada 10 min mientras el PC y el navegador estén abiertos.</p><button class="sec" onclick="cargar()">Revisar de nuevo</button></div>`; return; }
+    pintar(await drive(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`));
+  } catch (e) { if (e.message === '401') return pedirToken(false); $app.innerHTML = `<div class="tarjeta"><p class="aviso">No se pudo leer: ${esc(e.message)}</p><button class="sec" onclick="cargar()">Reintentar</button></div>`; }
+}
+
+function pintar(d) {
+  const viejo = Date.now() - d.fecha > 30 * 60000;
+  $sub.innerHTML = `Actualizado ${hace(d.fecha)} · ${hora(d.fecha)}`;
+  const ultimo = [...(d.log || [])].reverse().find((e) => /lead \d+ de|pendiente \d+ de|resumen|detenido|terminad/i.test(e.s));
+  const bloques = [];
+  bloques.push(`<div class="tarjeta"><h2>Masivo</h2>
+    <p><span class="estado ${d.recorriendo ? 'on' : 'off'}">${d.recorriendo ? '● En curso' : 'Detenido'}</span>
+    ${viejo ? '<span class="estado tarde">PC sin actualizar hace más de 30 min</span>' : ''}</p>
+    ${ultimo ? `<p class="aviso">${esc(ultimo.s)} · ${esc(ultimo.d)}<br>${hora(ultimo.t)}</p>` : ''}
+    <div class="cifras">
+      <div class="cifra"><b>${d.wspHoy}</b><span>WhatsApp Web hoy</span></div>
+      <div class="cifra"><b>${d.cola.length}</b><span>WhatsApp en cola</span></div>
+      <div class="cifra"><b>${d.porTipificar.length}</b><span>Por tipificar</span></div>
+      <div class="cifra"><b>${d.bajas}</b><span>Pidieron la baja</span></div>
+    </div></div>`);
+  for (const [origen, b] of Object.entries(d.bandejas || {})) {
+    const leads = b.leads || [];
+    const resp = leads.filter((l) => !l.baja && (/pendiente/i.test(l.estado) || (l.ultimo && l.ultimo.dir !== 'out')));
+    const item = (l) => `<li class="${l.baja ? 'baja' : resp.includes(l) ? 'resp' : ''}"><b>${esc(l.nombre)}</b> ${tel(l.telefono)}
+      <small>${esc(l.columna)}${l.carrera ? ' · ' + esc(l.carrera) : ''}${l.baja ? ' · ⛔ pidió la baja' : ''}${l.estado ? ' · ' + esc(l.estado) : ''}</small>
+      ${l.ultimo ? `<small>${l.ultimo.dir === 'out' ? 'Tú' : 'Cliente'}: ${esc(l.ultimo.texto)}</small>` : ''}</li>`;
+    bloques.push(`<div class="tarjeta"><h2>Bandeja ${origen === 'meta' ? 'Meta' : 'Outbound'} · ${leads.length}</h2>
+      <p class="aviso">Leída ${b.fecha ? hace(b.fecha) : '—'} · ${resp.length} por responder</p>
+      <ul>${resp.map(item).join('') || '<li class="aviso">Nada por responder</li>'}</ul>
+      ${leads.length > resp.length ? `<details><summary>Ver todos (${leads.length})</summary><ul>${leads.filter((l) => !resp.includes(l)).map(item).join('')}</ul></details>` : ''}</div>`);
+  }
+  if (d.cola.length) bloques.push(`<div class="tarjeta"><h2>WhatsApp en cola · ${d.cola.length}</h2><ul>${d.cola.map((x) => `<li>${esc(x.nombre)} ${tel(x.telefono)}<small>en cola desde ${hora(x.desde)}</small></li>`).join('')}</ul></div>`);
+  if (d.porTipificar.length) bloques.push(`<div class="tarjeta"><h2>Por tipificar · ${d.porTipificar.length}</h2><ul>${d.porTipificar.map((x) => `<li>${esc(x.nombre)} ${tel(x.telefono)}<small>${hora(x.fecha)}</small></li>`).join('')}</ul></div>`);
+  bloques.push(`<div class="tarjeta"><details><summary>Registro del masivo (últimos ${d.log.length})</summary><ul>${[...d.log].reverse().map((e) => `<li>${esc(e.s)}<small>${esc(e.d)} · ${hora(e.t)}</small></li>`).join('')}</ul></details></div>`);
+  bloques.push(`<button class="sec" onclick="cargar()">Actualizar</button>`);
+  $app.innerHTML = bloques.join('');
+}
+
+(async () => {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const cfg = await fetch(`config.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
+  if (!cfg.clientId) { $app.innerHTML = '<div class="tarjeta"><h2>Falta un paso en el PC</h2><p class="aviso">Todavía no está la clave de Google de la app. Cuando la crees, avísale a Claude para activarla.</p></div>'; return; }
+  const listo = () => { cliente = google.accounts.oauth2.initTokenClient({ client_id: cfg.clientId, scope: ALCANCE, callback: () => {} }); cargar(); };
+  if (window.google?.accounts?.oauth2) listo(); else window.addEventListener('load', () => { if (window.google?.accounts?.oauth2) listo(); else pantallaConectar('No cargó Google: revisa tu conexión.'); });
+  setInterval(() => { if (document.visibilityState === 'visible' && token) cargar(); }, 5 * 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && token) cargar(); });
+})();
+</script>
+</body>
+</html>

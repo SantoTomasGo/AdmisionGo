@@ -402,3 +402,11 @@ chrome.storage.local.get(['admisiongoSitio', 'admisiongoBaseLocal']).then(({ adm
   pintar();
   i.onchange = async () => { await chrome.storage.local.set({ admisiongoSitio: i.checked ? 'local' : 'publicada' }); pintar(); };
 }).catch(() => {});
+// 📱 Celular: conecta Google Drive una vez; después la extensión sube el resumen sola cada 10 min.
+$('conectar-celular').onclick = async () => {
+  const b = $('conectar-celular'); b.textContent = '📱 Conectando…';
+  const r = await chrome.runtime.sendMessage({ tipo: 'st-celular-conectar' }).catch((e) => ({ error: e.message }));
+  b.textContent = r?.ok ? '📱 Celular ✓' : '📱 Celular ✗';
+  b.title = r?.ok ? 'Conectado: el resumen se sube cada 10 min. Abre santotomasgo.github.io/AdmisionGo/celular/ en el celular.' : `No se pudo: ${r?.error || 'sin respuesta'}`;
+};
+chrome.storage.local.get('admisiongoCelular').then(({ admisiongoCelular: c }) => { if (c?.conectado) $('conectar-celular').textContent = c.reconectar ? '📱 Reconectar' : '📱 Celular ✓'; });

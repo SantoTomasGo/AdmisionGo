@@ -628,3 +628,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 ## 2.13.147 — Carrera del CRM «Técnico en Educación Parvularia 1° y 2° Básico» (23-12-2026)
 - El catálogo sí la tiene: «Técnico en Educación Parvularia y Básica – Carrera Online» (CFT). No calzaba por «Básico» vs «Básica» y los números «1° y 2°».
 - carreras.js `palabrasCarrera`: ignora números/ordinales y une variantes (basico→basica, parvulos→parvularia). contextoIA.js: mismo sinónimo y `detectarCarrera` también usa el nombre del CRM tal cual (antes solo frases tipo «sobre …»), así el traspaso desde Bandejas la trae. Test nuevo tests/carreras-crm.test.js.
+
+## 3.0.128 — App AdmisionGo Celular (23-12-2026, autorizado por Eduardo)
+- Extensión: extension/celular.js (importado en fondo.js). Botón «📱 Celular» en el popup → OAuth Google (launchWebAuthFlow, scope drive.appdata) → cada 10 min sube `admisiongo-celular.json` a appDataFolder (carpeta privada de la app en el Drive del ejecutivo). Permisos nuevos: identity y https://www.googleapis.com/*.
+- App: public/celular/ (index.html PWA instalable, manifest, sw.js que solo guarda la app, config.json). Lee el mismo archivo con Google Identity Services.
+- PENDIENTE (lo hace Eduardo): crear en Google Cloud un ID de cliente OAuth tipo «Aplicación web» con origen https://santotomasgo.github.io y URI de redirección https://kcgiifcmaeeiabefhnjjmcojccgpndee.chromiumapp.org/ (Edge); pantalla de consentimiento en prueba con su correo como usuario de prueba; activar Google Drive API. Luego poner el clientId en public/celular/config.json (no es secreto). Sin eso la app muestra «Falta un paso en el PC». No probado aún de punta a punta.

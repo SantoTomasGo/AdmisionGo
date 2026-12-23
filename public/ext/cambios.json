@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.128",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Nuevo botón «📱 Celular»: conecta tu Google Drive una vez y la extensión guarda sola, cada 10 min, un resumen privado (masivo, cola de WhatsApp, por tipificar, bajas y bandejas) para verlo en la app AdmisionGo Celular."
+      ]
+    },
+    {
       "version": "3.0.127",
       "fecha": "2026-12-23",
       "cambios": [
