@@ -1,12 +1,13 @@
 // Cápsula única de AdmisionGo: la misma en la plataforma, el CRM y WhatsApp.
-// - Posición fija por página (decisión de Eduardo, 22-12-2026): CRM abajo a la izquierda, WhatsApp arriba a la
-//   derecha, AdmisionGo a la izquierda sobre la mitad baja. Siempre en el mismo lugar; no se arrastra.
+// - Lugar de partida por página (decisión de Eduardo, 22-12-2026): CRM abajo a la izquierda, WhatsApp arriba a la
+//   derecha, AdmisionGo a la izquierda sobre la mitad baja. El ejecutivo igual puede arrastrarla tomándola de
+//   cualquier zona sin botones, y queda recordada por página (23-12-2026). Doble clic en el título: vuelve a su lugar.
 // - Tamaño normal o compacto (botón «A»), y minimizado: se comparten entre páginas.
 // - El registro (log) es uno solo para todo el flujo: cada página escribe en él a través de fondo.js.
 // - Los botones son propios de cada página (zona), pero viven dentro de la misma cápsula.
 (() => {
   'use strict';
-  const CLAVE_POS = 'admisiongoCapsula', CLAVE_LOG = 'admisiongoLog';
+  const CLAVE_POS = 'admisiongoCapsula', CLAVE_LOG = 'admisiongoLog', CLAVE_LUGAR = 'admisiongoCapsulaLugar';
   const LUGAR = {
     crm: { left: '30px', bottom: '8px', top: 'auto', right: 'auto' },
     whatsapp: { right: '20px', top: '76px', left: 'auto', bottom: 'auto' },
@@ -24,7 +25,7 @@
     Object.assign(caja.style, { position: 'fixed', left: '14px', bottom: '14px', zIndex: '2147483647', width: '290px', padding: '8px 10px', borderRadius: '10px', background: VERDE, color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 20px #0004', userSelect: 'none' });
     const $ = (s) => caja.querySelector(s);
     $('[data-cab] b').textContent = `AdmisionGo ${version}`;
-    Object.assign($('[data-cab]').style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'default', font: '600 12px Arial,sans-serif' });
+    Object.assign($('[data-cab]').style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'grab', font: '600 12px Arial,sans-serif' });
     $('[data-acc]').style.cssText = 'display:flex;gap:4px';
     const chico = { border: 0, borderRadius: '5px', padding: '0 7px', background: '#d9fdd3', color: VERDE, font: '700 12px Arial', lineHeight: '18px', cursor: 'pointer' };
     Object.assign($('[data-ver]').style, chico); Object.assign($('[data-min]').style, chico); Object.assign($('[data-tam]').style, chico);
@@ -60,7 +61,46 @@
       pos = { fx: r.left / innerWidth, fy: r.top / innerHeight, min: caja.dataset.min === '1', compacta: caja.dataset.compacta === '1' };
       chrome.storage.local.set({ [CLAVE_POS]: pos }).catch(() => {});
     };
-    const aplicar = (p) => { if (!p) return; pos = p; compactar(Boolean(p.compacta)); plegar(Boolean(p.min)); Object.assign(caja.style, LUGAR[pagina] || LUGAR.crm); };
+    const aplicar = (p) => { if (!p) return; pos = p; compactar(Boolean(p.compacta)); plegar(Boolean(p.min)); ubicar(); };
+    // Lugar elegido por el ejecutivo en esta página (fracción de la ventana); si no hay, el lugar fijo.
+    let lugar = null;
+    const ubicar = () => {
+      if (!lugar) { Object.assign(caja.style, { left: '', right: '', top: '', bottom: '' }, LUGAR[pagina] || LUGAR.crm); return; }
+      const r = caja.getBoundingClientRect();
+      const x = Math.min(Math.max(0, lugar.fx * innerWidth), Math.max(0, innerWidth - r.width));
+      const y = Math.min(Math.max(0, lugar.fy * innerHeight), Math.max(0, innerHeight - Math.min(r.height, 60)));
+      Object.assign(caja.style, { left: `${x}px`, top: `${y}px`, right: 'auto', bottom: 'auto' });
+    };
+    const guardarLugar = async (l) => {
+      const { [CLAVE_LUGAR]: todos = {} } = await chrome.storage.local.get(CLAVE_LUGAR).catch(() => ({}));
+      if (l) todos[pagina] = l; else delete todos[pagina];
+      chrome.storage.local.set({ [CLAVE_LUGAR]: todos }).catch(() => {});
+    };
+    // Arrastre desde cualquier zona que no sea un botón, un campo, un enlace o el texto del log.
+    caja.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('button, input, select, textarea, a, label, [data-log]')) return;
+      const r = caja.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      let movio = false;
+      const mover = (ev) => {
+        if (!movio && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 4) return;
+        movio = true; caja.style.cursor = 'grabbing';
+        const x = Math.min(Math.max(0, ev.clientX - dx), innerWidth - r.width), y = Math.min(Math.max(0, ev.clientY - dy), innerHeight - 40);
+        Object.assign(caja.style, { left: `${x}px`, top: `${y}px`, right: 'auto', bottom: 'auto' });
+      };
+      const soltar = () => {
+        removeEventListener('pointermove', mover, true); removeEventListener('pointerup', soltar, true);
+        caja.style.cursor = '';
+        if (!movio) return;
+        const f = caja.getBoundingClientRect();
+        lugar = { fx: f.left / innerWidth, fy: f.top / innerHeight };
+        guardarLugar(lugar);
+      };
+      addEventListener('pointermove', mover, true); addEventListener('pointerup', soltar, true);
+      e.preventDefault();
+    });
+    $('[data-cab]').addEventListener('dblclick', (e) => { if (e.target.closest('button')) return; lugar = null; ubicar(); guardarLugar(null); });
+    $('[data-cab]').title = 'Arrástrala desde aquí (o cualquier zona sin botones). Doble clic: vuelve a su lugar fijo';
+    addEventListener('resize', () => ubicar());
 
     $('[data-min]').onclick = (e) => { e.stopPropagation(); plegar(caja.dataset.min !== '1'); guardar(); };
     $('[data-tam]').onclick = (e) => { e.stopPropagation(); compactar(caja.dataset.compacta !== '1'); guardar(); };
@@ -71,7 +111,7 @@
       try { await navigator.clipboard.writeText(texto); copiar.textContent = 'Log copiado ✓'; } catch { copiar.textContent = 'No se pudo copiar'; }
       setTimeout(() => { copiar.textContent = 'Copiar log'; }, 1800);
     };
-    // Sin arrastre: la cápsula queda siempre en el lugar fijo de esta página.
+    // Arrastre: ver más arriba (se recuerda el lugar por página).
 
     const NOMBRES = { plataforma: 'web', crm: 'CRM', whatsapp: 'WhatsApp', flujo: 'flujo' };
     const linea = (x) => `${new Date(x.t).toLocaleTimeString('es-CL')} [${NOMBRES[x.pagina] ?? x.pagina}] ${x.detail ? `${x.stage}: ${x.detail}` : x.stage}`;
@@ -139,10 +179,11 @@
     for (const t of ['pointerdown', 'mousedown', 'touchstart', 'focusin']) caja.addEventListener(t, (e) => e.stopPropagation());
     document.documentElement.appendChild(caja);
     plegar(false);
-    chrome.storage.local.get([CLAVE_POS, CLAVE_LOG]).then((r) => { aplicar(r[CLAVE_POS]); const l = r[CLAVE_LOG] ?? []; if (l.length >= entradas.length) entradas = l; pintar(); }).catch(() => pintar());
+    chrome.storage.local.get([CLAVE_POS, CLAVE_LOG, CLAVE_LUGAR]).then((r) => { lugar = r[CLAVE_LUGAR]?.[pagina] ?? null; ubicar(); aplicar(r[CLAVE_POS]); const l = r[CLAVE_LOG] ?? []; if (l.length >= entradas.length) entradas = l; pintar(); }).catch(() => pintar());
     chrome.storage.onChanged.addListener((cambios, area) => {
       if (area !== 'local') return;
       if (cambios[CLAVE_POS]) aplicar(cambios[CLAVE_POS].newValue);
+      if (cambios[CLAVE_LUGAR]) { lugar = cambios[CLAVE_LUGAR].newValue?.[pagina] ?? null; ubicar(); }
       if (cambios[CLAVE_LOG]) { entradas = cambios[CLAVE_LOG].newValue ?? []; pintar(); }
     });
     return { estado, boton, zona, abrir: () => { plegar(false); guardar(); }, caja };

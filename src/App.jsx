@@ -12,6 +12,7 @@ import Atender from './pages/Atender.jsx';
 import Postulantes from './pages/Postulantes.jsx';
 import Postulante from './pages/Postulante.jsx';
 import Recorrido from './pages/Recorrido.jsx';
+import Actividad from './pages/Actividad.jsx';
 import Catalogo from './pages/Catalogo.jsx';
 import Plantillas from './pages/Plantillas.jsx';
 import Propuesta from './pages/Propuesta.jsx';
@@ -52,6 +53,7 @@ const MENU = [
   ['/', 'inicio', 'Inicio'],
   ['/atender', 'enviar', 'Enviar información'],
   ['/postulantes', 'personas', 'Postulantes'],
+  ['/actividad', 'tendencia', 'Actividad'],
   ['/carreras', 'birrete', 'Carreras y valores'],
   ['/mensajes', 'mensajes', 'Mensajes listos'],
 ];
@@ -166,6 +168,7 @@ function Plataforma() {
             <Route path="/postulantes" element={<Postulantes />} />
             <Route path="/postulantes/:id" element={<Postulante />} />
             <Route path="/recorrido" element={<Recorrido />} />
+            <Route path="/actividad" element={<Actividad />} />
             <Route path="/carreras" element={<Catalogo />} />
             <Route path="/mensajes" element={<Plantillas />} />
             <Route path="/propuesta/:id" element={<Propuesta />} />

@@ -1,11 +1,12 @@
-// Estilos nuevos de la ficha para WhatsApp (22-12-2026): Revista, Tarjeta, Diagonal y Arco.
+// Estilos de la ficha para WhatsApp: Revista, Tarjeta, Diagonal (22-12-2026) y Polaroid, Duotono y Mosaico
+// (23-12-2026; Arco se quitó a pedido de Eduardo).
 // Sin imports: recibe el lienzo, los datos (datosFicha), la foto y el logo oficial (SVG blanco, sin modificar;
 // siempre va sobre fondo oscuro). Colores y fuentes del manual: tokens de Santo Tomás.
 const VERDE = '#004F45', OSCURO = '#00362F', ACENTO = '#008272', MENTA = '#009C88', CORAL = '#F26549', BLANCO = '#FFFFFF';
 const OSW = 'Oswald, "Arial Narrow", sans-serif', RC = '"Roboto Condensed", "Arial Narrow", sans-serif', RO = 'Roboto, Arial, sans-serif';
 const CTA = 'RESPÓNDEME Y TE ASESORO';
 
-export const ESTILOS_NUEVOS = [['E', 'Revista'], ['F', 'Flotante (tarjeta blanca)'], ['G', 'Diagonal'], ['H', 'Arco']];
+export const ESTILOS_NUEVOS = [['E', 'Revista'], ['F', 'Flotante (tarjeta blanca)'], ['G', 'Diagonal'], ['I', 'Polaroid'], ['J', 'Duotono verde'], ['K', 'Mosaico']];
 
 export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) {
   const M = 72;
@@ -150,31 +151,115 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     const lw = (logo?.naturalWidth || 300) * 52 / (logo?.naturalHeight || 58); rr(-40, 56, lw + M + 70, 92, 46, VERDE); dibujarLogo(M - 10, 76, 52);
     bloque(FH + 70);
     c.fillStyle = VERDE; c.fillRect(0, H - 20, W, 20);
-  } else {
-    // H · Arco: fondo menta claro, foto dentro de un arco y logo en una pastilla verde montada sobre él.
+  } else if (estilo === 'I') {
+    // I · Polaroid: franja verde con el logo, foto enmarcada como polaroid levemente girada con cinta coral,
+    // y el texto sobre fondo claro.
+    const FONDO = '#EEF4F2';
     const bloque = (y0) => {
       let y = y0;
-      const fe = `700 22px ${RC}`; esp((W - espLen(d.etiqueta, fe, 3)) / 2, y, d.etiqueta, fe, CORAL, 3); y += 44;
-      const t = ajustar(nombre, W - 2 * M, 108, 64); y = cen(t.ls, W / 2, y, t.f, VERDE, t.lh) + 12;
-      y = cen([d.institucion], W / 2, y, `400 32px ${RC}`, ACENTO, 38) + 30;
-      const fk = `700 19px ${RC}`, fv = `700 28px ${RC}`, gap = 16, n = hechos.length, tw = (W - 2 * M - gap * (n - 1)) / n;
-      const cont = hechos.map(([, v]) => envolver(v, fv, tw - 32).slice(0, 3)), th = 52 + Math.max(...cont.map((l) => l.length)) * 34 + 18;
-      hechos.forEach(([k], i) => {
-        const x = M + i * (tw + gap); rr(x, y, tw, th, 22, BLANCO);
-        esp(x + (tw - espLen(k.toUpperCase(), fk, 1.5)) / 2, y + 18, k.toUpperCase(), fk, MENTA, 1.5);
-        cen(cont[i], x + tw / 2, y + 48, fv, OSCURO, 34);
-      });
-      y += th + 30;
+      const t = ajustar(nombre, W - 2 * M, 108, 64); y = izq(t.ls, M, y, t.f, VERDE, t.lh) + 12;
+      y = izq([d.institucion], M, y, `400 34px ${RC}`, ACENTO, 40) + 28;
+      for (const [k, v] of hechos) {
+        rr(M, y, W - 2 * M, 66, 14, BLANCO);
+        c.fillStyle = CORAL; c.fillRect(M, y, 8, 66);
+        esp(M + 30, y + 22, k.toUpperCase(), `700 20px ${RC}`, MENTA, 1.5);
+        const kw = espLen(k.toUpperCase(), `700 20px ${RC}`, 1.5);
+        const ls = envolver(v, `500 28px ${RO}`, W - 2 * M - kw - 80).slice(0, 1); izq(ls, M + 54 + kw, y + 17, `500 28px ${RO}`, OSCURO, 34);
+        y += 78;
+      }
+      y += 14;
       if (d.valores.length) { rr(M - 20, y, W - 2 * M + 40, 172, 24, BLANCO); y = filaValores(M, y + 26, W - 2 * M, ACENTO, VERDE, '#D5E6E2') + 40; }
-      rr(M + 60, y, W - 2 * M - 120, 84, 42, VERDE);
-      const fb = `700 32px ${RC}`; esp((W - espLen(CTA, fb, 2)) / 2, y + 24, CTA, fb, BLANCO, 2); y += 84 + 20;
+      rr(M, y, W - 2 * M, 86, 43, CORAL);
+      const fb = `700 32px ${RC}`; esp((W - espLen(CTA, fb, 2)) / 2, y + 25, CTA, fb, BLANCO, 2); y += 86 + 20;
       return nota(y, '#6B8F89') - y0;
     };
-    const alto = medir(bloque), AX = 64, AW = W - 2 * AX, AY = 56, AH = Math.max(640, Math.min(1060, H - 44 - alto - 90 - AY));
-    c.fillStyle = '#EAF4F1'; c.fillRect(0, 0, W, H);
-    c.fillStyle = 'rgba(0,156,136,.10)'; c.beginPath(); c.arc(W - 40, H - 120, 260, 0, Math.PI * 2); c.fill();
-    c.save(); c.beginPath(); c.roundRect(AX, AY, AW, AH, [AW / 2, AW / 2, 36, 36]); c.clip(); cubrir(AX, AY, AW, AH, 0.05); c.restore();
-    const lw = (logo?.naturalWidth || 300) * 50 / (logo?.naturalHeight || 58) + 52; logoPastilla((W - lw) / 2, AY + AH - 40, 50, VERDE);
-    bloque(AY + AH + 74);
+    const alto = medir(bloque), BANDA = 150, PW = 820, PY = BANDA + 56;
+    const PH = Math.max(560, Math.min(900, H - alto - PY - 150 - 70));
+    c.fillStyle = FONDO; c.fillRect(0, 0, W, H);
+    c.fillStyle = VERDE; c.fillRect(0, 0, W, BANDA); c.fillStyle = CORAL; c.fillRect(0, BANDA, W, 8);
+    dibujarLogo(M, 46, 56);
+    esp(W - M - espLen('ADMISIÓN 2027', `700 24px ${RC}`, 3), 62, 'ADMISIÓN 2027', `700 24px ${RC}`, '#B9DCD5', 3);
+    c.save();
+    c.translate(W / 2, PY + (PH + 150) / 2); c.rotate(-0.035);
+    c.shadowColor = 'rgba(0,40,35,.25)'; c.shadowBlur = 40; c.shadowOffsetY = 16;
+    c.fillStyle = BLANCO; c.fillRect(-PW / 2, -(PH + 150) / 2, PW, PH + 150);
+    c.shadowColor = 'transparent';
+    c.save(); c.beginPath(); c.rect(-PW / 2 + 30, -(PH + 150) / 2 + 30, PW - 60, PH); c.clip(); cubrir(-PW / 2 + 30, -(PH + 150) / 2 + 30, PW - 60, PH, 0.12); c.restore();
+    const fe = `700 30px ${RC}`; esp(-PW / 2 + 36, (PH + 150) / 2 - 82, d.etiqueta, fe, CORAL, 3);
+    c.fillStyle = 'rgba(242,101,73,.85)'; c.rotate(0.09); c.fillRect(-90, -(PH + 150) / 2 - 26, 180, 52);
+    c.restore();
+    bloque(PY + PH + 150 + 64);
+  } else if (estilo === 'J') {
+    // J · Duotono verde: la foto pasa a dos tonos (verde oscuro y menta), título grande arriba con sombra
+    // coral desplazada y un panel blanco abajo con los datos.
+    const PAD = 56;
+    const bloque = (y0) => {
+      let y = y0 + PAD;
+      const n = hechos.length, cw = (W - 2 * M) / n; let hmax = 0;
+      hechos.forEach(([k, v], i) => {
+        const x = M + i * cw + (i ? 24 : 0);
+        if (i) { c.fillStyle = '#E3EEEB'; c.fillRect(M + i * cw, y, 2, 96); }
+        esp(x, y, k.toUpperCase(), `700 20px ${RC}`, MENTA, 1.5);
+        const ls = envolver(v, `700 30px ${RC}`, cw - 34).slice(0, 3); izq(ls, x, y + 34, `700 30px ${RC}`, OSCURO, 36); hmax = Math.max(hmax, 34 + ls.length * 36);
+      });
+      y += hmax + 34;
+      if (d.valores.length) { rr(M - 20, y, W - 2 * M + 40, 172, 24, '#EEF6F4'); y = filaValores(M, y + 26, W - 2 * M, ACENTO, VERDE, '#D5E6E2') + 40; }
+      rr(M, y, W - 2 * M, 88, 44, CORAL);
+      const fb = `700 34px ${RC}`; esp((W - espLen(CTA, fb, 2)) / 2, y + 24, CTA, fb, BLANCO, 2); y += 88 + 20;
+      return nota(y, '#6B8F89') + PAD - 30 - y0;
+    };
+    const alto = medir(bloque), y0 = H - alto;
+    cubrir(0, 0, W, H, 0.1);
+    if (foto) {
+      c.save();
+      c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = 'multiply'; c.fillStyle = '#7FD3C4'; c.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = 'screen'; c.fillStyle = '#00362F'; c.fillRect(0, 0, W, H);
+      c.restore();
+    }
+    let g = c.createLinearGradient(0, 0, 0, 760); g.addColorStop(0, 'rgba(0,54,47,.92)'); g.addColorStop(1, 'rgba(0,54,47,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 760);
+    dibujarLogo(M, 56, 54);
+    let y = 170;
+    const fe = `700 24px ${RC}`, ew = espLen(d.etiqueta, fe, 3) + 40; rr(M, y, ew, 46, 23, CORAL); esp(M + 20, y + 11, d.etiqueta, fe, BLANCO, 3); y += 76;
+    const t = ajustar(nombre, W - 2 * M, 118, 68, 3);
+    izq(t.ls, M + 6, y + 6, t.f, CORAL, t.lh);
+    y = izq(t.ls, M, y, t.f, BLANCO, t.lh) + 14;
+    izq([d.institucion], M, y, `400 34px ${RC}`, '#CFE5E0', 40);
+    c.save(); c.shadowColor = 'rgba(0,30,26,.35)'; c.shadowBlur = 40; c.shadowOffsetY = -8; rr(0, y0, W, alto + 40, 44, BLANCO); c.restore();
+    c.fillStyle = BLANCO; c.fillRect(0, y0 + 44, W, alto);
+    bloque(y0);
+  } else {
+    // K · Mosaico: bloques de color separados por líneas blancas (foto, verde con logo, coral con la etiqueta)
+    // y abajo el texto con los datos en baldosas.
+    const G = 14;
+    const bloque = (y0) => {
+      let y = y0;
+      const t = ajustar(nombre, W - 2 * M, 108, 64); y = izq(t.ls, M, y, t.f, VERDE, t.lh) + 12;
+      y = izq([d.institucion], M, y, `400 34px ${RC}`, ACENTO, 40) + 28;
+      const fk = `700 19px ${RC}`, fv = `700 28px ${RC}`, n = hechos.length, tw = (W - 2 * M - G * (n - 1)) / n;
+      const cont = hechos.map(([, v]) => envolver(v, fv, tw - 36).slice(0, 3)), th = 54 + Math.max(...cont.map((l) => l.length)) * 34 + 20;
+      hechos.forEach(([k], i) => {
+        const x = M + i * (tw + G); rr(x, y, tw, th, 6, i === 1 ? '#FDE7E1' : '#E6F2EF');
+        esp(x + 18, y + 18, k.toUpperCase(), fk, i === 1 ? CORAL : ACENTO, 1.5);
+        izq(cont[i], x + 18, y + 48, fv, OSCURO, 34);
+      });
+      y += th + 28;
+      if (d.valores.length) { rr(M - 20, y, W - 2 * M + 40, 172, 6, '#EEF6F4'); y = filaValores(M, y + 26, W - 2 * M, ACENTO, VERDE, '#D5E6E2') + 40; }
+      rr(M, y, W - 2 * M, 88, 6, OSCURO);
+      const fb = `700 34px ${RC}`; esp((W - espLen(CTA, fb, 2)) / 2, y + 24, CTA, fb, BLANCO, 2);
+      c.fillStyle = CORAL; c.fillRect(W - M - 14, y, 14, 88); y += 88 + 20;
+      return nota(y, '#6B8F89') - y0;
+    };
+    const alto = medir(bloque), PH = Math.max(620, Math.min(1000, H - 56 - alto - 60)), FX = Math.round(W * 0.6);
+    c.fillStyle = BLANCO; c.fillRect(0, 0, W, H);
+    c.save(); c.beginPath(); c.rect(0, 0, FX - G / 2, PH); c.clip(); cubrir(0, 0, FX - G / 2, PH, 0.1); c.restore();
+    const BX = FX + G / 2, BW = W - BX, mitad = Math.round(PH * 0.42);
+    c.fillStyle = VERDE; c.fillRect(BX, 0, BW, mitad);
+    const lh = 46, lw = (logo?.naturalWidth || 300) * lh / (logo?.naturalHeight || 58); dibujarLogo(BX + (BW - Math.min(lw, BW - 60)) / 2, mitad / 2 - 50, lh * Math.min(1, (BW - 60) / lw));
+    const fa = `700 22px ${RC}`; esp(BX + (BW - espLen('ADMISIÓN 2027', fa, 3)) / 2, mitad / 2 + 24, 'ADMISIÓN 2027', fa, '#B9DCD5', 3);
+    c.fillStyle = CORAL; c.fillRect(BX, mitad + G, BW, PH - mitad - G);
+    const et = ajustar(d.etiqueta, BW - 70, 70, 40, 3); izq(et.ls, BX + 36, mitad + G + 40, et.f, BLANCO, et.lh);
+    c.fillStyle = OSCURO; c.fillRect(BX + 36, PH - 60, 70, 8);
+    bloque(PH + 60);
   }
 }

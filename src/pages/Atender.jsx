@@ -2,7 +2,7 @@
 import { descuentoCampana, fechaCorta } from '../lib/campana.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi } from '../lib/datos.js';
+import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi, modoLocal } from '../lib/datos.js';
 import '../theme/atender.css';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
@@ -11,7 +11,7 @@ import { componerFicha, blobABase64, fichaGeneral, ESTILOS_FICHA, ESTILO_FICHA_D
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
-import { htmlCorreo, armarEml, abrirEnOutlook, abrirEnOutlookWeb, nombreEml, logoPng } from '../lib/correo.js';
+import { htmlCorreo, armarEml, abrirEnOutlook, abrirEnOutlookWeb, nombreEml, logoPng, ESTILOS_CORREO, ESTILO_CORREO_DEFECTO } from '../lib/correo.js';
 import { componerBannerCorreo } from '../lib/bannerCorreo.js';
 
 import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
@@ -49,6 +49,8 @@ const programaCrm = (v) => { const t = String(v ?? '').trim(); return /^(sin esp
 export default function Atender() {
   const { carreras, perfil, setPerfil, plantillas, avisar } = useApp();
   const estilo = perfil?.estilo_ficha ?? ESTILO_FICHA_DEFECTO;
+  // El diseño del correo se elige aparte del estilo de la ficha de WhatsApp.
+  const estiloCorreo = perfil?.estilo_correo ?? ESTILO_CORREO_DEFECTO;
   const nav = useNavigate();
   const [params] = useSearchParams();
   const queryKey = params.toString();
@@ -354,7 +356,8 @@ export default function Atender() {
         descuento: k && (k.da || k.dm) ? { arancel: k.da, matricula: k.dm, arancel_original: k.arancel, matricula_original: k.matricula } : null };
       await propuestas.guardar({ postulante_id: p.id, titulo: `Propuesta ${carrera.nombre}`, datos: { fecha: new Date().toISOString(), postulante: { nombre: p.nombre, rut: p.rut, email: p.email, telefono: p.telefono }, items: [item], beneficios: [], mensaje: frase, ejecutivo: { nombre: perfil.nombre, cargo: perfil.cargo, telefono: perfil.telefono, correo: perfil.correo, sede: perfil.sede } } });
     }
-    await interacciones.registrar({ postulante_id: p.id, canal: medio, tipo, asunto: gen.asunto || tipoInfo?.nombre, contenido: texto });
+    // origen: «masivo» si lo pidió el recorrido de la extensión (auto=1); si no, «uno a uno» (vista Actividad).
+    await interacciones.registrar({ postulante_id: p.id, canal: medio, tipo, asunto: gen.asunto || tipoInfo?.nombre, contenido: texto, ...(modoLocal ? { origen: params.get('auto') === '1' ? 'masivo' : 'uno a uno' } : {}) });
     guardarMemoria();
     if (turno !== cliente.current) return p; // ya se cargó otro cliente: queda registrado, sin tocar la pantalla
     if (tieneSaludoInicial(texto)) setSaludoReciente(true);
@@ -425,7 +428,7 @@ export default function Atender() {
     avisar(ok ? 'Ficha PNG copiada. Pégala con Ctrl+V en WhatsApp.' : 'No se pudo copiar la ficha PNG. Revisa el permiso del portapapeles.');
   }
   // Correo listo en Outlook: destinatario, asunto, logo, ficha y firma. El ejecutivo revisa y envía.
-  const correoDatos = () => ({ cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
+  const correoDatos = () => ({ estilo: estiloCorreo, cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
     const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] };
@@ -592,6 +595,7 @@ export default function Atender() {
       {canal === 'outlook' && <label className="at-check" title="Redacta el correo en Outlook web (outlook.cloud.microsoft) en vez de abrir el Outlook de escritorio. Tú revisas y presionas Enviar."><input type="checkbox" checked={outlookWeb} onChange={(e) => { setOutlookWeb(e.target.checked); guardarAdjunto('outlookWeb2', e.target.checked); }} /> Outlook web</label>}
       {canal === 'outlook' && outlookWeb && <label className="at-check" title="Outlook web presiona Enviar solo para este destinatario."><input type="checkbox" checked={correoSolo} onChange={(e) => { setCorreoSolo(e.target.checked); guardarAdjunto('correoSolo2', e.target.checked); }} /> Enviar solo</label>}
       {fichaCarrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
+      {canal === 'outlook' && <div className="at-seg at-estilos" role="group" aria-label="Diseño del correo">{ESTILOS_CORREO.map(([id, t]) => <button key={id} type="button" title={`Diseño del correo: ${t}`} aria-pressed={estiloCorreo === id} className={estiloCorreo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_correo: id }))}>{t.split(' ')[0]}</button>)}</div>}
       {fichaCarrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
       {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto('malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
       {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={omitirSaludo} onChange={(e) => { setSaludoManual(e.target.checked); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Sin saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}

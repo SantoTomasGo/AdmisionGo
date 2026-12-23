@@ -55,6 +55,7 @@ export const interacciones = {
   conteos: async () => { const l = await q(supabase.from('interacciones').select('postulante_id').limit(5000)); const m = {}; for (const i of l) m[i.postulante_id] = (m[i.postulante_id] ?? 0) + 1; return m; },
   ultimas: async () => { const l = await q(supabase.from('interacciones').select('id, postulante_id, canal, tipo, asunto, created_at').order('created_at', { ascending: false }).limit(2000)); const m = {}; for (const i of l) m[i.postulante_id] ??= i; return m; },
   registrar: (i) => q(supabase.from('interacciones').insert(i).select().single()),
+  todas: async () => (await q(supabase.from('interacciones').select('*, postulantes(id, nombre, telefono, email)').order('created_at', { ascending: false }).limit(3000))).map((i) => ({ ...i, postulante: i.postulantes ?? null })),
 };
 
 export const propuestas = {

@@ -80,6 +80,8 @@ export const ESTILOS_FICHA = [...ESTILOS_NUEVOS, ['D', 'Tarjetas (diseño Canva)
 export const ESTILO_FICHA_DEFECTO = 'F';
 
 export async function componerFicha({ carrera, valor, condiciones, base, estilo = ESTILO_FICHA_DEFECTO, genero = null }) {
+  // Un estilo que ya no existe (p. ej. el Arco, quitado el 23-12-2026) vuelve al estilo por defecto.
+  if (!ESTILOS_FICHA.some(([id]) => id === estilo)) estilo = ESTILO_FICHA_DEFECTO;
   const d = datosFicha({ carrera, valor, condiciones });
   const raiz = base ?? '';
   const [foto, logo] = await Promise.all([

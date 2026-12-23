@@ -310,7 +310,8 @@
   // La tipificación hecha en el CRM también queda en AdmisionGo: resultado y próximo contacto.
   async function anotarTipificacion(envio, medio) {
     const ahora = new Date();
-    const item = { id: `tip|${String(envio.telefono || envio.email).replace(/\s/g, '')}|${ahora.toISOString().slice(0, 16)}`, tipificacion: true, canal: envio.medio === 'correo' ? 'outlook' : 'whatsapp', nombre: envio.nombre, telefono: envio.telefono, email: envio.email, asunto: `Tipificado en CRM: Contactado · ${medio}`, contenido: `Contactado por ${medio}; próximo contacto agendado para mañana en el CRM.`, fecha: ahora.toISOString() };
+    const { admisiongoRecorriendo: rec } = await chrome.storage.local.get('admisiongoRecorriendo').catch(() => ({}));
+    const item = { origen: rec ? 'masivo' : 'uno a uno', id: `tip|${String(envio.telefono || envio.email).replace(/\s/g, '')}|${ahora.toISOString().slice(0, 16)}`, tipificacion: true, canal: envio.medio === 'correo' ? 'outlook' : 'whatsapp', nombre: envio.nombre, telefono: envio.telefono, email: envio.email, asunto: `Tipificado en CRM: Contactado · ${medio}`, contenido: `Contactado por ${medio}; próximo contacto agendado para mañana en el CRM.`, fecha: ahora.toISOString() };
     const { admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get('admisiongoRegistroExterno').catch(() => ({}));
     await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, item].slice(-500) }).catch(() => {});
     const { admisiongoTrabajados: t = {} } = await chrome.storage.local.get('admisiongoTrabajados').catch(() => ({}));
@@ -392,13 +393,14 @@
     if (firma === ultimaLectura) return;
     ultimaLectura = firma;
     const ahora = new Date();
+    const { admisiongoRecorriendo: recorriendo } = await chrome.storage.local.get('admisiongoRecorriendo').catch(() => ({}));
     const nuevos = [];
     for (const m of texto.matchAll(RE_PLANTILLA)) {
       const [linea, n, plantilla, dd, mm, hh, mi] = m;
       let anio = ahora.getFullYear();
       if (+mm > ahora.getMonth() + 1) anio -= 1; // diciembre visto en enero
       const fecha = new Date(anio, +mm - 1, +dd, +hh, +mi).toISOString();
-      nuevos.push({ id: `crm|${String(lead.telefono || lead.email).replace(/\s/g, '')}|${n}|${plantilla}|${dd}/${mm} ${hh}:${mi}`, canal: 'whatsapp_crm', nombre: lead.nombre, telefono: lead.telefono, email: lead.email, carrera: lead.carrera, asunto: `WhatsApp del CRM · plantilla ${n} (${plantilla})`, contenido: linea.trim(), fecha });
+      nuevos.push({ origen: recorriendo ? 'masivo' : 'uno a uno', id: `crm|${String(lead.telefono || lead.email).replace(/\s/g, '')}|${n}|${plantilla}|${dd}/${mm} ${hh}:${mi}`, canal: 'whatsapp_crm', nombre: lead.nombre, telefono: lead.telefono, email: lead.email, carrera: lead.carrera, asunto: `WhatsApp del CRM · plantilla ${n} (${plantilla})`, contenido: linea.trim(), fecha });
     }
     if (!nuevos.length) return;
     const { admisiongoRegistroExterno: cola = [], admisiongoRegistroVistos: vistos = [] } = await chrome.storage.local.get(['admisiongoRegistroExterno', 'admisiongoRegistroVistos']).catch(() => ({}));

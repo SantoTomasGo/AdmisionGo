@@ -277,6 +277,8 @@ export const interacciones = {
   conteos: () => { const m = {}; for (const i of cargar().interacciones) m[i.postulante_id] = (m[i.postulante_id] ?? 0) + 1; return r(m); },
   ultimas: () => { const m = {}; for (const i of cargar().interacciones) if (!m[i.postulante_id] || i.created_at > m[i.postulante_id].created_at) m[i.postulante_id] = i; return r(m); },
   registrar: (i) => upsert('interacciones', i, { owner: 'local' }),
+  // Todas las gestiones con el nombre del postulante (vista «Actividad»).
+  todas: () => { const d = cargar(); const pm = new Map(d.postulantes.map((p) => [p.id, p])); return r([...d.interacciones].sort((a, b) => b.created_at.localeCompare(a.created_at)).map((i) => ({ ...i, postulante: pm.get(i.postulante_id) ?? null }))); },
 };
 
 export const propuestas = {

@@ -297,3 +297,11 @@ Pendiente:
 
 - 23-12-2026 · extensión 3.0.95: botón «Abrir CRM» en la ventanita de la extensión (trae al frente la pestaña del CRM si existe; si no, abre https://www.crmstol.com/remarketing). Revisado visualmente; no probado en el Edge real.
 - 23-12-2026 · extensión 3.0.96: «WhatsApp Web en cola». En Iniciar recorrido hay un check para dejar el WhatsApp Web pendiente (de día hace correo/CRM/tipificación); la cola queda en chrome.storage (admisiongoColaWsp, solo en el PC). Botón de cápsula «📨 WhatsApp pendientes (N)»: busca cada lead en el buscador del CRM, envía con el mismo ritmo/tope diario y tipifica; si el lead ya estaba Contactado y el CRM no abre «Agendar», deja la nota del WhatsApp en «Notas» (crm.js: bandera sinEsperar, exporta agregarNotaPanel). Alto sugerido 21:00. Un lead que falla 2 veces sale de la cola. Simulador de carga OK; NO probado en el CRM real (falta confirmar que el buscador del CRM encuentre leads ya tipificados).
+- 23-12-2026 · web 2.13.102 / extensión 3.0.97:
+  - Fichas WhatsApp: se quitó «Arco» (H; si estaba elegido vuelve al defecto F). Nuevos: I Polaroid, J Duotono verde, K Mosaico (src/lib/fichaEstilos.js). Revisados en vista previa con foto real.
+  - Correo: diseños propios e independientes de la ficha (perfil.estilo_correo): Clásico, Destacado, Carta personal, Minimal (src/lib/correo.js ESTILOS_CORREO). Botones en Enviar información cuando el canal es correo. Revisados en vista previa.
+  - Página «Actividad» (#/actividad, en el menú): todas las gestiones por día, con filtros período/origen/canal/búsqueda, indicadores y línea de tiempo. Las gestiones nuevas guardan origen «uno a uno» o «masivo» (auto=1 del recorrido; tipificaciones y WhatsApp CRM según admisiongoRecorriendo). Lo anterior al 23-12 sale como «sin dato».
+  - Cápsula: vuelve a ser arrastrable desde cualquier zona sin botones y recuerda el lugar por página (admisiongoCapsulaLugar); doble clic en el título vuelve al lugar fijo. Probado con una página de prueba (arrastre y memoria tras recargar).
+  - Canva sin créditos de IA: no se usa (Eduardo no tiene premium).
+  - Investigación guardada en docs/investigacion/ (bloqueos de WhatsApp y mensajes con llamado a la acción).
+  - Pendiente: lector de la bandeja de WhatsApp Web (propuesto a Eduardo, esperando decisión), bajar el tope diario de WhatsApp Web.

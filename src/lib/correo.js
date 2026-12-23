@@ -21,7 +21,13 @@ export async function logoPng(base = '') {
 // HTML del correo (estándar de correo profesional: tabla de 640 px, estilos en línea, texto real y no imagen).
 // Estructura: banda verde con el logo oficial · banner de la carrera · mensaje · adjunto · firma · pie.
 // logo y banner son direcciones de imagen (cid: en el .eml, blob: en la vista previa).
-export function htmlCorreo({ cuerpo, firma = '', logo, banner, carrera, institucion, malla = false, cabecera = null }) {
+// Diseños de correo (23-12-2026), independientes del estilo de la ficha de WhatsApp.
+export const ESTILOS_CORREO = [['clasico', 'Clásico'], ['destacado', 'Destacado'], ['carta', 'Carta personal'], ['minimal', 'Minimal']];
+export const ESTILO_CORREO_DEFECTO = 'clasico';
+
+export function htmlCorreo({ cuerpo, firma = '', logo, banner, carrera, institucion, malla = false, cabecera = null, estilo = ESTILO_CORREO_DEFECTO }) {
+  if (!ESTILOS_CORREO.some(([id]) => id === estilo)) estilo = ESTILO_CORREO_DEFECTO;
+  if (estilo !== 'clasico') return htmlCorreoVariante({ cuerpo, firma, logo, banner, carrera, institucion, malla, cabecera, estilo });
   const corte = firma ? cuerpo.lastIndexOf(firma) : -1;
   const texto = corte >= 0 ? cuerpo.slice(0, corte) : cuerpo;
   const F = "font-family:Roboto,'Segoe UI',Arial,Helvetica,sans-serif";
@@ -49,6 +55,60 @@ ${adjunto}
 ${firma ? (/data-firma="institucional"/.test(firma) ? `<tr><td style="padding:20px 40px 32px">${firma}</td></tr>` : `<tr><td style="padding:16px 40px 32px;${F};font-size:14px;line-height:1.5;color:#1F2A28"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:3px solid #F26549;padding-left:14px">${firma}</td></tr></table></td></tr>`) : '<tr><td style="padding:0 0 24px"></td></tr>'}
 <tr><td bgcolor="#F5F8F7" style="background:#F5F8F7;padding:18px 40px;border-top:1px solid #E1EAE7;${F};font-size:12px;line-height:1.5;color:#6B7773">Recibes este correo porque conversaste con tu ejecutivo de admisión de Santo Tomás. Responde a este mismo correo para continuar tu proceso.</td></tr>
 </table></td></tr></table></body></html>`;
+}
+
+// Variantes del correo. Mismo estándar (tabla de 640 px, estilos en línea, texto real); el logo oficial
+// siempre va sobre verde (es blanco) y nunca se redibuja.
+function htmlCorreoVariante({ cuerpo, firma, logo, banner, carrera, institucion, malla, cabecera, estilo }) {
+  const corte = firma ? cuerpo.lastIndexOf(firma) : -1;
+  const texto = corte >= 0 ? cuerpo.slice(0, corte) : cuerpo;
+  const F = "font-family:Roboto,'Segoe UI',Arial,Helvetica,sans-serif";
+  const T = "font-family:Oswald,'Arial Narrow',Arial,sans-serif";
+  const alt = carrera ? `${carrera}${institucion ? ` · ${institucion}` : ''}` : 'Admisión 2027 · Santo Tomás';
+  const logoImg = (ancho) => (logo ? `<img src="${logo}" width="${ancho}" alt="Santo Tomás" style="display:block;width:${ancho}px;height:auto;border:0">` : `<span style="${F};font-size:16px;color:#FFFFFF;font-weight:bold">Santo Tomás</span>`);
+  const cabeceraVerde = (pad, ancho) => (cabecera ? `<tr><td style="padding:0;line-height:0"><img src="${cabecera}" width="640" alt="Santo Tomás · Admisión 2027" style="display:block;width:640px;max-width:100%;height:auto;border:0"></td></tr>`
+    : `<tr><td bgcolor="${VERDE}" style="background:${VERDE};padding:${pad}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="middle">${logoImg(ancho)}</td><td valign="middle" align="right" style="${F};font-size:11px;letter-spacing:1.5px;color:#B9DCD5;font-weight:bold">ADMISIÓN 2027</td></tr></table></td></tr>`);
+  const adjunto = (borde) => (malla ? `<tr><td style="padding:4px 40px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${borde};border-radius:8px"><tr><td width="44" valign="middle" style="padding:12px 0 12px 14px"><div style="width:30px;height:36px;border-radius:4px;background:#F26549;${F};font-size:9px;line-height:36px;font-weight:bold;color:#FFFFFF;text-align:center">PDF</div></td><td valign="middle" style="padding:12px 14px;${F};font-size:13px;line-height:1.45;color:#4A5753"><b style="color:${VERDE}">Malla curricular adjunta</b><br>Revisa las asignaturas de la carrera en el archivo PDF de este correo.</td></tr></table></td></tr>` : '');
+  const firmaHtml = (borde) => (firma ? (/data-firma="institucional"/.test(firma) ? `<tr><td style="padding:20px 40px 32px">${firma}</td></tr>` : `<tr><td style="padding:16px 40px 32px;${F};font-size:14px;line-height:1.5;color:#1F2A28"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:3px solid ${borde};padding-left:14px">${firma}</td></tr></table></td></tr>`) : '<tr><td style="padding:0 0 24px"></td></tr>');
+  const pie = (fondo, color) => `<tr><td bgcolor="${fondo}" style="background:${fondo};padding:18px 40px;${F};font-size:12px;line-height:1.5;color:${color}">Recibes este correo porque conversaste con tu ejecutivo de admisión de Santo Tomás. Responde a este mismo correo para continuar tu proceso.</td></tr>`;
+  const llamado = `<tr><td align="left" style="padding:4px 40px 20px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#F26549" style="background:#F26549;border-radius:999px;padding:13px 26px;${F};font-size:14px;font-weight:bold;letter-spacing:.5px;color:#FFFFFF">Responde este correo y te asesoro</td></tr></table></td></tr>`;
+  const envolver = (fondoPagina, filas, extra = '') => `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><title>${esc(alt)}</title></head>
+<body style="margin:0;padding:0;background:${fondoPagina};-webkit-text-size-adjust:100%">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${fondoPagina}" style="background:${fondoPagina}"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px;max-width:100%;background:#FFFFFF;border-collapse:separate;${extra}">
+${filas}
+</table></td></tr></table></body></html>`;
+  const imgBanner = banner ? `<img src="${banner}" width="640" alt="${esc(alt)}" style="display:block;width:640px;max-width:100%;height:auto;border:0">` : '';
+
+  if (estilo === 'destacado') {
+    // Destacado: banner, franja verde con el nombre de la carrera en grande, mensaje y botón coral.
+    return envolver('#E6EFEC', `${cabeceraVerde('16px 40px', 130)}
+${imgBanner ? `<tr><td style="padding:0;line-height:0">${imgBanner}</td></tr>` : ''}
+${carrera ? `<tr><td bgcolor="${VERDE}" style="background:${VERDE};padding:22px 40px 24px;border-bottom:5px solid #F26549"><div style="${F};font-size:11px;letter-spacing:2px;font-weight:bold;color:#F26549">TU CARRERA</div><div style="${T};font-size:28px;line-height:1.15;font-weight:bold;color:#FFFFFF;text-transform:uppercase;margin-top:4px">${esc(carrera)}</div>${institucion ? `<div style="${F};font-size:14px;color:#B9DCD5;margin-top:4px">${esc(institucion)}</div>` : ''}</td></tr>` : ''}
+<tr><td style="padding:30px 40px 14px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
+${llamado}
+${adjunto('#D7E3DF')}
+${firmaHtml('#F26549')}
+${pie('#00362F', '#B9DCD5')}`, 'border-radius:12px;overflow:hidden');
+  }
+  if (estilo === 'carta') {
+    // Carta personal: sin banner publicitario; franja verde fina con el logo, texto amplio y firma destacada.
+    return envolver('#F4F6F5', `${cabeceraVerde('12px 44px', 110)}
+<tr><td style="padding:0;line-height:0;font-size:0"><div style="height:4px;background:#F26549"></div></td></tr>
+${carrera ? `<tr><td style="padding:30px 48px 0;${F};font-size:12px;letter-spacing:1.5px;font-weight:bold;color:#008272">SOBRE ${esc(String(carrera).toUpperCase())}</td></tr>` : ''}
+<tr><td style="padding:14px 48px 18px;${F};font-size:16px;line-height:1.7;color:#22302D">${texto}</td></tr>
+${adjunto('#E1EAE7')}
+${firmaHtml('#004F45')}
+${pie('#FFFFFF', '#8A9592')}`, 'border:1px solid #E1EAE7');
+  }
+  // Minimal: blanco, sin tarjeta; banner con bordes redondeados dentro del margen y línea verde.
+  return envolver('#FFFFFF', `${cabeceraVerde('14px 40px', 120)}
+${imgBanner ? `<tr><td style="padding:24px 40px 0;line-height:0"><img src="${banner}" width="560" alt="${esc(alt)}" style="display:block;width:560px;max-width:100%;height:auto;border:0;border-radius:10px"></td></tr>` : ''}
+<tr><td style="padding:26px 40px 14px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
+${adjunto('#E6ECEA')}
+${firmaHtml('#009C88')}
+<tr><td style="padding:0 40px"><div style="height:1px;background:#E1EAE7"></div></td></tr>
+${pie('#FFFFFF', '#8A9592')}`);
 }
 
 // La ficha va en JPEG dentro del correo: pesa ~6 veces menos que el PNG y se ve igual.
@@ -89,13 +149,14 @@ async function b64Blob(blob) {
   return btoa(s);
 }
 
-export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [] }) {
+export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], estilo }) {
   // Las imágenes van incrustadas: el HTML las referencia con el mismo CID de cada parte.
   const contenido = prepararImagenesHtml(htmlCorreo({
     cuerpo,
     firma,
     carrera,
     institucion,
+    estilo,
     malla: adjuntos.length > 0,
     logo: logoBlob ? 'cid:logo@admision-st' : null,
     banner: bannerBlob ? 'cid:banner@admision-st' : null,
@@ -194,9 +255,9 @@ async function cabeceraCorreo(logoBlob) {
   for (let i = txt.length - 1; i >= 0; i--) { g.fillText(txt[i], x, H / 2); x -= g.measureText(txt[i]).width + 1.5 * esc; }
   return c.toDataURL('image/png');
 }
-export async function abrirEnOutlookWeb({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], nombre, telefono }) {
+export async function abrirEnOutlookWeb({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], nombre, telefono, estilo }) {
   if (!document.documentElement.dataset.admisionExt) return { ok: false, motivo: 'Para usar Outlook web necesitas la extensión de AdmisionGo activa.' };
-  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, malla: adjuntos.length > 0, logo: await imagenParaCorreo(logoBlob, '#004F45'), cabecera: await cabeceraCorreo(logoBlob).catch(() => null), banner: await imagenParaCorreo(bannerBlob) });
+  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, estilo, malla: adjuntos.length > 0, logo: await imagenParaCorreo(logoBlob, '#004F45'), cabecera: await cabeceraCorreo(logoBlob).catch(() => null), banner: await imagenParaCorreo(bannerBlob) });
   const adj = [];
   for (const a of adjuntos) if (a?.blob) adj.push({ nombre: a.nombre, tipo: a.blob.type || 'application/pdf', datos: (await aDataUrl(a.blob)).split(',')[1] });
   const id = `owa-${Date.now()}`;

@@ -1,7 +1,7 @@
 // Envíos hechos fuera de AdmisionGo (por ahora: WhatsApp del CRM) que la extensión detecta en el
 // panel del lead. Se incorporan al registro personal: se busca al postulante por teléfono o correo
 // (o se crea) y se anota la gestión con su fecha real, sin duplicar.
-import { postulantes, interacciones } from './datos.js';
+import { postulantes, interacciones, modoLocal } from './datos.js';
 import { enDias } from './seguimiento.js';
 
 export async function incorporarExternos(items = []) {
@@ -18,7 +18,7 @@ export async function incorporarExternos(items = []) {
       }
       const previas = await interacciones.de(pid);
       if (!previas.some((i) => i.contenido === it.contenido && i.canal === it.canal)) {
-        await interacciones.registrar({ postulante_id: pid, canal: it.canal, tipo: it.tipificacion ? 'tipificacion' : 'seguimiento', asunto: it.asunto, contenido: it.contenido, created_at: it.fecha });
+        await interacciones.registrar({ postulante_id: pid, canal: it.canal, tipo: it.tipificacion ? 'tipificacion' : 'seguimiento', asunto: it.asunto, contenido: it.contenido, created_at: it.fecha, ...(modoLocal && it.origen ? { origen: it.origen } : {}) });
       }
       if (it.sinWhatsApp) {
         const p = await postulantes.uno(pid);
