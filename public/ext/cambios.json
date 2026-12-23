@@ -2,6 +2,16 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.127",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Masivo y WhatsApp pendientes: antes de escribirle a cada cliente espera a que cargue su conversación y revisa si pidió la baja (también el botón «Darme de baja» de la plantilla). Antes se revisaba demasiado pronto y se escapaban bajas recientes.",
+        "Tipificar en el recorrido: si el CRM no acepta el agendamiento, lee el error, acorta la nota y reintenta; ya no espera 10 minutos.",
+        "Si aun así no se puede tipificar, espera 3 min por si lo haces tú, lo deja en «📋 Por tipificar» y sigue con el siguiente cliente (el recorrido ya no se queda parado).",
+        "La extensión ya no se actualiza sola mientras hay un recorrido, masivo o repaso en marcha."
+      ]
+    },
+    {
       "version": "3.0.126",
       "fecha": "2026-12-23",
       "cambios": [

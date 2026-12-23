@@ -614,3 +614,10 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - src/lib/bandejas.js: la columna «Respondió / En conversación» ya no fuerza «Responder ahora» si lo último fue nuestro; el sello «Pendiente de respuesta» de la tarjeta sí lo fuerza. Test nuevo (10/10 en shim).
 - Bandejas.jsx: franja «✓ Bandeja al día» / «⚠ tiene X min sin actualizar» con «Actualizar ahora» y check «Actualizar sola cada 30 min» (lun–sáb 8–21 h, mientras la pestaña está abierta; recordado en localStorage `st-bandejas-auto`).
 - No probado aún en el navegador de Eduardo: la lectura completa con la extensión nueva (debe decir N de N por columna).
+
+## 3.0.127 — Masivo: bajas recientes, tipificación trabada y actualización a mitad de recorrido (23-12-2026)
+- Log real de Eduardo: el masivo le envió plantilla CRM + correo y tipificó a una clienta que había respondido «Darme de baja» 13 min antes. Causa: `BAJA_FICHA` se revisaba apenas `abrirLead` devolvía, pero la conversación del panel de Remarketing carga ~0,8 s después (medido). Nuevo `bajaEnPanel()` espera el bloque de conversación («Todos (n)», «Abrir chat en Flujo…») y busca también la respuesta rápida sola en su línea (`BAJA_LINEA`). Se usa en el masivo y en el repaso de WhatsApp pendientes (saca de la cola y anota en No contactar). Probado sin falsos positivos en 3 leads con la misma plantilla.
+- Tipificación trabada: el popup «Agendar próxima llamada» no se cerró tras el clic (en el bundle del CRM, `onError` muestra un toast «Error» y deja el popup abierto; las notas largas del correo son la sospecha). crm.js: en autoConfirmar reintenta con nota de 450 caracteres y luego sin nota (la nota completa igual va a «Notas»); espera de cierre 45 s en vez de 10 min.
+- recorrido.js: si sigue sin tipificar, espera 3 min a Eduardo, guarda en `admisiongoPorTipificar` (con el envío) y sigue; botón «📋 Por tipificar (N)» (grupo Tipificar) los retoma.
+- fondo.js: la activación automática de versión no ocurre si `admisiongoRecorriendo` y hay pestaña del CRM (antes cortó el masivo parado).
+- Pendiente de ver en vivo: cuál era el error exacto del CRM (ahora queda escrito en la cápsula).

@@ -261,12 +261,27 @@
     // Recorrido automático: confirma solo (si el Tipo quedó bien elegido).
     if (globalThis.AdmisionGoCrm?.autoConfirmar && confirmar && !faltaMedio) {
       await pausa(1200);
-      if (confirmar.isConnected) { clic(confirmar); setCapsule('confirmando', 'Agendar y cambiar estado'); }
+      // Si el CRM rechaza el agendamiento (aviso rojo «Error …», p. ej. una nota muy larga del correo), el popup
+      // queda abierto: se lee el error, se acorta la nota y se reintenta; al final, sin nota (va igual a «Notas»).
+      const errorCrm = () => Array.from(document.querySelectorAll('[role="status"], [role="alert"], li[data-state="open"], [data-sonner-toast], .destructive'))
+        .map((e) => (e.innerText || '').trim()).filter((t) => /error|no se pudo|inválid|demasiado|too long|violates/i.test(t)).at(-1) || '';
+      const notas = [envio.texto, String(envio.texto || '').replace(/\s+/g, ' ').slice(0, 450) + ((envio.texto || '').length > 450 ? '…' : ''), ''];
+      for (let i = 0; i < notas.length && confirmar.isConnected && dialogo.isConnected; i++) {
+        if (i > 0) {
+          const e = errorCrm();
+          setCapsule('reintento', `el CRM no aceptó el agendamiento${e ? ` («${e.replace(/\s+/g, ' ').slice(0, 120)}»)` : ''}; ${i === 1 ? 'acorto la nota' : 'pruebo sin nota (queda igual en «Notas» del lead)'} y confirmo otra vez`);
+          if (nota.isConnected) fijarValor(nota, notas[i]);
+          await pausa(800);
+        }
+        clic(confirmar); setCapsule('confirmando', 'Agendar y cambiar estado');
+        if (await esperar(() => !dialogo.isConnected || !visible(dialogo), 9000, 300)) break;
+      }
     }
     setCapsule('listo para confirmar', faltaMedio ? `elige ${medio} en Tipo (marcado en coral) y presiona "Agendar y cambiar estado"` : 'revisa y presiona "Agendar y cambiar estado"');
     const b = botonCapsula('Confirmar en CRM', () => { b.remove(); if (confirmar?.isConnected) { clic(confirmar); setCapsule('confirmando', 'esperando al CRM'); } else setCapsule('error', 'el popup ya se cerró'); }, true);
     // Monitorea el cierre del popup y el nuevo estado del lead.
-    const cerrado = await esperar(() => !dialogo.isConnected || !visible(dialogo), 10 * 60000, 400);
+    // En el recorrido no se espera 10 min: si tras los reintentos sigue abierto, el recorrido decide (ver recorrido.js).
+    const cerrado = await esperar(() => !dialogo.isConnected || !visible(dialogo), globalThis.AdmisionGoCrm?.autoConfirmar ? 45000 : 10 * 60000, 400);
     b.remove();
     if (!cerrado) return setCapsule('aviso', 'el popup sigue abierto');
     // Siempre: la misma nota también en el bloque «Notas» del panel del lead.

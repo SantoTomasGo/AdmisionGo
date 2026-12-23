@@ -60,6 +60,12 @@
   let pendienteFlujo = null;
   const bTerm = botonCapsula('⏯ Terminar flujo', () => terminarPendiente(), { principal: true, grupo: 'Recorrido y masivo' });
   bTerm.title = 'Completa solo los pasos que le faltaron al último cliente (WhatsApp, correo, tipificar, cerrar ficha)';
+  // Por tipificar (23-12-2026): si el CRM no deja tipificar a un lead (popup que no se cierra), el recorrido ya
+  // no se queda parado: espera 3 min por si lo haces tú, lo anota aquí y sigue. Este botón los retoma uno a uno.
+  let nPorTip = 0;
+  leer('admisiongoPorTipificar', []).then((l) => { nPorTip = l.length; mostrarControles(); });
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoPorTipificar) { nPorTip = (c.admisiongoPorTipificar.newValue || []).length; mostrarControles(); } });
+  const bPorTip = botonCapsula('📋 Por tipificar', () => repasoPorTipificar(), { principal: true, grupo: 'Tipificar' });
   const bDejar = botonCapsula('Dejar así', () => ponerPendiente(null), { grupo: 'Recorrido y masivo' });
   bDejar.title = 'Olvida el flujo a medias de ese cliente';
   const textoTerm = (a) => `⏯ Terminar flujo de ${String(a.lead.nombre || 'cliente').split(/\s+/).slice(0, 2).join(' ')}`;
@@ -75,6 +81,7 @@
     bStop.style.display = corriendo || flujoUnoEnCurso ? '' : 'none';
     bAlto.style.display = corriendo ? '' : 'none';
     bCola.style.display = !corriendo && nCola > 0 ? '' : 'none';
+    bPorTip.style.display = !corriendo && nPorTip > 0 ? '' : 'none'; bPorTip.textContent = `📋 Por tipificar (${nPorTip})`;
     bTerm.style.display = bDejar.style.display = !corriendo && !flujoUnoEnCurso && pendienteFlujo ? '' : 'none';
     publicarEstado();
   };
@@ -177,6 +184,16 @@
   const bajaDe = (f) => noContactar[String(f?.telefono || '').replace(/\D/g, '').slice(-9)] || null;
   // En la ficha del CRM también sale texto nuestro: aquí solo cuentan frases que dice el cliente en primera persona.
   const BAJA_FICHA = /(d[ae]rme de baja|d[eé]nme de baja|no me (escriban|contacten|llamen|molesten|manden|env[ií]en)|dejen de (escribirme|mandarme|enviarme|llamarme|molestarme)|no quiero (recibir|que me)|(eliminen|borren) mis datos)/i;
+  // Antes de cada envío: la conversación de la ficha (WhatsApp, Flujo Outbound) carga unos segundos después
+  // que el panel. Se espera a que aparezca y se busca la baja, también la respuesta rápida «Darme de baja»
+  // de la plantilla (sola en su línea). Si el cliente la marcó minutos antes, igual se detecta (falla 23-12-2026).
+  const BAJA_LINEA = /^\s*(baja|darme de baja|dar de baja|stop|no me interesa,? (darme|dame) de baja)\s*[.!]*\s*$/im;
+  async function bajaEnPanel() {
+    await esperar(() => { const t = panel()?.innerText || ''; return /Todos \(\d+\)|Abrir chat en Flujo|Ver historial completo|Sin conversaci/i.test(t); }, 6000);
+    await pausa(400);
+    const t = panel()?.innerText || '';
+    return (t.match(BAJA_FICHA) || t.match(BAJA_LINEA) || [])[0]?.trim() || '';
+  }
   async function anotarBaja(lead, frase) {
     await chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: lead.telefono, nombre: lead.nombre, email: lead.email || '', frase, origen: 'masivo' }).catch(() => {});
   }
@@ -431,9 +448,41 @@
     } finally { C.autoConfirmar = false; }
     if (detener) return;
     if (!tipificado()) {
-      log('falta tipificar', `${lead.nombre}: tipifícalo tú como Contactado en el CRM. El recorrido sigue cuando quede tipificado (o presiona Siguiente)`);
-      await esperarO(tipificado);
+      log('falta tipificar', `${lead.nombre}: el CRM no aceptó la tipificación. Tienes 3 min para tipificarlo tú; si no, lo anoto en «📋 Por tipificar» y sigo con el siguiente`);
+      await esperarO(tipificado, 3 * 60000, `tipifica a ${lead.nombre} o sigo en`);
+      if (!tipificado() && !detener && !reintentandoPorTip) {
+        const envio = await leer('admisiongoUltimoEnvio', null);
+        const lista = (await leer('admisiongoPorTipificar', [])).filter((x) => !mismoTelefono(x.telefono, lead.telefono));
+        lista.push({ nombre: lead.nombre, telefono: lead.telefono, email: lead.email || '', envio, fecha: Date.now() });
+        await guardar('admisiongoPorTipificar', lista);
+        const d = dialogoAgendar(); const cancelar = d && Array.from(d.querySelectorAll('button')).find((b) => /^Cancelar$/i.test(textoDe(b)));
+        if (cancelar) { clic(cancelar); await pausa(800); }
+        log('por tipificar', `${lead.nombre}: quedó en «📋 Por tipificar» (${lista.length}); sigo con el siguiente. El envío ya salió: no se repite`);
+      }
     }
+  }
+  let reintentandoPorTip = false;
+  async function repasoPorTipificar() {
+    if (corriendo) return;
+    corriendo = true; detener = false; pausado = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
+    reintentandoPorTip = true;
+    try {
+      for (const item of await leer('admisiongoPorTipificar', [])) {
+        if (detener) break;
+        log('por tipificar', `${item.nombre}: buscándolo en el CRM`);
+        if (item.envio) await guardar('admisiongoUltimoEnvio', { ...item.envio, hecho: false });
+        let f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, item.telefono));
+        if (!f) f = await buscarEnCrm(item);
+        const lead = f ? await abrirLead(f) : null;
+        if (!lead) { log('por tipificar', `${item.nombre}: no lo encontré; queda en la lista`); continue; }
+        await tipificarLead(lead);
+        if (detener) break;
+        const ok = (await leer('admisiongoUltimoEnvio', null))?.hecho === true && !dialogoAgendar();
+        if (ok) { await guardar('admisiongoPorTipificar', (await leer('admisiongoPorTipificar', [])).filter((x) => !mismoTelefono(x.telefono, item.telefono))); log('por tipificar', `${item.nombre}: tipificado ✓`); }
+        await cerrarPanel();
+      }
+    } catch (e) { log('error', `por tipificar: ${e.message}`); }
+    finally { reintentandoPorTip = false; corriendo = false; mostrarControles(); guardar('admisiongoRecorriendo', false); }
   }
 
   // ---------- Alto programado (decisión de Eduardo, 22-12-2026) ----------
@@ -756,7 +805,7 @@
         hechos.add(f.telefono.replace(/\D/g, ''));
         const lead = await abrirLead(f);
         if (!lead) { log('aviso', `no pude abrir a ${f.nombre}; sigo con el siguiente`); continue; }
-        const fraseBaja = ((panel()?.innerText || '').match(BAJA_FICHA) || [])[0];
+        const fraseBaja = await bajaEnPanel();
         if (fraseBaja) { await anotarBaja(lead, fraseBaja); res.bajas = (res.bajas || 0) + 1; log('no contactar', `${lead.nombre} pidió la baja («${fraseBaja}»): no le escribo y queda en «No contactar»`); await cerrarPanel(); continue; }
         n += 1; res.leads = n;
         const deT = proy.total ? ` de ${Math.max(proy.total, n)}` : '';
@@ -966,6 +1015,8 @@
         if (!f) f = await buscarEnCrm(item);
         const lead = f ? await abrirLead(f) : null;
         if (!lead) { await fallaEnCola(item, 'no lo encontré en el buscador del CRM'); continue; }
+        const bajaCola = await bajaEnPanel();
+        if (bajaCola) { await anotarBaja(lead, bajaCola); log('no contactar', `${item.nombre} pidió la baja («${bajaCola}»): lo saco de la cola sin escribirle`); await sacarDeCola(item); await cerrarPanel(); continue; }
         paso('WhatsApp Web');
         const enviado = await porWhatsAppWeb(lead);
         if (detener) break;

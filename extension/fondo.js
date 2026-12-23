@@ -561,6 +561,9 @@ chrome.alarms?.onAlarm.addListener(async (a) => {
   const { admisiongoLog: l = [] } = await chrome.storage.local.get('admisiongoLog').catch(() => ({}));
   const ultima = l.at(-1)?.t || 0;
   if (Date.now() - ultima < 3 * 60000) return; // atendiendo: se reintenta en 2 minutos
+  // Nunca durante un recorrido / masivo / repaso (23-12-2026: una activación cortó un masivo parado en «Agendar»).
+  const { admisiongoRecorriendo } = await chrome.storage.local.get('admisiongoRecorriendo').catch(() => ({}));
+  if (admisiongoRecorriendo && (await chrome.tabs.query({ url: 'https://www.crmstol.com/*' }).catch(() => [])).length) return;
   await registrar({ t: Date.now(), pagina: 'flujo', stage: 'actualizada', detail: `versión ${nueva} activada sola` });
   setTimeout(() => chrome.runtime.reload(), 300);
 });
