@@ -569,3 +569,7 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 
 ## 2.13.136 — Sin selector grande de IA arriba (23-12-2026)
 - Bandejas: se quitó «Consultar a la IA» de arriba; Claude por defecto y cada tarjeta tiene su desplegable. Arriba queda solo una línea chica con «Sin datos personales» y el estado de MÍMIR.
+
+## 2.13.137 — Bandejas: «⚡ Actualización rápida (~1 min)» y «🔎 Actualización profunda (~5 min)» (23-12-2026)
+- Solo nombres y explicación: rápida = modo 'rapido' (nuevos/cambiados/48 h); profunda = modo 'todo' (abre todos, como antes). Guía actualizada.
+- 2.13.136: el paso deploy-pages falló una vez (transitorio); se reintentó con un commit vacío y quedó publicado.

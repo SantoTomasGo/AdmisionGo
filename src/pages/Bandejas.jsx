@@ -161,8 +161,9 @@ export default function Bandejas() {
       </header>
 
       <div className="bj-barra">
-        <button type="button" className="btn pri" onClick={() => leer(['outbound', 'meta'])} title="Abre solo las tarjetas nuevas, las que cambiaron y las con movimiento en 48 h; el resto usa lo ya leído. La primera del día es completa. Solo lectura">Actualizar rápido (solo lo que cambió)</button>
-        <button type="button" className="btn" onClick={() => leer(['outbound', 'meta'], 'todo')} title="Abre todas las tarjetas de Outbound y Meta, una por una (unos 5 minutos). Solo lectura">Leer todo (completo)</button>
+        <button type="button" className="btn pri" onClick={() => leer(['outbound', 'meta'])} title="Abre solo las tarjetas nuevas, las que cambiaron y las con movimiento en 48 h; el resto usa lo ya leído. La primera del día es completa. Solo lectura">⚡ Actualización rápida (~1 min)</button>
+        <button type="button" className="btn" onClick={() => leer(['outbound', 'meta'], 'todo')} title="Abre todas las tarjetas de Outbound y Meta, una por una (unos 5 minutos). Solo lectura">🔎 Actualización profunda (~5 min)</button>
+        <small className="bj-modos">Rápida: abre solo los clientes nuevos o con movimiento y reutiliza el resto. Profunda: abre y vuelve a leer todos los clientes, uno por uno (la primera del día siempre es profunda).</small>
         <button type="button" className="btn" onClick={() => leer(['outbound'])}>Solo Outbound</button>
         <button type="button" className="btn" onClick={() => leer(['meta'])}>Solo Meta</button>
         <span className="bj-fecha">{fechas.length ? `Última lectura: ${fechas.join(' · ')}` : 'Aún no se ha leído el CRM.'}</span>
