@@ -728,3 +728,6 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .bj-pasos li.vacio { opacity: .6; cursor: default; }
 .bj-plan-actual { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #bfe0d8; }
 .bj-plan-n { margin: 0 0 8px; font: 600 15px 'Roboto Condensed', sans-serif; color: #F26549; }
+.bj-lead.baja { background: #fbe4e8; border: 2px solid #a3263a; border-left-width: 6px; }
+.bj-lead.baja .btn[disabled] { background: #eeeeee; color: #9a9a9a; border-color: #dddddd; cursor: not-allowed; }
+.bj-lead.baja .bj-sug { color: #7d1a2b; }

@@ -43,4 +43,10 @@ describe('bandejas del CRM', () => {
     const plan = planDeAccion([baja, meta, clasificar({ columna: 'En proceso de matrícula', mensajes: [] })]);
     expect(plan.cola.map((x) => x.prioridad)).toEqual(['matricula', 'nuevo_interes']);
   });
+  it('saludo automático de otra empresa: no trabajar, no cuenta como responder', () => {
+    const l = clasificar({ columna: 'En proceso', mensajes: [m('out', 'Hola Marcos', 0.1), m('in', 'Gracias por comunicarte con diversion_tomygames. Favor si nos hablas para cotización…', 0.08)] });
+    expect(l.prioridad).toBe('auto');
+    expect(l.noTrabajar).toBe(true);
+    expect(planDeAccion([l]).cola.length).toBe(0);
+  });
 });

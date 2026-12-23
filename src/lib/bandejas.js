@@ -8,8 +8,9 @@ export const PRIORIDADES = [
   ['matricula', 'Cerrar matrícula', 'Está en proceso de matrícula o esperando documentos', '#004F45'],
   ['retomar', 'Retomar conversación', 'Respondió antes; lo último lo enviamos nosotros', '#008272'],
   ['reactivar', 'Reactivar', 'Nunca ha respondido un mensaje', '#009C88'],
-  ['baja', 'No contactar', 'Pidió la baja: la extensión ya no le escribe', '#a3263a'],
   ['esperar', 'Esperar', 'Se le escribió hace menos de 48 h (regla anti-spam del CRM)', '#8A9A96'],
+  ['auto', 'Respuesta automática', 'Contestó un bot de WhatsApp Business, no una persona: no trabajar', '#a3263a'],
+  ['baja', 'No contactar', 'Pidió la baja: la extensión ya no le escribe', '#a3263a'],
   ['cerrado', 'Cerrados', 'Matriculado o perdido', '#B5BFBC'],
 ];
 const ORDEN = Object.fromEntries(PRIORIDADES.map(([id], i) => [id, i]));
@@ -44,7 +45,10 @@ export function plantillasDe(l, enviosExt = []) {
   return out.filter((x) => { const k = `${x.nombre}|${x.hace}`; if (vistas.has(k)) return false; vistas.add(k); return true; });
 }
 
-const real = (m) => m.dir === 'in' && !m.formulario;
+// Respuestas automáticas de WhatsApp Business (saludo de una empresa), no de una persona.
+export const AUTO = /gracias por (comunicarte|contactarte|escribirnos|tu mensaje|su mensaje)|este es un mensaje autom[aá]tico|respuesta autom[aá]tica|nuestro horario de atenci[oó]n|(te|le) responderemos (a la brevedad|pronto|lo antes)|en este momento no (podemos|estamos)|fuera de(l)? horario/i;
+const esAuto = (m) => m.dir === 'in' && !m.formulario && AUTO.test(m.texto || '');
+const real = (m) => !esAuto(m) && m.dir === 'in' && !m.formulario;
 const ultimo = (lista, f) => { for (let i = lista.length - 1; i >= 0; i--) if (f(lista[i])) return lista[i]; return null; };
 export const nueve = (t) => String(t || '').replace(/\D/g, '').slice(-9);
 
@@ -61,8 +65,12 @@ export function clasificar(l, miNombre = '', noContactar = {}, enviosExt = []) {
   // Plantillas seguidas sin que el cliente responda entre medio.
   let sinRespuesta = 0;
   for (const m of ms) { if (real(m)) sinRespuesta = 0; else if (m.dir === 'out' && (m.plantilla || /Plantilla de WhatsApp enviada/.test(m.texto || ''))) sinRespuesta += 1; }
+  // Lo último que llegó del lead es un saludo automático de empresa (y nada escrito por una persona después).
+  const ultInAny = ultimo(ms, (m) => m.dir === 'in' && !m.formulario);
+  const auto = ultInAny && esAuto(ultInAny) ? ultInAny : null;
   let prioridad;
   if (baja) prioridad = 'baja';
+  else if (auto) prioridad = 'auto';
   else if (/matriculado|perdido/i.test(col)) prioridad = 'cerrado';
   else if ((ultimoMsg && real(ultimoMsg)) || /respondi[oó]|en conversaci[oó]n/i.test(col)) prioridad = 'responder';
   else if (/proceso de matr|espera de documentos/i.test(col)) prioridad = 'matricula';
@@ -82,7 +90,7 @@ export function clasificar(l, miNombre = '', noContactar = {}, enviosExt = []) {
   // Ventana de 24 h de WhatsApp: abierta solo si el lead escribió hace menos de un día.
   const ventanaAbierta = Boolean(ultIn && (ultIn.dias ?? 99) < 1);
   const sinWhatsApp = (l.avisos || []).some((a) => /aún no tiene conversación/i.test(a));
-  const comoEscribir = ['cerrado', 'esperar', 'baja'].includes(prioridad) ? ''
+  const comoEscribir = ['cerrado', 'esperar', 'baja', 'auto'].includes(prioridad) ? ''
     : ventanaAbierta ? 'Ventana de 24 h abierta: responde en el chat del CRM.'
     : sinWhatsApp ? 'No tiene conversación de WhatsApp: escríbele por WhatsApp Web o invítalo desde el CRM.'
     : 'Ventana cerrada: parte con la plantilla del CRM o por WhatsApp Web.';
@@ -91,7 +99,8 @@ export function clasificar(l, miNombre = '', noContactar = {}, enviosExt = []) {
   // Ofertas que hizo otro asesor (porcentajes): confirmar vigencia antes de repetirlas.
   const ofertas = [...new Set(ms.filter((m) => m.dir === 'out').flatMap((m) => (m.texto || '').match(/\d{1,3} ?% [^.,\n]{0,40}/g) || []))].slice(0, 3);
   if (prioridad === 'baja') { categoria = ''; motivo = `Pidió la baja: «${baja}». No le escribas.`; }
-  return { ...l, baja, plantillas, sinRespuesta, prioridad, categoria, motivo, ultimoMsg, ultIn, ultForm, ultOut, ventanaAbierta, sinWhatsApp, comoEscribir, asesoresPrevios, ofertas };
+  if (prioridad === 'auto') { categoria = ''; motivo = 'Le contestó un mensaje automático de WhatsApp Business (otra empresa o número equivocado), no una persona. No lo trabajes.'; }
+  return { ...l, baja, auto, noTrabajar: ['baja', 'auto'].includes(prioridad), plantillas, sinRespuesta, prioridad, categoria, motivo, ultimoMsg, ultIn, ultForm, ultOut, ventanaAbierta, sinWhatsApp, comoEscribir, asesoresPrevios, ofertas };
 }
 
 // Une Outbound y Meta, quita duplicados (mismo teléfono y carrera) y ordena por urgencia.

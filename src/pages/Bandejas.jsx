@@ -111,16 +111,17 @@ export default function Bandejas() {
     const h = historial[nueve(l.telefono)];
     const ultH = h?.lista?.[0];
     return (
-      <li key={k} className={`bj-lead${atendidoHoy(l) ? ' hecho' : ''}${l.prioridad === 'baja' ? ' baja' : ''}`} style={{ '--p': p?.[3] }}>
+      <li key={k} className={`bj-lead${atendidoHoy(l) ? ' hecho' : ''}${l.noTrabajar ? ' baja' : ''}`} style={{ '--p': p?.[3] }}>
         <div className="bj-cab">
           <div>
             <b>{l.nombre || l.telefono}</b>
             <span className="bj-meta">{[l.telefono, l.carrera, l.origen === 'meta' ? 'Meta' : 'Outbound', `columna «${l.columna}»`].filter(Boolean).join(' · ')}</span>
           </div>
-          <span className="bj-prio">{l.prioridad === 'baja' ? '⛔ No trabajar' : p?.[1]}</span>
+          <span className="bj-prio">{l.noTrabajar ? `⛔ No trabajar · ${p?.[1]}` : p?.[1]}</span>
         </div>
         {l.prioridad === 'baja' && <p className="bj-baja">⛔ Pidió la baja: «{recorte(l.baja, 120)}». La extensión ya no le escribe.</p>}
-        {ult && l.prioridad !== 'baja' && <p className="bj-ult">{ult.dir === 'in' ? (ult.formulario ? '📝 Llenó el formulario' : '💬 Te escribió') : '↗ Lo último fue nuestro'} {ult.hace}: «{recorte(ult.texto)}»</p>}
+        {l.prioridad === 'auto' && <p className="bj-baja">⛔ Respuesta automática de otra empresa: «{recorte(l.auto.texto, 120)}» ({l.auto.hace}). No es el cliente respondiendo.</p>}
+        {ult && !l.noTrabajar && <p className="bj-ult">{ult.dir === 'in' ? (ult.formulario ? '📝 Llenó el formulario' : '💬 Te escribió') : '↗ Lo último fue nuestro'} {ult.hace}: «{recorte(ult.texto)}»</p>}
         <p className="bj-sug"><b>Qué hacer:</b> {l.motivo} {l.comoEscribir}</p>
         <div className="bj-plant">
           <span>Plantillas recibidas: <b>{l.plantillas.length}</b>{l.sinRespuesta >= 3 ? ` · ⚠ ${l.sinRespuesta} seguidas sin que responda` : ''}</span>
@@ -130,11 +131,14 @@ export default function Bandejas() {
         {l.ofertas.length > 0 && <p className="bj-nota bj-ojo">Le ofrecieron «{l.ofertas.join('», «')}». Confirma que siga vigente antes de repetirlo.</p>}
         <p className="bj-nota">En tu AdmisionGo: {ultH ? <>{h.lista.length} registro(s) · último: {ultH.asunto || ultH.canal} ({fecha(ultH.created_at)})</> : 'sin registros todavía'}{atendidoHoy(l) ? ' · ✓ atendido hoy' : ''}</p>
         <div className="bj-acc">
-          {!['cerrado', 'baja'].includes(l.prioridad) && <Link className="btn pri" to={enlaceAtender(l)} title="Abre «Enviar información» con este cliente y la plantilla sugerida; al enviar queda tipificado y registrado">Escribirle con la plantilla sugerida</Link>}
-          {l.prioridad !== 'baja' && <button type="button" className="btn" onClick={() => copiarIA(l)} title={`Copia su conversación ordenada, la ficha de la carrera (MÍMIR) y un prompt con las reglas; abre ${destino} para pegarlo`}>Preguntarle a {destino} qué responder</button>}
+          {l.noTrabajar && <button type="button" className="btn" disabled title="No se trabaja: pidió la baja o contestó un bot">Escribirle con la plantilla sugerida</button>}
+          {l.noTrabajar && <button type="button" className="btn" disabled>Preguntarle a {destino} qué responder</button>}
+          {!['cerrado'].includes(l.prioridad) && !l.noTrabajar && <Link className="btn pri" to={enlaceAtender(l)} title="Abre «Enviar información» con este cliente y la plantilla sugerida; al enviar queda tipificado y registrado">Escribirle con la plantilla sugerida</Link>}
+          {!l.noTrabajar && <button type="button" className="btn" onClick={() => copiarIA(l)} title={`Copia su conversación ordenada, la ficha de la carrera (MÍMIR) y un prompt con las reglas; abre ${destino} para pegarlo`}>Preguntarle a {destino} qué responder</button>}
           <button type="button" className="btn" onClick={() => alternar(k, 'chat')}>{abierto[k] === 'chat' ? 'Ocultar' : 'Ver'} lo que hablaron en el CRM ({l.mensajes?.length || 0})</button>
           <button type="button" className="btn" onClick={() => alternar(k, 'hist')}>{abierto[k] === 'hist' ? 'Ocultar' : 'Ver'} historial en AdmisionGo ({h?.lista.length || 0})</button>
-          {!['cerrado', 'baja'].includes(l.prioridad) && <button type="button" className="btn" onClick={() => listo(l)} title="Anota en su historial que lo revisaste hoy">Ya lo atendí (anotar en su historial)</button>}
+          {l.noTrabajar && <button type="button" className="btn" disabled>Ya lo atendí</button>}
+          {!['cerrado'].includes(l.prioridad) && !l.noTrabajar && <button type="button" className="btn" onClick={() => listo(l)} title="Anota en su historial que lo revisaste hoy">Ya lo atendí (anotar en su historial)</button>}
           {l.prioridad === 'baja'
             ? <button type="button" className="btn" onClick={() => bloquear(l, true)} title="Solo si el cliente volvió a pedir información">Volvió a interesarse: permitir escribirle</button>
             : <button type="button" className="btn bj-rojo" onClick={() => bloquear(l)}>Pidió la baja: no contactar</button>}

@@ -543,3 +543,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - data/conocimiento/escuelas.json (nuevo, estado «pendiente»): Educación → certificado de inhabilidades para trabajar con menores y de antecedentes; sin requisito de salud especial. Fuente: Eduardo, consultado con la institución. Agregar otras escuelas solo con datos confirmados.
 - Caso real que lo originó: lead decía «Técnico en Educación Especial» (no existe en 2027) → Técnico en Educación Inclusiva y Diversidad (CFT); preguntaba por impedimentos de salud.
 - tests/contextoIA.test.js (probado con Node fuera de vitest).
+
+## 2.13.131 — Bandejas: respuestas automáticas de WhatsApp Business no cuentan como «Responder» (23-12-2026)
+- Caso real: el lead «respondió» con el saludo automático de otra empresa («Gracias por comunicarte con …»). src/lib/bandejas.js: `AUTO` (gracias por comunicarte/contactarte/escribirnos, mensaje automático, horario de atención, te responderemos…) → prioridad nueva `auto` «Respuesta automática», fuera del plan; esos mensajes no cuentan como respuesta real.
+- `noTrabajar` (baja o auto): tarjeta con fondo rojo claro y borde rojo de 2 px, botones de acción en gris y desactivados (Escribirle, Preguntarle a la IA, Ya lo atendí); siguen activos Ver conversación, Ver historial y bloquear/permitir. Orden: Esperar → Respuesta automática → No contactar → Cerrados.
+- tests/bandejas.test.js 8/8 (Node).
