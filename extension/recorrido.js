@@ -204,6 +204,7 @@
       if (m.accion === 'iniciar') { if (!corriendo) iniciar(); else if (pausado) alternarPausa(); return responder({ ok: true, corriendo: true }); }
       if (m.accion === 'pausar') { if (corriendo && !pausado) alternarPausa(); return responder({ ok: true }); }
       if (m.accion === 'seguir') { if (corriendo && pausado) alternarPausa(); return responder({ ok: true }); }
+      if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || ''); return responder({ ok: true }); }
       if (m.accion === 'detener') { if (corriendo || flujoUnoEnCurso) parar('detenido desde el menú de la extensión'); return responder({ ok: true }); }
       return responder({ error: 'acción desconocida' });
     })();
@@ -860,11 +861,12 @@
       comenzar.onclick = () => { fondo.remove(); listo({ alto: valorAlto() }); };
     });
   }
-  async function repasoCola() {
+  // soloTel: enviar solo ese pendiente (botón «Enviar» de Actividad en AdmisionGo), sin preguntar el alto.
+  async function repasoCola(soloTel = '') {
     if (corriendo) return;
-    const cola0 = await leer('admisiongoColaWsp', []);
-    if (!cola0.length) return log('WhatsApp pendientes', 'no hay WhatsApp en cola');
-    const elegido = await preguntarRepaso(cola0);
+    const cola0 = (await leer('admisiongoColaWsp', [])).filter((x) => !soloTel || ultimos9(x.telefono) === ultimos9(soloTel));
+    if (!cola0.length) return log('WhatsApp pendientes', soloTel ? 'ese cliente ya no está en la cola' : 'no hay WhatsApp en cola');
+    const elegido = soloTel ? { alto: null } : await preguntarRepaso(cola0);
     if (!elegido) return;
     corriendo = true; pausado = false; detener = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
     caja.style.display = 'none';
@@ -878,7 +880,7 @@
         while (pausado && !detener) await pausa(500);
         if (detener) break;
         if ((alto.fin && Date.now() >= alto.fin) || (alto.leads && n >= alto.leads)) { parar(`alto programado (${alto.texto}): envié ${n} pendientes. El resto queda en la cola`); break; }
-        const item = (await leer('admisiongoColaWsp', [])).find((x) => !vistos.has(ultimos9(x.telefono)));
+        const item = (await leer('admisiongoColaWsp', [])).find((x) => !vistos.has(ultimos9(x.telefono)) && (!soloTel || ultimos9(x.telefono) === ultimos9(soloTel)));
         if (!item) { log('WhatsApp pendientes', 'terminé la cola'); break; }
         vistos.add(ultimos9(item.telefono));
         n += 1;

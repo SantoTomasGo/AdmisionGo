@@ -323,8 +323,8 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     (async () => {
       const [tab] = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
       if (!tab) return respond({ error: 'Abre el CRM en la bandeja de leads (filtrada como quieras) y vuelve a intentar.' });
-      if (m.accion === 'iniciar') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
-      try { respond(await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion: m.accion })); }
+      if (m.accion === 'iniciar' || m.accion === 'repaso-cola') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+      try { respond(await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion: m.accion, telefono: m.telefono || '' })); }
       catch { respond({ error: 'El CRM no responde: recarga la pestaña del CRM (F5) y vuelve a intentar.' }); }
     })();
     return true;

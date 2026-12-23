@@ -87,6 +87,17 @@
   // Avisa a la extensión qué AdmisionGo se está usando (publicado o copia local) para abrir siempre el mismo.
   if (!/\/ext\//.test(location.pathname)) pedir({ tipo: 'st-base', base: location.origin + location.pathname });
   // Registro compartido entre navegadores: AdmisionGo pide leer/escribir el archivo común.
+  // WhatsApp pendientes (cola del masivo) visibles en Actividad, con Enviar por cliente o todos (23-12-2026).
+  const publicarCola = (cola) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'cola-wsp', cola: Array.isArray(cola) ? cola : [] }, '*');
+  chrome.storage.local.get('admisiongoColaWsp').then((r) => publicarCola(r.admisiongoColaWsp)).catch(() => {});
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && 'admisiongoColaWsp' in c) publicarCola(c.admisiongoColaWsp.newValue); });
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st') return;
+    if (event.data.tipo === 'cola-wsp-pedir') chrome.storage.local.get('admisiongoColaWsp').then((r) => publicarCola(r.admisiongoColaWsp)).catch(() => {});
+    if (event.data.tipo === 'cola-wsp-enviar') {
+      pedir({ tipo: 'st-recorrido', accion: 'repaso-cola', telefono: event.data.telefono || '' }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'cola-wsp-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
+    }
+  });
   // «Configuración recomendada» en AdmisionGo: la cápsula olvida tamaño, plegado y lugares propios y vuelve a los recomendados.
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'capsula-recomendada') return;

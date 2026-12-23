@@ -486,3 +486,8 @@ Pendiente:
 ## 2.13.123 — Columna del cotizador con ancho fijo y «Cerrar cotizador» (23-12-2026)
 - src/theme/atender.css: la columna del medio (Cotizador + Remarketing) tiene siempre el ancho del cotizador (360 px; 430 px desde 1500 px). Ya no se ensancha al abrirlo.
 - src/pages/Atender.jsx: «Cerrar cotizador» bajo el nombre de la carrera, en el mismo lugar donde está «Abrir cotizador». Vuelve al mensaje que estaba elegido antes de abrirlo (o al primero troncal si no había).
+
+## 2.13.124 / ext 3.0.115 — WhatsApp pendientes visibles en Actividad (23-12-2026)
+- Actividad muestra «WhatsApp pendientes (N)» (la cola admisiongoColaWsp del masivo) con «Enviar» por cliente y «Enviar todos».
+- Puente: platform.js publica la cola a la página (cola-wsp) al cargar y en cada cambio; la página pide envío con cola-wsp-enviar → fondo.js (st-recorrido, accion repaso-cola, telefono) → recorrido.js repasoCola(soloTel). Con un teléfono envía solo ese cliente, sin preguntar alto; «Enviar todos» abre el cuadro de repaso habitual en el CRM. Si hay un masivo o flujo en curso, lo avisa y no parte.
+- Eduardo usa la copia local (localhost:5174) porque github.io está bloqueado en la red corporativa: después de publicar se refresca «AdmisionGo Local» desde la rama sitio-compilado.

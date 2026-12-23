@@ -35,6 +35,20 @@ export default function Actividad() {
   const [origen, setOrigen] = useState('');
   const [canal, setCanal] = useState('');
   const [q, setQ] = useState('');
+  // WhatsApp pendientes del masivo (cola de la extensión): se ven aquí y se envían uno o todos (23-12-2026).
+  const [cola, setCola] = useState(null);
+  const [avisoCola, setAvisoCola] = useState('');
+  useEffect(() => {
+    const oir = (e) => {
+      if (e.source !== window || e.data?.fuente !== 'admision-st-ext') return;
+      if (e.data.tipo === 'cola-wsp') setCola(e.data.cola || []);
+      if (e.data.tipo === 'cola-wsp-respuesta') setAvisoCola(e.data.ok ? 'Listo: el CRM está enviando. Míralo en la pestaña del CRM; la lista se actualiza sola.' : (e.data.error || 'La extensión no respondió.'));
+    };
+    window.addEventListener('message', oir);
+    window.postMessage({ fuente: 'admision-st', tipo: 'cola-wsp-pedir' }, '*');
+    return () => window.removeEventListener('message', oir);
+  }, []);
+  const enviarCola = (telefono = '') => { setAvisoCola('Pidiendo al CRM que envíe…'); window.postMessage({ fuente: 'admision-st', tipo: 'cola-wsp-enviar', telefono }, '*'); };
 
   useEffect(() => {
     const cargar = () => interacciones.todas().then(setTodas).catch(() => setTodas([]));
@@ -93,6 +107,16 @@ export default function Actividad() {
           {Object.entries(CANALES).filter(([id]) => id !== 'sistema').map(([id, [t]]) => <button key={id} type="button" className={`chip${canal === id ? ' on' : ''}`} onClick={() => setCanal(id)}>{t}</button>)}
         </div>
       </div>
+
+      {cola?.length > 0 && <section className="act-cola" aria-label="WhatsApp pendientes">
+        <header><h2>WhatsApp pendientes <span>{cola.length}</span></h2><p>Quedaron en cola en el masivo. Se envían desde el CRM (búsqueda, WhatsApp Web y tipificación), con ritmo humano.</p>
+          <button type="button" className="btn pri" onClick={() => enviarCola('')}><Icono n="whatsapp" t={16} /> Enviar todos</button></header>
+        {avisoCola && <p className="act-cola-aviso">{avisoCola}</p>}
+        <ul>{cola.map((x) => <li key={x.telefono}>
+          <div><b>{x.nombre || x.telefono}</b><span>{[x.carrera, x.telefono, x.fecha && `en cola desde ${new Date(x.fecha).toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}`, x.intentos ? '1 intento fallido' : ''].filter(Boolean).join(' · ')}</span></div>
+          <button type="button" className="btn" onClick={() => enviarCola(x.telefono)}><Icono n="enviar" t={15} /> Enviar</button>
+        </li>)}</ul>
+      </section>}
 
       <div className="act-kpis">{kpis.map(([t, n, color]) => <div key={t} className="act-kpi" style={{ '--k': color }}><b>{n}</b><span>{t}</span></div>)}</div>
 
