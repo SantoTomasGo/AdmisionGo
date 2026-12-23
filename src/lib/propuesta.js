@@ -1,6 +1,6 @@
 // Propuesta rápida: cálculo y salida (Outlook HTML, texto WhatsApp).
 // Los descuentos los ingresa el ejecutivo (autorizados para su caso); nunca se suponen.
-import { pesos, primerNombre, INSTITUCIONES } from './formato.js';
+import { pesos, primerNombre, INSTITUCIONES, tituloMasculino } from './formato.js';
 import { avisoValor, duracionTexto, requisitosMatricula } from './plantillas.js';
 
 const VERDE = '#004F45';
@@ -29,7 +29,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 function filasFicha(carrera) {
   return [
     ['Institución', INSTITUCIONES[carrera.institucion]],
-    ['Título', carrera.titulo],
+    ['Título', tituloMasculino(carrera.titulo)],
     ['Duración', duracionTexto(carrera)],
     ['Modalidad', carrera.modalidades?.join(', ')],
   ].filter(([, v]) => v);
@@ -126,7 +126,7 @@ export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaj
   if (mensaje?.trim()) l.push(mensaje.trim(), '');
   l.push('Te comparto tu *propuesta personalizada* para estudiar:', `🎓 *${carrera.nombre}*`);
   l.push(`_${[INSTITUCIONES[carrera.institucion], carrera.modalidades?.join(', ')].filter(Boolean).join(' · ')}_`, '');
-  if (carrera.titulo) l.push(`📜 Título: ${carrera.titulo}`);
+  if (carrera.titulo) l.push(`📜 Título: ${tituloMasculino(carrera.titulo)}`);
   const dur = duracionTexto(carrera);
   if (dur) l.push(`⏱️ Duración: ${dur}`);
   l.push('');

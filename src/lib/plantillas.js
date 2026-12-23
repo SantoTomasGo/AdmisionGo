@@ -5,7 +5,7 @@
 //   {{#no cond}} ... {{/no}}      se incluye solo si cond es falso / vacío
 // Regla: ningún precio ni beneficio se escribe en la plantilla; se toman del catálogo
 // con su estado de verificación y, si no hay dato, se deja un marcador visible.
-import { INSTITUCIONES, pesos, primerNombre, normalizarTexto, fecha } from './formato.js';
+import { INSTITUCIONES, pesos, primerNombre, normalizarTexto, fecha, tituloMasculino } from './formato.js';
 import { capitalizar, generoDe, generoPostulante, segun } from './nombres.js';
 
 const PRIORIDAD = { verificado: 3, secundario: 2, pendiente: 1, desactualizado: 0 };
@@ -70,7 +70,7 @@ function fichaCarrera(c, corto = false) {
   const p = corto ? '• ' : '- ';
   const l = [
     c.institucion && `${p}Institución: ${INSTITUCIONES[c.institucion]}`,
-    c.titulo && `${p}Título: ${c.titulo}`,
+    c.titulo && `${p}Título: ${tituloMasculino(c.titulo)}`,
     c.grado && !corto && `${p}Grado: ${c.grado}`,
     duracionTexto(c) && `${p}Duración: ${duracionTexto(c)}`,
     c.modalidades?.length && `${p}Modalidad: ${c.modalidades.join(', ')}`,
@@ -128,7 +128,7 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
     sede: postulante.sede,
     jornada: postulante.jornada,
     modalidad: postulante.modalidad,
-    titulo: carrera?.titulo,
+    titulo: tituloMasculino(carrera?.titulo),
     grado: carrera?.grado,
     duracion: duracionTexto(carrera),
     malla_url: carrera?.malla_url,

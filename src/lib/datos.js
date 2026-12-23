@@ -6,4 +6,8 @@ import * as local from './datos-local.js';
 
 export const modoLocal = !configurado;
 const m = configurado ? remoto : local;
-export const { catalogo, revision, postulantes, interacciones, propuestas, plantillas, perfil, documentos } = m;
+import { tituloMasculino } from './formato.js';
+export const { revision, postulantes, interacciones, propuestas, plantillas, perfil, documentos } = m;
+// Las carreras salen con el título en masculino genérico (ver tituloMasculino).
+export const catalogo = { ...m.catalogo, carreras: async (...a) => (await m.catalogo.carreras(...a)).map((c) => ({ ...c, titulo: tituloMasculino(c.titulo) })),
+  carrera: async (...a) => { const c = await m.catalogo.carrera?.(...a); return c ? { ...c, titulo: tituloMasculino(c.titulo) } : c; } };

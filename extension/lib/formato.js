@@ -42,3 +42,7 @@ export function telefonoWhatsApp(t) {
   if (d.length === 9 && d.startsWith('9')) d = `56${d}`;
   return d || null;
 }
+
+// Títulos profesionales siempre en masculino genérico, sin «(a)» (decisión de Eduardo, 23-12-2026: el título
+// no tiene género, aunque el trato al cliente sea femenino). «Ingeniero(a) Agrónomo(a)» → «Ingeniero Agrónomo».
+export const tituloMasculino = (t) => (typeof t === 'string' ? t.replace(/\s?\((?:a|as)\)/gi, '').replace(/\s{2,}/g, ' ').trim() : t);

@@ -2,7 +2,7 @@
 // foto base de la carrera (sin textos) + logo oficial (archivo SVG sin modificar) + datos y valores vigentes
 // de la plataforma, con los descuentos que aplique el ejecutivo. Si cambian los valores, la base se mantiene.
 // Plantilla «B · blanco editorial» elegida por eduardo (referencia: scripts/disenos-ficha.py, función B).
-import { INSTITUCIONES, pesos } from './formato.js';
+import { INSTITUCIONES, pesos, tituloMasculino } from './formato.js';
 import { calcular } from './propuesta.js';
 import { duracionTexto } from './plantillas.js';
 import { ESTILOS_NUEVOS, dibujarEstilo } from './fichaEstilos.js';
@@ -52,7 +52,7 @@ export function datosFicha({ carrera, valor, condiciones = {} }) {
     nota = conDesc ? '' : 'Pregúntame por los descuentos y beneficios vigentes para tu caso.';
   }
   const etiqueta = [online ? 'CARRERA ONLINE' : null, continuidad ? 'PLAN CONTINUIDAD DE ESTUDIOS' : null].filter(Boolean).join(' · ') || 'ADMISIÓN 2027';
-  return { nombre, institucion: INSTITUCIONES[carrera.institucion] ?? carrera.institucion, etiqueta, titulo: carrera.titulo || nombre, datos, valores, tituloValores, nota };
+  return { nombre, institucion: INSTITUCIONES[carrera.institucion] ?? carrera.institucion, etiqueta, titulo: tituloMasculino(carrera.titulo) || nombre, datos, valores, tituloValores, nota };
 }
 
 async function cargarImagen(url) {

@@ -425,3 +425,7 @@ Pendiente:
 - Web 2.13.113 / ext 3.0.106: los estilos antiguos de ficha (Tarjetas, Blanco, Panel, Foto; src/lib/ficha.js foto_) también parten desde el borde superior de la foto (y0Base 0). Antes, con 150, cortaban la frente.
 - Web 2.13.114 / ext 3.0.107: se sacó el estilo de ficha «Curva» (L). Eduardo lo encontró de PowerPoint, nada premium; quien lo tenga elegido vuelve al estilo por defecto.
 - Plan: Eduardo genera en ChatGPT una lámina de efectos premium con fondo transparente (prompt entregado en el chat). Claude los recorta e integra como capas PNG, y muestra el resultado antes de publicar.
+- Web 2.13.115 / ext 3.0.108: los títulos profesionales van siempre en masculino genérico, aunque el trato sea femenino (decisión de Eduardo).
+  - tituloMasculino() en formato.js quita «(a)».
+  - Se aplica al cargar las carreras (datos.js) y en ficha, plantillas y propuesta.
+  - La fuente oficial en data/ no se modifica.
