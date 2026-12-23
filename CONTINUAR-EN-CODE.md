@@ -363,3 +363,9 @@ Pendiente:
   - extension/lib quedó al día con src/lib.
 - Menú: nueva fila fija con «Ir a AdmisiónGo!» y «Abrir CRM». La cabecera lleva el ícono y el nombre AdmisiónGo!.
 - Probado: el build arma el paquete con todos los archivos y el control encuentra los imports.
+
+## 23-12-2026 — Web 2.13.108 / extensión 3.0.102 (cambio de plantilla antes del masivo)
+- Hecho:
+  - En AdmisionGo («Cambiar» desde el CRM) ya no hay cuenta regresiva: el ejecutivo ajusta todo con calma y presiona «Continuar →» para volver al CRM.
+  - En el CRM aparece en medio de la pantalla una cuenta 3, 2, 1, «¡Parte!», con botón «Cancelar». Al llegar a cero parte el masivo.
+- Pendiente de prueba real: el flujo completo CRM → Cambiar → AdmisionGo → Continuar → 3-2-1.

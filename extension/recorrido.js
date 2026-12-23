@@ -507,7 +507,8 @@
 
   // ---------- Mensaje que llegará (antes de cada masivo, decisión de Eduardo 23-12-2026) ----------
   // Muestra la plantilla que AdmisionGo tiene recordada para cada canal del masivo, en marco neón azul.
-  // «Cambiar» abre AdmisionGo con esa plantilla resaltada; al elegir otra, AdmisionGo cuenta 10 s y vuelve aquí.
+  // «Cambiar» abre AdmisionGo con esa plantilla resaltada; allá el ejecutivo presiona «Continuar» y vuelve aquí,
+  // donde una cuenta 3-2-1 en medio de la pantalla (con «Cancelar») da paso al masivo (23-12-2026).
   function confirmarMensajes(elegido) {
     const canales = [elegido.gWeb && ['whatsapp', elegido.wspCola ? 'WhatsApp Web (queda en cola)' : 'WhatsApp Web'], elegido.gCorreo && ['outlook', 'Correo (Outlook web)']].filter(Boolean);
     if (!canales.length) return Promise.resolve(true);
@@ -544,7 +545,7 @@
       };
       const esperarCambio = async (canal, nombre) => {
         const t0 = Date.now();
-        v.innerHTML = `<h2 style="margin:0 0 6px;font:700 19px Arial">Elige el mensaje en AdmisionGo</h2><p style="margin:0 0 14px;color:#4b6b66">Te llevé a AdmisionGo con el mensaje de ${esc(nombre)} en marco azul. Al elegir otro, cuenta 10 segundos y vuelvo aquí para seguir con el masivo.</p>`;
+        v.innerHTML = `<h2 style="margin:0 0 6px;font:700 19px Arial">Elige el mensaje en AdmisionGo</h2><p style="margin:0 0 14px;color:#4b6b66">Te llevé a AdmisionGo con el mensaje de ${esc(nombre)} en marco azul. Ajusta lo que quieras con calma y presiona «Continuar» allá: vuelvo aquí y parto con una cuenta 3, 2, 1.</p>`;
         const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px' });
         const volver = boton('Volver sin cambiar', '#E3EEEB', '#00362F'), cancelar = boton('Cancelar masivo', '#8b1e2d');
         volver.onclick = async () => { clearInterval(vigila); pintar(await leer('admisiongoVistaMensajes', {})); };
@@ -557,10 +558,27 @@
           const c = await leer('admisiongoPlantillaConfirmada', null);
           if (!c || c.t < t0) return;
           clearInterval(vigila);
-          await pausa(800);
-          log('recorrido', `mensaje de ${nombre}: «${c.plantilla || 'elegido'}». Sigo con el masivo`);
-          cerrar(true);
+          log('recorrido', `mensaje de ${nombre}: «${c.plantilla || 'elegido'}». Cuenta 3, 2, 1`);
+          cuentaRegresiva();
         }, 700);
+      };
+      // Cuenta 3, 2, 1 en medio de la pantalla, con «Cancelar»; al llegar a cero, parte el masivo.
+      const cuentaRegresiva = () => {
+        Object.assign(v.style, { width: 'min(360px, 90vw)', textAlign: 'center', padding: '28px 24px 22px' });
+        v.innerHTML = '<div style="font:700 16px Arial;color:#4b6b66">El masivo parte en</div>';
+        const num = document.createElement('div');
+        Object.assign(num.style, { font: '700 120px/1.1 Arial', color: '#004F45', margin: '6px 0 14px', textShadow: '0 0 18px rgba(47,140,255,.55)' });
+        const cancelar = boton('Cancelar', '#8b1e2d');
+        v.append(num, cancelar);
+        let n = 3; num.textContent = n;
+        const reloj = setInterval(() => {
+          n -= 1;
+          if (n > 0) { num.textContent = n; return; }
+          clearInterval(reloj); num.textContent = '¡Parte!'; num.style.fontSize = '64px';
+          setTimeout(() => cerrar(true), 600);
+        }, 1000);
+        cancelar.onclick = () => { clearInterval(reloj); log('recorrido', 'masivo cancelado en la cuenta regresiva'); cerrar(false); };
+        chrome.runtime.sendMessage({ tipo: 'st-ir-crm' }).catch(() => {});
       };
       leer('admisiongoVistaMensajes', {}).then(pintar);
     });

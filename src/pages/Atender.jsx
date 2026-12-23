@@ -359,10 +359,10 @@ export default function Atender() {
   }, [canal, modo, tipo, plantillaActiva?.id, texto]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Llegada desde el CRM con «Cambiar» (resaltar=whatsapp|outlook): se abre ese canal con su plantilla recordada
-  // y marco neón azul. Al elegir otra, cuenta regresiva de 10 s y vuelta al CRM para seguir con el masivo.
+  // y marco neón azul. El ejecutivo ajusta lo que quiera con calma y presiona «Continuar» para volver al CRM
+  // (23-12-2026, Eduardo: sin cuenta regresiva aquí; la cuenta 3-2-1 con «Cancelar» la muestra el CRM).
   const resaltar = params.get('resaltar');
   const [neon, setNeon] = useState(null);
-  const [cuenta, setCuenta] = useState(null);
   useEffect(() => {
     if (!resaltar) return;
     const m = leerConfiguracionCanal(resaltar);
@@ -370,24 +370,13 @@ export default function Atender() {
     if (m.tipo) setTipo(m.tipo);
     if (m.modo) setModo(m.modo);
     setPlantillaIdActiva(m.plantillaId || '');
-    setNeon({ canal: resaltar, inicial: m.plantillaId || '', listo: false });
-    setCuenta(null);
+    setNeon({ canal: resaltar, inicial: m.plantillaId || '' });
   }, [resaltar, queryKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (!neon || neon.listo || !plantillaId || plantillaId === neon.inicial) return;
-    setNeon((n) => ({ ...n, listo: true })); setCuenta(10);
-  }, [plantillaId]); // eslint-disable-line react-hooks/exhaustive-deps
   const volverAlCrm = () => {
-    setCuenta(null); setNeon(null);
+    setNeon(null);
     window.postMessage({ fuente: 'admision-st', tipo: 'masivo-plantilla-lista', canal: neon?.canal, plantilla: plantillaActiva?.nombre || '' }, '*');
     nav('/atender', { replace: true });
   };
-  useEffect(() => {
-    if (cuenta === null) return undefined;
-    if (cuenta <= 0) { volverAlCrm(); return undefined; }
-    const t = setTimeout(() => setCuenta((c) => (c === null ? null : c - 1)), 1000);
-    return () => clearTimeout(t);
-  }, [cuenta]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function registrar(medio) {
     const turno = cliente.current;
@@ -767,9 +756,8 @@ export default function Atender() {
   return (
     <div className={`at${carrera && tipo === 'propuesta' ? ' at-cotizando' : ''}${neon ? ' at-con-neon' : ''}`}>
       {neon && <div className="at-masivo-aviso" role="status">
-        {cuenta === null
-          ? <><b>Masivo en pausa:</b> este es el mensaje {neon.canal === 'outlook' ? 'de correo' : 'de WhatsApp'} que les llegará a los clientes (marco azul). Elige otro si quieres cambiarlo.<button type="button" className="btn" onClick={volverAlCrm}>Mantener y volver al CRM</button></>
-          : <><b>Listo: «{plantillaActiva?.nombre}».</b> Vuelvo al CRM y sigo con el masivo en <span className="at-cuenta">{cuenta}</span> s<button type="button" className="btn pri" onClick={volverAlCrm}>Volver ahora</button><button type="button" className="btn" onClick={() => { setCuenta(null); setNeon((n) => ({ ...n, inicial: plantillaId, listo: false })); }}>Esperar, sigo eligiendo</button></>}
+        <b>Masivo en pausa:</b> {plantillaId && plantillaId !== neon.inicial ? <>elegiste «{plantillaActiva?.nombre}».</> : <>este es el mensaje {neon.canal === 'outlook' ? 'de correo' : 'de WhatsApp'} que les llegará a los clientes (marco azul).</>} Ajusta lo que quieras con calma; nada parte hasta que presiones Continuar.
+        <button type="button" className="btn pri" onClick={volverAlCrm}>Continuar →</button>
       </div>}
       <header className="at-cliente">{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}</header>
       {colTroncal}
