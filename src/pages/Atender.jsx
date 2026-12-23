@@ -439,6 +439,7 @@ export default function Atender() {
 
   // Evita dobles clics y que un error deje la pantalla esperando para siempre.
   const [encadenarCorreo, setEncadenarCorreo] = useState(false);
+  const [todoPendiente, setTodoPendiente] = useState(false);
   const forzarWeb = useRef(false);
   const enviarTodo = async (turno) => {
     await enviarWsp(turno);
@@ -574,11 +575,21 @@ export default function Atender() {
   );
   const botonNuevo = <button type="button" className="at-nuevo" onClick={limpiar} title="Limpia la pantalla para atender a otra persona"><Icono n="mas" t={16} /> Nuevo</button>;
 
+  // «Enviar todo» manda por los dos canales: va arriba, junto a las pestañas, y se ve con cualquiera abierta.
+  // Desde Correo primero cambia a WhatsApp (para armar ese mensaje) y sigue sola.
+  const puedeTodoAmbos = !celular && Boolean(cli.email?.trim()) && Boolean(telefonoWhatsApp(cli.telefono));
+  const botonTodo = puedeTodoAmbos && (
+    <button type="button" className="at-enviar-todo" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} title="Envía por los dos canales: prepara el WhatsApp (ficha y texto) y después el correo por Outlook web, con malla"
+      onClick={() => { if (canal === 'whatsapp') accion(enviarTodo)(); else { setTodoPendiente(true); setCanal('whatsapp'); } }}>
+      <Icono n="enviar" t={17} /> Enviar todo <small>WhatsApp + Correo</small>
+    </button>
+  );
   const canales = (
     // Nivel 1 (23-12-2026, Eduardo): dos categorías grandes, WhatsApp y Correo. Las opciones de cada una van debajo.
     <div className="at-canales-principal" role="tablist" aria-label="Canal de envío">
       <button type="button" role="tab" aria-selected={canal === 'whatsapp'} className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" t={19} /> WhatsApp</button>
       <button type="button" role="tab" aria-selected={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" t={19} /> Correo</button>
+      {botonTodo}
     </div>
   );
   // Orden propio del ejecutivo: arrastra un botón para subir los que más usa. Sin orden guardado,
@@ -787,7 +798,12 @@ export default function Atender() {
     const t = setTimeout(() => { setEncadenarCorreo(false); forzarWeb.current = true; accion(abrirOutlook)(); }, 1500);
     return () => clearTimeout(t);
   }, [encadenarCorreo, canal, ocupado, gen, falta]); // eslint-disable-line react-hooks/exhaustive-deps
-  const puedeTodo = canal === 'whatsapp' && !celular && Boolean(cli.email?.trim()) && !faltaTelefono;
+  // «Enviar todo» pedido desde la pestaña Correo: ya en WhatsApp y con el mensaje armado, parte solo.
+  useEffect(() => {
+    if (!todoPendiente || canal !== 'whatsapp' || ocupado || !gen || falta) return undefined;
+    const t = setTimeout(() => { setTodoPendiente(false); accion(enviarTodo)(); }, 800);
+    return () => clearTimeout(t);
+  }, [todoPendiente, canal, ocupado, gen, falta]); // eslint-disable-line react-hooks/exhaustive-deps
   const barraEnvio = (
     <footer className="at-envio">
       {carreraCrm && !carrera && carreras.length > 0 && conValores && <p className="at-aviso">El CRM indica «{carreraCrm}» y no hay una coincidencia segura en el catálogo online. Elige la carrera para incluir ficha, valores y malla.</p>}
@@ -798,8 +814,7 @@ export default function Atender() {
       {herramientas}
       <div className="at-acciones">
         {canal === 'whatsapp'
-          ? <>{puedeTodo && <button type="button" className="btn grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(enviarTodo)} title="Prepara el WhatsApp y después el correo por Outlook web, con ficha y malla"><Icono n="enviar" /> Enviar todo</button>}
-            <button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>
+          ? <><button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
       </div>
     </footer>

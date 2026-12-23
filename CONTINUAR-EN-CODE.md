@@ -599,3 +599,6 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 ## 2.13.143 — Pegar respuesta de la IA directo en la vista previa (23-12-2026)
 - «📋 Pegar respuesta de la IA» reemplaza el texto y se ve al instante en la vista previa (no abre el editor; solo si no había nada copiado). Editar sigue con clic en la vista previa o «Editar».
 - «Responder desde AdmisionGo» (Bandejas) ya no abre el cotizador: va con tipo «consultas» (Responder consulta) y `ia=1`, que muestra arriba de la vista previa la invitación «¿Ya tienes la respuesta de la IA?…» con su botón. «Escribirle con la plantilla sugerida» sigue con la categoría sugerida.
+
+## 2.13.144 — «Enviar todo» arriba, común a WhatsApp y Correo (23-12-2026)
+- Antes estaba solo en la barra de envío de la pestaña WhatsApp. Ahora es un botón coral «Enviar todo · WhatsApp + Correo» al lado de las pestañas (visible con cualquiera abierta; requiere teléfono y correo). Desde Correo cambia a WhatsApp y parte solo (`todoPendiente`). «Enviar por WhatsApp» y «Abrir en Outlook» quedan en su pestaña.
