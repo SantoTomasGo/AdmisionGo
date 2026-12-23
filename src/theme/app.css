@@ -593,7 +593,7 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .act-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
 .act-cab h1 { margin: 0; }
 .act-cab p { margin: 4px 0 0; color: var(--texto-suave, #5c666f); }
-.act-buscar { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--borde); border-radius: 999px; padding: 6px 14px; min-width: 300px; }
+.act-buscar { display: flex; flex-direction: row; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--borde); border-radius: 999px; padding: 6px 14px; min-width: 300px; }
 .act-buscar input { border: 0; outline: 0; font: inherit; flex: 1; background: none; }
 .act-filtros { display: flex; flex-direction: column; gap: 8px; }
 .act-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
