@@ -93,6 +93,18 @@ export default function Atender() {
   const [plantillaIdActiva, setPlantillaIdActiva] = useState(() => params.get('plantilla') || configuracionInicial.plantillaId || '');
   const [extra, setExtra] = useState({});
   const [editado, setEditado] = useState(null);
+  // Texto propio (editado o pegado desde la IA): se conserva al ver la vista previa y al cambiar datos del
+  // cliente o la carrera; solo se descarta con «Descartar cambios» o al elegir otra plantilla.
+  const [editorAbierto, setEditorAbierto] = useState(false);
+  const textoPropio = useRef(false);
+  const formatoIA = (t) => String(t || '').replace(/\r/g, '').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/__(.+?)__/g, '_$1_').replace(/^#{1,6}\s*/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+  const pegarRespuestaIA = async () => {
+    let t = '';
+    try { t = formatoIA(await navigator.clipboard.readText()); } catch { /* sin permiso */ }
+    textoPropio.current = true;
+    setEditado(t || '');
+    setEditorAbierto(true);
+  };
   const [listo, setListo] = useState(null);
   const [envio, setEnvio] = useState(null); // respuesta real de la extensión
   const [saludoReciente, setSaludoReciente] = useState(false);
@@ -156,7 +168,7 @@ export default function Atender() {
     if (carreraId) catalogo.valores(carreraId).then((v) => { if (vivo) setValores(v); }).catch(() => {});
     return () => { vivo = false; };
   }, [carreraId]);
-  useEffect(() => { setEditado(null); setListo(null); }, [carreraId, canal, tipo, cond, frase, cli, extra, plantillaIdActiva]);
+  useEffect(() => { if (!textoPropio.current) setEditado(null); setListo(null); }, [carreraId, canal, tipo, cond, frase, cli, extra, plantillaIdActiva]);
   useEffect(() => {
     let vivo = true;
     setSaludoReciente(false);
@@ -242,7 +254,7 @@ export default function Atender() {
     setTipo(p.categoria === 'cotizacion' ? 'propuesta' : p.categoria);
     setModo(p.categoria === 'remarketing' ? 'remarketing' : 'troncal');
     setFrase('');
-    setEditado(null); // el botón siempre responde, aunque se estuviera editando otro texto
+    setEditado(null); textoPropio.current = false; setEditorAbierto(false); // el botón siempre responde, aunque se estuviera editando otro texto
   }
   function guardarMemoria() {
     const clave = cli.telefono || cli.email;
@@ -347,7 +359,7 @@ export default function Atender() {
   // Sin carrera, el remarketing igual sale si la plantilla no la nombra (p. ej. "Retomar contacto" sin carrera);
   // si la nombra, el bloqueo de más abajo pide elegirla.
   const faltaCarrera = tipoInfo?.necesitaCarrera && !carrera && tipo !== 'remarketing';
-  const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera ? 'elegir la carrera (paso 2)' : null;
+  const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera && editado === null ? 'elegir la carrera (paso 2)' : null;
   // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
   // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
   const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: cond, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
@@ -678,7 +690,12 @@ export default function Atender() {
   );
   const herramientas = !falta && (
     <div className="at-herr">
-      {editado === null ? <button type="button" onClick={() => setEditado(texto)} title="Editar el texto"><Icono n="editar" t={15} /> Editar</button> : <button type="button" onClick={() => setEditado(null)}>Volver al original</button>}
+      {editado === null && <button type="button" onClick={() => { textoPropio.current = true; setEditado(texto); setEditorAbierto(true); }} title="Editar el texto (también puedes hacer clic sobre la vista previa)"><Icono n="editar" t={15} /> Editar</button>}
+      {editado !== null && (editorAbierto
+        ? <button type="button" onClick={() => setEditorAbierto(false)} title="Muestra cómo se verá tu texto en WhatsApp, sin perderlo">👁 Ver cómo queda</button>
+        : <button type="button" onClick={() => setEditorAbierto(true)} title="Vuelve al editor con tu texto"><Icono n="editar" t={15} /> Seguir editando</button>)}
+      <button type="button" onClick={pegarRespuestaIA} title="Pega lo que copiaste de la IA con formato de WhatsApp (negrita con un asterisco, bloques separados)">📋 Pegar respuesta de la IA</button>
+      {editado !== null && <button type="button" onClick={() => { if (window.confirm('¿Descartar tu texto y volver a la plantilla original?')) { textoPropio.current = false; setEditado(null); setEditorAbierto(false); } }} title="Vuelve a la plantilla original (se pierde tu texto)">Descartar cambios</button>}
       <button type="button" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)} title="Copiar el texto"><Icono n="copiar" t={15} /> Copiar</button>
       {tipo === 'propuesta' && carrera && <button type="button" disabled={ocupado} onClick={accion(pdf)} title="Propuesta en PDF"><Icono n="documento" t={15} /> PDF</button>}
     </div>
@@ -700,16 +717,16 @@ export default function Atender() {
   const barraHerramientas = <div className="at-barra">{canales}{opcionesEnvio}</div>;
 
   const vistaPrevia = falta ? (
-    <div className="at-vista at-espera"><Icono n="mensajes" t={30} /><p>Falta {falta.replace(/ \(paso \d\)/, '')}.</p></div>
-  ) : editado !== null ? (
-    <textarea className="at-vista at-editor" aria-label="Texto del mensaje" value={editado} onChange={(e) => setEditado(e.target.value)} />
+    <div className="at-vista at-espera"><Icono n="mensajes" t={30} /><p>Falta {falta.replace(/ \(paso \d\)/, '')}.</p>{cli.nombre.trim() && <button type="button" className="btn" onClick={pegarRespuestaIA} title="Pega la respuesta de la IA sin elegir plantilla">📋 Pegar respuesta de la IA</button>}</div>
+  ) : editado !== null && editorAbierto ? (
+    <textarea className="at-vista at-editor" aria-label="Texto del mensaje" autoFocus value={editado} onChange={(e) => setEditado(e.target.value)} placeholder="Escribe o pega aquí (Ctrl+V) la respuesta de la IA" />
   ) : canal === 'whatsapp' ? (
     <div className="at-vista at-chat">
       {ficha && fichaCarrera && <figure>
         <img src={ficha.url} alt={`Ficha de ${fichaCarrera.nombre}`} />
         <figcaption><button type="button" onClick={copiarFicha}><Icono n="copiar" t={14} /> Copiar</button><a href={ficha.url} download={`${fichaCarrera.nombre}.png`}><Icono n="documento" t={14} /> Descargar</a></figcaption>
       </figure>}
-      <div className="at-burbuja" tabIndex={0} role="region" aria-label="Mensaje" dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} />
+      <div className="at-burbuja at-editable" tabIndex={0} role="region" aria-label="Mensaje (clic para editar)" title="Clic para editar este texto" onClick={() => { if (editado === null) setEditado(texto); textoPropio.current = true; setEditorAbierto(true); }} dangerouslySetInnerHTML={{ __html: vistaWsp(texto) }} />
     </div>
   ) : (
     <div className="at-vista at-correo">

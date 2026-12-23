@@ -591,3 +591,7 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 
 ## 2.13.141 — «← Bandejas» dentro de la fila del cliente en «Enviar información» (23-12-2026)
 - La barra suelta rompía la grilla de `.at` (fila extra arriba a la izquierda). Ahora es un botón al final de `.at-cliente` (clase `con-volver` con una columna más).
+
+## 2.13.142 — «Enviar información»: editar sobre la vista previa y pegar la respuesta de la IA (23-12-2026)
+- Atender.jsx: clic en la burbuja de vista previa abre el editor. Botones: «Editar», «👁 Ver cómo queda» / «Seguir editando» (alternan sin perder el texto), «📋 Pegar respuesta de la IA» (portapapeles → formato WhatsApp: ** → *, sin #, bloques), «Descartar cambios» (confirma). Antes «Volver al original» borraba lo editado.
+- `textoPropio` (ref): el texto propio no se borra al cambiar cliente/carrera/canal; solo al elegir otra plantilla o descartar. Con texto propio no se exige carrera para la vista previa. En «Falta elegir la carrera» también aparece «Pegar respuesta de la IA».
