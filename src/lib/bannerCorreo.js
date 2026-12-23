@@ -18,7 +18,15 @@ async function cargarImagen(url) {
   return bmp;
 }
 
-export async function componerBannerCorreo({ carrera, genero = null, base = '', modo = '' } = {}) {
+// Tres cortes limpios diseñados en Figma (23-12-2026): ninguno funde la foto con degradado.
+//  ventana  → foto en tarjeta redondeada sobre el verde.
+//  diagonal → corte recto en diagonal con filo coral.
+//  partido  → panel blanco editorial, foto con borde recto y barra coral.
+const BANNER_POR_ESTILO = { clasico: 'ventana', tarjeta: 'ventana', destacado: 'diagonal', boletin: 'diagonal', carta: 'partido', minimal: 'partido', elegante: 'partido', academico: 'partido' };
+export const bannerDeEstilo = (estilo) => BANNER_POR_ESTILO[estilo] ?? 'ventana';
+
+export async function componerBannerCorreo({ carrera, genero = null, base = '', modo = '', estilo = '' } = {}) {
+  const tipo = bannerDeEstilo(estilo);
   // Sin carrera elegida se usa la foto general (con su versión mujer), igual que la ficha de WhatsApp:
   // así el selector Ella / Él / Neutro también cambia el banner del correo.
   const general = carrera ? null : fichaGeneral(modo);
@@ -36,39 +44,48 @@ export async function componerBannerCorreo({ carrera, genero = null, base = '', 
 
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
-  c.fillStyle = VERDE; c.fillRect(0, 0, W, H);
-  // Foto a la derecha (60 % del ancho), recortada para cubrir sin deformar y centrada en el rostro (tercio superior).
-  if (foto) {
-    const x0 = W * 0.4, ancho = W - x0;
-    const e = Math.max(ancho / foto.width, H / foto.height);
-    const fw = foto.width * e, fh = foto.height * e;
-    c.drawImage(foto, x0 + (ancho - fw) / 2, Math.min(0, (H - fh) * 0.3), fw, fh);
+  const blanco = tipo === 'partido';
+  // Foto que cubre la zona sin deformarse, centrada en el rostro (tercio superior).
+  const cubrir = (x, y, w, h) => {
+    if (!foto) { c.fillStyle = VERDE; c.fillRect(x, y, w, h); return; }
+    const e = Math.max(w / foto.width, h / foto.height), fw = foto.width * e, fh = foto.height * e;
+    c.drawImage(foto, x + (w - fw) / 2, y + Math.min(0, (h - fh) * 0.3), fw, fh);
+  };
+  c.fillStyle = blanco ? '#FFFFFF' : VERDE; c.fillRect(0, 0, W, H);
+  let maxW;
+  if (tipo === 'ventana') {
+    c.save(); c.beginPath(); c.roundRect(688, 36, 476, 368, 28); c.clip(); cubrir(688, 36, 476, 368); c.restore();
+    c.fillStyle = CORAL; c.fillRect(0, H - 10, W, 10);
+    maxW = 580;
+  } else if (tipo === 'diagonal') {
+    c.save(); c.beginPath(); c.moveTo(660, 0); c.lineTo(W, 0); c.lineTo(W, H); c.lineTo(560, H); c.closePath(); c.clip(); cubrir(560, 0, W - 560, H); c.restore();
+    c.strokeStyle = CORAL; c.lineWidth = 10; c.beginPath(); c.moveTo(660, -5); c.lineTo(560, H + 5); c.stroke();
+    maxW = 470;
+  } else {
+    cubrir(720, 0, W - 720, H);
+    c.fillStyle = CORAL; c.fillRect(708, 0, 12, H);
+    c.fillStyle = VERDE; c.fillRect(0, 0, 12, H);
+    maxW = 600;
   }
-  // Degradado corto que solo funde el borde de la foto con el panel (23-12-2026: antes era ancho y tapaba las caras).
-  const g = c.createLinearGradient(W * 0.4, 0, W * 0.47, 0);
-  g.addColorStop(0, VERDE); g.addColorStop(1, 'rgba(0,79,69,0)');
-  c.fillStyle = g; c.fillRect(W * 0.4, 0, W * 0.07, H);
-  c.fillStyle = VERDE; c.fillRect(0, 0, W * 0.4 + 1, H);
-  c.fillStyle = CORAL; c.fillRect(0, H - 10, W, 10);
 
   const OSW = 'Oswald, "Arial Narrow", sans-serif', RC = '"Roboto Condensed", "Arial Narrow", sans-serif';
-  const X = 64, maxW = W * 0.4 - 90;
+  const X = 64;
   c.textBaseline = 'top';
   // Etiqueta: modalidad o campaña.
   const etiqueta = carrera ? (online ? 'CARRERA ONLINE' : 'ADMISIÓN 2027') : 'ADMISIÓN 2027';
   c.font = `700 22px ${RC}`;
   const ew = c.measureText(etiqueta).width + [...etiqueta].length * 2.5;
-  c.fillStyle = CORAL; c.beginPath(); c.roundRect(X, 70, ew + 32, 40, 20); c.fill();
-  c.fillStyle = '#fff'; let x = X + 16; for (const ch of etiqueta) { c.fillText(ch, x, 79); x += c.measureText(ch).width + 2.5; }
+  c.fillStyle = blanco ? VERDE : CORAL; c.beginPath(); c.roundRect(X, 64, ew + 32, 40, 20); c.fill();
+  c.fillStyle = '#fff'; let x = X + 16; for (const ch of etiqueta) { c.fillText(ch, x, 73); x += c.measureText(ch).width + 2.5; }
   // Título en hasta 3 líneas, reduciendo el tamaño si hace falta.
   const titulo = (nombre || 'Tu futuro profesional').toUpperCase();
   const envolver = (font) => { c.font = font; const out = []; let cur = ''; for (const w of titulo.split(/\s+/)) { const p = `${cur} ${w}`.trim(); if (c.measureText(p).width <= maxW || !cur) cur = p; else { out.push(cur); cur = w; } } out.push(cur); return out; };
-  let t = 72, lineas = envolver(`700 ${t}px ${OSW}`);
-  while ((lineas.length > 3 || lineas.some((l) => c.measureText(l).width > maxW)) && t > 40) { t -= 6; lineas = envolver(`700 ${t}px ${OSW}`); }
-  let y = 136;
-  c.fillStyle = '#fff'; c.font = `700 ${t}px ${OSW}`;
+  let t = 56, lineas = envolver(`700 ${t}px ${OSW}`);
+  while ((lineas.length > 3 || lineas.some((l) => c.measureText(l).width > maxW)) && t > 36) { t -= 4; lineas = envolver(`700 ${t}px ${OSW}`); }
+  let y = 128;
+  c.fillStyle = blanco ? '#00362F' : '#fff'; c.font = `700 ${t}px ${OSW}`;
   for (const l of lineas) { c.fillText(l, X, y); y += Math.round(t * 1.12); }
-  c.font = `400 26px ${RC}`; c.fillStyle = '#B9DCD5';
-  c.fillText(carrera ? (INSTITUCIONES[carrera.institucion] ?? carrera.institucion ?? 'Santo Tomás') : 'Santo Tomás', X, Math.min(y + 12, H - 56));
+  c.font = `400 26px ${RC}`; c.fillStyle = blanco ? '#008272' : '#B9DCD5';
+  c.fillText(carrera ? (INSTITUCIONES[carrera.institucion] ?? carrera.institucion ?? 'Santo Tomás') : 'Santo Tomás', X, Math.min(y + 14, H - 60));
   return new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.82));
 }

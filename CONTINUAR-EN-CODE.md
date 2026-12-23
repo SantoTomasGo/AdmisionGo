@@ -403,3 +403,11 @@ Pendiente:
   - Sin cambios, el botón es solo «▶ Comenzar».
 - Probado: vista previa del Blanco y negro con una foto real; el build pasó el control de imports.
 - Pendiente de prueba real: la cápsula en cada sección y el flujo de confirmación del masivo en el CRM.
+
+## 23-12-2026 — Web 2.13.111: banner del correo sin degradados
+- Eduardo encontró feos los cortes en degradé. Se diseñaron 3 cortes limpios en Figma (archivo «AdmisiónGo! · Banner de correo», borrador de su cuenta Figma) y se replicaron en src/lib/bannerCorreo.js.
+  - Ventana: foto en tarjeta redondeada sobre el verde. Estilos de correo Clásico y Tarjeta.
+  - Diagonal: corte recto con filo coral. Estilos Destacado y Boletín.
+  - Partido: panel blanco, borde recto y barra coral. Estilos Carta, Minimal, Elegante y Académico.
+- El banner cambia al elegir el diseño del correo (estiloCorreo en las dependencias).
+- Probado en vista previa con fotos reales (hombre, mujer y nombre largo de carrera). Falta verlo en un correo real de Outlook.
