@@ -243,3 +243,13 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 
 /* Cliente de ejemplo (sin cliente real cargado) */
 .at-ejemplo { margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: #FDE7E1; color: #B23A22; font-size: 11px; font-weight: 600; letter-spacing: .2px; }
+
+/* Interruptor Outlook app ↔ Outlook web (23-12-2026) */
+.at-interruptor{display:inline-flex;align-items:center;gap:8px;padding:3px 8px;border:1px solid var(--borde, #d6e2df);border-radius:999px;background:#fff}
+.at-interruptor>button[role="radio"]{border:0;background:none;padding:4px 2px;font:500 13.5px 'Roboto',sans-serif;color:#8aa29d;cursor:pointer;white-space:nowrap}
+.at-interruptor>button[role="radio"].on{color:#004F45;font-weight:700}
+.at-int-pista{position:relative;width:40px;height:22px;border:0;border-radius:11px;background:#004F45;cursor:pointer;padding:0;flex:0 0 auto}
+.at-int-pista span{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .18s}
+.at-int-pista[data-web="1"]{background:#008272}
+.at-int-pista[data-web="1"] span{left:21px}
+.at-check.apagado{opacity:.45}

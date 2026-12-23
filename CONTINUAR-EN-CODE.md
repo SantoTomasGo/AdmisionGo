@@ -434,3 +434,5 @@ Pendiente:
   - Se aplica a todas las plantillas (renderizar), a las propuestas de texto y WhatsApp, y al título y grado de las carreras.
   - Textos fijos corregidos: «Ejecutivo de Admisión», «Bienvenido» y «seleccionado».
   - Ejemplo: «Administrador/a Público/a» pasa a «Administrador Público».
+- Web 2.13.117: en Enviar → Outlook, la casilla «Outlook web» pasa a ser un interruptor «Outlook app ↔ Outlook web» (.at-interruptor), para que se vea cuál está activo.
+  - «Enviar solo» queda siempre en su lugar; con la app se ve apagado.
