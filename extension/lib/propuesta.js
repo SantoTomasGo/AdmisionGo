@@ -1,7 +1,7 @@
 // Propuesta rápida: cálculo y salida (Outlook HTML, texto WhatsApp).
 // Los descuentos los ingresa el ejecutivo (autorizados para su caso); nunca se suponen.
 import { pesos, primerNombre, INSTITUCIONES } from './formato.js';
-import { avisoValor, duracionTexto, DOCUMENTOS_BASE } from './plantillas.js';
+import { avisoValor, duracionTexto, requisitosMatricula } from './plantillas.js';
 
 const VERDE = '#004F45';
 const ACENTO = '#008272';
@@ -44,6 +44,15 @@ function filasValores(k) {
   return f;
 }
 
+// Vigencia de la cotización (la elige el ejecutivo: 24 o 48 horas desde que se prepara).
+export function textoVigencia(condiciones, ahora = new Date()) {
+  const h = Number(condiciones?.validez);
+  if (![24, 48].includes(h)) return '';
+  const hasta = new Date(ahora.getTime() + h * 3600000);
+  const f = hasta.toLocaleString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  return `Esta cotización es válida por ${h} horas (hasta el ${f}).`;
+}
+
 export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, ejecutivo }) {
   const k = calcular(valor, condiciones);
   const l = [`Hola ${primerNombre(cliente?.nombre) || ''}:`.replace(' :', ':'), ''];
@@ -51,8 +60,8 @@ export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, 
   for (const [a, b] of filasFicha(carrera)) l.push(`• ${a}: ${b}`);
   if (k) { l.push(''); for (const [a, b] of filasValores(k)) l.push(`• ${a}: ${b}`); }
   else l.push('', '• Valores: por confirmar con la lista oficial vigente.');
-  const aviso = avisoValor(valor);
-  if (aviso) l.push('', `_${aviso}_`);
+  if (k && textoVigencia(condiciones)) l.push('', textoVigencia(condiciones));
+  l.push('', 'Para matricularte necesitas:', ...requisitosMatricula(carrera).map((d) => `• ${d}`));
   l.push('', '¿Te ayudo a reservar tu cupo?');
   if (ejecutivo?.nombre) l.push('', ejecutivo.nombre, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
   return l.join('\n');
@@ -75,8 +84,8 @@ export function propuestaHtml({ cliente, carrera, valor, condiciones, mensaje, e
 ${filasFicha(carrera).map(fila).join('')}
 ${k ? filasValores(k).map(fila).join('') : fila(['Valores', 'Por confirmar con la lista oficial vigente'])}
 ${destacado}
-${avisoValor(valor) ? `<tr><td colspan="2" style="padding:8px 10px;font-family:Arial,sans-serif;font-size:8.5pt;color:#5C666F">${esc(avisoValor(valor))}</td></tr>` : ''}
 </table>
+${k && textoVigencia(condiciones) ? `<p style="margin:12px 0 0;font-size:10pt;color:#00362F"><b>${esc(textoVigencia(condiciones))}</b></p>` : ''}
 ${seccionesCorreo(carrera, valor)}
 <p style="margin:18px 0 0">¿Te ayudo a reservar tu cupo? Responde este correo o escríbeme por WhatsApp y lo dejamos listo.</p>
 ${firma}
@@ -103,8 +112,7 @@ export function seccionesCorreo(carrera, valor) {
   }
   out.push(seccion('Formas de pago', lista(['Matrícula: pago al contado al momento de matricularte, por Webpay con débito o crédito (con crédito puedes dejarla en cuotas con tu banco).', 'Arancel: en mensualidades, como se indica arriba.'])));
   out.push(seccion('Crédito con Aval del Estado (CAE)', '<p style="margin:0">Si postulaste al FUAS y quedas seleccionado(a) con el CAE, el beneficio se aplica internamente cuando INGRESA publique los resultados.</p>'));
-  const docs = [...DOCUMENTOS_BASE];
-  if (carrera.continuidad_estudios) docs.push('Certificado de título técnico de nivel superior (original o fotocopia legalizada, con nota de titulación)', 'Concentración de notas del título técnico');
+  const docs = requisitosMatricula(carrera);
   out.push(seccion('Documentos para matricularte', lista(docs) + (carrera.continuidad_estudios ? '<p style="margin:6px 0 0;font-size:9.5pt;color:#5C666F">Plan de continuidad: según tu título y su antigüedad pueden pedirse requisitos adicionales; te los confirmo.</p>' : '')));
   out.push(seccion('Para reservar tu cupo, envíame', lista(['Nombres y apellidos', 'RUT', 'Correo electrónico y teléfono', 'Dirección, comuna y región', 'Fecha de nacimiento'])));
   return out.join('\n');
@@ -129,6 +137,8 @@ export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaj
     if (k.cuota) l.push(`• *Mensualidad: ${k.cuotas} cuotas de ${pesos(k.cuota)}* aprox.`);
     if (k.ahorro > 0) l.push(`✅ Ahorras *${pesos(k.ahorro)}* con tus descuentos`);
   } else l.push('💳 Valores: por confirmar con la lista oficial vigente.');
+  if (k && textoVigencia(condiciones)) l.push('', `⏳ _${textoVigencia(condiciones)}_`);
+  l.push('', '📄 *Para matricularte necesitas:*', ...requisitosMatricula(carrera).map((d) => `• ${d}`));
   l.push('', '¿Te ayudo a reservar tu cupo? 🙌');
   if (ejecutivo?.nombre) l.push('', `*${ejecutivo.nombre}*`, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
   return l.join('\n');

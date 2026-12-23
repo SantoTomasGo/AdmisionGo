@@ -354,3 +354,12 @@ Pendiente:
     - Sin carrera elegida, el banner usa la foto general de estudiar online, con su versión mujer, igual que la ficha de WhatsApp. Así el selector Ella / Él / Neutro sí cambia el banner.
     - Con una carrera elegida, el banner cambia solo si esa carrera tiene foto «-mujer». Varias carreras aún no la tienen: falta material.
 - Probado: vista previa local de los 8 diseños de correo.
+
+## 23-12-2026 — Extensión 3.0.101 (menú de la extensión en Chrome)
+- Causa real: el paquete de la extensión no traía lib/fichaEstilos.js ni lib/firma.js. Por eso el menú (popup.js) no cargaba y ningún botón funcionaba, incluido «Abrir CRM». Le pasaba a toda copia instalada con el instalador.
+- Arreglo:
+  - build-extension.mjs copia esos dos archivos.
+  - Si un import relativo apunta a un archivo que no viene en el paquete, el build se detiene.
+  - extension/lib quedó al día con src/lib.
+- Menú: nueva fila fija con «Ir a AdmisiónGo!» y «Abrir CRM». La cabecera lleva el ícono y el nombre AdmisiónGo!.
+- Probado: el build arma el paquete con todos los archivos y el control encuentra los imports.

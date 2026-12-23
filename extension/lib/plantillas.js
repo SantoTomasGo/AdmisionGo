@@ -44,10 +44,8 @@ export function elegirValor(valores = [], { sede, jornada } = {}) {
 }
 
 export function avisoValor(v) {
-  if (!v) return 'Valores por confirmar con la lista oficial vigente.';
-  if (v.estado === 'verificado') return `Valores ${v.anio} · fuente oficial, consultada el ${fecha(v.fecha_consulta)}.`;
-  if (v.estado === 'secundario') return `Valores ${v.anio}`;
-  return `Valores ${v.anio} pendientes de verificación. Confirmar antes de enviar.`;
+  if (!v) return 'Valores por confirmar.';
+  return `Valores ${v.anio}`;
 }
 
 function bloqueValores(v, corto = false) {
@@ -57,8 +55,7 @@ function bloqueValores(v, corto = false) {
   if (v.arancel_anual != null) lineas.push(`${corto ? '• ' : '- '}Arancel anual ${v.anio}: ${pesos(v.arancel_anual)}`);
   if (v.cuotas && v.arancel_anual != null) lineas.push(`${corto ? '• ' : '- '}Arancel en ${v.cuotas} cuotas de ${pesos(Math.round(v.arancel_anual / v.cuotas))} aprox.`);
   if (v.sede || v.jornada) lineas.push(`${corto ? '• ' : '- '}${[v.sede, v.jornada].filter(Boolean).join(' · ')}`);
-  lineas.push(corto ? `_${avisoValor(v)}_` : `(${avisoValor(v)})`);
-  return lineas.join('\n');
+  return `${corto ? '' : `Valores ${v.anio}\n`}${lineas.join('\n')}`;
 }
 
 export function duracionTexto(c) {
@@ -88,13 +85,25 @@ export const DOCUMENTOS_BASE = [
   'Licencia de Enseñanza Media (original o descargada desde el sitio del MINEDUC)',
   'Concentración de Notas de Enseñanza Media',
 ];
+export const REQUISITO_EDAD = 'Ser mayor de 18 años';
+export const DOCUMENTOS_CONTINUIDAD = [
+  'Certificado de título técnico de nivel superior (original o fotocopia legalizada, con nota de titulación)',
+  'Concentración de notas del título técnico',
+];
+// Lista única para todos los mensajes (decisión de Eduardo, 22-12-2026): mayor de 18 para todos,
+// los 3 documentos base, los de continuidad solo en planes de continuidad y la PAES solo en Universidad.
+export function requisitosMatricula(carrera = null, institucion = carrera?.institucion ?? null) {
+  const l = [REQUISITO_EDAD, ...DOCUMENTOS_BASE];
+  if (carrera?.continuidad_estudios) l.push(...DOCUMENTOS_CONTINUIDAD);
+  if (institucion === 'UST' && !carrera?.continuidad_estudios) l.push('Resultados PAES 2026 o 2025 (solo Universidad)');
+  return l;
+}
 
 export function construirContexto({ postulante = {}, carrera = null, valores = [], perfil = {}, beneficios = [] } = {}) {
   const valor = elegirValor(valores, { sede: postulante.sede, jornada: postulante.jornada });
   const textoSituacion = normalizarTexto(`${postulante.situacion_academica ?? ''} ${postulante.experiencia_laboral ?? ''} ${postulante.disponibilidad ?? ''}`);
   const institucion = carrera?.institucion ?? postulante.institucion ?? null;
-  const docs = [...DOCUMENTOS_BASE];
-  if (institucion === 'UST') docs.push('Resultados PAES 2026 o 2025 (solo Universidad)');
+  const docs = requisitosMatricula(carrera, institucion);
 
   const benef = beneficios.filter((b) => b.estado !== 'desactualizado' && (!b.institucion || b.institucion === institucion));
   const firma = perfil.firma_texto || [perfil.nombre, perfil.cargo, perfil.institucion_firma, perfil.sede && `Sede ${perfil.sede}`, perfil.telefono, perfil.correo].filter(Boolean).join('\n');
@@ -111,6 +120,8 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
     rut: postulante.rut,
     telefono: postulante.telefono,
     email: postulante.email,
+    mes_interes: postulante.mes_interes,
+    anio_interes: postulante.anio_interes,
     carrera: carrera?.nombre ?? postulante.carrera_texto,
     institucion: institucion,
     institucion_nombre: institucion ? INSTITUCIONES[institucion] : null,

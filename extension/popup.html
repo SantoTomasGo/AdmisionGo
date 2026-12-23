@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AdmisionGo WhatsApp</title>
+  <title>AdmisiónGo!</title>
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
   <header>
-    <h1>AdmisionGo</h1>
-    <span id="hola">Cargando…</span>
-    <button id="abrir-crm" class="cab" title="Va a la pestaña del CRM si ya está abierta; si no, la abre en la bandeja">Abrir CRM</button>
+    <img src="iconos/admisiongo-48.png" alt="">
+    <div class="cab-txt"><h1>AdmisiónGo!</h1><span id="hola">Cargando…</span></div>
   </header>
+  <nav class="atajos">
+    <button id="ir-admisiongo" title="Va a la pestaña de AdmisiónGo! si ya está abierta; si no, la abre">Ir a AdmisiónGo!</button>
+    <button id="abrir-crm" title="Va a la pestaña del CRM si ya está abierta; si no, la abre en la bandeja">Abrir CRM</button>
+  </nav>
   <main>
     <input id="q" type="search" placeholder="Buscar postulante o carrera" autocomplete="off">
     <div id="vista"></div>
@@ -19,7 +22,7 @@
   <p id="wsp" class="estado"></p>
   <div id="msg"></div>
   <div id="nueva" class="nueva" hidden><span id="nueva-t"></span><button id="nueva-b" hidden></button></div>
-  <button id="abrir" hidden>Abrir plataforma</button>
+  <button id="abrir" hidden>Ir a AdmisiónGo!</button>
   <label class="sitio" for="sitio-local">
     <span class="sitio-txt"><b>Usar copia local</b><small id="sitio-ayuda">Apagado: plataforma publicada (normal). Enciéndelo solo si la red la bloquea.</small></span>
     <span class="interruptor"><input id="sitio-local" type="checkbox" role="switch"><span class="pista"><span class="perilla"></span></span></span>

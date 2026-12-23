@@ -89,7 +89,7 @@ function inicio() {
     .sort((a, b) => a.proximo_seguimiento.localeCompare(b.proximo_seguimiento)) : [];
   const ult = db ? historial().slice(0, 5) : [];
   poner(vista, 
-    !db && h('section', { class: 'tarjeta' }, h('h2', {}, 'Conecta tus datos'), h('p', {}, 'Abre la plataforma una vez y aquí verás tus postulantes, carreras y mensajes.'), h('button', { class: 'pri', onclick: () => ir('') }, 'Abrir la plataforma')),
+    !db && h('section', { class: 'tarjeta' }, h('h2', {}, 'Conecta tus datos'), h('p', {}, 'Abre la plataforma una vez y aquí verás tus postulantes, carreras y mensajes.'), h('button', { class: 'pri', onclick: () => ir('') }, 'Ir a AdmisiónGo!')),
     db && h('div', { class: 'accesos' },
       h('button', { onclick: () => ir('atender') }, h('b', {}, 'Enviar información'), h('span', {}, 'Propuesta, WhatsApp o correo')),
       h('button', { onclick: () => listaPostulantes() }, h('b', {}, 'Mis postulantes'), h('span', {}, `${db.postulantes.length} registrados`))),
@@ -115,7 +115,7 @@ function listaPostulantes() {
   const l = [...db.postulantes].sort((a, b) => String(b.updated_at).localeCompare(a.updated_at));
   poner(vista, volver(), h('section', { class: 'tarjeta' }, h('h2', {}, 'Mis postulantes'),
     l.length ? h('ul', { class: 'lista' }, l.slice(0, 40).map(filaPostulante)) : h('p', {}, 'Aún no registras postulantes. Se guardan solos al enviarles información.'),
-    h('button', { onclick: () => ir('postulantes') }, 'Ver todos en la plataforma')));
+    h('button', { onclick: () => ir('postulantes') }, 'Ver todos en AdmisiónGo!')));
 }
 
 function buscar(texto) {
@@ -264,11 +264,16 @@ function verPostulante(id) {
 $('abrir').onclick = () => ir('');
 // Abrir CRM: si ya hay una pestaña del CRM la trae al frente (no abre otra); si no, abre la bandeja.
 $('abrir-crm').onclick = async () => {
-  const [tab] = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
-  if (tab) { await chrome.tabs.update(tab.id, { active: true }); await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
-  else await chrome.tabs.create({ url: 'https://www.crmstol.com/remarketing' });
+  try {
+    // Se revisan todas las pestañas (no solo un patrón de URL): en Chrome el patrón con www a veces no calza.
+    const tabs = await chrome.tabs.query({});
+    const tab = tabs.find((t) => /^https:\/\/(www\.)?crmstol\.com\//i.test(t.url || t.pendingUrl || ''));
+    if (tab) { await chrome.tabs.update(tab.id, { active: true }); await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+    else await chrome.tabs.create({ url: 'https://www.crmstol.com/remarketing' });
+  } catch { await chrome.tabs.create({ url: 'https://www.crmstol.com/remarketing' }).catch(() => {}); }
   window.close();
 };
+$('ir-admisiongo').onclick = async () => { try { await abrirPlataforma(''); } catch { await chrome.tabs.create({ url: PLATAFORMA_PUBLICADA }).catch(() => {}); } window.close(); };
 let tBus;
 $('q').oninput = () => { clearTimeout(tBus); tBus = setTimeout(() => buscar($('q').value.trim()), 120); };
 $('q').onkeydown = (e) => { if (e.key === 'Escape' && $('q').value) { e.preventDefault(); inicio(); } };

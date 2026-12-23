@@ -101,4 +101,13 @@ footer { padding: 4px 14px 10px; }
 .interruptor input:checked + .pista { background: #F26549; }
 .interruptor input:checked + .pista .perilla { transform: translateX(20px); }
 .interruptor input:focus-visible + .pista { outline: 2px solid #008272; outline-offset: 2px; }
-#abrir-crm { margin-left: auto; white-space: nowrap; }
+/* Cabecera y atajos (23-12-2026): «Ir a AdmisiónGo!» y «Abrir CRM» siempre visibles, en su propia fila. */
+header { border-bottom-color: var(--verde-osc); }
+.cab-txt { display: flex; flex-direction: column; min-width: 0; }
+header h1 { color: #fff; font-size: 17px; }
+#hola { font-size: 12px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.atajos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 14px 0; }
+.atajos button { padding: 9px 10px; font-size: 13px; font-weight: 600; border-radius: 8px; border: 1px solid #CFE0DB; background: #fff; color: #004F45; cursor: pointer; white-space: nowrap; }
+.atajos button:hover { background: #E6F2EF; }
+.atajos #ir-admisiongo { background: #004F45; color: #fff; border-color: #004F45; }
+.atajos #ir-admisiongo:hover { background: #00362F; }

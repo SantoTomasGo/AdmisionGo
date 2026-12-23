@@ -5,6 +5,7 @@
 import { INSTITUCIONES, pesos } from './formato.js';
 import { calcular } from './propuesta.js';
 import { duracionTexto } from './plantillas.js';
+import { ESTILOS_NUEVOS, dibujarEstilo } from './fichaEstilos.js';
 
 const VERDE = '#004F45', OSCURO = '#00362F', ACENTO = '#008272', CORAL = '#F26549', BLANCO = '#FFFFFF';
 const W = 1080, H = 1620, M = 72;
@@ -13,9 +14,21 @@ export const INICIO_ONLINE_2027 = '15 de marzo de 2027'; // condición Sede Onli
 // genero 'f' usa la foto con una mujer (<slug>-mujer.jpg) si existe; si no, la foto normal.
 export const rutaBase = (carrera, genero) => (carrera?.id ? `imagenes/base/${carrera.id}${genero === 'f' ? '-mujer' : ''}.jpg` : null);
 export const RUTA_LOGO = 'logos/logo-st-horizontal.svg';
+// Sin foto propia de la carrera se usa la foto de su área (personas, sin logos); nunca otra imagen.
 
 // Datos de la ficha (sin dibujar): sirve para pruebas y para revisar qué se va a mostrar.
+// Ficha para leads sin carrera: foto propia (lámina 13) y solo datos generales, sin valores ni duración.
+// modo 'remarketing' usa la foto del adulto en su trabajo; el resto, la del adulto estudiando en casa.
+export const fichaGeneral = (modo) => ({
+  id: modo === 'remarketing' ? 'general/remarketing' : 'general/estudiar-online',
+  general: true, nombre: 'Estudia online', institucion: '', modalidades: ['Online'],
+});
+
 export function datosFicha({ carrera, valor, condiciones = {} }) {
+  if (carrera?.general) {
+    return { nombre: carrera.nombre, institucion: 'Santo Tomás', etiqueta: 'ADMISIÓN 2027', rotuloTitulo: 'Carreras', titulo: 'Técnicas y profesionales',
+      datos: [['Modalidad', 'Online'], ['Horario', 'Compatible con tu trabajo']], valores: [], tituloValores: null, nota: null };
+  }
   const online = (carrera.modalidades ?? []).some((m) => /online/i.test(m));
   const continuidad = Boolean(carrera.continuidad_estudios) || /continuidad/i.test(carrera.nombre);
   const nombre = carrera.nombre.replace(/\s*[–-]\s*(Carrera Online|Continuidad.*)$/i, '').trim();
@@ -62,18 +75,40 @@ async function fuentes() {
 }
 
 // base: URL absoluta o relativa de la plataforma. Devuelve un Blob PNG.
-export const ESTILOS_FICHA = [['B', 'Blanco editorial'], ['A', 'Panel verde'], ['C', 'Foto completa']];
+// Los estilos nuevos (22-12) van primero; los anteriores siguen disponibles.
+export const ESTILOS_FICHA = [...ESTILOS_NUEVOS, ['D', 'Tarjetas (diseño Canva)'], ['B', 'Blanco editorial'], ['A', 'Panel verde'], ['C', 'Foto completa']];
+export const ESTILO_FICHA_DEFECTO = 'F';
 
-export async function componerFicha({ carrera, valor, condiciones, base, estilo = 'B', genero = null }) {
+export async function componerFicha({ carrera, valor, condiciones, base, estilo = ESTILO_FICHA_DEFECTO, genero = null }) {
+  // Un estilo que ya no existe (p. ej. el Arco, quitado el 23-12-2026) vuelve al estilo por defecto.
+  if (!ESTILOS_FICHA.some(([id]) => id === estilo)) estilo = ESTILO_FICHA_DEFECTO;
   const d = datosFicha({ carrera, valor, condiciones });
   const raiz = base ?? '';
   const [foto, logo] = await Promise.all([
-    cargarImagen(raiz + rutaBase(carrera, genero)).catch(() => (genero === 'f' ? cargarImagen(raiz + rutaBase(carrera)) : Promise.reject(new Error('Sin imagen base')))),
+    cargarImagen(raiz + rutaBase(carrera, genero))
+      .catch(() => cargarImagen(raiz + rutaBase(carrera)))
+      // Solo fotos propias de la carrera: una foto "de área" genérica no calza con la profesión.
+      // Sin foto propia, la ficha sale con fondo verde y sin personas.
+      .catch(() => null),
     cargarImagen(raiz + RUTA_LOGO), fuentes()]);
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
-  const c = cv.getContext('2d');
+  const real = cv.getContext('2d');
+  let c = real;
+  if (ESTILOS_NUEVOS.some(([id]) => id === estilo)) {
+    dibujarEstilo(estilo, { c: real, d, foto, logo, W, H });
+    return new Promise((ok, mal) => cv.toBlob((b) => (b ? ok(b) : mal(new Error('No se pudo crear la imagen'))), 'image/png'));
+  }
   c.textBaseline = 'top';
+  // Mide cuánto alto ocupa un bloque de texto dibujándolo en un lienzo aparte:
+  // así la foto toma todo el espacio libre y la ficha nunca queda con huecos.
+  const medir = (dibujar) => {
+    const borrador = document.createElement('canvas'); borrador.width = W; borrador.height = H * 2;
+    c = borrador.getContext('2d'); c.textBaseline = 'top';
+    const alto = dibujar(0);
+    c = real;
+    return alto;
+  };
   // Plantilla oficial «B · blanco editorial» elegida por eduardo (17-12): 5 estilos de letra.
   const OSW = 'Oswald, "Arial Narrow", sans-serif', RC = '"Roboto Condensed", "Arial Narrow", sans-serif', RO = 'Roboto, Arial, sans-serif';
   const TIT = `700 100px ${OSW}`, SUB = `400 34px ${RC}`, TXT = `400 30px ${RO}`, TXTB = `500 30px ${RO}`, NUM = `500 54px ${OSW}`, LAB = `700 23px ${RC}`, NOTA = `400 21px ${RO}`;
@@ -87,10 +122,33 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
   const CLARO = '#B9DCD5', SUAVE = '#9FCFC6', GRISV = '#6B8F89';
 
   // ---- piezas comunes de las 3 plantillas (scripts/disenos-ficha.py) ----
+  // Foto recortada para cubrir la zona sin deformarse; y0Base deja ver la cara (tercio superior).
+  // Sin foto: degradado verde institucional.
   const foto_ = (y0Base, yDestino, alto) => {
-    const e = W / foto.naturalWidth;
     c.save(); c.beginPath(); c.rect(0, yDestino, W, alto); c.clip();
-    c.drawImage(foto, 0, yDestino - y0Base, W, foto.naturalHeight * e); c.restore();
+    if (foto) {
+      const e = Math.max(W / foto.naturalWidth, alto / foto.naturalHeight);
+      const dw = foto.naturalWidth * e, dh = foto.naturalHeight * e;
+      c.drawImage(foto, (W - dw) / 2, yDestino - Math.max(0, Math.min(y0Base, dh - alto)), dw, dh);
+    } else {
+      // Sin foto propia de la carrera: composición gráfica institucional (nunca una foto ajena).
+      const g = c.createLinearGradient(0, yDestino, W, yDestino + alto);
+      g.addColorStop(0, '#009C88'); g.addColorStop(.55, ACENTO); g.addColorStop(1, OSCURO);
+      c.fillStyle = g; c.fillRect(0, yDestino, W, alto);
+      // Círculos concéntricos y trama diagonal suaves.
+      c.globalAlpha = .13; c.strokeStyle = '#ffffff'; c.lineWidth = 3;
+      for (let r = 120; r < 1400; r += 90) { c.beginPath(); c.arc(W * .86, yDestino + alto * .18, r, 0, Math.PI * 2); c.stroke(); }
+      c.globalAlpha = .07; c.lineWidth = 2;
+      for (let x = -alto; x < W; x += 34) { c.beginPath(); c.moveTo(x, yDestino + alto); c.lineTo(x + alto, yDestino); c.stroke(); }
+      // Iniciales de la carrera, grandes y translúcidas.
+      const ini = String(d.nombre || '').split(/\s+/).filter((w) => w.length > 3 && !/^(carrera|t[eé]cnico|ingenier[ií]a|en|de|del|la|las|los|y|para)$/i.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'ST';
+      c.globalAlpha = .16; c.fillStyle = '#ffffff'; c.font = `700 ${Math.round(alto * .62)}px ${OSW}`;
+      c.textBaseline = 'alphabetic'; c.fillText(ini, M - 10, yDestino + alto * .86);
+      // Acento coral.
+      c.globalAlpha = 1; c.fillStyle = '#F26549'; c.beginPath(); c.arc(W - M - 40, yDestino + alto - 70, 22, 0, Math.PI * 2); c.fill();
+      c.globalAlpha = 1;
+    }
+    c.restore();
   };
   const bandaLogo = () => {
     c.fillStyle = VERDE; c.fillRect(0, 0, W, 118);
@@ -105,7 +163,7 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     return y + 26;
   };
   const hechos = (y, color, colk) => {
-    for (const [k, v] of [['Título', d.titulo], ...d.datos.filter(([k2]) => k2 !== 'Modalidad')]) {
+    for (const [k, v] of [[d.rotuloTitulo ?? 'Título', d.titulo], ...d.datos.filter(([k2]) => k2 !== 'Modalidad')]) {
       c.font = TXT; c.fillStyle = colk; c.fillText(k, M, y);
       c.font = TXTB; c.fillStyle = color;
       const ls = envolver(v, TXTB, W - 2 * M - 230);
@@ -137,55 +195,153 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     envolver(d.nota, NOTA, W - 2 * M).forEach((l, i) => { c.font = NOTA; c.fillText(l, (W - c.measureText(l).width) / 2, y + i * 30); });
   };
 
-  if (estilo === 'A') {
-    // A · panel verde
-    c.fillStyle = VERDE; c.fillRect(0, 0, W, H);
-    const FH = 690; foto_(150, 118, FH - 118); bandaLogo();
-    let y = FH + 50;
-    esp(M, y, d.etiqueta, LAB, CORAL, 3); y += 40;
-    y = titulo(y, BLANCO) + 4;
-    c.font = SUB; c.fillStyle = CLARO; c.fillText(d.institucion, M, y); y += 70;
-    y = hechos(y, BLANCO, SUAVE) + 22;
-    if (d.valores.length) { c.fillStyle = ACENTO; c.fillRect(M, y, W - 2 * M, 2); y += 30; y = valores(M, y, W - 2 * M, SUAVE, BLANCO, ACENTO) + 26; }
-    y = cta(y) + 22; nota(y, SUAVE);
-  } else if (estilo === 'C') {
-    // C · foto completa
+  const recortar = (v, min, max) => Math.max(min, Math.min(max, v));
+  const centrado = (t, y, font, color) => { c.font = font; c.fillStyle = color; c.fillText(t, (W - c.measureText(t).width) / 2, y); };
+  const espCentrado = (t, y, font, color, track = 2.5) => esp((W - espLen(t, font, track)) / 2, y, t, font, color, track);
+  if (estilo === 'D') {
+    // D · tarjetas (propuesta hecha en Canva, aprobada por Eduardo el 22-12): foto arriba con la etiqueta coral,
+    // título centrado, tres tarjetas con los datos, valores con la cuota en coral y botón blanco.
+    const TARJ = '#0B4A41', LABT = '#2FBFA9';
+    const tarjetas = [[d.rotuloTitulo ?? 'Título', d.titulo], ...d.datos.filter(([k]) => k !== 'Modalidad')].slice(0, 3);
+    const bloque = (y0) => {
+      let y = y0;
+      // Título centrado (hasta 2 líneas; se achica si no cabe).
+      let tit = `700 104px ${OSW}`, paso = 112, lineas = envolver(d.nombre.toUpperCase(), tit, W - 2 * M);
+      for (let t = 96; lineas.length > 2 && t >= 64; t -= 8) { tit = `700 ${t}px ${OSW}`; paso = Math.round(t * 1.08); lineas = envolver(d.nombre.toUpperCase(), tit, W - 2 * M); }
+      for (const l of lineas) { centrado(l, y, tit, BLANCO); y += paso; }
+      y += 22;
+      centrado(d.institucion, y, `400 34px ${RO}`, BLANCO); y += 70;
+      // Tarjetas de datos, del mismo alto.
+      const gap = 18, n = tarjetas.length, tw = (W - 2 * 60 - gap * (n - 1)) / n, FV = `700 32px ${RC}`;
+      const contenidos = tarjetas.map(([, v]) => envolver(v, FV, tw - 36).slice(0, 4));
+      const th = 64 + Math.max(...contenidos.map((ls) => ls.length)) * 38 + 22;
+      tarjetas.forEach(([k], i) => {
+        const x = 60 + i * (tw + gap);
+        c.fillStyle = TARJ; c.beginPath(); c.roundRect(x, y, tw, th, 22); c.fill();
+        const lab = k.toUpperCase();
+        esp(x + (tw - espLen(lab, LAB, 1.5)) / 2, y + 22, lab, LAB, LABT, 1.5);
+        c.font = FV; c.fillStyle = BLANCO;
+        contenidos[i].forEach((l, j) => c.fillText(l, x + (tw - c.measureText(l).width) / 2, y + 62 + j * 38));
+      });
+      y += th + 34;
+      if (d.valores.length) {
+        espCentrado(d.tituloValores.replace(' · ', ' '), y, LAB, CORAL, 2); y += 48;
+        const cw = (W - 2 * 60) / d.valores.length;
+        d.valores.forEach(([k, v, antes], i) => {
+          const cx = 60 + i * cw + cw / 2;
+          if (i) { c.fillStyle = '#1F6B60'; c.fillRect(60 + i * cw - 1, y + 4, 2, 100); }
+          c.font = `400 28px ${RO}`; c.fillStyle = CLARO; const kw = c.measureText(k).width; c.fillText(k, cx - kw / 2, y);
+          const ultimo = i === d.valores.length - 1 && d.valores.length === 3;
+          c.font = `700 58px ${OSW}`; c.fillStyle = ultimo ? CORAL : BLANCO; const vw = c.measureText(v).width; c.fillText(v, cx - vw / 2, y + 40);
+          if (antes) { c.font = `400 22px ${RO}`; c.fillStyle = SUAVE; const aw = c.measureText(antes).width; c.fillText(antes, cx - aw / 2, y + 110); c.fillRect(cx - aw / 2, y + 122, aw, 2); }
+        });
+        y += d.valores.some(([, , a]) => a) ? 150 : 124;
+      }
+      c.fillStyle = '#1F6B60'; c.fillRect(60, y, W - 120, 2); y += 28;
+      // Botón blanco a todo el ancho.
+      c.fillStyle = BLANCO; c.beginPath(); c.roundRect(60, y, W - 120, 80, 40); c.fill();
+      espCentrado('RESPÓNDEME Y TE ASESORO', y + 20, `700 36px ${RC}`, OSCURO, 1.5); y += 80 + 22;
+      if (d.nota) { centrado(d.nota, y, `400 25px ${RO}`, BLANCO); y += 36; }
+      return y - y0;
+    };
+    const alto = medir(bloque);
+    const FH = recortar(H - alto - 60, 480, 1020);
     c.fillStyle = OSCURO; c.fillRect(0, 0, W, H);
-    foto_(60, 118, H - 118);
-    const g = c.createLinearGradient(0, 520, 0, 940);
-    g.addColorStop(0, 'rgba(0,54,47,0)'); g.addColorStop(1, 'rgba(0,54,47,1)');
-    c.fillStyle = g; c.fillRect(0, 520, W, 420); c.fillStyle = OSCURO; c.fillRect(0, 940, W, H - 940);
+    const horizontal = foto && foto.naturalWidth > foto.naturalHeight;
+    if (horizontal) {
+      // Foto de área (horizontal): sin agrandarla de más; se funde con el verde hacia el texto.
+      const banda = Math.min(FH - 118, Math.round(W * foto.naturalHeight / foto.naturalWidth * 1.75));
+      foto_(0, 118, banda);
+      const g = c.createLinearGradient(0, 118 + banda - 240, 0, 118 + banda);
+      g.addColorStop(0, 'rgba(0,54,47,0)'); g.addColorStop(1, 'rgba(0,54,47,1)');
+      c.fillStyle = g; c.fillRect(0, 118 + banda - 240, W, 240);
+    } else foto_(150, 118, FH - 118);
     bandaLogo();
-    let y = 740;
-    const tw = espLen(d.etiqueta, LAB, 3);
-    c.fillStyle = CORAL; c.beginPath(); c.roundRect(M, y, tw + 40, 46, 23); c.fill(); esp(M + 20, y + 10, d.etiqueta, LAB, BLANCO, 3); y += 72;
-    y = titulo(y, BLANCO) + 2;
-    c.font = SUB; c.fillStyle = '#CFE5E0';
-    envolver(`${d.institucion}  ·  ${d.titulo}`, SUB, W - 2 * M).slice(0, 2).forEach((l, i) => c.fillText(l, M, y + i * 42)); y += 70;
-    if (d.valores.length) {
-      const ch = 250; c.fillStyle = BLANCO; c.beginPath(); c.roundRect(M - 24, y, W - 2 * M + 48, ch, 28); c.fill();
-      c.font = TXTB; c.fillStyle = VERDE; c.fillText(d.datos.filter(([k]) => k !== 'Modalidad').map(([, v]) => v).join('   ·   '), M + 4, y + 26);
-      c.fillStyle = '#D9E8E5'; c.fillRect(M + 4, y + 82, W - 2 * M - 8, 2);
-      valores(M + 4, y + 110, W - 2 * M - 8, ACENTO, VERDE, '#D9E8E5'); y += ch + 34;
-    } else {
-      c.font = TXTB; c.fillStyle = BLANCO; c.fillText(d.datos.filter(([k]) => k !== 'Modalidad').map(([, v]) => v).join('   ·   '), M, y); y += 70;
-    }
-    y = cta(y) + 22; nota(y, CLARO);
+    // Etiqueta coral montada sobre el borde inferior de la foto.
+    const et = d.etiqueta, ew = espLen(et, `700 27px ${RC}`, 2) + 80;
+    c.fillStyle = CORAL; c.beginPath(); c.roundRect(60, FH - 34, ew, 66, 33); c.fill();
+    esp(100, FH - 16, et, `700 27px ${RC}`, OSCURO, 2);
+    bloque(FH + 66);
+  } else if (estilo === 'A') {
+    // A · panel verde: foto arriba hasta donde empieza el texto, que queda pegado abajo.
+    const bloque = (y0) => {
+      let y = y0;
+      esp(M, y, d.etiqueta, LAB, CORAL, 3); y += 40;
+      y = titulo(y, BLANCO) + 4;
+      c.font = SUB; c.fillStyle = CLARO; c.fillText(d.institucion, M, y); y += 70;
+      y = hechos(y, BLANCO, SUAVE) + 22;
+      if (d.valores.length) { c.fillStyle = ACENTO; c.fillRect(M, y, W - 2 * M, 2); y += 30; y = valores(M, y, W - 2 * M, SUAVE, BLANCO, ACENTO) + 26; }
+      y = cta(y) + 22;
+      if (d.nota) y += 36;
+      return y - y0;
+    };
+    const FH = recortar(H - medir(bloque) - 60, 560, 1060);
+    c.fillStyle = VERDE; c.fillRect(0, 0, W, H);
+    foto_(150, 118, FH - 118); bandaLogo();
+    const y = FH + 50 + bloque(FH + 50);
+    nota(y - 36, SUAVE);
+  } else if (estilo === 'C') {
+    // C · foto completa: la foto ocupa todo y el texto sube o baja según lo que haya que mostrar.
+    const datos = d.datos.filter(([k]) => k !== 'Modalidad').map(([, v]) => v).join('   ·   ');
+    const bloque = (y0) => {
+      let y = y0;
+      const tw = espLen(d.etiqueta, LAB, 3);
+      c.fillStyle = CORAL; c.beginPath(); c.roundRect(M, y, tw + 40, 46, 23); c.fill(); esp(M + 20, y + 10, d.etiqueta, LAB, BLANCO, 3); y += 72;
+      y = titulo(y, BLANCO) + 2;
+      c.font = SUB; c.fillStyle = '#CFE5E0';
+      const sub = envolver(`${d.institucion}  ·  ${d.titulo}`, SUB, W - 2 * M).slice(0, 2);
+      sub.forEach((l, i) => c.fillText(l, M, y + i * 42)); y += 28 + sub.length * 42;
+      if (d.valores.length) {
+        const ch = 250; c.fillStyle = BLANCO; c.beginPath(); c.roundRect(M - 24, y, W - 2 * M + 48, ch, 28); c.fill();
+        c.font = TXTB; c.fillStyle = VERDE; c.fillText(datos, M + 4, y + 26);
+        c.fillStyle = '#D9E8E5'; c.fillRect(M + 4, y + 82, W - 2 * M - 8, 2);
+        valores(M + 4, y + 110, W - 2 * M - 8, ACENTO, VERDE, '#D9E8E5'); y += ch + 34;
+      } else if (datos) {
+        c.font = TXTB; c.fillStyle = BLANCO; c.fillText(datos, M, y); y += 70;
+      }
+      y = cta(y) + 22;
+      if (d.nota) y += 36;
+      return y - y0;
+    };
+    const alto = medir(bloque);
+    const y0 = recortar(H - alto - 48, 620, 1180);
+    c.fillStyle = OSCURO; c.fillRect(0, 0, W, H);
+    // Foto horizontal (foto de área): solo ocupa la franja sobre el texto, para no agrandar las caras.
+    const horizontal = foto && foto.naturalWidth > foto.naturalHeight;
+    const banda = horizontal ? Math.min(y0 + 40 - 118, Math.round(W * foto.naturalHeight / foto.naturalWidth * 1.35)) : H - 118;
+    foto_(horizontal ? 0 : 60, 118, banda);
+    const gIni = horizontal ? 118 + banda - 320 : y0 - 260, gFin = horizontal ? 118 + banda : y0 + 160;
+    const g = c.createLinearGradient(0, gIni, 0, gFin);
+    g.addColorStop(0, 'rgba(0,54,47,0)'); g.addColorStop(1, 'rgba(0,54,47,1)');
+    c.fillStyle = g; c.fillRect(0, gIni, W, gFin - gIni); c.fillStyle = OSCURO; c.fillRect(0, gFin, W, H - gFin);
+    bandaLogo();
+    const y = y0 + bloque(y0);
+    nota(y - 36, CLARO);
   } else {
-    // B · blanco editorial (por defecto)
-    c.fillStyle = BLANCO; c.fillRect(0, 0, W, H);
-    const FH = 660; foto_(150, 118, FH - 118); bandaLogo();
+    // B · blanco editorial (por defecto): la tarjeta blanca mide lo justo y la foto llena el resto.
+    const B0 = H - 176;
+    const bloque = (y0) => {
+      let y = titulo(y0, VERDE) + 4;
+      c.font = SUB; c.fillStyle = ACENTO; c.fillText(d.institucion, M, y); y += 66;
+      y = hechos(y, VERDE, GRISV) + 28;
+      if (d.valores.length) {
+        c.fillStyle = VERDE; c.beginPath(); c.roundRect(M - 24, y, W - 2 * M + 48, 184, 24); c.fill();
+        esp(M + 4, y + 20, d.tituloValores, LAB, CLARO, 2);
+        valores(M + 4, y + 64, W - 2 * M - 8, SUAVE, BLANCO, ACENTO);
+        y += 184 + 24;
+      }
+      return y - y0;
+    };
+    const alto = medir(bloque);
+    const FH = recortar(B0 - 18 - alto - 40, 560, 1080);
+    c.fillStyle = '#F4F7F5'; c.fillRect(0, 0, W, H);
+    foto_(150, 118, FH - 118); bandaLogo();
+    const cardH = B0 - 18 - (FH + 18);
+    c.fillStyle = BLANCO; c.beginPath(); c.roundRect(M - 24, FH + 18, W - 2 * M + 48, cardH, 28); c.fill();
+    c.fillStyle = CORAL; c.fillRect(M - 24, FH + 18, 8, cardH);
     const tw = espLen(d.etiqueta, LAB, 3);
     c.fillStyle = CORAL; c.fillRect(0, FH - 62, M + tw + 36, 62); esp(M, FH - 46, d.etiqueta, LAB, BLANCO, 3);
-    let y = titulo(FH + 40, VERDE) + 4;
-    c.font = SUB; c.fillStyle = ACENTO; c.fillText(d.institucion, M, y); y += 66;
-    y = hechos(y, VERDE, GRISV) + 28;
-    if (d.valores.length) {
-      c.fillStyle = VERDE; c.beginPath(); c.roundRect(M - 24, y, W - 2 * M + 48, 184, 24); c.fill();
-      esp(M + 4, y + 20, d.tituloValores, LAB, CLARO, 2);
-      valores(M + 4, y + 64, W - 2 * M - 8, SUAVE, BLANCO, ACENTO);
-    }
-    const B0 = H - 176;
+    bloque(FH + 40);
     c.fillStyle = OSCURO; c.fillRect(0, B0, W, 176);
     cta(B0 + 22); nota(B0 + 110, SUAVE);
   }

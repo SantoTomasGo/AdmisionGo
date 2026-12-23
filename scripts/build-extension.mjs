@@ -6,12 +6,32 @@ import { execFileSync } from 'node:child_process';
 await rm('dist-ext', { recursive: true, force: true });
 await mkdir('dist-ext/extension', { recursive: true });
 await cp('extension', 'dist-ext/extension', { recursive: true });
-for (const f of ['rut.js', 'formato.js', 'plantillas.js', 'propuesta.js', 'mensajes.js', 'ficha.js', 'contexto.js', 'nombres.js']) await cp(`src/lib/${f}`, `dist-ext/extension/lib/${f}`);
+for (const f of ['rut.js', 'formato.js', 'plantillas.js', 'propuesta.js', 'mensajes.js', 'ficha.js', 'fichaEstilos.js', 'firma.js', 'contexto.js', 'nombres.js']) await cp(`src/lib/${f}`, `dist-ext/extension/lib/${f}`);
 // Descuentos (dato secundario de MÍMIR): el JSON se incrusta en un módulo para la extensión.
 {
   const src = await readFile('src/lib/descuentos.js', 'utf8');
   const json = await readFile('data/catalogo/descuentos-mimir-2027.json', 'utf8');
   await writeFile('dist-ext/extension/lib/descuentos.js', src.replace(/^import d from .*$/m, `const d = ${json.trim()};`));
+}
+// Control (23-12-2026): si un módulo importa un archivo que no viene en el paquete, el menú de la extensión
+// no carga (pasó con fichaEstilos.js y firma.js). Se revisan todos los import relativos y se detiene el build.
+{
+  const { readdir } = await import('node:fs/promises');
+  const { join, dirname, resolve } = await import('node:path');
+  const { existsSync } = await import('node:fs');
+  const faltan = [];
+  const revisar = async (dir) => {
+    for (const e of await readdir(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) await revisar(p);
+      else if (e.name.endsWith('.js')) {
+        const t = await readFile(p, 'utf8');
+        for (const m of t.matchAll(/(?:^|\n)\s*(?:import|export)[^'"\n]*?from\s*['"](\.[^'"]+)['"]/g)) if (!existsSync(resolve(dirname(p), m[1]))) faltan.push(`${p} -> ${m[1]}`);
+      }
+    }
+  };
+  await revisar('dist-ext/extension');
+  if (faltan.length) { console.error('Faltan archivos en la extensión:\n' + faltan.join('\n')); process.exit(1); }
 }
 try {
   execFileSync('zip', ['-qr', '../extension.zip', '.'], { cwd: 'dist-ext/extension' });
