@@ -131,3 +131,7 @@ header h1 { color: #fff; font-size: 17px; }
 .controles .ctl.iniciar, .controles .ctl.seguir { background: #004F45; color: #fff; border-color: #004F45; }
 .controles .ctl.detener { color: #8b1e2d; }
 .controles .ctl:disabled { opacity: .35; cursor: default; }
+.nueva-log { background: #fff8f5; border-top: 1px solid #f6cfc0; color: #3b2a25; font-size: 12px; padding: 8px 14px 10px; max-height: 180px; overflow-y: auto; }
+.nueva-log[hidden] { display: none; }
+.nueva-log .nl-v { margin-top: 6px; font-weight: 700; color: #b2401f; }
+.nueva-log ul { margin: 2px 0 0 16px; padding: 0; }

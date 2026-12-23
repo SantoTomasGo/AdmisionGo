@@ -561,3 +561,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Probado en vivo: escribir en el buscador por teléfono filtra y abre la ficha correcta. El flujo completo desde el botón queda por probar tras actualizar la extensión.
 - El botón aparece en todas las tarjetas, incluidas las rojas (no trabajar).
 - Revisado: el «hace 2 horas» de un lead con bot era correcto (el bot responde cada vez que llega una plantilla).
+
+## 2.13.135 / ext 3.0.122 — IA por tarjeta y registro de cambios en el aviso de actualización (23-12-2026)
+- Bandejas: cada tarjeta tiene su desplegable de IA (Claude por defecto, ChatGPT, NotebookLM, Gemini, Microsoft Copilot, Perplexity) pegado al botón «Preguntarle a X qué responder». El selector de arriba fija la IA por defecto de todas.
+- Extensión, popup: cuando hay versión nueva (publicada o ya descargada) muestra bajo el aviso «Qué cambia al actualizar» con las entradas de public/ext/cambios.json más nuevas que la instalada.
+- **REGLA DE PUBLICACIÓN:** cada vez que se sube la versión de la extensión, agregar arriba su entrada en public/ext/cambios.json (versión, fecha, cambios en lenguaje simple, sin datos de postulantes).

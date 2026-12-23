@@ -75,10 +75,10 @@ export default function Bandejas() {
     if (!conExt) anotar(l, quitar ? 'Vuelve a ser contactable' : 'No contactar: pidió la baja', quitar ? 'Se quitó de «No contactar».' : 'Marcado a mano en Bandejas.');
   };
   const controlLectura = (accion) => window.postMessage({ fuente: 'admision-st', tipo: 'bandejas-control', accion }, '*');
-  const copiarIA = async (l) => {
+  const [iaPor, setIaPor] = useState({});
+  const copiarIA = async (l, destino) => {
     const texto = contextoIA(l, { mimir: mimir.programas || [], ejecutivo: perfil?.nombre || '', anonimo });
     try { await navigator.clipboard.writeText(texto); } catch { setCopiado('No pude copiar: tu navegador bloqueó el portapapeles.'); return; }
-    localStorage.setItem('st-admision-ia-destino', destino);
     const url = DESTINOS.find(([n]) => n === destino)?.[1];
     if (url) window.open(url, '_blank', 'noopener');
     setCopiado(`Copiado el contexto de ${String(l.nombre).split(' ')[0]} (${texto.length.toLocaleString('es-CL')} caracteres). En ${destino} pega con Ctrl+V y presiona Enter.`);
@@ -134,7 +134,7 @@ export default function Bandejas() {
           {l.noTrabajar && <button type="button" className="btn" disabled title="No se trabaja: pidió la baja o contestó un bot">Escribirle con la plantilla sugerida</button>}
           {l.noTrabajar && <button type="button" className="btn" disabled>Preguntarle a {destino} qué responder</button>}
           {!['cerrado'].includes(l.prioridad) && !l.noTrabajar && <Link className="btn pri" to={enlaceAtender(l)} title="Abre «Enviar información» con este cliente y la plantilla sugerida; al enviar queda tipificado y registrado">Escribirle con la plantilla sugerida</Link>}
-          {!l.noTrabajar && <button type="button" className="btn" onClick={() => copiarIA(l)} title={`Copia su conversación ordenada, la ficha de la carrera (MÍMIR) y un prompt con las reglas; abre ${destino} para pegarlo`}>Preguntarle a {destino} qué responder</button>}
+          {!l.noTrabajar && <span className="bj-ia-tarjeta"><select value={iaPor[k] || destino} onChange={(e) => setIaPor((a) => ({ ...a, [k]: e.target.value }))} title="Elige en qué IA consultar por este cliente">{DESTINOS.map(([n]) => <option key={n}>{n}</option>)}</select><button type="button" className="btn" onClick={() => copiarIA(l, iaPor[k] || destino)} title="Copia su conversación ordenada, la ficha de la carrera (MÍMIR) y un prompt con las reglas; abre la IA elegida para pegarlo">Preguntarle a {iaPor[k] || destino} qué responder</button></span>}
           <a className="btn" href={`https://www.crmstol.com/${l.origen === 'meta' ? 'flujo-meta-sales-managers' : 'flujo-outbound-sales-managers'}`} target="_blank" rel="noopener noreferrer" onClick={() => window.postMessage({ fuente: 'admision-st', tipo: 'crm-buscar', telefono: l.telefono, nombre: l.nombre, origen: l.origen }, '*')} title="Abre la bandeja del CRM en otra pestaña; la extensión busca a este cliente y abre su ficha (solo lectura)">Abrir en el CRM ↗</a>
           <button type="button" className="btn" onClick={() => alternar(k, 'chat')}>{abierto[k] === 'chat' ? 'Ocultar' : 'Ver'} lo que hablaron en el CRM ({l.mensajes?.length || 0})</button>
           <button type="button" className="btn" onClick={() => alternar(k, 'hist')}>{abierto[k] === 'hist' ? 'Ocultar' : 'Ver'} historial en AdmisionGo ({h?.lista.length || 0})</button>
@@ -186,7 +186,7 @@ export default function Bandejas() {
       {todos.length > 0 && (
         <div className="bj-ia">
           <span>Consultar a la IA:</span>
-          <select value={destino} onChange={(e) => setDestino(e.target.value)}>{DESTINOS.map(([n]) => <option key={n}>{n}</option>)}</select>
+          <select value={destino} onChange={(e) => { setDestino(e.target.value); localStorage.setItem('st-admision-ia-destino', e.target.value); }}>{DESTINOS.map(([n]) => <option key={n}>{n}</option>)}</select>
           <label><input type="checkbox" checked={anonimo} onChange={(e) => setAnonimo(e.target.checked)} /> Sin datos personales (solo el primer nombre)</label>
           <small>{mimir.programas?.length ? `Ficha MÍMIR: ${mimir.programas.length} carreras${mimir.fecha_corte ? `, corte ${mimir.fecha_corte}` : ''}${mimir.aviso ? ` · ${mimir.aviso}` : ''}` : (mimir.error || 'Cargando fichas de MÍMIR desde la extensión…')}</small>
           {copiado && <p className="act-cola-aviso">{copiado}</p>}

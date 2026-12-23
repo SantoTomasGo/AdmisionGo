@@ -731,3 +731,6 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .bj-lead.baja { background: #fbe4e8; border: 2px solid #a3263a; border-left-width: 6px; }
 .bj-lead.baja .btn[disabled] { background: #eeeeee; color: #9a9a9a; border-color: #dddddd; cursor: not-allowed; }
 .bj-lead.baja .bj-sug { color: #7d1a2b; }
+.bj-ia-tarjeta { display: inline-flex; gap: 0; align-items: stretch; }
+.bj-ia-tarjeta select { border: 1px solid #c9d6d3; border-right: 0; border-radius: 8px 0 0 8px; padding: 0 6px; font: inherit; font-size: .85rem; background: #f3f7f6; color: #004F45; }
+.bj-ia-tarjeta .btn { border-radius: 0 8px 8px 0; }

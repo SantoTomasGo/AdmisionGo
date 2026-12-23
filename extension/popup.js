@@ -337,6 +337,22 @@ $('q').focus();
 const VERSION = chrome.runtime.getManifest().version;
 const mayor = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
 const gestionada = await fetch(chrome.runtime.getURL('actualizador.json')).then((r) => r.ok).catch(() => false);
+// Registro de cambios (public/ext/cambios.json): se muestra junto al aviso de actualización, solo con
+// las versiones más nuevas que la instalada, para saber qué cambia antes de actualizar.
+async function mostrarCambios(hasta) {
+  const caja = $('nueva-log');
+  if (!caja) return;
+  let j = null;
+  try { j = await fetch(`${PLATAFORMA_PUBLICADA}ext/cambios.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)); } catch { /* sin conexión */ }
+  const nuevas = (j?.versiones || []).filter((v) => mayor(v.version, VERSION) && (!hasta || !mayor(v.version, hasta)));
+  caja.replaceChildren();
+  const h = document.createElement('b'); h.textContent = nuevas.length ? 'Qué cambia al actualizar:' : 'No encontré el detalle de cambios de esta versión.'; caja.append(h);
+  for (const v of nuevas) {
+    const d = document.createElement('div'); d.className = 'nl-v'; d.textContent = `${v.version}${v.fecha ? ` · ${v.fecha.split('-').reverse().join('-')}` : ''}`; caja.append(d);
+    const ul = document.createElement('ul'); for (const c of v.cambios || []) { const li = document.createElement('li'); li.textContent = c; ul.append(li); } caja.append(ul);
+  }
+  caja.hidden = false;
+}
 async function revisarVersion() {
   const caja = $('nueva'), t = $('nueva-t'), b = $('nueva-b');
   caja.hidden = false; b.hidden = false; b.disabled = true; b.classList.remove('parpadeo'); caja.classList.remove('hay');
@@ -350,13 +366,15 @@ async function revisarVersion() {
     return;
   }
   if (r?.enDisco) {
+    mostrarCambios(r.enDisco);
     t.textContent = `La versión ${r.enDisco} ya se descargó.`; b.textContent = 'Activar ahora'; b.classList.add('parpadeo'); caja.classList.add('hay');
     b.onclick = () => chrome.runtime.sendMessage({ tipo: 'st-activar' });
     return;
   }
   if (!r?.publicada) { t.textContent = `Versión ${VERSION} · no pude comprobar (¿sin conexión?)`; b.textContent = 'Reintentar'; b.onclick = revisarVersion; return; }
   if (mayor(r.publicada, VERSION)) {
-    t.textContent = `Nueva versión ${r.publicada} (tienes ${VERSION})`; b.textContent = `Actualizar a ${r.publicada}`;
+    mostrarCambios(r.publicada);
+    t.textContent = `Nueva versión ${r.publicada} (tienes ${VERSION}) · revisa abajo qué cambia`; b.textContent = `Actualizar a ${r.publicada}`;
     b.classList.add('parpadeo'); caja.classList.add('hay');
     b.onclick = async () => {
       b.disabled = true; b.classList.remove('parpadeo');
