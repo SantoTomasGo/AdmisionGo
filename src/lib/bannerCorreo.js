@@ -22,8 +22,8 @@ async function cargarImagen(url) {
 //  ventana  → foto en tarjeta redondeada sobre el verde.
 //  diagonal → corte recto en diagonal con filo coral.
 //  partido  → panel blanco editorial, foto con borde recto y barra coral.
-const BANNER_POR_ESTILO = { clasico: 'ventana', tarjeta: 'ventana', destacado: 'diagonal', boletin: 'diagonal', carta: 'partido', minimal: 'partido', elegante: 'partido', academico: 'partido' };
-export const bannerDeEstilo = (estilo) => BANNER_POR_ESTILO[estilo] ?? 'ventana';
+const BANNER_POR_ESTILO = { clasico: 'mitad', tarjeta: 'mitad', destacado: 'diagonal', boletin: 'diagonal', carta: 'partido', minimal: 'partido', elegante: 'partido', academico: 'partido' };
+export const bannerDeEstilo = (estilo) => BANNER_POR_ESTILO[estilo] ?? 'mitad';
 
 export async function componerBannerCorreo({ carrera, genero = null, base = '', modo = '', estilo = '' } = {}) {
   const tipo = bannerDeEstilo(estilo);
@@ -44,12 +44,12 @@ export async function componerBannerCorreo({ carrera, genero = null, base = '', 
 
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
-  const blanco = tipo === 'partido';
+  const blanco = tipo === 'partido' || tipo === 'mitad-blanca';
   // Foto que cubre la zona sin deformarse, centrada en el rostro (tercio superior).
   const cubrir = (x, y, w, h) => {
     if (!foto) { c.fillStyle = VERDE; c.fillRect(x, y, w, h); return; }
     const e = Math.max(w / foto.width, h / foto.height), fw = foto.width * e, fh = foto.height * e;
-    c.drawImage(foto, x + (w - fw) / 2, y + Math.min(0, (h - fh) * 0.3), fw, fh);
+    c.drawImage(foto, x + (w - fw) / 2, y + Math.min(0, (h - fh) * 0.12), fw, fh); // 0.12: deja aire sobre la cabeza (antes 0.3 cortaba la frente)
   };
   c.fillStyle = blanco ? '#FFFFFF' : VERDE; c.fillRect(0, 0, W, H);
   let maxW;
@@ -61,6 +61,13 @@ export async function componerBannerCorreo({ carrera, genero = null, base = '', 
     c.save(); c.beginPath(); c.moveTo(660, 0); c.lineTo(W, 0); c.lineTo(W, H); c.lineTo(560, H); c.closePath(); c.clip(); cubrir(560, 0, W - 560, H); c.restore();
     c.strokeStyle = CORAL; c.lineWidth = 10; c.beginPath(); c.moveTo(660, -5); c.lineTo(560, H + 5); c.stroke();
     maxW = 470;
+  } else if (tipo === 'mitad' || tipo === 'mitad-blanca') {
+    // Foto a ras, de borde a borde en la mitad derecha: sin marco, sin línea, sin degradado.
+    cubrir(660, 0, W - 660, H);
+    maxW = 540;
+  } else if (tipo === 'tipografico') {
+    // Sin foto: solo tipografía grande y una línea coral fina.
+    maxW = 1000;
   } else {
     cubrir(720, 0, W - 720, H);
     c.fillStyle = CORAL; c.fillRect(708, 0, 12, H);
@@ -85,6 +92,7 @@ export async function componerBannerCorreo({ carrera, genero = null, base = '', 
   let y = 128;
   c.fillStyle = blanco ? '#00362F' : '#fff'; c.font = `700 ${t}px ${OSW}`;
   for (const l of lineas) { c.fillText(l, X, y); y += Math.round(t * 1.12); }
+  if (tipo === 'mitad' || tipo === 'mitad-blanca' || tipo === 'tipografico') { c.fillStyle = CORAL; c.fillRect(X, y + 10, 90, 6); y += 26; }
   c.font = `400 26px ${RC}`; c.fillStyle = blanco ? '#008272' : '#B9DCD5';
   c.fillText(carrera ? (INSTITUCIONES[carrera.institucion] ?? carrera.institucion ?? 'Santo Tomás') : 'Santo Tomás', X, Math.min(y + 14, H - 60));
   return new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.82));

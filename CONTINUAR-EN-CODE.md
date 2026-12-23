@@ -411,3 +411,14 @@ Pendiente:
   - Partido: panel blanco, borde recto y barra coral. Estilos Carta, Minimal, Elegante y Académico.
 - El banner cambia al elegir el diseño del correo (estiloCorreo en las dependencias).
 - Probado en vista previa con fotos reales (hombre, mujer y nombre largo de carrera). Falta verlo en un correo real de Outlook.
+
+## 23-12-2026 — Web 2.13.112 / extensión 3.0.105: fichas y banner
+- Fichas, sin cortar cabezas: cubrir() ahora parte desde el borde superior de la foto (foco 0) en Diagonal, Curva, Grises y Portada. Probado con la foto general.
+- Curva: una sola curva amplia y un filo coral fino; la onda en S parecía de PowerPoint.
+- Mosaico se reemplazó por «Portada»: foto a sangre, bloque verde montado sobre la foto, acento coral y título grande en blanco. Eduardo lo encontró «feo y fome».
+- Nombres en la barra sin repetir: Curva y Grises.
+- Banner del correo:
+  - Se quitó «Ventana» (foto en recuadro), que a Eduardo no le gustó. Clásico y Tarjeta usan «Mitad verde»: foto a ras en la mitad derecha, sin marco.
+  - Encuadre 0.12 para no cortar la frente.
+  - Existen también «mitad-blanca» y «tipografico».
+- Pendiente: que Eduardo elija el banner definitivo entre Mitad verde, Mitad blanca, Diagonal y Solo letras.
