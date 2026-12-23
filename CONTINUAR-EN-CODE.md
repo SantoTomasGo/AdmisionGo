@@ -369,3 +369,17 @@ Pendiente:
   - En AdmisionGo («Cambiar» desde el CRM) ya no hay cuenta regresiva: el ejecutivo ajusta todo con calma y presiona «Continuar →» para volver al CRM.
   - En el CRM aparece en medio de la pantalla una cuenta 3, 2, 1, «¡Parte!», con botón «Cancelar». Al llegar a cero parte el masivo.
 - Pendiente de prueba real: el flujo completo CRM → Cambiar → AdmisionGo → Continuar → 3-2-1.
+
+## 23-12-2026 — Extensión 3.0.103 (menú: Historial y Flujos)
+- Hecho:
+  - En el menú se quitó el acceso repetido «Ir a AdmisiónGo!» de la tarjeta «Conecta tus datos».
+  - Segunda fila: «🕘 Historial», que abre AdmisiónGo → Actividad, y «Flujos N».
+  - «Flujos N» abre un panel con lo que está en curso y lo programado:
+    - Masivo, uno a uno o WhatsApp pendientes, con un ícono girando, el cliente en curso, el paso y el alto programado.
+    - La cola de WhatsApp Web.
+    - El uno a uno que está esperando.
+    - El WhatsApp o correo autorizados.
+  - Botones ▶ (iniciar o seguir), ⏸ (pausar) y ⏹ (detener todo).
+  - recorrido.js publica admisiongoEstadoFlujo y acepta la acción «seguir».
+- Probado: maqueta del menú en una vista previa local; el build pasó el control de imports.
+- Pendiente de prueba real: los botones contra un masivo en marcha.

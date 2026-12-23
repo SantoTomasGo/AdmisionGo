@@ -62,7 +62,16 @@
     bStop.style.display = corriendo || flujoUnoEnCurso ? '' : 'none';
     bAlto.style.display = corriendo ? '' : 'none';
     bCola.style.display = !corriendo && nCola > 0 ? '' : 'none';
+    publicarEstado();
   };
+  // Estado de los flujos para el menú de la extensión (23-12-2026): proceso, cliente y paso en curso,
+  // pausa y alto programado. El menú lo lee de chrome.storage y manda ▶ ⏸ ⏹ por mensaje a esta pestaña.
+  let estadoExtra = {};
+  function publicarEstado(x) {
+    if (x) estadoExtra = { ...estadoExtra, ...x };
+    let textoAlto = ''; try { textoAlto = alto?.texto || ''; } catch { /* aún no se declara */ }
+    guardar('admisiongoEstadoFlujo', { corriendo, pausado, flujoUno: flujoUnoEnCurso, alto: corriendo ? textoAlto : '', ...estadoExtra, t: Date.now() });
+  }
   mostrarControles();
 
   leer('admisiongoColaWsp', []).then(ponerCola);
@@ -178,7 +187,8 @@
       if (m.accion === 'vista') return responder({ config, leads: plan(), wspHoy: hechosHoy, corriendo, pausado });
       if (m.accion === 'iniciar') { if (!corriendo) iniciar(); else if (pausado) alternarPausa(); return responder({ ok: true, corriendo: true }); }
       if (m.accion === 'pausar') { if (corriendo && !pausado) alternarPausa(); return responder({ ok: true }); }
-      if (m.accion === 'detener') { if (corriendo) parar('detenido desde AdmisionGo'); return responder({ ok: true }); }
+      if (m.accion === 'seguir') { if (corriendo && pausado) alternarPausa(); return responder({ ok: true }); }
+      if (m.accion === 'detener') { if (corriendo || flujoUnoEnCurso) parar('detenido desde el menú de la extensión'); return responder({ ok: true }); }
       return responder({ error: 'acción desconocida' });
     })();
     return true;
@@ -608,6 +618,7 @@
     try {
       await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
       log('flujo uno a uno', `${lead.nombre}: ${envio.medio === 'correo' ? 'correo' : 'WhatsApp'} enviado; sigo con lo que marcaste`);
+      publicarEstado({ proceso: 'Uno a uno', lead: lead.nombre, n: 1, paso: 'pasos marcados después del envío' });
       await pausa(1200);
       if (!detener && f.wspCrm && envio.medio !== 'correo-crm') await porWhatsAppCrm(lead);
       if (!detener && f.correo && envio.medio !== 'correo' && lead.email) await porCorreo(lead);
@@ -616,7 +627,7 @@
       if (!detener && f.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); await cerrarPanel(); }
       log('flujo uno a uno', `${lead.nombre}: listo`);
     } catch (e) { log('flujo uno a uno', `${lead.nombre}: ${e.message}`); }
-    finally { flujoUnoEnCurso = false; mostrarControles(); }
+    finally { flujoUnoEnCurso = false; estadoExtra = {}; mostrarControles(); }
   }
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoUltimoEnvio?.newValue) flujoUno(c.admisiongoUltimoEnvio.newValue); });
 
@@ -665,7 +676,7 @@
         const lead = await abrirLead(f);
         if (!lead) { log('aviso', `no pude abrir a ${f.nombre}; sigo con el siguiente`); continue; }
         n += 1;
-        const paso = (t) => log(`lead ${n} · ${lead.nombre}`, t);
+        const paso = (t) => { log(`lead ${n} · ${lead.nombre}`, t); publicarEstado({ proceso: 'Masivo', lead: lead.nombre, n, paso: t }); };
         let contactado = false;
         if (config.gWeb && config.wspCola) { const nc = await encolarWsp(lead); paso(`WhatsApp Web en cola para después (${nc} pendientes)`); await pausa(800); }
         else if (config.gWeb) { paso('WhatsApp Web'); contactado = await porWhatsAppWeb(lead) || contactado; }
@@ -689,7 +700,7 @@
     } catch (e) {
       log('error', `recorrido: ${e.message}`);
     } finally {
-      corriendo = false; siguiente = null; mostrarControles(); guardar('admisiongoRecorriendo', false); pantallaEspera(null);
+      corriendo = false; siguiente = null; estadoExtra = {}; mostrarControles(); guardar('admisiongoRecorriendo', false); pantallaEspera(null);
     }
   }
 
@@ -769,7 +780,7 @@
         if (!item) { log('WhatsApp pendientes', 'terminé la cola'); break; }
         vistos.add(ultimos9(item.telefono));
         n += 1;
-        const paso = (t) => log(`pendiente ${n} · ${item.nombre}`, t);
+        const paso = (t) => { log(`pendiente ${n} · ${item.nombre}`, t); publicarEstado({ proceso: 'WhatsApp pendientes', lead: item.nombre, n, paso: t }); };
         paso('buscando en el buscador del CRM');
         await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
         let f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, item.telefono));
@@ -792,7 +803,7 @@
     } catch (e) {
       log('error', `WhatsApp pendientes: ${e.message}`);
     } finally {
-      corriendo = false; siguiente = null; mostrarControles(); guardar('admisiongoRecorriendo', false); pantallaEspera(null);
+      corriendo = false; siguiente = null; estadoExtra = {}; mostrarControles(); guardar('admisiongoRecorriendo', false); pantallaEspera(null);
     }
   }
 

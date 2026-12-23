@@ -89,7 +89,7 @@ function inicio() {
     .sort((a, b) => a.proximo_seguimiento.localeCompare(b.proximo_seguimiento)) : [];
   const ult = db ? historial().slice(0, 5) : [];
   poner(vista, 
-    !db && h('section', { class: 'tarjeta' }, h('h2', {}, 'Conecta tus datos'), h('p', {}, 'Abre la plataforma una vez y aquí verás tus postulantes, carreras y mensajes.'), h('button', { class: 'pri', onclick: () => ir('') }, 'Ir a AdmisiónGo!')),
+    !db && h('section', { class: 'tarjeta' }, h('h2', {}, 'Conecta tus datos'), h('p', {}, 'Abre AdmisiónGo! una vez (botón de arriba) y aquí verás tus postulantes, carreras y mensajes.')),
     db && h('div', { class: 'accesos' },
       h('button', { onclick: () => ir('atender') }, h('b', {}, 'Enviar información'), h('span', {}, 'Propuesta, WhatsApp o correo')),
       h('button', { onclick: () => listaPostulantes() }, h('b', {}, 'Mis postulantes'), h('span', {}, `${db.postulantes.length} registrados`))),
@@ -274,6 +274,53 @@ $('abrir-crm').onclick = async () => {
   window.close();
 };
 $('ir-admisiongo').onclick = async () => { try { await abrirPlataforma(''); } catch { await chrome.tabs.create({ url: PLATAFORMA_PUBLICADA }).catch(() => {}); } window.close(); };
+// ---------- Historial y flujos (23-12-2026) ----------
+$('ver-historial').onclick = () => ir('actividad');
+$('ver-flujos').onclick = () => { $('flujos').hidden = !$('flujos').hidden; pintarFlujos(); };
+const pestañaCrm = async () => (await chrome.tabs.query({})).find((t) => /^https:\/\/(www\.)?crmstol\.com\//i.test(t.url || ''));
+async function mandarFlujo(accion) {
+  if (accion === 'detener') {
+    // Detener corta todo, también lo que corre en WhatsApp Web y Outlook (igual que la cápsula).
+    await chrome.storage.local.set({ admisiongoDetenerTodo: Date.now(), admisiongoRecorriendo: false }).catch(() => {});
+    await chrome.storage.local.remove(['admisiongoEnvioAuto', 'admisiongoCorreoAuto', 'admisiongoFlujoUno']).catch(() => {});
+  }
+  const tab = await pestañaCrm();
+  if (!tab) { if (accion === 'iniciar') { await chrome.tabs.create({ url: 'https://www.crmstol.com/remarketing' }); window.close(); } return; }
+  await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion }).catch(() => {});
+  if (accion === 'iniciar') { await chrome.tabs.update(tab.id, { active: true }); await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); window.close(); }
+  setTimeout(pintarFlujos, 400);
+}
+async function pintarFlujos() {
+  const r = await chrome.storage.local.get(['admisiongoEstadoFlujo', 'admisiongoColaWsp', 'admisiongoFlujoUno', 'admisiongoEnvioAuto', 'admisiongoCorreoAuto']).catch(() => ({}));
+  const e = r.admisiongoEstadoFlujo || {};
+  const vivo = e.t && Date.now() - e.t < 6 * 3600e3;
+  const enCurso = vivo && (e.corriendo || e.flujoUno);
+  const cola = Array.isArray(r.admisiongoColaWsp) ? r.admisiongoColaWsp.length : 0;
+  const unoPend = r.admisiongoFlujoUno && r.admisiongoFlujoUno.hasta > Date.now();
+  const pendWsp = Boolean(r.admisiongoEnvioAuto), pendCorreo = Boolean(r.admisiongoCorreoAuto);
+  const total = (enCurso ? 1 : 0) + (cola ? 1 : 0) + (unoPend ? 1 : 0) + (pendWsp ? 1 : 0) + (pendCorreo ? 1 : 0);
+  $('flujos-n').textContent = total;
+  $('flujos-icono').hidden = !(enCurso && !e.pausado);
+  const caja = $('flujos');
+  if (caja.hidden) return;
+  const fila = (icono, titulo, detalle, clase = '') => h('li', { class: `flujo ${clase}` }, h('span', { class: 'ico' }, icono), h('div', {}, h('b', {}, titulo), detalle && h('small', {}, detalle)));
+  const items = [];
+  if (enCurso) items.push(fila(e.pausado ? '⏸' : h('span', { class: 'giro' }, '⟳'), `${e.proceso || (e.flujoUno ? 'Uno a uno' : 'Masivo')}${e.pausado ? ' · en pausa' : ' · en curso'}`,
+    [e.lead && `👤 ${e.lead}${e.n ? ` (n.º ${e.n})` : ''}`, e.paso, e.alto && `Alto programado: ${e.alto}`].filter(Boolean).join(' · '), e.pausado ? 'pausa' : 'activo'));
+  if (cola) items.push(fila('📨', `WhatsApp Web en cola: ${cola}`, 'Se envían con «WhatsApp pendientes» en la cápsula del CRM.'));
+  if (unoPend) items.push(fila('⏳', 'Uno a uno programado', `${r.admisiongoFlujoUno.nombre || 'cliente'}: sigue apenas envíes el primer mensaje.`));
+  if (pendWsp) items.push(fila('💬', 'WhatsApp Web autorizado', 'Esperando para enviarse en la pestaña de WhatsApp.'));
+  if (pendCorreo) items.push(fila('✉️', 'Correo autorizado', 'Esperando para enviarse en Outlook web.'));
+  const boton = (t, accion, titulo, activo) => h('button', { class: `ctl ${accion}`, title: titulo, disabled: !activo, onclick: () => mandarFlujo(accion) }, t);
+  poner(caja,
+    h('ul', { class: 'lista-flujos' }, items.length ? items : [fila('✓', 'Nada en curso ni programado', 'Inicia un masivo desde la bandeja del CRM.')]),
+    h('div', { class: 'controles' },
+      boton('▶', enCurso && e.pausado ? 'seguir' : 'iniciar', enCurso && e.pausado ? 'Seguir' : 'Iniciar el recorrido en el CRM', !enCurso || e.pausado),
+      boton('⏸', 'pausar', 'Pausar el recorrido', enCurso && e.corriendo && !e.pausado),
+      boton('⏹', 'detener', 'Detener todo (recorrido, uno a uno, WhatsApp y correo autorizados)', total > 0)));
+}
+pintarFlujos();
+chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && ['admisiongoEstadoFlujo', 'admisiongoColaWsp', 'admisiongoFlujoUno', 'admisiongoEnvioAuto', 'admisiongoCorreoAuto'].some((k) => k in c)) pintarFlujos(); });
 let tBus;
 $('q').oninput = () => { clearTimeout(tBus); tBus = setTimeout(() => buscar($('q').value.trim()), 120); };
 $('q').onkeydown = (e) => { if (e.key === 'Escape' && $('q').value) { e.preventDefault(); inicio(); } };
