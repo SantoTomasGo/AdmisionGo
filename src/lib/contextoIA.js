@@ -11,6 +11,8 @@ export const DESTINOS = [
   ['ChatGPT', 'https://chatgpt.com/'],
   ['NotebookLM', 'https://notebooklm.google.com/'],
   ['Gemini', 'https://gemini.google.com/app'],
+  ['Microsoft Copilot', 'https://copilot.microsoft.com/'],
+  ['Perplexity', 'https://www.perplexity.ai/'],
 ];
 
 const norm = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\bp\/c\b|plan continuidad.*/g, ' pc').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();

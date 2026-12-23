@@ -548,3 +548,6 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Caso real: el lead «respondió» con el saludo automático de otra empresa («Gracias por comunicarte con …»). src/lib/bandejas.js: `AUTO` (gracias por comunicarte/contactarte/escribirnos, mensaje automático, horario de atención, te responderemos…) → prioridad nueva `auto` «Respuesta automática», fuera del plan; esos mensajes no cuentan como respuesta real.
 - `noTrabajar` (baja o auto): tarjeta con fondo rojo claro y borde rojo de 2 px, botones de acción en gris y desactivados (Escribirle, Preguntarle a la IA, Ya lo atendí); siguen activos Ver conversación, Ver historial y bloquear/permitir. Orden: Esperar → Respuesta automática → No contactar → Cerrados.
 - tests/bandejas.test.js 8/8 (Node).
+
+## 2.13.132 — Más motores de IA para consultar (23-12-2026)
+- src/lib/contextoIA.js `DESTINOS`: Claude (por defecto), ChatGPT, NotebookLM, Gemini, Microsoft Copilot y Perplexity. La elección queda guardada en el navegador.
