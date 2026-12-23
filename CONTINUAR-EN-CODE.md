@@ -585,3 +585,6 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - src/lib/bandejas.js `metaCerrada` (aviso «Ventana de mensajería de Meta cerrada…»): aviso amarillo en la tarjeta y «Qué hacer» indica WhatsApp Web; el botón queda destacado.
 - Extensión: capsula.js `boton(..., { grupo })` agrupa botones con título (grupo vacío se oculta). Grupos: Bandeja y respuestas, Recorrido y masivo, Ficha del lead, Tipificar, Responder con IA. whatsapp.js «📋 Pegar respuesta de la IA» (lee portapapeles, formato WhatsApp, escribe en el chat abierto, revisa baja, registro `ia|…` en admisiongoRegistroExterno).
 - public/ext/cambios.json actualizado. tests/bandejas.test.js 9/9 (Node).
+
+## 2.13.140 — El traspaso a «Enviar información» lleva la carrera detectada (23-12-2026)
+- Caso real: lead con carrera «Sin especificar» en el CRM llegaba sin carrera. Bandejas.jsx `irA(l)` usa `detectarCarrera` (contextoIA) con el catálogo online: la del CRM si existe tal cual; si no, la más parecida a lo que escribió el cliente (ej. «Técnico en Educación Especial» → Técnico en Educación Inclusiva y Diversidad). Atender la selecciona con `programa`.

@@ -5,7 +5,7 @@ import Icono from '../components/Icono.jsx';
 import { PRIORIDADES, ordenar, enlaceAtender, nueve, informe, planDeAccion } from '../lib/bandejas.js';
 import { interacciones } from '../lib/datos.js';
 import { incorporarExternos } from '../lib/registroExterno.js';
-import { contextoIA, DESTINOS } from '../lib/contextoIA.js';
+import { contextoIA, DESTINOS, catalogoOnline, detectarCarrera } from '../lib/contextoIA.js';
 import { enviarWhatsApp } from '../lib/whatsapp.js';
 
 // Bandejas del CRM (Eduardo, 23-12-2026): Outbound y Meta en un solo lugar, 100% leídas del CRM por la
@@ -77,6 +77,11 @@ export default function Bandejas() {
   };
   const controlLectura = (accion) => window.postMessage({ fuente: 'admision-st', tipo: 'bandejas-control', accion }, '*');
   const [iaPor, setIaPor] = useState({});
+  // Al traspasar a «Enviar información» va la carrera real: la del CRM si existe tal cual; si dice «Sin especificar»
+  // o la nombran mal, la más parecida del listado según lo que escribió el cliente (la misma detección que usa la IA).
+  const catalogo = useMemo(() => catalogoOnline(mimir.programas || []), [mimir.programas]);
+  const carreraReal = (l) => { const d = detectarCarrera(l, catalogo); return d.exacta?.programa || d.candidatos[0]?.programa || ''; };
+  const irA = (l) => enlaceAtender({ ...l, carrera: carreraReal(l) });
   // Volver desde «Enviar información»: el cliente que se estaba trabajando queda destacado con neón.
   const [foco, setFoco] = useState(() => { try { const f = JSON.parse(sessionStorage.getItem('st-bandeja-foco') || 'null'); return f && Date.now() - f.t < 6 * 3600000 ? f.k : ''; } catch { return ''; } });
   const marcarFoco = (k) => { setFoco(k); try { sessionStorage.setItem('st-bandeja-foco', JSON.stringify({ k, t: Date.now() })); } catch { /* sin almacenamiento */ } };
@@ -157,9 +162,9 @@ export default function Bandejas() {
         <div className="bj-acc">
           {l.noTrabajar && <button type="button" className="btn" disabled title="No se trabaja: pidió la baja o contestó un bot">Escribirle con la plantilla sugerida</button>}
           {l.noTrabajar && <button type="button" className="btn" disabled>Preguntarle a {destino} qué responder</button>}
-          {!['cerrado'].includes(l.prioridad) && !l.noTrabajar && <Link className="btn pri" to={enlaceAtender(l)} onClick={() => marcarFoco(k)} title="Abre «Enviar información» con este cliente y la plantilla sugerida; al enviar queda tipificado y registrado">Escribirle con la plantilla sugerida</Link>}
+          {!['cerrado'].includes(l.prioridad) && !l.noTrabajar && <Link className="btn pri" to={irA(l)} onClick={() => marcarFoco(k)} title="Abre «Enviar información» con este cliente y la plantilla sugerida; al enviar queda tipificado y registrado">Escribirle con la plantilla sugerida</Link>}
           {!l.noTrabajar && <span className="bj-ia-tarjeta"><select value={iaPor[k] || destino} onChange={(e) => setIaPor((a) => ({ ...a, [k]: e.target.value }))} title="Elige en qué IA consultar por este cliente">{DESTINOS.map(([n]) => <option key={n}>{n}</option>)}</select><button type="button" className="btn" onClick={() => copiarIA(l, iaPor[k] || destino)} title="Copia su conversación ordenada, la ficha de la carrera (MÍMIR) y un prompt con las reglas; abre la IA elegida para pegarlo">Preguntarle a {iaPor[k] || destino} qué responder</button></span>}
-          <Link className="btn" to={enlaceAtender(l)} onClick={() => marcarFoco(k)} title="Lleva sus datos a «Enviar información» para responderle desde AdmisionGo; con «Volver a Bandejas» regresas aquí con este cliente destacado">Responder desde AdmisionGo</Link>
+          <Link className="btn" to={irA(l)} onClick={() => marcarFoco(k)} title="Lleva sus datos a «Enviar información» para responderle desde AdmisionGo; con «Volver a Bandejas» regresas aquí con este cliente destacado">Responder desde AdmisionGo</Link>
           {!l.noTrabajar && <button type="button" className={`btn${l.metaCerrada ? ' pri' : ''}`} onClick={() => { alternar(k, 'wsp'); marcarFoco(k); }} title="Pega la respuesta de la IA (o escríbela) y queda lista en WhatsApp Web; tú presionas Enviar. Queda en su historial">✍ Responder por WhatsApp Web</button>}
           <a className="btn" href={`https://www.crmstol.com/${l.origen === 'meta' ? 'flujo-meta-sales-managers' : 'flujo-outbound-sales-managers'}`} target="_blank" rel="noopener noreferrer" onClick={() => window.postMessage({ fuente: 'admision-st', tipo: 'crm-buscar', telefono: l.telefono, nombre: l.nombre, origen: l.origen }, '*')} title="Abre la bandeja del CRM en otra pestaña; la extensión busca a este cliente y abre su ficha (solo lectura)">Abrir en el CRM ↗</a>
           <button type="button" className="btn" onClick={() => alternar(k, 'chat')}>{abierto[k] === 'chat' ? 'Ocultar' : 'Ver'} lo que hablaron en el CRM ({l.mensajes?.length || 0})</button>
