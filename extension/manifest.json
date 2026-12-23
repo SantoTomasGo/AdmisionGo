@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
   "name": "AdmisionGo WhatsApp",
-  "version": "3.0.97",
+  "version": "3.0.98",
   "description": "Mapea leads de CRM STOL y prepara de forma controlada mensajes, fichas y mallas de AdmisionGo.",
   "action": {
     "default_popup": "popup.html",
-    "default_title": "AdmisionGo WhatsApp 3.0.97"
+    "default_title": "AdmisionGo WhatsApp 3.0.98"
   },
   "background": {
     "service_worker": "fondo.js",

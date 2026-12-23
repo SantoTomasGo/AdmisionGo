@@ -86,6 +86,28 @@
   setTimeout(entregarExternos, 3000);
   // Avisa a la extensión qué AdmisionGo se está usando (publicado o copia local) para abrir siempre el mismo.
   if (!/\/ext\//.test(location.pathname)) pedir({ tipo: 'st-base', base: location.origin + location.pathname });
+  // Mensaje recordado por canal (Atender lo deja en localStorage): se copia a la extensión para que el CRM
+  // muestre antes de cada masivo qué les llegará a los clientes (23-12-2026).
+  let vistaPrevia = '';
+  const copiarVista = () => {
+    if (!vigente()) return;
+    const v = { whatsapp: localStorage.getItem('st-admision-vista-whatsapp'), outlook: localStorage.getItem('st-admision-vista-outlook') };
+    const firma = JSON.stringify(v);
+    if (firma === vistaPrevia) return;
+    vistaPrevia = firma;
+    const leer = (t) => { try { return t ? JSON.parse(t) : null; } catch { return null; } };
+    chrome.storage.local.set({ admisiongoVistaMensajes: { whatsapp: leer(v.whatsapp), outlook: leer(v.outlook) } }).catch(() => {});
+  };
+  copiarVista(); setInterval(copiarVista, 2000);
+  // «Cambiar» desde el CRM: al elegir (o mantener) la plantilla, AdmisionGo avisa y se vuelve al CRM.
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'masivo-plantilla-lista') return;
+    vistaPrevia = ''; copiarVista();
+    setTimeout(() => {
+      chrome.storage.local.set({ admisiongoPlantillaConfirmada: { t: Date.now(), canal: event.data.canal || '', plantilla: event.data.plantilla || '' } }).catch(() => {});
+      pedir({ tipo: 'st-ir-crm' });
+    }, 400);
+  });
   // Correo: la extensión guarda el .eml y lo abre en Outlook (evita el aviso de Edge al descargar).
   // Check "También WhatsApp CRM" de AdmisionGo: el CRM lo lee al terminar un envío.
   window.addEventListener('message', (event) => {

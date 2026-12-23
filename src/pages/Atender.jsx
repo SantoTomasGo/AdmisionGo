@@ -27,7 +27,13 @@ import { enDias } from '../lib/seguimiento.js';
 const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '', anio_interes: '' };
 const leerConfiguracionAtender = () => {
   try { return JSON.parse(localStorage.getItem('st-admision-config-atender') || 'null') || {}; } catch { return {}; }
-}
+};
+// Memoria por canal (23-12-2026): el masivo usa lo último elegido para WhatsApp y, aparte, para correo.
+const leerConfiguracionCanal = (canal) => {
+  try { const c = JSON.parse(localStorage.getItem(`st-admision-config-atender-${canal}`) || 'null'); if (c) return c; } catch { /* sigue */ }
+  const g = leerConfiguracionAtender();
+  return g.canal === canal ? g : {};
+};
 // Los checks recuerdan la última elección del ejecutivo (en este navegador).
 const leerAdjuntos = () => { try { return { ficha: true, malla: true, ...JSON.parse(localStorage.getItem('st-admision-adjuntos') || '{}') }; } catch { return { ficha: true, malla: true }; } };
 const guardarAdjunto = (k, v) => localStorage.setItem('st-admision-adjuntos', JSON.stringify({ ...leerAdjuntos(), [k]: v }));
@@ -154,19 +160,21 @@ export default function Atender() {
   }, [post?.id, cli.nombre, cli.telefono, cli.email, cli.rut]);
   useEffect(() => { localStorage.setItem('st-admision-modo', modo); }, [modo]);
   useEffect(() => {
-    localStorage.setItem('st-admision-config-atender', JSON.stringify({
+    const conf = JSON.stringify({
       canal, tipo, modo, plantillaId: plantillaIdActiva,
       categoria: modo === 'remarketing' ? 'remarketing' : tipo,
       fecha: new Date().toISOString(),
-    }));
+    });
+    localStorage.setItem('st-admision-config-atender', conf);
+    localStorage.setItem(`st-admision-config-atender-${canal}`, conf);
   }, [canal, tipo, modo, plantillaIdActiva]);
   useEffect(() => {
     const incoming = Object.fromEntries(Object.keys(NUEVO).map((k) => [k, params.get(k) ?? '']));
     const vieneDelCrm = Boolean(incoming.nombre || incoming.telefono || incoming.email || params.get('programa') || params.get('flujo'));
     if (!vieneDelCrm) return;
     // Lo que el CRM pide explícitamente manda; lo que no pide se toma de la última configuración del ejecutivo.
-    const memoria = leerConfiguracionAtender();
     const tipoPedido = tipoDeUrl(params);
+    const memoria = leerConfiguracionCanal(params.get('canal') || leerConfiguracionAtender().canal || 'whatsapp');
     const tipoEntrante = tipoPedido || memoria.tipo || 'propuesta';
     const esRemarketing = tipoPedido ? tipoPedido === 'remarketing' : (memoria.modo === 'remarketing');
     const canalEntrante = params.get('canal') || memoria.canal || 'whatsapp';
@@ -334,6 +342,48 @@ export default function Atender() {
   const textoBase = editado ?? gen?.texto ?? '';
   const omitirSaludo = saludoManual === null ? saludoReciente : saludoManual;
   const texto = omitirSaludo ? quitarSaludoInicial(textoBase) : textoBase;
+
+  // Mensaje recordado por canal: la extensión lo muestra en el CRM antes de cada masivo (Mantener / Cambiar).
+  useEffect(() => {
+    if (!plantillaActiva || params.get('auto') === '1') return;
+    const crudo = String(plantillaActiva.cuerpo ?? plantillaActiva.texto ?? '').replace(/\{\{#si [^}]+\}\}|\{\{\/si\}\}/g, '').replace(/\{\{(\w+)\}\}/g, (_, k) => `[${k.replace(/_/g, ' ')}]`);
+    localStorage.setItem(`st-admision-vista-${canal}`, JSON.stringify({
+      canal, modo, tipo, plantillaId: plantillaActiva.id, plantilla: plantillaActiva.nombre,
+      asunto: canal === 'outlook' ? (gen?.asunto || plantillaActiva.asunto || '') : '',
+      texto: String(texto || crudo).slice(0, 1800), ejemplo: texto ? cli.nombre : '', fecha: new Date().toISOString(),
+    }));
+  }, [canal, modo, tipo, plantillaActiva?.id, texto]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Llegada desde el CRM con «Cambiar» (resaltar=whatsapp|outlook): se abre ese canal con su plantilla recordada
+  // y marco neón azul. Al elegir otra, cuenta regresiva de 10 s y vuelta al CRM para seguir con el masivo.
+  const resaltar = params.get('resaltar');
+  const [neon, setNeon] = useState(null);
+  const [cuenta, setCuenta] = useState(null);
+  useEffect(() => {
+    if (!resaltar) return;
+    const m = leerConfiguracionCanal(resaltar);
+    setCanal(resaltar);
+    if (m.tipo) setTipo(m.tipo);
+    if (m.modo) setModo(m.modo);
+    setPlantillaIdActiva(m.plantillaId || '');
+    setNeon({ canal: resaltar, inicial: m.plantillaId || '', listo: false });
+    setCuenta(null);
+  }, [resaltar, queryKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!neon || neon.listo || !plantillaId || plantillaId === neon.inicial) return;
+    setNeon((n) => ({ ...n, listo: true })); setCuenta(10);
+  }, [plantillaId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const volverAlCrm = () => {
+    setCuenta(null); setNeon(null);
+    window.postMessage({ fuente: 'admision-st', tipo: 'masivo-plantilla-lista', canal: neon?.canal, plantilla: plantillaActiva?.nombre || '' }, '*');
+    nav('/atender', { replace: true });
+  };
+  useEffect(() => {
+    if (cuenta === null) return undefined;
+    if (cuenta <= 0) { volverAlCrm(); return undefined; }
+    const t = setTimeout(() => setCuenta((c) => (c === null ? null : c - 1)), 1000);
+    return () => clearTimeout(t);
+  }, [cuenta]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function registrar(medio) {
     const turno = cliente.current;
@@ -528,7 +578,7 @@ export default function Atender() {
   const grupo = (titulo, clase, items) => (
     <div className={`at-grupo ${clase}`}>
       <h3>{titulo}{ordenPropio[clase]?.length > 0 && <button type="button" className="at-orden-reset" title="Volver al orden del proceso" onClick={() => { const { [clase]: _, ...resto } = ordenPropio; guardarOrdenPropio(resto); }}>↺</button>}</h3>
-      {ordenar(clase, items).map((p) => <button key={p.id} type="button" draggable aria-pressed={plantillaId === p.id} title={`${p.nombre} · arrástralo para cambiar su lugar`} className={plantillaId === p.id ? 'on' : ''} onClick={() => elegirPlantilla(p)}
+      {ordenar(clase, items).map((p) => <button key={p.id} type="button" draggable aria-pressed={plantillaId === p.id} title={`${p.nombre} · arrástralo para cambiar su lugar`} className={`${plantillaId === p.id ? 'on' : ''}${neon && plantillaId === p.id ? ' at-neon' : ''}`} onClick={() => elegirPlantilla(p)}
         onDragStart={(e) => { arrastrando.current = p.nombre; e.dataTransfer.effectAllowed = 'move'; }}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { e.preventDefault(); soltarEn(clase, items, p.nombre); }}>{p.nombre.replace(/^Remarketing · /, '')}</button>)}
@@ -711,7 +761,12 @@ export default function Atender() {
   // Cliente arriba; Troncal y Remarketing en dos columnas; mensaje al centro con sus opciones
   // arriba y el botón de enviar siempre visible abajo a la derecha.
   return (
-    <div className={`at${carrera && tipo === 'propuesta' ? ' at-cotizando' : ''}`}>
+    <div className={`at${carrera && tipo === 'propuesta' ? ' at-cotizando' : ''}${neon ? ' at-con-neon' : ''}`}>
+      {neon && <div className="at-masivo-aviso" role="status">
+        {cuenta === null
+          ? <><b>Masivo en pausa:</b> este es el mensaje {neon.canal === 'outlook' ? 'de correo' : 'de WhatsApp'} que les llegará a los clientes (marco azul). Elige otro si quieres cambiarlo.<button type="button" className="btn" onClick={volverAlCrm}>Mantener y volver al CRM</button></>
+          : <><b>Listo: «{plantillaActiva?.nombre}».</b> Vuelvo al CRM y sigo con el masivo en <span className="at-cuenta">{cuenta}</span> s<button type="button" className="btn pri" onClick={volverAlCrm}>Volver ahora</button><button type="button" className="btn" onClick={() => { setCuenta(null); setNeon((n) => ({ ...n, inicial: plantillaId, listo: false })); }}>Esperar, sigo eligiendo</button></>}
+      </div>}
       <header className="at-cliente">{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}</header>
       {colTroncal}
       <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>

@@ -288,6 +288,17 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return false;
   }
+  // Antes del masivo, «Cambiar» en el CRM: abre AdmisionGo con la plantilla recordada en marco neón.
+  if (m?.tipo === 'st-cambiar-plantilla') {
+    abrirOReutilizarAdmisionGo(`${baseActual()}#/atender?resaltar=${m.canal === 'outlook' ? 'outlook' : 'whatsapp'}&t=${Date.now()}`).then(() => respond?.({ ok: true }), (e) => respond?.({ error: e.message }));
+    return true;
+  }
+  // Vuelta al CRM después de elegir la plantilla.
+  if (m?.tipo === 'st-ir-crm') {
+    chrome.tabs.query({ url: 'https://www.crmstol.com/*' }).then((t) => { const tab = t.find((x) => /\/remarketing/.test(x.url || '')) || t[0]; if (tab) mostrarTab(tab); });
+    respond?.({ ok: true });
+    return false;
+  }
   if (m?.tipo === 'st-enfocar' && sender.tab?.id != null) {
     // El recorrido vuelve a la pestaña del CRM para tipificar.
     mostrarTab(sender.tab);
