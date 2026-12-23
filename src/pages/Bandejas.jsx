@@ -32,7 +32,7 @@ export default function Bandejas() {
   const [lectura, setLectura] = useState(null);
   const [registroLectura, setRegistroLectura] = useState([]);
   const [mimir, setMimir] = useState({ programas: [] });
-  const [destino, setDestino] = useState(() => localStorage.getItem('st-admision-ia-destino') || 'Claude');
+  const destino = 'Claude'; // por defecto; cada tarjeta elige otra IA en su propio desplegable
   const [anonimo, setAnonimo] = useState(true);
   const [copiado, setCopiado] = useState('');
   const [enPlan, setEnPlan] = useState(false);
@@ -184,9 +184,7 @@ export default function Bandejas() {
         </section>
       )}
       {todos.length > 0 && (
-        <div className="bj-ia">
-          <span>Consultar a la IA:</span>
-          <select value={destino} onChange={(e) => { setDestino(e.target.value); localStorage.setItem('st-admision-ia-destino', e.target.value); }}>{DESTINOS.map(([n]) => <option key={n}>{n}</option>)}</select>
+        <div className="bj-ia bj-ia-mini">
           <label><input type="checkbox" checked={anonimo} onChange={(e) => setAnonimo(e.target.checked)} /> Sin datos personales (solo el primer nombre)</label>
           <small>{mimir.programas?.length ? `Ficha MÍMIR: ${mimir.programas.length} carreras${mimir.fecha_corte ? `, corte ${mimir.fecha_corte}` : ''}${mimir.aviso ? ` · ${mimir.aviso}` : ''}` : (mimir.error || 'Cargando fichas de MÍMIR desde la extensión…')}</small>
           {copiado && <p className="act-cola-aviso">{copiado}</p>}

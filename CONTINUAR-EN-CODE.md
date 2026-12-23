@@ -566,3 +566,6 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Bandejas: cada tarjeta tiene su desplegable de IA (Claude por defecto, ChatGPT, NotebookLM, Gemini, Microsoft Copilot, Perplexity) pegado al botón «Preguntarle a X qué responder». El selector de arriba fija la IA por defecto de todas.
 - Extensión, popup: cuando hay versión nueva (publicada o ya descargada) muestra bajo el aviso «Qué cambia al actualizar» con las entradas de public/ext/cambios.json más nuevas que la instalada.
 - **REGLA DE PUBLICACIÓN:** cada vez que se sube la versión de la extensión, agregar arriba su entrada en public/ext/cambios.json (versión, fecha, cambios en lenguaje simple, sin datos de postulantes).
+
+## 2.13.136 — Sin selector grande de IA arriba (23-12-2026)
+- Bandejas: se quitó «Consultar a la IA» de arriba; Claude por defecto y cada tarjeta tiene su desplegable. Arriba queda solo una línea chica con «Sin datos personales» y el estado de MÍMIR.
