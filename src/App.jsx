@@ -13,6 +13,8 @@ import Postulantes from './pages/Postulantes.jsx';
 import Postulante from './pages/Postulante.jsx';
 import Recorrido from './pages/Recorrido.jsx';
 import Actividad from './pages/Actividad.jsx';
+import Bandejas from './pages/Bandejas.jsx';
+import Guia from './pages/Guia.jsx';
 import Catalogo from './pages/Catalogo.jsx';
 import Plantillas from './pages/Plantillas.jsx';
 import Propuesta from './pages/Propuesta.jsx';
@@ -57,6 +59,7 @@ const MENU = [
   ['/atender', 'enviar', 'Enviar', 'Enviar información'],
   ['/postulantes', 'personas', 'Postulantes', 'Postulantes'],
   ['/actividad', 'tendencia', 'Actividad', 'Actividad'],
+  ['/bandejas', 'bandeja', 'Bandejas', 'Bandejas del CRM (Outbound y Meta)'],
   ['/carreras', 'birrete', 'Carreras', 'Carreras y valores'],
   ['/mensajes', 'mensajes', 'Mensajes', 'Mensajes listos'],
 ];
@@ -178,6 +181,8 @@ function Plataforma() {
             <Route path="/postulantes/:id" element={<Postulante />} />
             <Route path="/recorrido" element={<Recorrido />} />
             <Route path="/actividad" element={<Actividad />} />
+            <Route path="/bandejas" element={<Bandejas />} />
+            <Route path="/guia" element={<Guia />} />
             <Route path="/carreras" element={<Catalogo />} />
             <Route path="/mensajes" element={<Plantillas />} />
             <Route path="/propuesta/:id" element={<Propuesta />} />

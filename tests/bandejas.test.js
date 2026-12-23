@@ -1,0 +1,38 @@
+import { describe, it, expect } from 'vitest';
+import { clasificar, ordenar, enlaceAtender } from '../src/lib/bandejas.js';
+
+const m = (dir, texto, dias, extra = {}) => ({ dir, texto, dias, hace: `hace ${dias} días`, ...extra });
+
+describe('bandejas del CRM', () => {
+  it('lead que escribió último: responder ahora, con intención detectada', () => {
+    const l = clasificar({ columna: 'En proceso', mensajes: [m('out', 'Hola', 3), m('in', '¿Cuánto vale la mensualidad?', 0.2)] });
+    expect(l.prioridad).toBe('responder');
+    expect(l.categoria).toBe('cotizacion');
+    expect(l.ventanaAbierta).toBe(true);
+  });
+  it('formulario nuevo sin respuesta humana: volvió a pedir información', () => {
+    const l = clasificar({ columna: 'Listo para ejecutivo', carrera: 'Psicopedagogía', mensajes: [m('in', 'Sí, confirmo', 120), m('out', 'Mi nombre es Ana Pérez', 120), m('in', 'Completé el formulario', 30, { formulario: true }), m('out', '¡Genial!', 30)] });
+    expect(l.prioridad).toBe('nuevo_interes');
+    expect(l.categoria).toBe('primer_contacto');
+    expect(l.asesoresPrevios).toEqual([]);
+  });
+  it('nunca respondió: reactivar; plantilla reciente: esperar', () => {
+    expect(clasificar({ columna: 'No contesta', mensajes: [m('out', 'Hola', 90)] }).prioridad).toBe('reactivar');
+    expect(clasificar({ columna: 'Plantilla enviada', mensajes: [m('out', 'Hola', 0.1)] }).prioridad).toBe('esperar');
+  });
+  it('respondió antes y lo último fue nuestro: retomar; ofertas antiguas se avisan', () => {
+    const l = clasificar({ columna: 'En proceso', asesores: ['Geraldin León'], mensajes: [m('in', 'me interesa', 120), m('out', 'incluyendo 50% de descuento en matrícula', 119)] }, 'Eduardo Pérez');
+    expect(l.prioridad).toBe('retomar');
+    expect(l.asesoresPrevios).toEqual(['Geraldin León']);
+    expect(l.ofertas[0]).toMatch(/50%/);
+  });
+  it('columnas de matrícula y cerrados', () => {
+    expect(clasificar({ columna: 'En proceso de matrícula', mensajes: [] }).prioridad).toBe('matricula');
+    expect(clasificar({ columna: 'Perdido', mensajes: [m('in', 'hola', 1)] }).prioridad).toBe('cerrado');
+  });
+  it('ordena por urgencia y arma el enlace a Enviar', () => {
+    const lista = ordenar({ outbound: { leads: [{ nombre: 'B', telefono: '+56911111111', columna: 'No contesta', mensajes: [m('out', 'x', 80)] }] }, meta: { leads: [{ nombre: 'A', telefono: '+56922222222', columna: 'Respondió', mensajes: [m('in', 'hola?', 0.5)] }] } });
+    expect(lista.map((x) => x.nombre)).toEqual(['A', 'B']);
+    expect(enlaceAtender(lista[0])).toContain('telefono=%2B56922222222');
+  });
+});

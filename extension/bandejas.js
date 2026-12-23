@@ -1,0 +1,156 @@
+(() => {
+  'use strict';
+  // Bandejas del CRM → AdmisionGo (Eduardo, 23-12-2026). Lee «Flujo Outbound · Mis Leads» y «Mis Leads Meta»
+  // tarjeta por tarjeta (abre cada una, lee su historial y la cierra; no cambia nada en el CRM) y deja el
+  // resultado en chrome.storage (admisiongoBandejas). AdmisionGo lo muestra en «Bandejas», ordenado por
+  // prioridad y con la respuesta sugerida, sin gastar nada: todo queda solo en este computador.
+  const C = globalThis.AdmisionGoCrm;
+  if (!C) return;
+  const { botonCapsula, setCapsule, pausa, visible } = C;
+  const RUTAS = { outbound: '/flujo-outbound-sales-managers', meta: '/flujo-meta-sales-managers' };
+  const origenActual = () => Object.keys(RUTAS).find((k) => location.pathname.startsWith(RUTAS[k])) || '';
+  let leyendo = false;
+
+  // «hace alrededor de 2 horas», «hace 3 meses», «hace 1 día», «hace más de 1 año» → días (aprox.).
+  function diasDe(hace) {
+    const t = String(hace || '').toLowerCase();
+    const n = Number((t.match(/(\d+)/) || [])[1] || (/(un|una) /.test(t) ? 1 : 0));
+    if (/segundo|minuto|menos de un minuto/.test(t)) return 0;
+    if (/hora/.test(t)) return Math.round((n / 24) * 100) / 100;
+    if (/d[ií]a/.test(t)) return n || 1;
+    if (/semana/.test(t)) return (n || 1) * 7;
+    if (/mes/.test(t)) return (n || 1) * 30;
+    if (/a[nñ]o/.test(t)) return (n || 1) * 365;
+    return null;
+  }
+  const esHace = (l) => /^(hace |hoy|ayer)/i.test(l);
+
+  // Cuadro del lead → datos y mensajes. Cada globo del historial es un mensaje: los de la derecha (ml-auto)
+  // salieron de Santo Tomás (plantilla, bot o asesor); los de la izquierda los escribió el lead. Se leen las dos
+  // conversaciones (WhatsApp y Messenger/Instagram) y se ordenan por antigüedad.
+  function leerDialogo(d) {
+    const texto = d.innerText || '';
+    const L = texto.split('\n').map((x) => x.trim()).filter(Boolean);
+    const campo = (k) => { const l = L.find((x) => x.startsWith(`${k}:`)); const v = l ? l.slice(k.length + 1).trim() : ''; return v && v !== '—' ? v : ''; };
+    const iEtapa = L.indexOf('Etapa');
+    const etapa = campo('Etapa') || (iEtapa >= 0 ? L[iEtapa + 1] : '');
+    const mensajes = [], vistos = new Set();
+    const globos = Array.from(d.querySelectorAll('[class*="max-w-"]')).filter((b) => b.parentElement && /overflow-y-auto/.test(b.parentElement.className || ''));
+    for (const b of globos) {
+      const ls = (b.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);
+      if (!ls.length) continue;
+      const hace = ls.findLast ? ls.findLast(esHace) : [...ls].reverse().find(esHace);
+      let etiqueta = '';
+      if (/^(Entrante|Saliente)(\s*·.*)?$|^(WhatsApp|Messenger|Instagram)$/.test(ls[0])) etiqueta = ls.shift();
+      const cuerpo = ls.filter((x) => x !== hace).join('\n').slice(0, 1200);
+      const dir = /ml-auto/.test(b.className || '') || /^Saliente/.test(etiqueta) ? 'out' : 'in';
+      const clave = `${dir}|${cuerpo.slice(0, 80)}|${hace}`;
+      if (vistos.has(clave)) continue; vistos.add(clave);
+      const formulario = /Complet[eé] el formulario/i.test(cuerpo);
+      mensajes.push({ dir, plantilla: (etiqueta.match(/·\s*(.+)$/) || [])[1] || (/Plantilla de WhatsApp enviada: (\S+)/.exec(cuerpo) || [])[1] || '', canal: /^(Messenger|Instagram)$/.test(etiqueta) ? etiqueta : (/^(Entrante|Saliente|WhatsApp)/.test(etiqueta) ? 'WhatsApp' : ''), texto: cuerpo, hace: hace || '', dias: diasDe(hace), formulario });
+    }
+    mensajes.sort((a, b) => (b.dias ?? 0) - (a.dias ?? 0));
+    const asesores = [...new Set(mensajes.filter((x) => x.dir === 'out').flatMap((x) => [...x.texto.matchAll(/Mi nombre es ([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/g)].map((r) => r[1])))];
+    const avisos = L.filter((l) => /ventana|no escribe hace|aún no responde|Disponible en|anti-spam|debe escribir primero|aún no tiene conversación/i.test(l)).slice(0, 4);
+    return {
+      etapa, email: campo('Email'), rut: campo('RUT'), carrera: campo('Carrera'), plantillaInicial: campo('Plantilla inicial'),
+      asignado: (() => { const i = L.indexOf('Ejecutivo asignado:'); return i >= 0 ? L[i + 1] : ''; })(),
+      mensajes, asesores, avisos,
+    };
+  }
+
+  const dialogo = () => Array.from(document.querySelectorAll('[role="dialog"]')).filter(visible).at(-1) || null;
+  async function cerrarDialogo() {
+    for (let i = 0; i < 3 && dialogo(); i++) {
+      const d = dialogo();
+      const b = Array.from(d.querySelectorAll('button')).find((x) => /^(close|cerrar)$/i.test((x.innerText || x.getAttribute('aria-label') || '').trim()) || /close|cerrar/i.test(x.getAttribute('aria-label') || ''));
+      if (b) b.click(); else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await pausa(500);
+    }
+  }
+  // Columnas del tablero: el título (p. ej. «Plantilla enviada») está en el encabezado de cada lista.
+  function columnas() {
+    const main = document.querySelector('main'); if (!main) return [];
+    const scrollers = Array.from(main.querySelectorAll('[data-virtuoso-scroller], [data-testid="virtuoso-scroller"]'));
+    const lista = scrollers.length ? scrollers : Array.from(new Set(Array.from(main.querySelectorAll('[data-index]')).map((x) => { let s = x.parentElement; while (s && s !== main && !(s.scrollHeight > s.clientHeight + 5 && /auto|scroll/.test(getComputedStyle(s).overflowY))) s = s.parentElement; return s; }).filter(Boolean)));
+    return lista.map((s) => {
+      let x = s, titulo = '';
+      while (x && x !== main && !titulo) { x = x.parentElement; const t = (x?.firstElementChild?.innerText || '').split('\n').map((v) => v.trim()).filter(Boolean); if (t.length >= 2 && /^\d+$/.test(t[1]) && t[0].length < 40) titulo = t[0]; }
+      return { scroller: s, titulo: titulo || 'Sin columna' };
+    });
+  }
+  // Columnas vacías (sin lista) también cuentan para el resumen.
+  function conteos() {
+    const main = document.querySelector('main'); const out = {};
+    if (!main) return out;
+    for (const e of main.querySelectorAll('*')) { if (e.children.length > 3) continue; const t = (e.innerText || '').split('\n').map((v) => v.trim()).filter(Boolean); if (t.length === 2 && /^\d+$/.test(t[1]) && t[0].length < 40 && !/^\+?\d/.test(t[0])) out[t[0]] = Number(t[1]); }
+    return out;
+  }
+
+  async function leerBandeja(origen) {
+    if (leyendo) return null;
+    leyendo = true;
+    const leads = [], vistos = new Set();
+    try {
+      await C.esperar(() => document.querySelector('main [data-index]') || /Sin leads/.test(document.querySelector('main')?.innerText || ''), 20000);
+      await pausa(1200);
+      const total = Object.values(conteos()).reduce((a, b) => a + b, 0);
+      setCapsule('bandejas', `leyendo ${origen === 'meta' ? 'Meta' : 'Outbound'}: ${total} tarjetas (solo leo, no cambio nada)`);
+      for (const { scroller, titulo } of columnas()) {
+        scroller.scrollTop = 0; await pausa(500);
+        let quieto = 0;
+        while (quieto < 2) {
+          const items = Array.from(scroller.querySelectorAll('[data-index]')).filter((x) => !vistos.has(`${titulo}#${x.dataset.index}`));
+          if (!items.length) {
+            const antes = scroller.scrollTop; scroller.scrollTop += Math.max(200, scroller.clientHeight * 0.7); await pausa(600);
+            if (scroller.scrollTop === antes) quieto += 1;
+            continue;
+          }
+          quieto = 0;
+          for (const it of items) {
+            vistos.add(`${titulo}#${it.dataset.index}`);
+            const lineas = (it.innerText || '').split('\n').map((v) => v.trim()).filter(Boolean);
+            const tel = lineas.find((l) => /^\+?\d[\d\s]{7,}$/.test(l)) || '';
+            const base = { origen, columna: titulo, nombre: lineas[0] || '', telefono: tel, canal: lineas.find((l) => /^(Messenger|Instagram|WhatsApp|Outbound|Inbound)$/.test(l)) || '', tarjetaHace: lineas.find(esHace) || '', estadoTarjeta: lineas.find((l) => /Pendiente|respuesta/i.test(l)) || '' };
+            if (origen === 'meta') base.carrera = lineas.find((l, i) => i > 1 && !esHace(l) && l !== base.canal && l !== tel) || '';
+            it.scrollIntoView({ block: 'center' }); await pausa(150);
+            (it.querySelector('p') || it).click();
+            const d = await C.esperar(dialogo, 5000);
+            let detalle = {};
+            if (d) { await pausa(700); detalle = leerDialogo(d); }
+            await cerrarDialogo();
+            leads.push({ ...base, ...detalle, carrera: detalle.carrera || base.carrera || '' });
+            if (leads.length % 5 === 0) setCapsule('bandejas', `${origen === 'meta' ? 'Meta' : 'Outbound'}: ${leads.length} de ${total} leídas`);
+          }
+        }
+      }
+      const r = { fecha: Date.now(), conteos: conteos(), leads };
+      const todo = (await chrome.storage.local.get('admisiongoBandejas').catch(() => ({}))).admisiongoBandejas || {};
+      todo[origen] = r;
+      await chrome.storage.local.set({ admisiongoBandejas: todo });
+      setCapsule('bandejas listas', `${leads.length} leads de ${origen === 'meta' ? 'Meta' : 'Outbound'} en AdmisionGo → «Bandejas»`);
+      return r;
+    } catch (e) {
+      setCapsule('error', `bandejas: ${e.message}`); return null;
+    } finally { leyendo = false; }
+  }
+
+  // Botón en la cápsula solo en las páginas de bandeja.
+  const bLeer = botonCapsula('📥 Llevar bandeja a AdmisionGo', () => { const o = origenActual(); if (o) leerBandeja(o); });
+  bLeer.title = 'Lee todas las tarjetas de esta bandeja (sin cambiar nada) y las muestra ordenadas en AdmisionGo → Bandejas';
+  const mostrar = () => { bLeer.style.display = origenActual() ? '' : 'none'; };
+  mostrar(); setInterval(mostrar, 1500);
+
+  // Pedido desde AdmisionGo: la extensión abrió esta pestaña para leer una o ambas bandejas, en orden.
+  (async () => {
+    const { admisiongoBandejaPedido: p } = await chrome.storage.local.get('admisiongoBandejaPedido').catch(() => ({}));
+    if (!p || p.hasta < Date.now() || !p.cola?.length) return;
+    const o = origenActual();
+    if (o !== p.cola[0]) return;
+    await leerBandeja(o);
+    const resto = p.cola.slice(1);
+    if (resto.length) { await chrome.storage.local.set({ admisiongoBandejaPedido: { ...p, cola: resto } }); location.href = RUTAS[resto[0]]; return; }
+    await chrome.storage.local.set({ admisiongoBandejaPedido: { ...p, cola: [], hasta: 0 } });
+    try { await chrome.runtime.sendMessage({ tipo: 'st-bandejas-listo' }); } catch { /* sin conexión */ }
+  })();
+})();

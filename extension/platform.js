@@ -98,6 +98,15 @@
       pedir({ tipo: 'st-recorrido', accion: 'repaso-cola', telefono: event.data.telefono || '' }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'cola-wsp-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
     }
   });
+  // Bandejas del CRM (Outbound / Meta) para la sección «Bandejas» de AdmisionGo (23-12-2026).
+  const publicarBandejas = (b) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'bandejas', bandejas: b || {} }, '*');
+  chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {});
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && 'admisiongoBandejas' in c) publicarBandejas(c.admisiongoBandejas.newValue); });
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st') return;
+    if (event.data.tipo === 'bandejas-pedir') chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {});
+    if (event.data.tipo === 'bandejas-leer') pedir({ tipo: 'st-bandejas-pedir', cola: event.data.cola }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'bandejas-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
+  });
   // «Configuración recomendada» en AdmisionGo: la cápsula olvida tamaño, plegado y lugares propios y vuelve a los recomendados.
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'capsula-recomendada') return;

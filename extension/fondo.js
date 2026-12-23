@@ -318,6 +318,30 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     revisarVersion().then(respond, () => respond({}));
     return true;
   }
+  // Bandejas del CRM (Outbound / Meta): AdmisionGo pide leerlas; se abre una pestaña del CRM aparte (no se
+  // toca la que el ejecutivo usa para el masivo), se leen en orden y al terminar se cierra y se vuelve a AdmisionGo.
+  if (m?.tipo === 'st-bandejas-pedir') {
+    (async () => {
+      const { admisiongoRecorriendo } = await chrome.storage.local.get('admisiongoRecorriendo').catch(() => ({}));
+      if (admisiongoRecorriendo) return respond({ error: 'Hay un masivo en curso en el CRM: espera que termine para leer las bandejas.' });
+      const cola = (Array.isArray(m.cola) && m.cola.length ? m.cola : ['outbound', 'meta']).filter((x) => ['outbound', 'meta'].includes(x));
+      await chrome.storage.local.set({ admisiongoBandejaPedido: { cola, hasta: Date.now() + 20 * 60000, desde: sender.tab?.id ?? null } });
+      const ruta = cola[0] === 'meta' ? 'flujo-meta-sales-managers' : 'flujo-outbound-sales-managers';
+      await chrome.tabs.create({ url: `https://www.crmstol.com/${ruta}`, active: true });
+      respond({ ok: true });
+    })();
+    return true;
+  }
+  if (m?.tipo === 'st-bandejas-listo' && sender.tab?.id != null) {
+    (async () => {
+      const { admisiongoBandejaPedido: p } = await chrome.storage.local.get('admisiongoBandejaPedido').catch(() => ({}));
+      const volver = p?.desde ?? null;
+      chrome.tabs.remove(sender.tab.id).catch(() => {});
+      if (volver != null) { const t = await chrome.tabs.get(volver).catch(() => null); if (t) mostrarTab(t); }
+      else { const [t] = await chrome.tabs.query({ url: ['https://santotomasgo.github.io/AdmisionGo/*', 'http://localhost/*'] }); if (t) mostrarTab(t); }
+    })();
+    return false;
+  }
   if (m?.tipo === 'st-recorrido') {
     // AdmisionGo controla el recorrido que corre en la pestaña del CRM (vista previa, iniciar, pausar, detener).
     (async () => {
