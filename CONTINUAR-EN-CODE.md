@@ -551,3 +551,7 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 
 ## 2.13.132 — Más motores de IA para consultar (23-12-2026)
 - src/lib/contextoIA.js `DESTINOS`: Claude (por defecto), ChatGPT, NotebookLM, Gemini, Microsoft Copilot y Perplexity. La elección queda guardada en el navegador.
+
+## 2.13.133 — Prompt IA: negritas simples y formato en bloques (23-12-2026)
+- Regla 11: carrera, nombre del ejecutivo e institución entre asteriscos simples (*así*), jamás dobles.
+- Regla 12: mensaje en 3–4 bloques cortos (saludo y presentación / contenido / ayuda / pregunta final sola), separados por una línea en blanco. Regla 6 ya no dice «máximo 5 líneas».

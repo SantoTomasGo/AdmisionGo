@@ -83,11 +83,13 @@ REGLAS (obligatorias):
 3. No repitas ofertas antiguas de otros asesores (porcentajes, matrícula rebajada, fechas límite): si la fecha ya pasó o no hay fecha, trátala como vencida.
 4. Si el cliente pidió la baja o no quiere que le escriban, NO redactes mensaje: responde solo «No contactar».
 5. Si lo atendió otro asesor antes, preséntate como nuevo ejecutivo y retoma desde donde quedó, sin culpar a nadie.
-6. Estilo WhatsApp: español de Chile, cercano y profesional, máximo 5 líneas, sin enlaces inventados, 1 pregunta al final para avanzar.
+6. Estilo WhatsApp: español de Chile, cercano y profesional, breve (ver formato en la regla 12), sin enlaces inventados, 1 pregunta al final para avanzar.
 7. Si la ventana de 24 h de WhatsApp está cerrada, indícalo: el primer mensaje debe ir por plantilla aprobada del CRM o por WhatsApp Web.
 8. Carrera: solo ofrecemos las del LISTADO DE CARRERAS ONLINE. Si el cliente la nombra distinto o con un nombre que no existe, identifica la más parecida del listado, dile el nombre correcto y pídele confirmarla. Nunca ofrezcas una carrera que no esté en el listado.
 9. Si la carrera pertenece a una escuela con MARCO DE LA ESCUELA, usa ese marco para requisitos especiales (por ejemplo, certificados para trabajar con niños) y responde la duda del cliente con él.
 10. Responde primero la pregunta más reciente del cliente que siga sin respuesta.
+11. Negritas de WhatsApp: el nombre de la carrera, mi nombre (${ejecutivo || 'el ejecutivo'}) y el de la institución (*Santo Tomás*, *Santo Tomás Online*, *IP Santo Tomás*, *CFT Santo Tomás*) van SIEMPRE entre asteriscos simples, por ejemplo *Contador Auditor*. JAMÁS uses doble asterisco (**así**): WhatsApp no lo muestra como negrita.
+12. Formato del mensaje (D y E): 3 o 4 bloques cortos de 1 o 2 líneas cada uno, separados por UNA línea en blanco, en este orden: (1) saludo y presentación, (2) el contenido, (3) cómo puedo ayudar (opcional), (4) la pregunta final, sola en su bloque. Nunca un párrafo largo ni líneas seguidas sin espacio.
 
 ENTRÉGAME:
 A) Qué quiere o necesita el cliente (1–2 líneas) y qué pregunta quedó sin responder.
