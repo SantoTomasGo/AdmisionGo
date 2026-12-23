@@ -472,3 +472,9 @@ Pendiente:
 - Cápsula (extension/capsula.js): lugares recomendados por sección según sus capturas (Inicio abierta al centro; Enviar, Postulantes, Actividad, Carreras y Mensajes minimizada a la derecha). «Configuración recomendada» envía capsula-recomendada y platform.js borra lo recordado (admisiongoCapsula, admisiongoCapsulaLugar).
 - Botón disponible en Enviar información (panel de opciones) y en Mi cuenta (ficha de usuario).
 - Nota: el navegador integrado de Claude Code tiene bloqueado github-pages por política corporativa; la verificación visual la hace Eduardo en su Edge.
+
+## ext 3.0.113 — Terminar el flujo del último cliente si el masivo se detiene (23-12-2026)
+- extension/recorrido.js: el masivo anota por cliente qué pasos ya quedaron hechos (WhatsApp Web, WhatsApp CRM, correo, tipificar). Si se detiene en medio de un cliente, la cápsula del CRM muestra «⏯ Terminar flujo de <nombre>» y «Dejar así».
+- Terminar flujo: revisa si algo alcanzó a salir justo antes de detener (admisiongoUltimoEnvio) para no repetirlo, busca y abre al cliente en el CRM si no está a la vista, hace solo los pasos que faltaron, tipifica (es ley) y cierra la ficha si estaba marcado. No sigue con la base: el masivo queda detenido hasta ▶.
+- El pendiente se guarda en chrome.storage (admisiongoFlujoPendiente): sobrevive a recargar el CRM. Un masivo nuevo lo reemplaza.
+- No probado en el CRM real (requiere un masivo detenido a mitad); pendiente prueba de Eduardo.

@@ -55,6 +55,19 @@
   let nCola = 0;
   const bCola = botonCapsula('📨 WhatsApp pendientes', () => repasoCola());
   bCola.title = 'Envía los WhatsApp Web que dejaste en cola, buscando cada lead en el buscador del CRM, y los tipifica';
+  // Flujo a medias (23-12-2026, Eduardo): si el masivo se detiene en medio de un cliente, queda guardado qué
+  // pasos le faltaban y la cápsula ofrece «Terminar flujo de …» (hace solo lo que faltó) o «Dejar así».
+  let pendienteFlujo = null;
+  const bTerm = botonCapsula('⏯ Terminar flujo', () => terminarPendiente(), true);
+  bTerm.title = 'Completa solo los pasos que le faltaron al último cliente (WhatsApp, correo, tipificar, cerrar ficha)';
+  const bDejar = botonCapsula('Dejar así', () => ponerPendiente(null));
+  bDejar.title = 'Olvida el flujo a medias de ese cliente';
+  const textoTerm = (a) => `⏯ Terminar flujo de ${String(a.lead.nombre || 'cliente').split(/\s+/).slice(0, 2).join(' ')}`;
+  function ponerPendiente(a) {
+    pendienteFlujo = a;
+    if (a) { guardar('admisiongoFlujoPendiente', a); bTerm.textContent = textoTerm(a); } else chrome.storage.local.remove('admisiongoFlujoPendiente').catch(() => {});
+    mostrarControles();
+  }
   const ponerCola = (c) => { nCola = Array.isArray(c) ? c.length : 0; bCola.textContent = `📨 WhatsApp pendientes (${nCola})`; mostrarControles(); };
   const mostrarControles = () => {
     bPlay.textContent = !corriendo ? '▶ Iniciar recorrido' : pausado ? '▶ Seguir' : '⏸ Pausar';
@@ -62,6 +75,7 @@
     bStop.style.display = corriendo || flujoUnoEnCurso ? '' : 'none';
     bAlto.style.display = corriendo ? '' : 'none';
     bCola.style.display = !corriendo && nCola > 0 ? '' : 'none';
+    bTerm.style.display = bDejar.style.display = !corriendo && !flujoUnoEnCurso && pendienteFlujo ? '' : 'none';
     publicarEstado();
   };
   // Estado de los flujos para el menú de la extensión (23-12-2026): proceso, cliente y paso en curso,
@@ -75,6 +89,7 @@
   mostrarControles();
 
   leer('admisiongoColaWsp', []).then(ponerCola);
+  leer('admisiongoFlujoPendiente', null).then((a) => { if (a?.lead) { pendienteFlujo = a; bTerm.textContent = textoTerm(a); mostrarControles(); } });
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && 'admisiongoColaWsp' in c) ponerCola(c.admisiongoColaWsp.newValue); });
 
   function alternarPausa() { pausado = !pausado; mostrarControles(); log(pausado ? 'recorrido en pausa' : 'recorrido', pausado ? 'presiona Seguir cuando quieras' : 'continuando'); }
@@ -662,7 +677,8 @@
     const hechos = new Set();
     const gestiones = [config.gWeb && (config.wspCola ? 'WhatsApp Web en cola' : 'WhatsApp Web'), config.gCrm && 'WhatsApp CRM', config.gCorreo && 'correo', 'tipificar', config.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');
     log('recorrido', `${gestiones} · ${filas().length} leads en pantalla`);
-    let n = 0;
+    let n = 0, actual = null; // actual: el cliente en curso y qué pasos ya quedaron hechos
+    if (pendienteFlujo) ponerPendiente(null); // un masivo nuevo reemplaza el flujo a medias anterior
     alto = calcularAlto(config.alto);
     if (alto.texto) log('alto programado', `me detengo ${alto.texto}. Lo cambias con «⏱ Alto» en la cápsula`);
     altoActual = () => n;
@@ -684,13 +700,20 @@
         n += 1;
         const paso = (t) => { log(`lead ${n} · ${lead.nombre}`, t); publicarEstado({ proceso: 'Masivo', lead: lead.nombre, n, paso: t }); };
         let contactado = false;
+        actual = { lead: copiaLead(lead), desde: Date.now(), hecho: {}, contactado: false, cfg: { gWeb: config.gWeb, wspCola: config.wspCola, gCrm: config.gCrm, gCorreo: config.gCorreo, cerrar: config.cerrar } };
         if (config.gWeb && config.wspCola) { const nc = await encolarWsp(lead); paso(`WhatsApp Web en cola para después (${nc} pendientes)`); await pausa(800); }
         else if (config.gWeb) { paso('WhatsApp Web'); contactado = await porWhatsAppWeb(lead) || contactado; }
+        if (!detener) actual.hecho.web = true;
+        actual.contactado = contactado; actual.lead = copiaLead(lead);
         if (detener) break;
         if (config.gCrm) { paso('WhatsApp del CRM'); contactado = await porWhatsAppCrm(lead) || contactado; }
+        if (!detener) actual.hecho.crm = true;
+        actual.contactado = contactado;
         if (detener) break;
         // Sin WhatsApp: se sigue de inmediato con el correo (aunque no estuviera marcado), si tiene correo.
         if (config.gCorreo || (lead.sinWhatsApp && lead.email)) { paso('correo por Outlook web'); contactado = await porCorreo(lead) || contactado; }
+        if (!detener) actual.hecho.correo = true;
+        actual.contactado = contactado;
         if (lead.sinWhatsApp && contactado) {
           // La nota de la tipificación en el CRM dice que el número no tiene WhatsApp.
           const e = await leer('admisiongoUltimoEnvio', null);
@@ -698,15 +721,56 @@
         }
         if (detener) break;
         if (contactado) { paso('tipificando en el CRM'); await tipificarLead(lead); } // es ley: siempre se tipifica
+        if (!detener) actual.hecho.tip = true;
         if (detener) break;
         // Cierra la ficha lateral de este cliente antes de pasar al siguiente.
         if (config.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); paso('cerrando la ficha'); await cerrarPanel(); }
+        actual = null; // este cliente quedó completo
         await esperaVisible(azar(1200, 2500), 'pausa humana', 'paso al siguiente lead');
       }
     } catch (e) {
       log('error', `recorrido: ${e.message}`);
     } finally {
-      corriendo = false; siguiente = null; estadoExtra = {}; mostrarControles(); guardar('admisiongoRecorriendo', false); pantallaEspera(null);
+      corriendo = false; siguiente = null; estadoExtra = {}; guardar('admisiongoRecorriendo', false); pantallaEspera(null);
+      if (actual && detener) {
+        ponerPendiente(actual);
+        log('flujo a medias', `${actual.lead.nombre} quedó sin terminar. Presiona «⏯ Terminar flujo» para completar solo lo que faltó, o «Dejar así»`);
+      } else mostrarControles();
+    }
+  }
+
+  // Copia simple del lead (sin elementos de la página) para guardarla y retomarla.
+  function copiaLead(l) { return Object.fromEntries(Object.entries(l || {}).filter(([, v]) => v == null || ['string', 'number', 'boolean'].includes(typeof v))); }
+
+  // Completa los pasos que le faltaron al último cliente del masivo detenido. No sigue con la base.
+  async function terminarPendiente() {
+    const a = pendienteFlujo; if (!a || corriendo || flujoUnoEnCurso) return;
+    pendienteFlujo = null; flujoUnoEnCurso = true; detener = false; mostrarControles();
+    const { lead, cfg, hecho } = a;
+    const paso = (t) => { log(`terminando · ${lead.nombre}`, t); publicarEstado({ proceso: 'Terminar flujo', lead: lead.nombre, n: 1, paso: t }); };
+    try {
+      // ¿Alcanzó a salir algo justo antes de detener? Entonces no se repite (nunca dos mensajes iguales).
+      const e = await leer('admisiongoUltimoEnvio', null);
+      if (e && e.fecha >= a.desde && !e.preparado) {
+        if (e.medio === 'whatsapp' && /plantilla/i.test(e.texto || '') && mismoTelefono(e.telefono, lead.telefono)) { hecho.crm = true; a.contactado = true; }
+        else if (e.medio === 'whatsapp' && mismoTelefono(e.telefono, lead.telefono)) { hecho.web = true; a.contactado = true; }
+        if (e.medio === 'correo' && lead.email && String(e.email || '').toLowerCase() === String(lead.email).toLowerCase()) { hecho.correo = true; a.contactado = true; }
+      }
+      // El cliente debe estar abierto a la vista; si no, se busca en el CRM.
+      const nueve = String(lead.telefono || '').replace(/\D/g, '').slice(-9);
+      const p = panel();
+      if (!p || !(p.innerText || '').replace(/\D/g, '').includes(nueve)) { paso('buscando al cliente en el CRM'); const f = await buscarEnCrm(lead); if (f) await abrirLead(f); }
+      if (!detener && cfg.gWeb && !cfg.wspCola && !hecho.web) { paso('WhatsApp Web'); if (await porWhatsAppWeb(lead)) a.contactado = true; if (!detener) hecho.web = true; }
+      if (!detener && cfg.gCrm && !hecho.crm) { paso('WhatsApp del CRM'); if (await porWhatsAppCrm(lead)) a.contactado = true; if (!detener) hecho.crm = true; }
+      if (!detener && (cfg.gCorreo || (lead.sinWhatsApp && lead.email)) && !hecho.correo) { paso('correo por Outlook web'); if (await porCorreo(lead)) a.contactado = true; if (!detener) hecho.correo = true; }
+      if (!detener && !hecho.tip && a.contactado) { paso('tipificando en el CRM'); await tipificarLead(lead); if (!detener) hecho.tip = true; }
+      if (!detener && cfg.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); paso('cerrando la ficha'); await cerrarPanel(); }
+      if (detener) { pendienteFlujo = a; log('flujo a medias', `${lead.nombre}: detenido otra vez; puedes terminarlo después`); }
+      else log('flujo terminado', `${lead.nombre}: completo. El masivo sigue detenido; presiona ▶ para continuar con la base`);
+    } catch (err) {
+      pendienteFlujo = a; log('error', `terminar flujo: ${err.message}`);
+    } finally {
+      flujoUnoEnCurso = false; estadoExtra = {}; ponerPendiente(pendienteFlujo);
     }
   }
 
