@@ -277,3 +277,4 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-volver-bandeja { white-space: nowrap; }
 @media (max-width: 1100px) { .at-cliente.con-volver { grid-template-columns: 1fr 1fr; } }
 .at-editable { cursor: text; } .at-editable:hover { outline: 2px dashed #009C88; outline-offset: 3px; }
+.at-invita-ia { margin: 8px 12px 0; flex: none; display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 12px; border: 1px dashed #009C88; border-radius: 10px; background: #f3faf8; color: #00362F; font-size: .88rem; }

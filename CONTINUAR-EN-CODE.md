@@ -595,3 +595,7 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 ## 2.13.142 — «Enviar información»: editar sobre la vista previa y pegar la respuesta de la IA (23-12-2026)
 - Atender.jsx: clic en la burbuja de vista previa abre el editor. Botones: «Editar», «👁 Ver cómo queda» / «Seguir editando» (alternan sin perder el texto), «📋 Pegar respuesta de la IA» (portapapeles → formato WhatsApp: ** → *, sin #, bloques), «Descartar cambios» (confirma). Antes «Volver al original» borraba lo editado.
 - `textoPropio` (ref): el texto propio no se borra al cambiar cliente/carrera/canal; solo al elegir otra plantilla o descartar. Con texto propio no se exige carrera para la vista previa. En «Falta elegir la carrera» también aparece «Pegar respuesta de la IA».
+
+## 2.13.143 — Pegar respuesta de la IA directo en la vista previa (23-12-2026)
+- «📋 Pegar respuesta de la IA» reemplaza el texto y se ve al instante en la vista previa (no abre el editor; solo si no había nada copiado). Editar sigue con clic en la vista previa o «Editar».
+- «Responder desde AdmisionGo» (Bandejas) ya no abre el cotizador: va con tipo «consultas» (Responder consulta) y `ia=1`, que muestra arriba de la vista previa la invitación «¿Ya tienes la respuesta de la IA?…» con su botón. «Escribirle con la plantilla sugerida» sigue con la categoría sugerida.
