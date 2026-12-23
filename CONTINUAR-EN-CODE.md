@@ -624,3 +624,7 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 
 ## 2.13.146 — Bandejas: contacto copiable arriba de cada ficha (23-12-2026)
 - Bandejas.jsx: fila `bj-contacto` con Nombre, Teléfono (+569…, sin espacios), Correo (minúsculas) y RUT (si el CRM lo trae); cada uno copia limpio en un clic y muestra «✓ copiado».
+
+## 2.13.147 — Carrera del CRM «Técnico en Educación Parvularia 1° y 2° Básico» (23-12-2026)
+- El catálogo sí la tiene: «Técnico en Educación Parvularia y Básica – Carrera Online» (CFT). No calzaba por «Básico» vs «Básica» y los números «1° y 2°».
+- carreras.js `palabrasCarrera`: ignora números/ordinales y une variantes (basico→basica, parvulos→parvularia). contextoIA.js: mismo sinónimo y `detectarCarrera` también usa el nombre del CRM tal cual (antes solo frases tipo «sobre …»), así el traspaso desde Bandejas la trae. Test nuevo tests/carreras-crm.test.js.

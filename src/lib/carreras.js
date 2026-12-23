@@ -4,7 +4,10 @@
 const VACIAS = new Set(['de', 'del', 'en', 'la', 'el', 'los', 'las', 'y', 'e', 'con', 'para', 'carrera', 'online', 'distancia', 'modalidad']);
 export const palabrasCarrera = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/\bp\s*\/\s*c\b|\b(?:plan\s+(?:de\s+)?)?continuidad(?:\s+de\s+estudios)?\b/g, ' pc ')
-  .split(/[^a-z0-9]+/).filter((x) => x && !VACIAS.has(x));
+  .split(/[^a-z0-9]+/).filter((x) => x && !VACIAS.has(x) && !/^\d+(o|a|er|do|ro|to)?$/.test(x)) // «1° y 2° Básico»: los números no cuentan
+  .map((x) => SINONIMOS[x] || x);
+// Variantes con que el CRM escribe la misma palabra (p. ej. «Parvularia 1° y 2° Básico» = «Parvularia y Básica»).
+const SINONIMOS = { basico: 'basica', basicos: 'basica', basicas: 'basica', parvulario: 'parvularia', parvulos: 'parvularia' };
 
 export const esOnline = (c) => {
   const datos = [c?.nombre, c?.titulo, ...(c?.modalidades ?? []), ...(c?.sedes ?? [])].join(' ');

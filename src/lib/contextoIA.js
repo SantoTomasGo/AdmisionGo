@@ -54,7 +54,7 @@ export function catalogoOnline(mimir = []) {
 }
 
 // Palabras que los clientes usan distinto al nombre oficial (solo para acercar; la IA debe confirmar).
-const SINONIMOS = { especial: 'inclusiva', diferencial: 'inclusiva', parvulos: 'parvularia', parvularia: 'parvularia', rrhh: 'recursos humanos', ciber: 'ciberseguridad', ia: 'inteligencia artificial', contabilidad: 'contador', auditoria: 'contador auditor', prevencionista: 'prevencion riesgos' };
+const SINONIMOS = { especial: 'inclusiva', diferencial: 'inclusiva', parvulos: 'parvularia', basico: 'basica', basicos: 'basica', parvularia: 'parvularia', rrhh: 'recursos humanos', ciber: 'ciberseguridad', ia: 'inteligencia artificial', contabilidad: 'contador', auditoria: 'contador auditor', prevencionista: 'prevencion riesgos' };
 const VACIAS = new Set(['en', 'de', 'del', 'y', 'la', 'el', 'los', 'las', 'a', 'sede', 'online', 'carrera', 'pc']);
 const tokens = (t) => norm(t).split(' ').flatMap((w) => (SINONIMOS[w] || w).split(' ')).filter((w) => w.length > 1 && !VACIAS.has(w));
 
@@ -64,6 +64,7 @@ export function detectarCarrera(l, catalogo) {
   if (exacta) return { exacta, candidatos: [exacta], dicho: l.carrera };
   const frases = [l.carrera, l.plantillaInicial, ...(l.mensajes || []).map((x) => x.texto)].filter(Boolean)
     .flatMap((t) => [...String(t).matchAll(/(?:sobre|carrera(?: de)?|estudiar|informaci[oó]n de)\s+([A-ZÁÉÍÓÚÑ][^.,;:\n()¿?!]{3,60})/g)].map((r) => r[1].replace(/\s+en Santo Tom[aá]s.*$/i, '').trim()))
+    .concat(l.carrera ? [String(l.carrera)] : []) // el nombre del CRM también cuenta tal cual (p. ej. «… 1° y 2° Básico»)
     .filter((f) => !/^sin especificar$/i.test(f));
   let mejor = { score: 0, candidatos: [], dicho: '' };
   for (const f of [...new Set(frases)]) {
