@@ -530,3 +530,10 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Bandejas.jsx: Plan de acción de hoy (pasos matrícula → responder → contactar Meta sin ejecutivo → retomar; «No tocar» el resto), modo uno por uno con «Listo, siguiente cliente» (anota en historial) y «Saltar»; tarjeta roja «⛔ No trabajar» para bajas; informe (plantillas por quién, más enviadas, 3+ seguidas sin respuesta); historial de AdmisionGo por cliente; botones con nombres claros.
 - Regla nueva: Meta sin ningún mensaje de ejecutivo ni plantilla → «Volvió a pedir información» (contactar).
 - Probado: tests de reglas 7/7 con Node (vitest no corre en este PC), sintaxis JSX con @babel/parser, lectura real de Meta 15/15 y Outbound 94/94 desde el navegador de Claude. No probado en vivo: pantalla nueva, bloqueo en WhatsApp real, lectura MÍMIR desde la extensión.
+
+## 2.13.129 / ext 3.0.120 — Bandejas: «Actualizar rápido» (solo lo que cambió) y «Leer todo» (23-12-2026)
+- extension/bandejas.js `leerBandeja(origen, modo)`: cada tarjeta guarda `firma` = columna + todas sus líneas (nombre, teléfono, «Pendiente de respuesta», plantilla, «hace …»). Comprobado en vivo: el «hace …» de la tarjeta coincide con el último mensaje.
+- Modo rápido: reutiliza lo leído si la firma es igual, salvo movimiento en las últimas 48 h o «Pendiente»; tarjetas nuevas o cambiadas se abren. La primera lectura del día (`completa` = fecha) siempre es completa. Si se detiene, conserva los clientes no revisados del día anterior (no se pierde nada). Resumen `{abiertas, reutilizadas, completa}`.
+- Pedido desde la web con `modo` (fondo `st-bandejas-pedir` → `admisiongoBandejaPedido.modo`). Botones: «Actualizar rápido (solo lo que cambió)», «Leer todo (completo)», «Solo Outbound», «Solo Meta».
+- Riesgo conocido: dos mensajes dentro de la misma hora redondeada no cambian la firma → cubierto por la regla de 48 h y la completa diaria. No es tiempo real: lee al presionar.
+- No probado en vivo todavía.

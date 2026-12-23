@@ -372,7 +372,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       const { admisiongoRecorriendo } = await chrome.storage.local.get('admisiongoRecorriendo').catch(() => ({}));
       if (admisiongoRecorriendo) return respond({ error: 'Hay un masivo en curso en el CRM: espera que termine para leer las bandejas.' });
       const cola = (Array.isArray(m.cola) && m.cola.length ? m.cola : ['outbound', 'meta']).filter((x) => ['outbound', 'meta'].includes(x));
-      await chrome.storage.local.set({ admisiongoBandejaPedido: { cola, hasta: Date.now() + 20 * 60000, desde: sender.tab?.id ?? null } });
+      await chrome.storage.local.set({ admisiongoBandejaPedido: { cola, modo: m.modo === 'todo' ? 'todo' : 'rapido', hasta: Date.now() + 20 * 60000, desde: sender.tab?.id ?? null } });
       const ruta = cola[0] === 'meta' ? 'flujo-meta-sales-managers' : 'flujo-outbound-sales-managers';
       await chrome.tabs.create({ url: `https://www.crmstol.com/${ruta}`, active: true });
       respond({ ok: true });

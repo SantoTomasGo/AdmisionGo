@@ -63,7 +63,7 @@ export default function Bandejas() {
     return () => window.removeEventListener('message', oir);
   }, []);
 
-  const leer = (cola) => { setAviso('Pidiendo a la extensión que lea el CRM…'); window.postMessage({ fuente: 'admision-st', tipo: 'bandejas-leer', cola }, '*'); };
+  const leer = (cola, modo = 'rapido') => { setRegistroLectura([]); setAviso(`Pidiendo a la extensión ${modo === 'todo' ? 'una lectura completa' : 'una actualización rápida'} del CRM…`); window.postMessage({ fuente: 'admision-st', tipo: 'bandejas-leer', cola, modo }, '*'); };
   // Acciones que quedan en el historial del cliente (Seguimiento).
   const anotar = async (l, asunto, contenido) => {
     await incorporarExternos([{ id: `bandeja|${nueve(l.telefono)}|${Date.now()}`, canal: 'otro', nombre: l.nombre, telefono: nueve(l.telefono), email: l.email || '', asunto, contenido, carrera: l.carrera, fecha: new Date().toISOString() }]);
@@ -100,7 +100,7 @@ export default function Bandejas() {
   const hechosHoy = visibles.filter(atendidoHoy).length;
   const totalPlan = plan.cola.length + hechosHoy;
   const horas = (min) => (min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`);
-  const fechas = ['outbound', 'meta'].map((o) => datos?.[o]?.fecha && `${o === 'meta' ? 'Meta' : 'Outbound'} ${haceTexto(datos[o].fecha)}`).filter(Boolean);
+  const fechas = ['outbound', 'meta'].map((o) => datos?.[o]?.fecha && `${o === 'meta' ? 'Meta' : 'Outbound'} ${haceTexto(datos[o].fecha)}${datos[o].resumen && !datos[o].resumen.completa ? ` (rápida: ${datos[o].resumen.abiertas} cambiaron)` : ''}${datos[o].completa === new Date().toLocaleDateString('sv-SE') ? '' : ' · falta la completa de hoy'}`).filter(Boolean);
   const maxP = Math.max(1, ...inf.porPlantilla.map(([, n]) => n));
   const alternar = (k, parte) => setAbierto((a) => ({ ...a, [k]: a[k] === parte ? '' : parte }));
 
@@ -156,9 +156,10 @@ export default function Bandejas() {
       </header>
 
       <div className="bj-barra">
-        <button type="button" className="btn pri" onClick={() => leer(['outbound', 'meta'])} title="Abre el CRM en otra pestaña, abre cada tarjeta, lee datos y conversación, la cierra y vuelve aquí. No envía ni cambia nada">Leer mis bandejas del CRM (solo lectura)</button>
-        <button type="button" className="btn" onClick={() => leer(['outbound'])}>Leer solo Outbound</button>
-        <button type="button" className="btn" onClick={() => leer(['meta'])}>Leer solo Meta</button>
+        <button type="button" className="btn pri" onClick={() => leer(['outbound', 'meta'])} title="Abre solo las tarjetas nuevas, las que cambiaron y las con movimiento en 48 h; el resto usa lo ya leído. La primera del día es completa. Solo lectura">Actualizar rápido (solo lo que cambió)</button>
+        <button type="button" className="btn" onClick={() => leer(['outbound', 'meta'], 'todo')} title="Abre todas las tarjetas de Outbound y Meta, una por una (unos 5 minutos). Solo lectura">Leer todo (completo)</button>
+        <button type="button" className="btn" onClick={() => leer(['outbound'])}>Solo Outbound</button>
+        <button type="button" className="btn" onClick={() => leer(['meta'])}>Solo Meta</button>
         <span className="bj-fecha">{fechas.length ? `Última lectura: ${fechas.join(' · ')}` : 'Aún no se ha leído el CRM.'}</span>
       </div>
       {aviso && <p className="act-cola-aviso">{aviso}</p>}

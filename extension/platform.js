@@ -114,7 +114,7 @@
     if (event.data.tipo === 'bandejas-control') chrome.storage.local.set({ admisiongoBandejaControl: event.data.accion === 'seguir' ? '' : event.data.accion });
     if (event.data.tipo === 'mimir-pedir') pedir({ tipo: 'st-mimir', forzar: Boolean(event.data.forzar) }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'mimir', ...(r || {}), error: r?.error || err || '' }, '*'));
     if (event.data.tipo === 'no-contactar') pedir({ tipo: 'st-no-contactar', telefono: event.data.telefono, nombre: event.data.nombre, email: event.data.email, frase: event.data.frase, quitar: Boolean(event.data.quitar), origen: 'manual' }, () => publicarNoContactar());
-    if (event.data.tipo === 'bandejas-leer') pedir({ tipo: 'st-bandejas-pedir', cola: event.data.cola }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'bandejas-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
+    if (event.data.tipo === 'bandejas-leer') pedir({ tipo: 'st-bandejas-pedir', cola: event.data.cola, modo: event.data.modo }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'bandejas-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
   });
   // «Configuración recomendada» en AdmisionGo: la cápsula olvida tamaño, plegado y lugares propios y vuelve a los recomendados.
   window.addEventListener('message', (event) => {
