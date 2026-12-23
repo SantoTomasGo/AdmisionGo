@@ -627,3 +627,9 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .barra nav a { flex: 0 0 auto; padding: 9px 11px; gap: 6px; font-size: 14px; }
 .barra nav a.active { box-shadow: none; }
 @media (max-width: 1320px) { .barra nav a { padding: 9px 8px; font-size: 13px; } }
+
+/* Logo nuevo (23-12-2026): horizontal con «Herramienta de gestión no oficial»; necesita un poco más de ancho. */
+.barra-in { grid-template-columns: 250px minmax(0, 1fr) auto; }
+.marca { width: 246px; height: 58px; padding: 5px 10px; }
+.marca img { width: 226px; height: 48px; object-fit: contain; }
+@media (max-width: 760px) { .barra-in { grid-template-columns: 180px minmax(0, 1fr) auto; } .marca { width: 176px; } .marca img { width: 158px; height: 34px; } }

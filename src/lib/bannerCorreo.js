@@ -3,7 +3,7 @@
 // si tampoco existe, solo el fondo verde institucional (nunca una imagen ajena).
 // Solo muestra datos que ya existen en la plataforma: nombre, institución y modalidad.
 import { INSTITUCIONES } from './formato.js';
-import { rutaBase } from './ficha.js';
+import { rutaBase, fichaGeneral } from './ficha.js';
 import { contextoCarrera, rutaContexto } from './contexto.js';
 
 const VERDE = '#004F45', CORAL = '#F26549';
@@ -18,13 +18,18 @@ async function cargarImagen(url) {
   return bmp;
 }
 
-export async function componerBannerCorreo({ carrera, genero = null, base = '' } = {}) {
+export async function componerBannerCorreo({ carrera, genero = null, base = '', modo = '' } = {}) {
+  // Sin carrera elegida se usa la foto general (con su versión mujer), igual que la ficha de WhatsApp:
+  // así el selector Ella / Él / Neutro también cambia el banner del correo.
+  const general = carrera ? null : fichaGeneral(modo);
   const online = (carrera?.modalidades ?? []).some((m) => /online/i.test(m));
   const nombre = (carrera?.nombre ?? '').replace(/\s*[–-]\s*(Carrera Online|Continuidad.*)$/i, '').trim();
   const contexto = contextoCarrera(nombre);
   // Foto: la propia de la carrera; si no tiene, la de su área; si no hay, solo el fondo verde.
   const foto = await (carrera ? cargarImagen(base + rutaBase(carrera, genero)) : Promise.reject())
     .catch(() => (carrera ? cargarImagen(base + rutaBase(carrera)) : Promise.reject()))
+    .catch(() => (general ? cargarImagen(base + rutaBase(general, genero)) : Promise.reject()))
+    .catch(() => (general ? cargarImagen(base + rutaBase(general)) : Promise.reject()))
     .catch(() => cargarImagen(base + rutaContexto(contexto)))
     .catch(() => null);
   if (document.fonts) await Promise.all(['700 64px Oswald', '700 22px "Roboto Condensed"', '400 26px "Roboto Condensed"'].map((f) => document.fonts.load(f).catch(() => null)));
@@ -39,15 +44,15 @@ export async function componerBannerCorreo({ carrera, genero = null, base = '' }
     const fw = foto.width * e, fh = foto.height * e;
     c.drawImage(foto, x0 + (ancho - fw) / 2, Math.min(0, (H - fh) * 0.3), fw, fh);
   }
-  // Degradado verde que funde la foto con el panel de texto.
-  const g = c.createLinearGradient(W * 0.36, 0, W * 0.72, 0);
-  g.addColorStop(0, VERDE); g.addColorStop(0.55, 'rgba(0,79,69,.78)'); g.addColorStop(1, 'rgba(0,79,69,0)');
-  c.fillStyle = g; c.fillRect(W * 0.36, 0, W * 0.4, H);
-  c.fillStyle = VERDE; c.fillRect(0, 0, W * 0.36 + 1, H);
+  // Degradado corto que solo funde el borde de la foto con el panel (23-12-2026: antes era ancho y tapaba las caras).
+  const g = c.createLinearGradient(W * 0.4, 0, W * 0.47, 0);
+  g.addColorStop(0, VERDE); g.addColorStop(1, 'rgba(0,79,69,0)');
+  c.fillStyle = g; c.fillRect(W * 0.4, 0, W * 0.07, H);
+  c.fillStyle = VERDE; c.fillRect(0, 0, W * 0.4 + 1, H);
   c.fillStyle = CORAL; c.fillRect(0, H - 10, W, 10);
 
   const OSW = 'Oswald, "Arial Narrow", sans-serif', RC = '"Roboto Condensed", "Arial Narrow", sans-serif';
-  const X = 64, maxW = W * 0.56;
+  const X = 64, maxW = W * 0.4 - 90;
   c.textBaseline = 'top';
   // Etiqueta: modalidad o campaña.
   const etiqueta = carrera ? (online ? 'CARRERA ONLINE' : 'ADMISIÓN 2027') : 'ADMISIÓN 2027';

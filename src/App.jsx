@@ -21,7 +21,7 @@ import GuiaFuentes from './pages/GuiaFuentes.jsx';
 import Bienvenida from './pages/Bienvenida.jsx';
 import { incorporarExternos } from './lib/registroExterno.js';
 import { iniciarRegistroCompartido } from './lib/registroCompartido.js';
-import logoAdmisionGo from './assets/logo-admisiongo.svg';
+import logoAdmisionGo from './assets/logo-admisiongo.png';
 
 const PLANTILLA_PRIMER_CONTACTO_SIN_CARRERA = {
   id: 'base:whatsapp/primer_contacto_general',

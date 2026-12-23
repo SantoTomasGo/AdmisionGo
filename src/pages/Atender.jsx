@@ -283,11 +283,11 @@ export default function Atender() {
     let vivo = true;
     const car = carreras.find((c) => c.id === carreraId) ?? null;
     if (canal !== 'outlook') return undefined;
-    componerBannerCorreo({ carrera: car, genero: generoFicha })
+    componerBannerCorreo({ carrera: car, genero: generoFicha, modo })
       .then((blob) => { if (vivo && blob) setBannerCorreo((prev) => { if (prev) URL.revokeObjectURL(prev.url); return { blob, url: URL.createObjectURL(blob) }; }); })
       .catch(() => { if (vivo) setBannerCorreo(null); });
     return () => { vivo = false; };
-  }, [canal, carreras, carreraId, generoFicha]);
+  }, [canal, carreras, carreraId, generoFicha, modo]);
 
   function elegirPost(p) {
     nuevoCliente();

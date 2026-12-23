@@ -340,3 +340,17 @@ Pendiente:
   - Duotono suave: el texto va en el panel blanco de abajo (ya no tapa la cara) y el tono es atenuado.
   - Menos verde en general: sombras neutras, la base de la Diagonal en coral y el bloque del Mosaico en verde oscuro.
 - Probado: vista previa local con una foto real (Revista, Flotante, Diagonal, Diagonal curva, Duotono, Mosaico).
+
+## 23-12-2026 — Web 2.13.107 / extensión 3.0.100 (logo nuevo y correo)
+- Hecho:
+  - Logo nuevo de Eduardo, hecho con ChatGPT: «A» verde con trazo menta y el texto «Herramienta de gestión no oficial».
+    - Web: src/assets/logo-admisiongo.png, en la cabecera (un poco más ancha) y en public/favicon.png.
+    - Extensión: iconos/admisiongo-*.png.
+    - Acceso directo del escritorio: public/ext/admisiongo.ico.
+    - Variantes guardadas en public/logos/admisiongo-verde.png y admisiongo-icono.png.
+  - Correo:
+    - Cuatro diseños nuevos: Elegante, Tarjeta, Boletín y Académico (8 en total).
+    - Banner: el degradado verde quedó corto y ya no tapa las caras.
+    - Sin carrera elegida, el banner usa la foto general de estudiar online, con su versión mujer, igual que la ficha de WhatsApp. Así el selector Ella / Él / Neutro sí cambia el banner.
+    - Con una carrera elegida, el banner cambia solo si esa carrera tiene foto «-mujer». Varias carreras aún no la tienen: falta material.
+- Probado: vista previa local de los 8 diseños de correo.
