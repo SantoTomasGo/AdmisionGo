@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.125",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Tipificar desde las bandejas (Flujo Outbound / Meta): como esa ficha no tiene «Estado», la extensión pasa sola a Remarketing, busca al cliente, abre su ficha y tipifica Contactado.",
+        "Si la ficha del CRM estaba cerrada o era de otra persona, la busca y la abre antes de tipificar."
+      ]
+    },
+    {
       "version": "3.0.124",
       "fecha": "2026-12-23",
       "cambios": [

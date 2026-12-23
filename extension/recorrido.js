@@ -384,6 +384,8 @@
     return esperar(() => filas().map(datosFila).find((x) => mismoTelefono(x.telefono, lead.telefono) || (lead.email && textoDe(x.tr).toLowerCase().includes(lead.email.toLowerCase()))), 10000);
   }
 
+  // Para crm.js: tipificar un envío que vino de las bandejas (flujo Outbound/Meta) en la vista clásica del CRM.
+  globalThis.AdmisionGoRecorrido = { buscarEnCrm: (l) => buscarEnCrm(l), abrirLead: (f) => abrirLead(f), filaDe: (tel) => filas().map(datosFila).find((x) => mismoTelefono(x.telefono, tel)) };
   async function tipificarLead(lead, { forzar = false } = {}) {
     await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
     await pausa(800);

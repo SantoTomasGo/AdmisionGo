@@ -602,3 +602,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 
 ## 2.13.144 — «Enviar todo» arriba, común a WhatsApp y Correo (23-12-2026)
 - Antes estaba solo en la barra de envío de la pestaña WhatsApp. Ahora es un botón coral «Enviar todo · WhatsApp + Correo» al lado de las pestañas (visible con cualquiera abierta; requiere teléfono y correo). Desde Correo cambia a WhatsApp y parte solo (`todoPendiente`). «Enviar por WhatsApp» y «Abrir en Outlook» quedan en su pestaña.
+
+## 3.0.125 — Tipificar un envío que vino de las bandejas (23-12-2026)
+- Problema: en `/flujo-outbound-sales-managers` (y Meta) la ficha del lead no tiene combobox «Estado», así que «Tipificar» quedaba en «cambia tú el estado a Contactado». Tampoco abría la ficha si estaba cerrada.
+- crm.js `tipificar()`: si está en `/flujo-*`, o no hay ficha, o es de otro teléfono → va a `/remarketing` (enlace del menú), busca con `AdmisionGoRecorrido.buscarEnCrm` (nuevo export en recorrido.js), abre con `abrirLead` y sigue el flujo normal (Contactado + popup).
+- Probado de verdad (solo lectura): desde el flujo Outbound se llega a Remarketing, se encuentra a la clienta por teléfono y su ficha abre con el combobox de estado. El cambio de estado real queda para la prueba de Eduardo.

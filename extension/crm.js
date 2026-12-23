@@ -337,9 +337,30 @@
     if (!envio) throw new Error('no hay un envío reciente para tipificar');
     const abierto = dialogoAgendar();
     if (abierto) return llenarAgendamiento(abierto, envio);
-    const dialog = panel();
-    const lead = leadDelPanel(dialog);
-    if (!lead) throw new Error('abre el panel del lead en el CRM y vuelve a presionar Tipificar');
+    // En las bandejas (Flujo Outbound/Meta) la ficha no tiene «Estado» (la etapa la mueve la IA del CRM): la
+    // tipificación se hace en la vista clásica. Se va a Remarketing, se busca al cliente, se abre su ficha y se
+    // sigue igual. También si no hay ninguna ficha abierta o la abierta es de otra persona.
+    let dialog = panel();
+    let lead = leadDelPanel(dialog);
+    const otro = lead && envio.telefono && lead.telefono && !mismoTelefono(envio.telefono, lead.telefono);
+    if (/\/flujo-/.test(location.pathname) || !lead || otro) {
+      const R = globalThis.AdmisionGoRecorrido;
+      if (/\/flujo-/.test(location.pathname)) {
+        setCapsule('tipificando', 'esta ficha es de la bandeja (sin «Estado»): voy a Remarketing para tipificar');
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await pausa(400);
+        const ir = document.querySelector('a[href="/remarketing"]');
+        if (ir) clic(ir); else { location.href = '/remarketing'; return; }
+        await esperar(() => document.querySelector('table tbody tr') && !/\/flujo-/.test(location.pathname), 15000);
+        await pausa(1200);
+      }
+      if (R) {
+        const f = R.filaDe(envio.telefono) || await R.buscarEnCrm({ nombre: envio.nombre || '', telefono: envio.telefono || '', email: envio.email || '' });
+        if (f) await R.abrirLead(f);
+      }
+      dialog = panel(); lead = leadDelPanel(dialog);
+    }
+    if (!lead) throw new Error(`no encontré a ${envio.nombre || envio.telefono || 'el cliente'} en Remarketing: ábrelo tú y presiona Tipificar`);
     const mismoCorreo = envio.email && lead.email && envio.email.trim().toLowerCase() === lead.email.trim().toLowerCase();
     if (!mismoCorreo && envio.telefono && lead.telefono && !mismoTelefono(envio.telefono, lead.telefono)) throw new Error(`el panel abierto es de ${lead.nombre}, no de ${envio.nombre || envio.telefono}`);
     let agendar = dialogoAgendar();
