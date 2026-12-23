@@ -34,7 +34,7 @@
   const FIJO = { limite: 30, min: 60, max: 120, saltarContactados: true, saltarTrabajados: true, diasTrabajado: 7 };
   const nota = document.createElement('div');
   Object.assign(nota.style, { color: '#fff', fontSize: '11.5px', lineHeight: '1.45' });
-  nota.innerHTML = '<b>Protecciones fijas (no se cambian):</b><br>• Máximo 30 WhatsApp Web por día (cada día un tope distinto entre 24 y 30).<br>• Ritmo que cambia solo: cada día un perfil distinto, esperas de 1 a 3 min al azar entre chats, a veces una pausa extra, y una pausa larga de 6 a 12 min cada 7 a 13 mensajes (nunca el mismo patrón).<br>• Salta los ya Contactados y los trabajados en los últimos 7 días (nunca escribe dos veces seguidas a la misma persona).<br>• Se detiene al tiro ante cualquier aviso de WhatsApp.<br>Las gestiones (WhatsApp Web, WhatsApp CRM, correo, tipificar) se eligen al presionar Iniciar. La plantilla es la elegida en AdmisionGo.';
+  nota.innerHTML = '<b>Protecciones fijas (no se cambian):</b><br>• Máximo 30 WhatsApp Web por día (cada día un tope distinto entre 24 y 30).<br>• Ritmo que cambia solo: cada día un perfil distinto, esperas de 1 a 3 min al azar entre chats, a veces una pausa extra, y una pausa larga de 6 a 12 min cada 7 a 13 mensajes (nunca el mismo patrón).<br>• Salta los ya Contactados y los trabajados en los últimos 7 días (nunca escribe dos veces seguidas a la misma persona).<br>• Se detiene al tiro ante cualquier aviso de WhatsApp.<br>• Opción «WhatsApp Web en cola»: de día haces correo, CRM y tipificación, y el WhatsApp Web queda pendiente; después lo envías con «📨 WhatsApp pendientes».<br>Las gestiones (WhatsApp Web, WhatsApp CRM, correo, tipificar) se eligen al presionar Iniciar. La plantilla es la elegida en AdmisionGo.';
   caja.append(nota);
   cap.zona.appendChild(caja);
 
@@ -50,13 +50,23 @@
   let altoActual = () => 0;
   const bAlto = botonCapsula('⏱ Alto', () => cambiarAlto(altoActual()));
   bAlto.title = 'Programa cuándo se detiene solo el recorrido (horas, hora fija o cantidad de leads)';
+  // WhatsApp Web en cola (decisión de Eduardo, 23-12-2026): de día se hace todo lo demás y el WhatsApp Web
+  // queda pendiente; fuera de la oficina se repasa la cola buscando cada lead en el buscador del CRM.
+  let nCola = 0;
+  const bCola = botonCapsula('📨 WhatsApp pendientes', () => repasoCola());
+  bCola.title = 'Envía los WhatsApp Web que dejaste en cola, buscando cada lead en el buscador del CRM, y los tipifica';
+  const ponerCola = (c) => { nCola = Array.isArray(c) ? c.length : 0; bCola.textContent = `📨 WhatsApp pendientes (${nCola})`; mostrarControles(); };
   const mostrarControles = () => {
     bPlay.textContent = !corriendo ? '▶ Iniciar recorrido' : pausado ? '▶ Seguir' : '⏸ Pausar';
     bSig.style.display = corriendo ? '' : 'none';
     bStop.style.display = corriendo || flujoUnoEnCurso ? '' : 'none';
     bAlto.style.display = corriendo ? '' : 'none';
+    bCola.style.display = !corriendo && nCola > 0 ? '' : 'none';
   };
   mostrarControles();
+
+  leer('admisiongoColaWsp', []).then(ponerCola);
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && 'admisiongoColaWsp' in c) ponerCola(c.admisiongoColaWsp.newValue); });
 
   function alternarPausa() { pausado = !pausado; mostrarControles(); log(pausado ? 'recorrido en pausa' : 'recorrido', pausado ? 'presiona Seguir cuando quieras' : 'continuando'); }
   // Detener mata TODO: el recorrido, el flujo uno a uno, la espera en curso, lo que está en cola y los
@@ -335,7 +345,7 @@
     return esperar(() => filas().map(datosFila).find((x) => mismoTelefono(x.telefono, lead.telefono) || (lead.email && textoDe(x.tr).toLowerCase().includes(lead.email.toLowerCase()))), 10000);
   }
 
-  async function tipificarLead(lead) {
+  async function tipificarLead(lead, { forzar = false } = {}) {
     await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
     await pausa(800);
     // El panel pudo cerrarse mientras estabas en WhatsApp: se vuelve a abrir el mismo lead.
@@ -353,6 +363,22 @@
     const ESTADOS = /^(Nuevo|Contactado|En Proceso|Reasignación Histórica|No interesado|Matriculado|Finalizado)$/i;
     const estadoActual = () => { const p = panel(); const b = p && Array.from(p.querySelectorAll('button[role="combobox"], select')).find((e) => visible(e) && ESTADOS.test(e.tagName === 'SELECT' ? (e.selectedOptions[0]?.textContent || '').trim() : textoDe(e))); return b ? (b.tagName === 'SELECT' ? b.selectedOptions[0].textContent.trim() : textoDe(b)) : ''; };
     const tipificado = () => /^Contactado$/i.test(estadoActual()) && !dialogoAgendar();
+    // Repaso de la cola: el lead pudo quedar Contactado de día (por correo). Igual se intenta tipificar el
+    // WhatsApp; si el CRM no abre «Agendar» (ya estaba Contactado), la nota del WhatsApp queda en «Notas».
+    if (forzar) {
+      C.autoConfirmar = true; C.sinEsperar = true;
+      try {
+        await intentarTipificar();
+        if (dialogoAgendar()) await esperarO(() => !dialogoAgendar(), 60000);
+        await pausa(1500);
+      } finally { C.autoConfirmar = false; C.sinEsperar = false; }
+      if (detener) return;
+      const e = await leer('admisiongoUltimoEnvio', null);
+      if (e?.hecho) return;
+      const ok = await C.agregarNotaPanel?.(`WhatsApp Web enviado (repaso de pendientes).\n\n${e?.texto || ''}`.trim());
+      log('tipificar', ok ? `${lead.nombre}: ya estaba Contactado; dejé la nota del WhatsApp en «Notas» del lead` : `${lead.nombre}: no pude tipificar ni dejar la nota; revísalo en el CRM`);
+      return;
+    }
     // En el recorrido, "Agendar y cambiar estado" se confirma solo (crm.js lee autoConfirmar).
     C.autoConfirmar = true;
     try {
@@ -451,6 +477,7 @@
       };
       const cajas = [
         chk('gWeb', 'WhatsApp Web', 'Envía la ficha y el mensaje de la plantilla elegida en AdmisionGo.'),
+        chk('wspCola', '↳ Dejar el WhatsApp Web en cola para después', 'No lo envía ahora: hace lo demás y guarda el lead. Fuera de la oficina presionas «📨 WhatsApp pendientes» y se envían con su tipificación.'),
         chk('gCrm', 'WhatsApp del CRM', 'Presiona la plantilla del botón verde (si el lead tiene plantillas disponibles).'),
         chk('gCorreo', 'Correo por Outlook web', 'Redacta y envía el correo en outlook.cloud.microsoft (si el lead tiene correo).'),
         chk('tipificar', 'Tipificar en el CRM (siempre)', 'Obligatorio después de cada envío. Contactado + medio + mañana 09:00 + nota con el mensaje, y confirma "Agendar y cambiar estado".'),
@@ -470,6 +497,7 @@
       cancelar.onclick = () => { fondo.remove(); listo(null); };
       comenzar.onclick = () => {
         const r = Object.fromEntries(cajas.map((i) => [i.dataset.clave, i.checked]));
+        if (!r.gWeb) r.wspCola = false;
         if (!r.gWeb && !r.gCrm && !r.gCorreo) { err.textContent = 'Elige al menos un envío (WhatsApp Web, WhatsApp del CRM o correo).'; return; }
         fondo.remove();
         listo({ ...r, alto: valorAlto(), medio: [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+') });
@@ -534,7 +562,7 @@
     corriendo = true; pausado = false; detener = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
     caja.style.display = 'none';
     const hechos = new Set();
-    const gestiones = [config.gWeb && 'WhatsApp Web', config.gCrm && 'WhatsApp CRM', config.gCorreo && 'correo', 'tipificar', config.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');
+    const gestiones = [config.gWeb && (config.wspCola ? 'WhatsApp Web en cola' : 'WhatsApp Web'), config.gCrm && 'WhatsApp CRM', config.gCorreo && 'correo', 'tipificar', config.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');
     log('recorrido', `${gestiones} · ${filas().length} leads en pantalla`);
     let n = 0;
     alto = calcularAlto(config.alto);
@@ -558,7 +586,8 @@
         n += 1;
         const paso = (t) => log(`lead ${n} · ${lead.nombre}`, t);
         let contactado = false;
-        if (config.gWeb) { paso('WhatsApp Web'); contactado = await porWhatsAppWeb(lead) || contactado; }
+        if (config.gWeb && config.wspCola) { const nc = await encolarWsp(lead); paso(`WhatsApp Web en cola para después (${nc} pendientes)`); await pausa(800); }
+        else if (config.gWeb) { paso('WhatsApp Web'); contactado = await porWhatsAppWeb(lead) || contactado; }
         if (detener) break;
         if (config.gCrm) { paso('WhatsApp del CRM'); contactado = await porWhatsAppCrm(lead) || contactado; }
         if (detener) break;
@@ -578,6 +607,109 @@
       }
     } catch (e) {
       log('error', `recorrido: ${e.message}`);
+    } finally {
+      corriendo = false; siguiente = null; mostrarControles(); guardar('admisiongoRecorriendo', false); pantallaEspera(null);
+    }
+  }
+
+  // ---------- WhatsApp Web en cola y repaso fuera de la oficina ----------
+  const ultimos9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
+  async function encolarWsp(lead) {
+    const cola = await leer('admisiongoColaWsp', []);
+    if (!cola.some((x) => ultimos9(x.telefono) === ultimos9(lead.telefono))) cola.push({ nombre: lead.nombre, telefono: lead.telefono, email: lead.email || '', carrera: lead.carrera || '', fecha: Date.now(), intentos: 0 });
+    await guardar('admisiongoColaWsp', cola);
+    return cola.length;
+  }
+  async function sacarDeCola(item) {
+    const cola = await leer('admisiongoColaWsp', []);
+    await guardar('admisiongoColaWsp', cola.filter((x) => ultimos9(x.telefono) !== ultimos9(item.telefono)));
+  }
+  // Un lead que falla dos veces sale de la cola (queda anotado en la cápsula).
+  async function fallaEnCola(item, motivo) {
+    const cola = await leer('admisiongoColaWsp', []);
+    const x = cola.find((y) => ultimos9(y.telefono) === ultimos9(item.telefono));
+    if (!x) return;
+    x.intentos = (x.intentos || 0) + 1;
+    const fuera = x.intentos >= 2;
+    await guardar('admisiongoColaWsp', fuera ? cola.filter((y) => y !== x) : cola);
+    log('WhatsApp pendientes', `${item.nombre}: ${motivo}${fuera ? '. Lo saqué de la cola (2 intentos)' : '. Queda en la cola para otro intento'}`);
+  }
+  function preguntarRepaso(cola) {
+    return new Promise((listo) => {
+      const fondo = document.createElement('div');
+      Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: 2147483647, background: 'rgba(0,30,26,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Arial,sans-serif' });
+      const v = document.createElement('div');
+      Object.assign(v.style, { width: 'min(460px, 92vw)', maxHeight: '92vh', overflowY: 'auto', background: '#fff', color: '#00362F', borderRadius: '16px', padding: '22px 24px', boxShadow: '0 20px 60px #0006', borderTop: '6px solid #F26549' });
+      const fechaHora = (t) => new Date(t).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      v.innerHTML = `<h2 style="margin:0 0 4px;font:700 20px Arial">WhatsApp pendientes</h2>
+        <p style="margin:0 0 10px;color:#4b6b66">${cola.length} lead(s) en cola. Busco cada uno en el buscador del CRM, envío el WhatsApp Web con el ritmo de siempre (mismo tope diario) y lo tipifico.</p>`;
+      const lista = document.createElement('div');
+      Object.assign(lista.style, { maxHeight: '150px', overflowY: 'auto', background: '#EEF6F4', borderRadius: '10px', padding: '6px 10px', fontSize: '12.5px' });
+      lista.innerHTML = cola.map((x) => `<div style="padding:2px 0">${String(x.nombre || x.telefono).replace(/</g, '&lt;')} <span style="color:#4b6b66">· en cola desde ${fechaHora(x.fecha)}${x.intentos ? ' · 1 intento fallido' : ''}</span></div>`).join('');
+      v.append(lista);
+      const valorAlto = seccionAlto(v, { modo: 'hora', hora: '21:00' });
+      const ojo = document.createElement('p');
+      Object.assign(ojo.style, { margin: '10px 0 0', fontSize: '12px', color: '#8a3b22' });
+      ojo.textContent = 'Recomendado: alto a una hora razonable. Mensajes muy tarde aumentan los reportes y el riesgo de bloqueo.';
+      const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' });
+      const boton = (t, pri) => { const b = document.createElement('button'); b.textContent = t; Object.assign(b.style, { border: 0, borderRadius: '999px', padding: '10px 18px', font: '700 14px Arial', cursor: 'pointer', background: pri ? '#004F45' : '#E3EEEB', color: pri ? '#fff' : '#00362F' }); return b; };
+      const vaciar = boton('Vaciar cola'), cancelar = boton('Cancelar'), comenzar = boton('▶ Comenzar', true);
+      vaciar.style.marginRight = 'auto';
+      pie.append(vaciar, cancelar, comenzar); v.append(ojo, pie); fondo.append(v);
+      for (const t of ['pointerdown', 'mousedown', 'click', 'keydown', 'focusin']) fondo.addEventListener(t, (e) => e.stopPropagation());
+      document.documentElement.appendChild(fondo);
+      vaciar.onclick = async () => {
+        if (vaciar.dataset.seguro !== '1') { vaciar.dataset.seguro = '1'; vaciar.textContent = '¿Seguro? Vaciar'; vaciar.style.background = '#F26549'; vaciar.style.color = '#fff'; return; }
+        await guardar('admisiongoColaWsp', []); fondo.remove(); log('WhatsApp pendientes', 'cola vaciada'); listo(null);
+      };
+      cancelar.onclick = () => { fondo.remove(); listo(null); };
+      comenzar.onclick = () => { fondo.remove(); listo({ alto: valorAlto() }); };
+    });
+  }
+  async function repasoCola() {
+    if (corriendo) return;
+    const cola0 = await leer('admisiongoColaWsp', []);
+    if (!cola0.length) return log('WhatsApp pendientes', 'no hay WhatsApp en cola');
+    const elegido = await preguntarRepaso(cola0);
+    if (!elegido) return;
+    corriendo = true; pausado = false; detener = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
+    caja.style.display = 'none';
+    let n = 0;
+    alto = calcularAlto(elegido.alto);
+    altoActual = () => n;
+    log('WhatsApp pendientes', `${cola0.length} en cola${alto.texto ? ` · me detengo ${alto.texto}` : ''}`);
+    const vistos = new Set();
+    try {
+      while (!detener) {
+        while (pausado && !detener) await pausa(500);
+        if (detener) break;
+        if ((alto.fin && Date.now() >= alto.fin) || (alto.leads && n >= alto.leads)) { parar(`alto programado (${alto.texto}): envié ${n} pendientes. El resto queda en la cola`); break; }
+        const item = (await leer('admisiongoColaWsp', [])).find((x) => !vistos.has(ultimos9(x.telefono)));
+        if (!item) { log('WhatsApp pendientes', 'terminé la cola'); break; }
+        vistos.add(ultimos9(item.telefono));
+        n += 1;
+        const paso = (t) => log(`pendiente ${n} · ${item.nombre}`, t);
+        paso('buscando en el buscador del CRM');
+        await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
+        let f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, item.telefono));
+        if (!f) f = await buscarEnCrm(item);
+        const lead = f ? await abrirLead(f) : null;
+        if (!lead) { await fallaEnCola(item, 'no lo encontré en el buscador del CRM'); continue; }
+        paso('WhatsApp Web');
+        const enviado = await porWhatsAppWeb(lead);
+        if (detener) break;
+        if (lead.sinWhatsApp) { await sacarDeCola(item); continue; }
+        if (!enviado) { await fallaEnCola(item, 'no se envió'); continue; }
+        await sacarDeCola(item);
+        paso('tipificando en el CRM');
+        await tipificarLead(lead, { forzar: true }); // es ley: siempre se tipifica
+        if (detener) break;
+        await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
+        await cerrarPanel();
+        await esperaVisible(azar(1200, 2500), 'pausa humana', 'paso al siguiente pendiente');
+      }
+    } catch (e) {
+      log('error', `WhatsApp pendientes: ${e.message}`);
     } finally {
       corriendo = false; siguiente = null; mostrarControles(); guardar('admisiongoRecorriendo', false); pantallaEspera(null);
     }

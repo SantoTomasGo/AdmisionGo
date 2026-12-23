@@ -355,6 +355,8 @@
       }
       agendar = await esperar(dialogoAgendar, 6000);
       if (!agendar) {
+        // Repaso de pendientes (sin nadie mirando): no espera 5 minutos; recorrido.js deja la nota en «Notas».
+        if (globalThis.AdmisionGoCrm?.sinEsperar) throw new Error('el CRM no abrió «Agendar próxima llamada» (el lead ya estaba Contactado)');
         setCapsule('falta un paso', 'cambia tú el estado a Contactado; yo completo el popup');
         agendar = await esperar(dialogoAgendar, 5 * 60000, 300);
         if (!agendar) throw new Error('no apareció el popup "Agendar próxima llamada"');
@@ -450,5 +452,5 @@
   instalarBoton();
 
   // Herramientas que usa el recorrido de la base (recorrido.js), sin duplicar código.
-  globalThis.AdmisionGoCrm = { vigente, cap, setCapsule, botonCapsula, marcar, pausa, clic, esperar, panel, leadDelPanel, textoDe, visible, dialogoAgendar, intentarTipificar, mismoTelefono, abrirAdmisionGo };
+  globalThis.AdmisionGoCrm = { vigente, cap, setCapsule, botonCapsula, marcar, pausa, clic, esperar, panel, leadDelPanel, textoDe, visible, dialogoAgendar, intentarTipificar, agregarNotaPanel, mismoTelefono, abrirAdmisionGo };
 })();
