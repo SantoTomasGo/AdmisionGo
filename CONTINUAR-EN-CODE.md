@@ -422,3 +422,4 @@ Pendiente:
   - Encuadre 0.12 para no cortar la frente.
   - Existen también «mitad-blanca» y «tipografico».
 - Pendiente: que Eduardo elija el banner definitivo entre Mitad verde, Mitad blanca, Diagonal y Solo letras.
+- Web 2.13.113 / ext 3.0.106: los estilos antiguos de ficha (Tarjetas, Blanco, Panel, Foto; src/lib/ficha.js foto_) también parten desde el borde superior de la foto (y0Base 0). Antes, con 150, cortaban la frente.

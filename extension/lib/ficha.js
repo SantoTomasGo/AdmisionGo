@@ -122,7 +122,8 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
   const CLARO = '#B9DCD5', SUAVE = '#9FCFC6', GRISV = '#6B8F89';
 
   // ---- piezas comunes de las 3 plantillas (scripts/disenos-ficha.py) ----
-  // Foto recortada para cubrir la zona sin deformarse; y0Base deja ver la cara (tercio superior).
+  // Foto recortada para cubrir la zona sin deformarse. y0Base = 0 en todos: la foto parte desde su borde
+  // superior y nunca corta la frente (23-12-2026).
   // Sin foto: degradado verde institucional.
   const foto_ = (y0Base, yDestino, alto) => {
     c.save(); c.beginPath(); c.rect(0, yDestino, W, alto); c.clip();
@@ -255,7 +256,7 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
       const g = c.createLinearGradient(0, 118 + banda - 240, 0, 118 + banda);
       g.addColorStop(0, 'rgba(0,54,47,0)'); g.addColorStop(1, 'rgba(0,54,47,1)');
       c.fillStyle = g; c.fillRect(0, 118 + banda - 240, W, 240);
-    } else foto_(150, 118, FH - 118);
+    } else foto_(0, 118, FH - 118);
     bandaLogo();
     // Etiqueta coral montada sobre el borde inferior de la foto.
     const et = d.etiqueta, ew = espLen(et, `700 27px ${RC}`, 2) + 80;
@@ -277,7 +278,7 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     };
     const FH = recortar(H - medir(bloque) - 60, 560, 1060);
     c.fillStyle = VERDE; c.fillRect(0, 0, W, H);
-    foto_(150, 118, FH - 118); bandaLogo();
+    foto_(0, 118, FH - 118); bandaLogo();
     const y = FH + 50 + bloque(FH + 50);
     nota(y - 36, SUAVE);
   } else if (estilo === 'C') {
@@ -309,7 +310,7 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     // Foto horizontal (foto de área): solo ocupa la franja sobre el texto, para no agrandar las caras.
     const horizontal = foto && foto.naturalWidth > foto.naturalHeight;
     const banda = horizontal ? Math.min(y0 + 40 - 118, Math.round(W * foto.naturalHeight / foto.naturalWidth * 1.35)) : H - 118;
-    foto_(horizontal ? 0 : 60, 118, banda);
+    foto_(0, 118, banda);
     const gIni = horizontal ? 118 + banda - 320 : y0 - 260, gFin = horizontal ? 118 + banda : y0 + 160;
     const g = c.createLinearGradient(0, gIni, 0, gFin);
     g.addColorStop(0, 'rgba(0,54,47,0)'); g.addColorStop(1, 'rgba(0,54,47,1)');
@@ -335,7 +336,7 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     const alto = medir(bloque);
     const FH = recortar(B0 - 18 - alto - 40, 560, 1080);
     c.fillStyle = '#F4F7F5'; c.fillRect(0, 0, W, H);
-    foto_(150, 118, FH - 118); bandaLogo();
+    foto_(0, 118, FH - 118); bandaLogo();
     const cardH = B0 - 18 - (FH + 18);
     c.fillStyle = BLANCO; c.beginPath(); c.roundRect(M - 24, FH + 18, W - 2 * M + 48, cardH, 28); c.fill();
     c.fillStyle = CORAL; c.fillRect(M - 24, FH + 18, 8, cardH);
