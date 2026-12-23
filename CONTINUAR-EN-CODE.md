@@ -295,3 +295,4 @@ Pendiente:
 
 - Detener mata todo: recorrido, flujo uno a uno (ahora también tiene Detener), espera en curso, envío autorizado en WhatsApp Web (corta la cuenta regresiva), correos en cola y en curso en Outlook, y tipificación. Señal compartida admisiongoDetenerTodo; botón «⏹ Detener todo» también en WhatsApp y AdmisionGo mientras corre.
 
+- 23-12-2026 · extensión 3.0.95: botón «Abrir CRM» en la ventanita de la extensión (trae al frente la pestaña del CRM si existe; si no, abre https://www.crmstol.com/remarketing). Revisado visualmente; no probado en el Edge real.

@@ -101,3 +101,4 @@ footer { padding: 4px 14px 10px; }
 .interruptor input:checked + .pista { background: #F26549; }
 .interruptor input:checked + .pista .perilla { transform: translateX(20px); }
 .interruptor input:focus-visible + .pista { outline: 2px solid #008272; outline-offset: 2px; }
+#abrir-crm { margin-left: auto; white-space: nowrap; }

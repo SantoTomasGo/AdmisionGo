@@ -262,6 +262,13 @@ function verPostulante(id) {
 
 // ---------- arranque ----------
 $('abrir').onclick = () => ir('');
+// Abrir CRM: si ya hay una pestaña del CRM la trae al frente (no abre otra); si no, abre la bandeja.
+$('abrir-crm').onclick = async () => {
+  const [tab] = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+  if (tab) { await chrome.tabs.update(tab.id, { active: true }); await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+  else await chrome.tabs.create({ url: 'https://www.crmstol.com/remarketing' });
+  window.close();
+};
 let tBus;
 $('q').oninput = () => { clearTimeout(tBus); tBus = setTimeout(() => buscar($('q').value.trim()), 120); };
 $('q').onkeydown = (e) => { if (e.key === 'Escape' && $('q').value) { e.preventDefault(); inicio(); } };
