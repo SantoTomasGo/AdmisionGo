@@ -331,3 +331,12 @@ Pendiente:
   - Comprobar en real el registro compartido entre los dos navegadores.
   - Comprobar la barra en Chrome.
   - Integrar el logo nuevo cuando Eduardo lo entregue.
+
+## 23-12-2026 — Web 2.13.106 (estilos de ficha)
+- Hecho:
+  - Se quitó Polaroid; si alguien lo tenía elegido, pasa a Flotante.
+  - Nueva «Diagonal curva» (L): la misma Diagonal, con el corte en onda.
+  - Revista: el degradado es corto y neutro, sin teñir las caras de verde.
+  - Duotono suave: el texto va en el panel blanco de abajo (ya no tapa la cara) y el tono es atenuado.
+  - Menos verde en general: sombras neutras, la base de la Diagonal en coral y el bloque del Mosaico en verde oscuro.
+- Probado: vista previa local con una foto real (Revista, Flotante, Diagonal, Diagonal curva, Duotono, Mosaico).

@@ -1,12 +1,15 @@
-// Estilos de la ficha para WhatsApp: Revista, Tarjeta, Diagonal (22-12-2026) y Polaroid, Duotono y Mosaico
-// (23-12-2026; Arco se quitó a pedido de Eduardo).
+// Estilos de la ficha para WhatsApp: Revista, Tarjeta, Diagonal (22-12-2026), Duotono y Mosaico (23-12-2026)
+// y Diagonal curva (23-12-2026). Arco y Polaroid se quitaron a pedido de Eduardo.
 // Sin imports: recibe el lienzo, los datos (datosFicha), la foto y el logo oficial (SVG blanco, sin modificar;
 // siempre va sobre fondo oscuro). Colores y fuentes del manual: tokens de Santo Tomás.
 const VERDE = '#004F45', OSCURO = '#00362F', ACENTO = '#008272', MENTA = '#009C88', CORAL = '#F26549', BLANCO = '#FFFFFF';
 const OSW = 'Oswald, "Arial Narrow", sans-serif', RC = '"Roboto Condensed", "Arial Narrow", sans-serif', RO = 'Roboto, Arial, sans-serif';
 const CTA = 'RESPÓNDEME Y TE ASESORO';
 
-export const ESTILOS_NUEVOS = [['E', 'Revista'], ['F', 'Flotante (tarjeta blanca)'], ['G', 'Diagonal'], ['I', 'Polaroid'], ['J', 'Duotono verde'], ['K', 'Mosaico']];
+// 23-12-2026 (Eduardo): sin Polaroid (informal); nueva Diagonal curva; Revista y Duotono sin teñir las caras; menos verde.
+export const ESTILOS_NUEVOS = [['E', 'Revista'], ['F', 'Flotante (tarjeta blanca)'], ['G', 'Diagonal'], ['L', 'Diagonal curva'], ['J', 'Duotono suave'], ['K', 'Mosaico']];
+// Sombra neutra (casi negra, apenas verdosa) para oscurecer fotos sin teñir la piel de verde.
+const SOMBRA = (a) => `rgba(12,22,21,${a})`;
 
 export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) {
   const M = 72;
@@ -89,9 +92,10 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     };
     const alto = medir(bloque), y0 = Math.max(700, H - alto - 56);
     cubrir(0, 0, W, H, 0.12);
-    let g = c.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, 'rgba(0,30,26,.7)'); g.addColorStop(1, 'rgba(0,30,26,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 260);
-    g = c.createLinearGradient(0, y0 - 420, 0, y0 + 90); g.addColorStop(0, 'rgba(0,54,47,0)'); g.addColorStop(.6, 'rgba(0,54,47,.86)'); g.addColorStop(1, 'rgba(0,54,47,.97)');
-    c.fillStyle = g; c.fillRect(0, y0 - 420, W, 510); c.fillStyle = 'rgba(0,54,47,.97)'; c.fillRect(0, y0 + 90, W, H);
+    // Degradado corto y neutro: oscurece solo justo encima del texto, sin teñir las caras de verde.
+    let g = c.createLinearGradient(0, 0, 0, 220); g.addColorStop(0, SOMBRA(.55)); g.addColorStop(1, SOMBRA(0)); c.fillStyle = g; c.fillRect(0, 0, W, 220);
+    g = c.createLinearGradient(0, y0 - 170, 0, y0 + 40); g.addColorStop(0, SOMBRA(0)); g.addColorStop(.7, SOMBRA(.82)); g.addColorStop(1, SOMBRA(.94));
+    c.fillStyle = g; c.fillRect(0, y0 - 170, W, 210); c.fillStyle = SOMBRA(.94); c.fillRect(0, y0 + 40, W, H);
     dibujarLogo(M, 60, 56);
     esp(W - M - espLen('ADMISIÓN 2027', `700 24px ${RC}`, 3), 76, 'ADMISIÓN 2027', `700 24px ${RC}`, BLANCO, 3);
     bloque(y0);
@@ -125,8 +129,9 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     logoPastilla(M - 16, 52);
     c.save(); c.shadowColor = 'rgba(0,40,35,.28)'; c.shadowBlur = 50; c.shadowOffsetY = 18; rr(X, y0, CW, alto, 40, BLANCO); c.restore();
     bloque(y0);
-  } else if (estilo === 'G') {
+  } else if (estilo === 'G' || estilo === 'L') {
     // G · Diagonal: foto arriba con corte en diagonal y franja coral; texto verde sobre blanco.
+    // L · Diagonal curva: lo mismo, con el corte en onda suave.
     const bloque = (y0) => {
       let y = y0;
       esp(M, y, d.etiqueta, `700 24px ${RC}`, CORAL, 3); y += 46;
@@ -145,87 +150,52 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     };
     const alto = medir(bloque), FH = Math.max(640, Math.min(1080, H - 40 - alto - 70)), caida = 150;
     c.fillStyle = BLANCO; c.fillRect(0, 0, W, H);
-    c.save(); c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, FH - caida); c.lineTo(0, FH); c.closePath(); c.clip(); cubrir(0, 0, W, FH, 0.12); c.restore();
-    c.fillStyle = CORAL; c.beginPath(); c.moveTo(0, FH); c.lineTo(W, FH - caida); c.lineTo(W, FH - caida + 16); c.lineTo(0, FH + 16); c.closePath(); c.fill();
+    // Borde inferior de la foto: recto (G) o en onda (L), de (0, FH) a (W, FH - caida).
+    const borde = (dy, ida = true) => {
+      if (estilo !== 'L') { if (ida) c.lineTo(W, FH - caida + dy); else c.lineTo(0, FH + dy); return; }
+      if (ida) c.bezierCurveTo(W * 0.32, FH + 70 + dy, W * 0.62, FH - caida - 150 + dy, W, FH - caida + dy);
+      else c.bezierCurveTo(W * 0.62, FH - caida - 150 + dy, W * 0.32, FH + 70 + dy, 0, FH + dy);
+    };
+    c.save(); c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, FH - caida); borde(0, false); c.closePath(); c.clip(); cubrir(0, 0, W, FH + 40, 0.12); c.restore();
+    c.fillStyle = CORAL; c.beginPath(); c.moveTo(0, FH); borde(0); c.lineTo(W, FH - caida + 16); borde(16, false); c.closePath(); c.fill();
     // Logo en una pestaña verde pegada al borde izquierdo.
     const lw = (logo?.naturalWidth || 300) * 52 / (logo?.naturalHeight || 58); rr(-40, 56, lw + M + 70, 92, 46, VERDE); dibujarLogo(M - 10, 76, 52);
     bloque(FH + 70);
-    c.fillStyle = VERDE; c.fillRect(0, H - 20, W, 20);
-  } else if (estilo === 'I') {
-    // I · Polaroid: franja verde con el logo, foto enmarcada como polaroid levemente girada con cinta coral,
-    // y el texto sobre fondo claro.
-    const FONDO = '#EEF4F2';
-    const bloque = (y0) => {
-      let y = y0;
-      const t = ajustar(nombre, W - 2 * M, 108, 64); y = izq(t.ls, M, y, t.f, VERDE, t.lh) + 12;
-      y = izq([d.institucion], M, y, `400 34px ${RC}`, ACENTO, 40) + 28;
-      for (const [k, v] of hechos) {
-        rr(M, y, W - 2 * M, 66, 14, BLANCO);
-        c.fillStyle = CORAL; c.fillRect(M, y, 8, 66);
-        esp(M + 30, y + 22, k.toUpperCase(), `700 20px ${RC}`, MENTA, 1.5);
-        const kw = espLen(k.toUpperCase(), `700 20px ${RC}`, 1.5);
-        const ls = envolver(v, `500 28px ${RO}`, W - 2 * M - kw - 80).slice(0, 1); izq(ls, M + 54 + kw, y + 17, `500 28px ${RO}`, OSCURO, 34);
-        y += 78;
-      }
-      y += 14;
-      if (d.valores.length) { rr(M - 20, y, W - 2 * M + 40, 172, 24, BLANCO); y = filaValores(M, y + 26, W - 2 * M, ACENTO, VERDE, '#D5E6E2') + 40; }
-      rr(M, y, W - 2 * M, 86, 43, CORAL);
-      const fb = `700 32px ${RC}`; esp((W - espLen(CTA, fb, 2)) / 2, y + 25, CTA, fb, BLANCO, 2); y += 86 + 20;
-      return nota(y, '#6B8F89') - y0;
-    };
-    const alto = medir(bloque), BANDA = 150, PW = 820, PY = BANDA + 56;
-    const PH = Math.max(560, Math.min(900, H - alto - PY - 150 - 70));
-    c.fillStyle = FONDO; c.fillRect(0, 0, W, H);
-    c.fillStyle = VERDE; c.fillRect(0, 0, W, BANDA); c.fillStyle = CORAL; c.fillRect(0, BANDA, W, 8);
-    dibujarLogo(M, 46, 56);
-    esp(W - M - espLen('ADMISIÓN 2027', `700 24px ${RC}`, 3), 62, 'ADMISIÓN 2027', `700 24px ${RC}`, '#B9DCD5', 3);
-    c.save();
-    c.translate(W / 2, PY + (PH + 150) / 2); c.rotate(-0.035);
-    c.shadowColor = 'rgba(0,40,35,.25)'; c.shadowBlur = 40; c.shadowOffsetY = 16;
-    c.fillStyle = BLANCO; c.fillRect(-PW / 2, -(PH + 150) / 2, PW, PH + 150);
-    c.shadowColor = 'transparent';
-    c.save(); c.beginPath(); c.rect(-PW / 2 + 30, -(PH + 150) / 2 + 30, PW - 60, PH); c.clip(); cubrir(-PW / 2 + 30, -(PH + 150) / 2 + 30, PW - 60, PH, 0.12); c.restore();
-    const fe = `700 30px ${RC}`; esp(-PW / 2 + 36, (PH + 150) / 2 - 82, d.etiqueta, fe, CORAL, 3);
-    c.fillStyle = 'rgba(242,101,73,.85)'; c.rotate(0.09); c.fillRect(-90, -(PH + 150) / 2 - 26, 180, 52);
-    c.restore();
-    bloque(PY + PH + 150 + 64);
+    c.fillStyle = CORAL; c.fillRect(0, H - 14, W, 14);
   } else if (estilo === 'J') {
-    // J · Duotono verde: la foto pasa a dos tonos (verde oscuro y menta), título grande arriba con sombra
-    // coral desplazada y un panel blanco abajo con los datos.
+    // J · Duotono suave: la foto en dos tonos atenuados (se recupera parte del color real para que la piel
+    // no quede verde) y todo el texto en el panel blanco de abajo: nada tapa la cara.
     const PAD = 56;
     const bloque = (y0) => {
       let y = y0 + PAD;
+      const fe = `700 24px ${RC}`, ew = espLen(d.etiqueta, fe, 3) + 40; rr(M, y, ew, 46, 23, CORAL); esp(M + 20, y + 11, d.etiqueta, fe, BLANCO, 3); y += 72;
+      const t = ajustar(nombre, W - 2 * M, 104, 62); y = izq(t.ls, M, y, t.f, OSCURO, t.lh) + 10;
+      y = izq([d.institucion], M, y, `400 32px ${RC}`, ACENTO, 38) + 30;
       const n = hechos.length, cw = (W - 2 * M) / n; let hmax = 0;
       hechos.forEach(([k, v], i) => {
         const x = M + i * cw + (i ? 24 : 0);
-        if (i) { c.fillStyle = '#E3EEEB'; c.fillRect(M + i * cw, y, 2, 96); }
-        esp(x, y, k.toUpperCase(), `700 20px ${RC}`, MENTA, 1.5);
-        const ls = envolver(v, `700 30px ${RC}`, cw - 34).slice(0, 3); izq(ls, x, y + 34, `700 30px ${RC}`, OSCURO, 36); hmax = Math.max(hmax, 34 + ls.length * 36);
+        if (i) { c.fillStyle = '#E6ECEB'; c.fillRect(M + i * cw, y, 2, 96); }
+        esp(x, y, k.toUpperCase(), `700 20px ${RC}`, CORAL, 1.5);
+        const ls = envolver(v, `700 30px ${RC}`, cw - 34).slice(0, 3); izq(ls, x, y + 34, `700 30px ${RC}`, '#26302E', 36); hmax = Math.max(hmax, 34 + ls.length * 36);
       });
       y += hmax + 34;
-      if (d.valores.length) { rr(M - 20, y, W - 2 * M + 40, 172, 24, '#EEF6F4'); y = filaValores(M, y + 26, W - 2 * M, ACENTO, VERDE, '#D5E6E2') + 40; }
+      if (d.valores.length) { rr(M - 20, y, W - 2 * M + 40, 172, 24, '#F3F5F4'); y = filaValores(M, y + 26, W - 2 * M, ACENTO, VERDE, '#DDE4E2') + 40; }
       rr(M, y, W - 2 * M, 88, 44, CORAL);
       const fb = `700 34px ${RC}`; esp((W - espLen(CTA, fb, 2)) / 2, y + 24, CTA, fb, BLANCO, 2); y += 88 + 20;
-      return nota(y, '#6B8F89') + PAD - 30 - y0;
+      return nota(y, '#6B7775') + PAD - 30 - y0;
     };
-    const alto = medir(bloque), y0 = H - alto;
-    cubrir(0, 0, W, H, 0.1);
+    const alto = medir(bloque), y0 = Math.max(560, H - alto);
+    cubrir(0, 0, W, y0 + 60, 0.08);
     if (foto) {
       c.save();
-      c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(0, 0, W, H);
-      c.globalCompositeOperation = 'multiply'; c.fillStyle = '#7FD3C4'; c.fillRect(0, 0, W, H);
-      c.globalCompositeOperation = 'screen'; c.fillStyle = '#00362F'; c.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = 'saturation'; c.globalAlpha = .75; c.fillStyle = '#808080'; c.fillRect(0, 0, W, y0 + 60);
+      c.globalCompositeOperation = 'multiply'; c.globalAlpha = .35; c.fillStyle = '#9FD9CF'; c.fillRect(0, 0, W, y0 + 60);
+      c.globalCompositeOperation = 'screen'; c.globalAlpha = .45; c.fillStyle = '#1E3A36'; c.fillRect(0, 0, W, y0 + 60);
       c.restore();
     }
-    let g = c.createLinearGradient(0, 0, 0, 760); g.addColorStop(0, 'rgba(0,54,47,.92)'); g.addColorStop(1, 'rgba(0,54,47,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 760);
+    const g = c.createLinearGradient(0, 0, 0, 200); g.addColorStop(0, SOMBRA(.55)); g.addColorStop(1, SOMBRA(0)); c.fillStyle = g; c.fillRect(0, 0, W, 200);
     dibujarLogo(M, 56, 54);
-    let y = 170;
-    const fe = `700 24px ${RC}`, ew = espLen(d.etiqueta, fe, 3) + 40; rr(M, y, ew, 46, 23, CORAL); esp(M + 20, y + 11, d.etiqueta, fe, BLANCO, 3); y += 76;
-    const t = ajustar(nombre, W - 2 * M, 118, 68, 3);
-    izq(t.ls, M + 6, y + 6, t.f, CORAL, t.lh);
-    y = izq(t.ls, M, y, t.f, BLANCO, t.lh) + 14;
-    izq([d.institucion], M, y, `400 34px ${RC}`, '#CFE5E0', 40);
-    c.save(); c.shadowColor = 'rgba(0,30,26,.35)'; c.shadowBlur = 40; c.shadowOffsetY = -8; rr(0, y0, W, alto + 40, 44, BLANCO); c.restore();
+    c.save(); c.shadowColor = 'rgba(0,0,0,.25)'; c.shadowBlur = 40; c.shadowOffsetY = -8; rr(0, y0, W, alto + 40, 44, BLANCO); c.restore();
     c.fillStyle = BLANCO; c.fillRect(0, y0 + 44, W, alto);
     bloque(y0);
   } else {
@@ -254,7 +224,7 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     c.fillStyle = BLANCO; c.fillRect(0, 0, W, H);
     c.save(); c.beginPath(); c.rect(0, 0, FX - G / 2, PH); c.clip(); cubrir(0, 0, FX - G / 2, PH, 0.1); c.restore();
     const BX = FX + G / 2, BW = W - BX, mitad = Math.round(PH * 0.42);
-    c.fillStyle = VERDE; c.fillRect(BX, 0, BW, mitad);
+    c.fillStyle = OSCURO; c.fillRect(BX, 0, BW, mitad);
     const lh = 46, lw = (logo?.naturalWidth || 300) * lh / (logo?.naturalHeight || 58); dibujarLogo(BX + (BW - Math.min(lw, BW - 60)) / 2, mitad / 2 - 50, lh * Math.min(1, (BW - 60) / lw));
     const fa = `700 22px ${RC}`; esp(BX + (BW - espLen('ADMISIÓN 2027', fa, 3)) / 2, mitad / 2 + 24, 'ADMISIÓN 2027', fa, '#B9DCD5', 3);
     c.fillStyle = CORAL; c.fillRect(BX, mitad + G, BW, PH - mitad - G);
