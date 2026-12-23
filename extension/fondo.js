@@ -334,13 +334,27 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     (async () => {
       const URLS = ['https://outlook.cloud.microsoft/*', 'https://outlook.office.com/*', 'https://outlook.office365.com/*'];
       let [tab] = await chrome.tabs.query({ url: URLS });
+      const nuevaPestana = !tab;
       if (!tab) tab = await chrome.tabs.create({ url: 'https://outlook.cloud.microsoft/mail/', active: true });
       else await mostrarTab(tab);
-      // Espera a que Outlook y el script de la extensión estén listos (hasta 40 s).
-      let listo = false;
-      for (let i = 0; i < 80 && !listo; i++) { listo = Boolean(await chrome.tabs.sendMessage(tab.id, { tipo: 'st-owa-ping' }).catch(() => null)); if (!listo) await new Promise((r) => setTimeout(r, 500)); }
+      const esperarCarga = async () => { for (let i = 0; i < 60; i++) { const t = await chrome.tabs.get(tab.id).catch(() => null); if (!t || t.status === 'complete') return; await new Promise((r) => setTimeout(r, 500)); } };
+      const ping = async (veces) => { for (let i = 0; i < veces; i++) { if (await chrome.tabs.sendMessage(tab.id, { tipo: 'st-owa-ping' }).catch(() => null)) return true; await new Promise((r) => setTimeout(r, 500)); } return false; };
+      // Outlook limpio (Eduardo, 23-12-2026): en el masivo se recarga (F5) antes de cada correo, para no quedar
+      // pegado en un borrador o menú anterior. Uno a uno solo se recarga si el script de Outlook no responde
+      // (p. ej. tras actualizarse la extensión), para no perder lo que el ejecutivo esté escribiendo.
+      const recargar = async () => { await chrome.tabs.reload(tab.id).catch(() => {}); await new Promise((r) => setTimeout(r, 1500)); await esperarCarga(); };
+      const { admisiongoCorreoAuto: auto } = await chrome.storage.local.get('admisiongoCorreoAuto').catch(() => ({}));
+      const masivo = auto && auto.hasta > Date.now() && String(auto.email || '').toLowerCase() === String(m.para || '').trim().replace(/[;,\s]+$/g, '').toLowerCase();
+      if (masivo && !nuevaPestana) await recargar();
+      let listo = await ping(masivo ? 80 : 6);
+      if (!listo && !masivo) { await recargar(); listo = await ping(80); }
       if (!listo) return respond({ ok: false, motivo: 'Outlook web no respondió. Ábrelo, inicia sesión y vuelve a intentar.' });
-      const r = await chrome.tabs.sendMessage(tab.id, { ...m, tipo: 'st-owa-redactar' }).catch((e) => ({ ok: false, motivo: e.message }));
+      let r = await chrome.tabs.sendMessage(tab.id, { ...m, tipo: 'st-owa-redactar' }).catch((e) => ({ ok: false, motivo: e.message }));
+      // Si no se abrió el correo nuevo (borrador pegado, Outlook a medio cargar), se recarga y se reintenta una vez.
+      if (r && !r.ok && /no abri[oó] el correo nuevo|no encontr[eé] el cuerpo|Receiving end|message port/i.test(r.motivo || '')) {
+        await recargar();
+        if (await ping(80)) r = await chrome.tabs.sendMessage(tab.id, { ...m, tipo: 'st-owa-redactar' }).catch((e) => ({ ok: false, motivo: e.message }));
+      }
       respond(r || { ok: false, motivo: 'Outlook web no respondió' });
     })();
     return true;

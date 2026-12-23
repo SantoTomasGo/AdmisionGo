@@ -491,3 +491,9 @@ Pendiente:
 - Actividad muestra «WhatsApp pendientes (N)» (la cola admisiongoColaWsp del masivo) con «Enviar» por cliente y «Enviar todos».
 - Puente: platform.js publica la cola a la página (cola-wsp) al cargar y en cada cambio; la página pide envío con cola-wsp-enviar → fondo.js (st-recorrido, accion repaso-cola, telefono) → recorrido.js repasoCola(soloTel). Con un teléfono envía solo ese cliente, sin preguntar alto; «Enviar todos» abre el cuadro de repaso habitual en el CRM. Si hay un masivo o flujo en curso, lo avisa y no parte.
 - Eduardo usa la copia local (localhost:5174) porque github.io está bloqueado en la red corporativa: después de publicar se refresca «AdmisionGo Local» desde la rama sitio-compilado.
+
+## ext 3.0.116 — Outlook limpio, «Entendido» que cierra y cápsula siempre en pantalla (23-12-2026)
+- fondo.js (st-owa): en el masivo se recarga (F5) la pestaña de Outlook antes de cada correo; uno a uno solo si el script de Outlook no responde (tras actualizar la extensión el script viejo queda muerto: causa probable del correo que esperaba 5 min). Si Outlook no abre el correo nuevo, recarga y reintenta una vez.
+- recorrido.js: el cuadro de resumen va fuera del body (el panel lateral del CRM bloqueaba los clics) y se cierra con «Entendido», Esc o clic fuera.
+- capsula.js: al expandirse/crecer se corre lo justo para verse completa (translate, sin cambiar el lugar guardado) y con scroll si es más alta que la ventana.
+- No probado en vivo; pendiente prueba de Eduardo.

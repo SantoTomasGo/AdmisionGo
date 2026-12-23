@@ -758,7 +758,7 @@
       ['Correos enviados', r.correo], ['Tipificados Contactado', r.tip], ['Fichas cerradas', r.cerrar], ['Sin WhatsApp (número no está)', r.sinWsp], ['Sin envío (saltados o fallidos)', r.sinContacto],
     ].filter(([k, v]) => v || /Clientes|Tipificados/.test(k));
     const fondo = document.createElement('div'); fondo.id = 'ag-resumen';
-    Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: '2147483647', background: 'rgba(0,30,26,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Roboto,Arial,sans-serif' });
+    Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: '2147483647', background: 'rgba(0,30,26,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Roboto,Arial,sans-serif', pointerEvents: 'auto' });
     fondo.innerHTML = `<div style="width:420px;max-width:92vw;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);overflow:hidden">
       <div style="background:#004F45;color:#fff;padding:16px 20px"><div style="font:700 12px Arial;letter-spacing:1.5px;color:#9FD9CE">RESUMEN DEL MASIVO</div>
       <div style="font:700 22px Oswald,'Arial Narrow',Arial;margin-top:4px">${r.leads} cliente${r.leads === 1 ? '' : 's'} trabajado${r.leads === 1 ? '' : 's'}</div>
@@ -767,8 +767,19 @@
       <div style="padding:6px 20px 4px;font-size:12.5px;color:#55544D">Terminó: <b>${String(r.motivo).replace(/</g, '&lt;')}</b></div>
       ${r.aMedias ? `<div style="margin:6px 20px 0;padding:8px 10px;border-left:4px solid #F26549;background:#fff4f1;font-size:12.5px">${String(r.aMedias).replace(/</g, '&lt;')} quedó a medias: usa «⏯ Terminar flujo» en la cápsula.</div>` : ''}
       <div style="padding:14px 20px 18px;text-align:right"><button type="button" data-ok style="padding:9px 18px;border:0;border-radius:8px;background:#009C88;color:#fff;font:700 14px Arial;cursor:pointer">Entendido</button></div></div>`;
-    fondo.querySelector('[data-ok]').onclick = () => fondo.remove();
-    document.body.appendChild(fondo);
+    // El panel lateral del CRM (diálogo) bloquea clics y foco del resto de la página: el cuadro va fuera del
+    // body, frena la propagación y se cierra con «Entendido», Esc o clic fuera del cuadro.
+    const cerrarR = () => { fondo.remove(); document.removeEventListener('keydown', esc, true); };
+    const esc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); cerrarR(); } };
+    const ok = fondo.querySelector('[data-ok]');
+    ok.style.pointerEvents = 'auto';
+    for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'keydown', 'focusin']) fondo.addEventListener(t, (e) => {
+      e.stopPropagation();
+      if ((t === 'pointerdown' || t === 'click') && (e.target === fondo || ok.contains(e.target))) { e.preventDefault(); cerrarR(); }
+    });
+    document.addEventListener('keydown', esc, true);
+    document.documentElement.appendChild(fondo);
+    setTimeout(() => ok.focus(), 50);
     log('resumen del masivo', `${r.leads} clientes · ${r.web} WhatsApp Web · ${r.crm} WhatsApp CRM · ${r.correo} correos · ${r.tip} tipificados`);
   }
 

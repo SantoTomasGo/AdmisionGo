@@ -83,12 +83,32 @@
     // Lugar elegido por el ejecutivo en esta página (fracción de la ventana); si no hay, el lugar fijo.
     let lugar = null;
     const ubicar = () => {
-      if (!lugar) { Object.assign(caja.style, { left: '', right: '', top: '', bottom: '' }, lugarFijo()); return; }
+      if (!lugar) { Object.assign(caja.style, { left: '', right: '', top: '', bottom: '' }, lugarFijo()); requestAnimationFrame(() => encajar?.()); return; }
       const r = caja.getBoundingClientRect();
       const x = Math.min(Math.max(0, lugar.fx * innerWidth), Math.max(0, innerWidth - r.width));
       const y = Math.min(Math.max(0, lugar.fy * innerHeight), Math.max(0, innerHeight - Math.min(r.height, 60)));
       Object.assign(caja.style, { left: `${x}px`, top: `${y}px`, right: 'auto', bottom: 'auto' });
+      requestAnimationFrame(() => encajar?.());
     };
+    // Siempre completa en pantalla (Eduardo, 23-12-2026): al expandirse o crecer, si se sale por un borde se
+    // corre lo justo hacia adentro (sin cambiar el lugar guardado del ejecutivo); si es más alta que la
+    // ventana, se le pone scroll. Al plegarse vuelve sola a su lugar.
+    let encajando = false;
+    const encajar = () => {
+      if (encajando) return; encajando = true;
+      caja.style.transform = '';
+      caja.style.maxHeight = `${Math.max(120, innerHeight - 16)}px`; caja.style.overflowY = 'auto';
+      const r = caja.getBoundingClientRect(), m = 8;
+      let dx = 0, dy = 0;
+      if (r.right > innerWidth - m) dx = innerWidth - m - r.right;
+      if (r.left + dx < m) dx = m - r.left;
+      if (r.bottom > innerHeight - m) dy = innerHeight - m - r.bottom;
+      if (r.top + dy < m) dy = m - r.top;
+      if (dx || dy) caja.style.transform = `translate(${Math.round(dx)}px, ${Math.round(dy)}px)`;
+      requestAnimationFrame(() => { encajando = false; });
+    };
+    try { new ResizeObserver(() => encajar()).observe(caja); } catch { /* navegador antiguo */ }
+    addEventListener('resize', () => encajar());
     const guardarLugar = async (l) => {
       const { [CLAVE_LUGAR]: todos = {} } = await chrome.storage.local.get(CLAVE_LUGAR).catch(() => ({}));
       const k = claveLugar(); if (l) todos[k] = l; else delete todos[k];
@@ -101,6 +121,7 @@
       let movio = false;
       const mover = (ev) => {
         if (!movio && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 4) return;
+        if (!movio && caja.style.transform) { const t = caja.getBoundingClientRect(); caja.style.transform = ''; Object.assign(caja.style, { left: `${t.left}px`, top: `${t.top}px`, right: 'auto', bottom: 'auto' }); }
         movio = true; caja.style.cursor = 'grabbing';
         const x = Math.min(Math.max(0, ev.clientX - dx), innerWidth - r.width), y = Math.min(Math.max(0, ev.clientY - dy), innerHeight - 40);
         Object.assign(caja.style, { left: `${x}px`, top: `${y}px`, right: 'auto', bottom: 'auto' });
