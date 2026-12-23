@@ -116,13 +116,9 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-envio .at-acciones .grande { margin: 0; }
 
 @media (min-width: 1001px) {
-  body:has(.at) .barra { height: 58px; }
-  body:has(.at) .barra-in { height: 54px; }
-  body:has(.at) .marca { height: 40px; padding: 2px 12px; }
-  body:has(.at) .barra nav { padding: 2px; border-color: transparent; background: none; }
-  body:has(.at) .barra nav a { padding: 7px 13px; }
+  /* La barra superior es idéntica en todas las secciones (23-12-2026): aquí ya no se achica. */
   body:has(.at) .toast { bottom: auto; top: 8px; right: auto; left: 50%; transform: translateX(-50%); }
-  .pagina:has(.at) { height: calc(100dvh - 58px); min-height: 520px; padding: 10px 14px; }
+  .pagina:has(.at) { height: calc(100dvh - 88px); min-height: 520px; padding: 10px 14px; }
   .at { height: 100%; }
   .at { grid-template: auto minmax(0, 1fr) / 206px 262px minmax(0, 1fr); }
   .at-cliente { grid-column: 1 / -1; }

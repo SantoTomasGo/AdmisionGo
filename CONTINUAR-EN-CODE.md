@@ -383,3 +383,7 @@ Pendiente:
   - recorrido.js publica admisiongoEstadoFlujo y acepta la acción «seguir».
 - Probado: maqueta del menú en una vista previa local; el build pasó el control de imports.
 - Pendiente de prueba real: los botones contra un masivo en marcha.
+
+## 23-12-2026 — Web 2.13.109 (barra superior en «Enviar»)
+- Causa: atender.css tenía una regla antigua (body:has(.at)) que achicaba la barra a 58 px y le quitaba la caja del menú, solo en «Enviar». La prueba anterior no la detectó porque se hizo sin perfil (todas las secciones mostraban la bienvenida).
+- Arreglo: se quitó esa regla; la sección «Enviar» calcula su alto con la barra normal (88 px).
