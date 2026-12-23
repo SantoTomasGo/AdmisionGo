@@ -555,3 +555,9 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 ## 2.13.133 — Prompt IA: negritas simples y formato en bloques (23-12-2026)
 - Regla 11: carrera, nombre del ejecutivo e institución entre asteriscos simples (*así*), jamás dobles.
 - Regla 12: mensaje en 3–4 bloques cortos (saludo y presentación / contenido / ayuda / pregunta final sola), separados por una línea en blanco. Regla 6 ya no dice «máximo 5 líneas».
+
+## 2.13.134 / ext 3.0.121 — «Abrir en el CRM ↗» en cada tarjeta de Bandejas (23-12-2026)
+- El CRM no tiene URL por lead («Ver en CRM» navega a /remarketing con estado interno). Solución: enlace real a la bandeja (flujo-outbound / flujo-meta) en pestaña nueva + mensaje `crm-buscar` → platform.js guarda `admisiongoCrmBuscar {telefono, nombre, origen, hasta:+2min}` → bandejas.js al cargar escribe el teléfono (9 dígitos) en «Buscar por nombre, teléfono o email…», y si no aparece, el nombre; abre la ficha. Solo lectura.
+- Probado en vivo: escribir en el buscador por teléfono filtra y abre la ficha correcta. El flujo completo desde el botón queda por probar tras actualizar la extensión.
+- El botón aparece en todas las tarjetas, incluidas las rojas (no trabajar).
+- Revisado: el «hace 2 horas» de un lead con bot era correcto (el bot responde cada vez que llega una plantilla).

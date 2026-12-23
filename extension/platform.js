@@ -111,6 +111,7 @@
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st') return;
     if (event.data.tipo === 'bandejas-pedir') { chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {}); publicarNoContactar(); publicarEnviosExt(); }
+    if (event.data.tipo === 'crm-buscar') chrome.storage.local.set({ admisiongoCrmBuscar: { telefono: event.data.telefono || '', nombre: event.data.nombre || '', origen: event.data.origen || '', hasta: Date.now() + 2 * 60000 } });
     if (event.data.tipo === 'bandejas-control') chrome.storage.local.set({ admisiongoBandejaControl: event.data.accion === 'seguir' ? '' : event.data.accion });
     if (event.data.tipo === 'mimir-pedir') pedir({ tipo: 'st-mimir', forzar: Boolean(event.data.forzar) }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'mimir', ...(r || {}), error: r?.error || err || '' }, '*'));
     if (event.data.tipo === 'no-contactar') pedir({ tipo: 'st-no-contactar', telefono: event.data.telefono, nombre: event.data.nombre, email: event.data.email, frase: event.data.frase, quitar: Boolean(event.data.quitar), origen: 'manual' }, () => publicarNoContactar());

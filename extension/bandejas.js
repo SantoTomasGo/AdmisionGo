@@ -208,4 +208,20 @@
     await chrome.storage.local.set({ admisiongoBandejaPedido: { ...p, cola: [], hasta: 0 } });
     try { await chrome.runtime.sendMessage({ tipo: 'st-bandejas-listo' }); } catch { /* sin conexión */ }
   })();
+
+  // «Abrir en el CRM» desde AdmisionGo → Bandejas: busca al cliente por teléfono (o nombre) y abre su ficha. Solo lectura.
+  (async () => {
+    const { admisiongoCrmBuscar: b } = await chrome.storage.local.get('admisiongoCrmBuscar').catch(() => ({}));
+    if (!b || b.hasta < Date.now() || (b.origen && origenActual() && b.origen !== origenActual())) return;
+    await chrome.storage.local.remove('admisiongoCrmBuscar').catch(() => {});
+    const input = await C.esperar(() => document.querySelector('input[placeholder^="Buscar por nombre"]'), 15000);
+    if (!input) return;
+    const nueve = String(b.telefono || '').replace(/\D/g, '').slice(-9);
+    const escribir = (v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, v); input.dispatchEvent(new Event('input', { bubbles: true })); };
+    escribir(nueve || b.nombre || '');
+    const tarjeta = await C.esperar(() => Array.from(document.querySelectorAll('[data-index]')).find((e) => (nueve && (e.innerText || '').replace(/\D/g, '').includes(nueve)) || (!nueve && b.nombre && (e.innerText || '').includes(b.nombre))), 8000);
+    if (!tarjeta && nueve && b.nombre) escribir(b.nombre);
+    const t = tarjeta || await C.esperar(() => Array.from(document.querySelectorAll('[data-index]')).find((e) => (e.innerText || '').includes(b.nombre)), 6000);
+    if (t) { t.scrollIntoView({ block: 'center' }); (t.querySelector('p') || t).click(); }
+  })();
 })();
