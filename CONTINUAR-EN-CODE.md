@@ -573,3 +573,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 ## 2.13.137 — Bandejas: «⚡ Actualización rápida (~1 min)» y «🔎 Actualización profunda (~5 min)» (23-12-2026)
 - Solo nombres y explicación: rápida = modo 'rapido' (nuevos/cambiados/48 h); profunda = modo 'todo' (abre todos, como antes). Guía actualizada.
 - 2.13.136: el paso deploy-pages falló una vez (transitorio); se reintentó con un commit vacío y quedó publicado.
+
+## 2.13.138 / ext 3.0.123 — Corrección: Bandejas quedó vacía tras una lectura rápida (23-12-2026)
+- Causa probable: «Abrir en el CRM» (3.0.121) deja `admisiongoCrmBuscar` 2 min; si no lo consume su pestaña, la pestaña que abre la lectura de bandeja lo tomaba y escribía el teléfono en el buscador del CRM → la bandeja se veía filtrada → se guardó una lectura con 0 clientes encima de la buena.
+- Arreglo en extension/bandejas.js: limpia el buscador antes de leer; el buscar no actúa si hay pedido de lectura activo o se está leyendo; no guarda lecturas sospechosas (0 tarjetas, buscador con texto o < 50 % de la anterior) y conserva la anterior; respaldo `admisiongoBandejasRespaldo[origen]` antes de reemplazar.
+- La lectura buena anterior se perdió (no existía respaldo): hay que repetir una «Actualización profunda».

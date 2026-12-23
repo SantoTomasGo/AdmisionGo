@@ -1,10 +1,53 @@
 {
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
-    { "version": "3.0.122", "fecha": "2026-12-23", "cambios": ["El aviso de actualización muestra este registro con los cambios y correcciones de cada versión nueva antes de actualizar."] },
-    { "version": "3.0.121", "fecha": "2026-12-23", "cambios": ["Bandejas: «Abrir en el CRM ↗» en cada tarjeta. Abre la bandeja del CRM, busca al cliente por teléfono (o nombre) y abre su ficha. Solo lectura."] },
-    { "version": "3.0.120", "fecha": "2026-12-23", "cambios": ["Bandejas: «Actualizar rápido» abre solo las tarjetas nuevas o que cambiaron, más las con movimiento en 48 h. La primera lectura del día es completa.", "Si detienes una lectura, no se pierde lo leído antes."] },
-    { "version": "3.0.119", "fecha": "2026-12-23", "cambios": ["No contactar: quien pidió la baja queda bloqueado en WhatsApp, recorrido y masivo.", "Lectura de bandejas con Pausar y Detener y registro en vivo.", "Contexto para IA con la ficha de MÍMIR."] },
-    { "version": "3.0.118", "fecha": "2026-12-22", "cambios": ["Lector de las bandejas Outbound y Meta del CRM para AdmisionGo → Bandejas."] }
+    {
+      "version": "3.0.123",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Corrección: una lectura de bandeja ya no puede dejar Bandejas vacía. Si el CRM muestra 0 tarjetas, tiene el buscador con algo escrito o menos de la mitad de los clientes, se conserva la lectura anterior.",
+        "Antes de leer, se limpia el buscador del CRM.",
+        "«Abrir en el CRM» ya no escribe en el buscador de la pestaña que está leyendo la bandeja.",
+        "Se guarda un respaldo de la lectura anterior antes de reemplazarla."
+      ]
+    },
+    {
+      "version": "3.0.122",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "El aviso de actualización muestra este registro con los cambios y correcciones de cada versión nueva antes de actualizar."
+      ]
+    },
+    {
+      "version": "3.0.121",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Bandejas: «Abrir en el CRM ↗» en cada tarjeta. Abre la bandeja del CRM, busca al cliente por teléfono (o nombre) y abre su ficha. Solo lectura."
+      ]
+    },
+    {
+      "version": "3.0.120",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Bandejas: «Actualizar rápido» abre solo las tarjetas nuevas o que cambiaron, más las con movimiento en 48 h. La primera lectura del día es completa.",
+        "Si detienes una lectura, no se pierde lo leído antes."
+      ]
+    },
+    {
+      "version": "3.0.119",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "No contactar: quien pidió la baja queda bloqueado en WhatsApp, recorrido y masivo.",
+        "Lectura de bandejas con Pausar y Detener y registro en vivo.",
+        "Contexto para IA con la ficha de MÍMIR."
+      ]
+    },
+    {
+      "version": "3.0.118",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Lector de las bandejas Outbound y Meta del CRM para AdmisionGo → Bandejas."
+      ]
+    }
   ]
 }

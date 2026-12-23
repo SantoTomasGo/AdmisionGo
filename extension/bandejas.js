@@ -114,6 +114,9 @@
     let abiertas = 0, reutilizadas = 0;
     try {
       await C.esperar(() => document.querySelector('main [data-index]') || /Sin leads/.test(document.querySelector('main')?.innerText || ''), 20000);
+      // Si el buscador del CRM tiene algo escrito, la bandeja se ve filtrada: se limpia antes de leer.
+      const buscador = document.querySelector('input[placeholder^="Buscar por nombre"]');
+      if (buscador?.value) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(buscador, ''); buscador.dispatchEvent(new Event('input', { bubbles: true })); await pausa(1500); }
       await pausa(1200);
       const total = Object.values(conteos()).reduce((a, b) => a + b, 0);
       await chrome.storage.local.set({ admisiongoBandejaControl: '' }).catch(() => {});
@@ -176,6 +179,14 @@
       if (detenido && previo?.leads?.length) { const ya = new Set(leads.map((x) => `${n9(x.telefono)}|${x.nombre}|${x.carrera}`)); for (const x of previo.leads) if (!ya.has(`${n9(x.telefono)}|${x.nombre}|${x.carrera}`)) leads.push(x); }
       const r = { fecha: Date.now(), conteos: conteos(), leads, completa: completa && !detenido ? hoyTxt() : (previo?.completa || ''), resumen: { abiertas, reutilizadas, completa } };
       const todo = (await chrome.storage.local.get('admisiongoBandejas').catch(() => ({}))).admisiongoBandejas || {};
+      const filtrada = Boolean(document.querySelector('input[placeholder^="Buscar por nombre"]')?.value);
+      if (previo?.leads?.length && (filtrada || !leads.length || leads.length < previo.leads.length * 0.5)) {
+        // Lectura sospechosa (0 tarjetas, buscador con filtro o menos de la mitad): se conserva la anterior. Nunca se borra nada.
+        setCapsule('bandejas', `${nombreO(origen)}: el CRM mostró ${leads.length} de ${previo.leads.length} clientes (¿filtro o carga incompleta?). Conservé la lectura anterior; usa «Actualización profunda».`);
+        await estado({ origen, n: 0, total, estado: 'detenido', texto: `${nombreO(origen)}: el CRM mostró solo ${leads.length} tarjetas (antes ${previo.leads.length}). No guardé esta lectura para no perder datos; repite con «Actualización profunda».` });
+        r.detenido = true; return r;
+      }
+      if (previo?.leads?.length) await chrome.storage.local.set({ admisiongoBandejasRespaldo: { ...((await chrome.storage.local.get('admisiongoBandejasRespaldo').catch(() => ({}))).admisiongoBandejasRespaldo || {}), [origen]: previo } }).catch(() => {});
       todo[origen] = r;
       await chrome.storage.local.set({ admisiongoBandejas: todo });
       setCapsule(detenido ? 'bandejas detenidas' : 'bandejas listas', `${leads.length} de ${total} leads de ${nombreO(origen)} en AdmisionGo → «Bandejas»${detenido ? ' (detenido por ti: se guardó lo leído)' : ''}`);
@@ -213,6 +224,8 @@
   (async () => {
     const { admisiongoCrmBuscar: b } = await chrome.storage.local.get('admisiongoCrmBuscar').catch(() => ({}));
     if (!b || b.hasta < Date.now() || (b.origen && origenActual() && b.origen !== origenActual())) return;
+    const { admisiongoBandejaPedido: ped } = await chrome.storage.local.get('admisiongoBandejaPedido').catch(() => ({}));
+    if (leyendo || (ped?.hasta > Date.now() && ped.cola?.length)) return;
     await chrome.storage.local.remove('admisiongoCrmBuscar').catch(() => {});
     const input = await C.esperar(() => document.querySelector('input[placeholder^="Buscar por nombre"]'), 15000);
     if (!input) return;
