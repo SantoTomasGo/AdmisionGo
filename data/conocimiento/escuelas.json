@@ -1,0 +1,20 @@
+{
+  "_procedencia": {
+    "fuente": "Información entregada por Eduardo Pérez (Admisión Santo Tomás Online), consultada con la institución",
+    "fecha_consulta": "2026-12-23",
+    "estado": "pendiente",
+    "nota": "Marco por escuela para el contexto de IA de AdmisionGo. Agregar aquí, por escuela, solo lo confirmado. Lo que no esté aquí se debe confirmar antes de responder."
+  },
+  "escuelas": {
+    "Educación": {
+      "requisitos_especiales": [
+        "Certificado de inhabilidades para trabajar con menores de edad (por las prácticas con niños y niñas).",
+        "Certificado de antecedentes."
+      ],
+      "salud": "No hay un requisito de salud especial para estudiar: se pide lo mismo que en cualquier institución de educación para trabajar con niños (certificado de inhabilidades y de antecedentes).",
+      "notas": [
+        "Las carreras de esta escuela incluyen prácticas en establecimientos con niños y niñas."
+      ]
+    }
+  }
+}

@@ -537,3 +537,9 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Pedido desde la web con `modo` (fondo `st-bandejas-pedir` → `admisiongoBandejaPedido.modo`). Botones: «Actualizar rápido (solo lo que cambió)», «Leer todo (completo)», «Solo Outbound», «Solo Meta».
 - Riesgo conocido: dos mensajes dentro de la misma hora redondeada no cambian la firma → cubierto por la regla de 48 h y la completa diaria. No es tiempo real: lee al presionar.
 - No probado en vivo todavía.
+
+## 2.13.130 — Contexto para IA con listado completo de carreras y marco por escuela (23-12-2026)
+- src/lib/contextoIA.js: `catalogoOnline` (MÍMIR + sede-online-2027-mimir.json, agrupado por escuela/área: `area_consulta` de MÍMIR o aproximación por palabras), `detectarCarrera` (exacta o la más parecida a lo que el cliente/plantilla nombra, con sinónimos: especial→inclusiva, rrhh→recursos humanos…; si empatan, entrega 2–3 para confirmar). El prompt trae ahora: reglas 8–10 (solo carreras del listado, corregir nombre y confirmar, usar marco de escuela, responder la última pregunta), carrera probable, MARCO DE LA ESCUELA y LISTADO DE CARRERAS ONLINE completo.
+- data/conocimiento/escuelas.json (nuevo, estado «pendiente»): Educación → certificado de inhabilidades para trabajar con menores y de antecedentes; sin requisito de salud especial. Fuente: Eduardo, consultado con la institución. Agregar otras escuelas solo con datos confirmados.
+- Caso real que lo originó: lead decía «Técnico en Educación Especial» (no existe en 2027) → Técnico en Educación Inclusiva y Diversidad (CFT); preguntaba por impedimentos de salud.
+- tests/contextoIA.test.js (probado con Node fuera de vitest).
