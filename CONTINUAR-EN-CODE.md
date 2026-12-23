@@ -429,3 +429,8 @@ Pendiente:
   - tituloMasculino() en formato.js quita «(a)».
   - Se aplica al cargar las carreras (datos.js) y en ficha, plantillas y propuesta.
   - La fuente oficial en data/ no se modifica.
+- Web 2.13.116 / ext 3.0.109: masculino genérico en todos lados.
+  - masculino() en formato.js quita (a), /a, /as, el/la y los/las pegados a una palabra.
+  - Se aplica a todas las plantillas (renderizar), a las propuestas de texto y WhatsApp, y al título y grado de las carreras.
+  - Textos fijos corregidos: «Ejecutivo de Admisión», «Bienvenido» y «seleccionado».
+  - Ejemplo: «Administrador/a Público/a» pasa a «Administrador Público».

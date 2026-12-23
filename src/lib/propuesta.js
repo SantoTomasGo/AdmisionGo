@@ -1,6 +1,6 @@
 // Propuesta rápida: cálculo y salida (Outlook HTML, texto WhatsApp).
 // Los descuentos los ingresa el ejecutivo (autorizados para su caso); nunca se suponen.
-import { pesos, primerNombre, INSTITUCIONES, tituloMasculino } from './formato.js';
+import { pesos, primerNombre, INSTITUCIONES, tituloMasculino, masculino } from './formato.js';
 import { avisoValor, duracionTexto, requisitosMatricula } from './plantillas.js';
 
 const VERDE = '#004F45';
@@ -64,7 +64,7 @@ export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, 
   l.push('', 'Para matricularte necesitas:', ...requisitosMatricula(carrera).map((d) => `• ${d}`));
   l.push('', '¿Te ayudo a reservar tu cupo?');
   if (ejecutivo?.nombre) l.push('', ejecutivo.nombre, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
-  return l.join('\n');
+  return masculino(l.join('\n'));
 }
 
 // HTML con tablas y estilos en línea: es lo que Outlook de escritorio (motor de Word) respeta al pegar.
@@ -111,7 +111,7 @@ export function seccionesCorreo(carrera, valor) {
     }
   }
   out.push(seccion('Formas de pago', lista(['Matrícula: pago al contado al momento de matricularte, por Webpay con débito o crédito (con crédito puedes dejarla en cuotas con tu banco).', 'Arancel: en mensualidades, como se indica arriba.'])));
-  out.push(seccion('Crédito con Aval del Estado (CAE)', '<p style="margin:0">Si postulaste al FUAS y quedas seleccionado(a) con el CAE, el beneficio se aplica internamente cuando INGRESA publique los resultados.</p>'));
+  out.push(seccion('Crédito con Aval del Estado (CAE)', '<p style="margin:0">Si postulaste al FUAS y quedas seleccionado con el CAE, el beneficio se aplica internamente cuando INGRESA publique los resultados.</p>'));
   const docs = requisitosMatricula(carrera);
   out.push(seccion('Documentos para matricularte', lista(docs) + (carrera.continuidad_estudios ? '<p style="margin:6px 0 0;font-size:9.5pt;color:#5C666F">Plan de continuidad: según tu título y su antigüedad pueden pedirse requisitos adicionales; te los confirmo.</p>' : '')));
   out.push(seccion('Para reservar tu cupo, envíame', lista(['Nombres y apellidos', 'RUT', 'Correo electrónico y teléfono', 'Dirección, comuna y región', 'Fecha de nacimiento'])));
@@ -141,5 +141,5 @@ export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaj
   l.push('', '📄 *Para matricularte necesitas:*', ...requisitosMatricula(carrera).map((d) => `• ${d}`));
   l.push('', '¿Te ayudo a reservar tu cupo? 🙌');
   if (ejecutivo?.nombre) l.push('', `*${ejecutivo.nombre}*`, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
-  return l.join('\n');
+  return masculino(l.join('\n'));
 }

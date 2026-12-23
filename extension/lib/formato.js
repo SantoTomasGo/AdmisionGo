@@ -45,4 +45,16 @@ export function telefonoWhatsApp(t) {
 
 // Títulos profesionales siempre en masculino genérico, sin «(a)» (decisión de Eduardo, 23-12-2026: el título
 // no tiene género, aunque el trato al cliente sea femenino). «Ingeniero(a) Agrónomo(a)» → «Ingeniero Agrónomo».
-export const tituloMasculino = (t) => (typeof t === 'string' ? t.replace(/\s?\((?:a|as)\)/gi, '').replace(/\s{2,}/g, ' ').trim() : t);
+// Masculino genérico en todo texto (decisión de Eduardo, 23-12-2026: «en masculino, sin o/a, en todos lados»):
+// «Ingeniero(a)», «Enfermero (a)», «Administrador/a Público/a», «el/la», «los/las» → forma masculina.
+// Solo toca marcas pegadas a una palabra: una viñeta «(a)» al inicio de línea no cambia.
+export function masculino(t) {
+  if (typeof t !== 'string') return t;
+  return t
+    .replace(/(\p{L}) ?\((?:a|as)\)/giu, '$1')
+    .replace(/(\p{L})\/(?:a|as)(?!\p{L})/giu, '$1')
+    .replace(/\b(el|El|EL)\/(?:la|LA)\b/g, '$1')
+    .replace(/\b(los|Los|LOS)\/(?:las|LAS)\b/g, '$1')
+    .replace(/[ \t]{2,}/g, ' ');
+}
+export const tituloMasculino = (t) => (typeof t === 'string' ? masculino(t).trim() : t);

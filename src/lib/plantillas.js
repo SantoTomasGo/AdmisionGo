@@ -5,7 +5,7 @@
 //   {{#no cond}} ... {{/no}}      se incluye solo si cond es falso / vacío
 // Regla: ningún precio ni beneficio se escribe en la plantilla; se toman del catálogo
 // con su estado de verificación y, si no hay dato, se deja un marcador visible.
-import { INSTITUCIONES, pesos, primerNombre, normalizarTexto, fecha, tituloMasculino } from './formato.js';
+import { INSTITUCIONES, pesos, primerNombre, normalizarTexto, fecha, tituloMasculino, masculino } from './formato.js';
 import { capitalizar, generoDe, generoPostulante, segun } from './nombres.js';
 
 const PRIORIDAD = { verificado: 3, secundario: 2, pendiente: 1, desactualizado: 0 };
@@ -23,7 +23,7 @@ export function renderizar(plantilla, ctx) {
     const v = ctx[k];
     return v === undefined || v === null || v === '' ? `[${k.replace(/_/g, ' ')}]` : String(v);
   });
-  return s.replace(/\n{3,}/g, '\n\n').trim();
+  return masculino(s).replace(/\n{3,}/g, '\n\n').trim();
 }
 
 const verdadero = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v) && v !== 'false');

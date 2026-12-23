@@ -18,7 +18,7 @@ export async function cargarBannerFirma(base = '') {
 
 export function firmaInstitucional(perfil = {}, banner = bannerData) {
   if (!perfil?.nombre) return '';
-  const cargo = [perfil.cargo || 'Ejecutivo(a) de Admisión', 'Santo Tomás', perfil.sede && `Sede ${perfil.sede.replace(/^Sede\s+/i, '')}`].filter(Boolean).join(' ');
+  const cargo = [perfil.cargo || 'Ejecutivo de Admisión', 'Santo Tomás', perfil.sede && `Sede ${perfil.sede.replace(/^Sede\s+/i, '')}`].filter(Boolean).join(' ');
   const tel = String(perfil.telefono || '').trim();
   const telLink = tel.replace(/[^\d+]/g, '');
   const F = 'font-family:Arial,Helvetica,sans-serif';
