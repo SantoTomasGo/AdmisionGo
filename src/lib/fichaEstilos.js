@@ -11,7 +11,7 @@ export const ESTILOS_NUEVOS = [['R', 'Región (campaña Admisión 2027)'], ['X',
 // Sombra neutra (casi negra, apenas verdosa) para oscurecer fotos sin teñir la piel de verde.
 const SOMBRA = (a) => `rgba(12,22,21,${a})`;
 // Acentos vistos en la gráfica oficial de santotomas.cl (círculos y etiquetas de campaña), 23-12-2026.
-const VERDE_ST = '#22A84A', LIMA = '#A6CE39', GREIGE = '#D8D7CC', TINTA_ST = '#262626';
+const VERDE_ST = '#009C88', LIMA = '#A6CE39', GREIGE = '#D8D7CC', TINTA_ST = '#262626';
 
 export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) {
   const M = 72;
@@ -105,10 +105,15 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     cubrir(0, 0, W, H, 0.12);
     // Degradado corto y neutro: oscurece solo justo encima del texto, sin teñir las caras de verde.
     let g = c.createLinearGradient(0, 0, 0, 220); g.addColorStop(0, SOMBRA(.55)); g.addColorStop(1, SOMBRA(0)); c.fillStyle = g; c.fillRect(0, 0, W, 220);
-    g = c.createLinearGradient(0, y0 - 170, 0, y0 + 40); g.addColorStop(0, SOMBRA(0)); g.addColorStop(.7, SOMBRA(.82)); g.addColorStop(1, SOMBRA(.94));
-    c.fillStyle = g; c.fillRect(0, y0 - 170, W, 210); c.fillStyle = SOMBRA(.94); c.fillRect(0, y0 + 40, W, H);
-    dibujarLogo(M, 60, 56);
-    esp(W - M - espLen('ADMISIÓN 2027', `700 24px ${RC}`, 3), 76, 'ADMISIÓN 2027', `700 24px ${RC}`, BLANCO, 3);
+    // Degradado largo con curva suave (sin línea de corte visible) y más peso abajo a la izquierda, donde va el texto.
+    const gi = Math.max(0, y0 - 560), gf = Math.min(H, y0 + 120);
+    g = c.createLinearGradient(0, gi, 0, gf);
+    for (let k = 0; k <= 12; k++) { const t = k / 12; g.addColorStop(t, SOMBRA(.9 * (t * t * (3 - 2 * t)))); }
+    c.fillStyle = g; c.fillRect(0, gi, W, gf - gi); c.fillStyle = SOMBRA(.9); c.fillRect(0, gf, W, H - gf);
+    const rg = c.createRadialGradient(0, H, 0, 0, H, W * 1.25); rg.addColorStop(0, SOMBRA(.38)); rg.addColorStop(.6, SOMBRA(.16)); rg.addColorStop(1, SOMBRA(0));
+    c.fillStyle = rg; c.fillRect(0, 0, W, H);
+    dibujarLogo(M, 56, 80);
+    esp(W - M - espLen('ADMISIÓN 2027', `700 24px ${RC}`, 3), 84, 'ADMISIÓN 2027', `700 24px ${RC}`, BLANCO, 3);
     bloque(y0);
   } else if (estilo === 'F') {
     // F · Tarjeta flotante: foto a sangre y una tarjeta blanca redondeada que flota abajo.
@@ -210,72 +215,73 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     c.fillStyle = BLANCO; c.fillRect(0, y0 + 44, W, alto);
     bloque(y0);
   } else if (estilo === 'R') {
-    // R · Región (23-12-2026), según la campaña oficial Admisión 2027 de Santo Tomás (biblioteca de anuncios de Meta):
-    // fondo greige, título condensado en tinta con el final en verde intenso, y la persona en blanco y negro dentro
-    // de una forma angular, con una forma verde intensa detrás. Sin degradados.
-    const fx = (pts, x, y, w, h) => { c.beginPath(); pts.forEach(([a, b], k) => (k ? c.lineTo(x + a * w, y + b * h) : c.moveTo(x + a * w, y + b * h))); c.closePath(); };
-    const VERDES = [[0.20, 0.04], [0.60, 0.0], [0.66, 0.10], [1.0, 0.14], [0.95, 0.52], [1.0, 0.60], [0.82, 1.0], [0.30, 0.94], [0.25, 0.72], [0.0, 0.64], [0.07, 0.30]];
-    // La foto va más adentro que la forma verde, para que el verde se vea alrededor como en la campaña.
-    const RECORTE = [[0.16, 0.10], [0.50, 0.06], [0.58, 0.12], [0.84, 0.16], [0.80, 0.80], [0.62, 1.0], [0.20, 1.0], [0.10, 0.74], [0.18, 0.44]];
+    // R · Región (rehecha 23-12-2026). Toma de la campaña Admisión 2027: fondo greige, título condensado en tinta con
+    // remate verde intenso y persona en blanco y negro. Formas limpias: la foto es un rectángulo con UN corte diagonal
+    // y un borde verde desplazado detrás (sin picos que recorten la cara). Datos en dos columnas bajo la foto.
+    const sinInst = /^santo tom[aá]s$/i.test(String(d.institucion).trim());
     const titulo = (y0) => {
       let y = y0;
-      esp(M, y, d.etiqueta, `700 26px ${RC}`, TINTA_ST, 2); y += 46;
-      const t = ajustar(nombre, W - 2 * M, 112, 64, 3, 700, OSW, 1.02);
+      esp(M, y, d.etiqueta, `700 26px ${RC}`, TINTA_ST, 3); y += 48;
+      const t = ajustar(nombre, W - 2 * M, 120, 66, 3, 700, OSW, 1.0);
       t.ls.forEach((l, k) => { izq([l], M, y, t.f, k === t.ls.length - 1 && t.ls.length > 1 ? VERDE_ST : TINTA_ST, t.lh); y += t.lh; });
+      if (!sinInst) y = izq([d.institucion.toUpperCase()], M, y + 14, `700 28px ${RC}`, '#55544D', 34);
       return y;
     };
-    const columna = (y0, ancho) => {
+    const abajo = (y0) => {
       let y = y0;
-      y = izq(envolver(d.institucion.toUpperCase(), `700 28px ${RC}`, ancho), M, y, `700 28px ${RC}`, TINTA_ST, 34) + 26;
-      for (const [k, v] of hechos) {
-        esp(M, y, k.toUpperCase(), `700 21px ${RC}`, VERDE_ST, 2); y += 30;
-        y = izq(envolver(v, `500 30px ${RC}`, ancho), M, y, `500 30px ${RC}`, TINTA_ST, 36) + 18;
+      const col = (W - 2 * M - 48) / 2;
+      for (let i = 0; i < hechos.length; i += 2) {
+        let alto = 0;
+        for (let k = 0; k < 2 && i + k < hechos.length; k++) {
+          const [et, v] = hechos[i + k], x = M + k * (col + 48);
+          c.fillStyle = VERDE_ST; c.fillRect(x, y + 4, 6, 22);
+          esp(x + 18, y, et.toUpperCase(), `700 22px ${RC}`, '#55544D', 2);
+          const ls = envolver(v, `500 32px ${RC}`, col); izq(ls, x, y + 36, `500 32px ${RC}`, TINTA_ST, 38);
+          alto = Math.max(alto, 36 + ls.length * 38);
+        }
+        y += alto + 28;
       }
-      return y;
-    };
-    const pie = (y0) => {
-      let y = y0;
+      y += 6;
       if (d.valores.length) { c.fillStyle = BLANCO; c.fillRect(M - 20, y, W - 2 * M + 40, 172); y = filaValores(M, y + 26, W - 2 * M, ACENTO, TINTA_ST, '#D8D7CC') + 40; }
-      c.fillStyle = VERDE_ST; c.fillRect(M, y, W - 2 * M, 84);
-      const fb = `700 34px ${RC}`; esp((W - espLen(CTA, fb, 2)) / 2, y + 22, CTA, fb, BLANCO, 2); y += 84 + 30;
-      return nota(y, '#6E6D66');
+      c.fillStyle = VERDE_ST; c.fillRect(M, y, W - 2 * M, 86);
+      const fb = `700 34px ${RC}`; esp((W - espLen(CTA, fb, 2)) / 2, y + 24, CTA, fb, BLANCO, 2); y += 86 + 26;
+      const yN = nota(y, '#6E6D66');
+      c.font = `700 40px ${OSW}`; const aw = c.measureText('ADMISIÓN').width, w27 = c.measureText('27').width;
+      const xs = W - M - aw - 4 - w27; c.fillStyle = TINTA_ST; c.fillText('ADMISIÓN', xs, y - 2); c.fillStyle = VERDE_ST; c.fillText('27', xs + aw + 4, y - 2);
+      return Math.max(yN, y + 44) - y0;
     };
     c.fillStyle = GREIGE; c.fillRect(0, 0, W, H);
-    logoColor(M, 64, 64, TINTA_ST);
-    const yT = titulo(186);
-    // Bloque central: datos a la izquierda, figura a la derecha.
-    const bx = 470, bw = W - bx - 30, yB = yT + 40;
-    const altoPie = (() => { const real = c; const b = document.createElement('canvas'); b.width = W; b.height = H; c = b.getContext('2d'); c.textBaseline = 'top'; const a = pie(0); c = real; return a; })();
-    const bh = Math.max(460, H - yB - altoPie - 120);
-    c.fillStyle = VERDE_ST; fx(VERDES, bx, yB, bw, bh); c.fill();
-    c.save(); fx(RECORTE, bx, yB, bw, bh); c.clip(); cubrir(bx + bw * 0.08, yB + bh * 0.06, bw * 0.84, bh * 0.94 + 120, 0);
-    c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(bx, yB, bw, bh); c.restore();
-    columna(yB + 10, bx - M - 40);
-    const yP = yB + bh + 40;
-    const fin = pie(yP);
-    // Sello de campaña abajo a la izquierda.
-    const yS = Math.min(H - 70, fin + 6);
-    if (yS + 50 < H) { c.font = `700 44px ${OSW}`; c.fillStyle = TINTA_ST; c.fillText('ADMISIÓN', M, yS); const aw = c.measureText('ADMISIÓN').width; c.fillStyle = VERDE_ST; c.fillText('27', M + aw + 4, yS); }
+    logoColor(M, 56, 86, VERDE);
+    const yT = titulo(200);
+    const altoA = medir(abajo), yF = yT + 56, yA = H - 60 - altoA, FH = Math.max(480, yA - 50 - yF);
+    const D = 26, x0 = M + D, CUT = 150;
+    const forma = (dx, dy) => { c.beginPath(); c.moveTo(x0 + dx, yF + CUT + dy); c.lineTo(x0 + CUT + dx, yF + dy); c.lineTo(W, yF + dy); c.lineTo(W, yF + FH + dy); c.lineTo(x0 + dx, yF + FH + dy); c.closePath(); };
+    c.fillStyle = VERDE_ST; forma(-D, -D); c.fill();
+    c.save(); forma(0, 0); c.clip(); cubrir(x0, yF, W - x0, FH, 0);
+    c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(x0, yF, W - x0, FH); c.restore();
+    abajo(yF + FH + 50);
   } else if (estilo === 'X') {
     // X · Experiencia (23-12-2026), según las piezas por carrera de la campaña oficial: foto a color arriba, franja con
     // el color de la institución (IP celeste, CFT morado, UST burdeo, como en sus anuncios) y el nombre en blanco.
-    const inst = /instituto/i.test(d.institucion) ? 'ip' : /formaci[oó]n|cft/i.test(d.institucion) ? 'cft' : /universidad|ust/i.test(d.institucion) ? 'ust' : 'ip';
-    const COLOR = { ip: '#16A3D2', cft: '#5B2D8E', ust: '#8B1C3B' }[inst];
+    // Siempre en la paleta Santo Tomás (decisión de Eduardo, 23-12-2026): franja verde institucional, acentos turquesa.
+    const COLOR = VERDE, ACENTO_X = '#009C88';
+    const generica = /^santo tom[aá]s$/i.test(String(d.institucion).trim());
+    const lineaInst = generica ? '' : ((/^universidad/i.test(d.institucion) ? 'En la ' : 'En el ') + d.institucion).toUpperCase();
     const banda = (y0) => {
       const t = ajustar(nombre, W - 2 * M, 100, 60, 3, 700, OSW, 1.02);
       return { t, alto: 56 + t.ls.length * t.lh + 44 };
     };
     const resto = (y0) => {
       let y = y0;
-      y = izq(envolver(('En el ' + d.institucion).toUpperCase().replace('EN EL UNIVERSIDAD', 'EN LA UNIVERSIDAD'), `700 28px ${RC}`, W - 2 * M), M, y, `700 28px ${RC}`, TINTA_ST, 34) + 28;
+      if (lineaInst) y = izq(envolver(lineaInst, `700 28px ${RC}`, W - 2 * M), M, y, `700 28px ${RC}`, TINTA_ST, 34) + 28;
       for (const [k, v] of hechos) {
-        c.fillStyle = COLOR; c.fillRect(M, y + 10, 10, 22);
+        c.fillStyle = ACENTO_X; c.fillRect(M, y + 10, 10, 22);
         c.font = `700 28px ${RC}`; c.fillStyle = '#6E6D66'; const kw = c.measureText(k.toUpperCase() + '   ').width; c.fillText(k.toUpperCase(), M + 26, y);
         const ls = envolver(v, `500 30px ${RC}`, W - 2 * M - 26 - kw); izq(ls, M + 26 + kw, y - 1, `500 30px ${RC}`, TINTA_ST, 36); y += 14 + ls.length * 36;
       }
       y += 20;
       if (d.valores.length) { c.fillStyle = BLANCO; c.fillRect(M - 20, y, W - 2 * M + 40, 172); y = filaValores(M, y + 26, W - 2 * M, ACENTO, TINTA_ST, '#D8D7CC') + 36; }
-      c.fillStyle = COLOR; c.fillRect(M, y, W - 2 * M, 84);
+      c.fillStyle = CORAL; c.fillRect(M, y, W - 2 * M, 84);
       const fb = `700 34px ${RC}`; esp((W - espLen(CTA, fb, 2)) / 2, y + 22, CTA, fb, BLANCO, 2); y += 84 + 26;
       y = nota(y, '#6E6D66');
       c.font = `700 44px ${OSW}`; c.fillStyle = TINTA_ST; c.fillText('ADMISIÓN', M, y + 4); const aw = c.measureText('ADMISIÓN').width; c.fillStyle = VERDE_ST; c.fillText('27', M + aw + 4, y + 4);
@@ -283,14 +289,14 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     };
     const { t, alto: altoB } = banda(0);
     const altoR = medir(resto);
-    const PH = Math.max(560, Math.min(900, H - altoB - altoR - 50 - 18));
+    const PH = Math.max(560, H - altoB - altoR - 50 - 18);
     c.fillStyle = GREIGE; c.fillRect(0, 0, W, H);
     c.save(); c.beginPath(); c.rect(0, 0, W, PH); c.clip(); cubrir(0, 0, W, PH, 0); c.restore();
     const g = c.createLinearGradient(0, 0, 0, 200); g.addColorStop(0, SOMBRA(.5)); g.addColorStop(1, SOMBRA(0)); c.fillStyle = g; c.fillRect(0, 0, W, 200);
-    dibujarLogo(M, 56, 58);
+    dibujarLogo(M, 52, 84);
     // Etiqueta sobre la foto, abajo a la izquierda, sobre una barra para que se lea siempre.
     c.font = `700 30px ${RC}`; const ew = espLen(d.etiqueta, `700 30px ${RC}`, 2);
-    c.fillStyle = TINTA_ST; c.fillRect(M - 16, PH - 66, ew + 32, 50); esp(M, PH - 57, d.etiqueta, `700 30px ${RC}`, BLANCO, 2);
+    c.fillStyle = CORAL; c.fillRect(M - 16, PH - 66, ew + 32, 50); esp(M, PH - 57, d.etiqueta, `700 30px ${RC}`, BLANCO, 2);
     c.fillStyle = COLOR; c.fillRect(0, PH, W, altoB);
     izq(t.ls, M, PH + 56, t.f, BLANCO, t.lh);
     resto(PH + altoB + 50);
@@ -319,7 +325,7 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     cubrir(0, 0, W, H, 0);
     const g = c.createLinearGradient(0, Math.max(y0 - 160, H * 0.5), 0, H); g.addColorStop(0, SOMBRA(0)); g.addColorStop(1, SOMBRA(.7));
     c.fillStyle = g; c.fillRect(0, 0, W, H);
-    logoPastilla(M - 26, 52, 50, VERDE);
+    logoPastilla(M - 26, 48, 68, VERDE);
     bloque(y0);
   } else {
     // K · Portada (23-12-2026; reemplaza a Mosaico, que Eduardo encontró fome): foto grande a sangre y un bloque

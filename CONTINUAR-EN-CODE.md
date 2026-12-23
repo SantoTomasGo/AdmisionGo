@@ -443,3 +443,11 @@ Pendiente:
 - Logo oficial sin modificar su forma, solo teñido a color plano en fondos claros (logoColor).
 - Extensión: se quita del popup la tarjeta «Conecta tus datos» (pedido de Eduardo).
 - Probado: vista previa con foto real en las 4 fichas nuevas (sin cortes de cara); build de extensión OK. Pendiente: que Eduardo las revise en Enviar información con 927690949.
+
+## 2.13.119 / ext 3.0.111 — Ajustes a las fichas nuevas (23-12-2026)
+- Región rehecha: la forma con picos recortaba la cara y dejaba huecos. Ahora es foto B/N rectangular con un solo corte diagonal y un borde turquesa desplazado detrás; datos en dos columnas; sello ADMISIÓN27 a la derecha.
+- Experiencia: siempre en la paleta Santo Tomás (franja #004F45, acentos #009C88, botón coral). Ya no usa colores por institución; sin línea «EN EL SANTO TOMÁS» en la ficha general.
+- Revista: el oscurecido ahora es largo y suave (curva), con más peso abajo a la izquierda; ya no se ve una línea horizontal.
+- Logo más grande en Región, Experiencia, Etiquetas y Revista (≈80–86 px de alto).
+- El verde intenso de la campaña se reemplazó por el turquesa oficial #009C88 (paleta del proyecto).
+- Probado: vista previa con la ficha general «Estudia online» y con una carrera.
