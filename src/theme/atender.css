@@ -272,3 +272,7 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-sub-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .at-reiniciar { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid #cfe0dc; border-radius: 999px; background: #fff; color: #008272; font: 700 10.5px 'Roboto Condensed', Roboto, sans-serif; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; }
 .at-reiniciar:hover { border-color: #009C88; background: #eaf5f3; }
+/* «← Bandejas»: un botón más al final de la fila del cliente (viene desde Bandejas). */
+.at-cliente.con-volver { grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr) minmax(0, 1.3fr) 186px minmax(0, 2fr) auto auto; }
+.at-volver-bandeja { white-space: nowrap; }
+@media (max-width: 1100px) { .at-cliente.con-volver { grid-template-columns: 1fr 1fr; } }

@@ -791,8 +791,7 @@ export default function Atender() {
         <b>Masivo en pausa:</b> {plantillaId && plantillaId !== neon.inicial ? <>elegiste «{plantillaActiva?.nombre}».</> : <>este es el mensaje {neon.canal === 'outlook' ? 'de correo' : 'de WhatsApp'} que les llegará a los clientes (marco azul).</>} Ajusta lo que quieras con calma (plantilla, diseño, ficha). El masivo no parte desde aquí: lo confirmas en el CRM.
         <button type="button" className="btn pri" onClick={volverAlCrm}>Listo, volver al CRM →</button>
       </div>}
-      {params.get('flujo') === 'bandeja' && <div className="at-volver-bandeja"><button type="button" className="btn" onClick={() => nav('/bandejas')}>← Volver a Bandejas</button><span>Vuelves al mismo lugar de la lista, con este cliente destacado.</span></div>}
-      <header className="at-cliente">{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}</header>
+      <header className={`at-cliente${params.get('flujo') === 'bandeja' ? ' con-volver' : ''}`}>{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}{params.get('flujo') === 'bandeja' && <button type="button" className="btn at-volver-bandeja" onClick={() => nav('/bandejas')} title="Vuelves al mismo lugar de la lista, con este cliente destacado">← Bandejas</button>}</header>
       {colTroncal}
       <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>
       <section className="at-centro">{barraHerramientas}{flujoUnoUI}{vistaPrevia}{barraEnvio}</section>

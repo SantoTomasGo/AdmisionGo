@@ -742,4 +742,3 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .bj-wsp { margin-top: 8px; padding: 10px; border: 1px dashed #009C88; border-radius: 10px; background: #f3faf8; display: flex; flex-direction: column; gap: 8px; }
 .bj-wsp p { margin: 0; font-size: .82rem; color: #3c5b56; }
 .bj-wsp textarea { width: 100%; font: inherit; font-size: .9rem; padding: 8px; border: 1px solid #c9d6d3; border-radius: 8px; resize: vertical; }
-.at-volver-bandeja { display: flex; gap: 10px; align-items: center; margin: 0 0 8px; font-size: .85rem; color: #3c5b56; }

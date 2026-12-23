@@ -588,3 +588,6 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 
 ## 2.13.140 — El traspaso a «Enviar información» lleva la carrera detectada (23-12-2026)
 - Caso real: lead con carrera «Sin especificar» en el CRM llegaba sin carrera. Bandejas.jsx `irA(l)` usa `detectarCarrera` (contextoIA) con el catálogo online: la del CRM si existe tal cual; si no, la más parecida a lo que escribió el cliente (ej. «Técnico en Educación Especial» → Técnico en Educación Inclusiva y Diversidad). Atender la selecciona con `programa`.
+
+## 2.13.141 — «← Bandejas» dentro de la fila del cliente en «Enviar información» (23-12-2026)
+- La barra suelta rompía la grilla de `.at` (fila extra arriba a la izquierda). Ahora es un botón al final de `.at-cliente` (clase `con-volver` con una columna más).
