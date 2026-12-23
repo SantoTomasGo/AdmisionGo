@@ -436,3 +436,10 @@ Pendiente:
   - Ejemplo: «Administrador/a Público/a» pasa a «Administrador Público».
 - Web 2.13.117: en Enviar → Outlook, la casilla «Outlook web» pasa a ser un interruptor «Outlook app ↔ Outlook web» (.at-interruptor), para que se vea cuál está activo.
   - «Enviar solo» queda siempre en su lugar; con la app se ve apagado.
+
+## 2.13.118 / ext 3.0.110 — Fichas rehechas según la gráfica oficial de Santo Tomás (23-12-2026)
+- Investigado: santotomas.cl (hero B/N con círculos y grilla), tupuedes.cl (Sede Online) y la campaña Admisión 2027 en la biblioteca pública de anuncios de Meta (fondo greige, Oswald en tinta con remate verde intenso, persona B/N en forma angular verde, franjas de color por institución, sello ADMISIÓN27).
+- Fichas nuevas en src/lib/fichaEstilos.js: R «Región» (por defecto), X «Experiencia» (franja celeste IP / morado CFT / burdeo UST, como sus anuncios), N «Etiquetas» (cada línea del título en su barra). Se mantienen E «Revista» y B «Blanco editorial». Se sacan del selector Flotante, Diagonal, Grises, Portada, Tarjetas, Panel verde y Foto completa (si alguien las tenía guardadas, cae en Región).
+- Logo oficial sin modificar su forma, solo teñido a color plano en fondos claros (logoColor).
+- Extensión: se quita del popup la tarjeta «Conecta tus datos» (pedido de Eduardo).
+- Probado: vista previa con foto real en las 4 fichas nuevas (sin cortes de cara); build de extensión OK. Pendiente: que Eduardo las revise en Enviar información con 927690949.

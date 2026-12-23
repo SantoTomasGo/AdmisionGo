@@ -76,8 +76,8 @@ async function fuentes() {
 
 // base: URL absoluta o relativa de la plataforma. Devuelve un Blob PNG.
 // Los estilos nuevos (22-12) van primero; los anteriores siguen disponibles.
-export const ESTILOS_FICHA = [...ESTILOS_NUEVOS, ['D', 'Tarjetas (diseño Canva)'], ['B', 'Blanco editorial'], ['A', 'Panel verde'], ['C', 'Foto completa']];
-export const ESTILO_FICHA_DEFECTO = 'F';
+export const ESTILOS_FICHA = [...ESTILOS_NUEVOS, ['B', 'Blanco editorial']];
+export const ESTILO_FICHA_DEFECTO = 'R';
 
 export async function componerFicha({ carrera, valor, condiciones, base, estilo = ESTILO_FICHA_DEFECTO, genero = null }) {
   // Un estilo que ya no existe (p. ej. el Arco, quitado el 23-12-2026) vuelve al estilo por defecto.

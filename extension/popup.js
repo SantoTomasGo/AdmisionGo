@@ -89,7 +89,6 @@ function inicio() {
     .sort((a, b) => a.proximo_seguimiento.localeCompare(b.proximo_seguimiento)) : [];
   const ult = db ? historial().slice(0, 5) : [];
   poner(vista, 
-    !db && h('section', { class: 'tarjeta' }, h('h2', {}, 'Conecta tus datos'), h('p', {}, 'Abre AdmisiónGo! una vez (botón de arriba) y aquí verás tus postulantes, carreras y mensajes.')),
     db && h('div', { class: 'accesos' },
       h('button', { onclick: () => ir('atender') }, h('b', {}, 'Enviar información'), h('span', {}, 'Propuesta, WhatsApp o correo')),
       h('button', { onclick: () => listaPostulantes() }, h('b', {}, 'Mis postulantes'), h('span', {}, `${db.postulantes.length} registrados`))),
