@@ -607,3 +607,10 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Problema: en `/flujo-outbound-sales-managers` (y Meta) la ficha del lead no tiene combobox «Estado», así que «Tipificar» quedaba en «cambia tú el estado a Contactado». Tampoco abría la ficha si estaba cerrada.
 - crm.js `tipificar()`: si está en `/flujo-*`, o no hay ficha, o es de otro teléfono → va a `/remarketing` (enlace del menú), busca con `AdmisionGoRecorrido.buscarEnCrm` (nuevo export en recorrido.js), abre con `abrirLead` y sigue el flujo normal (Contactado + popup).
 - Probado de verdad (solo lectura): desde el flujo Outbound se llega a Remarketing, se encuentra a la clienta por teléfono y su ficha abre con el combobox de estado. El cambio de estado real queda para la prueba de Eduardo.
+
+## 2.13.145 / 3.0.126 — Bandeja completa y al día (23-12-2026)
+- Falla encontrada navegando el CRM (solo lectura): la lista de cada columna es virtual (react-virtuoso) y solo dibuja lo visible. Cambiando `scrollTop` sin evento `scroll` no dibujaba más: se leían 7 de 37 (Plantilla enviada), 7 de 51 (En proceso). Con `dispatchEvent(new Event('scroll'))` se leyó completo: 37/53/8/1 Outbound y 13/2 Meta.
+- bandejas.js: `mover()` hace scroll + evento; espera a que la página sea la bandeja pedida (contadores y tarjetas); compara con el contador de cada columna y da una segunda vuelta; si aún faltan (`resumen.incompletas`), conserva los clientes de la lectura anterior y no marca la lectura como completa.
+- src/lib/bandejas.js: la columna «Respondió / En conversación» ya no fuerza «Responder ahora» si lo último fue nuestro; el sello «Pendiente de respuesta» de la tarjeta sí lo fuerza. Test nuevo (10/10 en shim).
+- Bandejas.jsx: franja «✓ Bandeja al día» / «⚠ tiene X min sin actualizar» con «Actualizar ahora» y check «Actualizar sola cada 30 min» (lun–sáb 8–21 h, mientras la pestaña está abierta; recordado en localStorage `st-bandejas-auto`).
+- No probado aún en el navegador de Eduardo: la lectura completa con la extensión nueva (debe decir N de N por columna).

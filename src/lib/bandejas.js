@@ -72,7 +72,9 @@ export function clasificar(l, miNombre = '', noContactar = {}, enviosExt = []) {
   if (baja) prioridad = 'baja';
   else if (auto) prioridad = 'auto';
   else if (/matriculado|perdido/i.test(col)) prioridad = 'cerrado';
-  else if ((ultimoMsg && real(ultimoMsg)) || /respondi[oó]|en conversaci[oó]n/i.test(col)) prioridad = 'responder';
+  // Respondió y nadie le contestó: lo último es suyo, o el CRM marca «Pendiente de respuesta», o está en la
+  // columna «Respondió / En conversación» sin que lo último sea nuestro (si ya le contestamos, no es urgente).
+  else if ((ultimoMsg && real(ultimoMsg)) || /pendiente de respuesta/i.test(l.estadoTarjeta || '') || (/respondi[oó]|en conversaci[oó]n/i.test(col) && ultimoMsg?.dir !== 'out')) prioridad = 'responder';
   else if (/proceso de matr|espera de documentos/i.test(col)) prioridad = 'matricula';
   // Meta: pidió información y ningún ejecutivo le ha escrito (solo el bot del CRM) → contactarlo.
   else if (l.origen === 'meta' && !(l.asesores || []).length && !ms.some((m) => m.dir === 'out' && (m.plantilla || /Plantilla de WhatsApp enviada|Mi nombre es/.test(m.texto || '')))) prioridad = 'nuevo_interes';

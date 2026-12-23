@@ -54,4 +54,9 @@ describe('bandejas del CRM', () => {
     expect(l.metaCerrada).toBe(true);
     expect(l.comoEscribir).toContain('WhatsApp Web');
   });
+  it('columna Respondió pero ya le contestamos: no es urgente; «Pendiente de respuesta» sí', () => {
+    expect(clasificar({ columna: 'Respondió', mensajes: [m('in', 'me interesa', 3), m('out', 'Te cuento…', 2.5)] }).prioridad).toBe('retomar');
+    expect(clasificar({ columna: 'Respondió', mensajes: [m('out', 'Hola', 3)] }).prioridad).toBe('reactivar');
+    expect(clasificar({ columna: 'En proceso', estadoTarjeta: 'Pendiente de respuesta', mensajes: [m('out', 'Hola', 3)] }).prioridad).toBe('responder');
+  });
 });

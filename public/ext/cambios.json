@@ -2,6 +2,15 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.126",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Bandejas: ahora lee TODAS las tarjetas de cada columna. Antes, si el CRM no dibujaba la lista al bajar, quedaban fuera muchas (p. ej. 7 de 37).",
+        "Compara lo leído con el contador de cada columna; si faltan, da otra vuelta y, si aún faltan, conserva esos clientes de la lectura anterior y lo avisa en el registro.",
+        "Espera a que cargue la bandeja correcta antes de leer (evita lecturas vacías al pasar de Outbound a Meta)."
+      ]
+    },
+    {
       "version": "3.0.125",
       "fecha": "2026-12-23",
       "cambios": [

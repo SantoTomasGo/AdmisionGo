@@ -113,7 +113,10 @@
     const porFirma = new Map((previo?.leads || []).filter((x) => x.firma).map((x) => [x.firma, x]));
     let abiertas = 0, reutilizadas = 0;
     try {
-      await C.esperar(() => document.querySelector('main [data-index]') || /Sin leads/.test(document.querySelector('main')?.innerText || ''), 20000);
+      // El CRM dibuja solo las tarjetas a la vista (lista virtual): se espera a que la página de ESTA bandeja
+      // tenga sus contadores y tarjetas, y se le avisa que hubo scroll para que dibuje (si no, quedan en blanco).
+      const despertar = () => { for (const sc of document.querySelectorAll('main [data-virtuoso-scroller]')) sc.dispatchEvent(new Event('scroll')); };
+      await C.esperar(() => { despertar(); return origenActual() === origen && Object.keys(conteos()).length && (document.querySelector('main [data-index]') || Object.values(conteos()).every((v) => !v)); }, 20000, 500);
       // Si el buscador del CRM tiene algo escrito, la bandeja se ve filtrada: se limpia antes de leer.
       const buscador = document.querySelector('input[placeholder^="Buscar por nombre"]');
       if (buscador?.value) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(buscador, ''); buscador.dispatchEvent(new Event('input', { bubbles: true })); await pausa(1500); }
@@ -124,15 +127,22 @@
       setCapsule('bandejas', `leyendo ${nombreO(origen)}: ${total} tarjetas (solo leo, no cambio nada)`);
       await estado({ origen, n: 0, total, estado: 'leyendo', texto: `${nombreO(origen)}: empezando, ${total} tarjetas · ${completa ? 'lectura completa' : 'actualización rápida (solo lo que cambió)'} · solo lectura` });
       let detenido = false;
+      const esperadas = conteos(), incompletas = [];
       for (const { scroller, titulo } of columnas()) {
         if (detenido) break;
-        scroller.scrollTop = 0; await pausa(500);
-        let quieto = 0;
+        const mover = async (y) => { scroller.scrollTop = y; scroller.dispatchEvent(new Event('scroll')); await pausa(600); };
+        await mover(0);
+        let quieto = 0, vueltas = 0;
         while (quieto < 2) {
           const items = Array.from(scroller.querySelectorAll('[data-index]')).filter((x) => !vistos.has(`${titulo}#${x.dataset.index}`));
           if (!items.length) {
-            const antes = scroller.scrollTop; scroller.scrollTop += Math.max(200, scroller.clientHeight * 0.7); await pausa(600);
-            if (scroller.scrollTop === antes) quieto += 1;
+            const antes = scroller.scrollTop; await mover(scroller.scrollTop + Math.max(200, scroller.clientHeight * 0.7));
+            if (scroller.scrollTop === antes) {
+              quieto += 1;
+              // Llegó al final: si faltan tarjetas según el contador de la columna, da una segunda vuelta desde arriba.
+              const leidasCol = [...vistos].filter((v) => v.startsWith(`${titulo}#`)).length;
+              if (quieto === 2 && vueltas < 1 && esperadas[titulo] > leidasCol) { vueltas += 1; quieto = 0; await mover(0); }
+            }
             continue;
           }
           quieto = 0;
@@ -175,9 +185,10 @@
           }
         }
       }
-      // Detenido a medias: se mantienen los clientes que no alcanzó a revisar (no se pierde nada).
-      if (detenido && previo?.leads?.length) { const ya = new Set(leads.map((x) => `${n9(x.telefono)}|${x.nombre}|${x.carrera}`)); for (const x of previo.leads) if (!ya.has(`${n9(x.telefono)}|${x.nombre}|${x.carrera}`)) leads.push(x); }
-      const r = { fecha: Date.now(), conteos: conteos(), leads, completa: completa && !detenido ? hoyTxt() : (previo?.completa || ''), resumen: { abiertas, reutilizadas, completa } };
+      for (const [t, n] of Object.entries(esperadas)) { const leidasCol = [...vistos].filter((v) => v.startsWith(`${t}#`)).length; if (n > leidasCol) incompletas.push(`${t} ${leidasCol}/${n}`); }
+      // Detenido a medias o columnas incompletas: se mantienen los clientes que no alcanzó a ver (no se pierde nada).
+      if ((detenido || incompletas.length) && previo?.leads?.length) { const ya = new Set(leads.map((x) => `${n9(x.telefono)}|${x.nombre}|${x.carrera}`)); for (const x of previo.leads) if (!ya.has(`${n9(x.telefono)}|${x.nombre}|${x.carrera}`)) leads.push(x); }
+      const r = { fecha: Date.now(), conteos: conteos(), leads, completa: completa && !detenido && !incompletas.length ? hoyTxt() : (previo?.completa || ''), resumen: { abiertas, reutilizadas, completa, incompletas } };
       const todo = (await chrome.storage.local.get('admisiongoBandejas').catch(() => ({}))).admisiongoBandejas || {};
       const filtrada = Boolean(document.querySelector('input[placeholder^="Buscar por nombre"]')?.value);
       if (previo?.leads?.length && (filtrada || !leads.length || leads.length < previo.leads.length * 0.5)) {
@@ -190,7 +201,7 @@
       todo[origen] = r;
       await chrome.storage.local.set({ admisiongoBandejas: todo });
       setCapsule(detenido ? 'bandejas detenidas' : 'bandejas listas', `${leads.length} de ${total} leads de ${nombreO(origen)} en AdmisionGo → «Bandejas»${detenido ? ' (detenido por ti: se guardó lo leído)' : ''}`);
-      await estado({ origen, n: detenido ? abiertas + reutilizadas : total, total, estado: detenido ? 'detenido' : 'listo', texto: `${nombreO(origen)}: ${detenido ? 'detenido por ti (lo no revisado queda como estaba)' : 'terminado'} · ${total} tarjetas · ${completa ? `lectura completa: ${abiertas} abiertas` : `${abiertas} cambiaron y se leyeron, ${reutilizadas} sin cambios`}` });
+      await estado({ origen, n: detenido ? abiertas + reutilizadas : total, total, estado: detenido ? 'detenido' : 'listo', texto: `${nombreO(origen)}: ${detenido ? 'detenido por ti (lo no revisado queda como estaba)' : 'terminado'} · ${total} tarjetas · ${completa ? `lectura completa: ${abiertas} abiertas` : `${abiertas} cambiaron y se leyeron, ${reutilizadas} sin cambios`}${incompletas.length ? ` · ⚠ el CRM no mostró todas en: ${incompletas.join(', ')} (conservé las de la lectura anterior)` : ''}` });
       r.detenido = detenido;
       return r;
     } catch (e) {

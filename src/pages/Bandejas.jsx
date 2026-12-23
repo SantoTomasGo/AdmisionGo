@@ -65,6 +65,24 @@ export default function Bandejas() {
   }, []);
 
   const leer = (cola, modo = 'rapido') => { setRegistroLectura([]); setAviso(`Pidiendo a la extensión ${modo === 'todo' ? 'una lectura completa' : 'una actualización rápida'} del CRM…`); window.postMessage({ fuente: 'admision-st', tipo: 'bandejas-leer', cola, modo }, '*'); };
+  // Al día: cada minuto se revisa cuánto tiene la última lectura. Con «Actualizar sola» marcado (se recuerda en
+  // este navegador), si pasaron más de 30 min y no hay una lectura en curso, pide una actualización rápida
+  // (en horario hábil). Si no está marcado, solo avisa en rojo.
+  const [autoAct, setAutoAct] = useState(() => localStorage.getItem('st-bandejas-auto') === '1');
+  const [ahora, setAhora] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setAhora(Date.now()), 60000); return () => clearInterval(t); }, []);
+  const ultimaLectura = Math.max(0, ...['outbound', 'meta'].map((o) => datos?.[o]?.fecha || 0));
+  const minSinLeer = ultimaLectura ? Math.round((ahora - ultimaLectura) / 60000) : null;
+  const leyendoAhora = lectura && ['leyendo', 'pausado'].includes(lectura.estado) && ahora - lectura.fecha < 180000;
+  const desactualizada = conExt && (minSinLeer == null || minSinLeer >= 30);
+  useEffect(() => {
+    if (!autoAct || !desactualizada || leyendoAhora) return;
+    const h = new Date(ahora); const habil = h.getDay() !== 0 && h.getHours() >= 8 && h.getHours() < 21;
+    const ultimoPedido = Number(sessionStorage.getItem('st-bandejas-auto-ultimo') || 0);
+    if (!habil || ahora - ultimoPedido < 25 * 60000) return;
+    sessionStorage.setItem('st-bandejas-auto-ultimo', String(ahora));
+    leer(['outbound', 'meta']);
+  }, [autoAct, desactualizada, leyendoAhora, ahora]); // eslint-disable-line react-hooks/exhaustive-deps
   // Acciones que quedan en el historial del cliente (Seguimiento).
   const anotar = async (l, asunto, contenido) => {
     await incorporarExternos([{ id: `bandeja|${nueve(l.telefono)}|${Date.now()}`, canal: 'otro', nombre: l.nombre, telefono: nueve(l.telefono), email: l.email || '', asunto, contenido, carrera: l.carrera, fecha: new Date().toISOString() }]);
@@ -209,6 +227,11 @@ export default function Bandejas() {
         <button type="button" className="btn" onClick={() => leer(['outbound'])}>Solo Outbound</button>
         <button type="button" className="btn" onClick={() => leer(['meta'])}>Solo Meta</button>
         <span className="bj-fecha">{fechas.length ? `Última lectura: ${fechas.join(' · ')}` : 'Aún no se ha leído el CRM.'}</span>
+      </div>
+      <div className={`bj-aldia${desactualizada ? ' tarde' : ''}`}>
+        <span>{minSinLeer == null ? '⚠ Tu bandeja aún no se ha leído hoy.' : desactualizada ? `⚠ Tu bandeja tiene ${minSinLeer >= 120 ? `${Math.round(minSinLeer / 60)} h` : `${minSinLeer} min`} sin actualizar: puede haber clientes esperando respuesta.` : `✓ Bandeja al día (leída hace ${Math.max(1, minSinLeer)} min).`}</span>
+        {desactualizada && !leyendoAhora && <button type="button" className="btn pri" onClick={() => leer(['outbound', 'meta'])}>⚡ Actualizar ahora</button>}
+        <label title="Mientras esta pestaña esté abierta, de lunes a sábado entre 8:00 y 21:00, pide una actualización rápida cada 30 min (abre el CRM en otra pestaña ~1 min y vuelve sola aquí)"><input type="checkbox" checked={autoAct} onChange={(e) => { setAutoAct(e.target.checked); localStorage.setItem('st-bandejas-auto', e.target.checked ? '1' : '0'); }} /> Actualizar sola cada 30 min</label>
       </div>
       {aviso && <p className="act-cola-aviso">{aviso}</p>}
       {lectura && (
