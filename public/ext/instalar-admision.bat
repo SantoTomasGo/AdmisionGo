@@ -87,6 +87,9 @@ rem AdmisionGo Local (23-12-2026): copia de la plataforma en este PC (http://loc
 rem cuando la red bloquea github.io. Sin Git ni Node: PowerShell la baja (solo si hay version nueva) y la sirve.
 curl.exe -fsSL --ssl-no-revoke "%WEB%/admisiongo-local.ps1?v=%RANDOM%" -o "%BASE%\admisiongo-local.ps1"
 if errorlevel 1 curl.exe -fsSL --ssl-no-revoke "%WEB2%/admisiongo-local.ps1?v=%RANDOM%" -o "%BASE%\admisiongo-local.ps1"
+rem Acceso directo "AdmisionGo Local" (si falta, tambien en la actualizacion silenciosa): abre la copia local (minimizada; cerrarla la apaga)
+if exist "%BASE%\admisiongo-local.ps1" powershell -NoProfile -Command "$e=[Environment]::GetFolderPath('Desktop');if(Test-Path (Join-Path $e 'AdmisionGo Local.lnk')){exit};$s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $e 'AdmisionGo Local.lnk'));$s.TargetPath='powershell.exe';$s.Arguments='-NoProfile -ExecutionPolicy Bypass -WindowStyle Minimized -File \"%BASE%\admisiongo-local.ps1\"';$s.WorkingDirectory='%BASE%';$s.WindowStyle=7;$s.IconLocation='%BASE%\admisiongo.ico';$s.Description='AdmisionGo en este computador, para cuando la red bloquea la web';$s.Save()" 2>nul
+
 if defined SIL powershell -NoProfile -ExecutionPolicy Bypass -File "%BASE%\configurar-admision.ps1" -Destino "%DEST%" -Base "%BASE%" -Web "%WEB2%" -Silencioso >nul 2>&1
 if defined SIL goto fin
 
@@ -99,9 +102,6 @@ rem Enlace admisionst:// solo para este usuario: la extension lo usa para actual
 reg add "HKCU\Software\Classes\admisionst" /ve /d "URL:Admision ST" /f >nul 2>&1
 reg add "HKCU\Software\Classes\admisionst" /v "URL Protocol" /d "" /f >nul 2>&1
 reg add "HKCU\Software\Classes\admisionst\shell\open\command" /ve /d "wscript.exe \"%VBS%\"" /f >nul 2>&1
-
-rem Acceso directo "AdmisionGo Local": abre la copia local (ventana minimizada; cerrarla la apaga)
-if exist "%BASE%\admisiongo-local.ps1" powershell -NoProfile -Command "$e=[Environment]::GetFolderPath('Desktop');$s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $e 'AdmisionGo Local.lnk'));$s.TargetPath='powershell.exe';$s.Arguments='-NoProfile -ExecutionPolicy Bypass -WindowStyle Minimized -File \"%BASE%\admisiongo-local.ps1\"';$s.WorkingDirectory='%BASE%';$s.WindowStyle=7;$s.IconLocation='%BASE%\admisiongo.ico';$s.Description='AdmisionGo en este computador, para cuando la red bloquea la web';$s.Save()" 2>nul
 
 rem Acceso directo en el escritorio (tambien si el escritorio esta en OneDrive)
 powershell -NoProfile -Command "$e=[Environment]::GetFolderPath('Desktop');$s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $e 'Actualizar Admision ST.lnk'));$s.TargetPath='%ACT%';$s.WorkingDirectory=$env:LOCALAPPDATA+'\AdmisionST';$s.IconLocation='%SystemRoot%\System32\shell32.dll,238';$s.Description='Actualiza la extension Admision Santo Tomas';$s.Save()" 2>nul
