@@ -637,3 +637,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 ## 23-12 noche — Extensión 3.0.129
 - Celular: la extensión intenta conectarse en silencio (prompt=none) una vez por hora si aún no está conectada; el permiso ya dado desde el celular sirve. Se corrigió además el usuario de prueba en Google (no había quedado guardado). Probado: el celular conecta con Google y muestra «Aún no hay resumen». Pendiente: confirmar que el PC sube el primer resumen.
 - 3.0.130: el intento silencioso de 3.0.129 respondió interaction_required (Edge con varias cuentas de Google). Ahora la web puede pasar la cuenta (login_hint) con el mensaje celular-conectar; se guarda solo en el PC.
+- Probado 23-12 ~23:00: conexión silenciosa con la cuenta OK y primer resumen subido a Drive (ok:true). Falta que Eduardo confirme que el celular lo muestra.
