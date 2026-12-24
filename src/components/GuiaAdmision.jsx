@@ -21,7 +21,7 @@ function partir(md) {
 
 export const SECCIONES = partir(texto);
 export const sinTildes = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-export const sinNumero = (t) => t.replace(/^\d+\.\s*/, '');
+export const sinNumero = (t) => t.replace(/^\d+(\.\d+)*\.?\s+/, '');
 const limpio = (x) => x.replace(/\*\*/g, '').replace(/^[->]\s*|^\d+\.\s*/, '');
 const norm = (x) => sinTildes(x).replace(/[^a-z0-9/]+/g, ' ').trim();
 
