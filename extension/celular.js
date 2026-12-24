@@ -59,7 +59,10 @@ async function api(tk, url, op = {}) {
 
 export async function subirCelular(interactivo = false) {
   const { admisiongoCelular: c = {} } = await chrome.storage.local.get('admisiongoCelular');
-  if (!interactivo && !c.conectado) return { omitido: true };
+  // Sin conectar todavía: intenta en silencio (prompt=none). Si la cuenta de Google ya dio permiso
+  // desde el celular, Edge obtiene acceso sin que el ejecutivo toque nada. Máximo un intento por hora.
+  if (!interactivo && !c.conectado && Date.now() - (c.intento || 0) < 3600000) return { omitido: true };
+  if (!interactivo && !c.conectado) await chrome.storage.local.set({ admisiongoCelular: { ...c, intento: Date.now() } });
   try {
     const tk = await token(interactivo);
     const cuerpo = JSON.stringify(await armarResumen());
@@ -84,7 +87,7 @@ export async function subirCelular(interactivo = false) {
   }
 }
 
-chrome.alarms?.create('st-celular', { periodInMinutes: 10 });
+chrome.alarms?.create('st-celular', { periodInMinutes: 10, delayInMinutes: 1 });
 chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-celular') subirCelular(false); });
 chrome.runtime.onMessage.addListener((m, _s, respond) => {
   if (m?.tipo !== 'st-celular-conectar') return false;
