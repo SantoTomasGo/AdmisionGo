@@ -638,3 +638,10 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Celular: la extensión intenta conectarse en silencio (prompt=none) una vez por hora si aún no está conectada; el permiso ya dado desde el celular sirve. Se corrigió además el usuario de prueba en Google (no había quedado guardado). Probado: el celular conecta con Google y muestra «Aún no hay resumen». Pendiente: confirmar que el PC sube el primer resumen.
 - 3.0.130: el intento silencioso de 3.0.129 respondió interaction_required (Edge con varias cuentas de Google). Ahora la web puede pasar la cuenta (login_hint) con el mensaje celular-conectar; se guarda solo en el PC.
 - Probado 23-12 ~23:00: conexión silenciosa con la cuenta OK y primer resumen subido a Drive (ok:true). Falta que Eduardo confirme que el celular lo muestra.
+
+## 24-12-2026 · Guía de estudio Sede Online 2027
+- docs/guia-admision-sede-online-2027.md y .html (con botón «Escuchar» por sección, voz del navegador). Solo carreras online IP/CFT.
+- Fuentes: tupuedes.cl (oficial: admisión regular, extranjeros, curso superior, continuidad, fichas de las 38 carreras), correo interno de descuentos 22-12, MÍMIR (secundario: modalidad, BECODE, DAE, matriz de convalidación/RAP, empleabilidad SIES). Sin nombres de personas ni de postulantes.
+- Copia privada como artefacto de Claude: https://claude.ai/artifact/Kg47aJW7GVp6iY2ffy4tAj
+- Generador: scripts/guia-estudio.cjs (necesita las fichas descargadas; uso puntual).
+- Ojo: MÍMIR dice acreditación «avanzado 7 años»; lo oficial es Excelencia (IP 7 años, CFT 6 años). La guía usa lo oficial.
