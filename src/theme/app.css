@@ -786,3 +786,4 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .adm-tabla td.si { color: #008272; font-weight: 500; }
 .adm-tabla td.no { color: #9aa8a4; }
 .adm-nota { color: #4b5d59; font-size: 13px; margin: 8px 0 0; }
+.ini-act-fh { display: block; font-size: 11px; opacity: .75; white-space: nowrap; }

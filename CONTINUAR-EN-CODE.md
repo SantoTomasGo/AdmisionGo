@@ -652,3 +652,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Buscador tolerante (src/components/GuiaAdmision.jsx → buscar): comodines * y ?, faltas de ortografía, sin tildes, sinónimos por tema.
 - Contenido: docs/guia-admision-sede-online-2027.md (se importa con ?raw). Para actualizarlo: regenerar con scripts/guia-estudio.cjs y publicar. Aún no se actualiza solo desde tupuedes.cl (pendiente: sumarlo al sync).
 - No probado local (Rolldown sin binario nativo en este PC): revisar en la web publicada.
+
+## 24-12-2026 · Web 2.13.149 / Extensión 3.0.131: día y hora en todos los registros
+- fechaHora (src/lib/formato.js) ahora es «mié 24 dic 2026, 16:05»: historial del postulante, planilla, Bandejas (historial y último registro) e Inicio (actividad reciente muestra hace cuánto + fecha y hora).
+- App Celular: horas con día y mes; en cada lead de la bandeja se ve cuándo fue el último mensaje según el CRM.
+- Pedido de Eduardo pendiente (tarea grande, aparte): versión móvil completa de AdmisionGo sin tocar escritorio, y monitor de la actividad de WhatsApp Web entre varios números con historial cronológico.

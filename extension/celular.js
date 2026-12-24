@@ -40,7 +40,7 @@ async function armarResumen() {
   for (const [origen, b] of Object.entries(s.admisiongoBandejas || {})) {
     bandejas[origen] = { fecha: b?.fecha || 0, leads: (b?.leads || []).map((l) => {
       const ult = (l.mensajes || []).at(-1);
-      return { nombre: l.nombre || '', telefono: l.telefono || '', carrera: l.carrera || '', columna: l.columna || '', estado: l.estadoTarjeta || '', baja: !!l.baja, ultimo: ult ? { dir: ult.dir || '', texto: corto(ult.texto) } : null };
+      return { nombre: l.nombre || '', telefono: l.telefono || '', carrera: l.carrera || '', columna: l.columna || '', estado: l.estadoTarjeta || '', baja: !!l.baja, ultimo: ult ? { dir: ult.dir || '', texto: corto(ult.texto), hace: ult.hace || '' } : null };
     }) };
   }
   return {

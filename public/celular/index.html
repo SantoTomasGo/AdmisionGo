@@ -46,7 +46,7 @@
 const ALCANCE = 'https://www.googleapis.com/auth/drive.appdata';
 const $app = document.getElementById('app'), $sub = document.getElementById('sub');
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const hora = (t) => t ? new Date(t).toLocaleString('es-CL', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+const hora = (t) => t ? new Date(t).toLocaleString('es-CL', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
 const hace = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'recién' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; };
 const tel = (t) => { const d = String(t || '').replace(/\D/g, '').slice(-9); return d.length === 9 ? `<a class="tel" href="tel:+56${d}">+56 ${d}</a>` : ''; };
 let cliente = null, token = sessionStorage.getItem('tk') || '', vence = Number(sessionStorage.getItem('tkv') || 0);
@@ -107,7 +107,7 @@ function pintar(d) {
     const resp = leads.filter((l) => !l.baja && (/pendiente/i.test(l.estado) || (l.ultimo && l.ultimo.dir !== 'out')));
     const item = (l) => `<li class="${l.baja ? 'baja' : resp.includes(l) ? 'resp' : ''}"><b>${esc(l.nombre)}</b> ${tel(l.telefono)}
       <small>${esc(l.columna)}${l.carrera ? ' · ' + esc(l.carrera) : ''}${l.baja ? ' · ⛔ pidió la baja' : ''}${l.estado ? ' · ' + esc(l.estado) : ''}</small>
-      ${l.ultimo ? `<small>${l.ultimo.dir === 'out' ? 'Tú' : 'Cliente'}: ${esc(l.ultimo.texto)}</small>` : ''}</li>`;
+      ${l.ultimo ? `<small>${l.ultimo.dir === 'out' ? 'Tú' : 'Cliente'}${l.ultimo.hace ? ' (' + esc(l.ultimo.hace) + ', según el CRM leído ' + hora(b.fecha) + ')' : ''}: ${esc(l.ultimo.texto)}</small>` : ''}</li>`;
     bloques.push(`<div class="tarjeta"><h2>Bandeja ${origen === 'meta' ? 'Meta' : 'Outbound'} · ${leads.length}</h2>
       <p class="aviso">Leída ${b.fecha ? hace(b.fecha) : '—'} · ${resp.length} por responder</p>
       <ul>${resp.map(item).join('') || '<li class="aviso">Nada por responder</li>'}</ul>

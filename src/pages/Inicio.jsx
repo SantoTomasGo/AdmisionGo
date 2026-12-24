@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { postulantes, interacciones } from '../lib/datos.js';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { normalizarTexto } from '../lib/formato.js';
+import { normalizarTexto, fechaHora } from '../lib/formato.js';
 import { ETAPAS, ETAPA, urgencia } from '../lib/seguimiento.js';
 import '../theme/inicio.css';
 
@@ -217,7 +217,7 @@ function Actividad({ mov }) {
                 <b>{m.postulantes?.nombre ?? 'Postulante'}</b>
                 <em>{CANAL[m.canal]?.t ?? m.canal} · {m.asunto}{m.veces > 1 && <i className="ini-veces">×{m.veces}</i>}</em>
               </span>
-              <time dateTime={m.created_at}>{haceCuanto(m.created_at)}</time>
+              <time dateTime={m.created_at} title={fechaHora(m.created_at)}>{haceCuanto(m.created_at)}<small className="ini-act-fh">{fechaHora(m.created_at)}</small></time>
             </Link>
           </li>
         ))}

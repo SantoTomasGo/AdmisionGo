@@ -15,7 +15,7 @@ const CLAVE = 'st-admision-bandejas';
 const leerLocal = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const haceTexto = (ms) => { const min = Math.round((Date.now() - ms) / 60000); return min < 60 ? `hace ${Math.max(1, min)} min` : min < 1440 ? `hace ${Math.round(min / 60)} h` : `hace ${Math.round(min / 1440)} días`; };
 const recorte = (t, n = 160) => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > n ? `${s.slice(0, n)}…` : s; };
-const fecha = (iso) => new Date(iso).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const fecha = (iso) => new Date(iso).toLocaleString('es-CL', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const COLOR_QUIEN = { 'CRM automático': '#8A9A96', 'Tu extensión': '#008272', 'Otros asesores': '#E08A00' };
 
 export default function Bandejas() {
