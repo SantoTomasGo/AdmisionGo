@@ -668,3 +668,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
   - Celular → admisiongo-movil-registros.json → celular.js (cada 10 min) → admisiongoRegistroExterno → AdmisionGo lo anota (registroExterno.js acepta etapa y proximo).
 - Extensión: permiso unlimitedStorage para la copia de clientes.
 - Límite real: en el celular no hay extensión, así que no hay envío automático, masivo ni lectura del CRM; eso sigue en el PC y se ve en «Hoy».
+- 2.13.153: lectura guiada (src/lib/lecturaGuiada.js): lee frase por frase, resalta la frase en amarillo suave (::highlight(lectura)), marca el párrafo y desplaza el texto (también dentro de la columna de Atender). Usada en #/admision, columna Guía, AdmisionGo Móvil y la guía de estudio HTML (scripts/guia-estudio.cjs la incrusta). Probado en la guía HTML: resaltado y desplazamiento OK. CI de AdmisionGo Móvil (2.13.152) OK.

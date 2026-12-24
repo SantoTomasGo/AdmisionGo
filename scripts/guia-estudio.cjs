@@ -1,5 +1,6 @@
 // Genera la guía de estudio (MD + HTML con lectura en voz alta) solo desde fuentes descargadas.
 const fs = require('fs');
+const LECTURA = fs.readFileSync(require('path').join(__dirname, '../src/lib/lecturaGuiada.js'), 'utf8').replace(/^export /gm, '');
 const [, , FICHAS, MIMIR, OUT_MD, OUT_HTML] = process.argv;
 const fichas = require(FICHAS);
 const mimir = require(MIMIR);
@@ -205,7 +206,7 @@ main{max-width:860px;margin:0 auto;padding:16px}
 h1{font-family:Oswald,sans-serif;color:var(--v);font-size:30px;line-height:1.2;margin:18px 0 6px}
 h2{font-family:Oswald,sans-serif;color:var(--v);font-size:22px;margin:0}h3{color:var(--vo);font-size:17px;margin:22px 0 6px}
 section{background:#fff;border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px #0001}
-section.leyendo{outline:3px solid var(--vc)}
+::highlight(lectura){background-color:#FFE7A3;color:inherit}.leyendo{background:#F1FAF7;border-radius:6px;box-shadow:0 0 0 4px #F1FAF7}
 .cab{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #E1EAE7;padding-bottom:8px;margin-bottom:8px}
 .oir{background:var(--vm);color:#fff;border:0;border-radius:8px;padding:7px 12px;font:500 14px Roboto,sans-serif;cursor:pointer;white-space:nowrap}
 blockquote{margin:12px 0;padding:10px 14px;background:#FFF3EF;border-left:4px solid var(--c);border-radius:6px}
@@ -219,19 +220,15 @@ a{color:var(--vm)}li{margin:3px 0}
 <select id="vel" aria-label="Velocidad"><option value="0.9">Lento</option><option value="1" selected>Normal</option><option value="1.2">Rápido</option><option value="1.4">Muy rápido</option></select></header>
 <main>${html.replace('</h1>', `</h1><nav class="indice">${indice}</nav>`)}</main>
 <script>
-const synth=window.speechSynthesis;let cola=[],actual=null;
-const voz=()=>{const v=synth.getVoices();return v.find(x=>/es[-_]CL/i.test(x.lang))||v.find(x=>/es[-_](419|US|MX)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))};
-const texto=(el)=>{const c=el.cloneNode(true);c.querySelectorAll('button,.tabla').forEach(b=>b.remove());c.querySelectorAll('a').forEach(a=>a.remove());return c.innerText.replace(/\\$([\\d.]+)/g,(m,n)=>n.replace(/\\./g,'')+' pesos').replace(/P\\/C/g,'plan de continuidad').replace(/·/g,', ')};
-const trozos=(t)=>t.split(/(?<=[.!?:;])\\s+|\\n+/).map(s=>s.trim()).filter(Boolean);
-function leer(secciones){parar();cola=[];secciones.forEach(s=>trozos(texto(s)).forEach(f=>cola.push([s,f])));siguiente()}
-function siguiente(){const x=cola.shift();document.querySelectorAll('section.leyendo').forEach(s=>s.classList.remove('leyendo'));if(!x){actual=null;return}const [s,f]=x;s.classList.add('leyendo');if(actual!==s){s.scrollIntoView({behavior:'smooth',block:'start'});actual=s}const u=new SpeechSynthesisUtterance(f);u.lang='es-CL';const v=voz();if(v)u.voice=v;u.rate=+document.getElementById('vel').value;u.onend=siguiente;synth.speak(u)}
-function parar(){cola=[];synth.cancel();document.querySelectorAll('section.leyendo').forEach(s=>s.classList.remove('leyendo'))}
-document.getElementById('todo').onclick=()=>leer([...document.querySelectorAll('section')]);
-document.getElementById('parar').onclick=parar;
-document.getElementById('pausa').onclick=(e)=>{if(synth.paused){synth.resume();e.target.textContent='⏸ Pausa'}else{synth.pause();e.target.textContent='▶ Seguir'}};
-document.querySelectorAll('.oir').forEach(b=>b.onclick=()=>{const s=document.getElementById(b.dataset.s);const i=[...document.querySelectorAll('section')].indexOf(s);leer([...document.querySelectorAll('section')].slice(i))});
+${LECTURA}
+const vel=()=>+document.getElementById('vel').value;
+const secs=()=>[...document.querySelectorAll('section')];
+const bPausa=document.getElementById('pausa');
+document.getElementById('todo').onclick=()=>{bPausa.textContent='⏸ Pausa';leerGuiado(secs(),{velocidad:vel()})};
+document.getElementById('parar').onclick=()=>{detenerLectura();bPausa.textContent='⏸ Pausa'};
+bPausa.onclick=()=>{if(enPausa()){seguirLectura();bPausa.textContent='⏸ Pausa'}else{pausarLectura();bPausa.textContent='▶ Seguir'}};
+document.querySelectorAll('.oir').forEach(b=>b.onclick=()=>{const s=document.getElementById(b.dataset.s);leerGuiado(secs().slice(secs().indexOf(s)),{velocidad:vel()})});
 if(!('speechSynthesis' in window))document.querySelectorAll('header button,.oir').forEach(b=>b.disabled=true);
-synth.onvoiceschanged=()=>{};
 </script></body></html>`;
 fs.writeFileSync(OUT_HTML, pagina);
 console.log('md', md.join('\n').length, 'html', pagina.length, 'secciones', sec);

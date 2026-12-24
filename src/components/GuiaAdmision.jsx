@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { detenerLectura, leerGuiado } from '../lib/lecturaGuiada.js';
 import texto from '../../docs/guia-admision-sede-online-2027.md?raw';
 
 // Guía de Admisión Sede Online 2027: piezas comunes para la página #/admision y la columna de Atender.
@@ -93,39 +94,25 @@ export function Cuerpo({ lineas }) {
   return out;
 }
 
-// Texto apto para leer en voz alta o copiar.
-const paraOir = (t, lineas) => [t, ...lineas.filter((l) => l.trim() && !l.startsWith('|') && !/^- Ficha oficial/.test(l)).map(limpio)]
-  .join('. ').replace(/https:\/\/\S+/g, '').replace(/\$([\d.]+)/g, (m, n) => `${n.replace(/\./g, '')} pesos`).replace(/P\/C/g, 'plan de continuidad').replace(/·/g, ', ');
+// Texto para copiar.
 export const paraCopiar = (t, lineas) => [t, ...lineas.filter((l) => l.trim() && !l.startsWith('|') && !/^- Ficha oficial/.test(l)).map(limpio)].join('\n');
 
-// Lectura en voz alta con la voz en español del equipo (es-CL si existe). Un id a la vez.
+// Lectura guiada (lib/lecturaGuiada.js): frase por frase, resaltada y siguiendo el texto. Un bloque a la vez.
 export function useVoz() {
   const [leyendo, setLeyendo] = useState('');
-  const cola = useRef([]);
   const hay = typeof window !== 'undefined' && 'speechSynthesis' in window;
-  useEffect(() => () => { if (hay) window.speechSynthesis.cancel(); }, [hay]);
-  const parar = () => { cola.current = []; if (hay) window.speechSynthesis.cancel(); setLeyendo(''); };
-  const oir = (id, t, lineas) => {
-    if (!hay) return;
+  useEffect(() => () => { if (hay) detenerLectura(); }, [hay]);
+  const parar = () => { if (hay) detenerLectura(); setLeyendo(''); };
+  const oir = (id, elemento) => {
+    if (!hay || !elemento) return;
     if (leyendo === id) { parar(); return; }
-    parar();
-    const voces = window.speechSynthesis.getVoices();
-    const voz = voces.find((v) => /es[-_]CL/i.test(v.lang)) || voces.find((v) => /es[-_](419|US|MX)/i.test(v.lang)) || voces.find((v) => /^es/i.test(v.lang));
-    cola.current = paraOir(t, lineas).split(/(?<=[.!?:;])\s+/).filter(Boolean);
     setLeyendo(id);
-    const siguiente = () => {
-      const f = cola.current.shift();
-      if (!f) { setLeyendo(''); return; }
-      const u = new SpeechSynthesisUtterance(f);
-      u.lang = 'es-CL'; if (voz) u.voice = voz; u.rate = 1.05; u.onend = siguiente;
-      window.speechSynthesis.speak(u);
-    };
-    siguiente();
+    leerGuiado(elemento, { alTerminar: () => setLeyendo((x) => (x === id ? '' : x)) });
   };
   return { hay, leyendo, oir, parar };
 }
 
-// Botones Copiar / Escuchar de un bloque.
+// Botones Copiar / Escuchar de un bloque. Escuchar lee el bloque (o la sección) donde está el botón.
 export function useAcciones() {
   const voz = useVoz();
   const [copiado, setCopiado] = useState('');
@@ -135,7 +122,7 @@ export function useAcciones() {
   const acciones = (id, t, lineas, copia) => (
     <span className="adm-acc">
       {copia && <button type="button" className="adm-b" onClick={() => copiar(id, t, lineas)}>{copiado === id ? '✓ Copiado' : 'Copiar'}</button>}
-      {voz.hay && <button type="button" className={`adm-b oir ${voz.leyendo === id ? 'on' : ''}`} onClick={() => voz.oir(id, t, lineas)}>{voz.leyendo === id ? '⏹ Detener' : '▶ Escuchar'}</button>}
+      {voz.hay && <button type="button" className={`adm-b oir ${voz.leyendo === id ? 'on' : ''}`} onClick={(e) => voz.oir(id, e.currentTarget.closest('.adm-bloque, .pg-bloque, .adm-s, .mv-card'))}>{voz.leyendo === id ? '⏹ Detener' : '▶ Escuchar'}</button>}
     </span>
   );
   return { acciones, voz };

@@ -787,3 +787,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .adm-tabla td.no { color: #9aa8a4; }
 .adm-nota { color: #4b5d59; font-size: 13px; margin: 8px 0 0; }
 .ini-act-fh { display: block; font-size: 11px; opacity: .75; white-space: nowrap; }
+
+/* Lectura guiada: frase que se está leyendo y su párrafo (lib/lecturaGuiada.js). */
+::highlight(lectura) { background-color: #FFE7A3; color: inherit; }
+.leyendo { background: #f1faf7; border-radius: 6px; box-shadow: 0 0 0 4px #f1faf7; transition: background .2s; }

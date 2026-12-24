@@ -102,3 +102,7 @@ a { color: #008272; }
 
 :focus-visible { outline: 3px solid #009C88; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* Lectura guiada */
+::highlight(lectura) { background-color: #FFE7A3; color: inherit; }
+.leyendo { background: #f1faf7; border-radius: 6px; box-shadow: 0 0 0 4px #f1faf7; }
