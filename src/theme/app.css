@@ -754,3 +754,35 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .bj-contacto button:hover { border-color: #009C88; background: #e6f4f1; }
 .bj-contacto button.ok { border-color: #009C88; background: #009C88; color: #fff; }
 .bj-contacto button.ok small { color: #fff; }
+
+/* Guía de Admisión Sede Online (#/admision) */
+.adm { max-width: 900px; }
+.adm h1 { font: 700 30px Oswald, 'Roboto Condensed', sans-serif; color: #004F45; margin: 0 0 4px; }
+.adm-intro { color: #4b5d59; margin: 0 0 14px; }
+.adm-filtros { position: sticky; top: 64px; z-index: 3; display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 12px; margin: 0 0 12px; background: #fff; border: 1px solid #d5e1dc; border-radius: 12px; box-shadow: 0 2px 6px #0000000d; }
+.adm-campo { display: flex; flex-direction: column; gap: 4px; min-width: 240px; font: 500 13px Roboto, sans-serif; color: #00362F; }
+.adm-campo.crece { flex: 1; }
+.adm-campo select, .adm-campo input { font: 16px Roboto, sans-serif; padding: 8px 10px; border: 1px solid #b9cbc5; border-radius: 8px; min-height: 40px; }
+.adm-indice { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.adm-indice a { padding: 5px 11px; border: 1px solid #d5e1dc; border-radius: 999px; background: #fff; color: #004F45; font-size: 13px; text-decoration: none; }
+.adm-indice a:hover { border-color: #009C88; }
+.adm-s { margin: 0 0 14px; padding: 14px 18px; border: 1px solid #d5e1dc; border-left: 5px solid #009C88; border-radius: 12px; background: #fff; scroll-margin-top: 150px; }
+.adm-ficha { border-left-color: #F26549; }
+.adm-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.adm-s h2 { margin: 0 0 6px; font: 600 19px 'Roboto Condensed', sans-serif; color: #00362F; }
+.adm-s h3 { margin: 0; font: 600 16px 'Roboto Condensed', sans-serif; color: #004F45; }
+.adm-s li { margin: 4px 0; line-height: 1.45; }
+.adm-bloque { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #f5f9f8; }
+.adm-bloque ul { margin: 6px 0 0; padding-left: 18px; }
+.adm-acc { display: inline-flex; gap: 6px; }
+.adm-b { border: 1px solid #b9cbc5; background: #fff; color: #004F45; border-radius: 8px; padding: 5px 10px; font: 500 13px Roboto, sans-serif; cursor: pointer; white-space: nowrap; }
+.adm-b.oir { background: #008272; border-color: #008272; color: #fff; }
+.adm-b.oir.on { background: #F26549; border-color: #F26549; }
+.adm blockquote { margin: 10px 0; padding: 8px 12px; background: #fff3ef; border-left: 4px solid #F26549; border-radius: 6px; }
+.adm-tabla { overflow-x: auto; }
+.adm-tabla table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.adm-tabla th, .adm-tabla td { border-bottom: 1px solid #e1eae7; padding: 5px 8px; text-align: left; }
+.adm-tabla th { background: #eef4f2; color: #004F45; }
+.adm-tabla td.si { color: #008272; font-weight: 500; }
+.adm-tabla td.no { color: #9aa8a4; }
+.adm-nota { color: #4b5d59; font-size: 13px; margin: 8px 0 0; }

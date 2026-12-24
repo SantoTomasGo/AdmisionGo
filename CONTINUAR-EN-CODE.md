@@ -645,3 +645,10 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Copia privada como artefacto de Claude: https://claude.ai/artifact/Kg47aJW7GVp6iY2ffy4tAj
 - Generador: scripts/guia-estudio.cjs (necesita las fichas descargadas; uso puntual).
 - Ojo: MÍMIR dice acreditación «avanzado 7 años»; lo oficial es Excelencia (IP 7 años, CFT 6 años). La guía usa lo oficial.
+
+## 24-12-2026 · Web 2.13.148: guía de Admisión dentro de AdmisionGo
+- Nueva página #/admision (menú «Admisión»): elegir carrera, buscar por tema, Copiar y ▶ Escuchar por bloque.
+- Atender: columna derecha «Guía de Admisión» (src/components/PanelGuia.jsx) con pestañas Carrera / Requisitos / Beneficios / Modalidad / Respuestas, scroll propio, cálculo de cuota (sin descuento y con campaña vigente), matriz de convalidación/RAP. ✕ la oculta (queda pestaña «📘 Guía» al borde); se recuerda. Bajo 1300 px se abre como cajón y parte cerrada.
+- Buscador tolerante (src/components/GuiaAdmision.jsx → buscar): comodines * y ?, faltas de ortografía, sin tildes, sinónimos por tema.
+- Contenido: docs/guia-admision-sede-online-2027.md (se importa con ?raw). Para actualizarlo: regenerar con scripts/guia-estudio.cjs y publicar. Aún no se actualiza solo desde tupuedes.cl (pendiente: sumarlo al sync).
+- No probado local (Rolldown sin binario nativo en este PC): revisar en la web publicada.

@@ -6,6 +6,7 @@ import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi, 
 import '../theme/atender.css';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
+import PanelGuia from '../components/PanelGuia.jsx';
 import { TIPOS, generar, ordenarPlantillas, plantillaPara } from '../lib/mensajes.js';
 import { componerFicha, blobABase64, fichaGeneral, ESTILOS_FICHA, ESTILO_FICHA_DEFECTO } from '../lib/ficha.js';
 import { calcular } from '../lib/propuesta.js';
@@ -823,7 +824,7 @@ export default function Atender() {
   // Cliente arriba; Troncal y Remarketing en dos columnas; mensaje al centro con sus opciones
   // arriba y el botón de enviar siempre visible abajo a la derecha.
   return (
-    <div className={`at${carrera && tipo === 'propuesta' ? ' at-cotizando' : ''}${neon ? ' at-con-neon' : ''}`}>
+    <div className={`at con-guia${carrera && tipo === 'propuesta' ? ' at-cotizando' : ''}${neon ? ' at-con-neon' : ''}`}>
       {neon && <div className="at-masivo-aviso" role="status">
         <b>Masivo en pausa:</b> {plantillaId && plantillaId !== neon.inicial ? <>elegiste «{plantillaActiva?.nombre}».</> : <>este es el mensaje {neon.canal === 'outlook' ? 'de correo' : 'de WhatsApp'} que les llegará a los clientes (marco azul).</>} Ajusta lo que quieras con calma (plantilla, diseño, ficha). El masivo no parte desde aquí: lo confirmas en el CRM.
         <button type="button" className="btn pri" onClick={volverAlCrm}>Listo, volver al CRM →</button>
@@ -832,6 +833,7 @@ export default function Atender() {
       {colTroncal}
       <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>
       <section className="at-centro">{barraHerramientas}{flujoUnoUI}{invitaIA}{vistaPrevia}{barraEnvio}</section>
+      <PanelGuia carrera={carrera} campana={campana} />
     </div>
   );
 }

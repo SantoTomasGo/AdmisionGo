@@ -15,6 +15,7 @@ import Recorrido from './pages/Recorrido.jsx';
 import Actividad from './pages/Actividad.jsx';
 import Bandejas from './pages/Bandejas.jsx';
 import Guia from './pages/Guia.jsx';
+import Admision from './pages/Admision.jsx';
 import Catalogo from './pages/Catalogo.jsx';
 import Plantillas from './pages/Plantillas.jsx';
 import Propuesta from './pages/Propuesta.jsx';
@@ -61,6 +62,7 @@ const MENU = [
   ['/actividad', 'tendencia', 'Actividad', 'Actividad'],
   ['/bandejas', 'bandeja', 'Bandejas', 'Bandejas del CRM (Outbound y Meta)'],
   ['/carreras', 'birrete', 'Carreras', 'Carreras y valores'],
+  ['/admision', 'documento', 'Admisión', 'Guía de Admisión Sede Online: requisitos, vías de ingreso y carreras'],
   ['/mensajes', 'mensajes', 'Mensajes', 'Mensajes listos'],
 ];
 
@@ -183,6 +185,7 @@ function Plataforma() {
             <Route path="/actividad" element={<Actividad />} />
             <Route path="/bandejas" element={<Bandejas />} />
             <Route path="/guia" element={<Guia />} />
+            <Route path="/admision" element={<Admision />} />
             <Route path="/carreras" element={<Catalogo />} />
             <Route path="/mensajes" element={<Plantillas />} />
             <Route path="/propuesta/:id" element={<Propuesta />} />

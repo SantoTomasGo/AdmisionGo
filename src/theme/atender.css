@@ -283,3 +283,47 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-enviar-todo small { font-size: 11px; font-weight: 400; opacity: .85; }
 .at-enviar-todo:hover:not(:disabled) { background: #F26549; color: #fff; }
 .at-enviar-todo:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Columna derecha: Guía de Admisión de la carrera (24-12-2026). Solo se suma una 4.ª columna
+   cuando el panel está abierto; cerrado, queda una pestaña flotante y el diseño no cambia. */
+.pg { min-width: 0; min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--linea); border-left: 4px solid #009C88; border-radius: 12px; background: #fff; overflow: hidden; }
+.pg-cab { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 4px; }
+.pg-cab b { font: 600 15px 'Roboto Condensed', sans-serif; color: #004F45; }
+.pg-x { border: 0; background: none; color: #4b5d59; font-size: 15px; padding: 2px 6px; border-radius: 6px; }
+.pg-x:hover { background: #eef4f2; }
+.pg-buscar { margin: 0 10px 6px; padding: 6px 10px !important; font-size: 14px !important; border: 1px solid var(--linea); border-radius: 999px; }
+.pg-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 10px 8px; border-bottom: 1px solid var(--linea); }
+.pg-tabs button { border: 1px solid #cfe0da; background: #f5f9f8; color: #00362F; border-radius: 999px; padding: 4px 10px; font: 500 12.5px Roboto, sans-serif; }
+.pg-tabs button.on { background: #004F45; border-color: #004F45; color: #fff; }
+.pg-cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 10px 12px; font-size: 13.5px; line-height: 1.45; }
+.pg-bloque { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: #f5f9f8; }
+.pg-bloque h3 { margin: 0; font: 600 14px 'Roboto Condensed', sans-serif; color: #004F45; }
+.pg-bloque ul, .pg-bloque ol { margin: 6px 0 0; padding-left: 16px; }
+.pg-bloque li { margin: 3px 0; }
+.pg-bloque p { margin: 6px 0 0; }
+.pg-ficha { background: #fff; border: 1px solid #cfe0da; }
+.pg-calc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0 4px; }
+.pg-calc > div { display: flex; flex-direction: column; padding: 6px 8px; border-radius: 8px; background: #eef4f2; }
+.pg-calc span { font-size: 11.5px; color: #4b5d59; }
+.pg-calc b { font: 600 15px 'Roboto Condensed', sans-serif; color: #00362F; }
+.pg-calc .camp { grid-column: 1 / -1; background: #fff3ef; }
+.pg-calc .camp b { color: #c2412a; }
+.pg-calc small { font-size: 11px; color: #4b5d59; }
+.pg-calc .pg-fuente { grid-column: 1 / -1; }
+.pg-fuente { font-size: 11.5px; color: #6b7c78; margin: 4px 0 0; }
+.pg-vacio { color: #4b5d59; padding: 10px 2px; }
+.pg .adm-b { padding: 3px 8px; font-size: 12px; }
+.pg .adm-tabla table { font-size: 12px; }
+.pg-abrir { position: fixed; right: 0; top: 45%; z-index: 40; writing-mode: vertical-rl; padding: 12px 6px; border: 0; border-radius: 10px 0 0 10px; background: #004F45; color: #fff; font: 600 13px 'Roboto Condensed', sans-serif; box-shadow: 0 2px 8px #0003; }
+@media (min-width: 1300px) {
+  .at:has(> .pg) { grid-template-columns: 186px 250px minmax(0, 1fr) 320px; }
+  .at.at-cotizando:has(> .pg) { grid-template-columns: 186px 330px minmax(0, 1fr) 320px; }
+}
+@media (min-width: 1600px) {
+  .at:has(> .pg) { grid-template-columns: 220px 290px minmax(0, 1fr) 380px; }
+  .at.at-cotizando:has(> .pg) { grid-template-columns: 220px 400px minmax(0, 1fr) 380px; }
+}
+/* Pantallas angostas: la guía se abre como cajón sobre el borde derecho, sin mover el resto. */
+@media (max-width: 1299px) {
+  .pg { position: fixed; top: 70px; right: 8px; bottom: 8px; width: min(380px, 92vw); z-index: 45; box-shadow: 0 10px 30px #0003; }
+}
