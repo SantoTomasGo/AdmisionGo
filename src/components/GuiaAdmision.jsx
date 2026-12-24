@@ -28,17 +28,26 @@ const norm = (x) => sinTildes(x).replace(/[^a-z0-9/]+/g, ' ').trim();
 export const seccion = (re) => SECCIONES.find((s) => re.test(s.t));
 export const CARRERAS = seccion(/carreras online/i)?.bloques || [];
 
-// Ficha de la guía para una carrera del catálogo (nombre exacto, sin tildes): nunca adivina entre P/C y regular.
-export function fichaDe(nombre) {
-  const n = norm(nombre);
-  return n ? CARRERAS.find((b) => norm(sinNumero(b.t)) === n) || null : null;
+// Ficha de la guía para una carrera del catálogo: primero por el enlace de su ficha oficial (slug de
+// tupuedes.cl), después por nombre sin tildes, tratando «Plan de Continuidad de Estudios» como «P/C».
+// Nunca adivina entre P/C y la carrera regular.
+const nombreGuia = (x) => norm(String(x || '').replace(/\s*[–-]\s*carrera online$/i, '').replace(/[–-]?\s*plan(es)? (de )?continuidad( de estudios?)?/i, ' P/C'));
+export function fichaDe(carrera) {
+  const c = typeof carrera === 'string' ? { nombre: carrera } : carrera || {};
+  const slug = c.slug || String(c.id || '').split('/')[1];
+  if (slug) {
+    const porSlug = CARRERAS.find((b) => b.lineas.some((l) => l.startsWith('- Ficha oficial:') && l.replace(/\/$/, '').endsWith('/' + slug)));
+    if (porSlug) return porSlug;
+  }
+  const n = nombreGuia(c.nombre);
+  return n ? CARRERAS.find((b) => nombreGuia(sinNumero(b.t)) === n) || null : null;
 }
 // Fila de la matriz de convalidación/RAP (MÍMIR) para esa carrera.
 export function matrizDe(nombre) {
   const s = seccion(/convalidaci/i);
   if (!s) return null;
   const cab = s.intro.find((l) => l.startsWith('| Carrera'));
-  const fila = s.intro.find((l) => l.startsWith('|') && norm(l.split('|')[1]) === norm(nombre));
+  const fila = s.intro.find((l) => l.startsWith('|') && nombreGuia(l.split('|')[1]) === nombreGuia(nombre));
   return fila && cab ? [cab, '|---|', fila] : null;
 }
 

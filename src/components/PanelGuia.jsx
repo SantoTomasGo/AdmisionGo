@@ -32,8 +32,8 @@ export default function PanelGuia({ carrera, campana }) {
   useEffect(() => { try { localStorage.setItem(CLAVE, abierto ? '1' : '0'); } catch { /* sin almacenamiento */ } }, [abierto]);
   useEffect(() => { voz.parar(); setQ(''); }, [carrera?.nombre]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const ficha = fichaDe(carrera?.nombre);
-  const matriz = matrizDe(carrera?.nombre);
+  const ficha = fichaDe(carrera);
+  const matriz = matrizDe(ficha ? sinNumero(ficha.t) : carrera?.nombre);
   const v = valoresDe(ficha);
   const esPC = /P\/C|continuidad/i.test(carrera?.nombre || '') || ficha?.lineas.some((l) => /Plan de Continuidad/.test(l));
 

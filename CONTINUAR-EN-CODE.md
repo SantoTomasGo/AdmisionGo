@@ -657,3 +657,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - fechaHora (src/lib/formato.js) ahora es «mié 24 dic 2026, 16:05»: historial del postulante, planilla, Bandejas (historial y último registro) e Inicio (actividad reciente muestra hace cuánto + fecha y hora).
 - App Celular: horas con día y mes; en cada lead de la bandeja se ve cuándo fue el último mensaje según el CRM.
 - Pedido de Eduardo pendiente (tarea grande, aparte): versión móvil completa de AdmisionGo sin tocar escritorio, y monitor de la actividad de WhatsApp Web entre varios números con historial cronológico.
+- 2.13.150: la columna Guía encuentra la carrera por el slug de su ficha oficial (y por nombre, con «Plan de Continuidad de Estudios» = P/C). Probado en copia local 2.13.149: la columna aparece (4.ª columna 380 px en pantalla ancha); faltaba la coincidencia de P/C.
