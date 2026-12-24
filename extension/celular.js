@@ -15,12 +15,14 @@ async function clientId() {
 // Token de Google (dura ~1 h). interactivo=true solo cuando el ejecutivo presiona «Conectar celular».
 async function token(interactivo) {
   const { admisiongoCelular: c = {} } = await chrome.storage.local.get('admisiongoCelular');
+  // La cuenta de Google se guarda solo en este PC (nunca en GitHub): evita el selector de cuentas
+  // cuando Edge tiene varias sesiones de Google y permite conectar en silencio.
   if (c.token && c.vence > Date.now() + 60000) return c.token;
   if (!chrome.identity?.launchWebAuthFlow) throw new Error('Este navegador no permite conectar Google');
   const id = await clientId();
   if (!id) throw new Error('Falta la clave de Google (config.json)');
   const u = new URL('https://accounts.google.com/o/oauth2/v2/auth');
-  u.search = new URLSearchParams({ client_id: id, response_type: 'token', redirect_uri: chrome.identity.getRedirectURL(), scope: ALCANCE, ...(interactivo ? { prompt: 'consent' } : { prompt: 'none' }) });
+  u.search = new URLSearchParams({ client_id: id, response_type: 'token', redirect_uri: chrome.identity.getRedirectURL(), scope: ALCANCE, ...(c.cuenta ? { login_hint: c.cuenta } : {}), ...(interactivo ? { prompt: 'consent' } : { prompt: 'none' }) });
   const vuelta = await chrome.identity.launchWebAuthFlow({ url: u.href, interactive: !!interactivo });
   const p = new URLSearchParams(new URL(vuelta).hash.slice(1));
   if (!p.get('access_token')) throw new Error(p.get('error') || 'Google no entregó acceso');
@@ -57,11 +59,12 @@ async function api(tk, url, op = {}) {
   return r.json();
 }
 
-export async function subirCelular(interactivo = false) {
+export async function subirCelular(interactivo = false, forzar = false) {
   const { admisiongoCelular: c = {} } = await chrome.storage.local.get('admisiongoCelular');
+  if (forzar) c.intento = 0;
   // Sin conectar todavía: intenta en silencio (prompt=none). Si la cuenta de Google ya dio permiso
   // desde el celular, Edge obtiene acceso sin que el ejecutivo toque nada. Máximo un intento por hora.
-  if (!interactivo && !c.conectado && Date.now() - (c.intento || 0) < 3600000) return { omitido: true };
+  if (!interactivo && !forzar && !c.conectado && Date.now() - (c.intento || 0) < 3600000) return { omitido: true };
   if (!interactivo && !c.conectado) await chrome.storage.local.set({ admisiongoCelular: { ...c, intento: Date.now() } });
   try {
     const tk = await token(interactivo);
@@ -91,6 +94,14 @@ chrome.alarms?.create('st-celular', { periodInMinutes: 10, delayInMinutes: 1 });
 chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-celular') subirCelular(false); });
 chrome.runtime.onMessage.addListener((m, _s, respond) => {
   if (m?.tipo !== 'st-celular-conectar') return false;
-  subirCelular(true).then(respond);
+  (async () => {
+    if (m.cuenta) {
+      const { admisiongoCelular: c = {} } = await chrome.storage.local.get('admisiongoCelular');
+      await chrome.storage.local.set({ admisiongoCelular: { ...c, cuenta: String(m.cuenta).trim(), intento: Date.now() } });
+      const r = await subirCelular(false, true);
+      if (r.ok || m.soloSilencio) return r;
+    }
+    return subirCelular(true);
+  })().then(respond);
   return true;
 });

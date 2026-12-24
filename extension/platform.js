@@ -117,6 +117,11 @@
     if (event.data.tipo === 'no-contactar') pedir({ tipo: 'st-no-contactar', telefono: event.data.telefono, nombre: event.data.nombre, email: event.data.email, frase: event.data.frase, quitar: Boolean(event.data.quitar), origen: 'manual' }, () => publicarNoContactar());
     if (event.data.tipo === 'bandejas-leer') pedir({ tipo: 'st-bandejas-pedir', cola: event.data.cola, modo: event.data.modo }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'bandejas-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
   });
+  // AdmisionGo Celular: conectar Google desde la web con la cuenta indicada (se guarda solo en este PC).
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'celular-conectar') return;
+    pedir({ tipo: 'st-celular-conectar', cuenta: event.data.cuenta || '', soloSilencio: Boolean(event.data.soloSilencio) }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'celular-respuesta', ...(r || {}), error: r?.error || err || '' }, '*'));
+  });
   // «Configuración recomendada» en AdmisionGo: la cápsula olvida tamaño, plegado y lugares propios y vuelve a los recomendados.
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'capsula-recomendada') return;
