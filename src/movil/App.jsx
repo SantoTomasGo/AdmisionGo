@@ -1,0 +1,300 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { conectar, conectadoAntes, leer, tieneToken } from './drive.js';
+import { locales, registrar, sincronizar } from './registros.js';
+import { catalogo, plantillas as plApi } from '../lib/datos.js';
+import { generar, ordenarPlantillas } from '../lib/mensajes.js';
+import { esOnline } from '../lib/carreras.js';
+import { compartirEnCelular } from '../lib/whatsapp.js';
+import { copiarTexto } from '../lib/portapapeles.js';
+import { generoPostulante } from '../lib/nombres.js';
+import { ETAPA, TIPIFICACIONES, TIPIFICACION, enDias } from '../lib/seguimiento.js';
+import { fechaHora } from '../lib/formato.js';
+import { descuentoCampana } from '../lib/campana.js';
+import { Cuerpo, buscar, fichaDe, sinNumero, useAcciones } from '../components/GuiaAdmision.jsx';
+import Admision from '../pages/Admision.jsx';
+
+// AdmisionGo Móvil (Eduardo, 24-12-2026): versión paralela para el celular. No reemplaza ni cambia la de
+// escritorio. Datos centralizados en el Drive privado del ejecutivo: el PC (extensión) sube clientes,
+// historial y monitoreo; el celular registra gestiones y el PC las anota en AdmisionGo.
+// En el celular nada se envía solo: WhatsApp se abre con «Compartir» y el ejecutivo elige el contacto.
+
+const nueve = (t) => String(t || '').replace(/\D/g, '').slice(-9);
+const hace = (t) => { const m = Math.round((Date.now() - new Date(t).getTime()) / 60000); return m < 1 ? 'recién' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; };
+const CANAL = { whatsapp: 'WhatsApp', outlook: 'Correo', llamada: 'Llamada', nota: 'Nota', sistema: 'Registro', otro: 'Otro' };
+const PESTANAS = [['hoy', 'Hoy', '📊'], ['clientes', 'Clientes', '👥'], ['atender', 'Atender', '💬'], ['guia', 'Guía', '📘']];
+
+function Tel({ t }) {
+  const d = nueve(t);
+  return d.length === 9 ? <a className="mv-tel" href={`tel:+56${d}`}>📞 +56 {d}</a> : null;
+}
+
+// ---------- Hoy: monitoreo del PC (masivo, cola, bandejas) ----------
+function Hoy({ res, recargar }) {
+  if (!res) return <div className="mv-card"><h2>Aún no hay resumen del PC</h2><p className="mv-suave">En el PC, la extensión lo sube cada 10 minutos mientras Edge esté abierto (botón «📱 Celular» de la extensión).</p><button className="mv-b sec" onClick={recargar}>Revisar de nuevo</button></div>;
+  const viejo = Date.now() - res.fecha > 30 * 60000;
+  const ultimo = res.log?.at(-1);
+  return (
+    <>
+      <div className="mv-card">
+        <p className="mv-suave">Resumen del PC · {hace(res.fecha)} · {fechaHora(res.fecha)}{viejo ? ' · ⚠ el PC no actualiza hace más de 30 min' : ''}</p>
+        <div className="mv-estado"><span className={`mv-punto ${res.recorriendo ? 'on' : ''}`} />{res.recorriendo ? 'Masivo trabajando' : 'Masivo detenido'}</div>
+        {ultimo && <p className="mv-suave">{ultimo.s} · {ultimo.d}<br />{fechaHora(ultimo.t)}</p>}
+        <div className="mv-cifras">
+          <div><b>{res.wspHoy}</b><span>WhatsApp Web hoy</span></div>
+          <div><b>{res.cola?.length || 0}</b><span>En cola</span></div>
+          <div><b>{res.porTipificar?.length || 0}</b><span>Por tipificar</span></div>
+          <div><b>{res.bajas}</b><span>Pidieron baja</span></div>
+        </div>
+      </div>
+      {Object.entries(res.bandejas || {}).map(([origen, b]) => {
+        const leads = b.leads || [];
+        const resp = leads.filter((l) => !l.baja && (/pendiente/i.test(l.estado) || (l.ultimo && l.ultimo.dir !== 'out')));
+        return (
+          <div key={origen} className="mv-card">
+            <h2>Bandeja {origen === 'meta' ? 'Meta' : 'Outbound'} · {leads.length}</h2>
+            <p className="mv-suave">Leída {b.fecha ? `${hace(b.fecha)} · ${fechaHora(b.fecha)}` : '—'} · {resp.length} por responder</p>
+            <ul className="mv-lista">{(resp.length ? resp : []).map((l, i) => (
+              <li key={i}><b>{l.nombre}</b> <Tel t={l.telefono} /><small>{l.columna}{l.carrera ? ` · ${l.carrera}` : ''}</small>
+                {l.ultimo && <small>{l.ultimo.dir === 'out' ? 'Tú' : 'Cliente'}{l.ultimo.hace ? ` (${l.ultimo.hace})` : ''}: {l.ultimo.texto}</small>}</li>
+            ))}{!resp.length && <li className="mv-suave">Nada por responder</li>}</ul>
+          </div>
+        );
+      })}
+      {res.cola?.length > 0 && <div className="mv-card"><h2>WhatsApp en cola · {res.cola.length}</h2><ul className="mv-lista">{res.cola.map((x, i) => <li key={i}><b>{x.nombre}</b> <Tel t={x.telefono} /><small>en cola desde {fechaHora(x.desde)}</small></li>)}</ul></div>}
+      {res.porTipificar?.length > 0 && <div className="mv-card"><h2>Por tipificar · {res.porTipificar.length}</h2><ul className="mv-lista">{res.porTipificar.map((x, i) => <li key={i}><b>{x.nombre}</b> <Tel t={x.telefono} /><small>{fechaHora(x.fecha)}</small></li>)}</ul></div>}
+      <div className="mv-card"><details><summary>Registro del masivo (últimos {res.log?.length || 0})</summary><ul className="mv-lista">{[...(res.log || [])].reverse().map((e, i) => <li key={i}>{e.s}<small>{e.d} · {fechaHora(e.t)}</small></li>)}</ul></details></div>
+    </>
+  );
+}
+
+// ---------- Clientes ----------
+function Registrar({ cli, alListo }) {
+  const [canal, setCanal] = useState('llamada');
+  const [tip, setTip] = useState('');
+  const [nota, setNota] = useState('');
+  const t = TIPIFICACION[tip];
+  const guardar = () => {
+    registrar({ canal, nombre: cli.nombre, telefono: nueve(cli.telefono), email: cli.email || '', carrera: cli.carrera || '', asunto: t ? t.nombre : 'Gestión desde el celular', contenido: nota.trim() || (t ? t.nombre : ''), ...(t?.etapa ? { etapa: t.etapa } : {}), ...(t ? { proximo: t.dias ? enDias(t.dias) : null } : {}) });
+    alListo();
+  };
+  return (
+    <div className="mv-card mv-form">
+      <h2>Registrar gestión</h2>
+      <div className="mv-seg">{[['llamada', 'Llamada'], ['whatsapp', 'WhatsApp'], ['nota', 'Nota']].map(([id, n]) => <button key={id} className={canal === id ? 'on' : ''} onClick={() => setCanal(id)}>{n}</button>)}</div>
+      <label>Resultado<select value={tip} onChange={(e) => setTip(e.target.value)}><option value="">Sin tipificar</option>{TIPIFICACIONES.map((x) => <option key={x.id} value={x.id}>{x.nombre}</option>)}</select></label>
+      <label>Nota<textarea rows={3} value={nota} onChange={(e) => setNota(e.target.value)} placeholder="Qué conversaron, qué quedó pendiente" /></label>
+      {t && <p className="mv-suave">Etapa: {t.etapa ? ETAPA[t.etapa]?.nombre : 'sin cambio'} · próximo contacto: {t.dias ? fechaHora(enDias(t.dias)) : 'ninguno'}</p>}
+      <button className="mv-b" onClick={guardar}>Guardar (fecha y hora de ahora)</button>
+    </div>
+  );
+}
+
+function Cliente({ cli, volver, atender, alRegistrar }) {
+  const [form, setForm] = useState(false);
+  const propios = locales().filter((x) => nueve(x.telefono) === nueve(cli.telefono) && nueve(cli.telefono));
+  const hist = [...(cli.hist || []).map((h) => ({ f: h.f, c: h.c, a: h.a, t: h.t })), ...propios.map((x) => ({ f: x.fecha, c: x.canal, a: x.asunto, t: x.contenido, movil: true, subido: x.subido }))]
+    .sort((a, b) => String(b.f).localeCompare(String(a.f)));
+  const etapa = ETAPA[cli.estado];
+  const baja = /NO CONTACTAR/i.test(cli.obs || '') || cli.estado === 'descartado';
+  return (
+    <>
+      <button className="mv-volver" onClick={volver}>← Clientes</button>
+      <div className="mv-card">
+        <h2>{cli.nombre || 'Sin nombre'}</h2>
+        {etapa && <span className="mv-etapa" style={{ color: etapa.color, background: etapa.fondo }}>{etapa.nombre}</span>}
+        {baja && <p className="mv-alerta">⛔ Revisar antes de contactar: {cli.estado === 'descartado' ? 'etapa Desiste' : 'pidió la baja'}.</p>}
+        <p><Tel t={cli.telefono} />{cli.email && <><br /><span className="mv-suave">{cli.email}</span></>}</p>
+        {cli.carrera && <p>🎓 {cli.carrera}</p>}
+        {cli.proximo && <p>⏰ Próximo contacto: <b>{fechaHora(cli.proximo)}</b></p>}
+        {cli.obs && <p className="mv-suave">{cli.obs}</p>}
+        <div className="mv-fila">
+          <button className="mv-b" onClick={() => atender(cli)}>💬 Escribirle</button>
+          <button className="mv-b sec" onClick={() => setForm(!form)}>📝 Registrar</button>
+        </div>
+      </div>
+      {form && <Registrar cli={cli} alListo={() => { setForm(false); alRegistrar(); }} />}
+      <div className="mv-card">
+        <h2>Historial · {hist.length}</h2>
+        <ol className="mv-hist">{hist.map((h, i) => (
+          <li key={i}><time>{fechaHora(h.f)}</time><b>{CANAL[h.c] || h.c} · {h.a}</b>{h.t && h.t !== h.a && <p>{h.t}</p>}{h.movil && <small>{h.subido ? 'Registrado en el celular' : 'En el celular, se sube al conectar'}</small>}</li>
+        ))}{!hist.length && <li className="mv-suave">Sin gestiones registradas.</li>}</ol>
+      </div>
+    </>
+  );
+}
+
+function Clientes({ datos, abrir, rev }) {
+  const [q, setQ] = useState('');
+  const [filtro, setFiltro] = useState('hoy');
+  const lista = useMemo(() => {
+    const hoy = new Date(); hoy.setHours(23, 59, 59, 999);
+    let l = datos?.clientes || [];
+    if (q.trim()) l = l.map((c) => ({ c, p: buscar(q, c.nombre, c.telefono, c.email, c.carrera, nueve(c.telefono)) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p).map((x) => x.c);
+    else if (filtro === 'hoy') l = l.filter((c) => c.proximo && new Date(c.proximo) <= hoy && !['matriculado', 'descartado'].includes(c.estado)).sort((a, b) => String(a.proximo).localeCompare(String(b.proximo)));
+    else l = [...l].sort((a, b) => String(b.hist?.[0]?.f || b.act).localeCompare(String(a.hist?.[0]?.f || a.act)));
+    return l.slice(0, 150);
+  }, [datos, q, filtro, rev]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!datos) return <div className="mv-card"><h2>Aún no hay clientes del PC</h2><p className="mv-suave">Abre AdmisionGo en el PC con la extensión activa: en unos 10 minutos la copia de tus clientes queda disponible aquí.</p></div>;
+  return (
+    <>
+      <div className="mv-card mv-buscar">
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar nombre, teléfono o carrera (acepta faltas)" />
+        {!q && <div className="mv-seg">{[['hoy', 'Contactar hoy'], ['todos', 'Recientes']].map(([id, n]) => <button key={id} className={filtro === id ? 'on' : ''} onClick={() => setFiltro(id)}>{n}</button>)}</div>}
+        <p className="mv-suave">{datos.clientes?.length || 0} clientes · copia del PC {hace(datos.fecha)} ({fechaHora(datos.fecha)})</p>
+      </div>
+      <ul className="mv-clientes">{lista.map((c) => {
+        const u = c.hist?.[0];
+        return (
+          <li key={c.id}><button onClick={() => abrir(c)}>
+            <b>{c.nombre || nueve(c.telefono)}</b>
+            <small>{[c.carrera, ETAPA[c.estado]?.nombre].filter(Boolean).join(' · ')}</small>
+            {u && <small>Última: {CANAL[u.c] || u.c} · {fechaHora(u.f)}</small>}
+            {c.proximo && <small className="mv-prox">⏰ {fechaHora(c.proximo)}</small>}
+          </button></li>
+        );
+      })}{!lista.length && <li className="mv-suave mv-card">{q ? 'Sin resultados.' : filtro === 'hoy' ? 'No hay contactos pendientes para hoy.' : 'Sin clientes.'}</li>}</ul>
+    </>
+  );
+}
+
+// ---------- Atender: mensaje con plantilla, compartir por WhatsApp y registrar ----------
+function Atender({ inicial, perfil, alRegistrar }) {
+  const [cli, setCli] = useState({ nombre: '', telefono: '', email: '', carrera: '', genero: '' });
+  const [carreras, setCarreras] = useState([]);
+  const [plantillas, setPlantillas] = useState([]);
+  const [carreraId, setCarreraId] = useState('');
+  const [valores, setValores] = useState([]);
+  const [plId, setPlId] = useState('');
+  const [texto, setTexto] = useState(null);
+  const [aviso, setAviso] = useState('');
+  const [verFicha, setVerFicha] = useState(false);
+  const { acciones } = useAcciones();
+
+  useEffect(() => {
+    catalogo.carreras().then((l) => setCarreras(l.filter(esOnline).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')))).catch(() => {});
+    plApi.lista().then((l) => setPlantillas(l.filter((p) => p.canal === 'whatsapp').sort(ordenarPlantillas))).catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (!inicial) return;
+    setCli({ nombre: inicial.nombre || '', telefono: nueve(inicial.telefono), email: inicial.email || '', carrera: inicial.carrera || '', genero: '' });
+    setTexto(null); setAviso('');
+  }, [inicial]);
+  useEffect(() => {
+    if (!carreras.length) return;
+    const c = carreras.find((x) => x.id === inicial?.carrera_id) || (cli.carrera ? carreras.find((x) => fichaDe(x) && fichaDe(x) === fichaDe({ nombre: cli.carrera })) : null);
+    if (c) setCarreraId(c.id);
+  }, [carreras, inicial]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setValores([]); if (carreraId) catalogo.valores(carreraId).then(setValores).catch(() => {}); }, [carreraId]);
+
+  const carrera = carreras.find((c) => c.id === carreraId) || null;
+  const pl = plantillas.find((p) => p.id === plId) || null;
+  const postulante = { ...cli, genero: cli.genero || generoPostulante(cli) || 'n' };
+  const gen = pl && cli.nombre.trim() ? generar({ tipo: pl.categoria, canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: {}, extra: { plantilla_id: pl.id } }) : null;
+  const faltaCarrera = (gen?.faltan || []).some((x) => /carrera|valores/i.test(x));
+  const final = texto ?? gen?.texto ?? '';
+  useEffect(() => { setTexto(null); }, [plId, carreraId, cli.nombre, cli.genero]);
+  const ficha = fichaDe(carrera);
+  const campana = descuentoCampana(carrera?.nombre);
+
+  const compartir = async () => {
+    const r = await compartirEnCelular(final);
+    setAviso(r.motivo);
+    if (r.ok) {
+      registrar({ canal: 'whatsapp', nombre: cli.nombre.trim(), telefono: nueve(cli.telefono), email: cli.email || '', carrera: carrera?.nombre || cli.carrera || '', asunto: pl?.nombre || 'WhatsApp desde el celular', contenido: final });
+      alRegistrar();
+    }
+  };
+
+  return (
+    <>
+      <div className="mv-card mv-form">
+        <h2>Cliente</h2>
+        <label>Nombre<input value={cli.nombre} onChange={(e) => setCli({ ...cli, nombre: e.target.value })} placeholder="Nombre del postulante" /></label>
+        <label>Teléfono<input value={cli.telefono} inputMode="tel" onChange={(e) => setCli({ ...cli, telefono: e.target.value })} placeholder="9 dígitos" /></label>
+        <div className="mv-seg">{[['f', 'Ella'], ['m', 'Él'], ['n', 'Neutro']].map(([g, n]) => <button key={g} className={postulante.genero === g ? 'on' : ''} onClick={() => setCli({ ...cli, genero: g })}>{n}</button>)}</div>
+        <label>Carrera online<select value={carreraId} onChange={(e) => setCarreraId(e.target.value)}><option value="">Sin carrera</option>{carreras.map((c) => <option key={c.id} value={c.id}>{c.nombre} · {c.institucion}</option>)}</select></label>
+        {cli.carrera && !carrera && <p className="mv-suave">El PC indica: {cli.carrera}</p>}
+        {ficha && <button className="mv-b sec" onClick={() => setVerFicha(!verFicha)}>{verFicha ? 'Ocultar datos de la carrera' : '📘 Ver datos de la carrera'}</button>}
+      </div>
+      {ficha && verFicha && (
+        <div className="mv-card adm-s">
+          <div className="adm-cab"><h3>{sinNumero(ficha.t)}</h3>{acciones('ficha', sinNumero(ficha.t), ficha.lineas, true)}</div>
+          {campana && <p className="mv-camp">Campaña {campana.porcentaje}% · {campana.condicion}</p>}
+          <Cuerpo lineas={ficha.lineas} />
+        </div>
+      )}
+      <div className="mv-card mv-form">
+        <h2>Mensaje</h2>
+        <label>Plantilla<select value={plId} onChange={(e) => setPlId(e.target.value)}><option value="">Elegir plantilla…</option>{plantillas.map((p) => <option key={p.id} value={p.id}>{p.categoria === 'remarketing' ? 'Remarketing · ' : ''}{p.nombre}</option>)}</select></label>
+        {!cli.nombre.trim() && <p className="mv-suave">Escribe el nombre para armar el mensaje.</p>}
+        {faltaCarrera && <p className="mv-alerta">Esta plantilla nombra la carrera: elígela arriba.</p>}
+        {gen && <textarea className="mv-msg" rows={12} value={final} onChange={(e) => setTexto(e.target.value)} />}
+        {gen && <div className="mv-fila">
+          <button className="mv-b wsp" disabled={!final.trim() || faltaCarrera} onClick={compartir}>Compartir por WhatsApp</button>
+          <button className="mv-b sec" disabled={!final.trim()} onClick={() => copiarTexto(final).then(() => setAviso('Mensaje copiado.'))}>Copiar</button>
+        </div>}
+        {aviso && <p className="mv-suave">{aviso}</p>}
+        <p className="mv-suave">En el celular no se envía nada solo: eliges WhatsApp y el contacto. Al compartir, la gestión queda registrada con fecha y hora.</p>
+      </div>
+    </>
+  );
+}
+
+// ---------- App ----------
+export default function App() {
+  const [listo, setListo] = useState(tieneToken());
+  const [error, setError] = useState('');
+  const [tab, setTab] = useState(() => sessionStorage.getItem('mv-tab') || 'hoy');
+  const [res, setRes] = useState(null);
+  const [datos, setDatos] = useState(null);
+  const [cliente, setCliente] = useState(null);
+  const [aAtender, setAAtender] = useState(null);
+  const [cargando, setCargando] = useState(false);
+  const [rev, setRev] = useState(0);
+  const [sync, setSync] = useState('');
+
+  const cargar = useCallback(async () => {
+    setCargando(true); setError('');
+    try {
+      const [r, d] = await Promise.all([leer('admisiongo-celular.json'), leer('admisiongo-clientes.json')]);
+      setRes(r); setDatos(d);
+      const s = await sincronizar(); if (s.subidos) setSync(`${s.subidos} gestión(es) enviada(s) al PC`);
+    } catch (e) { setError(e.message); }
+    setCargando(false);
+  }, []);
+  const entrar = async (interactivo) => { try { await conectar(interactivo); setListo(true); } catch (e) { setError(`No se pudo conectar: ${e.message}`); } };
+  useEffect(() => { if (!listo && conectadoAntes()) entrar(false); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (listo) cargar(); }, [listo, cargar]);
+  useEffect(() => { sessionStorage.setItem('mv-tab', tab); window.scrollTo(0, 0); }, [tab, cliente]);
+  // Cada 5 minutos con la app abierta: vuelve a leer y sube lo pendiente.
+  useEffect(() => { if (!listo) return undefined; const t = setInterval(cargar, 5 * 60000); return () => clearInterval(t); }, [listo, cargar]);
+  const alRegistrar = () => { setRev((x) => x + 1); sincronizar().then((s) => setSync(s.subidos ? 'Gestión guardada y enviada al PC' : '')).catch(() => setSync('Gestión guardada en el celular; se enviará al PC al tener señal')); };
+  const pendientes = locales().filter((x) => !x.subido).length;
+
+  return (
+    <div className="mv">
+      <header className="mv-top">
+        <img src="../logos/admisiongo-icono.png" alt="" />
+        <div><b>AdmisionGo Móvil</b><small>{datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small></div>
+        {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
+      </header>
+      <main className="mv-main">
+        {error && <p className="mv-alerta">{error}</p>}
+        {sync && <p className="mv-ok" onClick={() => setSync('')}>{sync}</p>}
+        {!listo && tab !== 'guia' ? (
+          <div className="mv-card"><h2>Conecta tu cuenta de Google</h2>
+            <p className="mv-suave">Usa la misma cuenta con que conectaste «📱 Celular» en la extensión del PC. Tus clientes y el monitoreo quedan en una carpeta privada de tu Drive que solo ve esta app.</p>
+            <button className="mv-b" onClick={() => entrar(true)}>Conectar con Google</button>
+            <p className="mv-suave">La Guía de Admisión funciona sin conectar.</p>
+          </div>
+        ) : tab === 'hoy' ? <Hoy res={res} recargar={cargar} />
+          : tab === 'clientes' ? (cliente
+            ? <Cliente cli={cliente} volver={() => setCliente(null)} atender={(c) => { setAAtender({ ...c }); setCliente(null); setTab('atender'); }} alRegistrar={alRegistrar} />
+            : <Clientes datos={datos} abrir={setCliente} rev={rev} />)
+            : tab === 'atender' ? <Atender inicial={aAtender} perfil={datos?.perfil || {}} alRegistrar={alRegistrar} />
+              : <div className="mv-guia"><Admision /></div>}
+      </main>
+      <nav className="mv-nav">{PESTANAS.map(([id, n, ic]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => { setTab(id); if (id !== 'clientes') setCliente(null); }}><span>{ic}</span>{n}</button>)}</nav>
+    </div>
+  );
+}

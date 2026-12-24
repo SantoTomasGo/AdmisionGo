@@ -204,6 +204,11 @@
     for (const [k, f] of Object.entries(event.data.items || {})) if (!t[k] || t[k] < f) t[k] = f;
     await chrome.storage.local.set({ admisiongoTrabajados: t }).catch(() => {});
   });
+  // AdmisionGo Móvil: copia de clientes e historial que la extensión sube al Drive privado (celular.js).
+  window.addEventListener('message', async (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'respaldo-movil' || !event.data.datos) return;
+    await chrome.storage.local.set({ admisiongoRespaldoMovil: event.data.datos }).catch(() => {});
+  });
   // Recorrido de la base controlado desde AdmisionGo.
   window.addEventListener('message', async (event) => {
     if (event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'recorrido') return;

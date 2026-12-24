@@ -151,10 +151,21 @@ function Plataforma() {
       }
       window.postMessage({ fuente: 'admision-st', tipo: 'trabajados', items }, '*');
     }).catch(() => {});
+    // AdmisionGo Móvil (24-12-2026): copia de clientes e historial (con fecha y hora) para la extensión,
+    // que la guarda en el Drive privado del ejecutivo. No cambia nada en esta pantalla.
+    const respaldoMovil = () => Promise.all([postApi.lista(), intApi.todas(), perfilApi.mio()]).then(([l, todas, pf]) => {
+      const hist = {};
+      for (const i of todas) { const h = (hist[i.postulante_id] ||= []); if (h.length < 25) h.push({ f: i.created_at, c: i.canal, a: i.asunto || '', t: String(i.contenido || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 400) }); }
+      const clientes = l.map((p) => ({ id: p.id, nombre: p.nombre || '', telefono: p.telefono || '', email: p.email || '', carrera: p.carreras?.nombre || '', carrera_id: p.carrera_id || '', estado: p.estado || '', proximo: p.proximo_seguimiento || '', obs: String(p.observaciones || '').slice(0, 400), act: p.updated_at || '', hist: hist[p.id] || [] }));
+      const perfil = { nombre: pf?.nombre || '', cargo: pf?.cargo || '', telefono: pf?.telefono || '', whatsapp: pf?.whatsapp || '', correo: pf?.correo || '', institucion_firma: pf?.institucion_firma || '', sede: pf?.sede || '' };
+      window.postMessage({ fuente: 'admision-st', tipo: 'respaldo-movil', datos: { fecha: Date.now(), perfil, clientes } }, '*');
+    }).catch(() => {});
+    const tm0 = setTimeout(respaldoMovil, 8000);
+    const tm = setInterval(respaldoMovil, 5 * 60000);
     const t0 = setTimeout(trabajados, 3000);
     const ti = setInterval(trabajados, 5 * 60000);
     window.addEventListener('st-datos-externos', trabajados);
-    return () => { clearTimeout(t0); clearInterval(ti); window.removeEventListener('st-datos-externos', trabajados); window.removeEventListener('st-datos-externos', f); window.removeEventListener('message', m); };
+    return () => { clearTimeout(t0); clearInterval(ti); clearTimeout(tm0); clearInterval(tm); window.removeEventListener('st-datos-externos', trabajados); window.removeEventListener('st-datos-externos', f); window.removeEventListener('message', m); };
   }, []);
 
   if (!perfil) return <div className="vacio">Cargando…</div>;

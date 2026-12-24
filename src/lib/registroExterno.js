@@ -35,6 +35,10 @@ export async function incorporarExternos(items = []) {
         const p = await postulantes.uno(pid);
         await postulantes.guardar({ ...p, estado: !p.estado || p.estado === 'nuevo' ? 'contactado' : p.estado, proximo_seguimiento: enDias(1, new Date(it.fecha)) });
       }
+      if (it.etapa || it.proximo) {
+        const p = await postulantes.uno(pid);
+        await postulantes.guardar({ ...p, ...(it.etapa ? { estado: it.etapa } : {}), ...(it.proximo ? { proximo_seguimiento: it.proximo } : {}) });
+      }
       hechos.push(it.id);
     } catch { /* se reintenta la próxima vez */ }
   }

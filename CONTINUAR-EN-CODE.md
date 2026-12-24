@@ -659,3 +659,12 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Pedido de Eduardo pendiente (tarea grande, aparte): versión móvil completa de AdmisionGo sin tocar escritorio, y monitor de la actividad de WhatsApp Web entre varios números con historial cronológico.
 - 2.13.150: la columna Guía encuentra la carrera por el slug de su ficha oficial (y por nombre, con «Plan de Continuidad de Estudios» = P/C). Probado en copia local 2.13.149: la columna aparece (4.ª columna 380 px en pantalla ancha); faltaba la coincidencia de P/C.
 - 2.13.151: títulos de la guía sin el número de sección (3.2…). Probado en local 2.13.150: ficha Contador Auditor P/C con valores, cuota, campaña 15% y matriz; buscador encuentra «extrangero».
+
+## 24-12-2026 · AdmisionGo Móvil (Web 2.13.152 / Extensión 3.0.132)
+- App aparte para el celular: https://santotomasgo.github.io/AdmisionGo/movil/ (movil/index.html + src/movil/). Instalable (manifest + sw con alcance /movil/). La plataforma de escritorio no cambia (solo se agregó la segunda entrada en vite.config.js).
+- Pestañas: Hoy (monitoreo del masivo, bandejas, cola, por tipificar), Clientes (buscar con faltas, «Contactar hoy», ficha con historial cronológico con día y hora, Llamar, Registrar gestión con tipificación), Atender (plantillas de WhatsApp + datos de la carrera; «Compartir por WhatsApp» con la función del teléfono, nunca envía solo), Guía (la misma de #/admision).
+- Datos centralizados en el Drive privado (appDataFolder, misma cuenta y client ID que /celular/):
+  - AdmisionGo (App.jsx, cada 5 min) → postMessage respaldo-movil → platform.js → admisiongoRespaldoMovil → celular.js sube admisiongo-clientes.json (clientes + últimas 25 gestiones c/u + perfil).
+  - Celular → admisiongo-movil-registros.json → celular.js (cada 10 min) → admisiongoRegistroExterno → AdmisionGo lo anota (registroExterno.js acepta etapa y proximo).
+- Extensión: permiso unlimitedStorage para la copia de clientes.
+- Límite real: en el celular no hay extensión, así que no hay envío automático, masivo ni lectura del CRM; eso sigue en el PC y se ve en «Hoy».

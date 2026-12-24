@@ -59,6 +59,44 @@ async function api(tk, url, op = {}) {
   return r.json();
 }
 
+// AdmisionGo Móvil (24-12-2026): además del resumen, la extensión sube la copia de clientes e historial
+// que le entrega AdmisionGo (platform.js → admisiongoRespaldoMovil) y baja lo que el ejecutivo registró en
+// el celular (admisiongo-movil-registros.json) para anotarlo en AdmisionGo como registro externo.
+const CLIENTES = 'admisiongo-clientes.json';
+const REGISTROS = 'admisiongo-movil-registros.json';
+async function idArchivo(tk, nombre, crear) {
+  const l = await api(tk, `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent(`name='${nombre}'`)}&fields=files(id)`);
+  if (l.files?.[0]?.id || !crear) return l.files?.[0]?.id || '';
+  return (await api(tk, 'https://www.googleapis.com/drive/v3/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: nombre, parents: ['appDataFolder'] }) })).id;
+}
+async function sincronizarMovil(tk) {
+  const s = await chrome.storage.local.get(['admisiongoRespaldoMovil', 'admisiongoMovilSubido', 'admisiongoMovilVistos', 'admisiongoRegistroExterno']);
+  let subidos = 0, traidos = 0;
+  const r = s.admisiongoRespaldoMovil;
+  if (r?.fecha && r.fecha !== s.admisiongoMovilSubido) {
+    const id = await idArchivo(tk, CLIENTES, true);
+    await api(tk, `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(r) });
+    await chrome.storage.local.set({ admisiongoMovilSubido: r.fecha });
+    subidos = r.clientes?.length || 0;
+  }
+  const idr = await idArchivo(tk, REGISTROS, false);
+  if (idr) {
+    const d = await api(tk, `https://www.googleapis.com/drive/v3/files/${idr}?alt=media`).catch(() => ({}));
+    const vistos = new Set(s.admisiongoMovilVistos || []);
+    const nuevos = (d.items || []).filter((x) => x?.id && !vistos.has(x.id));
+    if (nuevos.length) {
+      const cola = s.admisiongoRegistroExterno || [];
+      const ya = new Set(cola.map((x) => x.id));
+      await chrome.storage.local.set({
+        admisiongoRegistroExterno: [...cola, ...nuevos.filter((x) => !ya.has(x.id))],
+        admisiongoMovilVistos: [...vistos, ...nuevos.map((x) => x.id)].slice(-2000),
+      });
+      traidos = nuevos.length;
+    }
+  }
+  return { subidos, traidos };
+}
+
 export async function subirCelular(interactivo = false, forzar = false) {
   const { admisiongoCelular: c = {} } = await chrome.storage.local.get('admisiongoCelular');
   if (forzar) c.intento = 0;
@@ -79,9 +117,10 @@ export async function subirCelular(interactivo = false, forzar = false) {
       id = meta.id;
     }
     await api(tk, `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: cuerpo });
+    const movil = await sincronizarMovil(tk).catch((e) => ({ error: e.message }));
     const { admisiongoCelular: c2 = {} } = await chrome.storage.local.get('admisiongoCelular');
-    await chrome.storage.local.set({ admisiongoCelular: { ...c2, archivo: id, ultimo: Date.now(), error: '' } });
-    return { ok: true };
+    await chrome.storage.local.set({ admisiongoCelular: { ...c2, archivo: id, ultimo: Date.now(), error: movil?.error ? `móvil: ${movil.error}` : '' } });
+    return { ok: true, movil };
   } catch (e) {
     const { admisiongoCelular: c2 = {} } = await chrome.storage.local.get('admisiongoCelular');
     const sinPermiso = /interaction_required|login_required|consent_required|did not approve|401/.test(e.message);
