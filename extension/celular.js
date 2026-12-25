@@ -32,6 +32,15 @@ async function token(interactivo) {
 }
 
 const corto = (t, n = 220) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+// Réplica del masivo para el celular: configuración guardada, a quiénes va (página actual del CRM) y mensajes.
+async function vistaMasivo() {
+  const v = await Promise.race([alCrm('vista'), new Promise((ok) => setTimeout(() => ok({ error: 'el CRM no respondió' }), 6000))]).catch((e) => ({ error: e.message }));
+  if (!v || v.error) return { error: v?.error || 'sin respuesta' };
+  const msg = (x) => (x ? { plantilla: x.plantilla || '', modo: x.modo || '', asunto: corto(x.asunto, 160), texto: String(x.texto || '').slice(0, 1500) } : null);
+  return { fecha: Date.now(), config: v.config, corriendo: !!v.corriendo, pausado: !!v.pausado, wspHoy: v.wspHoy || 0, quedanHoy: v.quedanHoy, segWeb: v.segWeb, enRemarketing: !!v.enRemarketing, pagina: v.pagina || 0,
+    leads: (v.leads || []).slice(0, 200).map((l) => ({ nombre: corto(l.nombre, 60), telefono: l.telefono || '', estado: l.estado || '', va: !!l.va, motivo: l.motivo || '' })),
+    mensajes: { whatsapp: msg(v.mensajes?.whatsapp), outlook: msg(v.mensajes?.outlook) } };
+}
 async function armarResumen() {
   const s = await chrome.storage.local.get(['admisiongoLog', 'admisiongoRecorriendo', 'admisiongoColaWsp', 'admisiongoPorTipificar', 'admisiongoNoContactar', 'admisiongoWspDiario', 'admisiongoBandejas', 'admisiongoOrdenesHechas']);
   const log = (s.admisiongoLog || []).filter((e) => !/espero hasta|pausa humana/.test(`${e.stage} ${e.detail}`)).slice(-60).map((e) => ({ t: e.t, s: corto(e.stage, 80), d: corto(e.detail, 160) }));
@@ -51,6 +60,7 @@ async function armarResumen() {
     wspHoy: s.admisiongoWspDiario?.fecha === new Date().toLocaleDateString('sv-SE') ? s.admisiongoWspDiario.n || 0 : 0,
     bandejas,
     ordenes: (s.admisiongoOrdenesHechas || []).slice(-20),
+    masivo: await vistaMasivo(),
   };
 }
 
@@ -138,11 +148,11 @@ export async function subirCelular(interactivo = false, forzar = false) {
 // (tope diario, ritmo humano, bajas, alto ante avisos de WhatsApp).
 const ORDENES = 'admisiongo-movil-ordenes.json';
 const ACCIONES_CRM = { 'masivo-iniciar': 'iniciar', pausar: 'pausar', seguir: 'seguir', detener: 'detener', 'cola-enviar': 'repaso-cola' };
-async function alCrm(accion, telefono = '') {
+async function alCrm(accion, telefono = '', extra = {}) {
   const [tab] = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
   if (!tab) return { error: 'No hay pestaña del CRM abierta en el PC' };
-  if (accion === 'iniciar' || accion === 'repaso-cola') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
-  try { return (await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion, telefono })) || { ok: true }; }
+  if (accion === 'iniciar' || accion === 'iniciar-remoto' || accion === 'repaso-cola') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+  try { return (await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion, telefono, ...extra })) || { ok: true }; }
   catch { return { error: 'El CRM no responde en el PC (habría que recargarlo)' }; }
 }
 async function ejecutarOrden(o) {
@@ -151,7 +161,8 @@ async function ejecutarOrden(o) {
       const v = await alCrm('vista');
       if (v?.error) return v;
       if (v?.corriendo && !v.pausado) return { ok: true, msg: 'el masivo ya estaba trabajando' };
-      const r = await alCrm('iniciar');
+      const r = o.config ? await alCrm('iniciar-remoto', '', { config: o.config }) : await alCrm('iniciar');
+      if (r?.error && /no responde/.test(r.error) && o.config) return { ok: true, msg: 'el CRM pasó a la vista Remarketing y parte solo con tu configuración' };
       return r?.error ? r : { ok: true, msg: `masivo iniciado (${v?.leads?.length ?? '?'} clientes en la página, ${v?.wspHoy ?? 0} WhatsApp hechos hoy)` };
     }
     const r = await alCrm(ACCIONES_CRM[o.accion], o.telefono || '');
@@ -176,6 +187,7 @@ async function ejecutarOrden(o) {
     await chrome.tabs.create({ url: 'https://www.crmstol.com/flujo-outbound-sales-managers', active: true });
     return { ok: true, msg: 'leyendo Outbound y Meta (unos minutos)' };
   }
+  if (o.accion === 'masivo-config') { const r = await alCrm('config', '', { config: o.config || {} }); return r?.error ? r : { ok: true, msg: 'configuración guardada en el PC' }; }
   if (o.accion === 'resumen') return { ok: true, msg: 'resumen actualizado' };
   return { error: 'orden desconocida' };
 }

@@ -1,0 +1,107 @@
+import { useEffect, useMemo, useState } from 'react';
+import { plantillas as plApi } from '../lib/datos.js';
+import { ordenarPlantillas } from '../lib/mensajes.js';
+import { fechaHora } from '../lib/formato.js';
+
+// Réplica del masivo de la extensión en el celular (Eduardo, 25-12-2026): las mismas opciones que la cápsula del
+// CRM (gestiones, alto programado y plantillas), siempre a la vista lo que quedó guardado en el PC, a quiénes se
+// enviará y cuánto tardaría, antes de partir. Las protecciones fijas (tope diario, ritmo, bajas) no se cambian.
+const CLAVE = 'mv-config-masivo';
+const GESTIONES = [
+  ['gWeb', 'WhatsApp Web', 'Ficha y mensaje de la plantilla elegida, desde tu WhatsApp de la oficina.'],
+  ['wspCola', '↳ Dejar el WhatsApp Web en cola', 'No lo envía ahora: lo deja en «WhatsApp pendientes».'],
+  ['gCrm', 'WhatsApp del CRM', 'La plantilla del botón verde del CRM (si el lead tiene disponibles).'],
+  ['gCorreo', 'Correo por Outlook web', 'Si el lead tiene correo.'],
+  ['cerrar', 'Cerrar la ficha del lead', 'Al terminar cada lead.'],
+];
+const horaCorta = (t) => new Date(t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const soloElegibles = (c = {}) => ({ gWeb: !!c.gWeb, wspCola: !!c.wspCola, gCrm: !!c.gCrm, gCorreo: !!c.gCorreo, cerrar: c.cerrar !== false, alto: { modo: '', horas: 3, hora: '18:00', leads: 20, ...(c.alto || {}) }, plantillaWsp: c.plantillaWsp || '', plantillaCorreo: c.plantillaCorreo || '' });
+
+export default function ConfigMasivo({ masivo, orden, volver }) {
+  const guardada = useMemo(() => soloElegibles(masivo?.config), [masivo?.config]);
+  const [c, setC] = useState(() => { try { return { ...guardada, ...JSON.parse(localStorage.getItem(CLAVE) || 'null') }; } catch { return guardada; } });
+  const [pl, setPl] = useState([]);
+  useEffect(() => { plApi.lista().then((l) => setPl([...l].sort(ordenarPlantillas))).catch(() => {}); }, []);
+  useEffect(() => { localStorage.setItem(CLAVE, JSON.stringify(c)); }, [c]);
+  const set = (k, v) => setC((x) => ({ ...x, [k]: v, ...(k === 'gWeb' && !v ? { wspCola: false } : {}) }));
+  const setAlto = (k, v) => setC((x) => ({ ...x, alto: { ...x.alto, [k]: v } }));
+
+  if (!masivo || masivo.error) return (
+    <div className="mv-card"><button className="mv-volver" onClick={volver}>← Hoy</button><h2>Configuración del masivo</h2>
+      <p className="mv-alerta">El PC no mandó la configuración{masivo?.error ? `: ${masivo.error}` : ''}. Revisa que el CRM esté abierto en la oficina y presiona «↻ Actualizar resumen».</p></div>
+  );
+
+  const leads = masivo.leads || [];
+  const van = leads.filter((l) => l.va);
+  const saltan = leads.filter((l) => !l.va);
+  // Proyección (mismo cálculo que la extensión, aproximado): tope diario, alto y segundos por cliente.
+  const por = 30 + (c.gWeb && !c.wspCola ? masivo.segWeb || 120 : 0) + (c.gCrm ? 12 : 0) + (c.gCorreo ? 45 : 0);
+  let total = van.length, nota = 'de esta página del CRM; si no pones alto, sigue con las páginas siguientes';
+  if (c.alto.modo === 'leads') { total = Math.min(van.length, Number(c.alto.leads) || 20); nota = `alto después de ${c.alto.leads} leads`; }
+  let finAlto = 0;
+  if (c.alto.modo === 'horas') finAlto = Date.now() + Number(c.alto.horas || 3) * 3600000;
+  if (c.alto.modo === 'hora') { const [h, m] = c.alto.hora.split(':').map(Number); const d = new Date(); d.setHours(h, m, 0, 0); if (d <= new Date()) d.setDate(d.getDate() + 1); finAlto = d.getTime(); }
+  if (finAlto) { total = Math.min(van.length, Math.max(1, Math.floor((finAlto - Date.now()) / 1000 / por))); nota = `los que caben hasta las ${horaCorta(finAlto)}`; }
+  if (c.gWeb && !c.wspCola && masivo.quedanHoy != null && masivo.quedanHoy < total) { total = masivo.quedanHoy; nota = `tope diario de WhatsApp: te quedan ${masivo.quedanHoy} hoy`; }
+  const fin = Date.now() + total * por * 1000;
+  const tarde = new Date(fin).getHours() >= 21 || new Date(fin).getDate() !== new Date().getDate();
+  const ninguna = !c.gWeb && !c.gCrm && !c.gCorreo;
+  const cambiada = !igual(c, guardada);
+  const plWsp = pl.filter((p) => p.canal === 'whatsapp');
+  const plCorreo = pl.filter((p) => p.canal === 'outlook');
+  const nombrePl = (id) => pl.find((p) => p.id === id)?.nombre;
+  const mWsp = c.plantillaWsp ? nombrePl(c.plantillaWsp) : masivo.mensajes?.whatsapp?.plantilla;
+  const mCorreo = c.plantillaCorreo ? nombrePl(c.plantillaCorreo) : masivo.mensajes?.outlook?.plantilla;
+  const canales = [c.gWeb && (c.wspCola ? 'WhatsApp Web en cola' : 'WhatsApp Web'), c.gCrm && 'WhatsApp CRM', c.gCorreo && 'correo', 'tipificar', c.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');
+  const resumen = `${total} clientes · ${canales}${c.gWeb ? ` · WhatsApp: «${mWsp || 'la recordada en AdmisionGo'}»` : ''}${c.gCorreo ? ` · correo: «${mCorreo || 'la recordada'}»` : ''} · terminaría cerca de las ${horaCorta(fin)}`;
+  const iniciar = () => orden('masivo-iniciar', { config: { ...c, aceptarTarde: false } }, `¿Iniciar el masivo en el PC?\n\n${resumen}.\n\nPrimeros: ${van.slice(0, total).slice(0, 8).map((l) => l.nombre).join(', ')}${total > 8 ? '…' : ''}`);
+
+  return (
+    <>
+      <button className="mv-volver" onClick={volver}>← Hoy</button>
+      <div className="mv-card mv-form">
+        <h2>Configuración del masivo</h2>
+        <p className="mv-suave">Guardada en el PC: {fechaHora(masivo.fecha)}{cambiada ? ' · ⚠ tienes cambios sin guardar' : ' · coincide con lo que ves'}</p>
+        {masivo.corriendo && <p className="mv-alerta">El masivo está {masivo.pausado ? 'pausado' : 'trabajando'} ahora: los cambios se aplican al guardar.</p>}
+        <b>¿Qué gestiones hago en cada lead?</b>
+        {GESTIONES.map(([k, t, ayuda]) => (
+          <label key={k} className={`mv-chk ${k === 'wspCola' && !c.gWeb ? 'off' : ''}`}>
+            <input type="checkbox" checked={!!c[k]} disabled={k === 'wspCola' && !c.gWeb} onChange={(e) => set(k, e.target.checked)} />
+            <span><b>{t}</b><small>{ayuda}</small></span>
+          </label>
+        ))}
+        <label className="mv-chk off"><input type="checkbox" checked disabled /><span><b>Tipificar en el CRM (siempre)</b><small>Obligatorio después de cada envío.</small></span></label>
+        {ninguna && <p className="mv-alerta">Elige al menos un envío.</p>}
+
+        <b>⏱ Alto programado</b>
+        <div className="mv-seg">{[['', 'Sin alto'], ['leads', 'Leads'], ['horas', 'Horas'], ['hora', 'A una hora']].map(([m, n]) => <button key={m} className={c.alto.modo === m ? 'on' : ''} onClick={() => setAlto('modo', m)}>{n}</button>)}</div>
+        {c.alto.modo === 'leads' && <label>Detener después de<input type="number" min="1" inputMode="numeric" value={c.alto.leads} onChange={(e) => setAlto('leads', Number(e.target.value))} /></label>}
+        {c.alto.modo === 'horas' && <label>Detener después de (horas)<input type="number" min="0.5" step="0.5" inputMode="decimal" value={c.alto.horas} onChange={(e) => setAlto('horas', Number(e.target.value))} /></label>}
+        {c.alto.modo === 'hora' && <label>Detener a las<input type="time" value={c.alto.hora} onChange={(e) => setAlto('hora', e.target.value)} /></label>}
+
+        {c.gWeb && <label>Plantilla de WhatsApp<select value={c.plantillaWsp} onChange={(e) => set('plantillaWsp', e.target.value)}>
+          <option value="">La recordada en AdmisionGo{masivo.mensajes?.whatsapp?.plantilla ? ` («${masivo.mensajes.whatsapp.plantilla}»)` : ''}</option>
+          {plWsp.map((p) => <option key={p.id} value={p.id}>{p.categoria === 'remarketing' ? 'Remarketing · ' : ''}{p.nombre}</option>)}
+        </select></label>}
+        {c.gWeb && !c.plantillaWsp && masivo.mensajes?.whatsapp?.texto && <details><summary>Ver el mensaje que les llegará</summary><pre className="mv-pre">{masivo.mensajes.whatsapp.texto}</pre></details>}
+        {c.gCorreo && <label>Plantilla de correo<select value={c.plantillaCorreo} onChange={(e) => set('plantillaCorreo', e.target.value)}>
+          <option value="">La recordada en AdmisionGo{masivo.mensajes?.outlook?.plantilla ? ` («${masivo.mensajes.outlook.plantilla}»)` : ''}</option>
+          {plCorreo.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+        </select></label>}
+        <p className="mv-suave">Protecciones fijas (no se cambian): máximo 30 WhatsApp Web al día (hoy van {masivo.wspHoy}{masivo.quedanHoy != null ? `, quedan ${masivo.quedanHoy}` : ''}), 1 a 3 min al azar entre chats, pausas largas, salta contactados, trabajados en 7 días y bajas, y alto ante cualquier aviso de WhatsApp.</p>
+        <div className="mv-fila"><button className="mv-b sec" disabled={!cambiada || ninguna} onClick={() => orden('masivo-config', { config: c })}>💾 Guardar en el PC</button><button className="mv-b sec" disabled={!cambiada} onClick={() => setC(guardada)}>Descartar cambios</button></div>
+      </div>
+
+      <div className="mv-card">
+        <h2>A quiénes se enviará</h2>
+        {!masivo.enRemarketing && <p className="mv-alerta">El CRM no está en la vista Remarketing: al iniciar, la extensión va a Remarketing y la lista puede cambiar.</p>}
+        <p className={tarde ? 'mv-alerta' : 'mv-ok'}><b>{total} clientes</b> ({nota}) · ~{Math.round(por / 6) / 10} min c/u · terminaría cerca de las <b>{horaCorta(fin)}</b>{tarde ? '. Es después de las 21:00: pon un alto, el PC no parte así.' : ''}</p>
+        <ol className="mv-lista mv-quienes">{van.map((l, i) => <li key={l.telefono + i} className={i < total ? '' : 'fuera'}><b>{l.nombre}</b><small>{l.estado || 'sin estado'} · {String(l.telefono).slice(-9)}{i >= total ? ' · queda para después (alto o tope)' : ''}</small></li>)}</ol>
+        {saltan.length > 0 && <details><summary>Se saltan {saltan.length} (y por qué)</summary><ul className="mv-lista">{saltan.map((l, i) => <li key={i}>{l.nombre}<small>{l.motivo}</small></li>)}</ul></details>}
+        <p className="mv-suave">Lista de la página que el CRM tiene abierta en el PC ({masivo.pagina} leads en pantalla), leída {fechaHora(masivo.fecha)}.</p>
+        <button className="mv-b" disabled={ninguna || tarde || !total || masivo.corriendo} onClick={iniciar}>▶ Iniciar con esta configuración</button>
+      </div>
+    </>
+  );
+}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { conectar, conectadoAntes, leer, tieneToken } from './drive.js';
 import { locales, registrar, sincronizar } from './registros.js';
 import { NOMBRE_ORDEN, pedir, pedidas } from './ordenes.js';
+import ConfigMasivo from './ConfigMasivo.jsx';
 import { catalogo, plantillas as plApi } from '../lib/datos.js';
 import { generar, ordenarPlantillas } from '../lib/mensajes.js';
 import { esOnline } from '../lib/carreras.js';
@@ -42,7 +43,16 @@ function useOrden(recargar) {
   return { orden, aviso, setAviso };
 }
 
-function Control({ res, orden, aviso }) {
+function textoConfig(m) {
+  const c = m?.config; if (!c) return '';
+  const a = c.alto || {};
+  const alto = a.modo === 'leads' ? `alto a los ${a.leads} leads` : a.modo === 'horas' ? `alto en ${a.horas} h` : a.modo === 'hora' ? `alto a las ${a.hora}` : 'sin alto';
+  const g = [c.gWeb && (c.wspCola ? 'WhatsApp Web en cola' : 'WhatsApp Web'), c.gCrm && 'WhatsApp CRM', c.gCorreo && 'correo', 'tipificar'].filter(Boolean).join(' + ');
+  const van = (m.leads || []).filter((l) => l.va).length;
+  return `${g} · ${alto} · irá a ${van} de esta página${c.gWeb ? ` · plantilla «${m.mensajes?.whatsapp?.plantilla || 'recordada'}»` : ''}`;
+}
+
+function Control({ res, orden, aviso, abrirMasivo }) {
   const corriendo = res?.recorriendo;
   const resultados = [...(res?.ordenes || [])].reverse();
   const hechas = new Set(resultados.map((r) => r.id));
@@ -50,9 +60,10 @@ function Control({ res, orden, aviso }) {
   return (
     <div className="mv-card mv-control">
       <h2>Control del PC de la oficina</h2>
+      {res?.masivo?.config && <p className="mv-config"><b>Configuración guardada en el PC:</b> {textoConfig(res.masivo)}</p>}
       <p className="mv-suave">El PC debe estar prendido con Edge, el CRM y WhatsApp Web abiertos. Rigen las mismas protecciones: tope diario, ritmo humano, bajas y alto ante avisos.</p>
       <div className="mv-botones">
-        {!corriendo && <button className="mv-b" onClick={() => orden('masivo-iniciar', {}, '¿Iniciar el masivo en el PC? Usa la configuración que tiene el CRM (página, alto y canales) y envía solo.')}>▶ Iniciar masivo</button>}
+        <button className="mv-b" onClick={abrirMasivo}>⚙ Masivo: configurar, ver a quiénes e iniciar</button>
         {corriendo && <button className="mv-b sec" onClick={() => orden('pausar')}>⏸ Pausar</button>}
         {corriendo && <button className="mv-b sec" onClick={() => orden('seguir')}>▶ Seguir</button>}
         <button className="mv-b alto" onClick={() => orden('detener', {}, '¿Detener el masivo o los pendientes en el PC?')}>⏹ Detener</button>
@@ -70,7 +81,7 @@ function Control({ res, orden, aviso }) {
 }
 
 // ---------- Hoy: monitoreo del PC (masivo, cola, bandejas) ----------
-function Hoy({ res, recargar, orden, aviso, atender }) {
+function Hoy({ res, recargar, orden, aviso, atender, abrirMasivo }) {
   if (!res) return <div className="mv-card"><h2>Aún no hay resumen del PC</h2><p className="mv-suave">En el PC, la extensión lo sube cada 10 minutos mientras Edge esté abierto (botón «📱 Celular» de la extensión).</p><button className="mv-b sec" onClick={recargar}>Revisar de nuevo</button></div>;
   const viejo = Date.now() - res.fecha > 30 * 60000;
   const ultimo = res.log?.at(-1);
@@ -87,7 +98,7 @@ function Hoy({ res, recargar, orden, aviso, atender }) {
           <div><b>{res.bajas}</b><span>Pidieron baja</span></div>
         </div>
       </div>
-      <Control res={res} orden={orden} aviso={aviso} />
+      <Control res={res} orden={orden} aviso={aviso} abrirMasivo={abrirMasivo} />
       {Object.entries(res.bandejas || {}).map(([origen, b]) => {
         const leads = b.leads || [];
         const resp = leads.filter((l) => !l.baja && (/pendiente/i.test(l.estado) || (l.ultimo && l.ultimo.dir !== 'out')));
@@ -296,6 +307,7 @@ export default function App() {
   const [cargando, setCargando] = useState(false);
   const [rev, setRev] = useState(0);
   const [sync, setSync] = useState('');
+  const [masivoAbierto, setMasivoAbierto] = useState(false);
 
   const cargar = useCallback(async () => {
     setCargando(true); setError('');
@@ -333,7 +345,7 @@ export default function App() {
             <button className="mv-b" onClick={() => entrar(true)}>Conectar con Google</button>
             <p className="mv-suave">La Guía de Admisión funciona sin conectar.</p>
           </div>
-        ) : tab === 'hoy' ? <Hoy res={res} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} />
+        ) : tab === 'hoy' ? (masivoAbierto ? <><ConfigMasivo masivo={res?.masivo} orden={orden} volver={() => setMasivoAbierto(false)} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}</> : <Hoy res={res} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} abrirMasivo={() => setMasivoAbierto(true)} />)
           : tab === 'clientes' ? (cliente
             ? <Cliente cli={cliente} volver={() => setCliente(null)} atender={irAtender} alRegistrar={alRegistrar} />
             : <Clientes datos={datos} abrir={setCliente} rev={rev} />)

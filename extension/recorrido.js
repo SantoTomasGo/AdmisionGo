@@ -39,6 +39,8 @@
   cap.zona.appendChild(caja);
 
   const aplicarConfig = (c) => { config = { ...DEFECTO, ...c, ...FIJO }; };
+  // Solo las opciones que el ejecutivo puede elegir (las protecciones FIJAS nunca vienen de afuera).
+  const limpiarRemota = (c = {}) => { const r = {}; for (const k of ['gWeb', 'wspCola', 'gCrm', 'gCorreo', 'cerrar']) if (k in c) r[k] = Boolean(c[k]); if (!r.gWeb && 'gWeb' in r) r.wspCola = false; if (c.alto && typeof c.alto === 'object') r.alto = { modo: ['', 'horas', 'hora', 'leads'].includes(c.alto.modo) ? c.alto.modo : '', horas: Number(c.alto.horas) || 3, hora: /^\d{1,2}:\d{2}$/.test(c.alto.hora || '') ? c.alto.hora : '18:00', leads: Math.max(1, Number(c.alto.leads) || 20) }; for (const k of ['plantillaWsp', 'plantillaCorreo']) if (k in c) r[k] = String(c[k] || ''); if ('aceptarTarde' in c) r.aceptarTarde = Boolean(c.aceptarTarde); r.medio = [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+'); return r; };
   leer('admisiongoRecorridoConfig', DEFECTO).then(aplicarConfig);
   // Si se cambia desde AdmisionGo (o en otra pestaña), la cápsula y el recorrido en curso lo toman al tiro.
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRecorridoConfig?.newValue) aplicarConfig(c.admisiongoRecorridoConfig.newValue); });
@@ -228,7 +230,10 @@
     (async () => {
       const d = await leer('admisiongoWspDiario', {});
       const hechosHoy = d.fecha === hoy() ? d.n : 0;
-      if (m.accion === 'vista') return responder({ config, leads: plan(), wspHoy: hechosHoy, corriendo, pausado });
+      if (m.accion === 'vista') return responder({ config, leads: plan(), wspHoy: hechosHoy, corriendo, pausado, quedanHoy: await wspQuedanHoy().catch(() => null), segWeb: (await segundosPorCliente({ gWeb: true }).catch(() => 120)) - 30, mensajes: await leer('admisiongoVistaMensajes', {}), enRemarketing: enRemarketing(), pagina: filas().length });
+      // Réplica en AdmisionGo Móvil (25-12-2026): guarda la configuración elegida en el celular y/o parte con ella sin diálogos.
+      if (m.accion === 'config') { config = { ...config, ...limpiarRemota(m.config), ...FIJO }; guardar('admisiongoRecorridoConfig', config); return responder({ ok: true, config }); }
+      if (m.accion === 'iniciar-remoto') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'ya hay un masivo o un flujo en curso' }); const r = await Promise.race([iniciar(limpiarRemota(m.config)), new Promise((ok) => setTimeout(() => ok(null), 5000))]); return responder(r?.error ? r : { ok: true, corriendo }); }
       if (m.accion === 'iniciar') { if (!corriendo) iniciar(); else if (pausado) alternarPausa(); return responder({ ok: true, corriendo: true }); }
       if (m.accion === 'pausar') { if (corriendo && !pausado) alternarPausa(); return responder({ ok: true }); }
       if (m.accion === 'seguir') { if (corriendo && pausado) alternarPausa(); return responder({ ok: true }); }
@@ -334,7 +339,7 @@
     const desde = Date.now();
     // Autoriza a whatsapp.js a presionar Enviar solo para este número y por 4 minutos.
     await guardar('admisiongoEnvioAuto', { telefono: lead.telefono, hasta: Date.now() + 4 * 60000 });
-    abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true });
+    abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true, ...(config.plantillaWsp && !lead.plantilla ? { plantilla: config.plantillaWsp } : {}) });
     log('WhatsApp Web', `${lead.nombre}: preparando y enviando…`);
     const sinWsp = async () => { const s = await leer('admisiongoSinWhatsApp', null); return s && s.fecha >= desde && s.telefono.slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? 'sinwsp' : false; };
     const noPudo = async () => { const f = await leer('admisiongoAutoFalla', null); return f && f.fecha >= desde && String(f.telefono || '').replace(/\D/g, '').slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? { falla: f.motivo } : false; };
@@ -355,7 +360,7 @@
     const desde = Date.now();
     // Con Outlook web activo en AdmisionGo, owa.js envía solo a este destinatario (5 minutos).
     await guardar('admisiongoCorreoAuto', { email: lead.email, hasta: Date.now() + 5 * 60000 });
-    abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true, owa: true });
+    abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true, owa: true, ...(config.plantillaCorreo ? { plantilla: config.plantillaCorreo } : {}) });
     log('correo', `${lead.nombre}: preparando el correo (Outlook web lo envía solo; en Outlook de escritorio, preséntalo tú)`);
     const noPudo = async () => { const f = await leer('admisiongoAutoFalla', null); return f && f.fecha >= desde && f.email && String(f.email).toLowerCase() === String(lead.email).toLowerCase() ? { falla: f.motivo } : false; };
     const r = await esperarO(async () => (await noPudo()) || envioNuevo(desde, 'correo', false)(), 5 * 60000, `correo de ${lead.nombre}`);
@@ -721,7 +726,8 @@
     if (!t || Date.now() - t > 2 * 60000 || !enRemarketingCarga()) return;
     await chrome.storage.local.remove('admisiongoIniciarEnRemarketing').catch(() => {});
     log('recorrido', 'vista Remarketing abierta; esperando la lista de leads');
-    if (await esperar(() => filas().length > 0, 30000)) iniciar();
+    const remoto = await leer('admisiongoIniciarRemoto', null); await chrome.storage.local.remove('admisiongoIniciarRemoto').catch(() => {});
+    if (await esperar(() => filas().length > 0, 30000)) iniciar(remoto);
     else log('recorrido', 'la lista de Remarketing no cargó; filtra la bandeja y presiona Iniciar');
   })();
   function enRemarketingCarga() { return location.pathname.replace(/\/+$/, '') === '/remarketing'; }
@@ -758,25 +764,29 @@
   // es la que funciona para todos, también para los ejecutivos de troncal (decisión de Eduardo, 22-12-2026).
   const RUTA_REMARKETING = '/remarketing';
   const enRemarketing = () => location.pathname.replace(/\/+$/, '') === RUTA_REMARKETING;
-  async function iniciar() {
+  async function iniciar(remoto = null) {
     if (!enRemarketing()) {
       await guardar('admisiongoIniciarEnRemarketing', Date.now());
+      if (remoto) await guardar('admisiongoIniciarRemoto', remoto);
       log('recorrido', 'voy a la vista Remarketing del CRM; el recorrido parte solo al cargar');
       location.href = `${location.origin}${RUTA_REMARKETING}`;
       return;
     }
     config = { ...config, ...FIJO };
-    if (!filas().length) return log('recorrido', 'abre la bandeja del CRM con la lista de leads (filtrada como quieras) y vuelve a presionar Iniciar');
-    const elegido = await preguntarGestiones();
+    if (!filas().length) { log('recorrido', 'abre la bandeja del CRM con la lista de leads (filtrada como quieras) y vuelve a presionar Iniciar'); return { error: 'el CRM no muestra la lista de leads' }; }
+    // Desde el celular ya se eligió y se vio todo (gestiones, alto, plantillas y a quiénes): parte sin diálogos.
+    const elegido = remoto ? { ...config, ...remoto } : await preguntarGestiones();
     if (!elegido) return log('recorrido', 'cancelado');
+    if (remoto && !elegido.gWeb && !elegido.gCrm && !elegido.gCorreo) return { error: 'elige al menos un envío' };
     // Antes de cada masivo: qué mensaje les llegará a los clientes, con opción de cambiarlo en AdmisionGo.
-    if (!await confirmarMensajes(elegido)) return log('recorrido', 'cancelado');
+    if (!remoto && !await confirmarMensajes(elegido)) return log('recorrido', 'cancelado');
     config = { ...config, ...elegido };
     guardar('admisiongoRecorridoConfig', config);
     const base0 = plan().filter((x) => x.va).length;
     let proy = await proyectar(config, calcularAlto(config.alto), calcularAlto(config.alto).leads || calcularAlto(config.alto).fin ? 0 : base0);
     if (!calcularAlto(config.alto).leads && !calcularAlto(config.alto).fin) proy.nota = ' en esta página (si hay más páginas, sigue con ellas)' + proy.nota;
-    if (!await avisarProyeccion(proy, 'Masivo')) return log('recorrido', 'cancelado: proyección muy tarde');
+    if (remoto) { log('proyección', `Masivo (desde el celular): ${textoProy(proy)}`); if (proy.tarde && !elegido.aceptarTarde) { log('recorrido', 'no partí: terminaría después de las 21:00; pon un alto en el celular'); return { error: `terminaría cerca de las ${horaCorta(proy.fin)} (después de las 21:00): pon un alto` }; } }
+    else if (!await avisarProyeccion(proy, 'Masivo')) return log('recorrido', 'cancelado: proyección muy tarde');
     corriendo = true; pausado = false; detener = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
     caja.style.display = 'none';
     const hechos = new Set();

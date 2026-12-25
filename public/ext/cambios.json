@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.134",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Masivo desde el celular: la extensión manda al celular la configuración guardada, la lista de a quiénes irá (y quiénes se saltan y por qué) y el mensaje que les llegará; desde el celular se cambia la configuración (gestiones, alto, plantillas) y se parte con ella sin diálogos en el PC. No parte si terminaría después de las 21:00."
+      ]
+    },
+    {
       "version": "3.0.133",
       "fecha": "2026-12-25",
       "cambios": [
