@@ -42,7 +42,7 @@ async function vistaMasivo() {
     mensajes: { whatsapp: msg(v.mensajes?.whatsapp), outlook: msg(v.mensajes?.outlook) } };
 }
 async function armarResumen() {
-  const s = await chrome.storage.local.get(['admisiongoLog', 'admisiongoRecorriendo', 'admisiongoColaWsp', 'admisiongoPorTipificar', 'admisiongoNoContactar', 'admisiongoWspDiario', 'admisiongoBandejas', 'admisiongoOrdenesHechas', 'admisiongoRespuestasCrm', 'admisiongoRevision']);
+  const s = await chrome.storage.local.get(['admisiongoLog', 'admisiongoRecorriendo', 'admisiongoColaWsp', 'admisiongoPorTipificar', 'admisiongoNoContactar', 'admisiongoWspDiario', 'admisiongoBandejas', 'admisiongoOrdenesHechas', 'admisiongoRespuestasCrm', 'admisiongoRevision', 'admisiongoRespuestasWsp']);
   const log = (s.admisiongoLog || []).filter((e) => !/espero hasta|pausa humana/.test(`${e.stage} ${e.detail}`)).slice(-60).map((e) => ({ t: e.t, s: corto(e.stage, 80), d: corto(e.detail, 160) }));
   const lista = (x) => (Array.isArray(x) ? x : Object.values(x || {}));
   const bandejas = {};
@@ -62,6 +62,7 @@ async function armarResumen() {
     ordenes: (s.admisiongoOrdenesHechas || []).slice(-20),
     respuestas: s.admisiongoRespuestasCrm ? { ...s.admisiongoRespuestasCrm, leads: (s.admisiongoRespuestasCrm.leads || []).slice(0, 80).map((l) => ({ ...l, texto: corto(l.texto, 400), mensajes: (l.mensajes || []).map((x) => ({ texto: corto(x.texto, 300), hace: x.hace })) })) } : null,
     revision: s.admisiongoRevision || null,
+    respuestasWsp: s.admisiongoRespuestasWsp ? { fecha: s.admisiongoRespuestasWsp.fecha, leads: (s.admisiongoRespuestasWsp.leads || []).slice(0, 40).map((l) => ({ ...l, texto: corto(l.texto, 300) })) } : null,
     masivo: await vistaMasivo(),
   };
 }
@@ -214,6 +215,27 @@ async function ejecutarOrden(o) {
     setTimeout(() => subirCelular(false), 90000); setTimeout(() => subirCelular(false), 300000);
     return r?.error ? r : { ok: true, msg: `revisando a los clientes trabajados desde el ${new Date(desde).toLocaleDateString('es-CL')} (el avance se ve en «Hoy»)` };
   }
+  if (o.accion === 'responder-wsp') {
+    const t9 = String(o.telefono || '').replace(/\D/g, '').slice(-9);
+    const texto = String(o.texto || '').trim().slice(0, 3000);
+    if (t9.length !== 9 || !texto) return { error: 'falta el teléfono o el texto' };
+    const { admisiongoNoContactar: nc = {} } = await chrome.storage.local.get('admisiongoNoContactar');
+    if (Object.keys(nc).some((k) => k.replace(/\D/g, '').slice(-9) === t9)) return { error: 'ese cliente pidió la baja: no se le escribe' };
+    if (await enviosEnCurso()) return { error: 'hay un masivo o un envío en curso: pausa o detén el masivo y vuelve a responder' };
+    if (!globalThis.ejecutarWhatsApp) return { error: 'la extensión no tiene listo WhatsApp Web' };
+    // Autoriza a whatsapp.js a presionar Enviar solo para este número y por 4 minutos (lo pediste desde el celular).
+    await chrome.storage.local.set({ admisiongoEnvioAuto: { telefono: t9, hasta: Date.now() + 4 * 60000 } });
+    try {
+      const w = { id: `movil-${Date.now()}`, telefono: `56${t9}`, texto, nombre: o.nombre || '' };
+      const r = await conPlazo(globalThis.ejecutarWhatsApp(w), 120000);
+      registrarLog('celular', `respuesta a ${o.nombre || t9} preparada en WhatsApp Web y enviada`);
+      setTimeout(() => subirCelular(false), 30000);
+      return { ok: true, msg: `respuesta enviada por WhatsApp Web${r?.motivo ? ` (${r.motivo})` : ''}` };
+    } catch (e) {
+      await chrome.storage.local.remove('admisiongoEnvioAuto').catch(() => {});
+      return { error: `no se pudo responder por WhatsApp Web: ${e.message}` };
+    }
+  }
   if (o.accion === 'responder-crm') {
     const t9 = String(o.telefono || '').replace(/\D/g, '').slice(-9);
     const texto = String(o.texto || '').trim().slice(0, 2000);
@@ -293,4 +315,15 @@ chrome.runtime.onMessage.addListener((m, _s, respond) => {
     return subirCelular(true);
   })().then(respond);
   return true;
+});
+
+// Cuando un cliente escribe (WhatsApp Web o revisión del CRM) el resumen sube al tiro, sin esperar los 10 min
+// (máximo una vez cada 90 s), para que el aviso llegue rápido al celular.
+let subidaPorAviso = 0;
+chrome.storage.onChanged.addListener((c, area) => {
+  if (area !== 'local' || !(c.admisiongoRespuestasWsp || c.admisiongoRespuestasCrm)) return;
+  const espera = Math.max(5000, subidaPorAviso + 90000 - Date.now());
+  if (subidaPorAviso > Date.now()) return;
+  subidaPorAviso = Date.now() + espera;
+  setTimeout(() => subirCelular(false).catch(() => {}), espera);
 });

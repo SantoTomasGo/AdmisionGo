@@ -457,6 +457,42 @@
     return false;
   });
   show('Conectada', `${EXT_VERSION} · extensión activa; esperando una solicitud de AdmisionGo`);
+  // Vigía de respuestas (Eduardo, 25-12-2026): cada minuto mira la lista de chats (sin abrir ni tocar nada) y
+  // anota los chats de números sin guardar cuyo último mensaje lo escribió el cliente (sin ✓ de enviado).
+  // Lo lee AdmisionGo Móvil para avisar arriba «te escribieron» y responder desde el celular.
+  const soloDigitos = (t) => String(t || '').replace(/\D/g, '');
+  function leerChatsPendientes() {
+    const filasChat = Array.from(document.querySelectorAll('#pane-side [role="listitem"], #pane-side [role="row"]'));
+    const out = [];
+    for (const f of filasChat.slice(0, 60)) {
+      const spans = Array.from(f.querySelectorAll('span[title]'));
+      const titulo = (spans[0]?.getAttribute('title') || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
+      const dig = soloDigitos(titulo);
+      if (!/^\+?[\d\s()-]{8,}$/.test(titulo) || dig.length < 9) continue; // solo números sin guardar (clientes)
+      const nuestro = f.querySelector('[data-icon="msg-dblcheck"], [data-icon="msg-check"], [data-icon="status-dblcheck"], [data-icon="status-check"], [data-icon="msg-time"], [data-icon*="dblcheck"]');
+      if (nuestro) continue; // el último mensaje lo enviamos nosotros
+      const vista = (spans[1]?.getAttribute('title') || spans.at(-1)?.getAttribute('title') || '').trim();
+      const textos = (f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);
+      const hora = textos.find((x) => /^(\d{1,2}:\d{2}|ayer|hoy|lunes|martes|miércoles|jueves|viernes|sábado|domingo|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})/i.test(x)) || '';
+      const noLeidos = Number((f.querySelector('[aria-label*="no leído"], [aria-label*="unread"]')?.textContent || '').replace(/\D/g, '')) || 0;
+      out.push({ telefono: dig.slice(-9), titulo, texto: vista.slice(0, 400) || textos.slice(2, 4).join(' ').slice(0, 400), hora, noLeidos });
+    }
+    return out;
+  }
+  let firmaVigia = '';
+  async function vigia() {
+    try {
+      if (!document.querySelector('#pane-side')) return;
+      const l = leerChatsPendientes();
+      const firma = JSON.stringify(l.map((x) => [x.telefono, x.texto, x.hora]));
+      if (firma === firmaVigia) return;
+      firmaVigia = firma;
+      await chrome.storage.local.set({ admisiongoRespuestasWsp: { fecha: Date.now(), leads: l } });
+    } catch { /* la lista aún no carga */ }
+  }
+  setTimeout(vigia, 8000);
+  setInterval(vigia, 60000);
+
 
   // Cuidado de la cuenta: si WhatsApp muestra un aviso de restricción o de spam, se avisa al recorrido
   // de la base para que se detenga de inmediato (no se sigue preparando chats).

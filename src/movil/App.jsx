@@ -129,11 +129,12 @@ const VISTOS = 'mv-avisos-vistos';
 const claveAviso = (a) => `${String(a.telefono || '').replace(/\D/g, '').slice(-9)}|${String(a.texto || '').slice(0, 40)}`;
 function avisosDe(res) {
   const out = new Map();
-  for (const l of res?.respuestas?.leads || []) if (!l.respondido) out.set(claveAviso(l), { ...l, origen: 'WhatsApp interno del CRM' });
+  for (const l of res?.respuestasWsp?.leads || []) out.set(claveAviso(l), { ...l, nombre: l.nombre || '', hace: l.hora ? `a las ${l.hora}` : '', origen: 'WhatsApp Web', via: 'wsp' });
+  for (const l of res?.respuestas?.leads || []) if (!l.respondido && !out.has(claveAviso(l))) out.set(claveAviso(l), { ...l, origen: 'WhatsApp interno del CRM', via: 'crm' });
   for (const [origen, b] of Object.entries(res?.bandejas || {})) {
     for (const l of b.leads || []) {
       if (l.baja || !l.ultimo || l.ultimo.dir === 'out') continue;
-      const a = { nombre: l.nombre, telefono: l.telefono, carrera: l.carrera, texto: l.ultimo.texto, hace: l.ultimo.hace, origen: `bandeja ${origen === 'meta' ? 'Meta' : 'Outbound'}` };
+      const a = { nombre: l.nombre, telefono: l.telefono, carrera: l.carrera, texto: l.ultimo.texto, hace: l.ultimo.hace, origen: `bandeja ${origen === 'meta' ? 'Meta' : 'Outbound'}`, via: 'crm' };
       if (!out.has(claveAviso(a))) out.set(claveAviso(a), a);
     }
   }
@@ -170,7 +171,7 @@ function Avisos({ res, orden }) {
               <small>Cliente: {a.texto}</small>
               {r != null ? <>
                 <textarea className="mv-resp" rows={3} value={r} onChange={(e) => setResp({ ...resp, [k]: e.target.value })} placeholder="Escribe tu respuesta…" />
-                <div className="mv-botones"><button className="mv-b mv-mini" disabled={!r.trim()} onClick={async () => { if (!window.confirm(`¿Enviar esta respuesta a ${a.nombre || a.telefono} por el WhatsApp del CRM desde el PC?\n\n${r.trim()}`)) return; await orden('responder-crm', { telefono: a.telefono, nombre: a.nombre, texto: r.trim() }); marcar(a); setResp({ ...resp, [k]: undefined }); }}>📤 Enviar desde el PC</button>
+                <div className="mv-botones"><button className="mv-b mv-mini" disabled={!r.trim()} onClick={async () => { if (!window.confirm(`¿Enviar esta respuesta a ${a.nombre || a.telefono} por ${a.via === 'wsp' ? 'tu WhatsApp Web' : 'el WhatsApp del CRM'} desde el PC?\n\n${r.trim()}`)) return; await orden(a.via === 'wsp' ? 'responder-wsp' : 'responder-crm', { telefono: a.telefono, nombre: a.nombre, texto: r.trim() }); marcar(a); setResp({ ...resp, [k]: undefined }); }}>📤 Enviar desde el PC</button>
                   <button className="mv-b mv-mini sec" onClick={() => setResp({ ...resp, [k]: undefined })}>Cancelar</button></div>
               </> : <div className="mv-botones">
                 <button className="mv-b mv-mini" onClick={() => setResp({ ...resp, [k]: '' })}>💬 Responder</button>

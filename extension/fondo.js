@@ -162,6 +162,8 @@ function urlAdmisionGo(lead) {
   return `${baseActual()}#/atender?${query}`;
 }
 
+// AdmisionGo Móvil responde por WhatsApp Web a través de este mismo flujo (celular.js).
+globalThis.ejecutarWhatsApp = (w) => execute(w);
 async function execute(w) {
   const tab = await findOrOpenWhatsApp(w);
   const listo = await waitForWhatsAppScript(tab.id);

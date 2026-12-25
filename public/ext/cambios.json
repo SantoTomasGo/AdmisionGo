@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.143",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "WhatsApp Web: cada minuto revisa la lista de chats (sin abrir nada) y anota los números cuyo último mensaje lo escribió el cliente; el aviso sube al celular en menos de 2 minutos.",
+        "Responder por WhatsApp Web desde el celular: el PC abre el chat en la misma pestaña, escribe tu respuesta y la envía (solo ese número, por 4 minutos)."
+      ]
+    },
+    {
       "version": "3.0.142",
       "fecha": "2026-12-25",
       "cambios": [
