@@ -331,9 +331,13 @@ export default function Atender() {
   const k = calcular(valor, cond);
   // Campaña vigente (correo de Admisión): se propone sola en la propuesta si la carrera está en la lista.
   const campana = descuentoCampana(carrera?.nombre);
+  const descUrl = params.get('desc');
   useEffect(() => {
-    if (tipo === 'propuesta' && campana) setCond((c) => (c.descArancel ? c : { ...c, descArancel: String(campana.porcentaje) }));
-  }, [carrera?.id, tipo, campana?.porcentaje]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (tipo !== 'propuesta') return;
+    // El descuento que pidió AdmisionGo Móvil (desc=) manda; si no, la campaña vigente se propone sola.
+    if (descUrl != null && descUrl !== '') setCond((c) => (c.descArancel === descUrl ? c : { ...c, descArancel: descUrl }));
+    else if (campana) setCond((c) => (c.descArancel ? c : { ...c, descArancel: String(campana.porcentaje) }));
+  }, [carrera?.id, tipo, campana?.porcentaje, descUrl]); // eslint-disable-line react-hooks/exhaustive-deps
   const tipoInfo = TIPOS.find((t) => t.id === tipo);
   const tieneValores = (id) => Boolean(conValores?.has(id));
   const opciones = useMemo(() => {

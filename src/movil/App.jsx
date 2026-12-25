@@ -12,6 +12,7 @@ import { copiarTexto } from '../lib/portapapeles.js';
 import { generoPostulante } from '../lib/nombres.js';
 import { ETAPA, TIPIFICACIONES, TIPIFICACION, enDias } from '../lib/seguimiento.js';
 import { fechaHora } from '../lib/formato.js';
+import { descuentoCampana } from '../lib/campana.js';
 import { CalculoDescuento, ControlLectura, Cuerpo, buscar, fichaDe, sinNumero, useAcciones } from '../components/GuiaAdmision.jsx';
 import Admision from '../pages/Admision.jsx';
 
@@ -127,7 +128,7 @@ function Control({ res, orden, aviso, abrirMasivo }) {
 // bandejas Outbound/Meta, con «Responder» (lo envía el PC por el chat del CRM, espejo del CRM) y «Visto».
 const VISTOS = 'mv-avisos-vistos';
 const claveAviso = (a) => `${String(a.telefono || '').replace(/\D/g, '').slice(-9)}|${String(a.texto || '').slice(0, 40)}`;
-function avisosDe(res) {
+function avisosDe(res, datos) {
   const out = new Map();
   for (const l of res?.respuestasWsp?.leads || []) out.set(claveAviso(l), { ...l, nombre: l.nombre || '', hace: l.hora ? `a las ${l.hora}` : '', origen: 'WhatsApp Web', via: 'wsp' });
   for (const l of res?.respuestas?.leads || []) if (!l.respondido && !out.has(claveAviso(l))) out.set(claveAviso(l), { ...l, origen: 'WhatsApp interno del CRM', via: 'crm' });
@@ -138,13 +139,17 @@ function avisosDe(res) {
       if (!out.has(claveAviso(a))) out.set(claveAviso(a), a);
     }
   }
-  return [...out.values()];
+  const info = new Map();
+  for (const c of [...(datos?.clientes || []), ...(res?.respuestas?.leads || []), ...Object.values(res?.bandejas || {}).flatMap((b) => b.leads || [])]) {
+    const t = nueve(c.telefono); if (t && !info.has(t)) info.set(t, c);
+  }
+  return [...out.values()].map((a) => { const c = info.get(nueve(a.telefono)); return c ? { ...a, nombre: a.nombre || c.nombre || '', carrera: a.carrera || c.carrera || '', email: a.email || c.email || '' } : a; });
 }
-function Avisos({ res, orden }) {
+function Avisos({ res, orden, datos, atender }) {
   const [vistos, setVistos] = useState(() => { try { return JSON.parse(localStorage.getItem(VISTOS) || '{}'); } catch { return {}; } });
   const [abierto, setAbierto] = useState(false);
   const [resp, setResp] = useState({});
-  const todos = avisosDe(res);
+  const todos = avisosDe(res, datos);
   const nuevos = todos.filter((a) => !vistos[claveAviso(a)]);
   const marcar = (a) => { const v = { ...vistos, [claveAviso(a)]: Date.now() }; setVistos(v); localStorage.setItem(VISTOS, JSON.stringify(v)); };
   // Aviso del teléfono (si diste permiso) cuando llega algo nuevo.
@@ -175,6 +180,7 @@ function Avisos({ res, orden }) {
                   <button className="mv-b mv-mini sec" onClick={() => setResp({ ...resp, [k]: undefined })}>Cancelar</button></div>
               </> : <div className="mv-botones">
                 <button className="mv-b mv-mini" onClick={() => setResp({ ...resp, [k]: '' })}>💬 Responder</button>
+                <button className="mv-b mv-mini sec" onClick={() => { setAbierto(false); atender({ nombre: a.nombre || '', telefono: a.telefono, email: a.email || '', carrera: a.carrera || '', cotizar: true }); }}>🧾 Enviar cotización</button>
                 {!vistos[k] && <button className="mv-b mv-mini sec" onClick={() => marcar(a)}>✓ Visto</button>}
               </div>}
             </li>
@@ -346,6 +352,8 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
   const [aviso, setAviso] = useState('');
   const [verFicha, setVerFicha] = useState(false);
   const { acciones } = useAcciones();
+  const [descElegido, setDescElegido] = useState(() => { const g = sessionStorage.getItem('st-desc-guia'); return g === null ? null : Number(g); });
+  useEffect(() => { const f = (e) => setDescElegido(e.detail); window.addEventListener('st-desc', f); return () => window.removeEventListener('st-desc', f); }, []);
 
   useEffect(() => {
     catalogo.carreras().then((l) => setCarreras(l.filter(esOnline).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')))).catch(() => {});
@@ -355,7 +363,8 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
     if (!inicial) return;
     setCli({ nombre: inicial.nombre || '', telefono: nueve(inicial.telefono), email: inicial.email || '', carrera: inicial.carrera || '', genero: '' });
     setTexto(null); setAviso('');
-  }, [inicial]);
+    if (inicial.cotizar) { const c = plantillas.find((p) => p.categoria === 'cotizacion') || plantillas.find((p) => p.categoria === 'propuesta'); if (c) setPlId(c.id); }
+  }, [inicial, plantillas.length]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!carreras.length) return;
     const c = carreras.find((x) => x.id === inicial?.carrera_id) || (cli.carrera ? carreras.find((x) => fichaDe(x) && fichaDe(x) === fichaDe({ nombre: cli.carrera })) : null);
@@ -366,10 +375,17 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
   const carrera = carreras.find((c) => c.id === carreraId) || null;
   const pl = plantillas.find((p) => p.id === plId) || null;
   const postulante = { ...cli, genero: cli.genero || generoPostulante(cli) || 'n' };
-  const gen = pl && cli.nombre.trim() ? generar({ tipo: pl.categoria, canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: {}, extra: { plantilla_id: pl.id } }) : null;
-  const faltaCarrera = (gen?.faltan || []).some((x) => /carrera|valores/i.test(x));
+  // Cotización (Eduardo, 25-12-2026): igual que en el escritorio, es la propuesta del cotizador con el descuento
+  // elegido (por defecto la campaña vigente). El PC la arma y envía con la ficha de valores.
+  const esCotiza = Boolean(pl && ['cotizacion', 'propuesta'].includes(pl.categoria));
+  const campana = descuentoCampana(carrera?.nombre);
+  const desc = descElegido ?? campana?.porcentaje ?? 0;
+  const gen = pl && cli.nombre.trim() ? (esCotiza && carrera
+    ? generar({ tipo: 'propuesta', canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: { descArancel: desc ? String(desc) : '', descMatricula: '', validez: 24 }, extra: { plantilla_id: pl.id } })
+    : generar({ tipo: pl.categoria, canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: {}, extra: { plantilla_id: pl.id } })) : null;
+  const faltaCarrera = (esCotiza && !carrera) || (gen?.faltan || []).some((x) => /carrera|valores/i.test(x));
   const final = texto ?? gen?.texto ?? '';
-  useEffect(() => { setTexto(null); }, [plId, carreraId, cli.nombre, cli.genero]);
+  useEffect(() => { setTexto(null); }, [plId, carreraId, cli.nombre, cli.genero, desc]);
   const ficha = fichaDe(carrera);
 
   const compartir = async () => {
@@ -403,13 +419,14 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
         <h2>Mensaje</h2>
         <label>Plantilla<select value={plId} onChange={(e) => setPlId(e.target.value)}><option value="">Elegir plantilla…</option>{plantillas.map((p) => <option key={p.id} value={p.id}>{p.categoria === 'remarketing' ? 'Remarketing · ' : ''}{p.nombre}</option>)}</select></label>
         {!cli.nombre.trim() && <p className="mv-suave">Escribe el nombre para armar el mensaje.</p>}
-        {faltaCarrera && <p className="mv-alerta">Esta plantilla nombra la carrera: elígela arriba.</p>}
+        {faltaCarrera && <p className="mv-alerta">{esCotiza ? 'Para cotizar, elige arriba la carrera online.' : 'Esta plantilla nombra la carrera: elígela arriba.'}</p>}
+        {esCotiza && ficha && <CalculoDescuento ficha={ficha} />}
         {gen && <textarea className="mv-msg" rows={12} value={final} onChange={(e) => setTexto(e.target.value)} />}
         {gen && <div className="mv-fila">
           <button className="mv-b wsp" disabled={!final.trim() || faltaCarrera} onClick={compartir}>Compartir por WhatsApp</button>
           <button className="mv-b sec" disabled={!final.trim()} onClick={() => copiarTexto(final).then(() => setAviso('Mensaje copiado.'))}>Copiar</button>
         </div>}
-        {gen && <button className="mv-b" disabled={faltaCarrera || nueve(cli.telefono).length !== 9} onClick={() => orden('encolar', { telefono: nueve(cli.telefono), nombre: cli.nombre.trim(), email: cli.email || '', carrera: carrera?.nombre || cli.carrera || '', plantilla: pl.id }, `¿Enviar «${pl.nombre}» a ${cli.nombre.trim()} desde el PC de la oficina? El PC lo busca en el CRM, envía por WhatsApp Web con tu número de la oficina y tipifica.`)}>🖥️ Enviar desde el PC (WhatsApp Web + tipificar)</button>}
+        {gen && <button className="mv-b" disabled={faltaCarrera || nueve(cli.telefono).length !== 9} onClick={() => orden('encolar', { telefono: nueve(cli.telefono), nombre: cli.nombre.trim(), email: cli.email || '', carrera: carrera?.nombre || cli.carrera || '', plantilla: pl.id, ...(esCotiza ? { tipo: 'propuesta', desc } : {}) }, esCotiza ? `¿Enviar la cotización de ${carrera?.nombre} con ${desc}% de descuento en el arancel a ${cli.nombre.trim()} desde el PC? El PC la arma en AdmisionGo (cotizador), envía la ficha con valores y el mensaje por WhatsApp Web y tipifica.` : `¿Enviar «${pl.nombre}» a ${cli.nombre.trim()} desde el PC de la oficina? El PC lo busca en el CRM, envía por WhatsApp Web con tu número de la oficina y tipifica.`)}>{esCotiza ? '🖥️ Enviar cotización desde el PC (ficha + mensaje)' : '🖥️ Enviar desde el PC (WhatsApp Web + tipificar)'}</button>}
         {gen && <p className="mv-suave">«Enviar desde el PC» usa la plantilla tal cual (los cambios que hagas aquí en el texto no viajan). «Compartir» usa el WhatsApp del celular con tu texto editado.</p>}
         {avisoOrden && <p className="mv-ok">{avisoOrden}</p>}
         {aviso && <p className="mv-suave">{aviso}</p>}
@@ -466,7 +483,7 @@ export default function App() {
         {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
       </header>
       <main className="mv-main">
-        {listo && <Avisos res={res} orden={orden} />}
+        {listo && <Avisos res={res} orden={orden} datos={datos} atender={irAtender} />}
         {error && <p className="mv-alerta">{error}</p>}
         {sync && <p className="mv-ok" onClick={() => setSync('')}>{sync}</p>}
         {!listo && tab !== 'guia' ? (

@@ -155,6 +155,9 @@ function urlAdmisionGo(lead) {
   // Recorrido de la base: plantilla elegida y preparación automática (sin enviar).
   if (lead.plantilla) query.set('plantilla', lead.plantilla);
   if (lead.auto) query.set('auto', '1');
+  // Cotización pedida desde AdmisionGo Móvil: se arma como propuesta (cotizador) con el descuento elegido.
+  if (lead.tipo) { query.set('tipo', lead.tipo); query.delete('remarketing'); }
+  if (lead.desc != null && lead.desc !== '') query.set('desc', String(lead.desc));
   if (lead.owa) query.set('owa', '1'); // recorrido: correo por Outlook web
   // En el recorrido la pestaña se carga de nuevo (?v=…): si cambiara solo el #, seguiría con la versión
   // vieja en memoria (la que bajaba un .eml en vez de usar Outlook web). Entre leads no hay envío en curso.

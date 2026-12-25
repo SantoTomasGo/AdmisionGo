@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.144",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Cotización desde el celular: el PC la arma en AdmisionGo igual que en el escritorio (cotizador con el descuento elegido, ficha con valores y mensaje), la envía por WhatsApp Web y tipifica.",
+        "En 🔔 cada cliente que escribió tiene «🧾 Enviar cotización», que abre Atender con sus datos y la plantilla de cotización."
+      ]
+    },
+    {
       "version": "3.0.143",
       "fecha": "2026-12-25",
       "cambios": [

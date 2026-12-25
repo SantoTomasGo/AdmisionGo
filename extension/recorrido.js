@@ -1140,6 +1140,8 @@
         if (bajaCola) { await anotarBaja(lead, bajaCola); log('no contactar', `${item.nombre} pidió la baja («${bajaCola}»): lo saco de la cola sin escribirle`); await sacarDeCola(item); await cerrarPanel(); continue; }
         paso('WhatsApp Web');
         if (item.plantilla) lead.plantilla = item.plantilla; // pedido desde AdmisionGo Móvil con su plantilla
+        if (item.tipo) lead.tipo = item.tipo; // cotización: el PC la arma con el cotizador
+        if (item.desc != null) lead.desc = item.desc;
         const enviado = await porWhatsAppWeb(lead);
         if (detener) break;
         if (lead.sinWhatsApp) { await sacarDeCola(item); continue; }
