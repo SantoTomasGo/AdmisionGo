@@ -18,10 +18,16 @@ async function buscarFlujo(id) {
 
 // Al instalarse o actualizarse, las pestañas ya abiertas quedan con la versión anterior y sin conexión.
 // Se conectan de nuevo sin recargarlas, para no interrumpir la atención.
+// Al actualizar: la pestaña del CRM se RECARGA (si no hay masivo en curso). Reinyectar los scripts ahí no sirve:
+// quedan los de la versión anterior en el mismo mundo aislado y nadie contesta las órdenes del celular
+// («Receiving end does not exist», caso real 25-12-2026). Las demás páginas se reinyectan como antes.
 chrome.runtime.onInstalled.addListener(async () => {
+  const { admisiongoRecorriendo } = await chrome.storage.local.get('admisiongoRecorriendo').catch(() => ({}));
   for (const { matches, js } of chrome.runtime.getManifest().content_scripts) {
     for (const tab of await chrome.tabs.query({ url: matches })) {
-      if (!tab.discarded) chrome.scripting.executeScript({ target: { tabId: tab.id }, files: js }).catch(() => {});
+      if (tab.discarded) continue;
+      if (/crmstol\.com/.test(tab.url || '') && !admisiongoRecorriendo) { chrome.tabs.reload(tab.id).catch(() => {}); continue; }
+      chrome.scripting.executeScript({ target: { tabId: tab.id }, files: js }).catch(() => {});
     }
   }
 });

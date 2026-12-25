@@ -44,11 +44,25 @@ function useBitacora() {
   useEffect(() => { const f = () => setL(leerBitacora()); window.addEventListener('mv-bitacora', f); return () => window.removeEventListener('mv-bitacora', f); }, []);
   return l;
 }
+// Copiar el registro como texto (Eduardo, 25-12-2026): para pegarlo en el chat sin mandar capturas.
+function textoBitacora(l) {
+  const lineas = [];
+  for (const e of l) { const t = `${fechaHora(e.t)} · ${e.tipo === 'error' ? '⚠ ' : ''}${e.texto}`; if (lineas.at(-1)?.texto === e.texto) lineas.at(-1).n++; else lineas.push({ t, texto: e.texto, n: 1 }); }
+  return `AdmisionGo Móvil · registro copiado ${fechaHora(Date.now())}\n` + lineas.map((x) => x.t + (x.n > 1 ? ` (×${x.n})` : '')).join('\n');
+}
 function Bitacora() {
   const l = useBitacora();
+  const [copiado, setCopiado] = useState('');
   if (!l.length) return null;
+  const copiar = async () => {
+    const t = textoBitacora(l);
+    try { await navigator.clipboard.writeText(t); setCopiado('Copiado: pégalo en el chat'); }
+    catch { const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); setCopiado('Copiado: pégalo en el chat'); }
+    setTimeout(() => setCopiado(''), 4000);
+  };
   return (
     <div className="mv-card"><details open><summary><b>Registro de sincronización y órdenes</b></summary>
+      <div className="mv-botones"><button className="mv-b mv-mini" onClick={copiar}>📋 Copiar registro</button>{copiado && <span className="mv-suave">{copiado}</span>}</div>
       <ul className="mv-lista">{[...l].reverse().slice(0, 25).map((e, i) => <li key={i} className={e.tipo}>{e.texto}<small>{fechaHora(e.t)}</small></li>)}</ul>
     </details></div>
   );

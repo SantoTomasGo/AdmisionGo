@@ -181,7 +181,7 @@ async function alCrm(accion, telefono = '', extra = {}, reintento = false) {
   try { const { tab: t, r } = await hablarCrm({ tipo: 'st-recorrido', accion, telefono, ...extra }); if (t.id !== tab.id && /iniciar|repaso/.test(accion)) chrome.tabs.update(t.id, { active: true }).catch(() => {}); return r || { ok: true }; }
   catch (e) {
     const { admisiongoCrmRecargado: ult = 0 } = await chrome.storage.local.get('admisiongoCrmRecargado');
-    if (reintento || Date.now() - ult < 10 * 60000 || await enviosEnCurso()) return { error: `El CRM no responde en el PC (${e.message}; ${(await pestanasCrm()).map((t) => (t.discarded ? "dormida" : t.status)).join(", ")})` };
+    if (reintento || (Date.now() - ult < 10 * 60000 && !/Receiving end/.test(e.message)) || await enviosEnCurso()) return { error: `El CRM no responde en el PC (${e.message}; ${(await pestanasCrm()).map((t) => (t.discarded ? "dormida" : t.status)).join(", ")})` };
     await chrome.storage.local.set({ admisiongoCrmRecargado: Date.now() });
     registrarLog('celular', 'el CRM no respondía: lo recargo (F5) y reintento');
     await chrome.tabs.reload(tab.id).catch(() => {});

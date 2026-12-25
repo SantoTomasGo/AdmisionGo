@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.139",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Al actualizarse, la extensión recarga la pestaña del CRM (si no hay masivo en curso) en vez de reinyectar los scripts: así el CRM sigue contestando las órdenes del celular."
+      ]
+    },
+    {
       "version": "3.0.138",
       "fecha": "2026-12-25",
       "cambios": [
