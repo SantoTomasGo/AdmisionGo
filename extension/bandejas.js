@@ -72,6 +72,36 @@
   }
 
   const dialogo = () => Array.from(document.querySelectorAll('[role="dialog"]')).filter(visible).at(-1) || null;
+  // Responder desde AdmisionGo Móvil (25-12-2026): el PC abre el chat del cliente en Flujo Outbound, escribe el
+  // texto que Eduardo dictó en el celular y lo envía. Si la ventana de 24 h está cerrada, no envía nada y avisa.
+  chrome.runtime.onMessage.addListener((m, _s, responder) => {
+    if (m?.tipo !== 'st-responder') return false;
+    (async () => {
+      try {
+        const chat = await C.esperar(() => { const d = dialogo(); return d && /Finalizar conversaci|Ver en CRM/.test(d.innerText || '') ? d : null; }, 25000, 500);
+        if (!chat) return responder({ error: 'no se abrió el chat del cliente en Flujo Outbound' });
+        await pausa(1500);
+        const caja = Array.from(chat.querySelectorAll('textarea, [contenteditable="true"], input[type="text"]')).find((x) => visible(x) && !x.disabled && !/nota|recordatorio|buscar/i.test(x.placeholder || ''));
+        if (!caja) {
+          const aviso = (chat.innerText || '').split('\n').find((l) => /ventana de 24h|no escribe hace|Disponible en|plantilla/i.test(l)) || 'no hay caja para escribir';
+          return responder({ error: `no se puede responder por el chat: ${aviso.slice(0, 160)}` });
+        }
+        caja.focus();
+        if (caja.isContentEditable) { document.execCommand('insertText', false, m.texto); }
+        else { Object.getOwnPropertyDescriptor(Object.getPrototypeOf(caja), 'value').set.call(caja, m.texto); caja.dispatchEvent(new Event('input', { bubbles: true })); }
+        setCapsule('respuesta desde el celular', `escribí el mensaje: ${m.texto.slice(0, 60)}`);
+        await pausa(900);
+        const zona = caja.closest('form') || caja.parentElement?.parentElement || chat;
+        const enviar = Array.from(zona.querySelectorAll('button')).find((b) => visible(b) && !b.disabled && (/enviar|send/i.test(`${b.getAttribute('aria-label') || ''} ${b.title || ''} ${b.textContent || ''}`) || b.type === 'submit'))
+          || Array.from(zona.querySelectorAll('button')).filter((b) => visible(b) && !b.disabled && b.querySelector('svg')).at(-1);
+        if (enviar) enviar.click(); else caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+        const salio = await C.esperar(() => ((caja.value ?? caja.textContent) || '').trim() === '' || (chat.innerText || '').includes(m.texto.slice(0, 40)) && ((caja.value ?? caja.textContent) || '').trim() !== m.texto.trim(), 10000, 400);
+        setCapsule('respuesta desde el celular', salio ? 'mensaje enviado por el chat del CRM' : 'escribí el mensaje pero no pude confirmar el envío');
+        responder(salio ? { ok: true, msg: 'respuesta enviada por el WhatsApp del CRM' } : { error: 'escribí el mensaje en el chat, pero no pude confirmar que salió: revísalo en el CRM' });
+      } catch (e) { responder({ error: `falló al responder: ${e.message}` }); }
+    })();
+    return true;
+  });
   async function cerrarDialogo() {
     for (let i = 0; i < 3 && dialogo(); i++) {
       const d = dialogo();

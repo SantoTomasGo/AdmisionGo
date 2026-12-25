@@ -35,6 +35,7 @@
       if (m.accion === 'pausar') { if (corriendo && !pausado) alternarPausa(); return responder({ ok: true }); }
       if (m.accion === 'seguir') { if (corriendo && pausado) alternarPausa(); return responder({ ok: true }); }
       if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || ''); return responder({ ok: true }); }
+      if (m.accion === 'revision') { const desde = Number(m.desde) || Date.now() - 7 * 86400000; if (revisando || corriendo || flujoUnoEnCurso) return responder({ error: 'hay un masivo, flujo o revisión en curso' }); revisionCompleta(desde); return responder({ ok: true, msg: 'revisión completa iniciada' }); }
       if (m.accion === 'detener') { if (corriendo || flujoUnoEnCurso) parar('detenido desde el menú de la extensión'); return responder({ ok: true }); }
       return responder({ error: 'acción desconocida' });
       } catch (e) { responder({ error: `la extensión falló en el CRM: ${e.message}${errorCarga ? ` · al cargar: ${errorCarga}` : ''}` }); }
@@ -438,6 +439,80 @@
     }
     log('buscador', `bandeja completa: ${cuenta() || filas().length} leads`);
     return true;
+  }
+
+
+  // ---------- Revisión completa (Eduardo, 25-12-2026) ----------
+  // Desde el celular: abre en el CRM a cada cliente trabajado desde la fecha elegida, lee su conversación del
+  // WhatsApp interno del CRM (globos a la izquierda = los escribió el cliente) y anota quién escribió y qué.
+  // Solo lee: no cambia estados ni envía nada. Al terminar deja el buscador limpio.
+  let revisando = false;
+  function diasHace(t) {
+    t = String(t || '').toLowerCase();
+    const n = Number((t.match(/(\d+)/) || [])[1] || (/(un|una) /.test(t) ? 1 : 0));
+    if (/segundo|minuto/.test(t)) return 0;
+    if (/hora/.test(t)) return (n || 1) / 24;
+    if (/d[ií]a/.test(t)) return n || 1;
+    if (/semana/.test(t)) return (n || 1) * 7;
+    if (/mes/.test(t)) return (n || 1) * 30;
+    if (/a[nñ]o/.test(t)) return (n || 1) * 365;
+    return null;
+  }
+  function conversacionDelPanel(p) {
+    const out = [];
+    for (const b of p.querySelectorAll('[class*="max-w-"]')) {
+      const padre = b.parentElement?.className || '';
+      if (!/justify-(start|end)/.test(padre)) continue;
+      const ls = (b.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);
+      const hace = [...ls].reverse().find((x) => /^hace |^hoy|^ayer/i.test(x)) || '';
+      const canal = /^(WhatsApp|Messenger|Instagram)/.test(ls[0] || '') ? ls.shift() : '';
+      const texto = ls.filter((x) => x !== hace && !/^(Abrir archivo|Descargar)$/.test(x)).join(' ').slice(0, 500);
+      out.push({ dir: /justify-start/.test(padre) ? 'in' : 'out', canal, texto, hace, dias: diasHace(hace) });
+    }
+    return out;
+  }
+  async function revisionCompleta(desde) {
+    if (revisando || corriendo || flujoUnoEnCurso) return { error: 'hay un masivo, flujo o revisión en curso' };
+    revisando = true;
+    const inicio = Date.now();
+    const ventana = (Date.now() - desde) / 86400000 + 0.5;
+    const t = await leer('admisiongoTrabajados', {});
+    const tels = Object.entries(t).filter(([k, v]) => /^\d{9}$/.test(k) && Date.parse(v) >= desde).sort((a, b) => Date.parse(b[1]) - Date.parse(a[1])).map(([k]) => k);
+    const estado = (x) => guardar('admisiongoRevision', { inicio, desde, total: tels.length, ...x, t: Date.now() });
+    const escribieron = [];
+    let revisados = 0, sinEncontrar = 0;
+    await estado({ estado: 'revisando', revisados: 0 });
+    log('revisión', `reviso ${tels.length} clientes trabajados desde el ${new Date(desde).toLocaleDateString('es-CL')}`);
+    try {
+      await cerrarPanel();
+      for (const tel of tels) {
+        if (detener || (await leer('admisiongoDetenerTodo', 0)) > inicio) break;
+        let f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, tel));
+        if (!f) f = await buscarEnCrm({ telefono: tel, nombre: tel });
+        const lead = f ? await abrirLead(f) : null;
+        revisados++;
+        if (!lead) { sinEncontrar++; await estado({ estado: 'revisando', revisados, escribieron: escribieron.length }); continue; }
+        await pausa(1500);
+        const conv = conversacionDelPanel(panel() || document.body);
+        const entrantes = conv.filter((m) => m.dir === 'in' && m.dias != null && m.dias <= ventana).sort((a, b) => a.dias - b.dias);
+        if (entrantes.length) {
+          const ult = entrantes[0];
+          const ultOut = conv.filter((m) => m.dir === 'out' && m.dias != null).sort((a, b) => a.dias - b.dias)[0];
+          escribieron.push({ telefono: tel, nombre: lead.nombre || f.nombre || '', carrera: lead.carrera || '', texto: ult.texto, hace: ult.hace, dias: ult.dias, canal: ult.canal, mensajes: entrantes.slice(0, 5).map((m) => ({ texto: m.texto, hace: m.hace })), respondido: Boolean(ultOut && ultOut.dias < ult.dias), leido: Date.now() });
+          log('revisión', `${lead.nombre || tel} escribió ${ult.hace}`);
+        }
+        await cerrarPanel();
+        await estado({ estado: 'revisando', revisados, escribieron: escribieron.length });
+        await pausa(azar(700, 1400));
+      }
+    } finally {
+      revisando = false;
+      await guardar('admisiongoRespuestasCrm', { fecha: Date.now(), desde, revisados, sinEncontrar, leads: escribieron });
+      await estado({ estado: 'terminada', revisados, escribieron: escribieron.length, sinEncontrar, fin: Date.now() });
+      log('revisión', `terminada: ${revisados} revisados, ${escribieron.length} te escribieron${sinEncontrar ? `, ${sinEncontrar} no encontrados` : ''}`);
+      limpiarBuscador(true).catch(() => {});
+    }
+    return { ok: true };
   }
 
   // Para crm.js: tipificar un envío que vino de las bandejas (flujo Outbound/Meta) en la vista clásica del CRM.

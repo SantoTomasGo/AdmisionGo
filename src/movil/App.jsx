@@ -122,6 +122,85 @@ function Control({ res, orden, aviso, abrirMasivo }) {
   );
 }
 
+// ---------- Avisos de clientes que escribieron (Eduardo, 25-12-2026) ----------
+// Arriba en todas las pestañas: quién escribió por el WhatsApp interno del CRM (revisión completa) o por las
+// bandejas Outbound/Meta, con «Responder» (lo envía el PC por el chat del CRM, espejo del CRM) y «Visto».
+const VISTOS = 'mv-avisos-vistos';
+const claveAviso = (a) => `${String(a.telefono || '').replace(/\D/g, '').slice(-9)}|${String(a.texto || '').slice(0, 40)}`;
+function avisosDe(res) {
+  const out = new Map();
+  for (const l of res?.respuestas?.leads || []) if (!l.respondido) out.set(claveAviso(l), { ...l, origen: 'WhatsApp interno del CRM' });
+  for (const [origen, b] of Object.entries(res?.bandejas || {})) {
+    for (const l of b.leads || []) {
+      if (l.baja || !l.ultimo || l.ultimo.dir === 'out') continue;
+      const a = { nombre: l.nombre, telefono: l.telefono, carrera: l.carrera, texto: l.ultimo.texto, hace: l.ultimo.hace, origen: `bandeja ${origen === 'meta' ? 'Meta' : 'Outbound'}` };
+      if (!out.has(claveAviso(a))) out.set(claveAviso(a), a);
+    }
+  }
+  return [...out.values()];
+}
+function Avisos({ res, orden }) {
+  const [vistos, setVistos] = useState(() => { try { return JSON.parse(localStorage.getItem(VISTOS) || '{}'); } catch { return {}; } });
+  const [abierto, setAbierto] = useState(false);
+  const [resp, setResp] = useState({});
+  const todos = avisosDe(res);
+  const nuevos = todos.filter((a) => !vistos[claveAviso(a)]);
+  const marcar = (a) => { const v = { ...vistos, [claveAviso(a)]: Date.now() }; setVistos(v); localStorage.setItem(VISTOS, JSON.stringify(v)); };
+  // Aviso del teléfono (si diste permiso) cuando llega algo nuevo.
+  useEffect(() => {
+    const ya = Number(sessionStorage.getItem('mv-avisos-n') || 0);
+    if (nuevos.length > ya && 'Notification' in window && Notification.permission === 'granted') {
+      try { new Notification('AdmisionGo: te escribieron', { body: nuevos.slice(0, 3).map((a) => `${a.nombre || a.telefono}: ${a.texto}`).join('\n').slice(0, 180), icon: '../logos/admisiongo-icono.png' }); } catch { /* sin aviso */ }
+    }
+    sessionStorage.setItem('mv-avisos-n', String(nuevos.length));
+  }, [nuevos.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rev = res?.revision;
+  if (!todos.length && !(rev && rev.estado === 'revisando')) return null;
+  return (
+    <div className={`mv-avisos ${nuevos.length ? 'hay' : ''}`}>
+      <button className="mv-avisos-barra" onClick={() => setAbierto(!abierto)}>
+        🔔 {nuevos.length ? `${nuevos.length} cliente(s) te escribieron` : 'Sin mensajes nuevos'}{rev?.estado === 'revisando' ? ` · revisando ${rev.revisados || 0}/${rev.total || 0}` : ''} {abierto ? '▲' : '▼'}
+      </button>
+      {abierto && <ul className="mv-lista">
+        {'Notification' in window && Notification.permission === 'default' && <li><button className="mv-mini" onClick={() => Notification.requestPermission().then(() => setAbierto(true))}>Activar avisos del teléfono</button></li>}
+        {(nuevos.length ? nuevos : todos).map((a) => {
+          const k = claveAviso(a); const r = resp[k];
+          return (
+            <li key={k}><b>{a.nombre || a.telefono}</b> <Tel t={a.telefono} /><small>{a.origen}{a.carrera ? ` · ${a.carrera}` : ''}{a.hace ? ` · ${a.hace}` : ''}</small>
+              <small>Cliente: {a.texto}</small>
+              {r != null ? <>
+                <textarea className="mv-resp" rows={3} value={r} onChange={(e) => setResp({ ...resp, [k]: e.target.value })} placeholder="Escribe tu respuesta…" />
+                <div className="mv-botones"><button className="mv-b mv-mini" disabled={!r.trim()} onClick={async () => { if (!window.confirm(`¿Enviar esta respuesta a ${a.nombre || a.telefono} por el WhatsApp del CRM desde el PC?\n\n${r.trim()}`)) return; await orden('responder-crm', { telefono: a.telefono, nombre: a.nombre, texto: r.trim() }); marcar(a); setResp({ ...resp, [k]: undefined }); }}>📤 Enviar desde el PC</button>
+                  <button className="mv-b mv-mini sec" onClick={() => setResp({ ...resp, [k]: undefined })}>Cancelar</button></div>
+              </> : <div className="mv-botones">
+                <button className="mv-b mv-mini" onClick={() => setResp({ ...resp, [k]: '' })}>💬 Responder</button>
+                {!vistos[k] && <button className="mv-b mv-mini sec" onClick={() => marcar(a)}>✓ Visto</button>}
+              </div>}
+            </li>
+          );
+        })}
+      </ul>}
+    </div>
+  );
+}
+
+function Revision({ res, orden }) {
+  const [desde, setDesde] = useState(() => localStorage.getItem('mv-revision-desde') || '2026-12-17');
+  const rev = res?.revision; const r = res?.respuestas;
+  return (
+    <div className="mv-card">
+      <h2>🔎 Revisión completa</h2>
+      <p className="mv-suave">El PC abre en el CRM a cada cliente trabajado desde esta fecha y revisa si te escribió por el WhatsApp interno. Solo lee: no cambia ni envía nada. Los que escribieron aparecen arriba en 🔔.</p>
+      <div className="mv-botones">
+        <input type="date" value={desde} onChange={(e) => { setDesde(e.target.value); localStorage.setItem('mv-revision-desde', e.target.value); }} />
+        <button className="mv-b" disabled={rev?.estado === 'revisando'} onClick={() => orden('revision-completa', { desde: `${desde}T00:00:00` }, `¿Revisar en el CRM a los clientes trabajados desde el ${desde.split('-').reverse().join('-')}? Toma ~20 s por cliente; mientras, no inicies un masivo.`)}>🔎 Revisar desde esa fecha</button>
+      </div>
+      {rev && <p className={rev.estado === 'revisando' ? 'mv-alerta' : 'mv-ok'}>{rev.estado === 'revisando' ? `Revisando: ${rev.revisados || 0} de ${rev.total} (${rev.escribieron || 0} escribieron)` : `Última revisión ${fechaHora(rev.fin || rev.t)}: ${rev.revisados} revisados, ${rev.escribieron || 0} te escribieron${rev.sinEncontrar ? `, ${rev.sinEncontrar} no encontrados en el CRM` : ''}`}</p>}
+      {r?.leads?.length > 0 && <p className="mv-suave">Desde el {new Date(r.desde).toLocaleDateString('es-CL')}: {r.leads.length} con mensajes ({r.leads.filter((x) => x.respondido).length} ya respondidos).</p>}
+    </div>
+  );
+}
+
 // ---------- Hoy: monitoreo del PC (masivo, cola, bandejas) ----------
 function Hoy({ res, recargar, orden, aviso, atender, abrirMasivo }) {
   if (!res) return <div className="mv-card"><h2>Aún no hay resumen del PC</h2><p className="mv-suave">En el PC, la extensión lo sube cada 10 minutos mientras Edge esté abierto (botón «📱 Celular» de la extensión).</p><button className="mv-b sec" onClick={recargar}>Revisar de nuevo</button></div>;
@@ -141,6 +220,7 @@ function Hoy({ res, recargar, orden, aviso, atender, abrirMasivo }) {
         </div>
       </div>
       <Control res={res} orden={orden} aviso={aviso} abrirMasivo={abrirMasivo} />
+      <Revision res={res} orden={orden} />
       <Bitacora />
       {Object.entries(res.bandejas || {}).map(([origen, b]) => {
         const leads = b.leads || [];
@@ -385,6 +465,7 @@ export default function App() {
         {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
       </header>
       <main className="mv-main">
+        {listo && <Avisos res={res} orden={orden} />}
         {error && <p className="mv-alerta">{error}</p>}
         {sync && <p className="mv-ok" onClick={() => setSync('')}>{sync}</p>}
         {!listo && tab !== 'guia' ? (

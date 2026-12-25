@@ -42,7 +42,7 @@ async function vistaMasivo() {
     mensajes: { whatsapp: msg(v.mensajes?.whatsapp), outlook: msg(v.mensajes?.outlook) } };
 }
 async function armarResumen() {
-  const s = await chrome.storage.local.get(['admisiongoLog', 'admisiongoRecorriendo', 'admisiongoColaWsp', 'admisiongoPorTipificar', 'admisiongoNoContactar', 'admisiongoWspDiario', 'admisiongoBandejas', 'admisiongoOrdenesHechas']);
+  const s = await chrome.storage.local.get(['admisiongoLog', 'admisiongoRecorriendo', 'admisiongoColaWsp', 'admisiongoPorTipificar', 'admisiongoNoContactar', 'admisiongoWspDiario', 'admisiongoBandejas', 'admisiongoOrdenesHechas', 'admisiongoRespuestasCrm', 'admisiongoRevision']);
   const log = (s.admisiongoLog || []).filter((e) => !/espero hasta|pausa humana/.test(`${e.stage} ${e.detail}`)).slice(-60).map((e) => ({ t: e.t, s: corto(e.stage, 80), d: corto(e.detail, 160) }));
   const lista = (x) => (Array.isArray(x) ? x : Object.values(x || {}));
   const bandejas = {};
@@ -60,6 +60,8 @@ async function armarResumen() {
     wspHoy: s.admisiongoWspDiario?.fecha === new Date().toLocaleDateString('sv-SE') ? s.admisiongoWspDiario.n || 0 : 0,
     bandejas,
     ordenes: (s.admisiongoOrdenesHechas || []).slice(-20),
+    respuestas: s.admisiongoRespuestasCrm ? { ...s.admisiongoRespuestasCrm, leads: (s.admisiongoRespuestasCrm.leads || []).slice(0, 80).map((l) => ({ ...l, texto: corto(l.texto, 400), mensajes: (l.mensajes || []).map((x) => ({ texto: corto(x.texto, 300), hace: x.hace })) })) } : null,
+    revision: s.admisiongoRevision || null,
     masivo: await vistaMasivo(),
   };
 }
@@ -177,7 +179,7 @@ export async function hablarCrm(msg, ms = 15000) {
 async function alCrm(accion, telefono = '', extra = {}, reintento = false) {
   const [tab] = await pestanasCrm();
   if (!tab) return { error: 'No hay pestaña del CRM abierta en el PC' };
-  if (accion === 'iniciar' || accion === 'iniciar-remoto' || accion === 'repaso-cola') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+  if (accion === 'iniciar' || accion === 'iniciar-remoto' || accion === 'repaso-cola' || accion === 'revision') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
   try { const { tab: t, r } = await hablarCrm({ tipo: 'st-recorrido', accion, telefono, ...extra }); if (t.id !== tab.id && /iniciar|repaso/.test(accion)) chrome.tabs.update(t.id, { active: true }).catch(() => {}); return r || { ok: true }; }
   catch (e) {
     const { admisiongoCrmRecargado: ult = 0 } = await chrome.storage.local.get('admisiongoCrmRecargado');
@@ -205,6 +207,29 @@ async function ejecutarOrden(o) {
     }
     const r = await alCrm(ACCIONES_CRM[o.accion], o.telefono || '');
     return r?.error ? r : { ok: true, msg: o.accion === 'cola-enviar' ? (o.telefono ? 'enviando ese pendiente' : 'enviando la cola de pendientes') : 'listo' };
+  }
+  if (o.accion === 'revision-completa') {
+    const desde = Date.parse(o.desde || '') || Date.now() - 8 * 86400000;
+    const r = await alCrm('revision', '', { desde });
+    setTimeout(() => subirCelular(false), 90000); setTimeout(() => subirCelular(false), 300000);
+    return r?.error ? r : { ok: true, msg: `revisando a los clientes trabajados desde el ${new Date(desde).toLocaleDateString('es-CL')} (el avance se ve en «Hoy»)` };
+  }
+  if (o.accion === 'responder-crm') {
+    const t9 = String(o.telefono || '').replace(/\D/g, '').slice(-9);
+    const texto = String(o.texto || '').trim().slice(0, 2000);
+    if (t9.length !== 9 || !texto) return { error: 'falta el teléfono o el texto' };
+    const { admisiongoNoContactar: nc = {} } = await chrome.storage.local.get('admisiongoNoContactar');
+    if (Object.keys(nc).some((k) => k.replace(/\D/g, '').slice(-9) === t9)) return { error: 'ese cliente pidió la baja: no se le escribe' };
+    if (await enviosEnCurso()) return { error: 'hay un masivo o un envío en curso: responde cuando termine (o detenlo)' };
+    const [tab] = await pestanasCrm();
+    if (!tab) return { error: 'no hay pestaña del CRM abierta en el PC' };
+    await chrome.tabs.update(tab.id, { url: `https://www.crmstol.com/flujo-outbound-sales-managers?wa=569${t9.slice(1)}&open=1`, active: true });
+    for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 500)); const t = await chrome.tabs.get(tab.id).catch(() => null); if (t?.status === 'complete') break; }
+    await new Promise((r) => setTimeout(r, 3000));
+    const r = await conPlazo(chrome.tabs.sendMessage(tab.id, { tipo: 'st-responder', texto }), 45000).catch((e) => ({ error: `el chat no respondió (${e.message})` }));
+    setTimeout(() => chrome.tabs.update(tab.id, { url: 'https://www.crmstol.com/remarketing' }).catch(() => {}), 4000);
+    if (r?.ok) registrarLog('celular', `respuesta enviada a ${o.nombre || t9} por el chat del CRM`);
+    return r || { error: 'sin respuesta del chat' };
   }
   if (o.accion === 'encolar') {
     const t9 = String(o.telefono || '').replace(/\D/g, '').slice(-9);

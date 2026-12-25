@@ -143,3 +143,9 @@ a { color: #008272; }
 .mv-lista li.ok { color: #00594e; }
 .mv-lista li.error { color: #a3321c; }
 .mv-ver { font: 500 11px 'Roboto Condensed', Roboto, sans-serif; opacity: .85; margin-left: 6px; padding: 1px 6px; border-radius: 9px; background: #ffffff26; white-space: nowrap; }
+.mv-avisos { margin: 0 0 10px; border-radius: 12px; background: #fff; box-shadow: 0 1px 4px #0002; overflow: hidden; }
+.mv-avisos.hay { border: 2px solid #F26549; }
+.mv-avisos-barra { width: 100%; text-align: left; padding: 12px 14px; border: 0; background: transparent; font: 600 15px 'Roboto Condensed', Roboto, sans-serif; color: #00362F; }
+.mv-avisos.hay .mv-avisos-barra { background: #F26549; color: #fff; }
+.mv-avisos .mv-lista { padding: 0 12px 10px; }
+.mv-resp { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 8px; border: 1px solid #009C88; border-radius: 8px; font: 14px Roboto, sans-serif; }

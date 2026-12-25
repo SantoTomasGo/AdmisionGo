@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.142",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Revisión completa desde el celular: el PC abre a cada cliente trabajado desde una fecha y lee si escribió por el WhatsApp interno del CRM (solo lectura).",
+        "Responder desde el celular: el PC abre el chat del cliente en Flujo Outbound, escribe tu respuesta y la envía; si la ventana de 24 h está cerrada no envía y avisa."
+      ]
+    },
+    {
       "version": "3.0.141",
       "fecha": "2026-12-25",
       "cambios": [
