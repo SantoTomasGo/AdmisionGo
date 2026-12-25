@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.138",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "El CRM contesta las órdenes del celular apenas carga, aunque falle algo de la cápsula, y el error dice exactamente qué pasó."
+      ]
+    },
+    {
       "version": "3.0.137",
       "fecha": "2026-12-25",
       "cambios": [

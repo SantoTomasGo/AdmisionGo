@@ -397,7 +397,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       if (!tab) return respond({ error: 'Abre el CRM en la bandeja de leads (filtrada como quieras) y vuelve a intentar.' });
       if (m.accion === 'iniciar' || m.accion === 'repaso-cola') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
       try { respond((await hablarCrm({ tipo: 'st-recorrido', accion: m.accion, telefono: m.telefono || '' })).r); }
-      catch { respond({ error: 'El CRM no responde: recarga la pestaña del CRM (F5) y vuelve a intentar.' }); }
+      catch (e) { respond({ error: `El CRM no responde (${e.message}): recarga la pestaña del CRM (F5) y vuelve a intentar.` }); }
     })();
     return true;
   }

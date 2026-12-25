@@ -17,6 +17,30 @@
   const leer = async (k, d) => (await chrome.storage.local.get(k).catch(() => ({})))[k] ?? d;
   const guardar = (k, v) => chrome.storage.local.set({ [k]: v }).catch(() => {});
   const log = (stage, detail) => { setCapsule(stage, detail); };
+  // Primero que todo (25-12-2026): el CRM contesta las órdenes aunque algo de la cápsula falle al cargar; si
+  // falla, la respuesta dice el error exacto (antes el celular solo veía «el CRM no responde»).
+  let errorCarga = '';
+  addEventListener('error', (e) => { if (/recorrido|crm|bandejas|lead/.test(e.filename || '')) { errorCarga = `${e.message} (${(e.filename || '').split('/').pop()}:${e.lineno})`; log('error', errorCarga); } });
+  chrome.runtime.onMessage.addListener((m, _s, responder) => {
+    if (m?.tipo !== 'st-recorrido') return false;
+    (async () => {
+      try {
+      const d = await leer('admisiongoWspDiario', {});
+      const hechosHoy = d.fecha === hoy() ? d.n : 0;
+      if (m.accion === 'vista') return responder({ config, leads: plan(), wspHoy: hechosHoy, corriendo, pausado, quedanHoy: await wspQuedanHoy().catch(() => null), segWeb: (await segundosPorCliente({ gWeb: true }).catch(() => 120)) - 30, mensajes: await leer('admisiongoVistaMensajes', {}), enRemarketing: enRemarketing(), pagina: filas().length, buscador: (Array.from(document.querySelectorAll('input[type="search"], input[placeholder]')).find((i) => visible(i) && /buscar|search/i.test(i.placeholder || '')) || {}).value || '' });
+      // Réplica en AdmisionGo Móvil (25-12-2026): guarda la configuración elegida en el celular y/o parte con ella sin diálogos.
+      if (m.accion === 'config') { config = { ...config, ...limpiarRemota(m.config), ...FIJO }; guardar('admisiongoRecorridoConfig', config); return responder({ ok: true, config }); }
+      if (m.accion === 'iniciar-remoto') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'ya hay un masivo o un flujo en curso' }); const r = await Promise.race([iniciar(limpiarRemota(m.config)), new Promise((ok) => setTimeout(() => ok(null), 5000))]); return responder(r?.error ? r : { ok: true, corriendo }); }
+      if (m.accion === 'iniciar') { if (!corriendo) iniciar(); else if (pausado) alternarPausa(); return responder({ ok: true, corriendo: true }); }
+      if (m.accion === 'pausar') { if (corriendo && !pausado) alternarPausa(); return responder({ ok: true }); }
+      if (m.accion === 'seguir') { if (corriendo && pausado) alternarPausa(); return responder({ ok: true }); }
+      if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || ''); return responder({ ok: true }); }
+      if (m.accion === 'detener') { if (corriendo || flujoUnoEnCurso) parar('detenido desde el menú de la extensión'); return responder({ ok: true }); }
+      return responder({ error: 'acción desconocida' });
+      } catch (e) { responder({ error: `la extensión falló en el CRM: ${e.message}${errorCarga ? ` · al cargar: ${errorCarga}` : ''}` }); }
+    })();
+    return true;
+  });
 
   let config = { ...DEFECTO };
   let corriendo = false;
@@ -225,26 +249,6 @@
       return { nombre: f.nombre, telefono: f.telefono, estado: f.estado, trabajado: t, va: !motivo, motivo };
     });
   }
-  chrome.runtime.onMessage.addListener((m, _s, responder) => {
-    if (m?.tipo !== 'st-recorrido') return false;
-    (async () => {
-      try {
-      const d = await leer('admisiongoWspDiario', {});
-      const hechosHoy = d.fecha === hoy() ? d.n : 0;
-      if (m.accion === 'vista') return responder({ config, leads: plan(), wspHoy: hechosHoy, corriendo, pausado, quedanHoy: await wspQuedanHoy().catch(() => null), segWeb: (await segundosPorCliente({ gWeb: true }).catch(() => 120)) - 30, mensajes: await leer('admisiongoVistaMensajes', {}), enRemarketing: enRemarketing(), pagina: filas().length, buscador: (Array.from(document.querySelectorAll('input[type="search"], input[placeholder]')).find((i) => visible(i) && /buscar|search/i.test(i.placeholder || '')) || {}).value || '' });
-      // Réplica en AdmisionGo Móvil (25-12-2026): guarda la configuración elegida en el celular y/o parte con ella sin diálogos.
-      if (m.accion === 'config') { config = { ...config, ...limpiarRemota(m.config), ...FIJO }; guardar('admisiongoRecorridoConfig', config); return responder({ ok: true, config }); }
-      if (m.accion === 'iniciar-remoto') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'ya hay un masivo o un flujo en curso' }); const r = await Promise.race([iniciar(limpiarRemota(m.config)), new Promise((ok) => setTimeout(() => ok(null), 5000))]); return responder(r?.error ? r : { ok: true, corriendo }); }
-      if (m.accion === 'iniciar') { if (!corriendo) iniciar(); else if (pausado) alternarPausa(); return responder({ ok: true, corriendo: true }); }
-      if (m.accion === 'pausar') { if (corriendo && !pausado) alternarPausa(); return responder({ ok: true }); }
-      if (m.accion === 'seguir') { if (corriendo && pausado) alternarPausa(); return responder({ ok: true }); }
-      if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || ''); return responder({ ok: true }); }
-      if (m.accion === 'detener') { if (corriendo || flujoUnoEnCurso) parar('detenido desde el menú de la extensión'); return responder({ ok: true }); }
-      return responder({ error: 'acción desconocida' });
-      } catch (e) { responder({ error: `la extensión falló en el CRM: ${e.message}` }); }
-    })();
-    return true;
-  });
   const datosFila = (tr) => {
     const celdas = Array.from(tr.cells).map((c) => textoDe(c));
     return { tr, nombre: celdas.find((t) => /[a-záéíóúñ]{2,}\s+[a-záéíóúñ]{2,}/i.test(t) && !/@/.test(t)) || '', telefono: celdas.find((t) => /^\+?\d{8,12}$/.test(t.replace(/\s/g, ''))) || '', estado: celdas.find((t) => /^(Nuevo|Contactado|En Proceso|Reasignaci[oó]n Hist[oó]rica|No interesado|Matriculado|Finalizado|No contesta)$/i.test(t)) || '' };
