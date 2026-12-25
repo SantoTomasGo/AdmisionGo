@@ -106,6 +106,12 @@ export default function ConfigMasivo({ masivo, orden, volver }) {
         {saltan.length > 0 && <details><summary>Se saltan {saltan.length} (y por qué)</summary><ul className="mv-lista">{saltan.map((l, i) => <li key={i}>{l.nombre}<small>{l.motivo}</small></li>)}</ul></details>}
         {hayLista && <p className="mv-suave">Lista de la página que el CRM tiene abierta en el PC ({m.pagina} leads en pantalla), leída {fechaHora(masivo.fecha)}.</p>}
         <button className="mv-b" disabled={ninguna || (hayLista && (tarde || !total)) || m.corriendo} onClick={iniciar}>▶ Iniciar con esta configuración</button>
+        {/* Siempre a mano (Eduardo, 25-12-2026): aunque el celular aún no sepa si el PC partió, se puede pausar o detener. */}
+        <div className="mv-botones">
+          <button className="mv-b mv-mini" onClick={() => orden('pausar')}>⏸ Pausar</button>
+          <button className="mv-b mv-mini" onClick={() => orden('seguir')}>▶ Seguir</button>
+          <button className="mv-b mv-mini alto" onClick={() => orden('detener', {}, '¿Detener el masivo en el PC?')}>⏹ Detener</button>
+        </div>
       </div>
     </>
   );

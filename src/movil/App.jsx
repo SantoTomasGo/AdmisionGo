@@ -95,7 +95,6 @@ function textoConfig(m) {
 }
 
 function Control({ res, orden, aviso, abrirMasivo }) {
-  const corriendo = res?.recorriendo;
   const resultados = [...(res?.ordenes || [])].reverse();
   const hechas = new Set(resultados.map((r) => r.id));
   const esperando = pedidas().filter((p) => !hechas.has(p.id) && Date.now() - new Date(p.fecha).getTime() < 30 * 60000);
@@ -106,8 +105,8 @@ function Control({ res, orden, aviso, abrirMasivo }) {
       <p className="mv-suave">El PC debe estar prendido con Edge, el CRM y WhatsApp Web abiertos. Rigen las mismas protecciones: tope diario, ritmo humano, bajas y alto ante avisos.</p>
       <div className="mv-botones">
         <button className="mv-b" onClick={abrirMasivo}>⚙ Masivo: configurar, ver a quiénes e iniciar</button>
-        {corriendo && <button className="mv-b sec" onClick={() => orden('pausar')}>⏸ Pausar</button>}
-        {corriendo && <button className="mv-b sec" onClick={() => orden('seguir')}>▶ Seguir</button>}
+        <button className="mv-b sec" onClick={() => orden('pausar')}>⏸ Pausar</button>
+        <button className="mv-b sec" onClick={() => orden('seguir')}>▶ Seguir</button>
         <button className="mv-b alto" onClick={() => orden('detener', {}, '¿Detener el masivo o los pendientes en el PC?')}>⏹ Detener</button>
         <button className="mv-b wsp" disabled={!res?.cola?.length} onClick={() => orden('cola-enviar', {}, `¿Enviar los ${res?.cola?.length || 0} WhatsApp pendientes desde el PC? Busca cada cliente en el CRM, envía por WhatsApp Web y tipifica.`)}>💬 Enviar pendientes ({res?.cola?.length || 0})</button>
         <button className="mv-b sec" onClick={() => orden('bandejas-leer')}>📥 Leer bandejas</button>
