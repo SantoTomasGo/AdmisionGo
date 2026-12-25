@@ -34,7 +34,7 @@ async function token(interactivo) {
 const corto = (t, n = 220) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 // Réplica del masivo para el celular: configuración guardada, a quiénes va (página actual del CRM) y mensajes.
 async function vistaMasivo() {
-  const v = await Promise.race([alCrm('vista'), new Promise((ok) => setTimeout(() => ok({ error: 'el CRM no respondió' }), 6000))]).catch((e) => ({ error: e.message }));
+  const v = await alCrm('vista').catch((e) => ({ error: e.message }));
   if (!v || v.error) return { error: v?.error || 'sin respuesta' };
   const msg = (x) => (x ? { plantilla: x.plantilla || '', modo: x.modo || '', asunto: corto(x.asunto, 160), texto: String(x.texto || '').slice(0, 1500) } : null);
   return { fecha: Date.now(), config: v.config, corriendo: !!v.corriendo, pausado: !!v.pausado, wspHoy: v.wspHoy || 0, quedanHoy: v.quedanHoy, segWeb: v.segWeb, enRemarketing: !!v.enRemarketing, pagina: v.pagina || 0,
@@ -148,12 +148,33 @@ export async function subirCelular(interactivo = false, forzar = false) {
 // (tope diario, ritmo humano, bajas, alto ante avisos de WhatsApp).
 const ORDENES = 'admisiongo-movil-ordenes.json';
 const ACCIONES_CRM = { 'masivo-iniciar': 'iniciar', pausar: 'pausar', seguir: 'seguir', detener: 'detener', 'cola-enviar': 'repaso-cola' };
-async function alCrm(accion, telefono = '', extra = {}) {
-  const [tab] = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+// Pregunta al CRM del PC. Si no responde (pestaña con el script viejo tras actualizar, o colgada) y no hay
+// ningún envío en curso, recarga la pestaña del CRM una vez (lo mismo que haría el ejecutivo con F5) y reintenta.
+const conPlazo = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('sin respuesta')), ms))]);
+async function enviosEnCurso() {
+  const s = await chrome.storage.local.get(['admisiongoRecorriendo', 'admisiongoEnvioAuto', 'admisiongoCorreoAuto', 'admisiongoFlujoUno']);
+  const vivo = (x) => x && (!x.hasta || x.hasta > Date.now());
+  return Boolean(s.admisiongoRecorriendo || vivo(s.admisiongoEnvioAuto) || vivo(s.admisiongoCorreoAuto) || vivo(s.admisiongoFlujoUno));
+}
+async function alCrm(accion, telefono = '', extra = {}, reintento = false) {
+  const tabs = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+  const tab = tabs.find((t) => /\/remarketing/.test(t.url || '')) || tabs[0];
   if (!tab) return { error: 'No hay pestaña del CRM abierta en el PC' };
   if (accion === 'iniciar' || accion === 'iniciar-remoto' || accion === 'repaso-cola') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
-  try { return (await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion, telefono, ...extra })) || { ok: true }; }
-  catch { return { error: 'El CRM no responde en el PC (habría que recargarlo)' }; }
+  try { return (await conPlazo(chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion, telefono, ...extra }), 15000)) || { ok: true }; }
+  catch (e) {
+    const { admisiongoCrmRecargado: ult = 0 } = await chrome.storage.local.get('admisiongoCrmRecargado');
+    if (reintento || Date.now() - ult < 10 * 60000 || await enviosEnCurso()) return { error: `El CRM no responde en el PC (${e.message})` };
+    await chrome.storage.local.set({ admisiongoCrmRecargado: Date.now() });
+    registrarLog('celular', 'el CRM no respondía: lo recargo (F5) y reintento');
+    await chrome.tabs.reload(tab.id).catch(() => {});
+    for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 500)); const t = await chrome.tabs.get(tab.id).catch(() => null); if (t?.status === 'complete') break; }
+    await new Promise((r) => setTimeout(r, 6000)); // la lista de leads del CRM tarda en cargar
+    return alCrm(accion, telefono, extra, true);
+  }
+}
+function registrarLog(pagina, detail) {
+  chrome.storage.local.get('admisiongoLog').then(({ admisiongoLog: l = [] }) => chrome.storage.local.set({ admisiongoLog: [...l, { t: Date.now(), pagina, stage: 'celular', detail }].slice(-200) })).catch(() => {});
 }
 async function ejecutarOrden(o) {
   if (ACCIONES_CRM[o.accion]) {
@@ -209,7 +230,8 @@ async function revisarOrdenes() {
       await chrome.storage.local.set({ admisiongoOrdenesHechas: lista.slice(-200) });
       chrome.storage.local.get('admisiongoLog').then(({ admisiongoLog: l = [] }) => chrome.storage.local.set({ admisiongoLog: [...l, { t: Date.now(), pagina: 'celular', stage: 'orden del celular', detail: `${o.accion}${o.nombre ? ` · ${o.nombre}` : ''}: ${r?.error || r?.msg || 'listo'}` }].slice(-200) })).catch(() => {});
     }
-    setTimeout(() => subirCelular(false), 20000); // el celular ve el resultado en ~1 min
+    // Solo «actualizar resumen»: se sube al tiro. Con envíos: a los 20 s, para que se vea cómo partió.
+    setTimeout(() => subirCelular(false), nuevas.every((o) => o.accion === 'resumen') ? 500 : 20000);
   } catch { /* sin conexión: se reintenta al minuto */ }
 }
 chrome.alarms?.create('st-ordenes', { periodInMinutes: 1, delayInMinutes: 1 });

@@ -140,3 +140,5 @@ a { color: #008272; }
 .mv-chk.off { opacity: .6; }
 .mv-pre { white-space: pre-wrap; background: #f2f7ff; border-radius: 8px; padding: 8px 10px; font: 13px/1.45 Roboto, sans-serif; max-height: 260px; overflow: auto; }
 .mv-quienes li.fuera { opacity: .5; }
+.mv-lista li.ok { color: #00594e; }
+.mv-lista li.error { color: #a3321c; }

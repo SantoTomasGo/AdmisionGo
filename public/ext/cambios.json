@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.135",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Si el CRM no responde al celular (pestaña con el script anterior), la extensión lo recarga una vez (como F5) cuando no hay ningún envío en curso, y reintenta. «Actualizar resumen» desde el celular se sube al tiro."
+      ]
+    },
+    {
       "version": "3.0.134",
       "fecha": "2026-12-25",
       "cambios": [

@@ -683,3 +683,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - extension/celular.js: resumen.masivo = vista del CRM (config, leads con va/motivo, wspHoy, quedanHoy, segWeb, mensajes recordados, enRemarketing). Órdenes masivo-config y masivo-iniciar {config}.
 - extension/recorrido.js: acciones 'config' e 'iniciar-remoto' (limpiarRemota: solo opciones elegibles; FIJO siempre). iniciar(remoto) salta los diálogos; no parte si termina después de las 21:00. config.plantillaWsp/plantillaCorreo → parámetro plantilla al abrir AdmisionGo en el masivo.
 - Pendiente: réplica del resto de ajustes de AdmisionGo (perfil, flujo después de enviar, plantillas recordadas) en el celular; probar de punta a punta con el PC.
+
+## 25-12-2026 · Web 2.13.157 / Extensión 3.0.135 — masivo desde el celular sin esperar al PC y bitácora
+- Captura de Eduardo: «El PC no mandó la configuración: el CRM no respondió». Causa probable: la pestaña del CRM quedó con el script anterior tras actualizar la extensión. celular.js `alCrm`: plazo 15 s; si no responde y no hay envío en curso (admisiongoRecorriendo/EnvioAuto/CorreoAuto/FlujoUno), recarga la pestaña del CRM (máx. 1 vez cada 10 min) y reintenta.
+- ConfigMasivo: ya no depende de que llegue la configuración del PC; se elige todo y «Iniciar» manda la orden con todos los parámetros. Al abrir pide un resumen nuevo sola. La lista y la proyección aparecen cuando el PC responde.
+- App móvil: bitácora «Registro de sincronización y órdenes» (inicio, término, duración, resumen recibido, error del CRM, resultado de cada orden con hora). Cabecera: «Sincronizando…» / «PC al día hace X (hh:mm)». Tras una orden revisa cada 30 s por 4 min.

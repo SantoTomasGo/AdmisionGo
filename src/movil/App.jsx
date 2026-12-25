@@ -19,6 +19,7 @@ import Admision from '../pages/Admision.jsx';
 // historial y monitoreo; el celular registra gestiones y el PC las anota en AdmisionGo.
 // En el celular nada se envía solo: WhatsApp se abre con «Compartir» y el ejecutivo elige el contacto.
 
+const vistasOrdenes = new Set();
 const nueve = (t) => String(t || '').replace(/\D/g, '').slice(-9);
 const hace = (t) => { const m = Math.round((Date.now() - new Date(t).getTime()) / 60000); return m < 1 ? 'recién' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; };
 const CANAL = { whatsapp: 'WhatsApp', outlook: 'Correo', llamada: 'Llamada', nota: 'Nota', sistema: 'Registro', otro: 'Otro' };
@@ -30,15 +31,42 @@ function Tel({ t }) {
 }
 
 // ---------- Control del PC de la oficina (órdenes por Drive; la extensión las ejecuta cada minuto) ----------
+// Bitácora de sincronización y órdenes (visible en «Hoy»): inicio, término y resultado de cada paso, con hora.
+const BITACORA = 'mv-bitacora';
+const leerBitacora = () => { try { return JSON.parse(localStorage.getItem(BITACORA) || '[]'); } catch { return []; } };
+function anotar(texto, tipo = '') {
+  const l = [...leerBitacora(), { t: Date.now(), texto, tipo }].slice(-80);
+  localStorage.setItem(BITACORA, JSON.stringify(l));
+  window.dispatchEvent(new Event('mv-bitacora'));
+}
+function useBitacora() {
+  const [l, setL] = useState(leerBitacora);
+  useEffect(() => { const f = () => setL(leerBitacora()); window.addEventListener('mv-bitacora', f); return () => window.removeEventListener('mv-bitacora', f); }, []);
+  return l;
+}
+function Bitacora() {
+  const l = useBitacora();
+  if (!l.length) return null;
+  return (
+    <div className="mv-card"><details open><summary><b>Registro de sincronización y órdenes</b></summary>
+      <ul className="mv-lista">{[...l].reverse().slice(0, 25).map((e, i) => <li key={i} className={e.tipo}>{e.texto}<small>{fechaHora(e.t)}</small></li>)}</ul>
+    </details></div>
+  );
+}
+
 function useOrden(recargar) {
   const [aviso, setAviso] = useState('');
-  const orden = async (accion, datos = {}, confirmar = '') => {
+  const orden = async (accion, datos = {}, confirmar = '', silencioso = false) => {
     if (confirmar && !window.confirm(confirmar)) return;
+    const nombre = `${NOMBRE_ORDEN[accion]}${datos.nombre ? ` · ${datos.nombre}` : ''}`;
     try {
+      anotar(`Enviando orden «${nombre}» al Drive…`);
       await pedir(accion, datos);
-      setAviso(`«${NOMBRE_ORDEN[accion]}${datos.nombre ? ` · ${datos.nombre}` : ''}» enviada al PC. La ejecuta en menos de 1 minuto; el resultado aparece aquí en ~2 min.`);
-      setTimeout(recargar, 80000); setTimeout(recargar, 150000);
-    } catch (e) { setAviso(`No se pudo enviar la orden: ${e.message}`); }
+      anotar(`Orden «${nombre}» lista en el Drive: el PC la toma en menos de 1 minuto`, 'ok');
+      if (!silencioso) setAviso(`«${nombre}» enviada al PC. La ejecuta en menos de 1 minuto; reviso el resultado cada 30 s.`);
+      // Revisa el resultado cada 30 s durante 4 minutos (sin que tengas que presionar nada).
+      for (let i = 1; i <= 8; i++) setTimeout(recargar, i * 30000);
+    } catch (e) { anotar(`No se pudo enviar «${nombre}»: ${e.message}`, 'error'); setAviso(`No se pudo enviar la orden: ${e.message}`); }
   };
   return { orden, aviso, setAviso };
 }
@@ -99,6 +127,7 @@ function Hoy({ res, recargar, orden, aviso, atender, abrirMasivo }) {
         </div>
       </div>
       <Control res={res} orden={orden} aviso={aviso} abrirMasivo={abrirMasivo} />
+      <Bitacora />
       {Object.entries(res.bandejas || {}).map(([origen, b]) => {
         const leads = b.leads || [];
         const resp = leads.filter((l) => !l.baja && (/pendiente/i.test(l.estado) || (l.ultimo && l.ultimo.dir !== 'out')));
@@ -311,11 +340,16 @@ export default function App() {
 
   const cargar = useCallback(async () => {
     setCargando(true); setError('');
+    const t0 = Date.now();
+    anotar('Sincronizando con tu Drive…');
     try {
       const [r, d] = await Promise.all([leer('admisiongo-celular.json'), leer('admisiongo-clientes.json')]);
       setRes(r); setDatos(d);
       const s = await sincronizar(); if (s.subidos) setSync(`${s.subidos} gestión(es) enviada(s) al PC`);
-    } catch (e) { setError(e.message); }
+      const nuevas = (r?.ordenes || []).filter((o) => !vistasOrdenes.has(o.id));
+      nuevas.forEach((o) => { vistasOrdenes.add(o.id); if (Date.now() - o.t < 30 * 60000) anotar(`PC: «${NOMBRE_ORDEN[o.accion] || o.accion}${o.nombre ? ` · ${o.nombre}` : ''}» → ${o.msg}`, o.ok ? 'ok' : 'error'); });
+      anotar(`Sincronizado en ${Math.round((Date.now() - t0) / 100) / 10} s · resumen del PC de las ${r?.fecha ? new Date(r.fecha).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) : '—'}${r?.masivo?.error ? ` · CRM: ${r.masivo.error}` : ''} · ${d?.clientes?.length || 0} clientes${s.subidos ? ` · ${s.subidos} gestión(es) subidas` : ''}`, 'ok');
+    } catch (e) { setError(e.message); anotar(`Error al sincronizar: ${e.message}`, 'error'); }
     setCargando(false);
   }, []);
   const entrar = async (interactivo) => { try { await conectar(interactivo); setListo(true); } catch (e) { setError(`No se pudo conectar: ${e.message}`); } };
@@ -333,7 +367,7 @@ export default function App() {
     <div className="mv">
       <header className="mv-top">
         <img src="../logos/admisiongo-icono.png" alt="" />
-        <div><b>AdmisionGo Móvil</b><small>{datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small></div>
+        <div><b>AdmisionGo Móvil</b><small>{cargando ? 'Sincronizando…' : res?.fecha ? `PC al día ${hace(res.fecha)} (${new Date(res.fecha).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })})` : datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small></div>
         {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
       </header>
       <main className="mv-main">
@@ -345,7 +379,7 @@ export default function App() {
             <button className="mv-b" onClick={() => entrar(true)}>Conectar con Google</button>
             <p className="mv-suave">La Guía de Admisión funciona sin conectar.</p>
           </div>
-        ) : tab === 'hoy' ? (masivoAbierto ? <><ConfigMasivo masivo={res?.masivo} orden={orden} volver={() => setMasivoAbierto(false)} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}</> : <Hoy res={res} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} abrirMasivo={() => setMasivoAbierto(true)} />)
+        ) : tab === 'hoy' ? (masivoAbierto ? <><ConfigMasivo masivo={res?.masivo} orden={orden} volver={() => setMasivoAbierto(false)} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Bitacora /></> : <Hoy res={res} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} abrirMasivo={() => setMasivoAbierto(true)} />)
           : tab === 'clientes' ? (cliente
             ? <Cliente cli={cliente} volver={() => setCliente(null)} atender={irAtender} alRegistrar={alRegistrar} />
             : <Clientes datos={datos} abrir={setCliente} rev={rev} />)
