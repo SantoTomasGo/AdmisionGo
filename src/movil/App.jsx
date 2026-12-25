@@ -333,7 +333,31 @@ function Clientes({ datos, abrir, rev }) {
 }
 
 // ---------- Atender: mensaje con plantilla, compartir por WhatsApp y registrar ----------
-function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
+// Clientes que escribieron al WhatsApp de la oficina (no al del CRM): el celular no puede leer ese chat, así
+// que se copia aquí lo que escribió y se sugiere la respuesta según lo último que se le envió.
+function MeEscribio({ cli, datos, alRegistrar }) {
+  const [msj, setMsj] = useState('');
+  const [resp, setResp] = useState('');
+  const [aviso, setAviso] = useState('');
+  const entrante = useMemo(() => ({ nombre: cli.nombre, telefono: cli.telefono, carrera: cli.carrera, texto: msj }), [cli.nombre, cli.telefono, cli.carrera, msj]);
+  const compartir = async (asunto, carrera) => {
+    const r = await compartirEnCelular(resp.trim());
+    setAviso(r.motivo);
+    if (!r.ok) return;
+    registrar({ canal: 'whatsapp', nombre: cli.nombre.trim(), telefono: nueve(cli.telefono), email: cli.email || '', carrera: carrera || cli.carrera || '', asunto: asunto || 'Respuesta desde el celular', contenido: resp.trim() });
+    alRegistrar();
+  };
+  return (
+    <div className="mv-card mv-form">
+      <h2>¿Te escribió por WhatsApp?</h2>
+      <label>Pega o escribe lo que te dijo<textarea rows={2} value={msj} onChange={(e) => setMsj(e.target.value)} placeholder="Ej.: Hola" /></label>
+      {msj.trim() && <Responder key={`${nueve(cli.telefono)}|${cli.carrera}`} aviso={entrante} datos={datos} texto={resp} setTexto={setResp} compartir={compartir} cancelar={() => { setMsj(''); setResp(''); setAviso(''); }} />}
+      {aviso && <p className="mv-suave">{aviso}</p>}
+    </div>
+  );
+}
+
+function Atender({ inicial, datos, perfil, alRegistrar, orden, aviso: avisoOrden }) {
   const [cli, setCli] = useState({ nombre: '', telefono: '', email: '', carrera: '', genero: '' });
   const [carreras, setCarreras] = useState([]);
   const [plantillas, setPlantillas] = useState([]);
@@ -397,6 +421,7 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
           <Cuerpo lineas={ficha.lineas.filter((l) => !/Valores 2027/.test(l))} />
         </div>
       )}
+      <MeEscribio key={nueve(inicial?.telefono) || 'nuevo'} cli={cli} datos={datos} alRegistrar={alRegistrar} />
       <div className="mv-card mv-form">
         <h2>Mensaje</h2>
         <label>Plantilla<select value={plId} onChange={(e) => setPlId(e.target.value)}><option value="">Elegir plantilla…</option>{plantillas.map((p) => <option key={p.id} value={p.id}>{p.categoria === 'remarketing' ? 'Remarketing · ' : ''}{p.nombre}</option>)}</select></label>
@@ -477,7 +502,7 @@ export default function App() {
           : tab === 'clientes' ? (cliente
             ? <Cliente cli={cliente} volver={() => setCliente(null)} atender={irAtender} alRegistrar={alRegistrar} />
             : <Clientes datos={datos} abrir={setCliente} rev={rev} />)
-            : tab === 'atender' ? <Atender inicial={aAtender} perfil={datos?.perfil || {}} alRegistrar={alRegistrar} orden={orden} aviso={avisoOrden} />
+            : tab === 'atender' ? <Atender inicial={aAtender} datos={datos} perfil={datos?.perfil || {}} alRegistrar={alRegistrar} orden={orden} aviso={avisoOrden} />
               : <div className="mv-guia"><Admision /></div>}
       </main>
       <ControlLectura />

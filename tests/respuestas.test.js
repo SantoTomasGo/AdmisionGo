@@ -41,6 +41,13 @@ describe('mensajes sugeridos al responder desde el celular', () => {
     expect(nombres(s('Sí, por favor', conv('Hola 👋 ¿Te puedo ayudar con información o dudas?')))).toEqual(['Presentación de carrera']);
     expect(s('Sí, por favor')).toMatchObject({ sugeridas: [], alerta: '' });
   });
+  it('caso real: «Hola» retoma lo último que le preguntamos, sin decir «gracias por tu consulta»', () => {
+    const hist = [{ c: 'whatsapp', f: '2026-12-25T16:52:00Z', t: 'Hola Ana 👋 Soy Eduardo Pérez, de Santo Tomás. ¿Alguien te alcanzó a contar sobre las becas y la continuidad de estudios?' }];
+    const r = sugerir({ texto: 'Hola' }, plantillas, hoy, hist);
+    expect(nombres(r)).toEqual(['Becas, CAE y descuentos en online', 'Título técnico y continuidad']);
+    expect(armar(r.sugeridas[0], datos).texto).toMatch(/^Hola Ana 👋\n\nPara la modalidad online/);
+    expect(nombres(sugerir({ texto: 'Buenas tardes!' }, plantillas, hoy, [{ c: 'llamada', t: '¿becas?' }]))).toEqual([]);
+  });
   it('considera todo lo que escribió desde nuestra última respuesta, y no lo ya contestado', () => {
     const a = { texto: 'gracias', conversacion: [{ dir: 'in', texto: '¿piden PAES?' }, { dir: 'out', texto: 'No se pide' }, { dir: 'in', texto: '¿y la práctica?' }, { dir: 'in', texto: 'gracias' }] };
     expect(pendienteDe(a).textos).toEqual(['¿y la práctica?', 'gracias']);

@@ -5,6 +5,7 @@
 import guia from '../../data/respuestas-guia.json';
 import { AUTO, BAJA } from './bandejas.js';
 import { generar, ordenarPlantillas, plantillaPara } from './mensajes.js';
+import { primerNombre } from './formato.js';
 import { descuentoCampana } from './campana.js';
 import { dentroDeUltimas24Horas, tieneSaludoInicial } from './saludos.js';
 
@@ -35,23 +36,27 @@ const NO_INTERESA = /\bno (me interesa|estoy interesad[oa]|gracias)|ya no (quier
 const PAUSA = /lo voy a pensar|lo pensare|mas adelante|otro ano|proximo ano|por ahora no|no puedo (ahora|este ano)/;
 const AFIRMA = /^(si|sii+|ok|okey|ya|dale|bueno|claro|perfecto|por favor|porfa|obvio|me parece|esta bien|de acuerdo|gracias|quiero|[,.!\s\u{1F300}-\u{1FAFF}]|\u{1F44D})+$/u;
 
-// Si solo contestó «sí», el tema es lo último que le preguntamos nosotros.
+const SALUDA = /^(hola+|holi|buen(os|as)|buen dia|dias|tardes|noches|que tal|como (esta|estas)|eduardo|don|[,.!?¿¡\s\u{1F300}-\u{1FAFF}])+$/u;
+
+// Si solo contestó «sí» o «hola», el tema es lo último que le preguntamos nosotros.
 const PREGUNTADO = [
-  [/valores|cotizacion/, ['Dijo que sí a recibir los valores', { categoria: 'cotizacion' }]],
-  [/fuas|financiamiento|beneficio|beca/, ['Dijo que sí a revisar financiamiento', { guia: 'beneficios' }]],
-  [/llamada|te llam|llamar/, ['Aceptó que lo llames', { plantilla: LLAMADA }]],
-  [/matricul|completarla|reunir|documento/, ['Dijo que sí a avanzar con la matrícula', { categoria: 'matricula' }]],
-  [/informacion|\binfo\b|te la envio|dudas|te interesa/, ['Dijo que sí a recibir información', { categoria: 'presentacion_carrera' }]],
+  [/valores|cotizacion/, ['valores', { categoria: 'cotizacion' }]],
+  [/fuas|financiamiento|beneficio|beca/, ['becas y financiamiento', { guia: 'beneficios' }]],
+  [/continuidad/, ['continuidad de estudios', { guia: 'continuidad' }]],
+  [/llamada|te llam|llamar/, ['una llamada', { plantilla: LLAMADA }]],
+  [/matricul|completarla|reunir|documento/, ['la matrícula', { categoria: 'matricula' }]],
+  [/informacion|\binfo\b|te la envio|dudas|te interesa/, ['información de la carrera', { categoria: 'presentacion_carrera' }]],
 ];
 
 // Lo que está sin contestar: todos los mensajes seguidos del cliente después de nuestra última respuesta.
 // Con una extensión anterior a 3.0.143 no viene la conversación: se usa solo el último mensaje.
-export function pendienteDe(aviso) {
+// Si no está la conversación, nuestra última pregunta sale del historial de AdmisionGo (WhatsApp Web).
+export function pendienteDe(aviso, historial = []) {
   const conv = Array.isArray(aviso?.conversacion) ? aviso.conversacion : [];
   let i = conv.length;
   while (i > 0 && conv[i - 1].dir === 'in') i -= 1;
   const entrantes = conv.slice(i).map((m) => m.texto).filter(Boolean);
-  return { textos: entrantes.length ? entrantes : [aviso?.texto || ''], nuestro: entrantes.length && i > 0 ? conv[i - 1].texto || '' : '' };
+  return { textos: entrantes.length ? entrantes : [aviso?.texto || ''], nuestro: (entrantes.length && i > 0 && conv[i - 1].texto) || historial.filter((h) => h.c === 'whatsapp').slice(0, 3).find((h) => /¿/.test(h.t || ''))?.t || '' };
 }
 
 const vigente = (g, ahora) => !g.hasta || new Date(ahora).toLocaleDateString('sv-SE') < g.hasta;
@@ -67,8 +72,8 @@ export function opciones(plantillas, ahora = Date.now()) {
 }
 
 // { sugeridas: [{ ...opción, motivo }], alerta, nota }. Como máximo 3 sugeridas.
-export function sugerir(aviso, plantillas, ahora = Date.now()) {
-  const { textos, nuestro } = pendienteDe(aviso);
+export function sugerir(aviso, plantillas, ahora = Date.now(), historial = []) {
+  const { textos, nuestro } = pendienteDe(aviso, historial);
   if (textos.some((t) => BAJA.test(t))) return { sugeridas: [], alerta: 'Pidió que no le escriban más. No le respondas.', nota: '' };
   if (AUTO.test(textos.at(-1))) return { sugeridas: [], alerta: 'Parece la respuesta automática de una empresa, no del cliente.', nota: '' };
   const t = norm(textos.join(' \n '));
@@ -87,15 +92,18 @@ export function sugerir(aviso, plantillas, ahora = Date.now()) {
   // «¿Hay beca o gratuidad?»: la respuesta de beneficios ya incluye la gratuidad.
   if (hallados.some((h) => h.tema === 'beneficios')) hallados = hallados.filter((h) => h.tema !== 'gratuidad');
   if (!hallados.length && PAUSA.test(t)) hallados = [{ motivo: 'Quiere dejarlo para después: completa tú la respuesta', que: { categoria: 'objeciones' } }];
-  if (!hallados.length && AFIRMA.test(t)) {
-    if (!nuestro) return { sugeridas: [], alerta: '', nota: 'Contestó muy corto y no tengo a la vista qué le preguntaste. Revisa el chat antes de elegir un mensaje.' };
+  const saluda = SALUDA.test(t);
+  if (!hallados.length && (saluda || AFIRMA.test(t))) {
+    if (!nuestro && !saluda) return { sugeridas: [], alerta: '', nota: 'Contestó muy corto y no tengo a la vista qué le preguntaste. Revisa el chat antes de elegir un mensaje.' };
     // La pregunta final de nuestro mensaje es la que está contestando.
     const pregunta = norm((nuestro.match(/¿[^?]*\?/g) || []).at(-1) || '');
-    const p = PREGUNTADO.find(([re]) => re.test(pregunta));
-    if (p) hallados = [{ motivo: p[1][0], que: p[1][1] }];
+    const de = PREGUNTADO.filter(([re]) => re.test(pregunta));
+    // «directo»: no preguntó nada, así que la respuesta va sin «Gracias por tu consulta».
+    hallados = de.map(([, [tema, que]]) => ({ tema, que, directo: true, motivo: `${saluda ? 'Te saludó' : 'Dijo que sí'}: le habías preguntado por ${tema}` }));
+    if (hallados.length > 1) hallados = hallados.filter((h) => h.tema !== 'información de la carrera');
   }
   const vistos = new Set();
-  const sugeridas = hallados.map(({ motivo, que }) => { const o = buscar(que); return o && { ...o, motivo }; })
+  const sugeridas = hallados.map(({ motivo, que, directo }) => { const o = buscar(que); return o && { ...o, motivo, directo }; })
     .filter((o) => o && !vistos.has(o.id) && vistos.add(o.id)).slice(0, 3);
   return { sugeridas, alerta: '', nota: sugeridas.length ? '' : 'No hay un mensaje que calce claramente con lo que escribió. Elige uno de la lista o escribe tu respuesta.' };
 }
@@ -117,7 +125,8 @@ export function armar(opcion, { postulante, carrera = null, valores = [], perfil
     }
   }
   if (opcion.categoria === 'beneficios') notas.push('Ojo: esta plantilla nombra la gratuidad, que no aplica a carreras online.');
-  return { texto: r.texto, notas };
+  const texto = g && opcion.directo ? `Hola${postulante.nombre ? ` ${primerNombre(postulante.nombre)}` : ''} 👋\n\n${g.texto}` : r.texto;
+  return { texto, notas };
 }
 
 // Espacios sin completar: «[respuesta]», «[carrera]». Con uno de estos no se puede enviar.
