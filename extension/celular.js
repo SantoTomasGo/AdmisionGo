@@ -6,11 +6,17 @@ const CONFIG = 'https://santotomasgo.github.io/AdmisionGo/celular/config.json';
 const ARCHIVO = 'admisiongo-celular.json';
 const ALCANCE = 'https://www.googleapis.com/auth/drive.appdata';
 
+// ID de cliente de Google (público, el mismo de /celular/config.json). Si la red del PC no deja bajar el
+// config.json, se usa el último guardado o este respaldo: así el acceso al Drive se renueva igual.
+const CLIENT_ID_RESPALDO = '405571368063-vk4jmng09fib1pbogj8cokqqpdj705dq.apps.googleusercontent.com';
 async function clientId() {
   const r = await fetch(`${CONFIG}?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null);
   const j = r?.ok ? await r.json().catch(() => ({})) : {};
-  return j.clientId || '';
+  if (j.clientId) { chrome.storage.local.set({ admisiongoClientId: j.clientId }).catch(() => {}); return j.clientId; }
+  const { admisiongoClientId } = await chrome.storage.local.get('admisiongoClientId');
+  return admisiongoClientId || CLIENT_ID_RESPALDO;
 }
+const cuentaValida = (x) => (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(x || '').trim()) ? String(x).trim() : '');
 
 // Token de Google (dura ~1 h). interactivo=true solo cuando el ejecutivo presiona «Conectar celular».
 async function token(interactivo) {
@@ -22,7 +28,7 @@ async function token(interactivo) {
   const id = await clientId();
   if (!id) throw new Error('Falta la clave de Google (config.json)');
   const u = new URL('https://accounts.google.com/o/oauth2/v2/auth');
-  u.search = new URLSearchParams({ client_id: id, response_type: 'token', redirect_uri: chrome.identity.getRedirectURL(), scope: ALCANCE, ...(c.cuenta ? { login_hint: c.cuenta } : {}), ...(interactivo ? { prompt: 'consent' } : { prompt: 'none' }) });
+  u.search = new URLSearchParams({ client_id: id, response_type: 'token', redirect_uri: chrome.identity.getRedirectURL(), scope: ALCANCE, ...(cuentaValida(c.cuenta) ? { login_hint: cuentaValida(c.cuenta) } : {}), ...(interactivo ? { prompt: 'consent' } : { prompt: 'none' }) });
   const vuelta = await chrome.identity.launchWebAuthFlow({ url: u.href, interactive: !!interactivo });
   const p = new URLSearchParams(new URL(vuelta).hash.slice(1));
   if (!p.get('access_token')) throw new Error(p.get('error') || 'Google no entregó acceso');
@@ -306,7 +312,7 @@ chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-celular') subirCe
 chrome.runtime.onMessage.addListener((m, _s, respond) => {
   if (m?.tipo !== 'st-celular-conectar') return false;
   (async () => {
-    if (m.cuenta) {
+    if (cuentaValida(m.cuenta)) {
       const { admisiongoCelular: c = {} } = await chrome.storage.local.get('admisiongoCelular');
       await chrome.storage.local.set({ admisiongoCelular: { ...c, cuenta: String(m.cuenta).trim(), intento: Date.now() } });
       const r = await subirCelular(false, true);

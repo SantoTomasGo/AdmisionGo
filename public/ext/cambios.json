@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.145",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Celular: si la red del PC no deja bajar la clave pública de Google, la extensión usa la guardada; así el PC sigue sincronizando y recibiendo las órdenes del celular."
+      ]
+    },
+    {
       "version": "3.0.144",
       "fecha": "2026-12-25",
       "cambios": [
