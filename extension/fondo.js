@@ -259,7 +259,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
         // Queda en el historial del cliente en AdmisionGo (Seguimiento), con fecha y lo que dijo.
         if (m.quitar || !ya) {
           const ahora = new Date().toISOString();
-          const donde = { whatsapp: 'en WhatsApp Web', masivo: 'en la ficha del CRM (masivo)', bandejas: 'en la bandeja del CRM', manual: 'a mano' }[m.origen || 'manual'] || '';
+          const donde = { whatsapp: 'en WhatsApp Web', masivo: 'en la ficha del CRM (masivo)', revision: 'en la revisión completa del CRM', bandejas: 'en la bandeja del CRM', manual: 'a mano' }[m.origen || 'manual'] || '';
           const item = m.quitar
             ? { id: `contactar|${k}|${ahora}`, canal: 'otro', nombre: m.nombre || '', telefono: k, asunto: 'Vuelve a ser contactable', contenido: 'Se quitó de «No contactar»: la extensión puede volver a escribirle.', fecha: ahora }
             : { id: `baja|${k}`, canal: 'otro', baja: true, nombre: m.nombre || '', telefono: k, email: m.email || '', asunto: 'No contactar: pidió la baja', contenido: `Detectado ${donde}: «${l[k].frase}». La extensión ya no le enviará WhatsApp, plantillas ni correos.`, fecha: ahora };

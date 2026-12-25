@@ -4,6 +4,8 @@ import { conectar, conectadoAntes, leer, tieneToken } from './drive.js';
 import { locales, registrar, sincronizar } from './registros.js';
 import { NOMBRE_ORDEN, pedir, pedidas } from './ordenes.js';
 import ConfigMasivo from './ConfigMasivo.jsx';
+import Responder from './Responder.jsx';
+import { esAutomatico, pidioBaja } from '../lib/respuestas.js';
 import { catalogo, plantillas as plApi } from '../lib/datos.js';
 import { generar, ordenarPlantillas } from '../lib/mensajes.js';
 import { esOnline } from '../lib/carreras.js';
@@ -133,17 +135,21 @@ function avisosDe(res) {
   for (const [origen, b] of Object.entries(res?.bandejas || {})) {
     for (const l of b.leads || []) {
       if (l.baja || !l.ultimo || l.ultimo.dir === 'out') continue;
-      const a = { nombre: l.nombre, telefono: l.telefono, carrera: l.carrera, texto: l.ultimo.texto, hace: l.ultimo.hace, origen: `bandeja ${origen === 'meta' ? 'Meta' : 'Outbound'}` };
+      const a = { nombre: l.nombre, telefono: l.telefono, carrera: l.carrera, texto: l.ultimo.texto, hace: l.ultimo.hace, conversacion: l.conversacion, origen: `bandeja ${origen === 'meta' ? 'Meta' : 'Outbound'}` };
       if (!out.has(claveAviso(a))) out.set(claveAviso(a), a);
     }
   }
   return [...out.values()];
 }
-function Avisos({ res, orden }) {
+function Avisos({ res, datos, orden }) {
   const [vistos, setVistos] = useState(() => { try { return JSON.parse(localStorage.getItem(VISTOS) || '{}'); } catch { return {}; } });
   const [abierto, setAbierto] = useState(false);
   const [resp, setResp] = useState({});
-  const todos = avisosDe(res);
+  // Quien pidió la baja, o contestó con un mensaje automático de empresa, va aparte: no cuenta como pendiente ni se le puede responder desde aquí.
+  const avisos = avisosDe(res);
+  const telsBaja = new Set(avisos.filter((a) => pidioBaja(a) || esAutomatico(a)).map((a) => nueve(a.telefono)));
+  const bajas = [...new Map(avisos.filter((a) => telsBaja.has(nueve(a.telefono))).map((a) => [nueve(a.telefono), a])).values()];
+  const todos = avisos.filter((a) => !telsBaja.has(nueve(a.telefono)));
   const nuevos = todos.filter((a) => !vistos[claveAviso(a)]);
   const marcar = (a) => { const v = { ...vistos, [claveAviso(a)]: Date.now() }; setVistos(v); localStorage.setItem(VISTOS, JSON.stringify(v)); };
   // Aviso del teléfono (si diste permiso) cuando llega algo nuevo.
@@ -155,7 +161,7 @@ function Avisos({ res, orden }) {
     sessionStorage.setItem('mv-avisos-n', String(nuevos.length));
   }, [nuevos.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const rev = res?.revision;
-  if (!todos.length && !(rev && rev.estado === 'revisando')) return null;
+  if (!avisos.length && !(rev && rev.estado === 'revisando')) return null;
   return (
     <div className={`mv-avisos ${nuevos.length ? 'hay' : ''}`}>
       <button className="mv-avisos-barra" onClick={() => setAbierto(!abierto)}>
@@ -168,17 +174,18 @@ function Avisos({ res, orden }) {
           return (
             <li key={k}><b>{a.nombre || a.telefono}</b> <Tel t={a.telefono} /><small>{a.origen}{a.carrera ? ` · ${a.carrera}` : ''}{a.hace ? ` · ${a.hace}` : ''}</small>
               <small>Cliente: {a.texto}</small>
-              {r != null ? <>
-                <textarea className="mv-resp" rows={3} value={r} onChange={(e) => setResp({ ...resp, [k]: e.target.value })} placeholder="Escribe tu respuesta…" />
-                <div className="mv-botones"><button className="mv-b mv-mini" disabled={!r.trim()} onClick={async () => { if (!window.confirm(`¿Enviar esta respuesta a ${a.nombre || a.telefono} por el WhatsApp del CRM desde el PC?\n\n${r.trim()}`)) return; await orden('responder-crm', { telefono: a.telefono, nombre: a.nombre, texto: r.trim() }); marcar(a); setResp({ ...resp, [k]: undefined }); }}>📤 Enviar desde el PC</button>
-                  <button className="mv-b mv-mini sec" onClick={() => setResp({ ...resp, [k]: undefined })}>Cancelar</button></div>
-              </> : <div className="mv-botones">
+              {r != null ? <Responder aviso={a} datos={datos} texto={r} setTexto={(t) => setResp((x) => ({ ...x, [k]: t }))} cancelar={() => setResp({ ...resp, [k]: undefined })}
+                enviar={async () => { if (!window.confirm(`¿Enviar esta respuesta a ${a.nombre || a.telefono} por el WhatsApp del CRM desde el PC?\n\n${r.trim()}`)) return; await orden('responder-crm', { telefono: a.telefono, nombre: a.nombre, texto: r.trim() }); marcar(a); setResp((x) => ({ ...x, [k]: undefined })); }} />
+              : <div className="mv-botones">
                 <button className="mv-b mv-mini" onClick={() => setResp({ ...resp, [k]: '' })}>💬 Responder</button>
                 {!vistos[k] && <button className="mv-b mv-mini sec" onClick={() => marcar(a)}>✓ Visto</button>}
               </div>}
             </li>
           );
         })}
+        {bajas.length > 0 && <li><details><summary>⛔ No responder · {bajas.length} (baja o respuesta automática)</summary>
+          {bajas.map((a) => <p key={nueve(a.telefono)} className="mv-suave"><b>{a.nombre || a.telefono}</b>{` · ${pidioBaja(a) ? 'pidió la baja' : 'respuesta automática de una empresa'}`}{a.hace ? ` · ${a.hace}` : ''}</p>)}
+        </details></li>}
       </ul>}
     </div>
   );
@@ -334,7 +341,31 @@ function Clientes({ datos, abrir, rev }) {
 }
 
 // ---------- Atender: mensaje con plantilla, compartir por WhatsApp y registrar ----------
-function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
+// Clientes que escribieron al WhatsApp de la oficina (no al del CRM): el celular no puede leer ese chat, así
+// que se copia aquí lo que escribió y se sugiere la respuesta según lo último que se le envió.
+function MeEscribio({ cli, datos, alRegistrar }) {
+  const [msj, setMsj] = useState('');
+  const [resp, setResp] = useState('');
+  const [aviso, setAviso] = useState('');
+  const entrante = useMemo(() => ({ nombre: cli.nombre, telefono: cli.telefono, carrera: cli.carrera, texto: msj }), [cli.nombre, cli.telefono, cli.carrera, msj]);
+  const compartir = async (asunto, carrera) => {
+    const r = await compartirEnCelular(resp.trim());
+    setAviso(r.motivo);
+    if (!r.ok) return;
+    registrar({ canal: 'whatsapp', nombre: cli.nombre.trim(), telefono: nueve(cli.telefono), email: cli.email || '', carrera: carrera || cli.carrera || '', asunto: asunto || 'Respuesta desde el celular', contenido: resp.trim() });
+    alRegistrar();
+  };
+  return (
+    <div className="mv-card mv-form">
+      <h2>¿Te escribió por WhatsApp?</h2>
+      <label>Pega o escribe lo que te dijo<textarea rows={2} value={msj} onChange={(e) => setMsj(e.target.value)} placeholder="Ej.: Hola" /></label>
+      {msj.trim() && <Responder key={`${nueve(cli.telefono)}|${cli.carrera}`} aviso={entrante} datos={datos} texto={resp} setTexto={setResp} compartir={compartir} cancelar={() => { setMsj(''); setResp(''); setAviso(''); }} />}
+      {aviso && <p className="mv-suave">{aviso}</p>}
+    </div>
+  );
+}
+
+function Atender({ inicial, datos, perfil, alRegistrar, orden, aviso: avisoOrden }) {
   const [cli, setCli] = useState({ nombre: '', telefono: '', email: '', carrera: '', genero: '' });
   const [carreras, setCarreras] = useState([]);
   const [plantillas, setPlantillas] = useState([]);
@@ -398,6 +429,7 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
           <Cuerpo lineas={ficha.lineas.filter((l) => !/Valores 2027/.test(l))} />
         </div>
       )}
+      <MeEscribio key={nueve(inicial?.telefono) || 'nuevo'} cli={cli} datos={datos} alRegistrar={alRegistrar} />
       <div className="mv-card mv-form">
         <h2>Mensaje</h2>
         <label>Plantilla<select value={plId} onChange={(e) => setPlId(e.target.value)}><option value="">Elegir plantilla…</option>{plantillas.map((p) => <option key={p.id} value={p.id}>{p.categoria === 'remarketing' ? 'Remarketing · ' : ''}{p.nombre}</option>)}</select></label>
@@ -465,7 +497,7 @@ export default function App() {
         {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
       </header>
       <main className="mv-main">
-        {listo && <Avisos res={res} orden={orden} />}
+        {listo && <Avisos res={res} datos={datos} orden={orden} />}
         {error && <p className="mv-alerta">{error}</p>}
         {sync && <p className="mv-ok" onClick={() => setSync('')}>{sync}</p>}
         {!listo && tab !== 'guia' ? (
@@ -478,7 +510,7 @@ export default function App() {
           : tab === 'clientes' ? (cliente
             ? <Cliente cli={cliente} volver={() => setCliente(null)} atender={irAtender} alRegistrar={alRegistrar} />
             : <Clientes datos={datos} abrir={setCliente} rev={rev} />)
-            : tab === 'atender' ? <Atender inicial={aAtender} perfil={datos?.perfil || {}} alRegistrar={alRegistrar} orden={orden} aviso={avisoOrden} />
+            : tab === 'atender' ? <Atender inicial={aAtender} datos={datos} perfil={datos?.perfil || {}} alRegistrar={alRegistrar} orden={orden} aviso={avisoOrden} />
               : <div className="mv-guia"><Admision /></div>}
       </main>
       <ControlLectura />

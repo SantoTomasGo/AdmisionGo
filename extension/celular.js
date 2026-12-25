@@ -32,6 +32,10 @@ async function token(interactivo) {
 }
 
 const corto = (t, n = 220) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+// Últimos mensajes de una conversación, del más antiguo al más nuevo. Se conserva el final de los nuestros,
+// porque ahí va la pregunta que el cliente está contestando.
+const charla = (ms) => (ms || []).slice(-6).map((x) => ({ dir: x.dir === 'out' ? 'out' : 'in', texto: x.dir === 'out' ? recorte(x.texto) : corto(x.texto, 400), hace: x.hace || '', dias: x.dias ?? null }));
+function recorte(t) { const s = corto(t, 2000); return s.length > 400 ? `${s.slice(0, 180)} … ${s.slice(-215)}` : s; }
 // Réplica del masivo para el celular: configuración guardada, a quiénes va (página actual del CRM) y mensajes.
 async function vistaMasivo() {
   const v = await alCrm('vista').catch((e) => ({ error: e.message }));
@@ -49,7 +53,9 @@ async function armarResumen() {
   for (const [origen, b] of Object.entries(s.admisiongoBandejas || {})) {
     bandejas[origen] = { fecha: b?.fecha || 0, leads: (b?.leads || []).map((l) => {
       const ult = (l.mensajes || []).at(-1);
-      return { nombre: l.nombre || '', telefono: l.telefono || '', carrera: l.carrera || '', columna: l.columna || '', estado: l.estadoTarjeta || '', baja: !!l.baja, ultimo: ult ? { dir: ult.dir || '', texto: corto(ult.texto), hace: ult.hace || '' } : null };
+      return { nombre: l.nombre || '', telefono: l.telefono || '', carrera: l.carrera || '', columna: l.columna || '', estado: l.estadoTarjeta || '', baja: !!l.baja, ultimo: ult ? { dir: ult.dir || '', texto: corto(ult.texto), hace: ult.hace || '' } : null,
+        // Solo si el cliente escribió último: el celular sugiere la respuesta según la conversación.
+        ...(ult && ult.dir !== 'out' && !l.baja ? { conversacion: charla(l.mensajes) } : {}) };
     }) };
   }
   return {
@@ -60,7 +66,7 @@ async function armarResumen() {
     wspHoy: s.admisiongoWspDiario?.fecha === new Date().toLocaleDateString('sv-SE') ? s.admisiongoWspDiario.n || 0 : 0,
     bandejas,
     ordenes: (s.admisiongoOrdenesHechas || []).slice(-20),
-    respuestas: s.admisiongoRespuestasCrm ? { ...s.admisiongoRespuestasCrm, leads: (s.admisiongoRespuestasCrm.leads || []).slice(0, 80).map((l) => ({ ...l, texto: corto(l.texto, 400), mensajes: (l.mensajes || []).map((x) => ({ texto: corto(x.texto, 300), hace: x.hace })) })) } : null,
+    respuestas: s.admisiongoRespuestasCrm ? { ...s.admisiongoRespuestasCrm, leads: (s.admisiongoRespuestasCrm.leads || []).slice(0, 80).map((l) => ({ ...l, texto: corto(l.texto, 400), mensajes: (l.mensajes || []).map((x) => ({ texto: corto(x.texto, 300), hace: x.hace })), ...(l.conversacion ? { conversacion: charla(l.conversacion) } : {}) })) } : null,
     revision: s.admisiongoRevision || null,
     masivo: await vistaMasivo(),
   };
