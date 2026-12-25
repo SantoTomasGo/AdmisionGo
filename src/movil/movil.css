@@ -142,3 +142,4 @@ a { color: #008272; }
 .mv-quienes li.fuera { opacity: .5; }
 .mv-lista li.ok { color: #00594e; }
 .mv-lista li.error { color: #a3321c; }
+.mv-ver { font: 500 11px 'Roboto Condensed', Roboto, sans-serif; opacity: .85; margin-left: 6px; padding: 1px 6px; border-radius: 9px; background: #ffffff26; white-space: nowrap; }

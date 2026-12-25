@@ -1,3 +1,4 @@
+/* global __VERSION_WEB__ */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { conectar, conectadoAntes, leer, tieneToken } from './drive.js';
 import { locales, registrar, sincronizar } from './registros.js';
@@ -380,7 +381,7 @@ export default function App() {
     <div className="mv">
       <header className="mv-top">
         <img src="../logos/admisiongo-icono.png" alt="" />
-        <div><b>AdmisionGo Móvil</b><small>{cargando ? 'Sincronizando…' : res?.fecha ? `PC al día ${hace(res.fecha)} (${new Date(res.fecha).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })})` : datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small></div>
+        <div><b>AdmisionGo Móvil <span className="mv-ver">Web {__VERSION_WEB__}{res?.ext ? ` · Ext PC ${res.ext}` : ''}</span></b><small>{cargando ? 'Sincronizando…' : res?.fecha ? `PC al día ${hace(res.fecha)} (${new Date(res.fecha).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })})` : datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small></div>
         {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
       </header>
       <main className="mv-main">

@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.141",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "El resumen para el celular incluye la versión de la extensión del PC (se ve arriba en AdmisionGo Móvil)."
+      ]
+    },
+    {
       "version": "3.0.140",
       "fecha": "2026-12-25",
       "cambios": [

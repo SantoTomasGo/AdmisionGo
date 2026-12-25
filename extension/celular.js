@@ -53,7 +53,7 @@ async function armarResumen() {
     }) };
   }
   return {
-    fecha: Date.now(), recorriendo: !!s.admisiongoRecorriendo, log,
+    fecha: Date.now(), ext: chrome.runtime.getManifest().version, recorriendo: !!s.admisiongoRecorriendo, log,
     cola: lista(s.admisiongoColaWsp).map((x) => ({ nombre: x.nombre || x.envio?.nombre || '', telefono: x.telefono || x.envio?.telefono || '', desde: x.fecha || x.desde || 0 })),
     porTipificar: lista(s.admisiongoPorTipificar).map((x) => ({ nombre: x.nombre || '', telefono: x.telefono || '', fecha: x.fecha || 0 })),
     bajas: lista(s.admisiongoNoContactar).length,
