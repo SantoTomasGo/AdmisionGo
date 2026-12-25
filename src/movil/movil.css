@@ -106,3 +106,27 @@ a { color: #008272; }
 /* Lectura guiada */
 ::highlight(lectura) { background-color: #FFE7A3; color: inherit; }
 .leyendo { background: #f1faf7; border-radius: 6px; box-shadow: 0 0 0 4px #f1faf7; }
+
+/* Control del PC */
+.mv-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mv-botones .mv-b { margin: 0; font-size: 14.5px; padding: 0 10px; }
+.mv-b.alto { background: #fff0ec; color: #a3321c; }
+.mv-mini { flex-basis: 100%; margin-top: 4px; min-height: 36px; border: 1px solid #b9cbc5; background: #f5f9f8; color: #004F45; border-radius: 10px; font-size: 13.5px; font-weight: 500; }
+
+/* Barra fija de lectura (encima de la barra de pestañas) y descuento de la guía */
+.ctl-lectura { position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 5px; padding: 6px 8px; background: #00362F; color: #fff; border-radius: 999px; box-shadow: 0 6px 20px #0005; border: 2px solid #F26549; max-width: calc(100vw - 16px); }
+.ctl-lectura button { width: 42px; height: 42px; border: 0; border-radius: 50%; background: #ffffff1f; color: #fff; font-size: 17px; }
+.ctl-lectura button.pri { background: #F26549; }
+.ctl-lectura select { height: 34px; border-radius: 10px; border: 0; padding: 0 4px; font-size: 13px; color: #004F45; }
+.ctl-lectura span { font-size: 11px; opacity: .85; }
+.adm-desc { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: #fff7f4; border: 1px solid #f7cdbf; }
+.adm-desc-fila { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+.adm-desc-fila label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; font-weight: 500; color: #00362F; }
+.adm-desc-fila select { min-height: 40px; padding: 0 8px; border: 1px solid #c9dad5; border-radius: 8px; font-size: 16px; }
+.adm-desc-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0 4px; }
+.adm-desc-cifras div { background: #fff; border-radius: 8px; padding: 6px; display: flex; flex-direction: column; }
+.adm-desc-cifras span { font-size: 11px; color: #4b5d59; }
+.adm-desc-cifras b { font: 600 15px Oswald, sans-serif; color: #004F45; }
+.adm-desc-cifras s { font-size: 11px; color: #8a9995; }
+.adm-desc-frase { margin: 4px 0; font-size: 14px; }
+.adm-desc-fuente { display: block; font-size: 11.5px; color: #5b6b67; }

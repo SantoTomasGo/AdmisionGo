@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { detenerLectura, leerGuiado } from '../lib/lecturaGuiada.js';
+import { alCambiarLectura, cambiarVelocidad, detenerLectura, estadoLectura, leerGuiado, pausarLectura, saltarFrase, seguirLectura } from '../lib/lecturaGuiada.js';
+import { descuentoCampana, fechaCorta, proximoTramo } from '../lib/campana.js';
 import texto from '../../docs/guia-admision-sede-online-2027.md?raw';
 
 // Guía de Admisión Sede Online 2027: piezas comunes para la página #/admision y la columna de Atender.
@@ -102,12 +103,14 @@ export function useVoz() {
   const [leyendo, setLeyendo] = useState('');
   const hay = typeof window !== 'undefined' && 'speechSynthesis' in window;
   useEffect(() => () => { if (hay) detenerLectura(); }, [hay]);
+  // Si se detiene desde la barra fija, el botón del bloque vuelve a «Escuchar».
+  useEffect(() => alCambiarLectura((e) => { if (!e.leyendo) setLeyendo(''); }), []);
   const parar = () => { if (hay) detenerLectura(); setLeyendo(''); };
   const oir = (id, elemento) => {
     if (!hay || !elemento) return;
     if (leyendo === id) { parar(); return; }
     setLeyendo(id);
-    leerGuiado(elemento, { alTerminar: () => setLeyendo((x) => (x === id ? '' : x)) });
+    leerGuiado(elemento, { velocidad: Number(localStorage.getItem('st-vel-lectura') || 1.05), alTerminar: () => setLeyendo((x) => (x === id ? '' : x)) });
   };
   return { hay, leyendo, oir, parar };
 }
@@ -191,4 +194,85 @@ export function buscar(q, ...textos) {
   let total = 0;
   for (const t of terms) { const p = puntajeTermino(t, txt); if (!p) return 0; total += p; }
   return total;
+}
+
+// ---------- Valores con descuento (Eduardo, 25-12-2026) ----------
+// La guía trae los valores 2027 SIN descuento (MÍMIR). Aquí se aplica un % al arancel para conversar con el
+// cliente en paralelo a «Enviar». Sugerido = descuento de campaña vigente del correo de Admisión
+// (data/catalogo/descuentos-campana-*.json) si la carrera está en la lista; siempre se puede cambiar.
+// La matrícula no se descuenta. No reemplaza al cotizador.
+export function valoresDe(ficha) {
+  const l = ficha?.lineas.find((x) => /Valores 2027/.test(x));
+  if (!l) return null;
+  const num = (re) => Number((l.match(re)?.[1] || '').replace(/\./g, '')) || 0;
+  const v = { matricula: num(/matrícula \$([\d.]+)/), arancel: num(/arancel anual \$([\d.]+)/), cuotas: num(/(\d+) cuotas/) || 11 };
+  return v.arancel ? v : null;
+}
+const pesosCL = (n) => `$${Math.round(n).toLocaleString('es-CL')}`;
+const OPCIONES_DESC = [0, 5, 10, 15, 20, 25, 30, 35, 40];
+const CLAVE_DESC = 'st-desc-guia';
+
+export function CalculoDescuento({ ficha, nombre }) {
+  const v = valoresDe(ficha);
+  const n = nombre || (ficha ? sinNumero(ficha.t) : '');
+  const camp = descuentoCampana(n);
+  const sugerido = camp?.porcentaje || 0;
+  const [elegido, setElegido] = useState(() => { const g = sessionStorage.getItem(CLAVE_DESC); return g === null ? null : Number(g); });
+  // El % elegido vale para todas las carreras de la pantalla (y se mantiene mientras la pestaña esté abierta).
+  useEffect(() => { const f = (e) => setElegido(e.detail); window.addEventListener('st-desc', f); return () => window.removeEventListener('st-desc', f); }, []);
+  if (!v) return null;
+  const pct = elegido ?? sugerido;
+  const arancel = v.arancel * (1 - pct / 100);
+  const cambiar = (x) => { sessionStorage.setItem(CLAVE_DESC, String(x)); window.dispatchEvent(new CustomEvent('st-desc', { detail: x })); };
+  const volver = () => { sessionStorage.removeItem(CLAVE_DESC); window.dispatchEvent(new CustomEvent('st-desc', { detail: null })); };
+  const proximo = proximoTramo();
+  const opciones = [...new Set([...OPCIONES_DESC, sugerido, pct])].sort((a, b) => a - b);
+  return (
+    <div className="adm-desc">
+      <div className="adm-desc-fila">
+        <label>Descuento
+          <select value={pct} onChange={(e) => cambiar(Number(e.target.value))}>
+            {opciones.map((x) => <option key={x} value={x}>{x}%{x === sugerido && sugerido ? ' (sugerido)' : ''}</option>)}
+          </select>
+        </label>
+        {elegido !== null && elegido !== sugerido && <button type="button" className="adm-b" onClick={volver}>Volver al sugerido</button>}
+      </div>
+      <div className="adm-desc-cifras">
+        <div><span>Matrícula</span><b>{pesosCL(v.matricula)}</b></div>
+        <div><span>{pct ? `Arancel con ${pct}%` : 'Arancel anual'}</span><b>{pesosCL(arancel)}</b>{pct > 0 && <s>{pesosCL(v.arancel)}</s>}</div>
+        <div><span>{v.cuotas} cuotas de</span><b>{pesosCL(arancel / v.cuotas)}</b></div>
+      </div>
+      <p className="adm-desc-frase">{pct
+        ? `Con ${pct}% de descuento, el arancel anual queda en ${pesosCL(arancel)}, en ${v.cuotas} cuotas de ${pesosCL(arancel / v.cuotas)}. La matrícula es ${pesosCL(v.matricula)}.`
+        : `Sin descuento, el arancel anual es ${pesosCL(v.arancel)}, en ${v.cuotas} cuotas de ${pesosCL(v.arancel / v.cuotas)}. La matrícula es ${pesosCL(v.matricula)}.`}</p>
+      <small className="adm-desc-fuente">
+        {camp ? `Sugerido: campaña ${camp.porcentaje}% del ${fechaCorta(camp.desde)} al ${fechaCorta(camp.hasta)} (correo de Admisión, oficial). ${camp.condicion}` : 'Esta carrera no está en la lista de la campaña vigente: sin descuento sugerido.'}
+        {proximo ? ` Próximo tramo: ${proximo.porcentaje}% desde el ${fechaCorta(proximo.desde)}.` : ''} Valores base MÍMIR (secundaria); confirma con el cotizador antes de enviar la propuesta.
+      </small>
+    </div>
+  );
+}
+
+// ---------- Barra fija de lectura (Eduardo, 25-12-2026) ----------
+// Mientras se escucha la guía, los controles quedan siempre a la mano (abajo), sin volver al inicio de la sección.
+export function ControlLectura() {
+  const [e, setE] = useState(estadoLectura);
+  const [vel, setVel] = useState(() => Number(localStorage.getItem('st-vel-lectura') || 1.05));
+  useEffect(() => alCambiarLectura(setE), []);
+  if (!e.leyendo) return null;
+  const velocidad = (x) => { setVel(x); localStorage.setItem('st-vel-lectura', String(x)); cambiarVelocidad(x); };
+  return (
+    <div className="ctl-lectura no-leer" role="region" aria-label="Controles de la lectura">
+      <button type="button" onClick={() => saltarFrase(-1)} aria-label="Frase anterior">⏮</button>
+      {e.pausado
+        ? <button type="button" className="pri" onClick={seguirLectura} aria-label="Seguir">▶</button>
+        : <button type="button" className="pri" onClick={pausarLectura} aria-label="Pausa">⏸</button>}
+      <button type="button" onClick={() => saltarFrase(1)} aria-label="Frase siguiente">⏭</button>
+      <button type="button" onClick={detenerLectura} aria-label="Detener">⏹</button>
+      <select value={vel} onChange={(x) => velocidad(Number(x.target.value))} aria-label="Velocidad">
+        <option value={0.85}>Lento</option><option value={1.05}>Normal</option><option value={1.25}>Rápido</option><option value={1.45}>Muy rápido</option>
+      </select>
+      <span>{e.frase}/{e.total}</span>
+    </div>
+  );
 }

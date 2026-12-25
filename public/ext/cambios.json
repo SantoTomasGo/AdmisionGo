@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.133",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Control desde el celular: AdmisionGo Móvil puede iniciar, pausar, seguir o detener el masivo, enviar los WhatsApp pendientes (todos o uno), enviar un WhatsApp a un cliente desde el PC (busca en el CRM, envía por WhatsApp Web y tipifica) y leer las bandejas. La extensión revisa las órdenes cada minuto."
+      ]
+    },
+    {
       "version": "3.0.132",
       "fecha": "2026-12-24",
       "cambios": [

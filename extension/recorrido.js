@@ -1018,6 +1018,7 @@
         const bajaCola = await bajaEnPanel();
         if (bajaCola) { await anotarBaja(lead, bajaCola); log('no contactar', `${item.nombre} pidió la baja («${bajaCola}»): lo saco de la cola sin escribirle`); await sacarDeCola(item); await cerrarPanel(); continue; }
         paso('WhatsApp Web');
+        if (item.plantilla) lead.plantilla = item.plantilla; // pedido desde AdmisionGo Móvil con su plantilla
         const enviado = await porWhatsAppWeb(lead);
         if (detener) break;
         if (lead.sinWhatsApp) { await sacarDeCola(item); continue; }

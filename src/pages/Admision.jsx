@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SECCIONES, CARRERAS, Cuerpo, buscar, sinNumero, useAcciones } from '../components/GuiaAdmision.jsx';
+import { SECCIONES, CARRERAS, CalculoDescuento, Cuerpo, buscar, sinNumero, useAcciones, valoresDe } from '../components/GuiaAdmision.jsx';
 
 // Guía de Admisión Sede Online 2027 (Eduardo, 24-12-2026): consulta rápida mientras se atiende a un cliente.
 export default function Admision() {
@@ -34,8 +34,8 @@ export default function Admision() {
       {ficha && (
         <section className="adm-s adm-ficha">
           <div className="adm-cab"><h2>{sinNumero(ficha.t)}</h2>{acciones('ficha', sinNumero(ficha.t), ficha.lineas, true)}</div>
-          <Cuerpo lineas={ficha.lineas} />
-          <p className="adm-nota">Valores sin descuento (MÍMIR). Confirma el descuento vigente antes de cotizar.</p>
+          <CalculoDescuento ficha={ficha} />
+          <Cuerpo lineas={ficha.lineas.filter((l) => !/Valores 2027/.test(l))} />
         </section>
       )}
 
@@ -53,7 +53,8 @@ export default function Admision() {
             {bloques.map((b) => (
               <div key={b.t} className="adm-bloque">
                 <div className="adm-cab peq"><h3>{b.t}</h3>{acciones(`b${i}-${b.t}`, sinNumero(b.t), b.lineas, true)}</div>
-                <Cuerpo lineas={b.lineas} />
+                {valoresDe(b) && <CalculoDescuento ficha={b} />}
+                <Cuerpo lineas={valoresDe(b) ? b.lineas.filter((l) => !/Valores 2027/.test(l)) : b.lineas} />
               </div>
             ))}
           </section>

@@ -1,6 +1,9 @@
 // Genera la guía de estudio (MD + HTML con lectura en voz alta) solo desde fuentes descargadas.
 const fs = require('fs');
 const LECTURA = fs.readFileSync(require('path').join(__dirname, '../src/lib/lecturaGuiada.js'), 'utf8').replace(/^export /gm, '');
+// Descuento de campaña (correo de Admisión) y script del menú «Descuento» de la guía de estudio.
+const CAMPANA = JSON.parse(fs.readFileSync(require('path').join(__dirname, '../data/catalogo/descuentos-campana-dic-2026.json'), 'utf8'));
+const DESCUENTO = fs.readFileSync(require('path').join(__dirname, 'guia-descuento.js'), 'utf8').replace('__CAMP__', JSON.stringify({ tramos: CAMPANA.tramos, carreras: CAMPANA.carreras }));
 const [, , FICHAS, MIMIR, OUT_MD, OUT_HTML] = process.argv;
 const fichas = require(FICHAS);
 const mimir = require(MIMIR);
@@ -217,10 +220,12 @@ a{color:var(--vm)}li{margin:3px 0}
 </style></head><body>
 <header><b>Guía Sede Online 2027</b>
 <button class="pri" id="todo">▶ Escuchar todo</button><button class="sec" id="pausa">⏸ Pausa</button><button class="sec" id="parar">⏹ Detener</button>
+<select id="desc" aria-label="Descuento"><option value="auto">Descuento sugerido</option><option value="0">Sin descuento</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option><option value="30">30%</option></select>
 <select id="vel" aria-label="Velocidad"><option value="0.9">Lento</option><option value="1" selected>Normal</option><option value="1.2">Rápido</option><option value="1.4">Muy rápido</option></select></header>
 <main>${html.replace('</h1>', `</h1><nav class="indice">${indice}</nav>`)}</main>
 <script>
 ${LECTURA}
+${DESCUENTO}
 const vel=()=>+document.getElementById('vel').value;
 const secs=()=>[...document.querySelectorAll('section')];
 const bPausa=document.getElementById('pausa');

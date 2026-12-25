@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import { SECCIONES, Cuerpo, buscar, fichaDe, matrizDe, seccion, sinNumero, useAcciones } from './GuiaAdmision.jsx';
+import { SECCIONES, CalculoDescuento, Cuerpo, buscar, fichaDe, matrizDe, seccion, sinNumero, useAcciones } from './GuiaAdmision.jsx';
 
 // Columna derecha de Atender (Eduardo, 24-12-2026): datos esenciales de la carrera cargada para
 // resolver dudas en el minuto, con pestañas tipo cápsula, scroll propio y lectura en voz alta.
 // Todo sale de la guía (tupuedes.cl oficial + MÍMIR secundario); nada se inventa aquí.
 const CLAVE = 'st-panel-guia';
-const pesos = (n) => `$${Math.round(n).toLocaleString('es-CL')}`;
 
 const PESTANAS = [
   ['carrera', 'Carrera'],
@@ -15,16 +14,7 @@ const PESTANAS = [
   ['respuestas', 'Respuestas'],
 ];
 
-// Valores de la línea «Valores 2027 sin descuento (MÍMIR)» de la ficha.
-function valoresDe(ficha) {
-  const l = ficha?.lineas.find((x) => /Valores 2027/.test(x));
-  if (!l) return null;
-  const num = (re) => Number((l.match(re)?.[1] || '').replace(/\./g, '')) || 0;
-  const v = { matricula: num(/matrícula \$([\d.]+)/), arancel: num(/arancel anual \$([\d.]+)/), cuotas: num(/(\d+) cuotas/) || 11 };
-  return v.arancel ? v : null;
-}
-
-export default function PanelGuia({ carrera, campana }) {
+export default function PanelGuia({ carrera }) {
   const [abierto, setAbierto] = useState(() => { try { const g = localStorage.getItem(CLAVE); return g ? g === '1' : window.innerWidth >= 1300; } catch { return window.innerWidth >= 1300; } });
   const [tab, setTab] = useState('carrera');
   const [q, setQ] = useState('');
@@ -34,7 +24,6 @@ export default function PanelGuia({ carrera, campana }) {
 
   const ficha = fichaDe(carrera);
   const matriz = matrizDe(ficha ? sinNumero(ficha.t) : carrera?.nombre);
-  const v = valoresDe(ficha);
   const esPC = /P\/C|continuidad/i.test(carrera?.nombre || '') || ficha?.lineas.some((l) => /Plan de Continuidad/.test(l));
 
   if (!abierto) return <button type="button" className="pg-abrir" onClick={() => setAbierto(true)} title="Mostrar datos de la carrera y requisitos">📘 Guía</button>;
@@ -71,13 +60,7 @@ export default function PanelGuia({ carrera, campana }) {
             : <>
               <div className="pg-bloque pg-ficha">
                 <div className="adm-cab peq"><h3>{sinNumero(ficha.t)}</h3>{acciones('ficha', sinNumero(ficha.t), ficha.lineas, true)}</div>
-                {v && <div className="pg-calc">
-                  <div><span>Matrícula</span><b>{pesos(v.matricula)}</b></div>
-                  <div><span>Arancel anual</span><b>{pesos(v.arancel)}</b></div>
-                  <div><span>{v.cuotas} cuotas de</span><b>{pesos(v.arancel / v.cuotas)}</b></div>
-                  {campana && <div className="camp"><span>Con campaña {campana.porcentaje}%</span><b>{pesos(v.arancel * (1 - campana.porcentaje / 100) / v.cuotas)}</b><small>arancel {pesos(v.arancel * (1 - campana.porcentaje / 100))} · {campana.condicion}</small></div>}
-                  <small className="pg-fuente">Sin descuento, MÍMIR (secundaria). Para la propuesta usa el cotizador.</small>
-                </div>}
+                <CalculoDescuento ficha={ficha} />
                 <Cuerpo lineas={ficha.lineas.filter((l) => !/Valores 2027/.test(l))} />
               </div>
               {matriz && <div className="pg-bloque"><h3>Convalidación y RAP (MÍMIR)</h3><Cuerpo lineas={matriz} /><p className="pg-fuente">«Sí» = figura en la matriz, no que esté aprobado: confirmar con la carrera.</p></div>}

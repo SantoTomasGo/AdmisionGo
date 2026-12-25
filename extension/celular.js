@@ -33,7 +33,7 @@ async function token(interactivo) {
 
 const corto = (t, n = 220) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 async function armarResumen() {
-  const s = await chrome.storage.local.get(['admisiongoLog', 'admisiongoRecorriendo', 'admisiongoColaWsp', 'admisiongoPorTipificar', 'admisiongoNoContactar', 'admisiongoWspDiario', 'admisiongoBandejas']);
+  const s = await chrome.storage.local.get(['admisiongoLog', 'admisiongoRecorriendo', 'admisiongoColaWsp', 'admisiongoPorTipificar', 'admisiongoNoContactar', 'admisiongoWspDiario', 'admisiongoBandejas', 'admisiongoOrdenesHechas']);
   const log = (s.admisiongoLog || []).filter((e) => !/espero hasta|pausa humana/.test(`${e.stage} ${e.detail}`)).slice(-60).map((e) => ({ t: e.t, s: corto(e.stage, 80), d: corto(e.detail, 160) }));
   const lista = (x) => (Array.isArray(x) ? x : Object.values(x || {}));
   const bandejas = {};
@@ -50,6 +50,7 @@ async function armarResumen() {
     bajas: lista(s.admisiongoNoContactar).length,
     wspHoy: s.admisiongoWspDiario?.fecha === new Date().toLocaleDateString('sv-SE') ? s.admisiongoWspDiario.n || 0 : 0,
     bandejas,
+    ordenes: (s.admisiongoOrdenesHechas || []).slice(-20),
   };
 }
 
@@ -128,6 +129,79 @@ export async function subirCelular(interactivo = false, forzar = false) {
     return { error: e.message };
   }
 }
+
+// ---------- Órdenes desde AdmisionGo Móvil (Eduardo, 25-12-2026: «control total desde el celular») ----------
+// El celular deja órdenes en admisiongo-movil-ordenes.json (Drive privado). Cada minuto la extensión las lee y
+// las ejecuta en el PC de la oficina: masivo (iniciar, pausar, seguir, detener), WhatsApp pendientes (toda la
+// cola o un cliente: busca en el CRM, envía por WhatsApp Web y tipifica, es ley), leer bandejas y actualizar.
+// Solo órdenes de los últimos 30 min y una sola vez cada una. Las mismas protecciones del masivo aplican
+// (tope diario, ritmo humano, bajas, alto ante avisos de WhatsApp).
+const ORDENES = 'admisiongo-movil-ordenes.json';
+const ACCIONES_CRM = { 'masivo-iniciar': 'iniciar', pausar: 'pausar', seguir: 'seguir', detener: 'detener', 'cola-enviar': 'repaso-cola' };
+async function alCrm(accion, telefono = '') {
+  const [tab] = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+  if (!tab) return { error: 'No hay pestaña del CRM abierta en el PC' };
+  if (accion === 'iniciar' || accion === 'repaso-cola') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+  try { return (await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion, telefono })) || { ok: true }; }
+  catch { return { error: 'El CRM no responde en el PC (habría que recargarlo)' }; }
+}
+async function ejecutarOrden(o) {
+  if (ACCIONES_CRM[o.accion]) {
+    if (o.accion === 'masivo-iniciar') {
+      const v = await alCrm('vista');
+      if (v?.error) return v;
+      if (v?.corriendo && !v.pausado) return { ok: true, msg: 'el masivo ya estaba trabajando' };
+      const r = await alCrm('iniciar');
+      return r?.error ? r : { ok: true, msg: `masivo iniciado (${v?.leads?.length ?? '?'} clientes en la página, ${v?.wspHoy ?? 0} WhatsApp hechos hoy)` };
+    }
+    const r = await alCrm(ACCIONES_CRM[o.accion], o.telefono || '');
+    return r?.error ? r : { ok: true, msg: o.accion === 'cola-enviar' ? (o.telefono ? 'enviando ese pendiente' : 'enviando la cola de pendientes') : 'listo' };
+  }
+  if (o.accion === 'encolar') {
+    const t9 = String(o.telefono || '').replace(/\D/g, '').slice(-9);
+    if (t9.length !== 9) return { error: 'teléfono no válido' };
+    const { admisiongoNoContactar: nc = {}, admisiongoColaWsp: cola0 = [] } = await chrome.storage.local.get(['admisiongoNoContactar', 'admisiongoColaWsp']);
+    if (Object.keys(nc).some((k) => k.replace(/\D/g, '').slice(-9) === t9)) return { error: 'ese cliente pidió la baja: no se le escribe' };
+    const cola = (Array.isArray(cola0) ? cola0 : []).filter((x) => String(x.telefono || '').replace(/\D/g, '').slice(-9) !== t9);
+    cola.push({ nombre: o.nombre || '', telefono: t9, email: o.email || '', carrera: o.carrera || '', plantilla: o.plantilla || '', fecha: Date.now(), intentos: 0, origen: 'movil' });
+    await chrome.storage.local.set({ admisiongoColaWsp: cola });
+    const r = await alCrm('repaso-cola', t9);
+    return r?.error ? { ok: true, msg: `quedó en la cola de WhatsApp pendientes (${r.error})` } : { ok: true, msg: 'buscando en el CRM, enviando por WhatsApp Web y tipificando' };
+  }
+  if (o.accion === 'bandejas-leer') {
+    const { admisiongoRecorriendo } = await chrome.storage.local.get('admisiongoRecorriendo');
+    if (admisiongoRecorriendo) return { error: 'hay un masivo en curso: las bandejas se leen cuando termine' };
+    const cola = ['outbound', 'meta'];
+    await chrome.storage.local.set({ admisiongoBandejaPedido: { cola, modo: 'rapido', hasta: Date.now() + 20 * 60000, desde: null } });
+    await chrome.tabs.create({ url: 'https://www.crmstol.com/flujo-outbound-sales-managers', active: true });
+    return { ok: true, msg: 'leyendo Outbound y Meta (unos minutos)' };
+  }
+  if (o.accion === 'resumen') return { ok: true, msg: 'resumen actualizado' };
+  return { error: 'orden desconocida' };
+}
+async function revisarOrdenes() {
+  const { admisiongoCelular: c = {}, admisiongoOrdenesHechas: hechas = [] } = await chrome.storage.local.get(['admisiongoCelular', 'admisiongoOrdenesHechas']);
+  if (!c.conectado) return;
+  try {
+    const tk = await token(false);
+    const id = await idArchivo(tk, ORDENES, false);
+    if (!id) return;
+    const d = await api(tk, `https://www.googleapis.com/drive/v3/files/${id}?alt=media`).catch(() => ({}));
+    const ya = new Set(hechas.map((h) => h.id));
+    const nuevas = (d.items || []).filter((o) => o?.id && !ya.has(o.id) && Date.now() - new Date(o.fecha).getTime() < 30 * 60000);
+    if (!nuevas.length) return;
+    const lista = [...hechas];
+    for (const o of nuevas) {
+      const r = await ejecutarOrden(o).catch((e) => ({ error: e.message }));
+      lista.push({ id: o.id, accion: o.accion, nombre: o.nombre || '', pedida: o.fecha, t: Date.now(), ok: !r?.error, msg: r?.error || r?.msg || 'listo' });
+      await chrome.storage.local.set({ admisiongoOrdenesHechas: lista.slice(-200) });
+      chrome.storage.local.get('admisiongoLog').then(({ admisiongoLog: l = [] }) => chrome.storage.local.set({ admisiongoLog: [...l, { t: Date.now(), pagina: 'celular', stage: 'orden del celular', detail: `${o.accion}${o.nombre ? ` · ${o.nombre}` : ''}: ${r?.error || r?.msg || 'listo'}` }].slice(-200) })).catch(() => {});
+    }
+    setTimeout(() => subirCelular(false), 20000); // el celular ve el resultado en ~1 min
+  } catch { /* sin conexión: se reintenta al minuto */ }
+}
+chrome.alarms?.create('st-ordenes', { periodInMinutes: 1, delayInMinutes: 1 });
+chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-ordenes') revisarOrdenes(); });
 
 chrome.alarms?.create('st-celular', { periodInMinutes: 10, delayInMinutes: 1 });
 chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-celular') subirCelular(false); });

@@ -28,7 +28,7 @@ function elementos(raiz) {
 // Frases de un elemento con sus rangos en el texto (para resaltarlas).
 function frases(el) {
   const nodos = []; let total = '';
-  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement?.closest('button, .adm-acc, a') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement?.closest('button, .adm-acc, a, s, .no-leer') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
   for (let n = w.nextNode(); n; n = w.nextNode()) { nodos.push({ n, ini: total.length }); total += n.data; }
   // Corta en . ! ? ; solo si después viene un espacio o el final (así «$111.000» no se parte).
   const out = [];
@@ -72,14 +72,34 @@ function seguir(el, rango) {
   else window.scrollBy({ top: delta, behavior: suave ? 'smooth' : 'auto' });
 }
 
+// Estado de la lectura en curso (para la barra de control fija: pausa, seguir, frase anterior/siguiente, detener).
+// Pausar = cortar y recordar la frase (pause() del navegador falla en Android); seguir = repetir esa frase.
 let actual = null;
+const oyentes = new Set();
+export const estadoLectura = () => (actual ? { leyendo: true, pausado: actual.pausado, frase: actual.i + 1, total: actual.pasos.length } : { leyendo: false, pausado: false, frase: 0, total: 0 });
+export function alCambiarLectura(fn) { oyentes.add(fn); return () => oyentes.delete(fn); }
+const avisar = () => { const e = estadoLectura(); oyentes.forEach((fn) => { try { fn(e); } catch { /* nada */ } }); };
+
+function decir(yo) {
+  const p = yo.pasos[yo.i];
+  if (!p) { const fin = yo.alTerminar; detenerLectura(); fin?.(); return; }
+  marcar(p.el, p.rango);
+  seguir(p.el, p.rango);
+  const gen = ++yo.gen;
+  const u = new SpeechSynthesisUtterance(pronunciar(p.texto));
+  u.lang = 'es-CL'; if (yo.voz) u.voice = yo.voz; u.rate = yo.velocidad;
+  const listo = () => { if (actual !== yo || yo.pausado || gen !== yo.gen) return; yo.i++; decir(yo); };
+  u.onend = listo;
+  u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') listo(); };
+  window.speechSynthesis.speak(u);
+  avisar();
+}
 
 export function detenerLectura() {
-  if (actual) actual.cancelado = true;
   actual = null;
   if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
-  marcar(null, null);
-  document.querySelectorAll('.leyendo').forEach((x) => x.classList.remove('leyendo'));
+  if (typeof document !== 'undefined') { marcar(null, null); document.querySelectorAll('.leyendo').forEach((x) => x.classList.remove('leyendo')); }
+  avisar();
 }
 
 // Lee la raíz (o lista de raíces) frase por frase. alTerminar se llama al final o al detener.
@@ -88,25 +108,12 @@ export function leerGuiado(raices, { velocidad = 1.05, alTerminar } = {}) {
   if (!window.speechSynthesis) return;
   const lista = (Array.isArray(raices) ? raices : [raices]).filter(Boolean).flatMap(elementos);
   const pasos = lista.flatMap((el) => frases(el).map((f) => ({ el, ...f })));
-  const yo = { cancelado: false };
-  actual = yo;
-  const v = voz();
-  let i = 0;
-  const siguiente = () => {
-    if (yo.cancelado) return;
-    const p = pasos[i++];
-    if (!p) { detenerLectura(); alTerminar?.(); return; }
-    marcar(p.el, p.rango);
-    seguir(p.el, p.rango);
-    const u = new SpeechSynthesisUtterance(pronunciar(p.texto));
-    u.lang = 'es-CL'; if (v) u.voice = v; u.rate = velocidad;
-    u.onend = siguiente;
-    u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') siguiente(); };
-    window.speechSynthesis.speak(u);
-  };
-  siguiente();
+  actual = { pasos, i: 0, gen: 0, pausado: false, velocidad, alTerminar, voz: voz() };
+  decir(actual);
 }
 
-export const pausarLectura = () => window.speechSynthesis?.pause();
-export const seguirLectura = () => window.speechSynthesis?.resume();
-export const enPausa = () => Boolean(window.speechSynthesis?.paused);
+export function pausarLectura() { if (!actual || actual.pausado) return; actual.pausado = true; actual.gen++; window.speechSynthesis.cancel(); avisar(); }
+export function seguirLectura() { if (!actual || !actual.pausado) return; actual.pausado = false; decir(actual); }
+export function saltarFrase(n) { if (!actual) return; actual.i = Math.max(0, Math.min(actual.pasos.length - 1, actual.i + n)); actual.pausado = false; actual.gen++; window.speechSynthesis.cancel(); decir(actual); }
+export function cambiarVelocidad(v) { if (actual) actual.velocidad = v; }
+export const enPausa = () => Boolean(actual?.pausado);

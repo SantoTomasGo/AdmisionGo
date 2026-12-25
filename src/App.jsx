@@ -16,6 +16,7 @@ import Actividad from './pages/Actividad.jsx';
 import Bandejas from './pages/Bandejas.jsx';
 import Guia from './pages/Guia.jsx';
 import Admision from './pages/Admision.jsx';
+import { ControlLectura } from './components/GuiaAdmision.jsx';
 import Catalogo from './pages/Catalogo.jsx';
 import Plantillas from './pages/Plantillas.jsx';
 import Propuesta from './pages/Propuesta.jsx';
@@ -51,7 +52,7 @@ export default function App() {
   if (!configurado) return <Router><Plataforma /></Router>;
   if (sesion === undefined) return <div className="vacio">Cargando…</div>;
   if (!sesion) return <Login />;
-  return <HashRouter><Plataforma /></HashRouter>;
+  return <HashRouter><Plataforma /><ControlLectura /></HashRouter>;
 }
 
 // [ruta, ícono, nombre en la barra (corto, para que la barra sea idéntica en todas las secciones), nombre completo]
