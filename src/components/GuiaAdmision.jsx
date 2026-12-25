@@ -109,8 +109,8 @@ export function useVoz() {
   const oir = (id, elemento) => {
     if (!hay || !elemento) return;
     if (leyendo === id) { parar(); return; }
-    setLeyendo(id);
     leerGuiado(elemento, { velocidad: Number(localStorage.getItem('st-vel-lectura') || 1.05), alTerminar: () => setLeyendo((x) => (x === id ? '' : x)) });
+    setLeyendo(id); // después de leerGuiado: su detención previa avisa «sin lectura» y limpiaría este id
   };
   return { hay, leyendo, oir, parar };
 }

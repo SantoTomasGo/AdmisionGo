@@ -49,7 +49,7 @@ export default function App() {
   }, []);
   // Dentro de un marco (vista previa) la dirección no se puede usar: se navega en memoria.
   const Router = window.self !== window.top ? MemoryRouter : HashRouter;
-  if (!configurado) return <Router><Plataforma /></Router>;
+  if (!configurado) return <Router><Plataforma /><ControlLectura /></Router>;
   if (sesion === undefined) return <div className="vacio">Cargando…</div>;
   if (!sesion) return <Login />;
   return <HashRouter><Plataforma /><ControlLectura /></HashRouter>;
