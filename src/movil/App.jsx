@@ -5,6 +5,7 @@ import { locales, registrar, sincronizar } from './registros.js';
 import { NOMBRE_ORDEN, pedir, pedidas } from './ordenes.js';
 import ConfigMasivo from './ConfigMasivo.jsx';
 import Responder from './Responder.jsx';
+import { pidioBaja } from '../lib/respuestas.js';
 import { catalogo, plantillas as plApi } from '../lib/datos.js';
 import { generar, ordenarPlantillas } from '../lib/mensajes.js';
 import { esOnline } from '../lib/carreras.js';
@@ -144,7 +145,11 @@ function Avisos({ res, datos, orden }) {
   const [vistos, setVistos] = useState(() => { try { return JSON.parse(localStorage.getItem(VISTOS) || '{}'); } catch { return {}; } });
   const [abierto, setAbierto] = useState(false);
   const [resp, setResp] = useState({});
-  const todos = avisosDe(res);
+  // Quien pidió la baja va aparte: no cuenta como pendiente ni se le puede responder desde aquí.
+  const avisos = avisosDe(res);
+  const telsBaja = new Set(avisos.filter(pidioBaja).map((a) => nueve(a.telefono)));
+  const bajas = [...new Map(avisos.filter((a) => telsBaja.has(nueve(a.telefono))).map((a) => [nueve(a.telefono), a])).values()];
+  const todos = avisos.filter((a) => !telsBaja.has(nueve(a.telefono)));
   const nuevos = todos.filter((a) => !vistos[claveAviso(a)]);
   const marcar = (a) => { const v = { ...vistos, [claveAviso(a)]: Date.now() }; setVistos(v); localStorage.setItem(VISTOS, JSON.stringify(v)); };
   // Aviso del teléfono (si diste permiso) cuando llega algo nuevo.
@@ -156,7 +161,7 @@ function Avisos({ res, datos, orden }) {
     sessionStorage.setItem('mv-avisos-n', String(nuevos.length));
   }, [nuevos.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const rev = res?.revision;
-  if (!todos.length && !(rev && rev.estado === 'revisando')) return null;
+  if (!avisos.length && !(rev && rev.estado === 'revisando')) return null;
   return (
     <div className={`mv-avisos ${nuevos.length ? 'hay' : ''}`}>
       <button className="mv-avisos-barra" onClick={() => setAbierto(!abierto)}>
@@ -178,6 +183,9 @@ function Avisos({ res, datos, orden }) {
             </li>
           );
         })}
+        {bajas.length > 0 && <li><details><summary>⛔ Pidieron la baja · {bajas.length} (no responder)</summary>
+          {bajas.map((a) => <p key={nueve(a.telefono)} className="mv-suave"><b>{a.nombre || a.telefono}</b>{a.hace ? ` · ${a.hace}` : ''}</p>)}
+        </details></li>}
       </ul>}
     </div>
   );

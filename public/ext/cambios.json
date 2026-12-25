@@ -5,7 +5,8 @@
       "version": "3.0.143",
       "fecha": "2026-12-25",
       "cambios": [
-        "El resumen para el celular incluye los últimos mensajes de cada cliente que te escribió, para sugerirte la respuesta según la conversación. No envía nada solo."
+        "El resumen para el celular incluye los últimos mensajes de cada cliente que te escribió, para sugerirte la respuesta según la conversación. No envía nada solo.",
+        "Revisión completa: quien pidió la baja por el WhatsApp del CRM queda de inmediato en «No contactar»."
       ]
     },
     {

@@ -59,6 +59,9 @@ export function pendienteDe(aviso, historial = []) {
   return { textos: entrantes.length ? entrantes : [aviso?.texto || ''], nuestro: (entrantes.length && i > 0 && conv[i - 1].texto) || historial.filter((h) => h.c === 'whatsapp').slice(0, 3).find((h) => /¿/.test(h.t || ''))?.t || '' };
 }
 
+// ¿Pidió la baja en algún mensaje de los que tenemos a la vista?
+export const pidioBaja = (aviso) => [aviso?.texto, ...(aviso?.mensajes || []).map((m) => m.texto), ...(aviso?.conversacion || []).filter((m) => m.dir === 'in').map((m) => m.texto)].some((t) => BAJA.test(t || ''));
+
 const vigente = (g, ahora) => !g.hasta || new Date(ahora).toLocaleDateString('sv-SE') < g.hasta;
 
 // Todas las opciones: respuestas de la guía + plantillas de WhatsApp de AdmisionGo.

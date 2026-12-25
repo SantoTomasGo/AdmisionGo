@@ -221,8 +221,8 @@
     const t = panel()?.innerText || '';
     return (t.match(BAJA_FICHA) || t.match(BAJA_LINEA) || [])[0]?.trim() || '';
   }
-  async function anotarBaja(lead, frase) {
-    await chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: lead.telefono, nombre: lead.nombre, email: lead.email || '', frase, origen: 'masivo' }).catch(() => {});
+  async function anotarBaja(lead, frase, origen = 'masivo') {
+    await chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: lead.telefono, nombre: lead.nombre, email: lead.email || '', frase, origen }).catch(() => {});
   }
   const reciente = (iso) => iso && Date.now() - new Date(iso).getTime() < (config.diasTrabajado || 7) * 86400000;
   const fechaCorta = (iso) => new Date(iso).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' });
@@ -504,6 +504,9 @@
           const conversacion = cron.sort((a, b) => b.dias - a.dias).slice(-6).map((m) => ({ dir: m.dir, texto: m.texto, hace: m.hace, dias: m.dias }));
           escribieron.push({ conversacion, telefono: tel, nombre: lead.nombre || f.nombre || '', carrera: lead.carrera || '', texto: ult.texto, hace: ult.hace, dias: ult.dias, canal: ult.canal, mensajes: entrantes.slice(0, 5).map((m) => ({ texto: m.texto, hace: m.hace })), respondido: Boolean(ultOut && ultOut.dias < ult.dias), leido: Date.now() });
           log('revisión', `${lead.nombre || tel} escribió ${ult.hace}`);
+          // Pidió la baja: queda en «No contactar» de inmediato, sin esperar a un próximo envío.
+          const baja = entrantes.map((m) => m.texto.match(BAJA_FICHA) || m.texto.match(BAJA_LINEA)).find(Boolean)?.[0]?.trim();
+          if (baja && !bajaDe({ telefono: tel })) { await anotarBaja({ telefono: tel, nombre: lead.nombre || f.nombre || '', email: lead.email || '' }, baja, 'revision'); log('no contactar', `${lead.nombre || tel} pidió la baja («${baja}»): queda en «No contactar»`); }
         }
         await cerrarPanel();
         await estado({ estado: 'revisando', revisados, escribieron: escribieron.length });

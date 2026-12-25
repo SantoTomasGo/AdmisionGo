@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import base from '../data/plantillas.json';
 import guia from '../data/respuestas-guia.json';
-import { armar, opciones, pendienteDe, porCompletar, sugerir, unirPlantillas, yaSaludado } from '../src/lib/respuestas.js';
+import { armar, opciones, pendienteDe, pidioBaja, porCompletar, sugerir, unirPlantillas, yaSaludado } from '../src/lib/respuestas.js';
 
 const plantillas = base.plantillas.map((p) => ({ id: `t:${p.canal}/${p.nombre}`, owner: null, ...p }));
 const hoy = new Date('2026-12-25T15:00:00Z').getTime();
@@ -34,6 +34,11 @@ describe('mensajes sugeridos al responder desde el celular', () => {
       expect(s(t).sugeridas).toEqual([]);
       expect(s(t).alerta).not.toBe('');
     }
+  });
+  it('reconoce la baja aunque no sea el último mensaje, y no la confunde con un mensaje nuestro', () => {
+    expect(pidioBaja({ texto: 'Darme de baja' })).toBe(true);
+    expect(pidioBaja({ texto: 'gracias', mensajes: [{ texto: 'gracias' }, { texto: 'Darme de baja' }] })).toBe(true);
+    expect(pidioBaja({ texto: 'Hola', conversacion: [{ dir: 'out', texto: 'Si quieres, responde BAJA para darte de baja' }, { dir: 'in', texto: 'Hola' }] })).toBe(false);
   });
   it('un «sí» se entiende por lo último que le preguntamos', () => {
     const conv = (p) => [{ dir: 'out', texto: p }, { dir: 'in', texto: 'Sí, por favor' }];
