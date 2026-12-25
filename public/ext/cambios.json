@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.140",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Masivo: después de limpiar el buscador espera a que el CRM traiga la bandeja completa (hasta 45 s) antes de elegir a quiénes enviar. Antes leía la lista vieja de 1 lead y terminaba con 0 trabajados."
+      ]
+    },
+    {
       "version": "3.0.139",
       "fecha": "2026-12-25",
       "cambios": [

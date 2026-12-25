@@ -72,7 +72,7 @@ function useOrden(recargar) {
   const [aviso, setAviso] = useState('');
   const orden = async (accion, datos = {}, confirmar = '', silencioso = false) => {
     if (confirmar && !window.confirm(confirmar)) return;
-    const nombre = `${NOMBRE_ORDEN[accion]}${datos.nombre ? ` · ${datos.nombre}` : ''}`;
+    const nombre = `${NOMBRE_ORDEN[accion] || accion}${datos.nombre ? ` · ${datos.nombre}` : ''}`;
     try {
       anotar(`Enviando orden «${nombre}» al Drive…`);
       await pedir(accion, datos);

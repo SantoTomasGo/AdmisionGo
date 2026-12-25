@@ -6,7 +6,7 @@ const ARCHIVO = 'admisiongo-movil-ordenes.json';
 
 export const NOMBRE_ORDEN = {
   'masivo-iniciar': 'Iniciar masivo', pausar: 'Pausar masivo', seguir: 'Seguir masivo', detener: 'Detener',
-  'cola-enviar': 'Enviar WhatsApp pendientes', encolar: 'Enviar WhatsApp desde el PC', 'bandejas-leer': 'Leer bandejas', resumen: 'Actualizar resumen',
+  'cola-enviar': 'Enviar WhatsApp pendientes', encolar: 'Enviar WhatsApp desde el PC', 'bandejas-leer': 'Leer bandejas', resumen: 'Actualizar resumen', 'masivo-config': 'Guardar configuración del masivo',
 };
 
 // datos: { telefono?, nombre?, email?, carrera?, plantilla? }

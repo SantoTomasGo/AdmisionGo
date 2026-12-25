@@ -418,7 +418,9 @@
     const caja = Array.from(document.querySelectorAll('input[type="search"], input[placeholder]')).find((i) => visible(i) && !i.closest('[role="dialog"]') && /buscar|search/i.test(`${i.placeholder} ${i.getAttribute('aria-label') || ''}`));
     const v = (caja?.value || '').trim();
     if (!caja || !v || (soloTelefono && !/^[+\d\s()-]{7,}$/.test(v))) return false;
-    const antes = filas().length;
+    const cuenta = () => (document.body.innerText.match(/(\d+)\s+leads?\s+de\s+todos/i) || [])[1] || '';
+    const huella = () => `${cuenta()}|${filas().length}|${filas().slice(0, 3).map((tr) => textoDe(tr).slice(0, 30)).join('|')}`;
+    const antes = huella();
     const fijar = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
     caja.focus(); fijar.call(caja, '');
     caja.dispatchEvent(new Event('input', { bubbles: true })); caja.dispatchEvent(new Event('change', { bubbles: true }));
@@ -426,8 +428,15 @@
     const buscar = Array.from(document.querySelectorAll('button')).find((b) => visible(b) && /^Buscar$/i.test(textoDe(b)));
     if (buscar) clic(buscar);
     log('buscador', `limpié el buscador del CRM («${v}»): vuelve la bandeja completa`);
-    await esperar(() => filas().length !== antes || filas().length > 1, 8000);
-    await pausa(1200);
+    // El CRM tarda en traer la bandeja completa (caso real 25-12: el masivo leyó la lista vieja de 1 lead y
+    // terminó con 0 trabajados). Se espera a que la lista cambie, tenga filas y quede quieta 2 s (máx. 45 s).
+    const t0 = Date.now(); let ultima = '', quieta = 0;
+    while (Date.now() - t0 < 45000) {
+      await pausa(500);
+      const h = huella();
+      if (h !== antes && filas().length > 0) { if (h === ultima) quieta += 500; else { quieta = 0; ultima = h; } if (quieta >= 2000) break; }
+    }
+    log('buscador', `bandeja completa: ${cuenta() || filas().length} leads`);
     return true;
   }
 
@@ -798,6 +807,7 @@
       return;
     }
     config = { ...config, ...FIJO };
+    document.getElementById('ag-resumen')?.remove(); // el resumen del masivo anterior no estorba al nuevo
     await limpiarBuscador(!remoto);
     if (!filas().length) { log('recorrido', 'abre la bandeja del CRM con la lista de leads (filtrada como quieras) y vuelve a presionar Iniciar'); return { error: 'el CRM no muestra la lista de leads' }; }
     // Desde el celular ya se eligió y se vio todo (gestiones, alto, plantillas y a quiénes): parte sin diálogos.
