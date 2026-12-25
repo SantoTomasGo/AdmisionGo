@@ -37,7 +37,7 @@ async function vistaMasivo() {
   const v = await alCrm('vista').catch((e) => ({ error: e.message }));
   if (!v || v.error) return { error: v?.error || 'sin respuesta' };
   const msg = (x) => (x ? { plantilla: x.plantilla || '', modo: x.modo || '', asunto: corto(x.asunto, 160), texto: String(x.texto || '').slice(0, 1500) } : null);
-  return { fecha: Date.now(), config: v.config, corriendo: !!v.corriendo, pausado: !!v.pausado, wspHoy: v.wspHoy || 0, quedanHoy: v.quedanHoy, segWeb: v.segWeb, enRemarketing: !!v.enRemarketing, pagina: v.pagina || 0,
+  return { fecha: Date.now(), config: v.config, corriendo: !!v.corriendo, pausado: !!v.pausado, wspHoy: v.wspHoy || 0, quedanHoy: v.quedanHoy, segWeb: v.segWeb, enRemarketing: !!v.enRemarketing, pagina: v.pagina || 0, buscador: corto(v.buscador, 60),
     leads: (v.leads || []).slice(0, 200).map((l) => ({ nombre: corto(l.nombre, 60), telefono: l.telefono || '', estado: l.estado || '', va: !!l.va, motivo: l.motivo || '' })),
     mensajes: { whatsapp: msg(v.mensajes?.whatsapp), outlook: msg(v.mensajes?.outlook) } };
 }

@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.136",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Masivo: antes de partir limpia el buscador del CRM si quedó con el número del último WhatsApp pendiente (la bandeja mostraba solo ese lead). Al terminar los pendientes también lo limpia. Si algo falla en el CRM, el celular recibe el error exacto."
+      ]
+    },
+    {
       "version": "3.0.135",
       "fecha": "2026-12-25",
       "cambios": [

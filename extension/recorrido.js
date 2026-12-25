@@ -228,9 +228,10 @@
   chrome.runtime.onMessage.addListener((m, _s, responder) => {
     if (m?.tipo !== 'st-recorrido') return false;
     (async () => {
+      try {
       const d = await leer('admisiongoWspDiario', {});
       const hechosHoy = d.fecha === hoy() ? d.n : 0;
-      if (m.accion === 'vista') return responder({ config, leads: plan(), wspHoy: hechosHoy, corriendo, pausado, quedanHoy: await wspQuedanHoy().catch(() => null), segWeb: (await segundosPorCliente({ gWeb: true }).catch(() => 120)) - 30, mensajes: await leer('admisiongoVistaMensajes', {}), enRemarketing: enRemarketing(), pagina: filas().length });
+      if (m.accion === 'vista') return responder({ config, leads: plan(), wspHoy: hechosHoy, corriendo, pausado, quedanHoy: await wspQuedanHoy().catch(() => null), segWeb: (await segundosPorCliente({ gWeb: true }).catch(() => 120)) - 30, mensajes: await leer('admisiongoVistaMensajes', {}), enRemarketing: enRemarketing(), pagina: filas().length, buscador: (Array.from(document.querySelectorAll('input[type="search"], input[placeholder]')).find((i) => visible(i) && /buscar|search/i.test(i.placeholder || '')) || {}).value || '' });
       // Réplica en AdmisionGo Móvil (25-12-2026): guarda la configuración elegida en el celular y/o parte con ella sin diálogos.
       if (m.accion === 'config') { config = { ...config, ...limpiarRemota(m.config), ...FIJO }; guardar('admisiongoRecorridoConfig', config); return responder({ ok: true, config }); }
       if (m.accion === 'iniciar-remoto') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'ya hay un masivo o un flujo en curso' }); const r = await Promise.race([iniciar(limpiarRemota(m.config)), new Promise((ok) => setTimeout(() => ok(null), 5000))]); return responder(r?.error ? r : { ok: true, corriendo }); }
@@ -240,6 +241,7 @@
       if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || ''); return responder({ ok: true }); }
       if (m.accion === 'detener') { if (corriendo || flujoUnoEnCurso) parar('detenido desde el menú de la extensión'); return responder({ ok: true }); }
       return responder({ error: 'acción desconocida' });
+      } catch (e) { responder({ error: `la extensión falló en el CRM: ${e.message}` }); }
     })();
     return true;
   });
@@ -404,6 +406,25 @@
     caja.dispatchEvent(new Event('input', { bubbles: true })); caja.dispatchEvent(new Event('change', { bubbles: true }));
     caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
     return esperar(() => filas().map(datosFila).find((x) => mismoTelefono(x.telefono, lead.telefono) || (lead.email && textoDe(x.tr).toLowerCase().includes(lead.email.toLowerCase()))), 10000);
+  }
+
+  // El buscador del CRM queda con el número del último pendiente y la bandeja muestra solo ese lead (caso real
+  // 25-12-2026: masivo desde el celular sin envíos). Antes de un masivo y al terminar los pendientes se limpia.
+  async function limpiarBuscador(soloTelefono = false) {
+    const caja = Array.from(document.querySelectorAll('input[type="search"], input[placeholder]')).find((i) => visible(i) && !i.closest('[role="dialog"]') && /buscar|search/i.test(`${i.placeholder} ${i.getAttribute('aria-label') || ''}`));
+    const v = (caja?.value || '').trim();
+    if (!caja || !v || (soloTelefono && !/^[+\d\s()-]{7,}$/.test(v))) return false;
+    const antes = filas().length;
+    const fijar = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    caja.focus(); fijar.call(caja, '');
+    caja.dispatchEvent(new Event('input', { bubbles: true })); caja.dispatchEvent(new Event('change', { bubbles: true }));
+    caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+    const buscar = Array.from(document.querySelectorAll('button')).find((b) => visible(b) && /^Buscar$/i.test(textoDe(b)));
+    if (buscar) clic(buscar);
+    log('buscador', `limpié el buscador del CRM («${v}»): vuelve la bandeja completa`);
+    await esperar(() => filas().length !== antes || filas().length > 1, 8000);
+    await pausa(1200);
+    return true;
   }
 
   // Para crm.js: tipificar un envío que vino de las bandejas (flujo Outbound/Meta) en la vista clásica del CRM.
@@ -773,6 +794,7 @@
       return;
     }
     config = { ...config, ...FIJO };
+    await limpiarBuscador(!remoto);
     if (!filas().length) { log('recorrido', 'abre la bandeja del CRM con la lista de leads (filtrada como quieras) y vuelve a presionar Iniciar'); return { error: 'el CRM no muestra la lista de leads' }; }
     // Desde el celular ya se eligió y se vio todo (gestiones, alto, plantillas y a quiénes): parte sin diálogos.
     const elegido = remoto ? { ...config, ...remoto } : await preguntarGestiones();
@@ -1045,6 +1067,7 @@
       log('error', `WhatsApp pendientes: ${e.message}`);
     } finally {
       corriendo = false; siguiente = null; estadoExtra = {}; mostrarControles(); guardar('admisiongoRecorriendo', false); pantallaEspera(null);
+      limpiarBuscador(true).catch(() => {});
     }
   }
 

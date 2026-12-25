@@ -99,6 +99,7 @@ export default function ConfigMasivo({ masivo, orden, volver }) {
       <div className="mv-card">
         <h2>A quiénes se enviará</h2>
         {!hayLista && <p className="mv-suave">La lista exacta aparece cuando el PC responde (al abrir esta pantalla se pide sola). Sin lista, el PC parte igual con tus parámetros y respeta el alto, el tope diario y las bajas.</p>}
+        {m.buscador && <p className="mv-alerta">El buscador del CRM tiene «{m.buscador}»: la bandeja muestra solo eso. Al iniciar desde aquí lo limpio y trabajo la bandeja completa.</p>}
         {!m.enRemarketing && <p className="mv-alerta">El CRM no está en la vista Remarketing: al iniciar, la extensión va a Remarketing y la lista puede cambiar.</p>}
         {hayLista && <p className={tarde ? 'mv-alerta' : 'mv-ok'}><b>{total} clientes</b> ({nota}) · ~{Math.round(por / 6) / 10} min c/u · terminaría cerca de las <b>{horaCorta(fin)}</b>{tarde ? '. Es después de las 21:00: pon un alto, el PC no parte así.' : ''}</p>}
         <ol className="mv-lista mv-quienes">{van.map((l, i) => <li key={l.telefono + i} className={i < total ? '' : 'fuera'}><b>{l.nombre}</b><small>{l.estado || 'sin estado'} · {String(l.telefono).slice(-9)}{i >= total ? ' · queda para después (alto o tope)' : ''}</small></li>)}</ol>
