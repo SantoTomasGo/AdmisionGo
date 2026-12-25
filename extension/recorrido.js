@@ -498,7 +498,11 @@
         if (entrantes.length) {
           const ult = entrantes[0];
           const ultOut = conv.filter((m) => m.dir === 'out' && m.dias != null).sort((a, b) => a.dias - b.dias)[0];
-          escribieron.push({ telefono: tel, nombre: lead.nombre || f.nombre || '', carrera: lead.carrera || '', texto: ult.texto, hace: ult.hace, dias: ult.dias, canal: ult.canal, mensajes: entrantes.slice(0, 5).map((m) => ({ texto: m.texto, hace: m.hace })), respondido: Boolean(ultOut && ultOut.dias < ult.dias), leido: Date.now() });
+          // Del más antiguo al más nuevo (si el panel los muestra al revés, se da vuelta antes de ordenar).
+          const cron = conv.filter((m) => m.dias != null);
+          if (cron[0].dias < cron.at(-1).dias) cron.reverse();
+          const conversacion = cron.sort((a, b) => b.dias - a.dias).slice(-6).map((m) => ({ dir: m.dir, texto: m.texto, hace: m.hace, dias: m.dias }));
+          escribieron.push({ conversacion, telefono: tel, nombre: lead.nombre || f.nombre || '', carrera: lead.carrera || '', texto: ult.texto, hace: ult.hace, dias: ult.dias, canal: ult.canal, mensajes: entrantes.slice(0, 5).map((m) => ({ texto: m.texto, hace: m.hace })), respondido: Boolean(ultOut && ultOut.dias < ult.dias), leido: Date.now() });
           log('revisión', `${lead.nombre || tel} escribió ${ult.hace}`);
         }
         await cerrarPanel();

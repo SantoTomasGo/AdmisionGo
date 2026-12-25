@@ -4,6 +4,7 @@ import { conectar, conectadoAntes, leer, tieneToken } from './drive.js';
 import { locales, registrar, sincronizar } from './registros.js';
 import { NOMBRE_ORDEN, pedir, pedidas } from './ordenes.js';
 import ConfigMasivo from './ConfigMasivo.jsx';
+import Responder from './Responder.jsx';
 import { catalogo, plantillas as plApi } from '../lib/datos.js';
 import { generar, ordenarPlantillas } from '../lib/mensajes.js';
 import { esOnline } from '../lib/carreras.js';
@@ -133,13 +134,13 @@ function avisosDe(res) {
   for (const [origen, b] of Object.entries(res?.bandejas || {})) {
     for (const l of b.leads || []) {
       if (l.baja || !l.ultimo || l.ultimo.dir === 'out') continue;
-      const a = { nombre: l.nombre, telefono: l.telefono, carrera: l.carrera, texto: l.ultimo.texto, hace: l.ultimo.hace, origen: `bandeja ${origen === 'meta' ? 'Meta' : 'Outbound'}` };
+      const a = { nombre: l.nombre, telefono: l.telefono, carrera: l.carrera, texto: l.ultimo.texto, hace: l.ultimo.hace, conversacion: l.conversacion, origen: `bandeja ${origen === 'meta' ? 'Meta' : 'Outbound'}` };
       if (!out.has(claveAviso(a))) out.set(claveAviso(a), a);
     }
   }
   return [...out.values()];
 }
-function Avisos({ res, orden }) {
+function Avisos({ res, datos, orden }) {
   const [vistos, setVistos] = useState(() => { try { return JSON.parse(localStorage.getItem(VISTOS) || '{}'); } catch { return {}; } });
   const [abierto, setAbierto] = useState(false);
   const [resp, setResp] = useState({});
@@ -168,11 +169,9 @@ function Avisos({ res, orden }) {
           return (
             <li key={k}><b>{a.nombre || a.telefono}</b> <Tel t={a.telefono} /><small>{a.origen}{a.carrera ? ` · ${a.carrera}` : ''}{a.hace ? ` · ${a.hace}` : ''}</small>
               <small>Cliente: {a.texto}</small>
-              {r != null ? <>
-                <textarea className="mv-resp" rows={3} value={r} onChange={(e) => setResp({ ...resp, [k]: e.target.value })} placeholder="Escribe tu respuesta…" />
-                <div className="mv-botones"><button className="mv-b mv-mini" disabled={!r.trim()} onClick={async () => { if (!window.confirm(`¿Enviar esta respuesta a ${a.nombre || a.telefono} por el WhatsApp del CRM desde el PC?\n\n${r.trim()}`)) return; await orden('responder-crm', { telefono: a.telefono, nombre: a.nombre, texto: r.trim() }); marcar(a); setResp({ ...resp, [k]: undefined }); }}>📤 Enviar desde el PC</button>
-                  <button className="mv-b mv-mini sec" onClick={() => setResp({ ...resp, [k]: undefined })}>Cancelar</button></div>
-              </> : <div className="mv-botones">
+              {r != null ? <Responder aviso={a} datos={datos} texto={r} setTexto={(t) => setResp((x) => ({ ...x, [k]: t }))} cancelar={() => setResp({ ...resp, [k]: undefined })}
+                enviar={async () => { if (!window.confirm(`¿Enviar esta respuesta a ${a.nombre || a.telefono} por el WhatsApp del CRM desde el PC?\n\n${r.trim()}`)) return; await orden('responder-crm', { telefono: a.telefono, nombre: a.nombre, texto: r.trim() }); marcar(a); setResp((x) => ({ ...x, [k]: undefined })); }} />
+              : <div className="mv-botones">
                 <button className="mv-b mv-mini" onClick={() => setResp({ ...resp, [k]: '' })}>💬 Responder</button>
                 {!vistos[k] && <button className="mv-b mv-mini sec" onClick={() => marcar(a)}>✓ Visto</button>}
               </div>}
@@ -465,7 +464,7 @@ export default function App() {
         {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
       </header>
       <main className="mv-main">
-        {listo && <Avisos res={res} orden={orden} />}
+        {listo && <Avisos res={res} datos={datos} orden={orden} />}
         {error && <p className="mv-alerta">{error}</p>}
         {sync && <p className="mv-ok" onClick={() => setSync('')}>{sync}</p>}
         {!listo && tab !== 'guia' ? (

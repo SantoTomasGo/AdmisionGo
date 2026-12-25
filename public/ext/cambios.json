@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.143",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "El resumen para el celular incluye los últimos mensajes de cada cliente que te escribió, para sugerirte la respuesta según la conversación. No envía nada solo."
+      ]
+    },
+    {
       "version": "3.0.142",
       "fecha": "2026-12-25",
       "cambios": [

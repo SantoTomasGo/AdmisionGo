@@ -59,7 +59,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 // Las comunicaciones mantienen al postulante dentro de la conversación:
 // la malla se entrega como PDF adjunto, nunca como enlace.
 const sinEnlaces = (s) => String(s ?? '')
-  .replace(/^\s*(?:[📄📎]\s*)?Malla\s*:\s*\S+\s*$/gim, '')
+  .replace(/^\s*(?:[📄📎]\s*)?Malla\s*:\s*\S+\s*$/gimu, '')
   .replace(/^\s*Puedes revisar la malla curricular[^\n]*$/gim, '')
   // Se quita el enlace completo junto con el "en" o ":" que lo introduce; los correos se conservan.
   .replace(/(?:[ \t]+en[ \t]+|:[ \t]*|[ \t]+)?(?<![@\w.-])(?:https?:\/\/\S+|www\.\S+|(?:[\w-]+\.)+(?:cl|com|org)\b(?:\/\S*)?)/gi, '')

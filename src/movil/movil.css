@@ -149,3 +149,17 @@ a { color: #008272; }
 .mv-avisos.hay .mv-avisos-barra { background: #F26549; color: #fff; }
 .mv-avisos .mv-lista { padding: 0 12px 10px; }
 .mv-resp { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 8px; border: 1px solid #009C88; border-radius: 8px; font: 14px Roboto, sans-serif; }
+
+/* Responder: mensajes sugeridos y predeterminados */
+.mv-responder { flex-basis: 100%; margin-top: 6px; }
+.mv-responder label:not(.mv-chk) { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #00362F; font-weight: 500; margin: 10px 0; }
+.mv-responder select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #c9dad5; border-radius: 10px; background: #fff; color: #1f2a28; font-size: 16px; }
+.mv-responder .mv-resp { margin-top: 0; font-size: 16px; line-height: 1.45; font-weight: 400; }
+.mv-sub { display: block; font: 600 14.5px 'Roboto Condensed', Roboto, sans-serif; color: #004F45; margin: 8px 0 4px; }
+.mv-sug { display: flex; flex-direction: column; gap: 1px; width: 100%; min-height: 48px; text-align: left; padding: 8px 12px; margin: 0 0 6px; border: 1px solid #009C88; border-radius: 10px; background: #f1faf7; color: #00362F; }
+.mv-sug.on { background: #004F45; border-color: #004F45; color: #fff; }
+.mv-sug.on small { color: #fff; }
+.mv-conv { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 8px; }
+.mv-conv p { margin: 0; padding: 6px 10px; border-radius: 10px; font-size: 13.5px; max-width: 90%; overflow-wrap: anywhere; background: #eef4f2; align-self: flex-start; }
+.mv-conv p.out { background: #e6f4f1; align-self: flex-end; }
+.mv-conv b { display: block; font-size: 11.5px; color: #4b5d59; font-weight: 500; }
