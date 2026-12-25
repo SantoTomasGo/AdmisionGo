@@ -62,6 +62,11 @@ export function pendienteDe(aviso, historial = []) {
 // ¿Pidió la baja en algún mensaje de los que tenemos a la vista?
 export const pidioBaja = (aviso) => [aviso?.texto, ...(aviso?.mensajes || []).map((m) => m.texto), ...(aviso?.conversacion || []).filter((m) => m.dir === 'in').map((m) => m.texto)].some((t) => BAJA.test(t || ''));
 
+// Lo último que llegó es el saludo automático de una empresa: no hay a quién responder.
+export const esAutomatico = (aviso) => AUTO.test(pendienteDe(aviso).textos.at(-1));
+// Más de 24 horas desde que escribió: el chat del CRM ya no deja enviar texto libre.
+export const ventanaCerrada = (aviso) => (aviso?.dias != null ? aviso.dias >= 1 : /ayer|\bd[ií]as?\b|semana|mes|a[nñ]o/i.test(aviso?.hace || ''));
+
 const vigente = (g, ahora) => !g.hasta || new Date(ahora).toLocaleDateString('sv-SE') < g.hasta;
 
 // Todas las opciones: respuestas de la guía + plantillas de WhatsApp de AdmisionGo.
@@ -102,7 +107,7 @@ export function sugerir(aviso, plantillas, ahora = Date.now(), historial = []) {
     const pregunta = norm((nuestro.match(/¿[^?]*\?/g) || []).at(-1) || '');
     const de = PREGUNTADO.filter(([re]) => re.test(pregunta));
     // «directo»: no preguntó nada, así que la respuesta va sin «Gracias por tu consulta».
-    hallados = de.map(([, [tema, que]]) => ({ tema, que, directo: true, motivo: `${saluda ? 'Te saludó' : 'Dijo que sí'}: le habías preguntado por ${tema}` }));
+    hallados = de.map(([, [tema, que]]) => ({ tema, que, directo: true, motivo: `${!/[a-z]/.test(t) ? 'Espera tu respuesta' : saluda ? 'Te saludó' : 'Dijo que sí'}: le habías preguntado por ${tema}` }));
     if (hallados.length > 1) hallados = hallados.filter((h) => h.tema !== 'información de la carrera');
   }
   const vistos = new Set();

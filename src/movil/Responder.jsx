@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { catalogo, plantillas as plApi } from '../lib/datos.js';
 import { esOnline } from '../lib/carreras.js';
 import { quitarSaludoInicial, tieneSaludoInicial } from '../lib/saludos.js';
-import { armar, opciones, porCompletar, sugerir, unirPlantillas, yaSaludado } from '../lib/respuestas.js';
+import { armar, opciones, porCompletar, sugerir, unirPlantillas, ventanaCerrada, yaSaludado } from '../lib/respuestas.js';
 import { locales } from './registros.js';
 import { fichaDe } from '../components/GuiaAdmision.jsx';
 
@@ -96,6 +96,7 @@ export default function Responder({ aviso, datos, texto, setTexto, enviar, cance
       </label>
       {saludable && <label className="mv-chk"><input type="checkbox" checked={quitar} onChange={(e) => setSinSaludo(e.target.checked)} /><span>Quitar saludo inicial{saludado && <small>Ya lo saludaste en las últimas 24 horas</small>}</span></label>}
       {texto.trim() && armado?.notas.map((n) => <p key={n} className="mv-suave">⚠ {n}</p>)}
+      {!compartir && ventanaCerrada(aviso) && <p className="mv-suave">⚠ Escribió hace más de 24 horas: es posible que el chat del CRM ya no deje enviar. Si no sale, el PC te avisa y puedes escribirle desde «Atender».</p>}
       {faltan.length > 0 && <p className="mv-alerta">Falta completar: {faltan.map((f) => `[${f}]`).join(', ')}. {faltan.includes('carrera') ? 'Elige la carrera o edita el texto.' : 'Edita el texto antes de enviar.'}</p>}
       <div className="mv-botones">
         {compartir

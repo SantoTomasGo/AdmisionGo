@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import base from '../data/plantillas.json';
 import guia from '../data/respuestas-guia.json';
-import { armar, opciones, pendienteDe, pidioBaja, porCompletar, sugerir, unirPlantillas, yaSaludado } from '../src/lib/respuestas.js';
+import { armar, opciones, pendienteDe, pidioBaja, esAutomatico, ventanaCerrada, porCompletar, sugerir, unirPlantillas, yaSaludado } from '../src/lib/respuestas.js';
 
 const plantillas = base.plantillas.map((p) => ({ id: `t:${p.canal}/${p.nombre}`, owner: null, ...p }));
 const hoy = new Date('2026-12-25T15:00:00Z').getTime();
@@ -39,6 +39,13 @@ describe('mensajes sugeridos al responder desde el celular', () => {
     expect(pidioBaja({ texto: 'Darme de baja' })).toBe(true);
     expect(pidioBaja({ texto: 'gracias', mensajes: [{ texto: 'gracias' }, { texto: 'Darme de baja' }] })).toBe(true);
     expect(pidioBaja({ texto: 'Hola', conversacion: [{ dir: 'out', texto: 'Si quieres, responde BAJA para darte de baja' }, { dir: 'in', texto: 'Hola' }] })).toBe(false);
+  });
+  it('«???» retoma la última pregunta; automáticos y ventana de 24 horas se reconocen', () => {
+    const r = s('???', [{ dir: 'out', texto: '¿Quieres que te prepare los valores?' }, { dir: 'in', texto: '???' }]);
+    expect(nombres(r)).toEqual(['Envío de cotización']);
+    expect(r.sugeridas[0].motivo).toMatch(/^Espera tu respuesta/);
+    expect(esAutomatico({ texto: 'Gracias por comunicarte con juegos inflables' })).toBe(true);
+    expect(['hace 2 días', 'hace 1 día', 'hace 11 minutos', 'hace 3 horas'].map((hace) => ventanaCerrada({ hace }))).toEqual([true, true, false, false]);
   });
   it('un «sí» se entiende por lo último que le preguntamos', () => {
     const conv = (p) => [{ dir: 'out', texto: p }, { dir: 'in', texto: 'Sí, por favor' }];

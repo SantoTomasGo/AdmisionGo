@@ -5,7 +5,7 @@ import { locales, registrar, sincronizar } from './registros.js';
 import { NOMBRE_ORDEN, pedir, pedidas } from './ordenes.js';
 import ConfigMasivo from './ConfigMasivo.jsx';
 import Responder from './Responder.jsx';
-import { pidioBaja } from '../lib/respuestas.js';
+import { esAutomatico, pidioBaja } from '../lib/respuestas.js';
 import { catalogo, plantillas as plApi } from '../lib/datos.js';
 import { generar, ordenarPlantillas } from '../lib/mensajes.js';
 import { esOnline } from '../lib/carreras.js';
@@ -145,9 +145,9 @@ function Avisos({ res, datos, orden }) {
   const [vistos, setVistos] = useState(() => { try { return JSON.parse(localStorage.getItem(VISTOS) || '{}'); } catch { return {}; } });
   const [abierto, setAbierto] = useState(false);
   const [resp, setResp] = useState({});
-  // Quien pidió la baja va aparte: no cuenta como pendiente ni se le puede responder desde aquí.
+  // Quien pidió la baja, o contestó con un mensaje automático de empresa, va aparte: no cuenta como pendiente ni se le puede responder desde aquí.
   const avisos = avisosDe(res);
-  const telsBaja = new Set(avisos.filter(pidioBaja).map((a) => nueve(a.telefono)));
+  const telsBaja = new Set(avisos.filter((a) => pidioBaja(a) || esAutomatico(a)).map((a) => nueve(a.telefono)));
   const bajas = [...new Map(avisos.filter((a) => telsBaja.has(nueve(a.telefono))).map((a) => [nueve(a.telefono), a])).values()];
   const todos = avisos.filter((a) => !telsBaja.has(nueve(a.telefono)));
   const nuevos = todos.filter((a) => !vistos[claveAviso(a)]);
@@ -183,8 +183,8 @@ function Avisos({ res, datos, orden }) {
             </li>
           );
         })}
-        {bajas.length > 0 && <li><details><summary>⛔ Pidieron la baja · {bajas.length} (no responder)</summary>
-          {bajas.map((a) => <p key={nueve(a.telefono)} className="mv-suave"><b>{a.nombre || a.telefono}</b>{a.hace ? ` · ${a.hace}` : ''}</p>)}
+        {bajas.length > 0 && <li><details><summary>⛔ No responder · {bajas.length} (baja o respuesta automática)</summary>
+          {bajas.map((a) => <p key={nueve(a.telefono)} className="mv-suave"><b>{a.nombre || a.telefono}</b>{` · ${pidioBaja(a) ? 'pidió la baja' : 'respuesta automática de una empresa'}`}{a.hace ? ` · ${a.hace}` : ''}</p>)}
         </details></li>}
       </ul>}
     </div>
