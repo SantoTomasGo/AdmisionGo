@@ -156,15 +156,32 @@ async function enviosEnCurso() {
   const vivo = (x) => x && (!x.hasta || x.hasta > Date.now());
   return Boolean(s.admisiongoRecorriendo || vivo(s.admisiongoEnvioAuto) || vivo(s.admisiongoCorreoAuto) || vivo(s.admisiongoFlujoUno));
 }
+// Puede haber más de una pestaña del CRM (una dormida por Edge, otra en otra ventana): antes se le hablaba a la
+// primera y, si era la dormida, «el CRM no responde» aunque la buena estuviera abierta (caso real 25-12-2026).
+export async function pestanasCrm() {
+  const t = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' }).catch(() => []);
+  const peso = (x) => (x.discarded ? 0 : 8) + (x.status === 'complete' ? 4 : 0) + (/\/remarketing/.test(x.url || '') ? 2 : 0) + (x.active ? 1 : 0);
+  return t.sort((a, b) => peso(b) - peso(a) || (b.lastAccessed || 0) - (a.lastAccessed || 0));
+}
+// Envía el mensaje a cada pestaña del CRM, de la más probable a la menos, hasta que una conteste.
+export async function hablarCrm(msg, ms = 15000) {
+  const tabs = await pestanasCrm();
+  if (!tabs.length) throw new Error('no hay pestaña del CRM abierta');
+  let ultimo;
+  for (const tab of tabs) {
+    if (tab.discarded) continue;
+    try { return { tab, r: await conPlazo(chrome.tabs.sendMessage(tab.id, msg), ms) }; } catch (e) { ultimo = e; }
+  }
+  throw Object.assign(ultimo || new Error('todas las pestañas del CRM están dormidas'), { tab: tabs[0] });
+}
 async function alCrm(accion, telefono = '', extra = {}, reintento = false) {
-  const tabs = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
-  const tab = tabs.find((t) => /\/remarketing/.test(t.url || '')) || tabs[0];
+  const [tab] = await pestanasCrm();
   if (!tab) return { error: 'No hay pestaña del CRM abierta en el PC' };
   if (accion === 'iniciar' || accion === 'iniciar-remoto' || accion === 'repaso-cola') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
-  try { return (await conPlazo(chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion, telefono, ...extra }), 15000)) || { ok: true }; }
+  try { const { tab: t, r } = await hablarCrm({ tipo: 'st-recorrido', accion, telefono, ...extra }); if (t.id !== tab.id && /iniciar|repaso/.test(accion)) chrome.tabs.update(t.id, { active: true }).catch(() => {}); return r || { ok: true }; }
   catch (e) {
     const { admisiongoCrmRecargado: ult = 0 } = await chrome.storage.local.get('admisiongoCrmRecargado');
-    if (reintento || Date.now() - ult < 10 * 60000 || await enviosEnCurso()) return { error: `El CRM no responde en el PC (${e.message})` };
+    if (reintento || Date.now() - ult < 10 * 60000 || await enviosEnCurso()) return { error: `El CRM no responde en el PC (${e.message}; ${(await pestanasCrm()).map((t) => (t.discarded ? "dormida" : t.status)).join(", ")})` };
     await chrome.storage.local.set({ admisiongoCrmRecargado: Date.now() });
     registrarLog('celular', 'el CRM no respondía: lo recargo (F5) y reintento');
     await chrome.tabs.reload(tab.id).catch(() => {});

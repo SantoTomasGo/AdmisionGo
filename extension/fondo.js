@@ -1,4 +1,4 @@
-import './celular.js';
+import { pestanasCrm, hablarCrm } from './celular.js';
 const WSP = 'https://web.whatsapp.com/*';
 const workflows = new Map();
 
@@ -393,10 +393,10 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   if (m?.tipo === 'st-recorrido') {
     // AdmisionGo controla el recorrido que corre en la pestaña del CRM (vista previa, iniciar, pausar, detener).
     (async () => {
-      const [tab] = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+      const [tab] = await pestanasCrm();
       if (!tab) return respond({ error: 'Abre el CRM en la bandeja de leads (filtrada como quieras) y vuelve a intentar.' });
       if (m.accion === 'iniciar' || m.accion === 'repaso-cola') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
-      try { respond(await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido', accion: m.accion, telefono: m.telefono || '' })); }
+      try { respond((await hablarCrm({ tipo: 'st-recorrido', accion: m.accion, telefono: m.telefono || '' })).r); }
       catch { respond({ error: 'El CRM no responde: recarga la pestaña del CRM (F5) y vuelve a intentar.' }); }
     })();
     return true;
@@ -444,7 +444,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   if (m?.tipo === 'st-tipificar-ir') {
     // Desde cualquier cápsula: lleva al CRM y empieza la tipificación ahí.
     (async () => {
-      const [tab] = await chrome.tabs.query({ url: 'https://www.crmstol.com/*' });
+      const [tab] = await pestanasCrm();
       if (!tab) { registrar({ t: Date.now(), pagina: 'flujo', stage: 'error', detail: 'abre el CRM con el lead para tipificar' }); return; }
       await chrome.tabs.update(tab.id, { active: true });
       if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });

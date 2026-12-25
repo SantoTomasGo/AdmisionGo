@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.137",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Si hay más de una pestaña del CRM abierta (una dormida u otra ventana), la extensión prueba con cada una hasta que conteste, en vez de quedarse con la primera."
+      ]
+    },
+    {
       "version": "3.0.136",
       "fecha": "2026-12-25",
       "cambios": [
