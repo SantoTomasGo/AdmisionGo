@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
+import { etiqueta } from '../lib/etiquetas.js';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { postulantes, interacciones } from '../lib/datos.js';
 import { useApp } from '../components/comunes.jsx';
@@ -158,7 +159,7 @@ export default function Postulantes() {
                   <Fragment key={p.id}>
                   <tr className={`u-${p.urg}${abiertoAqui ? ' con-hist' : ''}`} style={{ '--c': e.color }}>
                     <td data-l="Postulante" className="col-nombre" onClick={() => nav(`/postulantes/${p.id}`)}>
-                      <b>{p.nombre}</b>{p.dup && <span className="marca-dup" title={`También aparece como ${p.dup.join(' · ')}`}>Duplicado</span>}
+                      <b>{p.nombre}</b>{(p.etiquetas || []).map((id) => <span key={id} className="marca-etiqueta" style={{ background: etiqueta(id).color }}>{etiqueta(id).nombre}</span>)}{p.dup && <span className="marca-dup" title={`También aparece como ${p.dup.join(' · ')}`}>Duplicado</span>}
                       <span className="suave peq">{[p.telefono, p.rut && formatearRut(p.rut)].filter(Boolean).join(' · ') || p.email}</span>
                     </td>
                     <td data-l="Carrera">{p.carreras ? <><span className={`inst i-${p.carreras.institucion}`}>{p.carreras.institucion}</span> {p.carreras.nombre}</> : <span className="suave">Sin carrera</span>}</td>

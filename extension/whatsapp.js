@@ -465,6 +465,169 @@
     }
     return false;
   });
+  // ---------- Barrido de WhatsApp Web (Eduardo, 25-12-2026) ----------
+  // Abre chat por chat (solo lectura), lee la conversación, la clasifica con etiquetas y la deja en
+  // admisiongoConversaciones para AdmisionGo y el celular. Nunca escribe ni envía. Se detiene si llega un
+  // envío (ordenActual / enCurso / masivo) y espera de 1,5 a 3 s entre chats.
+  // Ojo: abrir un chat lo marca como leído en WhatsApp. El barrido automático salta los chats con mensajes
+  // sin leer (para que los veas tú); el barrido completo pedido desde el celular los abre todos.
+  const ETIQUETAS = [
+    ['baja', 'Pidió la baja', BAJA],
+    ['no-interesa', 'No interesado', /(no (me )?interesa|no gracias|ya (estoy estudiando|estudio|me matricul)|otra (universidad|instituci)|no por ahora|no puedo por ahora)/i],
+    ['matricula', 'Matrícula / documentos', /(matricul|inscrib|licencia|concentraci[oó]n|certificado|documentos?|contrato|webpay|pagar|pago)/i],
+    ['valores', 'Valores / becas', /(precio|valor|cu[aá]nto|arancel|mensualidad|cuota|beca|descuento|financ|\bcae\b|gratuidad|cr[eé]dito)/i],
+    ['llamar', 'Pide llamada', /(ll[aá]m(ame|enme|ar|en)|llamada|hablar por tel|me pueden llamar)/i],
+    ['interesado', 'Interesado', /(me interesa|quiero (estudiar|saber|info)|c[oó]mo (me )?(inscribo|matriculo|postulo)|m[aá]s informaci[oó]n|s[ií],? (me )?(gustar[ií]a|interesa))/i],
+  ];
+  const TEMA_ADMISION = /(santo tom[aá]s|carrera|admisi[oó]n|online|matr[ií]cul|t[eé]cnico|ingenier|arancel|bimestre|sede)/i;
+  const fechaFila = (t) => {
+    const s = String(t || '').trim().toLowerCase();
+    const hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+    if (/^\d{1,2}:\d{2}/.test(s)) return hoy;
+    if (/^ayer|^yesterday/.test(s)) return new Date(hoy.getTime() - 864e5);
+    const dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const d = dias.indexOf(s.split(/\s/)[0]);
+    if (d >= 0) { let r = (hoy.getDay() - d + 7) % 7; if (!r) r = 7; return new Date(hoy.getTime() - r * 864e5); }
+    const m = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})/);
+    if (m) return new Date(Number(m[3].length === 2 ? `20${m[3]}` : m[3]), Number(m[2]) - 1, Number(m[1]), 12);
+    return null;
+  };
+  const filasLista = () => Array.from(document.querySelectorAll('#pane-side [role="listitem"], #pane-side [role="row"]')).filter(visible);
+  const datosFilaChat = (f) => {
+    const spans = Array.from(f.querySelectorAll('span[title]'));
+    const titulo = (spans[0]?.getAttribute('title') || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
+    const textos = (f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);
+    const hora = textos.find((x) => fechaFila(x)) || '';
+    const noLeidos = Number((f.querySelector('[aria-label*="no leído"], [aria-label*="unread"]')?.textContent || '').replace(/\D/g, '')) || 0;
+    const vista = (spans[1]?.getAttribute('title') || '').trim();
+    return { titulo, hora, fecha: fechaFila(hora), noLeidos, vista, clave: `${titulo}|${vista}` };
+  };
+  const leerMensajes = () => Array.from(document.querySelectorAll('#main [data-pre-plain-text]')).slice(-40).map((e) => {
+    const pre = e.getAttribute('data-pre-plain-text') || '';
+    const m = pre.match(/\[(\d{1,2}:\d{2})[^,]*,\s*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})\]/);
+    const fecha = m ? new Date(Number(m[4].length === 2 ? `20${m[4]}` : m[4]), Number(m[3]) - 1, Number(m[2]), Number(m[1].split(':')[0]), Number(m[1].split(':')[1])).toISOString() : null;
+    const dir = e.closest('.message-out, [data-id^="true_"]') ? 'out' : 'in';
+    const texto = (e.querySelector('.selectable-text, [data-testid="selectable-text"]')?.innerText || e.innerText || '').trim();
+    return { dir, fecha, texto: texto.slice(0, 500) };
+  }).filter((x) => x.texto);
+  function clasificar(msgs, trabajado) {
+    const entrantes = msgs.filter((m) => m.dir === 'in').map((m) => m.texto).join('\n');
+    const todo = msgs.map((m) => m.texto).join('\n');
+    const etiquetas = ETIQUETAS.filter(([, , re]) => re.test(entrantes)).map(([id]) => id);
+    if (!entrantes) etiquetas.push('sin-respuesta');
+    else if (msgs.at(-1)?.dir === 'in') etiquetas.push('por-responder');
+    if (!trabajado && !TEMA_ADMISION.test(todo)) etiquetas.push('otro');
+    if (etiquetas.includes('baja')) return ['baja'];
+    return [...new Set(etiquetas)];
+  }
+  const enEnvio = async () => {
+    if (ordenActual && enCurso.size) return true;
+    const s = await chrome.storage.local.get(['admisiongoRecorriendo', 'admisiongoEnvioAuto']).catch(() => ({}));
+    return Boolean(s.admisiongoRecorriendo || (s.admisiongoEnvioAuto && s.admisiongoEnvioAuto.hasta > Date.now()));
+  };
+  let barriendo = false;
+  // Nombres que deben tener las etiquetas en WhatsApp Business (src/lib/etiquetas.js).
+  const NOMBRES_WSP = { 'por-responder': 'Por responder', interesado: 'Interesado', valores: 'Valores / becas', matricula: 'Matrícula / documentos', llamar: 'Pide llamada', 'sin-respuesta': 'Sin respuesta', 'no-interesa': 'No interesado', baja: 'Pidió la baja' };
+  const faltanEtiquetas = new Set();
+  // Solo agrega etiquetas que ya existen en tu WhatsApp Business con ese nombre; nunca quita ni crea.
+  async function etiquetarEnWsp(fila, ids) {
+    const buscadas = ids.map((i) => NOMBRES_WSP[i]).filter(Boolean);
+    if (!buscadas.length) return;
+    const ev = { bubbles: true, cancelable: true, view: window, button: 2 };
+    const blanco = fila.querySelector('[role="gridcell"], [tabindex]') || fila;
+    blanco.dispatchEvent(new MouseEvent('contextmenu', ev));
+    const op = await wait(() => Array.from(document.querySelectorAll('[role="application"] li, [role="menu"] [role="menuitem"], ul li div[role="button"]')).find((e) => visible(e) && /(etiquetar|label chat|etiqueta)/i.test(e.innerText || '')), 2500);
+    if (!op) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return; }
+    click(op);
+    const dialogo = await wait(() => Array.from(document.querySelectorAll('[role="dialog"]')).find(visible), 4000);
+    if (!dialogo) return;
+    let cambio = false;
+    for (const n of buscadas) {
+      const item = Array.from(dialogo.querySelectorAll('[role="checkbox"], label, li, [role="button"]')).find((e) => visible(e) && comparable(e.innerText) === comparable(n));
+      if (!item) { faltanEtiquetas.add(n); continue; }
+      const caja = item.matches('[role="checkbox"]') ? item : item.querySelector('[role="checkbox"], input[type="checkbox"]') || item;
+      const marcada = caja.getAttribute?.('aria-checked') === 'true' || caja.checked === true;
+      if (!marcada) { click(caja); cambio = true; await new Promise((r) => setTimeout(r, 250)); }
+    }
+    const guardar = Array.from(dialogo.querySelectorAll('button, [role="button"]')).find((e) => visible(e) && /^(guardar|save|listo|ok)$/i.test((e.innerText || e.getAttribute('aria-label') || '').trim()));
+    if (cambio && guardar) click(guardar);
+    else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  async function barrido({ desde, completo = false, max = 600, etiquetarWsp = false } = {}) {
+    if (barriendo) return { error: 'ya hay un barrido en curso' };
+    if (await enEnvio()) return { error: 'hay un envío o un masivo en curso: el barrido espera' };
+    const pane = document.querySelector('#pane-side');
+    if (!pane) return { error: 'WhatsApp Web no muestra la lista de chats' };
+    barriendo = true;
+    const limite = desde ? new Date(desde) : new Date(Date.now() - 7 * 864e5);
+    const { admisiongoConversaciones: prev = {}, admisiongoTrabajados: trab = {} } = await chrome.storage.local.get(['admisiongoConversaciones', 'admisiongoTrabajados']);
+    const conv = { ...prev };
+    const hechos = new Set();
+    let leidos = 0, saltados = 0, fin = false;
+    const estado = (e, extra = {}) => chrome.storage.local.set({ admisiongoBarrido: { estado: e, desde: limite.toISOString(), completo, leidos, saltados, total: Object.keys(conv).length, fecha: Date.now(), ...extra } }).catch(() => {});
+    await estado('leyendo');
+    show('🔎 barrido', 'leyendo tus conversaciones (solo lectura)');
+    try {
+      pane.scrollTop = 0; await new Promise((r) => setTimeout(r, 800));
+      for (let vuelta = 0; vuelta < 200 && !fin && leidos + saltados < max; vuelta += 1) {
+        const filas = filasLista();
+        let nuevas = 0;
+        for (const f of filas) {
+          const d = datosFilaChat(f);
+          if (!d.titulo || hechos.has(d.clave)) continue;
+          hechos.add(d.clave); nuevas += 1;
+          const fijado = Boolean(f.querySelector('[data-icon^="pinned"], [aria-label*="fijado" i], [aria-label*="pinned" i]'));
+          if (d.fecha && d.fecha < limite) { if (fijado) continue; fin = true; break; } // la lista va de lo más reciente a lo más antiguo (los fijados no cuentan)
+          const dig = d.titulo.replace(/\D/g, '');
+          const t9 = /^\+?[\d\s()-]{8,}$/.test(d.titulo) && dig.length >= 9 ? dig.slice(-9) : '';
+          const clave = t9 || `n:${d.titulo}`;
+          const ya = conv[clave];
+          if (ya && ya.vista === d.vista && !completo) { saltados += 1; continue; } // sin cambios desde la última lectura
+          if (!completo && d.noLeidos) { saltados += 1; continue; } // se deja sin leer para que lo veas tú
+          if (await enEnvio()) { await estado('pausado', { motivo: 'llegó un envío: sigo en el próximo barrido' }); fin = true; break; }
+          if (Date.now() - usoHumano < 60000) { await estado('pausado', { motivo: 'estás usando WhatsApp Web: sigo en el próximo barrido' }); fin = true; break; }
+          f.scrollIntoView({ block: 'center' });
+          const objetivo = f.querySelector('[role="gridcell"], [tabindex]') || f;
+          const ev = { bubbles: true, cancelable: true, view: window };
+          objetivo.dispatchEvent(new MouseEvent('mousedown', ev)); objetivo.dispatchEvent(new MouseEvent('mouseup', ev)); objetivo.click();
+          await wait(() => comparable(header()).includes(comparable(d.titulo).slice(0, 12)) && document.querySelector('#main [data-pre-plain-text]'), 6000, 200);
+          await new Promise((r) => setTimeout(r, 700));
+          const msgs = leerMensajes();
+          const etiquetas = clasificar(msgs, Boolean(t9 && trab[t9]));
+          const ultIn = [...msgs].reverse().find((m) => m.dir === 'in');
+          conv[clave] = { telefono: t9, nombre: t9 ? '' : d.titulo, vista: d.vista, hora: d.hora, fecha: Date.now(), etiquetas, ultimoIn: ultIn ? ultIn.texto.slice(0, 300) : '', ultimo: msgs.at(-1) || null, mensajes: msgs.slice(-8).map((x) => ({ ...x, texto: x.texto.slice(0, 300) })) };
+          if (etiquetarWsp && etiquetas.length && !etiquetas.includes('otro')) await etiquetarEnWsp(f, etiquetas).catch(() => {});
+          leidos += 1;
+          if (etiquetas.includes('baja') && t9) { const frase = (msgs.filter((x) => x.dir === 'in').map((x) => x.texto).find((x) => BAJA.test(x)) || '').slice(0, 120); chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: t9, frase, origen: 'whatsapp' }).catch(() => {}); }
+          if (leidos % 5 === 0) { await chrome.storage.local.set({ admisiongoConversaciones: conv }).catch(() => {}); await estado('leyendo'); show('🔎 barrido', `${leidos} conversaciones leídas`); }
+          await new Promise((r) => setTimeout(r, 1500 + Math.random() * 1500));
+        }
+        if (fin) break;
+        const antes = pane.scrollTop;
+        pane.scrollTop += pane.clientHeight * 0.8;
+        await new Promise((r) => setTimeout(r, 1200));
+        if (pane.scrollTop === antes && !nuevas) break; // fin de la lista
+      }
+      await chrome.storage.local.set({ admisiongoConversaciones: conv });
+      await estado('listo', faltanEtiquetas.size ? { motivo: `crea en WhatsApp Business estas etiquetas para marcarlas allá: ${[...faltanEtiquetas].join(', ')}` } : {});
+      show('✓ barrido listo', `${leidos} leídas · ${saltados} sin cambios o sin leer`);
+      return { ok: true, leidos, saltados };
+    } catch (e) {
+      await estado('error', { motivo: e.message });
+      return { error: e.message };
+    } finally { barriendo = false; document.querySelector('#pane-side') && (document.querySelector('#pane-side').scrollTop = 0); }
+  }
+  chrome.runtime.onMessage.addListener((m, _s, responder) => {
+    if (m?.tipo !== 'st-barrido') return false;
+    barrido(m).then(() => {}).catch(() => {});
+    responder({ ok: true, msg: 'barrido iniciado' });
+    return false;
+  });
+  // Barrido automático cada 45 min: solo chats que cambiaron, sin abrir los que tienes sin leer.
+  let usoHumano = 0;
+  ['keydown', 'mousedown', 'wheel'].forEach((t) => document.addEventListener(t, (e) => { if (e.isTrusted) usoHumano = Date.now(); }, true));
+  setInterval(() => { if (!barriendo && Date.now() - usoHumano > 5 * 60000) barrido({ completo: false, max: 60, etiquetarWsp: true }).catch(() => {}); }, 45 * 60000);
   show('Conectada', `${EXT_VERSION} · extensión activa; esperando una solicitud de AdmisionGo`);
   // Vigía de respuestas (Eduardo, 25-12-2026): cada minuto mira la lista de chats (sin abrir ni tocar nada) y
   // anota los chats de números sin guardar cuyo último mensaje lo escribió el cliente (sin ✓ de enviado).

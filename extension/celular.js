@@ -48,7 +48,7 @@ async function vistaMasivo() {
     mensajes: { whatsapp: msg(v.mensajes?.whatsapp), outlook: msg(v.mensajes?.outlook) } };
 }
 async function armarResumen() {
-  const s = await chrome.storage.local.get(['admisiongoLog', 'admisiongoRecorriendo', 'admisiongoColaWsp', 'admisiongoPorTipificar', 'admisiongoNoContactar', 'admisiongoWspDiario', 'admisiongoBandejas', 'admisiongoOrdenesHechas', 'admisiongoRespuestasCrm', 'admisiongoRevision', 'admisiongoRespuestasWsp']);
+  const s = await chrome.storage.local.get(['admisiongoLog', 'admisiongoRecorriendo', 'admisiongoColaWsp', 'admisiongoPorTipificar', 'admisiongoNoContactar', 'admisiongoWspDiario', 'admisiongoBandejas', 'admisiongoOrdenesHechas', 'admisiongoRespuestasCrm', 'admisiongoBarrido', 'admisiongoConversaciones', 'admisiongoRevision', 'admisiongoRespuestasWsp']);
   const log = (s.admisiongoLog || []).filter((e) => !/espero hasta|pausa humana/.test(`${e.stage} ${e.detail}`)).slice(-60).map((e) => ({ t: e.t, s: corto(e.stage, 80), d: corto(e.detail, 160) }));
   const lista = (x) => (Array.isArray(x) ? x : Object.values(x || {}));
   const bandejas = {};
@@ -70,6 +70,8 @@ async function armarResumen() {
     revision: s.admisiongoRevision || null,
     respuestasWsp: s.admisiongoRespuestasWsp ? { fecha: s.admisiongoRespuestasWsp.fecha, leads: (s.admisiongoRespuestasWsp.leads || []).slice(0, 40).map((l) => ({ ...l, texto: corto(l.texto, 300) })) } : null,
     masivo: await vistaMasivo(),
+    barrido: s.admisiongoBarrido || null,
+    conversaciones: Object.values(s.admisiongoConversaciones || {}).sort((a, b) => (b.fecha || 0) - (a.fecha || 0)).slice(0, 400).map((x) => ({ telefono: x.telefono || '', nombre: corto(x.nombre, 50), hora: x.hora || '', fecha: x.fecha || 0, etiquetas: x.etiquetas || [], ultimoIn: corto(x.ultimoIn, 200), ultimo: x.ultimo ? { dir: x.ultimo.dir, texto: corto(x.ultimo.texto, 200) } : null })),
   };
 }
 
@@ -206,7 +208,7 @@ export function alHistorial(item) {
   filaHistorial = filaHistorial.then(async () => {
     const { admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get('admisiongoRegistroExterno').catch(() => ({}));
     if (cola.some((x) => x.id === item.id)) return;
-    await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, { fecha: new Date().toISOString(), ...item }].slice(-500) }).catch(() => {});
+    await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, { fecha: new Date().toISOString(), ...item }].slice(-1500) }).catch(() => {});
   }).catch(() => {});
   return filaHistorial;
 }
@@ -292,6 +294,7 @@ async function ejecutarOrden(o) {
   }
   if (o.accion === 'masivo-config') { const r = await alCrm('config', '', { config: o.config || {} }); return r?.error ? r : { ok: true, msg: 'configuración guardada en el PC' }; }
   if (o.accion === 'resumen') return { ok: true, msg: 'resumen actualizado' };
+  if (o.accion === 'barrido') return pedirBarrido(o);
   return { error: 'orden desconocida' };
 }
 async function revisarOrdenes() {
@@ -355,4 +358,35 @@ chrome.storage.onChanged.addListener((c, area) => {
   if (subidaPorAviso > Date.now()) return;
   subidaPorAviso = Date.now() + espera;
   setTimeout(() => subirCelular(false).catch(() => {}), espera);
+});
+
+// ---------- Barrido de WhatsApp Web (25-12-2026) ----------
+async function pestanaWsp() {
+  const tabs = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
+  return tabs[0] || null;
+}
+async function pedirBarrido(o = {}) {
+  if (await enviosEnCurso()) return { error: 'hay un masivo o un envío en curso: el barrido parte cuando termine' };
+  const tab = await pestanaWsp();
+  if (!tab) return { error: 'WhatsApp Web no está abierto en el PC' };
+  const r = await chrome.tabs.sendMessage(tab.id, { tipo: 'st-barrido', desde: o.desde || '2026-12-14', completo: o.completo !== false, max: Number(o.max) || 1500, etiquetarWsp: o.etiquetarWsp !== false }).catch((e) => ({ error: e.message }));
+  if (r?.error) return { error: `WhatsApp Web no respondió: ${r.error}. Recarga esa pestaña cuando no haya envíos.` };
+  registrarLog('celular', `barrido de WhatsApp Web iniciado desde ${o.desde || '2026-12-14'}`);
+  return { ok: true, msg: 'barrido iniciado en WhatsApp Web (solo lectura, puede tardar)' };
+}
+// Cada conversación leída queda en el historial del cliente (AdmisionGo y celular) con sus etiquetas.
+let convVistas = null;
+chrome.storage.onChanged.addListener(async (c, area) => {
+  if (area !== 'local' || !c.admisiongoConversaciones) return;
+  const conv = c.admisiongoConversaciones.newValue || {};
+  if (!convVistas) convVistas = new Set(Object.values(c.admisiongoConversaciones.oldValue || {}).map((x) => `${x.telefono}|${x.vista}`));
+  for (const x of Object.values(conv)) {
+    if (!x.telefono || (x.etiquetas || []).includes('otro')) continue;
+    const k = `${x.telefono}|${x.vista}`;
+    if (convVistas.has(k)) continue;
+    convVistas.add(k);
+    const lineas = (x.mensajes || []).map((m) => `${m.dir === 'out' ? 'Tú' : 'Cliente'}${m.fecha ? ` (${new Date(m.fecha).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })})` : ''}: ${m.texto}`).join('\n');
+    await alHistorial({ id: `conv|${x.telefono}|${String(x.vista).slice(0, 40)}`, canal: 'whatsapp', nombre: '', telefono: x.telefono, asunto: `Conversación de WhatsApp Web leída · ${(x.etiquetas || []).join(', ') || 'sin etiqueta'}`, contenido: lineas.slice(0, 3000), fecha: new Date().toISOString(), etiquetas: x.etiquetas || [] });
+  }
+  clearTimeout(globalThis.__subirConv); globalThis.__subirConv = setTimeout(() => subirCelular(false), 20000);
 });

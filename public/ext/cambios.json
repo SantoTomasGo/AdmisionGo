@@ -2,6 +2,16 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.149",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Barrido de WhatsApp Web: el PC lee tus conversaciones (solo lectura) y les pone etiquetas de colores: Por responder, Interesado, Valores / becas, Matrícula / documentos, Pide llamada, Sin respuesta, No interesado, Pidió la baja.",
+        "Cada 45 min revisa solo los chats que cambiaron (no abre los que tienes sin leer ni interrumpe si estás usando WhatsApp). Desde el celular puedes pedir el barrido completo desde el 14-12-2026.",
+        "Si en WhatsApp Business existen etiquetas con esos mismos nombres, el PC también las marca allá (solo agrega, nunca quita).",
+        "Celular: nueva pestaña Mensajes, cifras de Hoy que llevan a su lista (contactados hoy, te escribieron, contactar hoy, bajas), filtros por chips y la ficha vuelve a la pestaña de donde la abriste."
+      ]
+    },
+    {
       "version": "3.0.148",
       "fecha": "2026-12-25",
       "cambios": [

@@ -12,6 +12,7 @@ import { copiarTexto } from '../lib/portapapeles.js';
 import { generoPostulante } from '../lib/nombres.js';
 import { ETAPA, TIPIFICACIONES, TIPIFICACION, enDias } from '../lib/seguimiento.js';
 import { fechaHora } from '../lib/formato.js';
+import { ETIQUETAS, etiqueta } from '../lib/etiquetas.js';
 import { descuentoCampana } from '../lib/campana.js';
 import { CalculoDescuento, ControlLectura, Cuerpo, buscar, fichaDe, sinNumero, useAcciones } from '../components/GuiaAdmision.jsx';
 import Admision from '../pages/Admision.jsx';
@@ -25,7 +26,10 @@ const vistasOrdenes = new Set();
 const nueve = (t) => String(t || '').replace(/\D/g, '').slice(-9);
 const hace = (t) => { const m = Math.round((Date.now() - new Date(t).getTime()) / 60000); return m < 1 ? 'recién' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; };
 const CANAL = { whatsapp: 'WhatsApp', outlook: 'Correo', llamada: 'Llamada', nota: 'Nota', sistema: 'Registro', otro: 'Otro' };
-const PESTANAS = [['hoy', 'Hoy', '📊'], ['clientes', 'Clientes', '👥'], ['atender', 'Atender', '💬'], ['guia', 'Guía', '📘']];
+const PESTANAS = [['hoy', 'Hoy', '📊'], ['mensajes', 'Mensajes', '🔔'], ['clientes', 'Clientes', '👥'], ['atender', 'Atender', '💬'], ['guia', 'Guía', '📘']];
+// Cliente por teléfono desde la copia del PC; si no está, una ficha mínima con lo que se sabe.
+const clienteDe = (datos, a) => (datos?.clientes || []).find((c) => nueve(c.telefono) && nueve(c.telefono) === nueve(a.telefono)) || { id: `t${nueve(a.telefono)}`, nombre: a.nombre || '', telefono: a.telefono, email: a.email || '', carrera: a.carrera || '', hist: [] };
+const esHoy = (f) => f && new Date(f).toDateString() === new Date().toDateString();
 
 function Tel({ t }) {
   const d = nueve(t);
@@ -123,6 +127,41 @@ function Control({ res, orden, aviso, abrirMasivo }) {
   );
 }
 
+// ---------- Conversaciones de WhatsApp Web leídas por el barrido del PC ----------
+function Chips({ ids = [] }) {
+  if (!ids.length) return null;
+  return <span className="mv-etiquetas">{ids.map((id) => { const e = etiqueta(id); return <i key={id} style={{ background: e.color }}>{e.nombre}</i>; })}</span>;
+}
+function Conversaciones({ res, datos, orden, abrir }) {
+  const [filtro, setFiltro] = useState('por-responder');
+  const conv = res?.conversaciones || [];
+  const b = res?.barrido;
+  const cuenta = Object.fromEntries(Object.keys(ETIQUETAS).map((id) => [id, conv.filter((c) => c.etiquetas?.includes(id)).length]));
+  const lista = filtro === 'todas' ? conv : conv.filter((c) => c.etiquetas?.includes(filtro));
+  return (
+    <div className="mv-card">
+      <h2>💬 Conversaciones de WhatsApp Web · {conv.length}</h2>
+      <p className="mv-suave">{b ? `Barrido ${b.estado === 'leyendo' ? `en curso: ${b.leidos} leídas` : b.estado} · ${hace(b.fecha)}${b.motivo ? ` · ${b.motivo}` : ''}` : 'Aún no hay barrido. El PC revisa solo cada 45 min los chats que cambiaron.'}</p>
+      <div className="mv-fila">
+        <button className="mv-b sec" onClick={() => window.confirm('El PC abrirá chat por chat en WhatsApp Web desde el 14-12-2026, solo leyendo, y pondrá etiquetas aquí y en WhatsApp Business. Abrir un chat lo marca como leído. ¿Empezar?') && orden('barrido', { desde: '2026-12-14', completo: true })}>🔎 Barrido completo</button>
+        <button className="mv-b sec" onClick={() => orden('barrido', { completo: false, max: 80 })}>↻ Solo lo nuevo</button>
+      </div>
+      <div className="mv-chips">
+        <button className={filtro === 'todas' ? 'on' : ''} onClick={() => setFiltro('todas')}>Todas ({conv.length})</button>
+        {Object.entries(ETIQUETAS).filter(([id]) => cuenta[id]).map(([id, e]) => <button key={id} className={filtro === id ? 'on' : ''} style={filtro === id ? { background: e.color, borderColor: e.color } : { borderColor: e.color, color: e.color }} onClick={() => setFiltro(id)}>{e.nombre} ({cuenta[id]})</button>)}
+      </div>
+      <ul className="mv-lista">{lista.slice(0, 120).map((c, i) => (
+        <li key={i}><button className="mv-link" onClick={() => abrir(clienteDe(datos, c))}><b>{clienteDe(datos, c).nombre || c.nombre || c.telefono}</b> ›</button> {c.telefono && <Tel t={c.telefono} />}
+          <Chips ids={c.etiquetas} />
+          {c.ultimoIn && <small>Cliente: {c.ultimoIn}</small>}
+          {c.ultimo && c.ultimo.dir === 'out' && <small>Tú (último): {c.ultimo.texto}</small>}
+          <small>{c.hora ? `Último mensaje: ${c.hora} · ` : ''}leída {hace(c.fecha)}</small>
+        </li>
+      ))}{!lista.length && <li className="mv-suave">Nada en este filtro.</li>}</ul>
+    </div>
+  );
+}
+
 // ---------- Avisos de clientes que escribieron (Eduardo, 25-12-2026) ----------
 // Arriba en todas las pestañas: quién escribió por el WhatsApp interno del CRM (revisión completa) o por las
 // bandejas Outbound/Meta, con «Responder» (lo envía el PC por el chat del CRM, espejo del CRM) y «Visto».
@@ -145,9 +184,11 @@ function avisosDe(res, datos) {
   }
   return [...out.values()].map((a) => { const c = info.get(nueve(a.telefono)); return c ? { ...a, nombre: a.nombre || c.nombre || '', carrera: a.carrera || c.carrera || '', email: a.email || c.email || '' } : a; });
 }
-function Avisos({ res, orden, datos, atender }) {
+function Mensajes({ res, orden, datos, atender, abrir }) {
   const [vistos, setVistos] = useState(() => { try { return JSON.parse(localStorage.getItem(VISTOS) || '{}'); } catch { return {}; } });
-  const [abierto, setAbierto] = useState(false);
+  const abierto = true;
+  const setAbierto = () => {};
+  const [verTodos, setVerTodos] = useState(false);
   const [resp, setResp] = useState({});
   const todos = avisosDe(res, datos);
   const nuevos = todos.filter((a) => !vistos[claveAviso(a)]);
@@ -161,18 +202,18 @@ function Avisos({ res, orden, datos, atender }) {
     sessionStorage.setItem('mv-avisos-n', String(nuevos.length));
   }, [nuevos.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const rev = res?.revision;
-  if (!todos.length && !(rev && rev.estado === 'revisando')) return null;
+  if (!todos.length && !(rev && rev.estado === 'revisando')) return <div className="mv-card"><h2>🔔 Mensajes</h2><p className="mv-suave">Ningún cliente te ha escrito todavía. Aquí aparecen los mensajes de WhatsApp Web, del WhatsApp del CRM y de las bandejas.</p></div>;
   return (
-    <div className={`mv-avisos ${nuevos.length ? 'hay' : ''}`}>
-      <button className="mv-avisos-barra" onClick={() => setAbierto(!abierto)}>
-        🔔 {nuevos.length ? `${nuevos.length} cliente(s) te escribieron` : 'Sin mensajes nuevos'}{rev?.estado === 'revisando' ? ` · revisando ${rev.revisados || 0}/${rev.total || 0}` : ''} {abierto ? '▲' : '▼'}
-      </button>
+    <div className="mv-card">
+      <h2>🔔 Mensajes de clientes</h2>
+      <p className="mv-suave">{nuevos.length ? `${nuevos.length} sin revisar` : 'Todo revisado'} · {todos.length} en total{rev?.estado === 'revisando' ? ` · revisando el CRM ${rev.revisados || 0}/${rev.total || 0}` : ''}</p>
+      <div className="mv-seg"><button className={!verTodos ? 'on' : ''} onClick={() => setVerTodos(false)}>Sin revisar ({nuevos.length})</button><button className={verTodos ? 'on' : ''} onClick={() => setVerTodos(true)}>Todos ({todos.length})</button></div>
       {abierto && <ul className="mv-lista">
         {'Notification' in window && Notification.permission === 'default' && <li><button className="mv-mini" onClick={() => Notification.requestPermission().then(() => setAbierto(true))}>Activar avisos del teléfono</button></li>}
-        {(nuevos.length ? nuevos : todos).map((a) => {
+        {(verTodos ? todos : nuevos).map((a) => {
           const k = claveAviso(a); const r = resp[k];
           return (
-            <li key={k}><b>{a.nombre || a.telefono}</b> <Tel t={a.telefono} /><small>{a.origen}{a.carrera ? ` · ${a.carrera}` : ''}{a.hace ? ` · ${a.hace}` : ''}</small>
+            <li key={k} className={vistos[k] ? '' : 'nuevo'}><button className="mv-link" onClick={() => abrir(clienteDe(datos, a))}><b>{a.nombre || a.telefono}</b> ›</button> <Tel t={a.telefono} /><small>{a.origen}{a.carrera ? ` · ${a.carrera}` : ''}{a.hace ? ` · ${a.hace}` : ''}</small>
               <small>Cliente: {a.texto}</small>
               {r != null ? <>
                 <textarea className="mv-resp" rows={3} value={r} onChange={(e) => setResp({ ...resp, [k]: e.target.value })} placeholder="Escribe tu respuesta…" />
@@ -180,16 +221,20 @@ function Avisos({ res, orden, datos, atender }) {
                   <button className="mv-b mv-mini sec" onClick={() => setResp({ ...resp, [k]: undefined })}>Cancelar</button></div>
               </> : <div className="mv-botones">
                 <button className="mv-b mv-mini" onClick={() => setResp({ ...resp, [k]: '' })}>💬 Responder</button>
-                <button className="mv-b mv-mini sec" onClick={() => { setAbierto(false); atender({ nombre: a.nombre || '', telefono: a.telefono, email: a.email || '', carrera: a.carrera || '', cotizar: true }); }}>🧾 Enviar cotización</button>
+                <button className="mv-b mv-mini sec" onClick={() => { atender({ nombre: a.nombre || '', telefono: a.telefono, email: a.email || '', carrera: a.carrera || '', cotizar: true }); }}>🧾 Enviar cotización</button>
+                <button className="mv-b mv-mini sec" onClick={() => abrir(clienteDe(datos, a))}>📋 Ver ficha</button>
                 {!vistos[k] && <button className="mv-b mv-mini sec" onClick={() => marcar(a)}>✓ Visto</button>}
               </div>}
             </li>
           );
         })}
+        {!verTodos && !nuevos.length && <li className="mv-suave">No hay mensajes sin revisar. Toca «Todos» para ver los anteriores.</li>}
       </ul>}
     </div>
   );
 }
+// Cantidad sin revisar (para el número en la pestaña y en Hoy).
+function sinRevisar(res, datos) { let v = {}; try { v = JSON.parse(localStorage.getItem(VISTOS) || '{}'); } catch { /* nada */ } return avisosDe(res, datos).filter((a) => !v[claveAviso(a)]).length; }
 
 function Revision({ res, orden }) {
   const [desde, setDesde] = useState(() => localStorage.getItem('mv-revision-desde') || '2026-12-17');
@@ -209,7 +254,7 @@ function Revision({ res, orden }) {
 }
 
 // ---------- Hoy: monitoreo del PC (masivo, cola, bandejas) ----------
-function Hoy({ res, recargar, orden, aviso, atender, abrirMasivo }) {
+function Hoy({ res, datos, recargar, orden, aviso, atender, abrirMasivo, ir }) {
   if (!res) return <div className="mv-card"><h2>Aún no hay resumen del PC</h2><p className="mv-suave">En el PC, la extensión lo sube cada 10 minutos mientras Edge esté abierto (botón «📱 Celular» de la extensión).</p><button className="mv-b sec" onClick={recargar}>Revisar de nuevo</button></div>;
   const viejo = Date.now() - res.fecha > 30 * 60000;
   const ultimo = res.log?.at(-1);
@@ -220,10 +265,14 @@ function Hoy({ res, recargar, orden, aviso, atender, abrirMasivo }) {
         <div className="mv-estado"><span className={`mv-punto ${res.recorriendo ? 'on' : ''}`} />{res.recorriendo ? 'Masivo trabajando' : 'Masivo detenido'}</div>
         {ultimo && <p className="mv-suave">{ultimo.s} · {ultimo.d}<br />{fechaHora(ultimo.t)}</p>}
         <div className="mv-cifras">
-          <div><b>{res.wspHoy}</b><span>WhatsApp Web hoy</span></div>
-          <div><b>{res.cola?.length || 0}</b><span>En cola</span></div>
-          <div><b>{res.porTipificar?.length || 0}</b><span>Por tipificar</span></div>
-          <div><b>{res.bajas}</b><span>Pidieron baja</span></div>
+          <button onClick={() => ir('clientes', 'contactados')}><b>{res.wspHoy}</b><span>WhatsApp Web hoy ›</span></button>
+          <button onClick={() => ir('mensajes')}><b>{sinRevisar(res, datos)}</b><span>Te escribieron ›</span></button>
+          <button onClick={() => ir('clientes', 'hoy')}><b>{(datos?.clientes || []).filter((c) => c.proximo && new Date(c.proximo) <= new Date(new Date().setHours(23, 59, 59)) && !['matriculado', 'descartado'].includes(c.estado)).length}</b><span>Contactar hoy ›</span></button>
+          <button onClick={() => document.getElementById('mv-cola')?.scrollIntoView({ behavior: 'smooth' })}><b>{res.cola?.length || 0}</b><span>En cola ›</span></button>
+          <button onClick={() => document.getElementById('mv-portip')?.scrollIntoView({ behavior: 'smooth' })}><b>{res.porTipificar?.length || 0}</b><span>Por tipificar ›</span></button>
+          <button onClick={() => ir('mensajes')}><b>{(res.conversaciones || []).filter((c) => c.etiquetas?.includes('por-responder')).length}</b><span>Chats por responder ›</span></button>
+          <button onClick={() => ir('mensajes')}><b>{(res.conversaciones || []).length}</b><span>Chats leídos del WhatsApp ›</span></button>
+          <button onClick={() => ir('clientes', 'bajas')}><b>{res.bajas}</b><span>Pidieron baja ›</span></button>
         </div>
       </div>
       <Control res={res} orden={orden} aviso={aviso} abrirMasivo={abrirMasivo} />
@@ -243,8 +292,8 @@ function Hoy({ res, recargar, orden, aviso, atender, abrirMasivo }) {
           </div>
         );
       })}
-      {res.cola?.length > 0 && <div className="mv-card"><h2>WhatsApp en cola · {res.cola.length}</h2><ul className="mv-lista">{res.cola.map((x, i) => <li key={i}><b>{x.nombre}</b> <Tel t={x.telefono} /><small>en cola desde {fechaHora(x.desde)}</small><button className="mv-mini" onClick={() => orden('cola-enviar', { telefono: nueve(x.telefono), nombre: x.nombre })}>Enviar ahora desde el PC</button></li>)}</ul></div>}
-      {res.porTipificar?.length > 0 && <div className="mv-card"><h2>Por tipificar · {res.porTipificar.length}</h2><ul className="mv-lista">{res.porTipificar.map((x, i) => <li key={i}><b>{x.nombre}</b> <Tel t={x.telefono} /><small>{fechaHora(x.fecha)}</small></li>)}</ul></div>}
+      {res.cola?.length > 0 && <div className="mv-card" id="mv-cola"><h2>WhatsApp en cola · {res.cola.length}</h2><ul className="mv-lista">{res.cola.map((x, i) => <li key={i}><b>{x.nombre}</b> <Tel t={x.telefono} /><small>en cola desde {fechaHora(x.desde)}</small><button className="mv-mini" onClick={() => orden('cola-enviar', { telefono: nueve(x.telefono), nombre: x.nombre })}>Enviar ahora desde el PC</button></li>)}</ul></div>}
+      {res.porTipificar?.length > 0 && <div className="mv-card" id="mv-portip"><h2>Por tipificar · {res.porTipificar.length}</h2><ul className="mv-lista">{res.porTipificar.map((x, i) => <li key={i}><b>{x.nombre}</b> <Tel t={x.telefono} /><small>{fechaHora(x.fecha)}</small></li>)}</ul></div>}
       <div className="mv-card"><details><summary>Registro del masivo (últimos {res.log?.length || 0})</summary><ul className="mv-lista">{[...(res.log || [])].reverse().map((e, i) => <li key={i}>{e.s}<small>{e.d} · {fechaHora(e.t)}</small></li>)}</ul></details></div>
     </>
   );
@@ -272,7 +321,7 @@ function Registrar({ cli, alListo }) {
   );
 }
 
-function Cliente({ cli, volver, atender, alRegistrar }) {
+function Cliente({ cli, volver, atender, alRegistrar, desde = 'Clientes' }) {
   const [form, setForm] = useState(false);
   const propios = locales().filter((x) => nueve(x.telefono) === nueve(cli.telefono) && nueve(cli.telefono));
   const hist = [...(cli.hist || []).map((h) => ({ f: h.f, c: h.c, a: h.a, t: h.t })), ...propios.map((x) => ({ f: x.fecha, c: x.canal, a: x.asunto, t: x.contenido, movil: true, subido: x.subido }))]
@@ -281,10 +330,11 @@ function Cliente({ cli, volver, atender, alRegistrar }) {
   const baja = /NO CONTACTAR/i.test(cli.obs || '') || cli.estado === 'descartado';
   return (
     <>
-      <button className="mv-volver" onClick={volver}>← Clientes</button>
+      <button className="mv-volver" onClick={volver}>← {desde}</button>
       <div className="mv-card">
         <h2>{cli.nombre || 'Sin nombre'}</h2>
         {etapa && <span className="mv-etapa" style={{ color: etapa.color, background: etapa.fondo }}>{etapa.nombre}</span>}
+        <Chips ids={cli.etiquetas} />
         {baja && <p className="mv-alerta">⛔ Revisar antes de contactar: {cli.estado === 'descartado' ? 'etapa Desiste' : 'pidió la baja'}.</p>}
         <p><Tel t={cli.telefono} />{cli.email && <><br /><span className="mv-suave">{cli.email}</span></>}</p>
         {cli.carrera && <p>🎓 {cli.carrera}</p>}
@@ -292,6 +342,7 @@ function Cliente({ cli, volver, atender, alRegistrar }) {
         {cli.obs && <p className="mv-suave">{cli.obs}</p>}
         <div className="mv-fila">
           <button className="mv-b" onClick={() => atender(cli)}>💬 Escribirle</button>
+          <button className="mv-b sec" onClick={() => atender({ ...cli, cotizar: true })}>🧾 Cotizar</button>
           <button className="mv-b sec" onClick={() => setForm(!form)}>📝 Registrar</button>
         </div>
       </div>
@@ -306,23 +357,27 @@ function Cliente({ cli, volver, atender, alRegistrar }) {
   );
 }
 
-function Clientes({ datos, abrir, rev }) {
+const FILTROS = [['hoy', 'Contactar hoy'], ['contactados', 'Contactados hoy'], ['escribieron', 'Te escribieron'], ['todos', 'Recientes'], ['bajas', 'Bajas']];
+function Clientes({ datos, res, abrir, rev, filtro, setFiltro }) {
   const [q, setQ] = useState('');
-  const [filtro, setFiltro] = useState('hoy');
   const lista = useMemo(() => {
     const hoy = new Date(); hoy.setHours(23, 59, 59, 999);
     let l = datos?.clientes || [];
     if (q.trim()) l = l.map((c) => ({ c, p: buscar(q, c.nombre, c.telefono, c.email, c.carrera, nueve(c.telefono)) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p).map((x) => x.c);
     else if (filtro === 'hoy') l = l.filter((c) => c.proximo && new Date(c.proximo) <= hoy && !['matriculado', 'descartado'].includes(c.estado)).sort((a, b) => String(a.proximo).localeCompare(String(b.proximo)));
+    else if (filtro === 'contactados') l = l.filter((c) => (c.hist || []).some((h) => esHoy(h.f) && ['whatsapp', 'outlook', 'llamada'].includes(h.c))).sort((a, b) => String(b.hist?.[0]?.f).localeCompare(String(a.hist?.[0]?.f)));
+    else if (filtro === 'escribieron') { const tels = new Set(avisosDe(res, datos).map((a) => nueve(a.telefono))); l = l.filter((c) => tels.has(nueve(c.telefono))); }
+    else if (filtro === 'bajas') l = l.filter((c) => /NO CONTACTAR/i.test(c.obs || '') || c.estado === 'descartado');
     else l = [...l].sort((a, b) => String(b.hist?.[0]?.f || b.act).localeCompare(String(a.hist?.[0]?.f || a.act)));
     return l.slice(0, 150);
-  }, [datos, q, filtro, rev]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [datos, res, q, filtro, rev]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!datos) return <div className="mv-card"><h2>Aún no hay clientes del PC</h2><p className="mv-suave">Abre AdmisionGo en el PC con la extensión activa: en unos 10 minutos la copia de tus clientes queda disponible aquí.</p></div>;
   return (
     <>
       <div className="mv-card mv-buscar">
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar nombre, teléfono o carrera (acepta faltas)" />
-        {!q && <div className="mv-seg">{[['hoy', 'Contactar hoy'], ['todos', 'Recientes']].map(([id, n]) => <button key={id} className={filtro === id ? 'on' : ''} onClick={() => setFiltro(id)}>{n}</button>)}</div>}
+        {!q && <div className="mv-chips">{FILTROS.map(([id, n]) => <button key={id} className={filtro === id ? 'on' : ''} onClick={() => setFiltro(id)}>{n}</button>)}</div>}
+        <p className="mv-suave">{lista.length} en «{FILTROS.find((x) => x[0] === filtro)?.[1]}»</p>
         <p className="mv-suave">{datos.clientes?.length || 0} clientes · copia del PC {hace(datos.fecha)} ({fechaHora(datos.fecha)})</p>
       </div>
       <ul className="mv-clientes">{lista.map((c) => {
@@ -331,11 +386,12 @@ function Clientes({ datos, abrir, rev }) {
           <li key={c.id}><button onClick={() => abrir(c)}>
             <b>{c.nombre || nueve(c.telefono)}</b>
             <small>{[c.carrera, ETAPA[c.estado]?.nombre].filter(Boolean).join(' · ')}</small>
+            <Chips ids={c.etiquetas} />
             {u && <small>Última: {CANAL[u.c] || u.c} · {fechaHora(u.f)}</small>}
             {c.proximo && <small className="mv-prox">⏰ {fechaHora(c.proximo)}</small>}
           </button></li>
         );
-      })}{!lista.length && <li className="mv-suave mv-card">{q ? 'Sin resultados.' : filtro === 'hoy' ? 'No hay contactos pendientes para hoy.' : 'Sin clientes.'}</li>}</ul>
+      })}{!lista.length && <li className="mv-suave mv-card">{q ? 'Sin resultados.' : 'No hay clientes en este filtro.'}</li>}</ul>
     </>
   );
 }
@@ -456,6 +512,8 @@ export default function App() {
   const [rev, setRev] = useState(0);
   const [sync, setSync] = useState('');
   const [masivoAbierto, setMasivoAbierto] = useState(false);
+  const [filtroCli, setFiltroCli] = useState('hoy');
+  const [desde, setDesde] = useState('clientes'); // pestaña desde donde se abrió la ficha
 
   const cargar = useCallback(async () => {
     setCargando(true); setError('');
@@ -479,6 +537,9 @@ export default function App() {
   useEffect(() => { if (!listo) return undefined; const t = setInterval(cargar, 5 * 60000); return () => clearInterval(t); }, [listo, cargar]);
   const { orden, aviso: avisoOrden } = useOrden(cargar);
   const irAtender = (c) => { setAAtender({ ...c }); setCliente(null); setTab('atender'); };
+  const ir = (t, filtro) => { if (filtro) setFiltroCli(filtro); setCliente(null); setTab(t); };
+  const abrirCliente = (c) => { setDesde(tab); setCliente(c); };
+  const nMensajes = listo ? sinRevisar(res, datos) : 0;
   const alRegistrar = () => { setRev((x) => x + 1); sincronizar().then((s) => setSync(s.subidos ? 'Gestión guardada y enviada al PC' : '')).catch(() => setSync('Gestión guardada en el celular; se enviará al PC al tener señal')); };
   const pendientes = locales().filter((x) => !x.subido).length;
 
@@ -490,7 +551,6 @@ export default function App() {
         {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
       </header>
       <main className="mv-main">
-        {listo && <Avisos res={res} orden={orden} datos={datos} atender={irAtender} />}
         {error && <p className="mv-alerta">{error}</p>}
         {sync && <p className="mv-ok" onClick={() => setSync('')}>{sync}</p>}
         {!listo && tab !== 'guia' ? (
@@ -499,15 +559,15 @@ export default function App() {
             <button className="mv-b" onClick={() => entrar(true)}>Conectar con Google</button>
             <p className="mv-suave">La Guía de Admisión funciona sin conectar.</p>
           </div>
-        ) : tab === 'hoy' ? (masivoAbierto ? <><ConfigMasivo masivo={res?.masivo} orden={orden} volver={() => setMasivoAbierto(false)} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Bitacora /></> : <Hoy res={res} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} abrirMasivo={() => setMasivoAbierto(true)} />)
-          : tab === 'clientes' ? (cliente
-            ? <Cliente cli={cliente} volver={() => setCliente(null)} atender={irAtender} alRegistrar={alRegistrar} />
-            : <Clientes datos={datos} abrir={setCliente} rev={rev} />)
+        ) : cliente ? <Cliente cli={cliente} desde={{ hoy: 'Hoy', mensajes: 'Mensajes', clientes: 'Clientes' }[desde] || 'Volver'} volver={() => { setCliente(null); setTab(desde); }} atender={irAtender} alRegistrar={alRegistrar} />
+        : tab === 'mensajes' ? <><Mensajes res={res} orden={orden} datos={datos} atender={irAtender} abrir={abrirCliente} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Conversaciones res={res} datos={datos} orden={orden} abrir={abrirCliente} /></>
+        : tab === 'hoy' ? (masivoAbierto ? <><ConfigMasivo masivo={res?.masivo} orden={orden} volver={() => setMasivoAbierto(false)} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Bitacora /></> : <Hoy res={res} datos={datos} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} abrirMasivo={() => setMasivoAbierto(true)} ir={ir} />)
+          : tab === 'clientes' ? <Clientes datos={datos} res={res} abrir={abrirCliente} rev={rev} filtro={filtroCli} setFiltro={setFiltroCli} />
             : tab === 'atender' ? <Atender inicial={aAtender} perfil={datos?.perfil || {}} alRegistrar={alRegistrar} orden={orden} aviso={avisoOrden} />
               : <div className="mv-guia"><Admision /></div>}
       </main>
       <ControlLectura />
-      <nav className="mv-nav">{PESTANAS.map(([id, n, ic]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => { setTab(id); if (id !== 'clientes') setCliente(null); }}><span>{ic}</span>{n}</button>)}</nav>
+      <nav className="mv-nav">{PESTANAS.map(([id, n, ic]) => <button key={id} className={tab === id && !cliente ? 'on' : ''} onClick={() => { setTab(id); setCliente(null); }}><span>{ic}{id === 'mensajes' && nMensajes > 0 && <i className="mv-badge">{nMensajes > 99 ? '99+' : nMensajes}</i>}</span>{n}</button>)}</nav>
     </div>
   );
 }

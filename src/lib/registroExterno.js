@@ -17,7 +17,7 @@ export async function incorporarExternos(items = []) {
         pid = p.id;
       }
       const previas = await interacciones.de(pid);
-      if (!previas.some((i) => i.contenido === it.contenido && i.canal === it.canal)) {
+      if (it.contenido && !previas.some((i) => i.contenido === it.contenido && i.canal === it.canal)) {
         await interacciones.registrar({ postulante_id: pid, canal: it.canal, tipo: it.tipificacion ? 'tipificacion' : 'seguimiento', asunto: it.asunto, contenido: it.contenido, created_at: it.fecha, ...(modoLocal && it.origen ? { origen: it.origen } : {}) });
       }
       if (it.sinWhatsApp) {
@@ -34,6 +34,10 @@ export async function incorporarExternos(items = []) {
       if (it.tipificacion) {
         const p = await postulantes.uno(pid);
         await postulantes.guardar({ ...p, estado: !p.estado || p.estado === 'nuevo' ? 'contactado' : p.estado, proximo_seguimiento: enDias(1, new Date(it.fecha)) });
+      }
+      if (Array.isArray(it.etiquetas)) {
+        const p = await postulantes.uno(pid);
+        await postulantes.guardar({ ...p, etiquetas: it.etiquetas });
       }
       if (it.etapa || it.proximo) {
         const p = await postulantes.uno(pid);

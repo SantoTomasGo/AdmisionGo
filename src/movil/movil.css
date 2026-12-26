@@ -65,7 +65,7 @@ a { color: #008272; }
 .mv-hist p { margin: 2px 0 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .mv-hist small { color: #6b7c78; font-size: 12px; }
 
-.mv-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid #d5e1dc; padding-bottom: env(safe-area-inset-bottom); }
+.mv-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr); background: #fff; border-top: 1px solid #d5e1dc; padding-bottom: env(safe-area-inset-bottom); }
 .mv-nav button { min-height: 60px; border: 0; background: none; color: #4b5d59; font-size: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .mv-nav button span { font-size: 20px; }
 .mv-nav button.on { color: #004F45; font-weight: 600; box-shadow: inset 0 3px 0 #F26549; }
@@ -149,3 +149,19 @@ a { color: #008272; }
 .mv-avisos.hay .mv-avisos-barra { background: #F26549; color: #fff; }
 .mv-avisos .mv-lista { padding: 0 12px 10px; }
 .mv-resp { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 8px; border: 1px solid #009C88; border-radius: 8px; font: 14px Roboto, sans-serif; }
+
+/* Navegación conectada (25-12-2026) */
+.mv-cifras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mv-cifras button { background: #eef4f2; border: 0; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 64px; color: inherit; }
+.mv-cifras button:active { background: #d9ebe6; }
+.mv-cifras button b { font: 600 26px Oswald, sans-serif; color: #004F45; line-height: 1.1; }
+.mv-cifras button span { font-size: 12px; color: #4b5d59; }
+.mv-chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0; scrollbar-width: none; }
+.mv-chips button { flex: 0 0 auto; min-height: 38px; padding: 0 14px; border: 1px solid #c9dad5; background: #f5f9f8; color: #00362F; border-radius: 999px; font-size: 14px; white-space: nowrap; }
+.mv-chips button.on { background: #004F45; border-color: #004F45; color: #fff; }
+.mv-nav button span { position: relative; }
+.mv-badge { position: absolute; top: -6px; right: -14px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #F26549; color: #fff; font: 600 11px/18px Roboto, sans-serif; font-style: normal; }
+.mv-link { border: 0; background: none; padding: 0; color: #004F45; font-size: 15px; text-align: left; }
+.mv-lista li.nuevo { border-left: 4px solid #F26549; padding-left: 8px; }
+.mv-etiquetas { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.mv-etiquetas i { font-style: normal; color: #fff; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; }
