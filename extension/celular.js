@@ -355,14 +355,24 @@ chrome.runtime.onMessage.addListener((m, _s, respond) => {
 // Cuando un cliente escribe (WhatsApp Web o revisión del CRM) el resumen sube al tiro, sin esperar los 10 min
 // (máximo una vez cada 90 s), para que el aviso llegue rápido al celular.
 let subidaPorAviso = 0;
+// ¿Este texto es (el comienzo de) algo que enviamos? Se compara sin formato (*, _, emojis, espacios).
+const plano = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+function esPropio(texto, enviados) {
+  const p = plano(texto).replace(/^(tu|tú) /, '').slice(0, 60);
+  if (p.length < 12) return false;
+  return enviados.some((e) => { const q = plano(e); return q && (q.includes(p) || p.includes(q.slice(0, 60))); });
+}
 chrome.storage.onChanged.addListener((ch, area) => {
   if (area !== 'local') return;
   const nuevos = [...(ch.admisiongoRespuestasWsp?.newValue?.leads || []).map((l) => ({ ...l, via: 'WhatsApp Web' })), ...(ch.admisiongoRespuestasCrm?.newValue?.leads || []).map((l) => ({ ...l, via: 'WhatsApp del CRM' }))];
   if (!nuevos.length) return;
-  chrome.storage.local.get('admisiongoTrabajados').then(({ admisiongoTrabajados: trab = {} }) => { for (const l of nuevos) {
+  chrome.storage.local.get(['admisiongoTrabajados', 'admisiongoRegistroNube', 'admisiongoUltimoEnvio']).then(({ admisiongoTrabajados: trab = {}, admisiongoRegistroNube: nube = [], admisiongoUltimoEnvio: ue = null }) => { for (const l of nuevos) {
     const t9 = String(l.telefono || '').replace(/\D/g, '').slice(-9);
     const texto = String(l.texto || '').trim();
     if (t9.length !== 9 || !texto || !trab[t9]) continue; // solo clientes que hemos contactado
+    // No es del cliente si coincide con algo que le enviamos nosotros (la vista previa del chat muestra el último
+    // mensaje, que puede ser tuyo: por ejemplo una cotización en PDF, que WhatsApp muestra sin ✓).
+    if (esPropio(texto, [ue && String(ue.telefono || '').replace(/\D/g, '').slice(-9) === t9 ? ue.texto : '', ...nube.filter((x) => x.tel === t9 && !/cliente escribi/i.test(x.a || '')).map((x) => x.t)])) continue;
     alHistorial({ id: `in|${t9}|${texto.slice(0, 40)}`, canal: 'whatsapp', nombre: l.nombre || '', telefono: t9, asunto: `El cliente escribió (${l.via})`, contenido: texto, entrante: true });
   } }).catch(() => {});
 });

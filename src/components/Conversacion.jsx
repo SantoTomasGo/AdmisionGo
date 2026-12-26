@@ -8,6 +8,14 @@ import './conversacion.css';
 
 const h24 = (d) => (d ? new Date(d).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }) : '');
 const diaDe = (d) => new Date(d).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+// ¿El texto es (el comienzo de) algo que enviamos? Sin formato (*, _, emojis, espacios).
+const plano = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+export function esPropio(texto, enviados) {
+  const p = plano(texto).replace(/^(tu|tú) /, '').slice(0, 60);
+  if (p.length < 12) return false;
+  return enviados.some((e) => { const q = plano(e); return q && (q.includes(p) || p.includes(q.slice(0, 60))); });
+}
+const esEntrante = (it) => /cliente escribi|te escribi|respondi[oó] el cliente|mensaje del cliente/i.test(it.a || '');
 const ES_CRM_REGISTRO = /tipificad|tipificaci|nota registrada en el crm|no contactar|sin whatsapp|vuelve a ser contactable|agendad/i;
 
 function claseDe(it) {
@@ -32,7 +40,7 @@ function burbujas(it) {
     }
     return out;
   }
-  const entrante = /cliente escribi|te escribi|respondi[oó] el cliente|mensaje del cliente/i.test(it.a || '');
+  const entrante = esEntrante(it);
   return [{ dir: entrante ? 'in' : 'out', texto: t || it.a || '', hora: h24(it.f) }];
 }
 
@@ -50,7 +58,9 @@ function Burbuja({ b, tipo }) {
 const NOMBRE_CANAL = { llamada: '📞 Llamada', outlook: '✉️ Correo', correo: '✉️ Correo', nota: '📝 Nota', presencial: '🤝 Presencial' };
 
 export default function Conversacion({ items = [], vacio = 'Sin gestiones registradas.' }) {
-  const orden = [...items].filter((x) => x && x.f).sort((a, b) => String(a.f).localeCompare(String(b.f)));
+  // Un «el cliente escribió» que en realidad repite un mensaje tuyo (vista previa del chat) no se muestra.
+  const enviados = items.filter((x) => x && !esEntrante(x)).map((x) => x.t);
+  const orden = [...items].filter((x) => x && x.f && !(esEntrante(x) && esPropio(x.t, enviados))).sort((a, b) => String(a.f).localeCompare(String(b.f)));
   if (!orden.length) return <p className="cv-vacio">{vacio}</p>;
   // Agrupa registros seguidos del mismo tipo de chat en un solo bloque (como una pantalla de WhatsApp).
   const bloques = [];

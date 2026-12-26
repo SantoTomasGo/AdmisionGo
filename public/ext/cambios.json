@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.153",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Corrección: tus propios mensajes (por ejemplo la cotización en PDF, que WhatsApp muestra sin ✓) ya no se registran ni se muestran como «el cliente escribió».",
+        "El historial y los avisos del celular ocultan esos registros repetidos; la conversación real la trae el barrido de WhatsApp Web."
+      ]
+    },
+    {
       "version": "3.0.152",
       "fecha": "2026-12-25",
       "cambios": [

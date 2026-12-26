@@ -13,7 +13,7 @@ import { generoPostulante } from '../lib/nombres.js';
 import { ETAPA, TIPIFICACIONES, TIPIFICACION, enDias, notaTipificacion } from '../lib/seguimiento.js';
 import { fechaHora } from '../lib/formato.js';
 import { ETIQUETAS, etiqueta } from '../lib/etiquetas.js';
-import Conversacion from '../components/Conversacion.jsx';
+import Conversacion, { esPropio } from '../components/Conversacion.jsx';
 import { descuentoCampana } from '../lib/campana.js';
 import { CalculoDescuento, ControlLectura, Cuerpo, buscar, fichaDe, sinNumero, useAcciones } from '../components/GuiaAdmision.jsx';
 import Admision from '../pages/Admision.jsx';
@@ -182,7 +182,9 @@ function avisosDe(res, datos) {
   for (const c of [...(datos?.clientes || []), ...(res?.respuestas?.leads || []), ...Object.values(res?.bandejas || {}).flatMap((b) => b.leads || [])]) {
     const t = nueve(c.telefono); if (t && !info.has(t)) info.set(t, c);
   }
-  return [...out.values()].map((a) => { const c = info.get(nueve(a.telefono)); return c ? { ...a, nombre: a.nombre || c.nombre || '', carrera: a.carrera || c.carrera || '', email: a.email || c.email || '' } : a; });
+  // Si el «mensaje del cliente» es en realidad uno tuyo (vista previa del chat), no es aviso.
+  return [...out.values()].map((a) => { const c = info.get(nueve(a.telefono)); return c ? { ...a, nombre: a.nombre || c.nombre || '', carrera: a.carrera || c.carrera || '', email: a.email || c.email || '' } : a; })
+    .filter((a) => { const c = (datos?.clientes || []).find((x) => nueve(x.telefono) && nueve(x.telefono) === nueve(a.telefono)); return !c || !esPropio(a.texto, (c.hist || []).filter((h) => !/cliente escribi/i.test(h.a || '')).map((h) => h.t)); });
 }
 function Mensajes({ res, orden, datos, atender, abrir }) {
   const [vistos, setVistos] = useState(() => { try { return JSON.parse(localStorage.getItem(VISTOS) || '{}'); } catch { return {}; } });

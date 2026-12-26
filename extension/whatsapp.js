@@ -644,8 +644,9 @@
       const dig = soloDigitos(titulo);
       if (!/^\+?[\d\s()-]{8,}$/.test(titulo) || dig.length < 9) continue; // solo números sin guardar (clientes)
       const nuestro = f.querySelector('[data-icon="msg-dblcheck"], [data-icon="msg-check"], [data-icon="status-dblcheck"], [data-icon="status-check"], [data-icon="msg-time"], [data-icon*="dblcheck"]');
-      if (nuestro) continue; // el último mensaje lo enviamos nosotros
+      if (nuestro || f.querySelector('[data-icon*="check"], [data-icon^="status-"], [data-icon="msg-time"]')) continue; // el último mensaje lo enviamos nosotros
       const vista = (spans[1]?.getAttribute('title') || spans.at(-1)?.getAttribute('title') || '').trim();
+      if (/^(tú|tu|you)\s*:/i.test(vista) || /^(tú|tu|you)\s*:/i.test((f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean)[2] || '')) continue;
       const textos = (f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);
       const hora = textos.find((x) => /^(\d{1,2}:\d{2}|ayer|hoy|lunes|martes|miércoles|jueves|viernes|sábado|domingo|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})/i.test(x)) || '';
       const noLeidos = Number((f.querySelector('[aria-label*="no leído"], [aria-label*="unread"]')?.textContent || '').replace(/\D/g, '')) || 0;
