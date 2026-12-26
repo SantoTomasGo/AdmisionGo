@@ -1,0 +1,1137 @@
+{
+ "_procedencia": {
+  "fuente": "tupuedes.cl (mallas oficiales en PDF)",
+  "estado": "oficial",
+  "actualizado": "2026-12-17T16:02:24.306Z"
+ },
+ "mallas": {
+  "UST/agronomia": {
+   "archivo": "mallas/UST/agronomia.pdf",
+   "nombre": "UST_Agronomia_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Agronomia_st.pdf",
+   "sha256": "1d2a459898e8e34b70df9c4c926e703ff0e320e1c66f5b5ff724204bd2b33f1e",
+   "bytes": 1529568,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/biotecnologia": {
+   "archivo": "mallas/UST/biotecnologia.pdf",
+   "nombre": "UST_Biotecnologia_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Biotecnologia_st.pdf",
+   "sha256": "a610b9f48efce3504fe140c88ba05f0b623f84c188a3f90cb2f8f2b0b3271992",
+   "bytes": 1473644,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/ciencias-del-deporte-y-actividad-fisica": {
+   "archivo": "mallas/UST/ciencias-del-deporte-y-actividad-fisica.pdf",
+   "nombre": "UST_Ciencias-del-Deporte-y-Actividad-Fisica_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Ciencias-del-Deporte-y-Actividad-Fisica_st.pdf",
+   "sha256": "6367310baefd8bdeeb1e91d2955e59ab45e81af847f41c3cf3dc47ad28a56a72",
+   "bytes": 1709152,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/contador-publico-y-auditor": {
+   "archivo": "mallas/UST/contador-publico-y-auditor.pdf",
+   "nombre": "UST_Contador-Publico-y-Auditor_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Contador-Publico-y-Auditor_st.pdf",
+   "sha256": "42a691a56fb494ca6a36290f9ef7f1a804665a015e06f709e902136ffb91a636",
+   "bytes": 402939,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/enfermeria": {
+   "archivo": "mallas/UST/enfermeria.pdf",
+   "nombre": "UST_Enfermeria_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Enfermeria_st.pdf",
+   "sha256": "b3eaf41c1d92f875a5dbea3d9ca6b4df75a38748fd905fdf0a2ee10a561da2e7",
+   "bytes": 1599528,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/fonoaudiologia": {
+   "archivo": "mallas/UST/fonoaudiologia.pdf",
+   "nombre": "UST_Fonoaudiologia_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Fonoaudiologia_st.pdf",
+   "sha256": "cdb32edcdd1b9c14efd22763f9493903ec22fd1a03509a4abee8d673e309026c",
+   "bytes": 826372,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/geologia": {
+   "archivo": "mallas/UST/geologia.pdf",
+   "nombre": "UST_Geologia_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Geologia_st.pdf",
+   "sha256": "69bda7a0d828bd5c74f78bc5756c1981a75f615da2a5a58edbb9768cb124a0cd",
+   "bytes": 480281,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/ingenieria-civil-industrial": {
+   "archivo": "mallas/UST/ingenieria-civil-industrial.pdf",
+   "nombre": "UST_Ingenieria-Civil-Industrial_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Ingenieria-Civil-Industrial_st.pdf",
+   "sha256": "ac99ce40429c347e57e52724815f375ac2537281fff20a4666ea8df79f22658f",
+   "bytes": 451164,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/ingenieria-comercial": {
+   "archivo": "mallas/UST/ingenieria-comercial.pdf",
+   "nombre": "UST_Ingenieria-Comercial-Diurno_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Ingenieria-Comercial-Diurno_st.pdf",
+   "sha256": "71171cb562a310d0cbf64fa58c1a13535541f9cfd0f5d8eefcfe85943aa003d2",
+   "bytes": 455169,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/kinesiologia": {
+   "archivo": "mallas/UST/kinesiologia.pdf",
+   "nombre": "UST_Kinesiologia_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Kinesiologia_st.pdf",
+   "sha256": "d31f6c8a482d594009df8931da1ce17229a653410fa418afaa7ee75bccb6f79f",
+   "bytes": 1557362,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/medicina-veterinaria": {
+   "archivo": "mallas/UST/medicina-veterinaria.pdf",
+   "nombre": "UST_Medicina-Veterinaria_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Medicina-Veterinaria_st.pdf",
+   "sha256": "40dd7e9ef786256ff588355d37365c8237004e61a1b752747fdbdadd9a17c296",
+   "bytes": 2082820,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/nutricion-y-dietetica": {
+   "archivo": "mallas/UST/nutricion-y-dietetica.pdf",
+   "nombre": "UST_Nutricion-y-Dietetica_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Nutricion-y-Dietetica_st.pdf",
+   "sha256": "1d6e1e7669cde0d66660d4eb2404c878782e90b731b99ab75212a723d9c221c1",
+   "bytes": 1573630,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/pedagogia-en-educacion-fisica": {
+   "archivo": "mallas/UST/pedagogia-en-educacion-fisica.pdf",
+   "nombre": "UST_Pedagogia-en-Educacion-Fisica_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Pedagogia-en-Educacion-Fisica_st.pdf",
+   "sha256": "dd2002cd789cd87cafc6ff5cd2de3ff97eae7e89f801d1d309ec7315312af0a8",
+   "bytes": 421305,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/psicologia": {
+   "archivo": "mallas/UST/psicologia.pdf",
+   "nombre": "UST_Psicologia-Diurno_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Psicologia-Diurno_st.pdf",
+   "sha256": "b6970ead23a73844c43efdd1897a1baf772c8054396b6e73c53a7433c648f4e2",
+   "bytes": 373743,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/derecho": {
+   "archivo": "mallas/UST/derecho.pdf",
+   "nombre": "UST_Derecho-Diurno_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Derecho-Diurno_st.pdf",
+   "sha256": "ecf4bcb74ebc680f2ef841eb8b427130cba7a798fe8432c13deec5965e50bb69",
+   "bytes": 1450332,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/terapia-ocupacional": {
+   "archivo": "mallas/UST/terapia-ocupacional.pdf",
+   "nombre": "UST_Terapia-Ocupacional_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Terapia-Ocupacional_st.pdf",
+   "sha256": "579f853b3b1950f1be1faf1f652ebaad5923011d6deeed31e58bea269b7ad88a",
+   "bytes": 1228273,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/trabajo-social": {
+   "archivo": "mallas/UST/trabajo-social.pdf",
+   "nombre": "UST_Trabajo-Social_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Trabajo-Social_st.pdf",
+   "sha256": "5e6b75cf0d1df4d659d8c6c67dddfc312aa0de5fafdf9fcded2e0523f9c5f579",
+   "bytes": 391351,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/analista-programador": {
+   "archivo": "mallas/IP/analista-programador.pdf",
+   "nombre": "IP_ANALISTA-PROGRAMADOR_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ANALISTA-PROGRAMADOR_st.pdf",
+   "sha256": "172bba852ca148c4b708e2eb290427fc02dfdbe1064d0c15d1149fda43730117",
+   "bytes": 384501,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/comunicacion-audiovisual-digital": {
+   "archivo": "mallas/IP/comunicacion-audiovisual-digital.pdf",
+   "nombre": "IP_COMUNICACION-AUDIOVISUAL-DIGITAL_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_COMUNICACION-AUDIOVISUAL-DIGITAL_st.pdf",
+   "sha256": "2862ec52f94d02e3d85f436db135a72266a33f09ab3be3f2dc927df2b1090b93",
+   "bytes": 1273794,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/construccion-civil": {
+   "archivo": "mallas/IP/construccion-civil.pdf",
+   "nombre": "IP_CONSTRUCCION-CIVIL_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_CONSTRUCCION-CIVIL_st.pdf",
+   "sha256": "65bbfbe02d507d05c8bbebab55cd500b149a325b0443409ba2ef2797245479e1",
+   "bytes": 1599649,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/contador-auditor": {
+   "archivo": "mallas/IP/contador-auditor.pdf",
+   "nombre": "IP_CONTADOR-AUDITOR_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_CONTADOR-AUDITOR_st.pdf",
+   "sha256": "b7e75072380ae63024ab8e129edca444d53fe02664b240446fd96a1825c9ed4d",
+   "bytes": 1269814,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/diseno-grafico": {
+   "archivo": "mallas/IP/diseno-grafico.pdf",
+   "nombre": "IP_DISENO-GRAFICO_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_DISENO-GRAFICO_st.pdf",
+   "sha256": "b849529e5e36d257b8e43f7f11d60f2c30681137fe3514945b9bc75ac475647f",
+   "bytes": 1359230,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-administracion-de-empresas": {
+   "archivo": "mallas/IP/ingenieria-administracion-de-empresas.pdf",
+   "nombre": "IP_ING-EN-ADMIN-DE-EMPRESAS_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-ADMIN-DE-EMPRESAS_st.pdf",
+   "sha256": "3aac71a1473c4111de3bc0bba691bef887022f8cf621436af6456e8042dfe18c",
+   "bytes": 2018026,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-administracion-de-recursos-humanos": {
+   "archivo": "mallas/IP/ingenieria-en-administracion-de-recursos-humanos.pdf",
+   "nombre": "IP_ING-EN-ADMIN-DE-RRHH_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-ADMIN-DE-RRHH_st.pdf",
+   "sha256": "01008f14e0afe3fe1705d5d7005f8cecf6a1dd7eb30edd724570927cdf4fca65",
+   "bytes": 1263700,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-automatizacion-e-instrumentacion-industrial": {
+   "archivo": "mallas/IP/ingenieria-en-automatizacion-e-instrumentacion-industrial.pdf",
+   "nombre": "IP_ING-EN-AUTOM-E-INSTRUM-INDUSTRIAL_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-AUTOM-E-INSTRUM-INDUSTRIAL_st.pdf",
+   "sha256": "7be63c352caecffb4f679c14ca31100597591a5a8119700c33044fa95659a57d",
+   "bytes": 1918634,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-comercio-exterior": {
+   "archivo": "mallas/IP/ingenieria-en-comercio-exterior.pdf",
+   "nombre": "IP_ING-EN-COMERCIO-EXTERIOR_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-COMERCIO-EXTERIOR_st.pdf",
+   "sha256": "d281e8013e8db8dd023a08dcd055d4b862e2ccbfcd4b8bbf83686b56bcf9263f",
+   "bytes": 1208168,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-electricidad-y-electronica-industrial": {
+   "archivo": "mallas/IP/ingenieria-en-electricidad-y-electronica-industrial.pdf",
+   "nombre": "IP_ING-EN-ELECTRICIDAD-Y-ELECTRONICA-INDUSTRIAL_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-ELECTRICIDAD-Y-ELECTRONICA-INDUSTRIAL_st.pdf",
+   "sha256": "eed8d07088005736bb0837befa8bef25e096cb46b110585ffe35fce8ae8ce1be",
+   "bytes": 2181154,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-informatica": {
+   "archivo": "mallas/IP/ingenieria-en-informatica.pdf",
+   "nombre": "IP_ING-EN-INFORMATICA_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-INFORMATICA_st.pdf",
+   "sha256": "a37c018d707b9c233ba06f17740df3f97fc2656018e0d27fcc6f669d58b89ff4",
+   "bytes": 367287,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-mantenimiento-industrial": {
+   "archivo": "mallas/IP/ingenieria-en-mantenimiento-industrial.pdf",
+   "nombre": "IP_ING-EN-MANTENIMIENTO-INDUSTRIAL_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-MANTENIMIENTO-INDUSTRIAL_st.pdf",
+   "sha256": "e3616921650b20f06d4aad2cd82f89090d4ef30a728b6b2e30fe28671ad58158",
+   "bytes": 1945165,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-quimica-industrial": {
+   "archivo": "mallas/IP/ingenieria-quimica-industrial.pdf",
+   "nombre": "IP_ING-EN-QUIMICA-INDUSTRIAL_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-QUIMICA-INDUSTRIAL_st.pdf",
+   "sha256": "ea5d532353b37e2ca46133db04bdd059fd742eb9bb3e627e1541f9352f484e89",
+   "bytes": 1286634,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-sonido": {
+   "archivo": "mallas/IP/ingenieria-en-sonido.pdf",
+   "nombre": "IP_INGENIERIA-EN-SONIDO_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_INGENIERIA-EN-SONIDO_st.pdf",
+   "sha256": "ca57fd6b2e22fb8cf205d40d8b1d360b868591a514a7d81c0da687805038f071",
+   "bytes": 1642173,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/operacion-y-gestion-de-equipos-moviles-mineros": {
+   "archivo": "mallas/IP/operacion-y-gestion-de-equipos-moviles-mineros.pdf",
+   "nombre": "IP_OPERACION-Y-GESTION-DE-EQUIPOS-MOVILES-MINEROS_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_OPERACION-Y-GESTION-DE-EQUIPOS-MOVILES-MINEROS_st.pdf",
+   "sha256": "60c6d75eb9a0e58c06ceb786d1955d6fb8ae3bbcc0a2113112286d35e3aee15a",
+   "bytes": 2090160,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/publicidad": {
+   "archivo": "mallas/IP/publicidad.pdf",
+   "nombre": "IP_PUBLICIDAD_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_PUBLICIDAD_st.pdf",
+   "sha256": "6d114912e86d5b507c73ac3793e353dcae65b814eda697ee5e7f3f3fe413f177",
+   "bytes": 1220826,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/servicio-social": {
+   "archivo": "mallas/IP/servicio-social.pdf",
+   "nombre": "IP_SERVICIO-SOCIAL_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_SERVICIO-SOCIAL_st.pdf",
+   "sha256": "f704113460c6cb854ca892f9d46e4dc44c0c395f906e48868497f78320d9e6ca",
+   "bytes": 1742676,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/tecnico-electricidad-electronica-industrial": {
+   "archivo": "mallas/IP/tecnico-electricidad-electronica-industrial.pdf",
+   "nombre": "IP_TEC-EN-ELECTRICIDAD-Y-ELECTRONICA-INDUSTRIAL_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_TEC-EN-ELECTRICIDAD-Y-ELECTRONICA-INDUSTRIAL_st.pdf",
+   "sha256": "39bfee9d1c719cdf953a8e864e5668294f7c51fc907a61ff97429488a2d1a2b2",
+   "bytes": 2245334,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/tecnico-en-mineria-y-metalurgia": {
+   "archivo": "mallas/IP/tecnico-en-mineria-y-metalurgia.pdf",
+   "nombre": "IP_TEC-EN-MINERIA-Y-METALURGIA_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_TEC-EN-MINERIA-Y-METALURGIA_st.pdf",
+   "sha256": "6bfc2109cba16ffeef0e412b33eb16cdd7b020eebcca6205c0602c4e1b2df387",
+   "bytes": 2192399,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/tecnico-trabajo-social": {
+   "archivo": "mallas/IP/tecnico-trabajo-social.pdf",
+   "nombre": "IP_TEC-EN-TRABAJO-SOCIAL-DIURNA_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_TEC-EN-TRABAJO-SOCIAL-DIURNA_st.pdf",
+   "sha256": "48038d5eba0d582e09e5eb1688584d6116ce03301c8a41ef194513fc2cc76020",
+   "bytes": 1542587,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/contabilidad-general": {
+   "archivo": "mallas/CFT/contabilidad-general.pdf",
+   "nombre": "CFT_Contabilidad_General_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Contabilidad_General_st.pdf",
+   "sha256": "d4d1767beaa0f760029ae75806b437577afb317c4a688c28bd3a5368071781ac",
+   "bytes": 1265571,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/gastronomia-internacional-tradicional-chilena": {
+   "archivo": "mallas/CFT/gastronomia-internacional-tradicional-chilena.pdf",
+   "nombre": "CFT_Gastronomia-Inter-y-Trad-Chilena_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Gastronomia-Inter-y-Trad-Chilena_st.pdf",
+   "sha256": "d321c52e58c7b3e6b2e2f810612835e123b75c649dd9716c3482bcda9b052f3d",
+   "bytes": 2194711,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/laboratorista-dental": {
+   "archivo": "mallas/CFT/laboratorista-dental.pdf",
+   "nombre": "CFT_Laboratorista-Dental_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Laboratorista-Dental_st.pdf",
+   "sha256": "c30945e525438ad5517a18ebf70126e33888d13a855260b9db548fde4a600b19",
+   "bytes": 1352743,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/preparador-fisico": {
+   "archivo": "mallas/CFT/preparador-fisico.pdf",
+   "nombre": "CFT_Preparador-Fisico_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Preparador-Fisico_st.pdf",
+   "sha256": "bce25c19c9ce0296aaa244f5e2f1492204d310229df39d123d288e0eaf86b6ae",
+   "bytes": 1571933,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/servicios-aerocomerciales-transportes-turisticos": {
+   "archivo": "mallas/CFT/servicios-aerocomerciales-transportes-turisticos.pdf",
+   "nombre": "CFT_Serv-Aerocomerciales-y-Transportes-Turisticos_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Serv-Aerocomerciales-y-Transportes-Turisticos_st.pdf",
+   "sha256": "6c7a85eb20a9f3f9fb97d716032c000f47f95167114bf7f6610680e8b45fb44c",
+   "bytes": 1363980,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-agricola": {
+   "archivo": "mallas/CFT/tecnico-agricola.pdf",
+   "nombre": "CFT_Tecnico-Agricola_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-Agricola_st.pdf",
+   "sha256": "05b674f2600cf37a92369995c367fce66b13d3561fe5aa63e5d6cd1d261220ad",
+   "bytes": 2094095,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-agricola-ganadero": {
+   "archivo": "mallas/CFT/tecnico-agricola-ganadero.pdf",
+   "nombre": "CFT_Tec-Agricola-y-Ganadero_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tec-Agricola-y-Ganadero_st.pdf",
+   "sha256": "5a0af085d76b57db1bb273f9e39ce4208cd750171ca6c5e5b3fb02a09af4ea17",
+   "bytes": 2451884,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-administracion": {
+   "archivo": "mallas/CFT/tecnico-en-administracion.pdf",
+   "nombre": "CFT_Tec-en-Administracion_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tec-en-Administracion_st.pdf",
+   "sha256": "419cd40e8dff5c437fd6d6b323544ce597cb38d525fed38895570b49bd2733a3",
+   "bytes": 1845941,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-administracion-recursos-humanos": {
+   "archivo": "mallas/CFT/tecnico-administracion-recursos-humanos.pdf",
+   "nombre": "CFT_Tec-en-Admin-de-RRHH_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tec-en-Admin-de-RRHH_st.pdf",
+   "sha256": "e87ff5b4c060fe8c62e0c1287367acfc6c028c60af225659e01fc785823c5c87",
+   "bytes": 1484099,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-administracion-logistica": {
+   "archivo": "mallas/CFT/tecnico-administracion-logistica.pdf",
+   "nombre": "CFT_Tec-en-Admin-Logistica_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tec-en-Admin-Logistica_st.pdf",
+   "sha256": "0bff42d56969659fa2535bd326a0d2bab4b167cca1c6bc8f3f566b699a0ebea6",
+   "bytes": 1412656,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-comercio-exterior": {
+   "archivo": "mallas/CFT/tecnico-en-comercio-exterior.pdf",
+   "nombre": "CFT_Tec-en-Comercio-Exterior_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tec-en-Comercio-Exterior_st.pdf",
+   "sha256": "c40e3f50bbf708175f443cef035319c76e75f0131813ed4cfda8ff9aa109c5ee",
+   "bytes": 1258169,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/tecnico-comunicacion-audiovisual-digital": {
+   "archivo": "mallas/IP/tecnico-comunicacion-audiovisual-digital.pdf",
+   "nombre": "IP_TEC-EN-COMUNICACION-AUDIVISUAL-DIGITAL_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_TEC-EN-COMUNICACION-AUDIVISUAL-DIGITAL_st.pdf",
+   "sha256": "98490a6a0045eb160a64944e31edfdac42c0120332cbdd8d640f5388cefb165d",
+   "bytes": 1269457,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/animacion-digital-y-multimedia": {
+   "archivo": "mallas/IP/animacion-digital-y-multimedia.pdf",
+   "nombre": "IP_ANIMACION-DIGITAL-Y-MULTIMEDIA_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ANIMACION-DIGITAL-Y-MULTIMEDIA_st.pdf",
+   "sha256": "deb27a19a363eae7fada9491df56a749f2a061fc6497377474f2d78eaf0fcebc",
+   "bytes": 1277437,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-enfermeria": {
+   "archivo": "mallas/CFT/tecnico-en-enfermeria.pdf",
+   "nombre": "CFT_Tecnico-en-Enfermeria_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Enfermeria_st.pdf",
+   "sha256": "88a53889fe4731fb0557800095d6492fa58186508550c74f009154cc9838d131",
+   "bytes": 1757892,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-farmacia": {
+   "archivo": "mallas/CFT/tecnico-en-farmacia.pdf",
+   "nombre": "CFT_Tecnico-en-Farmacia_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Farmacia_st.pdf",
+   "sha256": "1e64e620f0fde2e01f4aca70c65fe03e62f967c74d693769c59058fa5a6a11dc",
+   "bytes": 1319324,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-hoteleria-turismo": {
+   "archivo": "mallas/CFT/tecnico-hoteleria-turismo.pdf",
+   "nombre": "CFT_Tecnico-en-Hoteleria-y-Turismo_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Hoteleria-y-Turismo_st.pdf",
+   "sha256": "1cb5fc21b31449b2c3f0887e9c3ca3611d543f88d9ce661dc81170c26d4a7936",
+   "bytes": 1363041,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-odontologia-mencion-higienista-dental": {
+   "archivo": "mallas/CFT/tecnico-odontologia-mencion-higienista-dental.pdf",
+   "nombre": "CFT_Tecnico-en-Odontologia-Mencion-HD_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Odontologia-Mencion-HD_st.pdf",
+   "sha256": "a605efa59038ab82b308d4d1240ff7e5ea989a39e86d1e91b3f05b31ee0b1a13",
+   "bytes": 1405389,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-podologia": {
+   "archivo": "mallas/CFT/tecnico-en-podologia.pdf",
+   "nombre": "CFT_Tecnico-en-Podologia-Clinica_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Podologia-Clinica_st.pdf",
+   "sha256": "3cd737ca06ef346690a5cc6f7ef26fe1d01a65b13e7d4a2ab8bab847e61f836a",
+   "bytes": 1300437,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-produccion-acuicola": {
+   "archivo": "mallas/CFT/tecnico-produccion-acuicola.pdf",
+   "nombre": "CFT_Tec-en-Produccion-Acuicola_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tec-en-Produccion-Acuicola_st.pdf",
+   "sha256": "71ebb0f8e5e6b3bd599e95d9b24d190f6972e6648155adc7734f0753c5162f74",
+   "bytes": 1759471,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-registros-e-informacion-biomedica": {
+   "archivo": "mallas/CFT/tecnico-en-registros-e-informacion-biomedica.pdf",
+   "nombre": "CFT_Tecnico-en-Registros-e-Inf-Biomedica_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Registros-e-Inf-Biomedica_st.pdf",
+   "sha256": "b738e843e3cbcb760a6ab4ea9ad403ce9d9774f98b438322df4acf6437b5cf6d",
+   "bytes": 1520016,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-veterinaria-produccion-pecuaria": {
+   "archivo": "mallas/CFT/tecnico-veterinaria-produccion-pecuaria.pdf",
+   "nombre": "CFT_Tecnico-en-Veterinaria-y-Prod-Pecuaria_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Veterinaria-y-Prod-Pecuaria_st.pdf",
+   "sha256": "0bb3b6dff987d682c7f66de2c94080e46474c7a51998d8ec2207ac978d980854",
+   "bytes": 1769064,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-juridico": {
+   "archivo": "mallas/CFT/tecnico-juridico.pdf",
+   "nombre": "CTF_Tecnico-Juridico_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CTF_Tecnico-Juridico_st.pdf",
+   "sha256": "274ab16a5f16833e09f5567666695990ca0a4db62d07f5847b550e0c38c121be",
+   "bytes": 1263834,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-laboratorio-clinico-banco-de-sangre-e-imagenologia": {
+   "archivo": "mallas/CFT/tecnico-en-laboratorio-clinico-banco-de-sangre-e-imagenologia.pdf",
+   "nombre": "CFT_Tecnico-en-Laboratorio-Clinico-BSI_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Laboratorio-Clinico-BSI_st.pdf",
+   "sha256": "7de101681170d2f9e9e81d7b3d8c716555f597c904f7c334932a705abf3aa9ea",
+   "bytes": 1318498,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-enfermeria-gineco-obstetrica-y-neonatal": {
+   "archivo": "mallas/CFT/tecnico-en-enfermeria-gineco-obstetrica-y-neonatal.pdf",
+   "nombre": "CFT_Tecnico-en-Enfermeria-GON_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Enfermeria-GON_st.pdf",
+   "sha256": "82f481f0e00e5b1bf552c8460aaae3e30831c192bc4bfceaeeb9a35dbca77bc1",
+   "bytes": 1742062,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-enfermeria-mencion-terapias-complementarias": {
+   "archivo": "mallas/CFT/tecnico-en-enfermeria-mencion-terapias-complementarias.pdf",
+   "nombre": "CFT_Tecnico-en-Enfermeria-Mencion-TC_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Enfermeria-Mencion-TC_st.pdf",
+   "sha256": "f8b26a7e9195cf4733582ce1ab3212c217e61322a3fc3ac29a3116ec474b1a05",
+   "bytes": 1738797,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-enfermeria-y-procedimientos-de-apoyo-a-la-rehabilitacion": {
+   "archivo": "mallas/CFT/tecnico-en-enfermeria-y-procedimientos-de-apoyo-a-la-rehabilitacion.pdf",
+   "nombre": "CFT_Tecnico-Enfermeria-PAR-2026.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2025/09/CFT_Tecnico-Enfermeria-PAR-2026.pdf",
+   "sha256": "1e296d3d242482803df55303ac0981387f6cf7c6129d3a73ac6798997dc86e3f",
+   "bytes": 461962,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-deportes": {
+   "archivo": "mallas/CFT/tecnico-en-deportes.pdf",
+   "nombre": "CFT_Tecnico-en-Deportes_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2016/11/CFT_Tecnico-en-Deportes_st.pdf",
+   "sha256": "34dfbe000a871f80b4678ed7bf73f40c64589150fe03fd5c859bfa3391b6fa0d",
+   "bytes": 467158,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/ingenieria-civil-industrial-advance": {
+   "archivo": "mallas/UST/ingenieria-civil-industrial-advance.pdf",
+   "nombre": "UST_Ingenieria-Civil-Industrial-Advance_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/01/UST_Ingenieria-Civil-Industrial-Advance_st.pdf",
+   "sha256": "95510054df2089bd26dfabdf355c0c30741591afaa3d2cdfd0a3c411f2daf11f",
+   "bytes": 351933,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/ingenieria-comercial-advance": {
+   "archivo": "mallas/UST/ingenieria-comercial-advance.pdf",
+   "nombre": "UST_Ingenieria-Comercial-Advance_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/01/UST_Ingenieria-Comercial-Advance_st.pdf",
+   "sha256": "97782db789691df0de1c072a044fa54f4c324f6fd472df7c645778bf3b5d257c",
+   "bytes": 885261,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-energia-solar": {
+   "archivo": "mallas/CFT/tecnico-energia-solar.pdf",
+   "nombre": "CFT_Tecnico-en-Energia-Solar_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/09/CFT_Tecnico-en-Energia-Solar_st.pdf",
+   "sha256": "6c9f74447c011e3cd0e030294c77682a7ef647485fb3beaa98adf19d0d465fd4",
+   "bytes": 1265055,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-geomensura-programa-continuidad-estudios": {
+   "archivo": "mallas/IP/ingenieria-geomensura-programa-continuidad-estudios.pdf",
+   "nombre": "IP_ING-EN-GEOMENSURA-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/10/IP_ING-EN-GEOMENSURA-PCE_st.pdf",
+   "sha256": "d69181d70376b33b40152ef2fc9e7566ccfc9fa6ef0f0eebaba7a5624adb145a",
+   "bytes": 1158300,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/ciencias-del-deporte-actividad-fisica-programa-continuidad-estudios": {
+   "archivo": "mallas/UST/ciencias-del-deporte-actividad-fisica-programa-continuidad-estudios.pdf",
+   "nombre": "UST_Ciencias-del-Deporte-y-Actividad-Fisica-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/11/UST_Ciencias-del-Deporte-y-Actividad-Fisica-PCE_st.pdf",
+   "sha256": "3cd5b3538bba702e9eea754635df5781cf0430861d95cad271fa714b5ba2d9aa",
+   "bytes": 1653301,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/tecnico-en-trabajo-social-carrera-online": {
+   "archivo": "mallas/IP/tecnico-en-trabajo-social-carrera-online.pdf",
+   "nombre": "IP_Tecnico-en-Trabajo-Social_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/09/IP_Tecnico-en-Trabajo-Social_online_st.pdf",
+   "sha256": "2bc813381925eae6a5d9c6139d1ff7e2cf0c57d049bb55ba49761ea56a7cefb3",
+   "bytes": 391685,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-prevencion-de-riesgos-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-prevencion-de-riesgos-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Prevencion-de-Riesgos-2026_online_fin_web.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/02/IP_Ingenieria-en-Prevencion-de-Riesgos-2026_online_fin_web.pdf",
+   "sha256": "9037cc2cfcc7f9341ec09c956b3cf52f6e7ca92384441f0b884f22fe5f44e1d9",
+   "bytes": 489290,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-administracion-de-empresas-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-administracion-de-empresas-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Administracion-de-Empresas_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/09/IP_Ingenieria-en-Administracion-de-Empresas_online_st.pdf",
+   "sha256": "1335fcc453c8155c253c71a86e97fd728b4ad06531e6cdc43dadc2921eb9a9ea",
+   "bytes": 406845,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/contador-auditor-carrera-online": {
+   "archivo": "mallas/IP/contador-auditor-carrera-online.pdf",
+   "nombre": "IP_Contador-Auditor_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/09/IP_Contador-Auditor_online_st.pdf",
+   "sha256": "a45e8d45ddffa14c17a8caceafcf72766294718395722bf835e012f7157d0559",
+   "bytes": 438912,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-comercio-exterior-plan-continuidad-de-estudios": {
+   "archivo": "mallas/IP/ingenieria-en-comercio-exterior-plan-continuidad-de-estudios.pdf",
+   "nombre": "IP_ING-EN-COMERCIO-EXTERIOR-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2020/10/IP_ING-EN-COMERCIO-EXTERIOR-PCE_st.pdf",
+   "sha256": "0c24d63c7d8a63c7d8fe32e2a2ba2fefea24964102f2e71300d1ceef2e2502aa",
+   "bytes": 1198798,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/educacion-parvularia-plan-prosecucion-de-estudios": {
+   "archivo": "mallas/UST/educacion-parvularia-plan-prosecucion-de-estudios.pdf",
+   "nombre": "UST_Pedagogia-en-Educacion-Parvularia-PPE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2020/10/UST_Pedagogia-en-Educacion-Parvularia-PPE_st.pdf",
+   "sha256": "958759337274ba29771e97daf734113dd622f78a46ce2cd4e7a1edee4e6671b1",
+   "bytes": 407000,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/pedagogia-en-educacion-fisica-plan-prosecucion-de-estudios": {
+   "archivo": "mallas/UST/pedagogia-en-educacion-fisica-plan-prosecucion-de-estudios.pdf",
+   "nombre": "UST_Pedagogia-en-Educacion-Fisica-PPE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2020/10/UST_Pedagogia-en-Educacion-Fisica-PPE_st.pdf",
+   "sha256": "8cfca899bcb8277a054aeb37cdd1e326e6a7e37f7eda10fd9a4b906ea8016a99",
+   "bytes": 406682,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/tecnologia-medica": {
+   "archivo": "mallas/UST/tecnologia-medica.pdf",
+   "nombre": "UST_Tecnologia_Medica.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2019/10/UST_Tecnologia_Medica.pdf",
+   "sha256": "29fb65bbc372d3d032c6331db0ff0c012e4dcf3001dade171f5f3a24f6039df2",
+   "bytes": 4635515,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-administracion-carrera-online": {
+   "archivo": "mallas/CFT/tecnico-en-administracion-carrera-online.pdf",
+   "nombre": "CFT_Tecnico-en-Administracion_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/09/CFT_Tecnico-en-Administracion_online_st.pdf",
+   "sha256": "efc15090e8bbd36cc9965fd93326686dc97cab20bca97fb199b4c45b56b93cd0",
+   "bytes": 466673,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/contabilidad-general-carrera-online": {
+   "archivo": "mallas/CFT/contabilidad-general-carrera-online.pdf",
+   "nombre": "CFT_Contabilidad-General_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/09/CFT_Contabilidad-General_online_st.pdf",
+   "sha256": "3aede946badcf99f94d451e5c903aab596f8e57771a772fc875dc8ae3206eff1",
+   "bytes": 379659,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/ingenieria-civil-informatica-y-sistemas-inteligentes": {
+   "archivo": "mallas/UST/ingenieria-civil-informatica-y-sistemas-inteligentes.pdf",
+   "nombre": "UST_Ingenieria-Civil-Informatica-y-Sist-Inteligentes_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/09/UST_Ingenieria-Civil-Informatica-y-Sist-Inteligentes_st.pdf",
+   "sha256": "2d2ac737982085034a08074405a03f36d93de18fa23af64c45ecc3db9850665e",
+   "bytes": 429521,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-logistica-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-logistica-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Logistica_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/12/IP_Ingenieria-en-Logistica_online_st.pdf",
+   "sha256": "b61973f9b5de823507e3512ed0687f6187115b79cec66000141f9ed0ddad952a",
+   "bytes": 428222,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-administracion-de-recursos-humanos-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-administracion-de-recursos-humanos-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Administracion-de-RRHH_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/12/IP_Ingenieria-en-Administracion-de-RRHH_online_st.pdf",
+   "sha256": "fbe01a3b8d332d8dcad68cb0344752a3da97331dbc8d8deec48430bcf9771e0d",
+   "bytes": 424882,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/administracion-publica-carrera-online": {
+   "archivo": "mallas/IP/administracion-publica-carrera-online.pdf",
+   "nombre": "IP_Administracion-Publica_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/01/IP_Administracion-Publica_online_st.pdf",
+   "sha256": "706f4b64352fd7cfd51235698374aee1881a9e73445b7a5ebf1b72a4f5ea8744",
+   "bytes": 396686,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/administracion-publica": {
+   "archivo": "mallas/IP/administracion-publica.pdf",
+   "nombre": "IP_ADMINISTRACION-PUBLICA_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_ADMINISTRACION-PUBLICA_st.pdf",
+   "sha256": "04e5a1b95e4d8d4020b42e029a591d258d5becc39e8d7ed7c94485e859508c1a",
+   "bytes": 1257446,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/pedagogia-en-educacion-parvularia": {
+   "archivo": "mallas/UST/pedagogia-en-educacion-parvularia.pdf",
+   "nombre": "UST_Pedagogia-en-Educacion-Parvularia_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/UST_Pedagogia-en-Educacion-Parvularia_st.pdf",
+   "sha256": "737212e32815b9c1241c14e35727c3ecda875aca1e98f776407560732f87434b",
+   "bytes": 383456,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-administracion-recursos-humanos-carrera-online": {
+   "archivo": "mallas/CFT/tecnico-administracion-recursos-humanos-carrera-online.pdf",
+   "nombre": "CFT_Tecnico-en-Administracion-de-RRHH_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/CFT_Tecnico-en-Administracion-de-RRHH_online_st.pdf",
+   "sha256": "82ec2e7481f8ebe2065daac0b751f31760297f5ed24054bad4c745f3e8a66eca",
+   "bytes": 344076,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/analista-programador-carrera-online": {
+   "archivo": "mallas/IP/analista-programador-carrera-online.pdf",
+   "nombre": "IP_Analista-Programador_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_Analista-Programador_online_st.pdf",
+   "sha256": "e82bb17f56d95c28c46c02ebb756f7b665faa65f4db1407a4be92ca2cdd5a27c",
+   "bytes": 405593,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-informatica-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-informatica-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-informatica_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_Ingenieria-en-informatica_online_st.pdf",
+   "sha256": "fd6d0b6edaa9cfdb5c4ed8c2c3db370ee182ed1c861e1c70d80e19c953ee3a48",
+   "bytes": 428014,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-marketing-digital-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-marketing-digital-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Marketing-Digital_Online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_Ingenieria-en-Marketing-Digital_Online_st.pdf",
+   "sha256": "dd07e8dad6e9cb549ef49cf7d9c8e0795bcd6fa6b2c8324b42979f047731ebe7",
+   "bytes": 367756,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/tecnico-en-automatizacion-e-instrumentacion-industrial-carrera-online": {
+   "archivo": "mallas/IP/tecnico-en-automatizacion-e-instrumentacion-industrial-carrera-online.pdf",
+   "nombre": "IP_Tecnico-en-Automat-e-Instrument-Industrial_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_Tecnico-en-Automat-e-Instrument-Industrial_online_st.pdf",
+   "sha256": "912bc8ad4563f1c699d5cd894d34694d1c806c1009559b4b25f7f9005a907236",
+   "bytes": 472449,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/tecnico-en-diseno-grafico": {
+   "archivo": "mallas/IP/tecnico-en-diseno-grafico.pdf",
+   "nombre": "IP_TEC-EN-DISENO-GRAFICO_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_TEC-EN-DISENO-GRAFICO_st.pdf",
+   "sha256": "07dbdfd082d0ad3c8f37963fcc460cee6a7288a676303f7b6f2fe9469ec32ffb",
+   "bytes": 1337504,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-logistica-plan-continuidad-de-estudios": {
+   "archivo": "mallas/IP/ingenieria-en-logistica-plan-continuidad-de-estudios.pdf",
+   "nombre": "IP_ING-EN-LOGISTICA-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_ING-EN-LOGISTICA-PCE_st.pdf",
+   "sha256": "673edcfae2a54a92ef8d9f490f64a5777d76a9e4c2c58f4a4bbfbd753c2b395b",
+   "bytes": 1313962,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/contador-auditor-pce-carrera-online": {
+   "archivo": "mallas/IP/contador-auditor-pce-carrera-online.pdf",
+   "nombre": "IP_Contador-Auditor-PCE_onlne_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_Contador-Auditor-PCE_onlne_st.pdf",
+   "sha256": "ad7b68bb1c7068635b8a7de57db42ef0f298a7515f1ad79495b0e3b7402b4d8a",
+   "bytes": 350824,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-administracion-de-empresas-pce-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-administracion-de-empresas-pce-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Administracion-de-Empresas-PCE_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/11/IP_Ingenieria-en-Administracion-de-Empresas-PCE_online_st.pdf",
+   "sha256": "af58cd2734d315b329dfce14ba9aab100cf49f323efec8c34c8d8e43b62de660",
+   "bytes": 364069,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-administracion-recursos-humanos-pce-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-administracion-recursos-humanos-pce-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Administracion-de-RRHH-PCE_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/11/IP_Ingenieria-en-Administracion-de-RRHH-PCE_online_st.pdf",
+   "sha256": "988c0808a5cfa9e4496fa3e157b30f1c8569af56df33f90a4fc6a6ba2f29096e",
+   "bytes": 386958,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-logistica-pce-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-logistica-pce-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Logistica-PCE_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_Ingenieria-en-Logistica-PCE_online_st.pdf",
+   "sha256": "e12b2a0742bf7da3c36a17b6577aeba8bcb7c7d9fa85ef2699832421dd029717",
+   "bytes": 392885,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-prevencion-riesgos-pce-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-prevencion-riesgos-pce-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Prevencion-de-Riesgos-PCE_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/11/IP_Ingenieria-en-Prevencion-de-Riesgos-PCE_online_st.pdf",
+   "sha256": "ff354460a85e195fdffb9c514eb34ca11892fd5cbe6a1da9afb5ffd8c8e2cb42",
+   "bytes": 504677,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/servicio-social-continuidad-estudios-carrera-online": {
+   "archivo": "mallas/IP/servicio-social-continuidad-estudios-carrera-online.pdf",
+   "nombre": "IP_Servicio-Social-PCE_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/11/IP_Servicio-Social-PCE_online_st.pdf",
+   "sha256": "894cd8310bfa44bddeb4f98e3dd6b45c40c3dac2278b6037a6cb9c75d3142cc3",
+   "bytes": 376212,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-comercio-exterior-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-comercio-exterior-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Comercio-Exterior_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2025/12/IP_Ingenieria-en-Comercio-Exterior_online_st.pdf",
+   "sha256": "94d32b070a879fde0ea34c00175618ad609a615a188780f719bf784bb167b5bd",
+   "bytes": 369467,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-geomensura": {
+   "archivo": "mallas/IP/ingenieria-geomensura.pdf",
+   "nombre": "IP_ING-EN-GEOMENSURA_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/01/IP_ING-EN-GEOMENSURA_st.pdf",
+   "sha256": "22b252aad269e28499a1652563efa5f90cd52e7d1d6e3779dba9997446efd49c",
+   "bytes": 1830263,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/psicopedagogia": {
+   "archivo": "mallas/IP/psicopedagogia.pdf",
+   "nombre": "IP_PSICOPEDAGOGIA_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2016/11/IP_PSICOPEDAGOGIA_st.pdf",
+   "sha256": "ab3b700f7f7e3d931ce9df173489e84917c32c1fc96c81e773def7fcb6bb1e76",
+   "bytes": 698306,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/psicopedagogia-carrera-online": {
+   "archivo": "mallas/IP/psicopedagogia-carrera-online.pdf",
+   "nombre": "IP_Psicopedagogia_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/09/IP_Psicopedagogia_online_st.pdf",
+   "sha256": "cd84ca8f3cf0e3d1ebf147682217e2dec17492e024f7357d2d33ca971d1ed0e1",
+   "bytes": 587747,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/servicio-social-carrera-online": {
+   "archivo": "mallas/IP/servicio-social-carrera-online.pdf",
+   "nombre": "IP_Servicio-Social_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/09/IP_Servicio-Social_online_st.pdf",
+   "sha256": "098ec1b404a09e8318f9b6d91aec7b5bf75cffba3df3605d32b02c9cfaab3a18",
+   "bytes": 415636,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-educacion-parvularia-carrera-online": {
+   "archivo": "mallas/CFT/tecnico-educacion-parvularia-carrera-online.pdf",
+   "nombre": "CFT_Tecnico-en-Educacion-Parvularia-y-Basica_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/01/CFT_Tecnico-en-Educacion-Parvularia-y-Basica_online_st.pdf",
+   "sha256": "787b7fb752a27591ab5baabca7c12571c3d729518b7217ef18850611ef49b817",
+   "bytes": 627317,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-geomensura-programa-continuidad-estudios-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-geomensura-programa-continuidad-estudios-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Geomensura-PCE_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/01/IP_Ingenieria-en-Geomensura-PCE_online_st.pdf",
+   "sha256": "7e6c834cb2787441162913574a3a0321fbc3196a5ff1fac75f2437411b14b1ac",
+   "bytes": 391303,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-agricola": {
+   "archivo": "mallas/IP/ingenieria-agricola.pdf",
+   "nombre": "IP_ING-AGRICOLA_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-AGRICOLA_st.pdf",
+   "sha256": "d176379bf599acacfac04de271e0a24f795a1f67bebdb17a07413f5b9b4af88e",
+   "bytes": 2148797,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/direccion-y-gestion-de-empresas-gastronomicas-plan-continuidad-de-estudios-carrera-online": {
+   "archivo": "mallas/IP/direccion-y-gestion-de-empresas-gastronomicas-plan-continuidad-de-estudios-carrera-online.pdf",
+   "nombre": "IP_Direccion-y-Gestion-de-Empresas-Gastronomicas-PCE_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/07/IP_Direccion-y-Gestion-de-Empresas-Gastronomicas-PCE_online_st.pdf",
+   "sha256": "6d1c13bc615b8b2016349f1f7e86bebcfd0ff919ccee3d743c3f903fa3cf840c",
+   "bytes": 412939,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-ciberseguridad-plan-continuidad-estudios-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-ciberseguridad-plan-continuidad-estudios-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Ciberseguridad-PCE_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/07/IP_Ingenieria-en-Ciberseguridad-PCE_online_st.pdf",
+   "sha256": "b747d02751b670b867c4f2005a1e8022e90bc9b7577310c29961c78b6ff9869d",
+   "bytes": 364208,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-inteligencia-artificial-aplicada-plan-continuidad-estudios-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-inteligencia-artificial-aplicada-plan-continuidad-estudios-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Inteligencia-Artificial-Aplicada-PCE_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/07/IP_Ingenieria-en-Inteligencia-Artificial-Aplicada-PCE_online_st.pdf",
+   "sha256": "e10cce32a4bc9ca7b372cd2e24eeb07ab3a7909311d097dc551281ca7b861d92",
+   "bytes": 370895,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-finanzas-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-finanzas-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Finanzas_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/07/IP_Ingenieria-en-Finanzas_online_st.pdf",
+   "sha256": "191e7214c5f129042713930006fbfe92c1c869fa15e81eede58c683c34248774",
+   "bytes": 412848,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-industrial-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-industrial-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-Industrial_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/07/IP_Ingenieria-Industrial_online_st.pdf",
+   "sha256": "7d26727ca146257ecb47a462fb8ed40f1ff0ee312783ac43eb1bad8cc6609288",
+   "bytes": 503646,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/tecnico-en-mineria-y-metalurgia-carrera-online": {
+   "archivo": "mallas/IP/tecnico-en-mineria-y-metalurgia-carrera-online.pdf",
+   "nombre": "IP_Tecnico-en-Mineria-y-Metalurgia_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/07/IP_Tecnico-en-Mineria-y-Metalurgia_online_st.pdf",
+   "sha256": "83705998d3ebd77e0b1b572dc150134d93b410b05455026465d1897f5b3f247b",
+   "bytes": 452123,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-informatica-plan-continuidad-de-estudios-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-informatica-plan-continuidad-de-estudios-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-informatica-PCE_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/07/IP_Ingenieria-en-informatica-PCE_online_st.pdf",
+   "sha256": "8ba4c8d2615e24405ef142023c7bbab9cbe2f875f4b6fb5271347e63f11144ac",
+   "bytes": 415772,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-administracion-publica-carrera-online": {
+   "archivo": "mallas/CFT/tecnico-en-administracion-publica-carrera-online.pdf",
+   "nombre": "CFT_Tecnico-en-Administracion-Publica-2027_online.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/07/CFT_Tecnico-en-Administracion-Publica-2027_online.pdf",
+   "sha256": "24f8131b7716a8386f5e05df19b54856722b39e4d9bc3e7c95551f2fa547c3bb",
+   "bytes": 356904,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-gestion-de-medio-ambiente-carrera-online": {
+   "archivo": "mallas/IP/ingenieria-en-gestion-de-medio-ambiente-carrera-online.pdf",
+   "nombre": "IP_Ingenieria-en-Gestion-de-Medio-Ambiente_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/07/IP_Ingenieria-en-Gestion-de-Medio-Ambiente_online_st.pdf",
+   "sha256": "bc3c53631d9935b004bd4df6198196c88321d15d947e6151f1ca677b3cfea19b",
+   "bytes": 496588,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-inteligencia-artificial-aplicada": {
+   "archivo": "mallas/IP/ingenieria-en-inteligencia-artificial-aplicada.pdf",
+   "nombre": "IP_ING-EN-INTELIGENCIA-ARTIFICIAL-APLICADA_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/10/IP_ING-EN-INTELIGENCIA-ARTIFICIAL-APLICADA_st.pdf",
+   "sha256": "76adf842c58de96a71a49ad75f26ba59198a3a65ca7f837797c55ac3f15cd1b9",
+   "bytes": 487254,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-educacion-inclusiva-y-diversidad-online": {
+   "archivo": "mallas/CFT/tecnico-en-educacion-inclusiva-y-diversidad-online.pdf",
+   "nombre": "CFT_Tecnico-en-Educacion-Inclusiva-y-Diversidad-2027_online_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/10/CFT_Tecnico-en-Educacion-Inclusiva-y-Diversidad-2027_online_st.pdf",
+   "sha256": "b44c0368a8991ea6b282063c9eb115c27e10db1bee887379ed5fff4bfb152d7b",
+   "bytes": 561277,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/tecnico-sonido": {
+   "archivo": "mallas/IP/tecnico-sonido.pdf",
+   "nombre": "IP_TEC-EN-SONIDO_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_TEC-EN-SONIDO_st.pdf",
+   "sha256": "12770a6806ada42d26f05d2d8a1d29799135679afaf157c97d4ba229893cb712",
+   "bytes": 1629732,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-administracion-logistica-carrera-online": {
+   "archivo": "mallas/CFT/tecnico-administracion-logistica-carrera-online.pdf",
+   "nombre": "CFT_Tecnico-en-Administracion-Logistica-2027_online_vfin_web.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/CFT_Tecnico-en-Administracion-Logistica-2027_online_vfin_web.pdf",
+   "sha256": "1972a2a9481185a22d3999dc386b9d9e15179aeca37445c31384840b6bcce5e9",
+   "bytes": 418381,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-industrial": {
+   "archivo": "mallas/IP/ingenieria-industrial.pdf",
+   "nombre": "IP_ING-INDUSTRIAL_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/09/IP_ING-INDUSTRIAL_st.pdf",
+   "sha256": "135df3a0620611198cada272383d248b6d1654b50c178c49072d0bcb9d0bb2b4",
+   "bytes": 1388666,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/agronomia-advance": {
+   "archivo": "mallas/UST/agronomia-advance.pdf",
+   "nombre": "UST_Agronomia-Advance_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/12/UST_Agronomia-Advance_st.pdf",
+   "sha256": "f934d7f9ec0ef1d1be59a8e9363cc6f58183059b50e5bfb2846d46cf68cb1199",
+   "bytes": 1402932,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-gestion-turistica": {
+   "archivo": "mallas/CFT/tecnico-en-gestion-turistica.pdf",
+   "nombre": "CFT_Técnico-en-Gestión-Turística_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Te%CC%81cnico-en-Gestio%CC%81n-Turi%CC%81stica_st.pdf",
+   "sha256": "f630c0058a599117ad3fa78a60b50d871266c8a037aca5dd31841ada57bec18a",
+   "bytes": 2033711,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-mantenimiento-industrial": {
+   "archivo": "mallas/CFT/tecnico-mantenimiento-industrial.pdf",
+   "nombre": "CFT_Tecnico-en-Mantenimiento-Industrial_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Mantenimiento-Industrial_st.pdf",
+   "sha256": "3a99f5457d4fe8a6a555785e2d027f114c3d22b289f9711eb5a39e075bc7f8bf",
+   "bytes": 1940330,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/psicologia-advance": {
+   "archivo": "mallas/UST/psicologia-advance.pdf",
+   "nombre": "UST_Psicologia-Advance_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/10/UST_Psicologia-Advance_st.pdf",
+   "sha256": "38862afe631c55c41a17a1db508c9576e8f357efd3f112dd1b7aa030db702a38",
+   "bytes": 788253,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-construcciones-civiles": {
+   "archivo": "mallas/CFT/tecnico-construcciones-civiles.pdf",
+   "nombre": "CFT_Tec-en-Construcciones-Civiles_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tec-en-Construcciones-Civiles_st.pdf",
+   "sha256": "b2b89e86807c818cb5551e704efffc6f081345e94a2f4df7bbe74ce8391bebdf",
+   "bytes": 1663622,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/licenciatura-de-trabajo-social-advance": {
+   "archivo": "mallas/UST/licenciatura-de-trabajo-social-advance.pdf",
+   "nombre": "UST_Licenciatura-de-Trabajo-Social-Advance_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/01/UST_Licenciatura-de-Trabajo-Social-Advance_st.pdf",
+   "sha256": "a5c3cee649d579eb6c030bca17030adda2916b27a109161debf60c200be2d690",
+   "bytes": 349578,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-ciberseguridad": {
+   "archivo": "mallas/IP/ingenieria-en-ciberseguridad.pdf",
+   "nombre": "IP_ING-EN-CIBERSEGURIDAD_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/10/IP_ING-EN-CIBERSEGURIDAD_st.pdf",
+   "sha256": "692e8b47c21bef5be08780c45c10ed9d0a04aeda08f80fed0deedd02c298ec3f",
+   "bytes": 470372,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-en-comercio-exterior-carrera-online": {
+   "archivo": "mallas/CFT/tecnico-en-comercio-exterior-carrera-online.pdf",
+   "nombre": "CFT_Tecnico-en-Comercio-Exterior-2027_online_vfin_web.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2025/12/CFT_Tecnico-en-Comercio-Exterior-2027_online_vfin_web.pdf",
+   "sha256": "a0708532cd8979f42d2dc3f6ea6b6fe9e33fa4b979ba1c00e70f16b92cea7efc",
+   "bytes": 483383,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-educacion-parvularia-y-basica": {
+   "archivo": "mallas/CFT/tecnico-educacion-parvularia-y-basica.pdf",
+   "nombre": "CFT_Tecnico-en-Educacion-Parvularia-y-Basica_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Educacion-Parvularia-y-Basica_st.pdf",
+   "sha256": "4be176c76016573eead25ac53f0c24254e24e3217a6feb94ba78df716c157f47",
+   "bytes": 758861,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/licenciatura-en-ciencias-de-la-salud-advance": {
+   "archivo": "mallas/UST/licenciatura-en-ciencias-de-la-salud-advance.pdf",
+   "nombre": "UST_Licenciatura-en-Ciencias-de-la-Salud-Advance-2027.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/11/UST_Licenciatura-en-Ciencias-de-la-Salud-Advance-2027.pdf",
+   "sha256": "610a69b1038684ad32e9e4b15509c6c5b26984b523af155918b94382fcca17a7",
+   "bytes": 421023,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/construccion-civil-programa-continuidad-estudios": {
+   "archivo": "mallas/IP/construccion-civil-programa-continuidad-estudios.pdf",
+   "nombre": "IP_CONSTRUCCION-CIVIL-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2018/12/IP_CONSTRUCCION-CIVIL-PCE_st.pdf",
+   "sha256": "90f7aa96954cd325f5fe2a84dbde652a11b2e84f919b70792a71c495c0c66bce",
+   "bytes": 1157274,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/contador-auditor-programa-continuidad-estudios": {
+   "archivo": "mallas/IP/contador-auditor-programa-continuidad-estudios.pdf",
+   "nombre": "IP_CONTADOR-AUDITOR-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/12/IP_CONTADOR-AUDITOR-PCE_st.pdf",
+   "sha256": "b8ee58ab5dfca9f67717f8f3fd75a244c87b5fdd2fbc2e7b38fc6a59c38f5d12",
+   "bytes": 1195179,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-agricola-programa-continuidad-de-estudios": {
+   "archivo": "mallas/IP/ingenieria-agricola-programa-continuidad-de-estudios.pdf",
+   "nombre": "IP_ING-AGRICOLA-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/10/IP_ING-AGRICOLA-PCE_st.pdf",
+   "sha256": "ac3437d6c5acb9086424a04127a27b5e9d9b4af6e51b109199991fdb5dd31583",
+   "bytes": 1218653,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-administracion-de-empresas-plan-continuidad-estudios": {
+   "archivo": "mallas/IP/ingenieria-administracion-de-empresas-plan-continuidad-estudios.pdf",
+   "nombre": "IP_ING-EN-ADMIN-DE-EMPRESAS-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/12/IP_ING-EN-ADMIN-DE-EMPRESAS-PCE_st.pdf",
+   "sha256": "ec0f5d98eb973f33ce3f59fc3adf6ab260d7089d567f77dea4017d81e40fc6cc",
+   "bytes": 1198351,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-administracion-recursos-humanos-plan-continuidad-estudios": {
+   "archivo": "mallas/IP/ingenieria-administracion-recursos-humanos-plan-continuidad-estudios.pdf",
+   "nombre": "IP_ING-EN-ADMIN-DE-RRHH-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2018/12/IP_ING-EN-ADMIN-DE-RRHH-PCE_st.pdf",
+   "sha256": "bca0f33badd6fd8858ea5def929c7c5b7018804ca9355078bfe7c65aa75c8208",
+   "bytes": 1193685,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios": {
+   "archivo": "mallas/IP/ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios.pdf",
+   "nombre": "IP_ING-EN-ELECTRICIDAD-Y-ELECTRONICA-INDUSTRIAL-PCE-LA-SERENA_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2019/09/IP_ING-EN-ELECTRICIDAD-Y-ELECTRONICA-INDUSTRIAL-PCE-LA-SERENA_st.pdf",
+   "sha256": "955fceadd8ce2ed6392cb409450f0b8b7e4bfd4a1f69a0046a2a414e79debb9c",
+   "bytes": 1198551,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-mantenimiento-industrial-plan-continuidad-estudios": {
+   "archivo": "mallas/IP/ingenieria-mantenimiento-industrial-plan-continuidad-estudios.pdf",
+   "nombre": "IP_ING-EN-MANTENIMIENTO-INDUSTRIAL-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2018/12/IP_ING-EN-MANTENIMIENTO-INDUSTRIAL-PCE_st.pdf",
+   "sha256": "489d1cb0dc9795b28041e175f26da422863c5c1309a290bf78dc300646ac1b4e",
+   "bytes": 1170794,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/servicio-social-programa-continuidad-estudios": {
+   "archivo": "mallas/IP/servicio-social-programa-continuidad-estudios.pdf",
+   "nombre": "IP_SERVICIO-SOCIAL-PCE_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2017/10/IP_SERVICIO-SOCIAL-PCE_st.pdf",
+   "sha256": "dd5605b0aa824664cd8d493f95466c8bd52255f6188b3c4811f5ba762085d908",
+   "bytes": 1489721,
+   "fecha_consulta": "2026-12-17"
+  },
+  "CFT/tecnico-educacion-inclusiva-y-diversidad": {
+   "archivo": "mallas/CFT/tecnico-educacion-inclusiva-y-diversidad.pdf",
+   "nombre": "CFT_Tecnico-en-Educacion-Inclusiva-y-Diversidad_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/CFT_Tecnico-en-Educacion-Inclusiva-y-Diversidad_st.pdf",
+   "sha256": "a2ff22db265461d692da37ebbe4d27302ec3cea62cb6205279304f9648731865",
+   "bytes": 673656,
+   "fecha_consulta": "2026-12-17"
+  },
+  "UST/ingenieria-civil-minas": {
+   "archivo": "mallas/UST/ingenieria-civil-minas.pdf",
+   "nombre": "UST_Ingenieria-Civil-en-Minas_st.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2019/09/UST_Ingenieria-Civil-en-Minas_st.pdf",
+   "sha256": "70365edd77cc73591028bdda726d7d9b9387b8c01f91ba5a8de2aec7f4a4f848",
+   "bytes": 446735,
+   "fecha_consulta": "2026-12-17"
+  },
+  "IP/ingenieria-en-automatizacion-e-instrumentacion-industrial-online": {
+   "archivo": "mallas/IP/ingenieria-en-automatizacion-e-instrumentacion-industrial-online.pdf",
+   "nombre": "IP_Ingenieria-Automatizacion-e-Intrum-Indust_online.pdf",
+   "fuente_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2026/12/IP_Ingenieria-Automatizacion-e-Intrum-Indust_online.pdf",
+   "sha256": "3a2823653dec3b400cb1325426393ac408b496c26967a30910e36d9c24bd1f7a",
+   "bytes": 465834,
+   "fecha_consulta": "2026-12-17"
+  }
+ }
+}

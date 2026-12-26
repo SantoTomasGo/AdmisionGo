@@ -1,0 +1,3 @@
+{ "name": "AdmisionGo Celular", "short_name": "AdmisionGo", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#00362F", "theme_color": "#004F45", "lang": "es-CL",
+  "icons": [{ "src": "../logos/admisiongo-icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }] }

@@ -1,0 +1,296 @@
+{
+  "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
+  "versiones": [
+    {
+      "version": "3.0.154",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Tipificación por tramos (mañana, tarde, noche): lo primero que haces con un cliente en el tramo se tipifica en el CRM al tiro; el resto de una conversación fluida (tus respuestas y lo que te escribe) queda como una sola nota-resumen cuando se calma 15 min. Las respuestas desde el celular ahora siempre quedan en el CRM.",
+        "Barrido general automático: botón en Hoy (celular) e Inicio (AdmisionGo) para que el PC revise cada 30, 60 o 120 min, de 8:00 a 22:00, WhatsApp Web, el CRM y las bandejas, en segundo plano y solo leyendo. También «Barrer todo ahora»."
+      ]
+    },
+    {
+      "version": "3.0.153",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Corrección: tus propios mensajes (por ejemplo la cotización en PDF, que WhatsApp muestra sin ✓) ya no se registran ni se muestran como «el cliente escribió».",
+        "El historial y los avisos del celular ocultan esos registros repetidos; la conversación real la trae el barrido de WhatsApp Web."
+      ]
+    },
+    {
+      "version": "3.0.152",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Registro único en tu Drive: todas las gestiones de AdmisionGo del PC, de la extensión (CRM, WhatsApp Web, barrido, tipificaciones) y del celular quedan en un solo archivo, mezcladas sin duplicar y sin borrar nunca nada.",
+        "Sincronía cada minuto: el PC sube los cambios a los pocos segundos de ocurrir y el celular revisa cada minuto (y al volver a abrirlo), bajando solo lo que cambió.",
+        "El celular muestra el historial completo de cada cliente desde ese registro (antes solo las últimas 60 gestiones) y en la cabecera indica cuántas gestiones hay en la nube y si está al día."
+      ]
+    },
+    {
+      "version": "3.0.151",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Historial como conversación: WhatsApp Web con los colores de WhatsApp (fondo beige, burbuja verde la tuya y blanca la del cliente), WhatsApp del CRM igual pero en gris, y tipificaciones y notas del CRM con los colores del CRM. En el celular y en Seguimiento.",
+        "Celular: líneas más altas y texto más grande para leer mejor.",
+        "Registrar en el celular: al elegir el resultado se arma solo el texto de la tipificación (resultado, canal, carrera, próximo contacto y el último mensaje enviado), editable. Con «Tipificar también en el CRM» el PC abre el lead, lo deja Contactado con agenda y guarda esa nota."
+      ]
+    },
+    {
+      "version": "3.0.150",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Todas las horas en formato 24 horas en AdmisionGo, el celular, la extensión y la cápsula: nunca AM/PM.",
+        "Las horas leídas de WhatsApp Web se convierten a 24 h aunque el equipo muestre «p. m.».",
+        "«Detener a las» del masivo se escribe como HH:MM en 24 h (antes dependía del reloj del equipo)."
+      ]
+    },
+    {
+      "version": "3.0.149",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Barrido de WhatsApp Web: el PC lee tus conversaciones (solo lectura) y les pone etiquetas de colores: Por responder, Interesado, Valores / becas, Matrícula / documentos, Pide llamada, Sin respuesta, No interesado, Pidió la baja.",
+        "Cada 45 min revisa solo los chats que cambiaron (no abre los que tienes sin leer ni interrumpe si estás usando WhatsApp). Desde el celular puedes pedir el barrido completo desde el 14-12-2026.",
+        "Si en WhatsApp Business existen etiquetas con esos mismos nombres, el PC también las marca allá (solo agrega, nunca quita).",
+        "Celular: nueva pestaña Mensajes, cifras de Hoy que llevan a su lista (contactados hoy, te escribieron, contactar hoy, bajas), filtros por chips y la ficha vuelve a la pestaña de donde la abriste."
+      ]
+    },
+    {
+      "version": "3.0.148",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Cotización por WhatsApp: ya no va la ficha de imagen; va la cotización en PDF (valores, descuento, vigencia en horas hábiles, requisitos y tus datos) con el mensaje como texto del adjunto.",
+        "Historial completo en AdmisionGo y en el celular: notas que quedan en el CRM, respuestas enviadas desde el celular y mensajes que te escriben los clientes contactados."
+      ]
+    },
+    {
+      "version": "3.0.147",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Registro obligatorio en el CRM: después de cada envío desde el celular o de WhatsApp pendientes, el PC revisa que el texto enviado quede en las Notas del lead y, si falta, lo agrega con fecha y hora."
+      ]
+    },
+    {
+      "version": "3.0.146",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Lo que editas en AdmisionGo Móvil es exactamente lo que el PC envía al cliente (con la ficha).",
+        "Vigencia de la cotización siempre en horas hábiles (24 o 48), sin contar sábados, domingos ni feriados.",
+        "Cotización: inicio del mensaje más natural.",
+        "Guía: títulos siempre en masculino genérico."
+      ]
+    },
+    {
+      "version": "3.0.145",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Celular: si la red del PC no deja bajar la clave pública de Google, la extensión usa la guardada; así el PC sigue sincronizando y recibiendo las órdenes del celular."
+      ]
+    },
+    {
+      "version": "3.0.144",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Cotización desde el celular: el PC la arma en AdmisionGo igual que en el escritorio (cotizador con el descuento elegido, ficha con valores y mensaje), la envía por WhatsApp Web y tipifica.",
+        "En 🔔 cada cliente que escribió tiene «🧾 Enviar cotización», que abre Atender con sus datos y la plantilla de cotización."
+      ]
+    },
+    {
+      "version": "3.0.143",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "WhatsApp Web: cada minuto revisa la lista de chats (sin abrir nada) y anota los números cuyo último mensaje lo escribió el cliente; el aviso sube al celular en menos de 2 minutos.",
+        "Responder por WhatsApp Web desde el celular: el PC abre el chat en la misma pestaña, escribe tu respuesta y la envía (solo ese número, por 4 minutos)."
+      ]
+    },
+    {
+      "version": "3.0.142",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Revisión completa desde el celular: el PC abre a cada cliente trabajado desde una fecha y lee si escribió por el WhatsApp interno del CRM (solo lectura).",
+        "Responder desde el celular: el PC abre el chat del cliente en Flujo Outbound, escribe tu respuesta y la envía; si la ventana de 24 h está cerrada no envía y avisa."
+      ]
+    },
+    {
+      "version": "3.0.141",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "El resumen para el celular incluye la versión de la extensión del PC (se ve arriba en AdmisionGo Móvil)."
+      ]
+    },
+    {
+      "version": "3.0.140",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Masivo: después de limpiar el buscador espera a que el CRM traiga la bandeja completa (hasta 45 s) antes de elegir a quiénes enviar. Antes leía la lista vieja de 1 lead y terminaba con 0 trabajados."
+      ]
+    },
+    {
+      "version": "3.0.139",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Al actualizarse, la extensión recarga la pestaña del CRM (si no hay masivo en curso) en vez de reinyectar los scripts: así el CRM sigue contestando las órdenes del celular."
+      ]
+    },
+    {
+      "version": "3.0.138",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "El CRM contesta las órdenes del celular apenas carga, aunque falle algo de la cápsula, y el error dice exactamente qué pasó."
+      ]
+    },
+    {
+      "version": "3.0.137",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Si hay más de una pestaña del CRM abierta (una dormida u otra ventana), la extensión prueba con cada una hasta que conteste, en vez de quedarse con la primera."
+      ]
+    },
+    {
+      "version": "3.0.136",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Masivo: antes de partir limpia el buscador del CRM si quedó con el número del último WhatsApp pendiente (la bandeja mostraba solo ese lead). Al terminar los pendientes también lo limpia. Si algo falla en el CRM, el celular recibe el error exacto."
+      ]
+    },
+    {
+      "version": "3.0.135",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Si el CRM no responde al celular (pestaña con el script anterior), la extensión lo recarga una vez (como F5) cuando no hay ningún envío en curso, y reintenta. «Actualizar resumen» desde el celular se sube al tiro."
+      ]
+    },
+    {
+      "version": "3.0.134",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Masivo desde el celular: la extensión manda al celular la configuración guardada, la lista de a quiénes irá (y quiénes se saltan y por qué) y el mensaje que les llegará; desde el celular se cambia la configuración (gestiones, alto, plantillas) y se parte con ella sin diálogos en el PC. No parte si terminaría después de las 21:00."
+      ]
+    },
+    {
+      "version": "3.0.133",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Control desde el celular: AdmisionGo Móvil puede iniciar, pausar, seguir o detener el masivo, enviar los WhatsApp pendientes (todos o uno), enviar un WhatsApp a un cliente desde el PC (busca en el CRM, envía por WhatsApp Web y tipifica) y leer las bandejas. La extensión revisa las órdenes cada minuto."
+      ]
+    },
+    {
+      "version": "3.0.132",
+      "fecha": "2026-12-24",
+      "cambios": [
+        "AdmisionGo Móvil: la extensión guarda en tu Drive privado una copia de tus clientes con su historial (día y hora) y trae al PC las gestiones que registres desde el celular."
+      ]
+    },
+    {
+      "version": "3.0.131",
+      "fecha": "2026-12-24",
+      "cambios": [
+        "AdmisionGo Celular muestra cuándo fue el último mensaje de cada cliente de la bandeja y la fecha completa (día y hora) en todos los registros."
+      ]
+    },
+    {
+      "version": "3.0.130",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "AdmisionGo Celular recuerda tu cuenta de Google solo en este PC, para conectarse sin el selector de cuentas cuando Edge tiene varias sesiones abiertas."
+      ]
+    },
+    {
+      "version": "3.0.129",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "AdmisionGo Celular se conecta solo: si ya diste permiso desde el celular, la extensión obtiene acceso en silencio, sin presionar «📱 Celular»."
+      ]
+    },
+    {
+      "version": "3.0.128",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Nuevo botón «📱 Celular»: conecta tu Google Drive una vez y la extensión guarda sola, cada 10 min, un resumen privado (masivo, cola de WhatsApp, por tipificar, bajas y bandejas) para verlo en la app AdmisionGo Celular."
+      ]
+    },
+    {
+      "version": "3.0.127",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Masivo y WhatsApp pendientes: antes de escribirle a cada cliente espera a que cargue su conversación y revisa si pidió la baja (también el botón «Darme de baja» de la plantilla). Antes se revisaba demasiado pronto y se escapaban bajas recientes.",
+        "Tipificar en el recorrido: si el CRM no acepta el agendamiento, lee el error, acorta la nota y reintenta; ya no espera 10 minutos.",
+        "Si aun así no se puede tipificar, espera 3 min por si lo haces tú, lo deja en «📋 Por tipificar» y sigue con el siguiente cliente (el recorrido ya no se queda parado).",
+        "La extensión ya no se actualiza sola mientras hay un recorrido, masivo o repaso en marcha."
+      ]
+    },
+    {
+      "version": "3.0.126",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Bandejas: ahora lee TODAS las tarjetas de cada columna. Antes, si el CRM no dibujaba la lista al bajar, quedaban fuera muchas (p. ej. 7 de 37).",
+        "Compara lo leído con el contador de cada columna; si faltan, da otra vuelta y, si aún faltan, conserva esos clientes de la lectura anterior y lo avisa en el registro.",
+        "Espera a que cargue la bandeja correcta antes de leer (evita lecturas vacías al pasar de Outbound a Meta)."
+      ]
+    },
+    {
+      "version": "3.0.125",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Tipificar desde las bandejas (Flujo Outbound / Meta): como esa ficha no tiene «Estado», la extensión pasa sola a Remarketing, busca al cliente, abre su ficha y tipifica Contactado.",
+        "Si la ficha del CRM estaba cerrada o era de otra persona, la busca y la abre antes de tipificar."
+      ]
+    },
+    {
+      "version": "3.0.124",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Cápsula ordenada por grupos: «Bandeja y respuestas», «Recorrido y masivo», «Ficha del lead», «Tipificar» y «Responder con IA».",
+        "WhatsApp Web: botón «📋 Pegar respuesta de la IA». Toma lo copiado, pasa la negrita doble a simple, separa los bloques y lo deja en el chat abierto. No envía: tú presionas Enviar. Queda en el registro.",
+        "Lee el aviso «Ventana de mensajería de Meta cerrada» de las tarjetas de Meta."
+      ]
+    },
+    {
+      "version": "3.0.123",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Corrección: una lectura de bandeja ya no puede dejar Bandejas vacía. Si el CRM muestra 0 tarjetas, tiene el buscador con algo escrito o menos de la mitad de los clientes, se conserva la lectura anterior.",
+        "Antes de leer, se limpia el buscador del CRM.",
+        "«Abrir en el CRM» ya no escribe en el buscador de la pestaña que está leyendo la bandeja.",
+        "Se guarda un respaldo de la lectura anterior antes de reemplazarla."
+      ]
+    },
+    {
+      "version": "3.0.122",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "El aviso de actualización muestra este registro con los cambios y correcciones de cada versión nueva antes de actualizar."
+      ]
+    },
+    {
+      "version": "3.0.121",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Bandejas: «Abrir en el CRM ↗» en cada tarjeta. Abre la bandeja del CRM, busca al cliente por teléfono (o nombre) y abre su ficha. Solo lectura."
+      ]
+    },
+    {
+      "version": "3.0.120",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Bandejas: «Actualizar rápido» abre solo las tarjetas nuevas o que cambiaron, más las con movimiento en 48 h. La primera lectura del día es completa.",
+        "Si detienes una lectura, no se pierde lo leído antes."
+      ]
+    },
+    {
+      "version": "3.0.119",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "No contactar: quien pidió la baja queda bloqueado en WhatsApp, recorrido y masivo.",
+        "Lectura de bandejas con Pausar y Detener y registro en vivo.",
+        "Contexto para IA con la ficha de MÍMIR."
+      ]
+    },
+    {
+      "version": "3.0.118",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Lector de las bandejas Outbound y Meta del CRM para AdmisionGo → Bandejas."
+      ]
+    }
+  ]
+}
