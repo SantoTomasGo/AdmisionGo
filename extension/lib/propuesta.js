@@ -49,7 +49,7 @@ export function textoVigencia(condiciones, ahora = new Date()) {
   const h = Number(condiciones?.validez);
   if (![24, 48].includes(h)) return '';
   const hasta = new Date(ahora.getTime() + h * 3600000);
-  const f = hasta.toLocaleString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const f = hasta.toLocaleString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
   return `Esta cotización es válida por ${h} horas (hasta el ${f}).`;
 }
 

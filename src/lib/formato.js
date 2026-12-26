@@ -30,7 +30,7 @@ export const pesos = (n) => (n === null || n === undefined || n === '' ? null : 
 
 export const fecha = (d) => (d ? new Date(d).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
 // Día y hora siempre visibles en los registros (Eduardo, 24-12-2026): «mié 24 dic 2026, 16:05».
-export const fechaHora = (d) => (d ? new Date(d).toLocaleString('es-CL', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
+export const fechaHora = (d) => (d ? new Date(d).toLocaleString('es-CL', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }) : '');
 
 export const primerNombre = (n) => capitalizar(String(n ?? '').trim().split(/\s+/)[0] ?? '');
 

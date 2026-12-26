@@ -24,7 +24,7 @@ const ACCESOS = [
   ['/mensajes', 'mensajes', 'Mensajes listos', 'Textos para cada etapa'],
 ];
 const DIA = new Intl.DateTimeFormat('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
-const HORA = new Intl.DateTimeFormat('es-CL', { hour: '2-digit', minute: '2-digit' });
+const HORA = new Intl.DateTimeFormat('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
 
 function saludo(d = new Date()) {
   const h = d.getHours();

@@ -154,7 +154,7 @@
     // Arrastre: ver más arriba (se recuerda el lugar por página).
 
     const NOMBRES = { plataforma: 'web', crm: 'CRM', whatsapp: 'WhatsApp', flujo: 'flujo' };
-    const linea = (x) => `${new Date(x.t).toLocaleTimeString('es-CL')} [${NOMBRES[x.pagina] ?? x.pagina}] ${x.detail ? `${x.stage}: ${x.detail}` : x.stage}`;
+    const linea = (x) => `${new Date(x.t).toLocaleTimeString('es-CL', { hourCycle: 'h23' })} [${NOMBRES[x.pagina] ?? x.pagina}] ${x.detail ? `${x.stage}: ${x.detail}` : x.stage}`;
     function pintar() {
       const ultima = entradas.at(-1);
       $('[data-texto]').textContent = ultima ? (ultima.detail ? `${ultima.stage}: ${ultima.detail}` : ultima.stage) : 'lista';

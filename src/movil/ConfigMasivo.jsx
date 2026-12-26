@@ -14,7 +14,7 @@ const GESTIONES = [
   ['gCorreo', 'Correo por Outlook web', 'Si el lead tiene correo.'],
   ['cerrar', 'Cerrar la ficha del lead', 'Al terminar cada lead.'],
 ];
-const horaCorta = (t) => new Date(t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+const horaCorta = (t) => new Date(t).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const soloElegibles = (c = { gWeb: true, cerrar: true }) => ({ gWeb: !!c.gWeb, wspCola: !!c.wspCola, gCrm: !!c.gCrm, gCorreo: !!c.gCorreo, cerrar: c.cerrar !== false, alto: { modo: '', horas: 3, hora: '18:00', leads: 20, ...(c.alto || {}) }, plantillaWsp: c.plantillaWsp || '', plantillaCorreo: c.plantillaCorreo || '' });
 
@@ -81,7 +81,7 @@ export default function ConfigMasivo({ masivo, orden, volver }) {
         <div className="mv-seg">{[['', 'Sin alto'], ['leads', 'Leads'], ['horas', 'Horas'], ['hora', 'A una hora']].map(([m, n]) => <button key={m} className={c.alto.modo === m ? 'on' : ''} onClick={() => setAlto('modo', m)}>{n}</button>)}</div>
         {c.alto.modo === 'leads' && <label>Detener después de<input type="number" min="1" inputMode="numeric" value={c.alto.leads} onChange={(e) => setAlto('leads', Number(e.target.value))} /></label>}
         {c.alto.modo === 'horas' && <label>Detener después de (horas)<input type="number" min="0.5" step="0.5" inputMode="decimal" value={c.alto.horas} onChange={(e) => setAlto('horas', Number(e.target.value))} /></label>}
-        {c.alto.modo === 'hora' && <label>Detener a las<input type="time" value={c.alto.hora} onChange={(e) => setAlto('hora', e.target.value)} /></label>}
+        {c.alto.modo === 'hora' && <label>Detener a las<input type="text" inputMode="numeric" placeholder="HH:MM (24 h)" maxLength={5} pattern="([01][0-9]|2[0-3]):[0-5][0-9]" value={c.alto.hora} onChange={(e) => { let v = e.target.value.replace(/[^0-9:]/g, ''); if (/^[0-9]{3,4}$/.test(v)) v = v.padStart(4, '0').replace(/(..)(..)/, '$1:$2'); setAlto('hora', v); }} /></label>}
 
         {c.gWeb && <label>Plantilla de WhatsApp<select value={c.plantillaWsp} onChange={(e) => set('plantillaWsp', e.target.value)}>
           <option value="">La recordada en AdmisionGo{m.mensajes?.whatsapp?.plantilla ? ` («${m.mensajes.whatsapp.plantilla}»)` : ''}</option>

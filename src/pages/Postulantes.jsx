@@ -222,7 +222,7 @@ function Historial({ pid, total }) {
             <Fragment key={i.id}>
               {sep && <li className="hist-dia">{d}</li>}
               <li className="hist-item">
-                <span className="hist-hora">{new Date(i.created_at).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}</span>
+                <span className="hist-hora">{new Date(i.created_at).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}</span>
                 <span className="hist-punto"><CanalGestion canal={i.canal} /></span>
                 <div className="hist-txt"><b>{i.asunto || 'Gestión'}</b>{i.contenido && i.contenido !== i.asunto && <p>{String(i.contenido).slice(0, 240)}{String(i.contenido).length > 240 ? '…' : ''}</p>}</div>
               </li>

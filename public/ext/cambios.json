@@ -2,6 +2,15 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.150",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Todas las horas en formato 24 horas en AdmisionGo, el celular, la extensión y la cápsula: nunca AM/PM.",
+        "Las horas leídas de WhatsApp Web se convierten a 24 h aunque el equipo muestre «p. m.».",
+        "«Detener a las» del masivo se escribe como HH:MM en 24 h (antes dependía del reloj del equipo)."
+      ]
+    },
+    {
       "version": "3.0.149",
       "fecha": "2026-12-25",
       "cambios": [

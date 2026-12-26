@@ -18,7 +18,7 @@ const PERIODOS = [['hoy', 'Hoy'], ['ayer', 'Ayer'], ['7', '7 días'], ['30', '30
 const ORIGENES = [['', 'Todo'], ['uno a uno', 'Uno a uno'], ['masivo', 'Masivo (recorrido)'], ['sin', 'Sin dato (antes del 23-12)']];
 const claseDe = (i) => (i.tipo === 'tipificacion' ? 'tipificacion' : CANALES[i.canal] ? i.canal : 'sistema');
 const dia = (iso) => new Date(iso).toLocaleDateString('sv-SE');
-const hora = (iso) => new Date(iso).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+const hora = (iso) => new Date(iso).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
 const diaLargo = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
 
 function desde(periodo) {
@@ -113,7 +113,7 @@ export default function Actividad() {
           <button type="button" className="btn pri" onClick={() => enviarCola('')}><Icono n="whatsapp" t={16} /> Enviar todos</button></header>
         {avisoCola && <p className="act-cola-aviso">{avisoCola}</p>}
         <ul>{cola.map((x) => <li key={x.telefono}>
-          <div><b>{x.nombre || x.telefono}</b><span>{[x.carrera, x.telefono, x.fecha && `en cola desde ${new Date(x.fecha).toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}`, x.intentos ? '1 intento fallido' : ''].filter(Boolean).join(' · ')}</span></div>
+          <div><b>{x.nombre || x.telefono}</b><span>{[x.carrera, x.telefono, x.fecha && `en cola desde ${new Date(x.fecha).toLocaleString('es-CL', { day: '2-digit', month: 'short', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}`, x.intentos ? '1 intento fallido' : ''].filter(Boolean).join(' · ')}</span></div>
           <button type="button" className="btn" onClick={() => enviarCola(x.telefono)}><Icono n="enviar" t={15} /> Enviar</button>
         </li>)}</ul>
       </section>}

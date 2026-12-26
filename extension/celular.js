@@ -128,7 +128,8 @@ export async function subirCelular(interactivo = false, forzar = false) {
   if (!interactivo && !c.conectado) await chrome.storage.local.set({ admisiongoCelular: { ...c, intento: Date.now() } });
   try {
     const tk = await token(interactivo);
-    const cuerpo = JSON.stringify(await armarResumen());
+    // Horas siempre en 24 h aunque alguna fuente traiga «a. m./p. m.».
+    const cuerpo = JSON.stringify(await armarResumen()).replace(/(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap])\.?\s*m\.?/gi, (_, h, m, ap) => `${String((Number(h) % 12) + (/p/i.test(ap) ? 12 : 0)).padStart(2, '0')}:${m}`);
     let id = c.archivo;
     if (!id) {
       const l = await api(tk, `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent(`name='${ARCHIVO}'`)}&fields=files(id)`);
@@ -385,7 +386,7 @@ chrome.storage.onChanged.addListener(async (c, area) => {
     const k = `${x.telefono}|${x.vista}`;
     if (convVistas.has(k)) continue;
     convVistas.add(k);
-    const lineas = (x.mensajes || []).map((m) => `${m.dir === 'out' ? 'Tú' : 'Cliente'}${m.fecha ? ` (${new Date(m.fecha).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })})` : ''}: ${m.texto}`).join('\n');
+    const lineas = (x.mensajes || []).map((m) => `${m.dir === 'out' ? 'Tú' : 'Cliente'}${m.fecha ? ` (${new Date(m.fecha).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })})` : ''}: ${m.texto}`).join('\n');
     await alHistorial({ id: `conv|${x.telefono}|${String(x.vista).slice(0, 40)}`, canal: 'whatsapp', nombre: '', telefono: x.telefono, asunto: `Conversación de WhatsApp Web leída · ${(x.etiquetas || []).join(', ') || 'sin etiqueta'}`, contenido: lineas.slice(0, 3000), fecha: new Date().toISOString(), etiquetas: x.etiquetas || [] });
   }
   clearTimeout(globalThis.__subirConv); globalThis.__subirConv = setTimeout(() => subirCelular(false), 20000);

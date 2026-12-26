@@ -29,7 +29,7 @@ const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP',
 export const pesos = (n) => (n === null || n === undefined || n === '' ? null : clp.format(Number(n)));
 
 export const fecha = (d) => (d ? new Date(d).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
-export const fechaHora = (d) => (d ? new Date(d).toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
+export const fechaHora = (d) => (d ? new Date(d).toLocaleString('es-CL', { day: '2-digit', month: 'short', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }) : '');
 
 export const primerNombre = (n) => capitalizar(String(n ?? '').trim().split(/\s+/)[0] ?? '');
 

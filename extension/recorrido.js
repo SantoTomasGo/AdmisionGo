@@ -527,7 +527,7 @@
       if (!p || !mismoTelefono(leadDelPanel(p)?.telefono, lead.telefono)) { log('registro CRM', `${lead.nombre}: no tenía su ficha abierta para revisar la nota; revísalo en el CRM`); return; }
       const muestra = texto.replace(/\s+/g, ' ').slice(0, 60);
       if (muestra && (p.innerText || '').replace(/\s+/g, ' ').includes(muestra)) return;
-      const ahora = new Date().toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const ahora = new Date().toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
       const ok = await C.agregarNotaPanel?.(`${titulo} (${ahora}).\n\n${texto}`.trim());
       log('registro CRM', ok ? `${lead.nombre}: dejé la nota del envío en el CRM` : `${lead.nombre}: NO pude dejar la nota en el CRM; revísalo`);
     } catch (err) { log('registro CRM', `${lead.nombre}: ${err.message}`); }
@@ -620,7 +620,7 @@
   // Se elige antes de partir y se puede cambiar durante la ejecución (botón «⏱ Alto» de la cápsula).
   // Nunca corta un lead a medias: el alto se aplica antes de abrir el siguiente.
   let alto = { fin: 0, leads: 0, texto: '' };
-  const horaCorta = (t) => new Date(t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+  const horaCorta = (t) => new Date(t).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
   // ---------- Proyección de término (Eduardo, 23-12-2026) ----------
   // Con las mismas pausas que aplica turnoWhatsApp (ritmo del día, pausa larga cada 7–13, distracciones) se
   // estima cuánto tarda cada cliente y a qué hora terminaría. Es un promedio: el azar puede mover unos minutos.
@@ -674,7 +674,7 @@
     caja.innerHTML = `<b style="display:block;margin-bottom:6px">⏱ Alto programado</b>
       <label style="display:block;margin:3px 0"><input type="radio" name="ag-alto" value=""> Sin alto: sigue hasta terminar la base</label>
       <label style="display:block;margin:3px 0"><input type="radio" name="ag-alto" value="horas"> Detener después de <select data-a="horas">${[0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6].map((h) => `<option value="${h}">${h} h</option>`).join('')}</select></label>
-      <label style="display:block;margin:3px 0"><input type="radio" name="ag-alto" value="hora"> Detener a las <input data-a="hora" type="time" style="font:13px Arial"></label>
+      <label style="display:block;margin:3px 0"><input type="radio" name="ag-alto" value="hora"> Detener a las <input data-a="hora" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM (24 h)" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" style="font:13px Arial;width:92px"></label>
       <label style="display:block;margin:3px 0"><input type="radio" name="ag-alto" value="leads"> Detener después de <input data-a="leads" type="number" min="1" max="500" style="width:60px;font:13px Arial"> leads</label>
       <span style="font-size:12px;color:#4b6b66">Nunca corta un lead a medias: termina el que está y se detiene.</span>`;
     caja.querySelectorAll('input[name="ag-alto"]').forEach((r) => { r.checked = r.value === a.modo; });
@@ -793,7 +793,7 @@
           const caja = document.createElement('div');
           Object.assign(caja.style, { margin: '0 0 14px', padding: '12px 14px', borderRadius: '12px', border: '2px solid #2F8CFF', boxShadow: '0 0 10px 2px rgba(47,140,255,.7), 0 0 24px 6px rgba(47,140,255,.35)' });
           caja.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px"><b style="font-size:15px">${esc(nombre)}</b><span style="font-size:12px;color:#1F5FB8;font-weight:700">${x ? `${esc(x.plantilla)} · ${x.modo === 'remarketing' ? 'Remarketing' : 'Troncal'}` : 'sin plantilla recordada'}</span></div>`
-            + (x ? `${x.asunto ? `<div style="font-size:12.5px;margin-bottom:4px"><b>Asunto:</b> ${esc(x.asunto)}</div>` : ''}<pre style="white-space:pre-wrap;margin:0;max-height:210px;overflow:auto;background:#F2F7FF;border-radius:8px;padding:9px 11px;font:13px/1.45 Arial,sans-serif;color:#1d2b33">${esc(x.texto)}</pre><div style="font-size:11.5px;color:#6b7f8c;margin-top:5px">${x.ejemplo ? `Ejemplo armado con el último lead que viste (${esc(x.ejemplo)}); a cada cliente le llega con sus datos.` : 'Los [campos] se completan con los datos de cada cliente.'} Elegida ${new Date(x.fecha).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}.</div>`
+            + (x ? `${x.asunto ? `<div style="font-size:12.5px;margin-bottom:4px"><b>Asunto:</b> ${esc(x.asunto)}</div>` : ''}<pre style="white-space:pre-wrap;margin:0;max-height:210px;overflow:auto;background:#F2F7FF;border-radius:8px;padding:9px 11px;font:13px/1.45 Arial,sans-serif;color:#1d2b33">${esc(x.texto)}</pre><div style="font-size:11.5px;color:#6b7f8c;margin-top:5px">${x.ejemplo ? `Ejemplo armado con el último lead que viste (${esc(x.ejemplo)}); a cada cliente le llega con sus datos.` : 'Los [campos] se completan con los datos de cada cliente.'} Elegida ${new Date(x.fecha).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}.</div>`
               : '<p style="margin:0;font-size:13px;color:#8a3b22">AdmisionGo todavía no tiene una plantilla recordada para este canal. Presiona «Cambiar» y elígela.</p>');
           const cambiar = boton('Cambiar parámetros', '#2F8CFF'); cambiar.style.marginTop = '8px';
           cambiar.onclick = () => esperarCambio(canal, nombre);
@@ -995,7 +995,7 @@
   function mostrarResumen(r) {
     guardar('admisiongoUltimoResumen', r);
     document.getElementById('ag-resumen')?.remove();
-    const hora = (t) => new Date(t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+    const hora = (t) => new Date(t).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
     const min = Math.max(1, Math.round((r.fin - r.inicio) / 60000));
     const filasR = [
       ['Clientes trabajados', r.leads], ['WhatsApp Web enviados', r.web], ['WhatsApp Web en cola', r.cola], ['WhatsApp del CRM enviados', r.crm],
@@ -1090,7 +1090,7 @@
       Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: 2147483647, background: 'rgba(0,30,26,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Arial,sans-serif' });
       const v = document.createElement('div');
       Object.assign(v.style, { width: 'min(460px, 92vw)', maxHeight: '92vh', overflowY: 'auto', background: '#fff', color: '#00362F', borderRadius: '16px', padding: '22px 24px', boxShadow: '0 20px 60px #0006', borderTop: '6px solid #F26549' });
-      const fechaHora = (t) => new Date(t).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const fechaHora = (t) => new Date(t).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
       v.innerHTML = `<h2 style="margin:0 0 4px;font:700 20px Arial">WhatsApp pendientes</h2>
         <p style="margin:0 0 10px;color:#4b6b66">${cola.length} lead(s) en cola. Busco cada uno en el buscador del CRM, envío el WhatsApp Web con el ritmo de siempre (mismo tope diario) y lo tipifico.</p>`;
       const lista = document.createElement('div');

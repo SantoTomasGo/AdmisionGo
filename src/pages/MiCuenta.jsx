@@ -61,7 +61,7 @@ export default function MiCuenta() {
     try {
       const texto = await f.text();
       const r = resumenRespaldo(texto);
-      const fecha = r.fecha ? new Date(r.fecha).toLocaleString('es-CL') : 'sin fecha';
+      const fecha = r.fecha ? new Date(r.fecha).toLocaleString('es-CL', { hourCycle: 'h23' }) : 'sin fecha';
       if (!window.confirm(`Respaldo del ${fecha}: ${r.postulantes} postulantes, ${r.interacciones} contactos y ${r.config} ajustes.\n\nSe UNE con lo que hay en este computador (no se borra nada). Los postulantes repetidos (mismo RUT o teléfono) quedan una sola vez, con todos sus contactos. ¿Unirlo?`)) return;
       const n = importarRespaldo(texto); avisar(`Respaldo unido: ${n.nuevos} postulantes nuevos, ${n.unidos} unificados y ${n.contactos} contactos agregados`); setTimeout(() => window.location.reload(), 900);
     } catch (err) { avisar(err.message); }

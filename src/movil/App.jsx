@@ -525,7 +525,7 @@ export default function App() {
       const s = await sincronizar(); if (s.subidos) setSync(`${s.subidos} gestión(es) enviada(s) al PC`);
       const nuevas = (r?.ordenes || []).filter((o) => !vistasOrdenes.has(o.id));
       nuevas.forEach((o) => { vistasOrdenes.add(o.id); if (Date.now() - o.t < 30 * 60000) anotar(`PC: «${NOMBRE_ORDEN[o.accion] || o.accion}${o.nombre ? ` · ${o.nombre}` : ''}» → ${o.msg}`, o.ok ? 'ok' : 'error'); });
-      anotar(`Sincronizado en ${Math.round((Date.now() - t0) / 100) / 10} s · resumen del PC de las ${r?.fecha ? new Date(r.fecha).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) : '—'}${r?.masivo?.error ? ` · CRM: ${r.masivo.error}` : ''} · ${d?.clientes?.length || 0} clientes${s.subidos ? ` · ${s.subidos} gestión(es) subidas` : ''}`, 'ok');
+      anotar(`Sincronizado en ${Math.round((Date.now() - t0) / 100) / 10} s · resumen del PC de las ${r?.fecha ? new Date(r.fecha).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }) : '—'}${r?.masivo?.error ? ` · CRM: ${r.masivo.error}` : ''} · ${d?.clientes?.length || 0} clientes${s.subidos ? ` · ${s.subidos} gestión(es) subidas` : ''}`, 'ok');
     } catch (e) { setError(e.message); anotar(`Error al sincronizar: ${e.message}`, 'error'); }
     setCargando(false);
   }, []);
@@ -547,7 +547,7 @@ export default function App() {
     <div className="mv">
       <header className="mv-top">
         <img src="../logos/admisiongo-icono.png" alt="" />
-        <div><b>AdmisionGo Móvil <span className="mv-ver">Web {__VERSION_WEB__}{res?.ext ? ` · Ext PC ${res.ext}` : ''}</span></b><small>{cargando ? 'Sincronizando…' : res?.fecha ? `PC al día ${hace(res.fecha)} (${new Date(res.fecha).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })})` : datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small></div>
+        <div><b>AdmisionGo Móvil <span className="mv-ver">Web {__VERSION_WEB__}{res?.ext ? ` · Ext PC ${res.ext}` : ''}</span></b><small>{cargando ? 'Sincronizando…' : res?.fecha ? `PC al día ${hace(res.fecha)} (${new Date(res.fecha).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })})` : datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small></div>
         {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
       </header>
       <main className="mv-main">

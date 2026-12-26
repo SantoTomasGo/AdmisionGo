@@ -465,6 +465,8 @@
     }
     return false;
   });
+  // Horas siempre en 24 h: WhatsApp puede mostrar «9:15 p. m.» según el idioma del equipo.
+  const a24 = (t) => String(t || '').replace(/(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap])\.?\s*m\.?/gi, (_, h, m, ap) => { let n = Number(h) % 12; if (/p/i.test(ap)) n += 12; return `${String(n).padStart(2, '0')}:${m}`; });
   // ---------- Barrido de WhatsApp Web (Eduardo, 25-12-2026) ----------
   // Abre chat por chat (solo lectura), lee la conversación, la clasifica con etiquetas y la deja en
   // admisiongoConversaciones para AdmisionGo y el celular. Nunca escribe ni envía. Se detiene si llega un
@@ -497,13 +499,13 @@
     const spans = Array.from(f.querySelectorAll('span[title]'));
     const titulo = (spans[0]?.getAttribute('title') || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
     const textos = (f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);
-    const hora = textos.find((x) => fechaFila(x)) || '';
+    const hora = a24(textos.find((x) => fechaFila(x)) || '');
     const noLeidos = Number((f.querySelector('[aria-label*="no leído"], [aria-label*="unread"]')?.textContent || '').replace(/\D/g, '')) || 0;
     const vista = (spans[1]?.getAttribute('title') || '').trim();
     return { titulo, hora, fecha: fechaFila(hora), noLeidos, vista, clave: `${titulo}|${vista}` };
   };
   const leerMensajes = () => Array.from(document.querySelectorAll('#main [data-pre-plain-text]')).slice(-40).map((e) => {
-    const pre = e.getAttribute('data-pre-plain-text') || '';
+    const pre = a24(e.getAttribute('data-pre-plain-text') || '');
     const m = pre.match(/\[(\d{1,2}:\d{2})[^,]*,\s*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})\]/);
     const fecha = m ? new Date(Number(m[4].length === 2 ? `20${m[4]}` : m[4]), Number(m[3]) - 1, Number(m[2]), Number(m[1].split(':')[0]), Number(m[1].split(':')[1])).toISOString() : null;
     const dir = e.closest('.message-out, [data-id^="true_"]') ? 'out' : 'in';
@@ -647,7 +649,7 @@
       const textos = (f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);
       const hora = textos.find((x) => /^(\d{1,2}:\d{2}|ayer|hoy|lunes|martes|miércoles|jueves|viernes|sábado|domingo|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})/i.test(x)) || '';
       const noLeidos = Number((f.querySelector('[aria-label*="no leído"], [aria-label*="unread"]')?.textContent || '').replace(/\D/g, '')) || 0;
-      out.push({ telefono: dig.slice(-9), titulo, texto: vista.slice(0, 400) || textos.slice(2, 4).join(' ').slice(0, 400), hora, noLeidos });
+      out.push({ telefono: dig.slice(-9), titulo, texto: vista.slice(0, 400) || textos.slice(2, 4).join(' ').slice(0, 400), hora: a24(hora), noLeidos });
     }
     return out;
   }
