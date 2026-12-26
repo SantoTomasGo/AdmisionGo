@@ -9,6 +9,7 @@ import Icono from '../components/Icono.jsx';
 import PanelGuia from '../components/PanelGuia.jsx';
 import { TIPOS, generar, ordenarPlantillas, plantillaPara } from '../lib/mensajes.js';
 import { componerFicha, blobABase64, fichaGeneral, ESTILOS_FICHA, ESTILO_FICHA_DEFECTO } from '../lib/ficha.js';
+import { componerCotizacion, nombrePdfCotizacion } from '../lib/cotizacionPdf.js';
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
@@ -474,8 +475,33 @@ export default function Atender() {
     }
   };
 
+  // Cotización (Eduardo, 25-12-2026): sin ficha de imagen; va la cotización en PDF con el mensaje como texto del adjunto.
+  const cotizaEnPdf = tipo === 'propuesta' && Boolean(carrera);
+  const pdfCotizacion = async () => {
+    const blob = await componerCotizacion({ cliente: cli, carrera, valor, condiciones: cond, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, telefono: perfil?.whatsapp || perfil?.telefono, correo: perfil?.correo } });
+    return { blob, nombre: nombrePdfCotizacion(carrera, cli) };
+  };
   async function enviarWsp(turno) {
     avisarFlujo();
+    if (celular && cotizaEnPdf) {
+      const p = await pdfCotizacion().catch(() => null);
+      const c = await compartirEnCelular(texto, [p && new File([p.blob], p.nombre, { type: 'application/pdf' })]);
+      avisar(c.motivo);
+      if (c.ok) await registrar('whatsapp');
+      return;
+    }
+    if (!celular && cotizaEnPdf) {
+      setEnvio({ ok: null, motivo: 'Preparando la cotización en PDF…' });
+      const p = await pdfCotizacion();
+      const documento = { datos: await blobABase64(p.blob), tipo: 'application/pdf', nombre: p.nombre, conTexto: true };
+      if (turno !== cliente.current) return;
+      setEnvio({ ok: null, motivo: 'Abriendo el chat en tu WhatsApp…' });
+      const r = await enviarWhatsApp(cli.telefono, texto, null, documento);
+      if (turno === cliente.current) setEnvio(r);
+      avisar(r.motivo);
+      if (r.ok || r.sinExtension) await registrar('whatsapp');
+      return;
+    }
     if (celular) {
       const archivos = [conFicha && ficha && fichaCarrera && new File([ficha.blob], `${fichaCarrera.nombre}.png`, { type: 'image/png' }), conMalla && malla && new File([malla.blob], malla.nombre, { type: 'application/pdf' })];
       const c = await compartirEnCelular(texto, archivos);

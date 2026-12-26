@@ -317,6 +317,14 @@
     clic(boton);
     const ok = await esperar(() => !caja.isConnected || caja.value === '', 8000);
     setCapsule(ok ? 'nota agregada' : 'aviso', ok ? 'también quedó en «Notas» del lead' : 'revisa que la nota quedó en «Notas»');
+    // Historial completo (Eduardo, 25-12-2026): lo que se registra en el CRM también queda en AdmisionGo y en el celular.
+    if (ok) {
+      const l = leadDelPanel(panel()) || {};
+      const ahora = new Date().toISOString();
+      const item = { id: `nota|${String(l.telefono || l.email || '').replace(/\D/g, '').slice(-9)}|${inicio.slice(0, 30)}|${ahora.slice(0, 16)}`, canal: 'sistema', nombre: l.nombre || '', telefono: l.telefono || '', email: l.email || '', asunto: 'Nota registrada en el CRM', contenido: texto, fecha: ahora };
+      const { admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get('admisiongoRegistroExterno').catch(() => ({}));
+      await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, item].slice(-500) }).catch(() => {});
+    }
     return Boolean(ok);
   }
 

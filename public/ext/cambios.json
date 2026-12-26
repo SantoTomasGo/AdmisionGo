@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.148",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Cotización por WhatsApp: ya no va la ficha de imagen; va la cotización en PDF (valores, descuento, vigencia en horas hábiles, requisitos y tus datos) con el mensaje como texto del adjunto.",
+        "Historial completo en AdmisionGo y en el celular: notas que quedan en el CRM, respuestas enviadas desde el celular y mensajes que te escriben los clientes contactados."
+      ]
+    },
+    {
       "version": "3.0.147",
       "fecha": "2026-12-25",
       "cambios": [

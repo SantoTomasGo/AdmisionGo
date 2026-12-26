@@ -199,6 +199,17 @@ async function alCrm(accion, telefono = '', extra = {}, reintento = false) {
     return alCrm(accion, telefono, extra, true);
   }
 }
+// Historial completo (Eduardo, 25-12-2026): respuestas y mensajes del cliente quedan en AdmisionGo y en el celular.
+let filaHistorial = Promise.resolve();
+export function alHistorial(item) {
+  // De a uno: dos registros seguidos no se pisan.
+  filaHistorial = filaHistorial.then(async () => {
+    const { admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get('admisiongoRegistroExterno').catch(() => ({}));
+    if (cola.some((x) => x.id === item.id)) return;
+    await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, { fecha: new Date().toISOString(), ...item }].slice(-500) }).catch(() => {});
+  }).catch(() => {});
+  return filaHistorial;
+}
 function registrarLog(pagina, detail) {
   chrome.storage.local.get('admisiongoLog').then(({ admisiongoLog: l = [] }) => chrome.storage.local.set({ admisiongoLog: [...l, { t: Date.now(), pagina, stage: 'celular', detail }].slice(-200) })).catch(() => {});
 }
@@ -235,6 +246,7 @@ async function ejecutarOrden(o) {
       const w = { id: `movil-${Date.now()}`, telefono: `56${t9}`, texto, nombre: o.nombre || '' };
       const r = await conPlazo(globalThis.ejecutarWhatsApp(w), 120000);
       registrarLog('celular', `respuesta a ${o.nombre || t9} preparada en WhatsApp Web y enviada`);
+      await alHistorial({ id: `resp-wsp|${t9}|${Date.now()}`, canal: 'whatsapp', nombre: o.nombre || '', telefono: t9, asunto: 'Respuesta desde AdmisionGo Móvil (WhatsApp Web)', contenido: texto, origen: 'movil' });
       setTimeout(() => subirCelular(false), 30000);
       return { ok: true, msg: `respuesta enviada por WhatsApp Web${r?.motivo ? ` (${r.motivo})` : ''}` };
     } catch (e) {
@@ -256,7 +268,7 @@ async function ejecutarOrden(o) {
     await new Promise((r) => setTimeout(r, 3000));
     const r = await conPlazo(chrome.tabs.sendMessage(tab.id, { tipo: 'st-responder', texto }), 45000).catch((e) => ({ error: `el chat no respondió (${e.message})` }));
     setTimeout(() => chrome.tabs.update(tab.id, { url: 'https://www.crmstol.com/remarketing' }).catch(() => {}), 4000);
-    if (r?.ok) registrarLog('celular', `respuesta enviada a ${o.nombre || t9} por el chat del CRM`);
+    if (r?.ok) { registrarLog('celular', `respuesta enviada a ${o.nombre || t9} por el chat del CRM`); await alHistorial({ id: `resp-crm|${t9}|${Date.now()}`, canal: 'whatsapp', nombre: o.nombre || '', telefono: t9, asunto: 'Respuesta desde AdmisionGo Móvil (WhatsApp del CRM)', contenido: texto, origen: 'movil' }); }
     return r || { error: 'sin respuesta del chat' };
   }
   if (o.accion === 'encolar') {
@@ -326,6 +338,17 @@ chrome.runtime.onMessage.addListener((m, _s, respond) => {
 // Cuando un cliente escribe (WhatsApp Web o revisión del CRM) el resumen sube al tiro, sin esperar los 10 min
 // (máximo una vez cada 90 s), para que el aviso llegue rápido al celular.
 let subidaPorAviso = 0;
+chrome.storage.onChanged.addListener((ch, area) => {
+  if (area !== 'local') return;
+  const nuevos = [...(ch.admisiongoRespuestasWsp?.newValue?.leads || []).map((l) => ({ ...l, via: 'WhatsApp Web' })), ...(ch.admisiongoRespuestasCrm?.newValue?.leads || []).map((l) => ({ ...l, via: 'WhatsApp del CRM' }))];
+  if (!nuevos.length) return;
+  chrome.storage.local.get('admisiongoTrabajados').then(({ admisiongoTrabajados: trab = {} }) => { for (const l of nuevos) {
+    const t9 = String(l.telefono || '').replace(/\D/g, '').slice(-9);
+    const texto = String(l.texto || '').trim();
+    if (t9.length !== 9 || !texto || !trab[t9]) continue; // solo clientes que hemos contactado
+    alHistorial({ id: `in|${t9}|${texto.slice(0, 40)}`, canal: 'whatsapp', nombre: l.nombre || '', telefono: t9, asunto: `El cliente escribió (${l.via})`, contenido: texto, entrante: true });
+  } }).catch(() => {});
+});
 chrome.storage.onChanged.addListener((c, area) => {
   if (area !== 'local' || !(c.admisiongoRespuestasWsp || c.admisiongoRespuestasCrm)) return;
   const espera = Math.max(5000, subidaPorAviso + 90000 - Date.now());

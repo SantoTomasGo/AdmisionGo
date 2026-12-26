@@ -317,7 +317,16 @@
     await cerrarVistaPrevia(p.id);
     await openChat(p.id, number, p.chatAbierto);
     await clearDraft(p.id);
-    if (p.imagen?.datos) {
+    if (p.documento?.datos && p.documento.conTexto) {
+      // Cotización en PDF (25-12-2026): el documento abre su vista previa con campo de texto; ahí va el mensaje,
+      // así llega en un solo envío (PDF + texto).
+      await attachFile(p.id, p.documento, 'la cotización PDF');
+      const caption = await wait(captionBox, 15000);
+      if (!caption) throw new Error('WhatsApp no mostró el campo de texto del PDF');
+      if (!await write(caption, solicitud.texto || '')) throw new Error('No pude escribir el texto junto al PDF');
+      if (comparableText(valueOf(caption)) !== comparableText(solicitud.texto || '')) throw new Error('WhatsApp no dejó un solo texto con el PDF; no enviaré');
+      report(p.id, '8/8', 'cotización PDF y texto preparados en un solo mensaje; presiona Enviar');
+    } else if (p.imagen?.datos) {
       // La imagen abre la vista previa con su propio campo de caption. Escribimos
       // ahí y nunca en el footer antes de pegar la imagen: así WhatsApp recibe
       // una sola composición y no duplica el texto como segundo mensaje.
@@ -336,7 +345,7 @@
       if (comparableText(valueOf(box)) !== comparableText(solicitud.texto || '')) throw new Error('WhatsApp no dejó un solo texto; no enviaré');
       report(p.id, '8/8', 'texto preparado; revisa y presiona Enviar');
     }
-    if (p.documento?.datos) report(p.id, 'texto enviado; puedes preparar la malla');
+    if (p.documento?.datos && !p.documento.conTexto) report(p.id, 'texto enviado; puedes preparar la malla');
     // Se ofrece tipificar ya (por si la detección del envío falla); al detectar el envío se confirma.
     chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'whatsapp', preparado: true, id: p.id, telefono: p.telefono, texto: solicitudTexto.get(p.id) || '' }).catch(() => {});
     const bajaVista = bajaEnChat();
