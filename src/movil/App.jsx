@@ -367,8 +367,13 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
   }, [inicial, plantillas.length]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!carreras.length) return;
-    const c = carreras.find((x) => x.id === inicial?.carrera_id) || (cli.carrera ? carreras.find((x) => fichaDe(x) && fichaDe(x) === fichaDe({ nombre: cli.carrera })) : null);
-    if (c) setCarreraId(c.id);
+    // La carrera viene en «inicial» (cliente, aviso 🔔 o PC): cli aún no se actualiza en este mismo render.
+    const nombre = inicial?.carrera || cli.carrera || '';
+    const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(online|carrera|cft|ip|ust)\b/g, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const c = carreras.find((x) => x.id === inicial?.carrera_id)
+      || (nombre ? carreras.find((x) => fichaDe(x) && fichaDe(x) === fichaDe({ nombre })) : null)
+      || (nombre ? carreras.find((x) => norm(x.nombre) === norm(nombre)) : null);
+    setCarreraId(c ? c.id : '');
   }, [carreras, inicial]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setValores([]); if (carreraId) catalogo.valores(carreraId).then(setValores).catch(() => {}); }, [carreraId]);
 
