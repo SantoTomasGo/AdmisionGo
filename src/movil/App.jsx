@@ -337,8 +337,9 @@ function Registrar({ cli, alListo, orden }) {
 
 function Cliente({ cli, volver, atender, alRegistrar, orden, desde = 'Clientes' }) {
   const [form, setForm] = useState(false);
-  const propios = locales().filter((x) => nueve(x.telefono) === nueve(cli.telefono) && nueve(cli.telefono));
-  const hist = [...(cli.hist || []).map((h) => ({ f: h.f, c: h.c, k: h.k, a: h.a, t: h.t })), ...propios.map((x) => ({ f: x.fecha, c: x.canal, a: x.asunto, t: x.contenido, movil: true, subido: x.subido, nota: x.subido ? 'Registrado en el celular' : 'En el celular, se sube al conectar' }))]
+  const yaEnHist = new Set((cli.hist || []).map((h) => h.id).filter(Boolean));
+  const propios = locales().filter((x) => nueve(x.telefono) === nueve(cli.telefono) && nueve(cli.telefono) && !yaEnHist.has(x.id));
+  const hist = [...(cli.hist || []).map((h) => ({ f: h.f, c: h.c, k: h.k, a: h.a, t: h.t, nota: h.nota })), ...propios.map((x) => ({ f: x.fecha, c: x.canal, a: x.asunto, t: x.contenido, movil: true, subido: x.subido, nota: x.subido ? 'Registrado en el celular' : 'En el celular, se sube al conectar' }))]
     .sort((a, b) => String(b.f).localeCompare(String(a.f)));
   const etapa = ETAPA[cli.estado];
   const baja = /NO CONTACTAR/i.test(cli.obs || '') || cli.estado === 'descartado';
@@ -511,13 +512,38 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
   );
 }
 
+// Registro único: el historial de cada cliente sale del registro en la nube (todas las fuentes, completo)
+// más lo registrado en este celular que aún no sube. Si el registro todavía no existe, se usa la copia del PC.
+function combinar(datos, registro) {
+  if (!datos) return datos;
+  const items = registro?.items || [];
+  const pendientes = locales().filter((x) => !x.subido).map((x) => ({ id: x.id, f: x.fecha, c: x.canal, a: x.asunto, t: x.contenido, tel: nueve(x.telefono), em: String(x.email || '').toLowerCase(), movil: true }));
+  if (!items.length && !pendientes.length) return datos;
+  const ids = new Set(items.map((x) => x.id));
+  const todos = [...items, ...pendientes.filter((x) => !ids.has(x.id))];
+  const porTel = new Map(); const porMail = new Map();
+  for (const x of todos) { if (x.tel) (porTel.get(x.tel) || porTel.set(x.tel, []).get(x.tel)).push(x); else if (x.em) (porMail.get(x.em) || porMail.set(x.em, []).get(x.em)).push(x); }
+  const clientes = (datos.clientes || []).map((c) => {
+    const t9 = nueve(c.telefono); const em = String(c.email || '').trim().toLowerCase();
+    const propios = [...(t9 ? porTel.get(t9) || [] : []), ...(em ? porMail.get(em) || [] : [])];
+    if (!propios.length) return c;
+    const hist = propios.map((x) => ({ id: x.id, f: x.f, c: x.c, k: x.k, a: x.a, t: x.t, movil: x.movil, nota: x.movil ? 'En el celular, se sube al conectar' : '' })).sort((a, b) => String(b.f).localeCompare(String(a.f)));
+    return { ...c, hist };
+  });
+  return { ...datos, clientes, registro: items.length };
+}
+
 // ---------- App ----------
 export default function App() {
   const [listo, setListo] = useState(tieneToken());
   const [error, setError] = useState('');
   const [tab, setTab] = useState(() => sessionStorage.getItem('mv-tab') || 'hoy');
   const [res, setRes] = useState(null);
-  const [datos, setDatos] = useState(null);
+  const [datosPc, setDatosPc] = useState(null);
+  const [registro, setRegistro] = useState(null);
+  const [revLocal, setRevLocal] = useState(0);
+  const datos = useMemo(() => combinar(datosPc, registro), [datosPc, registro, revLocal]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [ultimaSinc, setUltimaSinc] = useState(0);
   const [cliente, setCliente] = useState(null);
   const [aAtender, setAAtender] = useState(null);
   const [cargando, setCargando] = useState(false);
@@ -527,17 +553,18 @@ export default function App() {
   const [filtroCli, setFiltroCli] = useState('hoy');
   const [desde, setDesde] = useState('clientes'); // pestaña desde donde se abrió la ficha
 
-  const cargar = useCallback(async () => {
-    setCargando(true); setError('');
+  const cargar = useCallback(async (modo) => {
+    const auto = modo === 'auto'; // sondeo de cada minuto: no llena la bitácora
+    if (!auto) setCargando(true); setError('');
     const t0 = Date.now();
-    anotar('Sincronizando con tu Drive…');
+    if (!auto) anotar('Sincronizando con tu Drive…');
     try {
-      const [r, d] = await Promise.all([leer('admisiongo-celular.json'), leer('admisiongo-clientes.json')]);
-      setRes(r); setDatos(d);
+      const [r, d, reg] = await Promise.all([leer('admisiongo-celular.json'), leer('admisiongo-clientes.json'), leer('admisiongo-registro.json').catch(() => null)]);
+      setRes(r); setDatosPc(d); if (reg) setRegistro(reg); setUltimaSinc(Date.now());
       const s = await sincronizar(); if (s.subidos) setSync(`${s.subidos} gestión(es) enviada(s) al PC`);
       const nuevas = (r?.ordenes || []).filter((o) => !vistasOrdenes.has(o.id));
       nuevas.forEach((o) => { vistasOrdenes.add(o.id); if (Date.now() - o.t < 30 * 60000) anotar(`PC: «${NOMBRE_ORDEN[o.accion] || o.accion}${o.nombre ? ` · ${o.nombre}` : ''}» → ${o.msg}`, o.ok ? 'ok' : 'error'); });
-      anotar(`Sincronizado en ${Math.round((Date.now() - t0) / 100) / 10} s · resumen del PC de las ${r?.fecha ? new Date(r.fecha).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }) : '—'}${r?.masivo?.error ? ` · CRM: ${r.masivo.error}` : ''} · ${d?.clientes?.length || 0} clientes${s.subidos ? ` · ${s.subidos} gestión(es) subidas` : ''}`, 'ok');
+      if (!auto || s.subidos) anotar(`Sincronizado en ${Math.round((Date.now() - t0) / 100) / 10} s · resumen del PC de las ${r?.fecha ? new Date(r.fecha).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }) : '—'}${r?.masivo?.error ? ` · CRM: ${r.masivo.error}` : ''} · ${d?.clientes?.length || 0} clientes${s.subidos ? ` · ${s.subidos} gestión(es) subidas` : ''}`, 'ok');
     } catch (e) { setError(e.message); anotar(`Error al sincronizar: ${e.message}`, 'error'); }
     setCargando(false);
   }, []);
@@ -546,20 +573,28 @@ export default function App() {
   useEffect(() => { if (listo) cargar(); }, [listo, cargar]);
   useEffect(() => { sessionStorage.setItem('mv-tab', tab); window.scrollTo(0, 0); }, [tab, cliente]);
   // Cada 5 minutos con la app abierta: vuelve a leer y sube lo pendiente.
-  useEffect(() => { if (!listo) return undefined; const t = setInterval(cargar, 5 * 60000); return () => clearInterval(t); }, [listo, cargar]);
+  useEffect(() => {
+    if (!listo) return undefined;
+    // Sincronía total: cada minuto con la app a la vista y al volver a ella (solo baja lo que cambió).
+    const t = setInterval(() => { if (!document.hidden) cargar('auto'); }, 60000);
+    const v = () => { if (!document.hidden) cargar('auto'); };
+    document.addEventListener('visibilitychange', v);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', v); };
+  }, [listo, cargar]);
   const { orden, aviso: avisoOrden } = useOrden(cargar);
   const irAtender = (c) => { setAAtender({ ...c }); setCliente(null); setTab('atender'); };
   const ir = (t, filtro) => { if (filtro) setFiltroCli(filtro); setCliente(null); setTab(t); };
   const abrirCliente = (c) => { setDesde(tab); setCliente(c); };
   const nMensajes = listo ? sinRevisar(res, datos) : 0;
-  const alRegistrar = () => { setRev((x) => x + 1); sincronizar().then((s) => setSync(s.subidos ? 'Gestión guardada y enviada al PC' : '')).catch(() => setSync('Gestión guardada en el celular; se enviará al PC al tener señal')); };
+  const alRegistrar = () => { setRev((x) => x + 1); setRevLocal((x) => x + 1); sincronizar().then((s) => setSync(s.subidos ? 'Gestión guardada y enviada al PC' : '')).catch(() => setSync('Gestión guardada en el celular; se enviará al PC al tener señal')); };
   const pendientes = locales().filter((x) => !x.subido).length;
 
   return (
     <div className="mv">
       <header className="mv-top">
         <img src="../logos/admisiongo-icono.png" alt="" />
-        <div><b>AdmisionGo Móvil <span className="mv-ver">Web {__VERSION_WEB__}{res?.ext ? ` · Ext PC ${res.ext}` : ''}</span></b><small>{cargando ? 'Sincronizando…' : res?.fecha ? `PC al día ${hace(res.fecha)} (${new Date(res.fecha).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })})` : datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small></div>
+        <div><b>AdmisionGo Móvil <span className="mv-ver">Web {__VERSION_WEB__}{res?.ext ? ` · Ext PC ${res.ext}` : ''}</span></b><small>{cargando ? 'Sincronizando…' : res?.fecha ? `PC al día ${hace(res.fecha)} (${new Date(res.fecha).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })})` : datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small>
+          {listo && <small className="mv-sinc">☁ {datos?.registro ? `${datos.registro} gestiones en la nube` : 'registro en la nube aún no creado'}{res?.sincronia?.subido ? ` · nube ${new Date(res.sincronia.subido).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}` : ''}{ultimaSinc ? ` · revisado ${new Date(ultimaSinc).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}` : ''}{pendientes ? ' · ⏳ falta subir lo del celular' : ' · ✓ al día'}</small>}</div>
         {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
       </header>
       <main className="mv-main">

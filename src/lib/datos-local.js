@@ -187,6 +187,8 @@ function guardar() { try { crudo = JSON.stringify(db); localStorage.setItem(CLAV
 const r = (x) => Promise.resolve(copia(x));
 const porTexto = (k) => (a, b) => String(a[k] ?? '').localeCompare(String(b[k] ?? ''), 'es');
 const CATALOGO = ['carreras', 'valores', 'beneficios', 'conocimiento', 'plantillas'];
+// Sincronía total (25-12-2026): cada cambio avisa para que el registro en la nube se actualice al tiro.
+function avisarCambio() { try { window.dispatchEvent(new Event('st-datos-cambio')); } catch { /* sin ventana */ } }
 function upsert(tabla, fila, extra = {}) {
   const d = cargar();
   if (CATALOGO.includes(tabla)) extra = { ...extra, local: true };
@@ -275,7 +277,7 @@ export const postulantes = {
     const fila = { ...p, rut: normalizarRut(p.rut), ...(p.nombre ? { nombre: capitalizar(p.nombre) } : {}) };
     delete fila.carreras;
     for (const k of Object.keys(fila)) if (fila[k] === '') fila[k] = null;
-    return upsert('postulantes', fila, fila.id ? {} : { owner: 'local' });
+    const x = upsert('postulantes', fila, fila.id ? {} : { owner: 'local' }); avisarCambio(); return x;
   },
   borrar: (id) => borrar('postulantes', id),
 };
@@ -287,7 +289,7 @@ export const interacciones = {
   // Última gestión de cada postulante (para la planilla de seguimiento).
   conteos: () => { const m = {}; for (const i of cargar().interacciones) m[i.postulante_id] = (m[i.postulante_id] ?? 0) + 1; return r(m); },
   ultimas: () => { const m = {}; for (const i of cargar().interacciones) if (!m[i.postulante_id] || i.created_at > m[i.postulante_id].created_at) m[i.postulante_id] = i; return r(m); },
-  registrar: (i) => upsert('interacciones', i, { owner: 'local' }),
+  registrar: (i) => { const x = upsert('interacciones', i, { owner: 'local' }); avisarCambio(); return x; },
   // Todas las gestiones con el nombre del postulante (vista «Actividad»).
   todas: () => { const d = cargar(); const pm = new Map(d.postulantes.map((p) => [p.id, p])); return r([...d.interacciones].sort((a, b) => b.created_at.localeCompare(a.created_at)).map((i) => ({ ...i, postulante: pm.get(i.postulante_id) ?? null }))); },
 };

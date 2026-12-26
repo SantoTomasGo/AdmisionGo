@@ -2,6 +2,15 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.152",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Registro único en tu Drive: todas las gestiones de AdmisionGo del PC, de la extensión (CRM, WhatsApp Web, barrido, tipificaciones) y del celular quedan en un solo archivo, mezcladas sin duplicar y sin borrar nunca nada.",
+        "Sincronía cada minuto: el PC sube los cambios a los pocos segundos de ocurrir y el celular revisa cada minuto (y al volver a abrirlo), bajando solo lo que cambió.",
+        "El celular muestra el historial completo de cada cliente desde ese registro (antes solo las últimas 60 gestiones) y en la cabecera indica cuántas gestiones hay en la nube y si está al día."
+      ]
+    },
+    {
       "version": "3.0.151",
       "fecha": "2026-12-25",
       "cambios": [

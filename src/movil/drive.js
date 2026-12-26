@@ -53,10 +53,17 @@ async function idDe(nombre, crear = false) {
   return id;
 }
 
-// Lee un JSON del Drive privado (null si todavía no existe).
+// Lee un JSON del Drive privado (null si todavía no existe). Primero pregunta la versión del archivo (pocos
+// bytes) y solo lo descarga si cambió: así el celular puede revisar cada minuto sin gastar datos.
+const cache = {};
 export async function leer(nombre) {
   const id = await idDe(nombre);
-  return id ? api(`${BASE}/${id}?alt=media`) : null;
+  if (!id) return null;
+  const v = (await api(`${BASE}/${id}?fields=version,modifiedTime`))?.version;
+  if (v && cache[nombre]?.v === v) return cache[nombre].datos;
+  const datos = await api(`${BASE}/${id}?alt=media`);
+  cache[nombre] = { v, datos };
+  return datos;
 }
 
 export async function escribir(nombre, datos) {

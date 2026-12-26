@@ -161,12 +161,24 @@ function Plataforma() {
       const perfil = { nombre: pf?.nombre || '', cargo: pf?.cargo || '', telefono: pf?.telefono || '', whatsapp: pf?.whatsapp || '', correo: pf?.correo || '', institucion_firma: pf?.institucion_firma || '', sede: pf?.sede || '' };
       window.postMessage({ fuente: 'admision-st', tipo: 'respaldo-movil', datos: { fecha: Date.now(), perfil, clientes } }, '*');
     }).catch(() => {});
-    const tm0 = setTimeout(respaldoMovil, 8000);
-    const tm = setInterval(respaldoMovil, 5 * 60000);
+    // Registro único (25-12-2026): TODAS las gestiones, completas y con id estable, para el registro en la nube
+    // que alimenta al celular. El id es el del registro externo si vino de afuera (así no se duplica).
+    const registroTotal = () => Promise.all([postApi.lista(), intApi.todas()]).then(([l, todas]) => {
+      const pm = new Map(l.map((p) => [p.id, p]));
+      const items = todas.map((i) => { const p = pm.get(i.postulante_id) || {}; return { id: i.ext_id || `pc|${i.id}`, f: i.created_at, c: i.canal, k: i.tipo || '', a: i.asunto || '', t: String(i.contenido || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/[ \t]+/g, ' ').trim().slice(0, 4000), tel: String(p.telefono || '').replace(/\D/g, '').slice(-9), em: String(p.email || '').trim().toLowerCase(), n: p.nombre || '' }; });
+      window.postMessage({ fuente: 'admision-st', tipo: 'registro-pc', datos: { fecha: Date.now(), items } }, '*');
+    }).catch(() => {});
+    const sincronia = () => { respaldoMovil(); registroTotal(); };
+    let tc = 0;
+    const alCambiar = () => { clearTimeout(tc); tc = setTimeout(sincronia, 4000); };
+    window.addEventListener('st-datos-cambio', alCambiar);
+    window.addEventListener('st-datos-externos', alCambiar);
+    const tm0 = setTimeout(sincronia, 8000);
+    const tm = setInterval(sincronia, 2 * 60000);
     const t0 = setTimeout(trabajados, 3000);
     const ti = setInterval(trabajados, 5 * 60000);
     window.addEventListener('st-datos-externos', trabajados);
-    return () => { clearTimeout(t0); clearInterval(ti); clearTimeout(tm0); clearInterval(tm); window.removeEventListener('st-datos-externos', trabajados); window.removeEventListener('st-datos-externos', f); window.removeEventListener('message', m); };
+    return () => { clearTimeout(tc); window.removeEventListener('st-datos-cambio', alCambiar); window.removeEventListener('st-datos-externos', alCambiar); clearTimeout(t0); clearInterval(ti); clearTimeout(tm0); clearInterval(tm); window.removeEventListener('st-datos-externos', trabajados); window.removeEventListener('st-datos-externos', f); window.removeEventListener('message', m); };
   }, []);
 
   if (!perfil) return <div className="vacio">Cargando…</div>;

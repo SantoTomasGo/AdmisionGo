@@ -70,6 +70,7 @@ async function armarResumen() {
     revision: s.admisiongoRevision || null,
     respuestasWsp: s.admisiongoRespuestasWsp ? { fecha: s.admisiongoRespuestasWsp.fecha, leads: (s.admisiongoRespuestasWsp.leads || []).slice(0, 40).map((l) => ({ ...l, texto: corto(l.texto, 300) })) } : null,
     masivo: await vistaMasivo(),
+    sincronia: await chrome.storage.local.get(['admisiongoRegistroSubido', 'admisiongoRegistroPc', 'admisiongoRegistroNube', 'admisiongoRegistroExterno']).then((x) => ({ subido: x.admisiongoRegistroSubido || 0, pc: x.admisiongoRegistroPc?.fecha || 0, registro: (x.admisiongoRegistroNube || []).length, porIncorporar: (x.admisiongoRegistroExterno || []).length })).catch(() => null),
     barrido: s.admisiongoBarrido || null,
     conversaciones: Object.values(s.admisiongoConversaciones || {}).sort((a, b) => (b.fecha || 0) - (a.fecha || 0)).slice(0, 400).map((x) => ({ telefono: x.telefono || '', nombre: corto(x.nombre, 50), hora: x.hora || '', fecha: x.fecha || 0, etiquetas: x.etiquetas || [], ultimoIn: corto(x.ultimoIn, 200), ultimo: x.ultimo ? { dir: x.ultimo.dir, texto: corto(x.ultimo.texto, 200) } : null })),
   };
@@ -102,8 +103,10 @@ async function sincronizarMovil(tk) {
     subidos = r.clientes?.length || 0;
   }
   const idr = await idArchivo(tk, REGISTROS, false);
+  let movilItems = [];
   if (idr) {
     const d = await api(tk, `https://www.googleapis.com/drive/v3/files/${idr}?alt=media`).catch(() => ({}));
+    movilItems = d.items || [];
     const vistos = new Set(s.admisiongoMovilVistos || []);
     const nuevos = (d.items || []).filter((x) => x?.id && !vistos.has(x.id));
     if (nuevos.length) {
@@ -116,7 +119,8 @@ async function sincronizarMovil(tk) {
       traidos = nuevos.length;
     }
   }
-  return { subidos, traidos };
+  const reg = await sincronizarRegistro(tk, movilItems).catch((e) => ({ error: e.message }));
+  return { subidos, traidos, ...reg };
 }
 
 export async function subirCelular(interactivo = false, forzar = false) {
@@ -399,4 +403,46 @@ chrome.storage.onChanged.addListener(async (c, area) => {
     await alHistorial({ id: `conv|${x.telefono}|${String(x.vista).slice(0, 40)}`, canal: 'whatsapp', nombre: '', telefono: x.telefono, asunto: `Conversación de WhatsApp Web leída · ${(x.etiquetas || []).join(', ') || 'sin etiqueta'}`, contenido: lineas.slice(0, 3000), fecha: new Date().toISOString(), etiquetas: x.etiquetas || [] });
   }
   clearTimeout(globalThis.__subirConv); globalThis.__subirConv = setTimeout(() => subirCelular(false), 20000);
+});
+
+// ---------- Registro único en la nube (Eduardo, 25-12-2026: «sincronía total, sin inconsistencias») ----------
+// admisiongo-registro.json (Drive privado) = TODAS las gestiones de todas las fuentes, mezcladas por id y nunca
+// borradas: AdmisionGo del PC (admisiongoRegistroPc), lo que la extensión detecta o hace (admisiongoRegistroExterno,
+// aunque AdmisionGo todavía no lo haya incorporado) y lo registrado en el celular (admisiongo-movil-registros.json).
+// Lo escribe solo el PC; el celular lo lee y le suma lo suyo aún no subido. Se revisa cada minuto.
+const REGISTRO = 'admisiongo-registro.json';
+const nueveDe = (t) => String(t || '').replace(/\D/g, '').slice(-9);
+const deExterno = (x) => ({ id: x.id, f: x.fecha, c: x.canal, k: x.tipificacion ? 'tipificacion' : '', a: x.asunto || '', t: String(x.contenido || '').slice(0, 4000), tel: nueveDe(x.telefono), em: String(x.email || '').trim().toLowerCase(), n: x.nombre || '', o: x.origen || 'pc' });
+async function sincronizarRegistro(tk, movilItems = null) {
+  const s = await chrome.storage.local.get(['admisiongoRegistroPc', 'admisiongoRegistroExterno', 'admisiongoRegistroNube', 'admisiongoRegistroFirma']);
+  let base = s.admisiongoRegistroNube;
+  const id = await idArchivo(tk, REGISTRO, true);
+  if (!base) { const d = await api(tk, `https://www.googleapis.com/drive/v3/files/${id}?alt=media`).catch(() => null); base = d?.items || []; }
+  const porId = new Map(base.map((x) => [x.id, x]));
+  for (const x of movilItems || []) if (x?.id && !porId.has(x.id)) porId.set(x.id, { ...deExterno(x), o: 'movil' });
+  for (const x of s.admisiongoRegistroExterno || []) if (x?.id && !porId.has(x.id)) porId.set(x.id, deExterno(x));
+  for (const x of s.admisiongoRegistroPc?.items || []) porId.set(x.id, { ...porId.get(x.id), ...x }); // AdmisionGo manda
+  const items = [...porId.values()].filter((x) => x.f).sort((a, b) => String(b.f).localeCompare(String(a.f)));
+  const firma = `${items.length}|${items[0]?.f || ''}|${items.reduce((n, x) => n + (x.t?.length || 0) + (x.a?.length || 0), 0)}`;
+  await chrome.storage.local.set({ admisiongoRegistroNube: items });
+  if (firma === s.admisiongoRegistroFirma) return { registro: items.length, subido: false };
+  await api(tk, `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fecha: Date.now(), pc: s.admisiongoRegistroPc?.fecha || 0, items }) });
+  await chrome.storage.local.set({ admisiongoRegistroFirma: firma, admisiongoRegistroSubido: Date.now() });
+  return { registro: items.length, subido: true };
+}
+// Cada minuto (aunque el celular no haya pedido nada): trae lo del celular y sube el registro si cambió.
+let sincronizando = false;
+async function sincroniaTotal() {
+  const { admisiongoCelular: c = {} } = await chrome.storage.local.get('admisiongoCelular');
+  if (!c.conectado || sincronizando) return;
+  sincronizando = true;
+  try { const tk = await token(false); await sincronizarMovil(tk); } catch { /* se reintenta al minuto */ } finally { sincronizando = false; }
+}
+chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-ordenes') sincroniaTotal(); });
+// Cambio en AdmisionGo o en lo que detecta la extensión → se sube a los 10 s (máximo una vez cada 20 s).
+let tSinc = 0, ultSinc = 0;
+chrome.storage.onChanged.addListener((c, area) => {
+  if (area !== 'local' || !(c.admisiongoRegistroPc || c.admisiongoRegistroExterno || c.admisiongoRespaldoMovil)) return;
+  clearTimeout(tSinc);
+  tSinc = setTimeout(() => { if (Date.now() - ultSinc < 20000) return; ultSinc = Date.now(); subirCelular(false); }, 10000);
 });

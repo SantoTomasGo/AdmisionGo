@@ -17,8 +17,8 @@ export async function incorporarExternos(items = []) {
         pid = p.id;
       }
       const previas = await interacciones.de(pid);
-      if (it.contenido && !previas.some((i) => i.contenido === it.contenido && i.canal === it.canal)) {
-        await interacciones.registrar({ postulante_id: pid, canal: it.canal, tipo: it.tipificacion ? 'tipificacion' : 'seguimiento', asunto: it.asunto, contenido: it.contenido, created_at: it.fecha, ...(modoLocal && it.origen ? { origen: it.origen } : {}) });
+      if (it.contenido && !previas.some((i) => i.ext_id === it.id || (i.contenido === it.contenido && i.canal === it.canal))) {
+        await interacciones.registrar({ postulante_id: pid, canal: it.canal, tipo: it.tipificacion ? 'tipificacion' : 'seguimiento', asunto: it.asunto, contenido: it.contenido, created_at: it.fecha, ...(modoLocal && it.origen ? { origen: it.origen } : {}), ...(modoLocal ? { ext_id: it.id } : {}) });
       }
       if (it.sinWhatsApp) {
         const p = await postulantes.uno(pid);

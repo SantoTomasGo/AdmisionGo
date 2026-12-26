@@ -209,6 +209,11 @@
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'respaldo-movil' || !event.data.datos) return;
     await chrome.storage.local.set({ admisiongoRespaldoMovil: event.data.datos }).catch(() => {});
   });
+  // Registro único: todas las gestiones de AdmisionGo para el registro en la nube (celular.js lo mezcla y sube).
+  window.addEventListener('message', async (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'registro-pc' || !event.data.datos) return;
+    await chrome.storage.local.set({ admisiongoRegistroPc: event.data.datos }).catch(() => {});
+  });
   // Recorrido de la base controlado desde AdmisionGo.
   window.addEventListener('message', async (event) => {
     if (event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'recorrido') return;
