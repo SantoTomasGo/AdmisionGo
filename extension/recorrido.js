@@ -517,6 +517,22 @@
 
   // Para crm.js: tipificar un envío que vino de las bandejas (flujo Outbound/Meta) en la vista clásica del CRM.
   globalThis.AdmisionGoRecorrido = { buscarEnCrm: (l) => buscarEnCrm(l), abrirLead: (f) => abrirLead(f), filaDe: (tel) => filas().map(datosFila).find((x) => mismoTelefono(x.telefono, tel)) };
+  // Es obligatorio que toda interacción quede en el CRM (Eduardo, 25-12-2026): después de tipificar se revisa
+  // que el texto enviado esté en las notas del lead; si no está, se agrega la nota con fecha y hora.
+  async function asegurarNotaCrm(lead, titulo) {
+    try {
+      const e = await leer('admisiongoUltimoEnvio', null);
+      const texto = String(e && mismoTelefono(e.telefono, lead.telefono) ? e.texto || '' : '').trim();
+      const p = panel();
+      if (!p || !mismoTelefono(leadDelPanel(p)?.telefono, lead.telefono)) { log('registro CRM', `${lead.nombre}: no tenía su ficha abierta para revisar la nota; revísalo en el CRM`); return; }
+      const muestra = texto.replace(/\s+/g, ' ').slice(0, 60);
+      if (muestra && (p.innerText || '').replace(/\s+/g, ' ').includes(muestra)) return;
+      const ahora = new Date().toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const ok = await C.agregarNotaPanel?.(`${titulo} (${ahora}).\n\n${texto}`.trim());
+      log('registro CRM', ok ? `${lead.nombre}: dejé la nota del envío en el CRM` : `${lead.nombre}: NO pude dejar la nota en el CRM; revísalo`);
+    } catch (err) { log('registro CRM', `${lead.nombre}: ${err.message}`); }
+  }
+
   async function tipificarLead(lead, { forzar = false } = {}) {
     await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
     await pausa(800);
@@ -1151,6 +1167,7 @@
         await sacarDeCola(item);
         paso('tipificando en el CRM');
         await tipificarLead(lead, { forzar: true }); // es ley: siempre se tipifica
+        if (!detener) await asegurarNotaCrm(lead, item.origen === 'movil' ? 'WhatsApp Web enviado desde AdmisionGo Móvil' : 'WhatsApp Web enviado (repaso de pendientes)');
         if (detener) break;
         await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
         await cerrarPanel();

@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.147",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Registro obligatorio en el CRM: después de cada envío desde el celular o de WhatsApp pendientes, el PC revisa que el texto enviado quede en las Notas del lead y, si falta, lo agrega con fecha y hora."
+      ]
+    },
+    {
       "version": "3.0.146",
       "fecha": "2026-12-25",
       "cambios": [
