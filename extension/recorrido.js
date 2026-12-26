@@ -34,6 +34,7 @@
       if (m.accion === 'iniciar') { if (!corriendo) iniciar(); else if (pausado) alternarPausa(); return responder({ ok: true, corriendo: true }); }
       if (m.accion === 'pausar') { if (corriendo && !pausado) alternarPausa(); return responder({ ok: true }); }
       if (m.accion === 'seguir') { if (corriendo && pausado) alternarPausa(); return responder({ ok: true }); }
+      if (m.accion === 'tipificar-movil') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); tipificarMovil({ nombre: m.nombre || '', telefono: m.telefono || '' }, m.texto || ''); return responder({ ok: true }); }
       if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || ''); return responder({ ok: true }); }
       if (m.accion === 'revision') { const desde = Number(m.desde) || Date.now() - 7 * 86400000; if (revisando || corriendo || flujoUnoEnCurso) return responder({ error: 'hay un masivo, flujo o revisión en curso' }); revisionCompleta(desde); return responder({ ok: true, msg: 'revisión completa iniciada' }); }
       if (m.accion === 'detener') { if (corriendo || flujoUnoEnCurso) parar('detenido desde el menú de la extensión'); return responder({ ok: true }); }
@@ -531,6 +532,22 @@
       const ok = await C.agregarNotaPanel?.(`${titulo} (${ahora}).\n\n${texto}`.trim());
       log('registro CRM', ok ? `${lead.nombre}: dejé la nota del envío en el CRM` : `${lead.nombre}: NO pude dejar la nota en el CRM; revísalo`);
     } catch (err) { log('registro CRM', `${lead.nombre}: ${err.message}`); }
+  }
+
+  // Desde «Registrar» del celular: tipifica el lead (Contactado + agenda) y deja la nota predefinida.
+  async function tipificarMovil(lead, texto) {
+    flujoUnoEnCurso = true;
+    try {
+      log('tipificar', `${lead.nombre || lead.telefono}: tipificando desde el celular`);
+      await tipificarLead(lead, { forzar: true });
+      const p = panel();
+      if (!p || !mismoTelefono(leadDelPanel(p)?.telefono, lead.telefono)) { log('registro CRM', `${lead.nombre || lead.telefono}: no pude abrir su ficha para dejar la nota; revísalo en el CRM`); return; }
+      const muestra = texto.replace(/\s+/g, ' ').slice(0, 60);
+      if (muestra && (p.innerText || '').replace(/\s+/g, ' ').includes(muestra)) { log('registro CRM', `${lead.nombre}: la nota ya estaba en el CRM`); return; }
+      const ok = await C.agregarNotaPanel?.(texto);
+      log('registro CRM', ok ? `${lead.nombre || lead.telefono}: tipificado y nota guardada en el CRM` : `${lead.nombre || lead.telefono}: NO pude dejar la nota en el CRM; revísalo`);
+    } catch (e) { log('registro CRM', `${lead.nombre || lead.telefono}: ${e.message}`); }
+    finally { flujoUnoEnCurso = false; }
   }
 
   async function tipificarLead(lead, { forzar = false } = {}) {

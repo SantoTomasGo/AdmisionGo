@@ -2,6 +2,15 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.151",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Historial como conversación: WhatsApp Web con los colores de WhatsApp (fondo beige, burbuja verde la tuya y blanca la del cliente), WhatsApp del CRM igual pero en gris, y tipificaciones y notas del CRM con los colores del CRM. En el celular y en Seguimiento.",
+        "Celular: líneas más altas y texto más grande para leer mejor.",
+        "Registrar en el celular: al elegir el resultado se arma solo el texto de la tipificación (resultado, canal, carrera, próximo contacto y el último mensaje enviado), editable. Con «Tipificar también en el CRM» el PC abre el lead, lo deja Contactado con agenda y guarda esa nota."
+      ]
+    },
+    {
       "version": "3.0.150",
       "fecha": "2026-12-25",
       "cambios": [

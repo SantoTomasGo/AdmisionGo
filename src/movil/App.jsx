@@ -10,9 +10,10 @@ import { esOnline } from '../lib/carreras.js';
 import { compartirEnCelular } from '../lib/whatsapp.js';
 import { copiarTexto } from '../lib/portapapeles.js';
 import { generoPostulante } from '../lib/nombres.js';
-import { ETAPA, TIPIFICACIONES, TIPIFICACION, enDias } from '../lib/seguimiento.js';
+import { ETAPA, TIPIFICACIONES, TIPIFICACION, enDias, notaTipificacion } from '../lib/seguimiento.js';
 import { fechaHora } from '../lib/formato.js';
 import { ETIQUETAS, etiqueta } from '../lib/etiquetas.js';
+import Conversacion from '../components/Conversacion.jsx';
 import { descuentoCampana } from '../lib/campana.js';
 import { CalculoDescuento, ControlLectura, Cuerpo, buscar, fichaDe, sinNumero, useAcciones } from '../components/GuiaAdmision.jsx';
 import Admision from '../pages/Admision.jsx';
@@ -153,8 +154,7 @@ function Conversaciones({ res, datos, orden, abrir }) {
       <ul className="mv-lista">{lista.slice(0, 120).map((c, i) => (
         <li key={i}><button className="mv-link" onClick={() => abrir(clienteDe(datos, c))}><b>{clienteDe(datos, c).nombre || c.nombre || c.telefono}</b> ›</button> {c.telefono && <Tel t={c.telefono} />}
           <Chips ids={c.etiquetas} />
-          {c.ultimoIn && <small>Cliente: {c.ultimoIn}</small>}
-          {c.ultimo && c.ultimo.dir === 'out' && <small>Tú (último): {c.ultimo.texto}</small>}
+          {(c.ultimoIn || c.ultimo?.dir === 'out') && <div className="cv-mini wsp">{c.ultimoIn && <span className="cv-burbuja in">{c.ultimoIn}</span>}{c.ultimo?.dir === 'out' && <span className="cv-burbuja out">{c.ultimo.texto}</span>}</div>}
           <small>{c.hora ? `Último mensaje: ${c.hora} · ` : ''}leída {hace(c.fecha)}</small>
         </li>
       ))}{!lista.length && <li className="mv-suave">Nada en este filtro.</li>}</ul>
@@ -214,7 +214,7 @@ function Mensajes({ res, orden, datos, atender, abrir }) {
           const k = claveAviso(a); const r = resp[k];
           return (
             <li key={k} className={vistos[k] ? '' : 'nuevo'}><button className="mv-link" onClick={() => abrir(clienteDe(datos, a))}><b>{a.nombre || a.telefono}</b> ›</button> <Tel t={a.telefono} /><small>{a.origen}{a.carrera ? ` · ${a.carrera}` : ''}{a.hace ? ` · ${a.hace}` : ''}</small>
-              <small>Cliente: {a.texto}</small>
+              <div className={`cv-mini ${a.via === 'wsp' ? 'wsp' : 'wspcrm'}`}><span className="cv-burbuja in">{a.texto}</span></div>
               {r != null ? <>
                 <textarea className="mv-resp" rows={3} value={r} onChange={(e) => setResp({ ...resp, [k]: e.target.value })} placeholder="Escribe tu respuesta…" />
                 <div className="mv-botones"><button className="mv-b mv-mini" disabled={!r.trim()} onClick={async () => { if (!window.confirm(`¿Enviar esta respuesta a ${a.nombre || a.telefono} por ${a.via === 'wsp' ? 'tu WhatsApp Web' : 'el WhatsApp del CRM'} desde el PC?\n\n${r.trim()}`)) return; await orden(a.via === 'wsp' ? 'responder-wsp' : 'responder-crm', { telefono: a.telefono, nombre: a.nombre, texto: r.trim() }); marcar(a); setResp({ ...resp, [k]: undefined }); }}>📤 Enviar desde el PC</button>
@@ -300,31 +300,45 @@ function Hoy({ res, datos, recargar, orden, aviso, atender, abrirMasivo, ir }) {
 }
 
 // ---------- Clientes ----------
-function Registrar({ cli, alListo }) {
-  const [canal, setCanal] = useState('llamada');
+// Último mensaje que le enviaste (WhatsApp o correo), para concatenarlo en la nota del CRM.
+function ultimoEnviado(cli) {
+  const propios = locales().filter((x) => nueve(x.telefono) === nueve(cli.telefono) && nueve(cli.telefono)).map((x) => ({ f: x.fecha, c: x.canal, a: x.asunto, t: x.contenido }));
+  const l = [...(cli.hist || []), ...propios].filter((h) => ['whatsapp', 'whatsapp_crm', 'outlook'].includes(h.c) && h.t && !/cliente escribi|conversación de whatsapp web leída|tipificad/i.test(h.a || '')).sort((a, b) => String(b.f).localeCompare(String(a.f)));
+  return l[0] && Date.now() - new Date(l[0].f) < 3 * 864e5 ? l[0].t : '';
+}
+function Registrar({ cli, alListo, orden }) {
+  const [canal, setCanal] = useState('whatsapp');
   const [tip, setTip] = useState('');
   const [nota, setNota] = useState('');
+  const [propia, setPropia] = useState(false); // escribiste tu propia nota: no se reemplaza
+  const [alCrm, setAlCrm] = useState(true);
   const t = TIPIFICACION[tip];
+  const proximo = t?.dias ? enDias(t.dias) : null;
+  const predefinida = (id, c) => notaTipificacion({ tipificacion: id, canal: c, carrera: cli.carrera || '', proximo: TIPIFICACION[id]?.dias ? enDias(TIPIFICACION[id].dias) : null, ultimoEnvio: ultimoEnviado(cli) });
+  const elegir = (id) => { setTip(id); const c = id === 'cotizacion_enviada' ? 'whatsapp' : canal; if (c !== canal) setCanal(c); if (!propia || !nota.trim()) { setNota(predefinida(id, c)); setPropia(false); } };
+  const cambiarCanal = (c) => { setCanal(c); if (tip && !propia) setNota(predefinida(tip, c)); };
   const guardar = () => {
+    if (alCrm && nueve(cli.telefono) && nota.trim()) orden('tipificar-crm', { telefono: nueve(cli.telefono), nombre: cli.nombre, texto: nota.trim() });
     registrar({ canal, nombre: cli.nombre, telefono: nueve(cli.telefono), email: cli.email || '', carrera: cli.carrera || '', asunto: t ? t.nombre : 'Gestión desde el celular', contenido: nota.trim() || (t ? t.nombre : ''), ...(t?.etapa ? { etapa: t.etapa } : {}), ...(t ? { proximo: t.dias ? enDias(t.dias) : null } : {}) });
     alListo();
   };
   return (
     <div className="mv-card mv-form">
       <h2>Registrar gestión</h2>
-      <div className="mv-seg">{[['llamada', 'Llamada'], ['whatsapp', 'WhatsApp'], ['nota', 'Nota']].map(([id, n]) => <button key={id} className={canal === id ? 'on' : ''} onClick={() => setCanal(id)}>{n}</button>)}</div>
-      <label>Resultado<select value={tip} onChange={(e) => setTip(e.target.value)}><option value="">Sin tipificar</option>{TIPIFICACIONES.map((x) => <option key={x.id} value={x.id}>{x.nombre}</option>)}</select></label>
-      <label>Nota<textarea rows={3} value={nota} onChange={(e) => setNota(e.target.value)} placeholder="Qué conversaron, qué quedó pendiente" /></label>
-      {t && <p className="mv-suave">Etapa: {t.etapa ? ETAPA[t.etapa]?.nombre : 'sin cambio'} · próximo contacto: {t.dias ? fechaHora(enDias(t.dias)) : 'ninguno'}</p>}
+      <div className="mv-seg">{[['whatsapp', 'WhatsApp'], ['llamada', 'Llamada'], ['nota', 'Nota']].map(([id, n]) => <button key={id} className={canal === id ? 'on' : ''} onClick={() => cambiarCanal(id)}>{n}</button>)}</div>
+      <label>Resultado<select value={tip} onChange={(e) => elegir(e.target.value)}><option value="">Sin tipificar</option>{TIPIFICACIONES.map((x) => <option key={x.id} value={x.id}>{x.nombre}</option>)}</select></label>
+      <label>Nota<textarea rows={tip ? 9 : 3} value={nota} onChange={(e) => { setNota(e.target.value); setPropia(true); }} placeholder="Elige el resultado y el texto para el CRM se arma solo; puedes editarlo" /></label>
+      {t && <p className="mv-suave">Etapa: {t.etapa ? ETAPA[t.etapa]?.nombre : 'sin cambio'} · próximo contacto: {proximo ? fechaHora(proximo) : 'ninguno'}</p>}
+      <label className="mv-check"><input type="checkbox" checked={alCrm} onChange={(e) => setAlCrm(e.target.checked)} /> Tipificar también en el CRM desde el PC (Contactado + agenda + esta nota)</label>
       <button className="mv-b" onClick={guardar}>Guardar (fecha y hora de ahora)</button>
     </div>
   );
 }
 
-function Cliente({ cli, volver, atender, alRegistrar, desde = 'Clientes' }) {
+function Cliente({ cli, volver, atender, alRegistrar, orden, desde = 'Clientes' }) {
   const [form, setForm] = useState(false);
   const propios = locales().filter((x) => nueve(x.telefono) === nueve(cli.telefono) && nueve(cli.telefono));
-  const hist = [...(cli.hist || []).map((h) => ({ f: h.f, c: h.c, a: h.a, t: h.t })), ...propios.map((x) => ({ f: x.fecha, c: x.canal, a: x.asunto, t: x.contenido, movil: true, subido: x.subido }))]
+  const hist = [...(cli.hist || []).map((h) => ({ f: h.f, c: h.c, k: h.k, a: h.a, t: h.t })), ...propios.map((x) => ({ f: x.fecha, c: x.canal, a: x.asunto, t: x.contenido, movil: true, subido: x.subido, nota: x.subido ? 'Registrado en el celular' : 'En el celular, se sube al conectar' }))]
     .sort((a, b) => String(b.f).localeCompare(String(a.f)));
   const etapa = ETAPA[cli.estado];
   const baja = /NO CONTACTAR/i.test(cli.obs || '') || cli.estado === 'descartado';
@@ -346,12 +360,10 @@ function Cliente({ cli, volver, atender, alRegistrar, desde = 'Clientes' }) {
           <button className="mv-b sec" onClick={() => setForm(!form)}>📝 Registrar</button>
         </div>
       </div>
-      {form && <Registrar cli={cli} alListo={() => { setForm(false); alRegistrar(); }} />}
+      {form && <Registrar cli={cli} orden={orden} alListo={() => { setForm(false); alRegistrar(); }} />}
       <div className="mv-card">
         <h2>Historial · {hist.length}</h2>
-        <ol className="mv-hist">{hist.map((h, i) => (
-          <li key={i}><time>{fechaHora(h.f)}</time><b>{CANAL[h.c] || h.c} · {h.a}</b>{h.t && h.t !== h.a && <p>{h.t}</p>}{h.movil && <small>{h.subido ? 'Registrado en el celular' : 'En el celular, se sube al conectar'}</small>}</li>
-        ))}{!hist.length && <li className="mv-suave">Sin gestiones registradas.</li>}</ol>
+        <Conversacion items={hist} />
       </div>
     </>
   );
@@ -559,7 +571,7 @@ export default function App() {
             <button className="mv-b" onClick={() => entrar(true)}>Conectar con Google</button>
             <p className="mv-suave">La Guía de Admisión funciona sin conectar.</p>
           </div>
-        ) : cliente ? <Cliente cli={cliente} desde={{ hoy: 'Hoy', mensajes: 'Mensajes', clientes: 'Clientes' }[desde] || 'Volver'} volver={() => { setCliente(null); setTab(desde); }} atender={irAtender} alRegistrar={alRegistrar} />
+        ) : cliente ? <Cliente cli={cliente} desde={{ hoy: 'Hoy', mensajes: 'Mensajes', clientes: 'Clientes' }[desde] || 'Volver'} volver={() => { setCliente(null); setTab(desde); }} atender={irAtender} alRegistrar={alRegistrar} orden={orden} />
         : tab === 'mensajes' ? <><Mensajes res={res} orden={orden} datos={datos} atender={irAtender} abrir={abrirCliente} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Conversaciones res={res} datos={datos} orden={orden} abrir={abrirCliente} /></>
         : tab === 'hoy' ? (masivoAbierto ? <><ConfigMasivo masivo={res?.masivo} orden={orden} volver={() => setMasivoAbierto(false)} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Bitacora /></> : <Hoy res={res} datos={datos} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} abrirMasivo={() => setMasivoAbierto(true)} ir={ir} />)
           : tab === 'clientes' ? <Clientes datos={datos} res={res} abrir={abrirCliente} rev={rev} filtro={filtroCli} setFiltro={setFiltroCli} />

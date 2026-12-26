@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { etiqueta } from '../lib/etiquetas.js';
+import Conversacion from '../components/Conversacion.jsx';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { postulantes, interacciones } from '../lib/datos.js';
 import { useApp } from '../components/comunes.jsx';
@@ -206,31 +207,14 @@ const CANALES = { whatsapp_crm: ['whatsapp', 'WhatsApp del CRM', 'wspcrm'], what
 // Historial cronológico de gestiones del postulante (más reciente arriba), con extensión y retracción.
 function Historial({ pid, total }) {
   const [items, setItems] = useState(null);
-  const [todo, setTodo] = useState(false);
   useEffect(() => { interacciones.de(pid).then(setItems).catch(() => setItems([])); }, [pid]);
   if (!items) return <p className="hist-cargando">Cargando historial…</p>;
-  const vista = todo ? items : items.slice(0, 6);
-  let dia = '';
+  // Como conversación: WhatsApp Web en colores de WhatsApp, WhatsApp del CRM en gris y tipificaciones con la paleta del CRM.
+  const conv = items.map((i) => ({ f: i.created_at, c: i.canal, k: i.tipo, a: i.asunto || '', t: String(i.contenido || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' ').trim() }));
   return (
     <div className="hist">
       <div className="hist-cab"><b>Historial de gestiones</b><span>{total} en total</span></div>
-      <ol className="hist-lista">
-        {vista.map((i) => {
-          const d = new Date(i.created_at).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
-          const sep = d !== dia; dia = d;
-          return (
-            <Fragment key={i.id}>
-              {sep && <li className="hist-dia">{d}</li>}
-              <li className="hist-item">
-                <span className="hist-hora">{new Date(i.created_at).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}</span>
-                <span className="hist-punto"><CanalGestion canal={i.canal} /></span>
-                <div className="hist-txt"><b>{i.asunto || 'Gestión'}</b>{i.contenido && i.contenido !== i.asunto && <p>{String(i.contenido).slice(0, 240)}{String(i.contenido).length > 240 ? '…' : ''}</p>}</div>
-              </li>
-            </Fragment>
-          );
-        })}
-      </ol>
-      {items.length > 6 && <button type="button" className="hist-mas" onClick={() => setTodo(!todo)}>{todo ? 'Ver menos' : `Ver las ${items.length} gestiones`}</button>}
+      <div className="hist-conv"><Conversacion items={conv} /></div>
     </div>
   );
 }

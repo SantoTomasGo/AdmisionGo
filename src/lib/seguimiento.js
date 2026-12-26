@@ -76,3 +76,34 @@ export function planillaCSV(filas) {
     p.ultima?.asunto ?? '', f(p.ultima?.created_at), f(p.proximo_seguimiento), p.observaciones].map(c).join(';'));
   return `\uFEFF${[cab.map(c).join(';'), ...lineas].join('\r\n')}`;
 }
+
+// Texto predefinido de la nota de tipificación (el mismo que se deja en el CRM). Concatena la
+// tipificación, el canal, la carrera, el próximo contacto y el último mensaje enviado al cliente.
+const DETALLE_TIPIFICACION = {
+  cotizacion_enviada: 'Se le envió la cotización (PDF con valores, descuento, vigencia en horas hábiles y requisitos).',
+  contesta_interesado: 'El cliente contesta y muestra interés.',
+  volver_llamar: 'Pide que lo contacten más adelante.',
+  evaluando: 'Lo está evaluando; queda en seguimiento.',
+  postulo: 'El cliente postuló.',
+  faltan_documentos: 'Faltan documentos para completar la matrícula.',
+  matriculado: 'El cliente se matriculó.',
+  no_contesta: 'No contesta.',
+  buzon: 'Llamada al buzón de voz.',
+  numero_equivocado: 'Número equivocado.',
+  otra_institucion: 'Eligió otra institución.',
+  no_interesado: 'No le interesa.',
+  sin_financiamiento: 'Sin financiamiento por ahora.',
+};
+const NOMBRE_CANAL_NOTA = { llamada: 'llamada', whatsapp: 'WhatsApp', nota: 'nota', outlook: 'correo' };
+export function notaTipificacion({ tipificacion, canal = 'whatsapp', carrera = '', proximo = null, ultimoEnvio = '', ahora = new Date() }) {
+  const t = TIPIFICACION[tipificacion];
+  if (!t) return '';
+  const f = (d) => new Date(d).toLocaleString('es-CL', { weekday: 'short', day: '2-digit', month: '2-digit', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
+  return [
+    `${t.nombre} · ${NOMBRE_CANAL_NOTA[canal] || canal} (${f(ahora)}).`,
+    carrera ? `Carrera: ${carrera}.` : '',
+    DETALLE_TIPIFICACION[t.id] || '',
+    proximo ? `Próximo contacto: ${f(proximo)}.` : 'Sin próximo contacto.',
+    ultimoEnvio ? `\nMensaje enviado:\n${String(ultimoEnvio).trim()}` : '',
+  ].filter(Boolean).join('\n');
+}

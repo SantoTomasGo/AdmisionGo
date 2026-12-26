@@ -165,3 +165,20 @@ a { color: #008272; }
 .mv-lista li.nuevo { border-left: 4px solid #F26549; padding-left: 8px; }
 .mv-etiquetas { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
 .mv-etiquetas i { font-style: normal; color: #fff; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; }
+
+/* Lectura más cómoda en el celular (25-12-2026) */
+html, body { line-height: 1.6; }
+.mv-lista li { line-height: 1.6; padding-top: 10px; padding-bottom: 10px; }
+.mv-lista small, .mv-clientes small { line-height: 1.55; display: block; margin-top: 3px; }
+.mv-suave { line-height: 1.6; }
+.mv-card p { line-height: 1.65; }
+/* Último mensaje como burbuja: verde clásico para WhatsApp Web, gris para el WhatsApp del CRM */
+.cv-mini { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; padding: 8px; border-radius: 10px; }
+.cv-mini.wsp { background: #EFEAE2; }
+.cv-mini.wspcrm { background: #E4E7EA; }
+.cv-mini .cv-burbuja { align-self: flex-start; max-width: 92%; padding: 7px 10px; border-radius: 9px; font-size: 15px; line-height: 1.6; color: #111B21; white-space: pre-wrap; box-shadow: 0 1px .5px #0b141a21; background: #fff; }
+.cv-mini .cv-burbuja.in { border-top-left-radius: 2px; }
+.cv-mini .cv-burbuja.out { align-self: flex-end; border-top-right-radius: 2px; background: #D9FDD3; }
+.cv-mini.wspcrm .cv-burbuja.out { background: #DDE3E8; }
+.mv-check { flex-direction: row !important; align-items: flex-start; gap: 10px !important; font-weight: 400 !important; font-size: 14.5px !important; line-height: 1.5; }
+.mv-check input { width: 22px; height: 22px; min-height: 0 !important; margin-top: 1px; }

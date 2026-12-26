@@ -156,7 +156,7 @@ function Plataforma() {
     // que la guarda en el Drive privado del ejecutivo. No cambia nada en esta pantalla.
     const respaldoMovil = () => Promise.all([postApi.lista(), intApi.todas(), perfilApi.mio()]).then(([l, todas, pf]) => {
       const hist = {};
-      for (const i of todas) { const h = (hist[i.postulante_id] ||= []); if (h.length < 25) h.push({ f: i.created_at, c: i.canal, a: i.asunto || '', t: String(i.contenido || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 400) }); }
+      for (const i of todas) { const h = (hist[i.postulante_id] ||= []); if (h.length < 60) h.push({ f: i.created_at, c: i.canal, k: i.tipo || '', a: i.asunto || '', t: String(i.contenido || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1500) }); }
       const clientes = l.map((p) => ({ id: p.id, nombre: p.nombre || '', telefono: p.telefono || '', email: p.email || '', carrera: p.carreras?.nombre || '', carrera_id: p.carrera_id || '', estado: p.estado || '', proximo: p.proximo_seguimiento || '', obs: String(p.observaciones || '').slice(0, 400), etiquetas: p.etiquetas || [], act: p.updated_at || '', hist: hist[p.id] || [] }));
       const perfil = { nombre: pf?.nombre || '', cargo: pf?.cargo || '', telefono: pf?.telefono || '', whatsapp: pf?.whatsapp || '', correo: pf?.correo || '', institucion_firma: pf?.institucion_firma || '', sede: pf?.sede || '' };
       window.postMessage({ fuente: 'admision-st', tipo: 'respaldo-movil', datos: { fecha: Date.now(), perfil, clientes } }, '*');

@@ -189,7 +189,7 @@ export async function hablarCrm(msg, ms = 15000) {
 async function alCrm(accion, telefono = '', extra = {}, reintento = false) {
   const [tab] = await pestanasCrm();
   if (!tab) return { error: 'No hay pestaña del CRM abierta en el PC' };
-  if (accion === 'iniciar' || accion === 'iniciar-remoto' || accion === 'repaso-cola' || accion === 'revision') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+  if (accion === 'iniciar' || accion === 'iniciar-remoto' || accion === 'repaso-cola' || accion === 'revision' || accion === 'tipificar-movil') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
   try { const { tab: t, r } = await hablarCrm({ tipo: 'st-recorrido', accion, telefono, ...extra }); if (t.id !== tab.id && /iniciar|repaso/.test(accion)) chrome.tabs.update(t.id, { active: true }).catch(() => {}); return r || { ok: true }; }
   catch (e) {
     const { admisiongoCrmRecargado: ult = 0 } = await chrome.storage.local.get('admisiongoCrmRecargado');
@@ -296,6 +296,15 @@ async function ejecutarOrden(o) {
   if (o.accion === 'masivo-config') { const r = await alCrm('config', '', { config: o.config || {} }); return r?.error ? r : { ok: true, msg: 'configuración guardada en el PC' }; }
   if (o.accion === 'resumen') return { ok: true, msg: 'resumen actualizado' };
   if (o.accion === 'barrido') return pedirBarrido(o);
+  if (o.accion === 'tipificar-crm') {
+    // Registrar desde el celular: el PC abre el lead en el CRM, lo tipifica (Contactado + agenda) y deja la nota.
+    const t9 = String(o.telefono || '').replace(/\D/g, '').slice(-9);
+    const texto = String(o.texto || '').trim().slice(0, 4000);
+    if (t9.length !== 9 || !texto) return { error: 'falta el teléfono o el texto de la nota' };
+    if (await enviosEnCurso()) return { error: 'hay un masivo o un envío en curso: tipifica cuando termine' };
+    const r = await alCrm('tipificar-movil', t9, { nombre: o.nombre || '', texto });
+    return r?.error ? r : { ok: true, msg: 'abriendo el lead en el CRM para tipificar y dejar la nota' };
+  }
   return { error: 'orden desconocida' };
 }
 async function revisarOrdenes() {

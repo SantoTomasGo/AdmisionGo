@@ -1,0 +1,52 @@
+/* Historial como conversación. WhatsApp Web: colores clásicos de WhatsApp. WhatsApp del CRM: entorno gris.
+   Registros del CRM: paleta del CRM (azul marino #1B294B, pizarra #65758B, bordes #E1E7EF, verde #00654F). */
+.cv { display: flex; flex-direction: column; gap: 10px; font-family: Roboto, Arial, sans-serif; }
+.cv-vacio { color: #65758B; font-size: 14px; }
+.cv-dia { display: flex; justify-content: center; margin: 6px 0 2px; }
+.cv-dia span { background: #fff; color: #54656F; font-size: 12.5px; padding: 5px 12px; border-radius: 8px; box-shadow: 0 1px 1px #0b141a14; text-transform: capitalize; }
+
+.cv-chat { border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px #0b141a1f; }
+.cv-chat header { padding: 9px 14px; color: #fff; font: 500 14px Roboto, sans-serif; letter-spacing: .2px; }
+.cv-cuerpo { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.cv-asunto { align-self: center; margin: 6px 0 4px; font-size: 11.5px; padding: 3px 10px; border-radius: 7px; text-align: center; }
+.cv-fila { display: flex; }
+.cv-fila.out { justify-content: flex-end; }
+.cv-burbuja { position: relative; max-width: 84%; padding: 7px 9px 6px 10px; border-radius: 9px; box-shadow: 0 1px .5px #0b141a21; color: #111B21; font-size: 14.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cv-burbuja.in { border-top-left-radius: 2px; }
+.cv-burbuja.out { border-top-right-radius: 2px; }
+.cv-meta { float: right; margin: 6px 0 -3px 10px; font-size: 11px; color: #667781; display: inline-flex; gap: 3px; align-items: center; }
+.cv-check { font-style: normal; color: #53BDEB; letter-spacing: -3px; font-size: 11px; }
+
+/* WhatsApp Web: clásico */
+.cv-chat.wsp header { background: #008069; }
+.cv-chat.wsp .cv-cuerpo { background: #EFEAE2 radial-gradient(#d9d2c5 1px, transparent 1px) 0 0 / 18px 18px; }
+.cv-chat.wsp .cv-asunto { background: #FFEECD; color: #54656F; }
+.cv-burbuja.wsp.in { background: #FFFFFF; }
+.cv-burbuja.wsp.out { background: #D9FDD3; }
+
+/* WhatsApp del CRM: misma distribución, entorno gris */
+.cv-chat.wspcrm header { background: #54656F; }
+.cv-chat.wspcrm .cv-cuerpo { background: #E4E7EA radial-gradient(#d2d7dc 1px, transparent 1px) 0 0 / 18px 18px; }
+.cv-chat.wspcrm .cv-asunto { background: #F0F2F5; color: #54656F; }
+.cv-burbuja.wspcrm.in { background: #FFFFFF; }
+.cv-burbuja.wspcrm.out { background: #DDE3E8; }
+.cv-burbuja.wspcrm .cv-check { color: #8696A0; }
+
+/* Registros del CRM (tipificaciones, notas, bajas) */
+.cv-tarjeta { border-radius: 10px; padding: 10px 12px; background: #fff; border: 1px solid #E1E7EF; }
+.cv-tarjeta.crm { background: #F9FAFB; border-left: 4px solid #1B294B; }
+.cv-tarjeta.crm .cv-tarjeta-cab b { color: #1B294B; }
+.cv-tarjeta.crm p { color: #0F1729; }
+.cv-tarjeta.otro { border-left: 4px solid #009C88; }
+.cv-tarjeta-cab { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.cv-tarjeta-cab b { font: 600 13.5px 'Roboto Condensed', Roboto, sans-serif; color: #00362F; }
+.cv-tarjeta-cab time { font-size: 12px; color: #65758B; white-space: nowrap; }
+.cv-tarjeta p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; white-space: pre-wrap; color: #334155; }
+.cv-tarjeta small { display: block; margin-top: 4px; color: #65758B; font-size: 12px; }
+
+/* Celular: líneas más altas para leer mejor */
+.mv .cv-burbuja { font-size: 15.5px; line-height: 1.65; padding: 9px 11px 7px 12px; }
+.mv .cv-tarjeta p { font-size: 15px; line-height: 1.7; }
+.mv .cv-tarjeta-cab b { font-size: 14.5px; line-height: 1.5; }
+.mv .cv-asunto { font-size: 12.5px; line-height: 1.5; }
+.mv .cv { gap: 14px; }
