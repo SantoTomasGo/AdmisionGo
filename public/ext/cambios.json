@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.154",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Tipificación por tramos (mañana, tarde, noche): lo primero que haces con un cliente en el tramo se tipifica en el CRM al tiro; el resto de una conversación fluida (tus respuestas y lo que te escribe) queda como una sola nota-resumen cuando se calma 15 min. Las respuestas desde el celular ahora siempre quedan en el CRM.",
+        "Barrido general automático: botón en Hoy (celular) e Inicio (AdmisionGo) para que el PC revise cada 30, 60 o 120 min, de 8:00 a 22:00, WhatsApp Web, el CRM y las bandejas, en segundo plano y solo leyendo. También «Barrer todo ahora»."
+      ]
+    },
+    {
       "version": "3.0.153",
       "fecha": "2026-12-26",
       "cambios": [

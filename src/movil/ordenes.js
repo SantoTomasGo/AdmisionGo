@@ -9,6 +9,8 @@ export const NOMBRE_ORDEN = {
   'cola-enviar': 'Enviar WhatsApp pendientes', encolar: 'Enviar WhatsApp desde el PC', 'bandejas-leer': 'Leer bandejas', resumen: 'Actualizar resumen', 'masivo-config': 'Guardar configuración del masivo', 'revision-completa': 'Revisión completa', 'responder-crm': 'Responder por el CRM', 'responder-wsp': 'Responder por WhatsApp Web',
   barrido: 'Barrido de WhatsApp Web',
   'tipificar-crm': 'Tipificar en el CRM',
+  'barrido-general': 'Barrido general (CRM + WhatsApp Web)',
+  'barrido-auto': 'Barrido general automático',
 };
 
 // datos: { telefono?, nombre?, email?, carrera?, plantilla? }

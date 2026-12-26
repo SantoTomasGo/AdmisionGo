@@ -214,6 +214,12 @@
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'registro-pc' || !event.data.datos) return;
     await chrome.storage.local.set({ admisiongoRegistroPc: event.data.datos }).catch(() => {});
   });
+  // Barrido general automático (CRM + WhatsApp Web) desde AdmisionGo.
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'barrido-auto') return;
+    const { id, ...m } = event.data;
+    chrome.runtime.sendMessage({ ...m, tipo: 'st-barrido-auto' }).then((r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'barrido-auto-respuesta', id, ...(r || {}) }, '*')).catch((e) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'barrido-auto-respuesta', id, error: e.message }, '*'));
+  });
   // Recorrido de la base controlado desde AdmisionGo.
   window.addEventListener('message', async (event) => {
     if (event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'recorrido') return;

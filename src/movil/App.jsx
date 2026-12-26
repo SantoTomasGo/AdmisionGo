@@ -128,6 +128,22 @@ function Control({ res, orden, aviso, abrirMasivo }) {
   );
 }
 
+// ---------- Barrido general automático y registro por tramos ----------
+function BarridoGeneral({ res, orden }) {
+  const a = res?.barridoAuto || {};
+  const tramos = (res?.tramos || []).filter((t) => t.pendientes);
+  return (
+    <div className="mv-card">
+      <h2>🔄 Barrido general (CRM + WhatsApp Web)</h2>
+      <p className="mv-suave">{a.activo ? `Activo: cada ${a.cadaMin || 60} min, de 8:00 a 22:00, en segundo plano y solo leyendo.` : 'Apagado. Al activarlo, el PC revisa solo WhatsApp Web, el CRM y las bandejas, y todo llega a AdmisionGo y al celular.'}{a.ultimo ? ` Último: ${fechaHora(a.ultimo)}.` : ''}</p>
+      <div className="mv-seg">{[0, 30, 60, 120].map((m) => <button key={m} className={(m === 0 ? !a.activo : a.activo && Number(a.cadaMin || 60) === m) ? 'on' : ''} onClick={() => orden('barrido-auto', m === 0 ? { activo: false } : { activo: true, cadaMin: m })}>{m === 0 ? 'Apagado' : `${m} min`}</button>)}</div>
+      <button className="mv-b sec" onClick={() => orden('barrido-general', {})}>🔎 Barrer todo ahora</button>
+      <p className="mv-suave">Registro en el CRM por tramos (mañana · tarde · noche): lo primero con cada cliente se tipifica al tiro; el resto de la conversación queda como una nota-resumen cuando se calma 15 min.{tramos.length ? '' : ' Nada pendiente.'}</p>
+      {tramos.length > 0 && <ul className="mv-lista">{tramos.map((t, i) => <li key={i}><b>{t.nombre || t.telefono}</b><small>{t.pendientes} mensaje(s) por resumir en el CRM · tramo {String(t.tramo).split('|')[1]} · último {fechaHora(t.ultimo)}</small></li>)}</ul>}
+    </div>
+  );
+}
+
 // ---------- Conversaciones de WhatsApp Web leídas por el barrido del PC ----------
 function Chips({ ids = [] }) {
   if (!ids.length) return null;
@@ -277,6 +293,7 @@ function Hoy({ res, datos, recargar, orden, aviso, atender, abrirMasivo, ir }) {
           <button onClick={() => ir('clientes', 'bajas')}><b>{res.bajas}</b><span>Pidieron baja ›</span></button>
         </div>
       </div>
+      <BarridoGeneral res={res} orden={orden} />
       <Control res={res} orden={orden} aviso={aviso} abrirMasivo={abrirMasivo} />
       <Revision res={res} orden={orden} />
       <Bitacora />

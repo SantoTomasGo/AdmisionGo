@@ -34,6 +34,7 @@
       if (m.accion === 'iniciar') { if (!corriendo) iniciar(); else if (pausado) alternarPausa(); return responder({ ok: true, corriendo: true }); }
       if (m.accion === 'pausar') { if (corriendo && !pausado) alternarPausa(); return responder({ ok: true }); }
       if (m.accion === 'seguir') { if (corriendo && pausado) alternarPausa(); return responder({ ok: true }); }
+      if (m.accion === 'nota-movil') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: la nota queda para después.' }); notaMovil({ nombre: m.nombre || '', telefono: m.telefono || '' }, m.texto || '').then((ok) => chrome.storage.local.set({ admisiongoNotaMovilResultado: { telefono: m.telefono, ok, t: Date.now() } })).catch(() => {}); return responder({ ok: true }); }
       if (m.accion === 'tipificar-movil') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); tipificarMovil({ nombre: m.nombre || '', telefono: m.telefono || '' }, m.texto || ''); return responder({ ok: true }); }
       if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || ''); return responder({ ok: true }); }
       if (m.accion === 'revision') { const desde = Number(m.desde) || Date.now() - 7 * 86400000; if (revisando || corriendo || flujoUnoEnCurso) return responder({ error: 'hay un masivo, flujo o revisión en curso' }); revisionCompleta(desde); return responder({ ok: true, msg: 'revisión completa iniciada' }); }
@@ -532,6 +533,29 @@
       const ok = await C.agregarNotaPanel?.(`${titulo} (${ahora}).\n\n${texto}`.trim());
       log('registro CRM', ok ? `${lead.nombre}: dejé la nota del envío en el CRM` : `${lead.nombre}: NO pude dejar la nota en el CRM; revísalo`);
     } catch (err) { log('registro CRM', `${lead.nombre}: ${err.message}`); }
+  }
+
+  // Resumen de un tramo de conversación desde el celular: solo agrega la nota (el lead ya se tipificó en el tramo).
+  async function notaMovil(lead, texto) {
+    flujoUnoEnCurso = true;
+    try {
+      await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
+      await pausa(800);
+      const abierto = leadDelPanel(panel());
+      if (!abierto || !mismoTelefono(abierto.telefono, lead.telefono)) {
+        let f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, lead.telefono));
+        if (!f) f = await buscarEnCrm(lead);
+        if (f) await abrirLead(f);
+      }
+      const p = panel();
+      if (!p || !mismoTelefono(leadDelPanel(p)?.telefono, lead.telefono)) { log('registro CRM', `${lead.nombre || lead.telefono}: no pude abrir su ficha para el resumen de la conversación; lo reintento`); return false; }
+      const muestra = texto.replace(/\s+/g, ' ').slice(0, 60);
+      if (muestra && (p.innerText || '').replace(/\s+/g, ' ').includes(muestra)) return true;
+      const ok = await C.agregarNotaPanel?.(texto);
+      log('registro CRM', ok ? `${lead.nombre || lead.telefono}: resumen de la conversación guardado en el CRM` : `${lead.nombre || lead.telefono}: NO pude dejar el resumen; lo reintento`);
+      return Boolean(ok);
+    } catch (e) { log('registro CRM', `${lead.nombre || lead.telefono}: ${e.message}`); return false; }
+    finally { flujoUnoEnCurso = false; }
   }
 
   // Desde «Registrar» del celular: tipifica el lead (Contactado + agenda) y deja la nota predefinida.

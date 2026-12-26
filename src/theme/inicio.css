@@ -159,3 +159,11 @@
 .ini-embudo .ini-barra { height: 16px; margin-top: 14px; }
 @media (max-width: 1100px) { .ini-b .ini-hero { padding: 30px 28px 70px; } .ini-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .ini-b .ini-hero { padding: 26px 20px 64px; } .ini-hola h1 { font-size: 32px; } .ini-b .ini-kpis { margin: -56px 10px 0; } }
+
+.ini-barrido { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 14px; padding: 10px 14px; background: #fff; border: 1px solid #DCE8E4; border-left: 4px solid #009C88; border-radius: 10px; font-size: 13px; color: #00362F; }
+.ini-barrido b { font: 600 14px 'Roboto Condensed', Roboto, sans-serif; }
+.ini-barrido span { color: #4b5d59; }
+.ini-barrido div { display: flex; gap: 6px; margin-left: auto; }
+.ini-barrido button { border: 1px solid #C9DDD7; background: #F5F9F8; color: #004F45; border-radius: 999px; padding: 4px 12px; font: 500 12.5px Roboto, sans-serif; cursor: pointer; }
+.ini-barrido button.on { background: #004F45; border-color: #004F45; color: #fff; }
+.ini-barrido small { flex-basis: 100%; color: #00594e; }

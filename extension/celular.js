@@ -70,6 +70,8 @@ async function armarResumen() {
     revision: s.admisiongoRevision || null,
     respuestasWsp: s.admisiongoRespuestasWsp ? { fecha: s.admisiongoRespuestasWsp.fecha, leads: (s.admisiongoRespuestasWsp.leads || []).slice(0, 40).map((l) => ({ ...l, texto: corto(l.texto, 300) })) } : null,
     masivo: await vistaMasivo(),
+    barridoAuto: (await chrome.storage.local.get('admisiongoBarridoAuto')).admisiongoBarridoAuto || null,
+    tramos: await chrome.storage.local.get('admisiongoTramosCrm').then((x) => Object.entries(x.admisiongoTramosCrm || {}).map(([k, v]) => ({ telefono: k.split('|')[0], nombre: v.nombre || '', tramo: v.tramo, tipificado: !!v.tipificado, pendientes: (v.pendientes || []).length, ultimo: v.ultimo || 0 }))).catch(() => []),
     sincronia: await chrome.storage.local.get(['admisiongoRegistroSubido', 'admisiongoRegistroPc', 'admisiongoRegistroNube', 'admisiongoRegistroExterno']).then((x) => ({ subido: x.admisiongoRegistroSubido || 0, pc: x.admisiongoRegistroPc?.fecha || 0, registro: (x.admisiongoRegistroNube || []).length, porIncorporar: (x.admisiongoRegistroExterno || []).length })).catch(() => null),
     barrido: s.admisiongoBarrido || null,
     conversaciones: Object.values(s.admisiongoConversaciones || {}).sort((a, b) => (b.fecha || 0) - (a.fecha || 0)).slice(0, 400).map((x) => ({ telefono: x.telefono || '', nombre: corto(x.nombre, 50), hora: x.hora || '', fecha: x.fecha || 0, etiquetas: x.etiquetas || [], ultimoIn: corto(x.ultimoIn, 200), ultimo: x.ultimo ? { dir: x.ultimo.dir, texto: corto(x.ultimo.texto, 200) } : null })),
@@ -253,6 +255,7 @@ async function ejecutarOrden(o) {
       const w = { id: `movil-${Date.now()}`, telefono: `56${t9}`, texto, nombre: o.nombre || '' };
       const r = await conPlazo(globalThis.ejecutarWhatsApp(w), 120000);
       registrarLog('celular', `respuesta a ${o.nombre || t9} preparada en WhatsApp Web y enviada`);
+      registrarTramo(t9, o.nombre || '', 'Respuesta por WhatsApp Web', texto);
       await alHistorial({ id: `resp-wsp|${t9}|${Date.now()}`, canal: 'whatsapp', nombre: o.nombre || '', telefono: t9, asunto: 'Respuesta desde AdmisionGo Móvil (WhatsApp Web)', contenido: texto, origen: 'movil' });
       setTimeout(() => subirCelular(false), 30000);
       return { ok: true, msg: `respuesta enviada por WhatsApp Web${r?.motivo ? ` (${r.motivo})` : ''}` };
@@ -275,7 +278,7 @@ async function ejecutarOrden(o) {
     await new Promise((r) => setTimeout(r, 3000));
     const r = await conPlazo(chrome.tabs.sendMessage(tab.id, { tipo: 'st-responder', texto }), 45000).catch((e) => ({ error: `el chat no respondió (${e.message})` }));
     setTimeout(() => chrome.tabs.update(tab.id, { url: 'https://www.crmstol.com/remarketing' }).catch(() => {}), 4000);
-    if (r?.ok) { registrarLog('celular', `respuesta enviada a ${o.nombre || t9} por el chat del CRM`); await alHistorial({ id: `resp-crm|${t9}|${Date.now()}`, canal: 'whatsapp', nombre: o.nombre || '', telefono: t9, asunto: 'Respuesta desde AdmisionGo Móvil (WhatsApp del CRM)', contenido: texto, origen: 'movil' }); }
+    if (r?.ok) { registrarLog('celular', `respuesta enviada a ${o.nombre || t9} por el chat del CRM`); registrarTramo(t9, o.nombre || '', 'Respuesta por el chat del CRM', texto); await alHistorial({ id: `resp-crm|${t9}|${Date.now()}`, canal: 'whatsapp', nombre: o.nombre || '', telefono: t9, asunto: 'Respuesta desde AdmisionGo Móvil (WhatsApp del CRM)', contenido: texto, origen: 'movil' }); }
     return r || { error: 'sin respuesta del chat' };
   }
   if (o.accion === 'encolar') {
@@ -287,6 +290,7 @@ async function ejecutarOrden(o) {
     cola.push({ nombre: o.nombre || '', telefono: t9, email: o.email || '', carrera: o.carrera || '', plantilla: o.plantilla || '', ...(o.tipo ? { tipo: o.tipo } : {}), ...(o.desc != null ? { desc: o.desc } : {}), ...(o.validez ? { validez: o.validez } : {}), ...(o.texto ? { textoFinal: String(o.texto).slice(0, 4000) } : {}), fecha: Date.now(), intentos: 0, origen: 'movil' });
     await chrome.storage.local.set({ admisiongoColaWsp: cola });
     const r = await alCrm('repaso-cola', t9);
+    registrarTramo(t9, o.nombre || '', '', '', { yaTipificado: true });
     return r?.error ? { ok: true, msg: `quedó en la cola de WhatsApp pendientes (${r.error})` } : { ok: true, msg: 'buscando en el CRM, enviando por WhatsApp Web y tipificando' };
   }
   if (o.accion === 'bandejas-leer') {
@@ -300,6 +304,8 @@ async function ejecutarOrden(o) {
   if (o.accion === 'masivo-config') { const r = await alCrm('config', '', { config: o.config || {} }); return r?.error ? r : { ok: true, msg: 'configuración guardada en el PC' }; }
   if (o.accion === 'resumen') return { ok: true, msg: 'resumen actualizado' };
   if (o.accion === 'barrido') return pedirBarrido(o);
+  if (o.accion === 'barrido-general') return barridoGeneral('pedido desde el celular');
+  if (o.accion === 'barrido-auto') return configurarBarridoAuto(o);
   if (o.accion === 'tipificar-crm') {
     // Registrar desde el celular: el PC abre el lead en el CRM, lo tipifica (Contactado + agenda) y deja la nota.
     const t9 = String(o.telefono || '').replace(/\D/g, '').slice(-9);
@@ -307,6 +313,7 @@ async function ejecutarOrden(o) {
     if (t9.length !== 9 || !texto) return { error: 'falta el teléfono o el texto de la nota' };
     if (await enviosEnCurso()) return { error: 'hay un masivo o un envío en curso: tipifica cuando termine' };
     const r = await alCrm('tipificar-movil', t9, { nombre: o.nombre || '', texto });
+    if (!r?.error) registrarTramo(t9, o.nombre || '', '', '', { yaTipificado: true });
     return r?.error ? r : { ok: true, msg: 'abriendo el lead en el CRM para tipificar y dejar la nota' };
   }
   return { error: 'orden desconocida' };
@@ -373,6 +380,7 @@ chrome.storage.onChanged.addListener((ch, area) => {
     // No es del cliente si coincide con algo que le enviamos nosotros (la vista previa del chat muestra el último
     // mensaje, que puede ser tuyo: por ejemplo una cotización en PDF, que WhatsApp muestra sin ✓).
     if (esPropio(texto, [ue && String(ue.telefono || '').replace(/\D/g, '').slice(-9) === t9 ? ue.texto : '', ...nube.filter((x) => x.tel === t9 && !/cliente escribi/i.test(x.a || '')).map((x) => x.t)])) continue;
+    registrarTramo(t9, l.nombre || '', `El cliente escribió (${l.via})`, texto, { soloSiAbierto: true });
     alHistorial({ id: `in|${t9}|${texto.slice(0, 40)}`, canal: 'whatsapp', nombre: l.nombre || '', telefono: t9, asunto: `El cliente escribió (${l.via})`, contenido: texto, entrante: true });
   } }).catch(() => {});
 });
@@ -455,4 +463,110 @@ chrome.storage.onChanged.addListener((c, area) => {
   if (area !== 'local' || !(c.admisiongoRegistroPc || c.admisiongoRegistroExterno || c.admisiongoRespaldoMovil)) return;
   clearTimeout(tSinc);
   tSinc = setTimeout(() => { if (Date.now() - ultSinc < 20000) return; ultSinc = Date.now(); subirCelular(false); }, 10000);
+});
+
+// ---------- Tipificación por tramos (Eduardo, 26-12-2026) ----------
+// «Siempre es esencial tipificar», pero sin tipificar a cada mensaje de una conversación fluida. El día se
+// divide en tres tramos (mañana hasta las 12:59, tarde hasta las 18:59, noche). Lo primero que hagas con un
+// cliente en el tramo lo tipifica al tiro (Contactado + agenda + nota). Lo que sigue en ese tramo (tus respuestas
+// y lo que te escribe) se junta y, cuando la conversación se calma 15 min o termina el tramo, queda como UNA
+// nota-resumen en el CRM. Nada se pierde: si falla, se reintenta cada minuto.
+const TRAMOS = 'admisiongoTramosCrm';
+const h24 = (t = Date.now()) => new Date(t).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
+function tramoDe(t = Date.now()) {
+  const d = new Date(t); const h = d.getHours();
+  return `${d.toLocaleDateString('sv-SE')}|${h < 13 ? 'mañana' : h < 19 ? 'tarde' : 'noche'}`;
+}
+let filaTramos = Promise.resolve();
+function conTramos(fn) { filaTramos = filaTramos.then(async () => { const { [TRAMOS]: e = {} } = await chrome.storage.local.get(TRAMOS); const r = await fn(e); await chrome.storage.local.set({ [TRAMOS]: e }); return r; }).catch(() => {}); return filaTramos; }
+// opciones: yaTipificado (otro proceso ya lo tipifica y deja su nota), soloSiAbierto (mensajes del cliente:
+// solo se suman si ya hay una conversación tuya abierta en el tramo).
+export function registrarTramo(t9, nombre, titulo, texto, { yaTipificado = false, soloSiAbierto = false } = {}) {
+  return conTramos(async (e) => {
+    const tr = tramoDe();
+    let s = e[t9];
+    if (s && s.tramo !== tr && s.pendientes?.length) { e[`${t9}|${s.tramo}`] = { ...s, cerrar: true }; s = null; }
+    if (!s || s.tramo !== tr) {
+      if (soloSiAbierto) return;
+      s = e[t9] = { tramo: tr, nombre, tipificado: false, pendientes: [], ultimo: Date.now(), intentos: 0 };
+    }
+    s.nombre = nombre || s.nombre; s.ultimo = Date.now();
+    if (yaTipificado) { s.tipificado = true; return; }
+    const item = { h: h24(), titulo, texto: String(texto || '').slice(0, 1500) };
+    if (!s.tipificado) {
+      const r = await alCrm('tipificar-movil', t9, { nombre: s.nombre, texto: `${titulo} desde AdmisionGo Móvil (${h24()}).\n\n${item.texto}` });
+      if (!r?.error) { s.tipificado = true; registrarLog('celular', `${s.nombre || t9}: tipificado en el CRM (tramo ${tr.split('|')[1]})`); return; }
+    }
+    s.pendientes.push(item);
+  });
+}
+function resumenTramo(s) {
+  const [dia, parte] = s.tramo.split('|');
+  const p = s.pendientes;
+  return `Conversación por WhatsApp (AdmisionGo Móvil) · ${parte} del ${dia.split('-').reverse().join('-')}, ${p[0].h}–${p.at(-1).h}\n\n${p.map((x) => `[${x.h}] ${x.titulo}:\n${x.texto}`).join('\n\n')}`.slice(0, 6000);
+}
+async function cerrarTramos() {
+  if (await enviosEnCurso()) return;
+  const { [TRAMOS]: e0 = {} } = await chrome.storage.local.get(TRAMOS);
+  const tr = tramoDe();
+  const listos = Object.entries(e0).filter(([, s]) => s.pendientes?.length && (s.cerrar || s.tramo !== tr || Date.now() - s.ultimo > 15 * 60000));
+  if (!listos.length) return;
+  const [clave, s] = listos[0]; // de a uno: cada nota abre el lead en el CRM
+  const t9 = clave.split('|')[0];
+  const texto = resumenTramo(s);
+  const r = await alCrm(s.tipificado ? 'nota-movil' : 'tipificar-movil', t9, { nombre: s.nombre || '', texto });
+  await conTramos(async (e) => {
+    const x = e[clave]; if (!x) return;
+    if (r?.error) { x.intentos = (x.intentos || 0) + 1; if (x.intentos >= 30) registrarLog('celular', `${x.nombre || t9}: no pude dejar el resumen en el CRM tras 30 intentos; revísalo`); return; }
+    const enviados = x.pendientes.length;
+    x.pendientes = x.pendientes.slice(enviados); x.tipificado = true; x.intentos = 0;
+    if (x.cerrar || x.tramo !== tr) delete e[clave];
+    registrarLog('celular', `${x.nombre || t9}: resumen de ${enviados} mensaje(s) enviado al CRM`);
+  });
+}
+chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-ordenes') cerrarTramos().catch(() => {}); });
+
+// ---------- Barrido general automático (Eduardo, 26-12-2026) ----------
+// Un botón (celular y AdmisionGo) lo activa: cada N minutos el PC, en segundo plano y solo leyendo, revisa
+// WhatsApp Web (chats que cambiaron), el CRM (clientes trabajados del último día) y las bandejas Outbound y
+// Meta. Todo entra al registro único → AdmisionGo y celular. No corre con masivo o envíos en curso.
+const AUTO = 'admisiongoBarridoAuto';
+async function barridoGeneral(motivo = 'automático') {
+  if (await enviosEnCurso()) return { error: 'hay un masivo o un envío en curso: el barrido general espera' };
+  const { [AUTO]: a = {} } = await chrome.storage.local.get(AUTO);
+  const pasos = [];
+  const w = await pedirBarrido({ completo: false, max: 80 }).catch((e) => ({ error: e.message }));
+  pasos.push(`WhatsApp Web: ${w.error || 'leyendo'}`);
+  const c = await alCrm('revision', '', { desde: Date.now() - 864e5 }).catch((e) => ({ error: e.message }));
+  pasos.push(`CRM: ${c?.error || 'revisando'}`);
+  await chrome.storage.local.set({ [AUTO]: { ...a, ultimo: Date.now(), bandejasEn: Date.now() + 8 * 60000, pasos } });
+  registrarLog('celular', `barrido general ${motivo}: ${pasos.join(' · ')}`);
+  return { ok: true, msg: `barrido general en curso (${pasos.join(' · ')}); bandejas en 8 min` };
+}
+chrome.alarms?.onAlarm.addListener(async (al) => {
+  if (al.name !== 'st-ordenes') return;
+  const { [AUTO]: a = {} } = await chrome.storage.local.get(AUTO);
+  if (!a.activo) return;
+  if (a.bandejasEn && Date.now() > a.bandejasEn && !(await enviosEnCurso())) {
+    await chrome.storage.local.set({ [AUTO]: { ...a, bandejasEn: 0 } });
+    await ejecutarOrden({ accion: 'bandejas-leer' }).catch(() => {});
+    return;
+  }
+  const cada = Math.max(30, Number(a.cadaMin) || 60) * 60000;
+  const h = new Date().getHours();
+  if (h < 8 || h >= 22) return; // de noche no: el CRM y WhatsApp quedan quietos
+  if (Date.now() - (a.ultimo || 0) >= cada) barridoGeneral().catch(() => {});
+});
+async function configurarBarridoAuto(o) {
+  const { [AUTO]: a = {} } = await chrome.storage.local.get(AUTO);
+  const n = { ...a, activo: o.activo !== false, cadaMin: Math.max(30, Number(o.cadaMin) || a.cadaMin || 60) };
+  await chrome.storage.local.set({ [AUTO]: n });
+  setTimeout(() => subirCelular(false), 3000);
+  return { ok: true, msg: n.activo ? `barrido general cada ${n.cadaMin} min (8:00 a 22:00)` : 'barrido general automático apagado' };
+}
+// AdmisionGo del PC: botón en Inicio (platform.js → st-barrido-auto).
+chrome.runtime.onMessage.addListener((m, _s, responder) => {
+  if (m?.tipo !== 'st-barrido-auto') return false;
+  (m.ahora ? barridoGeneral('pedido desde AdmisionGo') : m.leer ? chrome.storage.local.get(AUTO).then((x) => ({ ok: true, config: x[AUTO] || {} })) : configurarBarridoAuto(m)).then(responder).catch((e) => responder({ error: e.message }));
+  return true;
 });

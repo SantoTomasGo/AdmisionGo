@@ -271,6 +271,33 @@ function Novedad() {
   );
 }
 
+// Barrido general automático (CRM + WhatsApp Web) en segundo plano; la extensión lo ejecuta (celular.js).
+function pedirExt(m) {
+  return new Promise((resolve) => {
+    const id = Math.random().toString(36).slice(2);
+    const f = (e) => { if (e.source === window && e.data?.fuente === 'admision-st-ext' && e.data.tipo === 'barrido-auto-respuesta' && e.data.id === id) { window.removeEventListener('message', f); resolve(e.data); } };
+    window.addEventListener('message', f);
+    window.postMessage({ fuente: 'admision-st', tipo: 'barrido-auto', id, ...m }, '*');
+    setTimeout(() => { window.removeEventListener('message', f); resolve({ error: 'la extensión no respondió' }); }, 8000);
+  });
+}
+function BarridoGeneral() {
+  const [a, setA] = useState(null);
+  const [msg, setMsg] = useState('');
+  useEffect(() => { pedirExt({ leer: true }).then((r) => setA(r.config || {})); }, []);
+  if (!a) return null;
+  const poner = async (m) => { const r = await pedirExt(m); setMsg(r.error || r.msg || ''); const x = await pedirExt({ leer: true }); setA(x.config || {}); };
+  return (
+    <div className="ini-barrido">
+      <b>🔄 Barrido general (CRM + WhatsApp Web)</b>
+      <span>{a.activo ? `Activo cada ${a.cadaMin || 60} min (8:00 a 22:00)` : 'Apagado'}{a.ultimo ? ` · último ${fechaHora(a.ultimo)}` : ''}</span>
+      <div>{[0, 30, 60, 120].map((m) => <button key={m} type="button" className={(m === 0 ? !a.activo : a.activo && Number(a.cadaMin || 60) === m) ? 'on' : ''} onClick={() => poner(m === 0 ? { activo: false } : { activo: true, cadaMin: m })}>{m === 0 ? 'Apagado' : `${m} min`}</button>)}
+        <button type="button" onClick={() => poner({ ahora: true })}>Barrer ahora</button></div>
+      {msg && <small>{msg}</small>}
+    </div>
+  );
+}
+
 export default function Inicio() {
   const { perfil, carreras } = useApp();
   const [lista, setLista] = useState([]);
@@ -306,6 +333,7 @@ export default function Inicio() {
         <Buscador lista={lista} carreras={carreras} />
       </section>
       <Novedad />
+      <BarridoGeneral />
       <Kpis k={k} />
       <section className="ini-grid">
         <Agenda pend={pend} total={lista.length} proximo={proximo} />
