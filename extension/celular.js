@@ -265,7 +265,7 @@ async function ejecutarOrden(o) {
     const { admisiongoNoContactar: nc = {}, admisiongoColaWsp: cola0 = [] } = await chrome.storage.local.get(['admisiongoNoContactar', 'admisiongoColaWsp']);
     if (Object.keys(nc).some((k) => k.replace(/\D/g, '').slice(-9) === t9)) return { error: 'ese cliente pidió la baja: no se le escribe' };
     const cola = (Array.isArray(cola0) ? cola0 : []).filter((x) => String(x.telefono || '').replace(/\D/g, '').slice(-9) !== t9);
-    cola.push({ nombre: o.nombre || '', telefono: t9, email: o.email || '', carrera: o.carrera || '', plantilla: o.plantilla || '', ...(o.tipo ? { tipo: o.tipo } : {}), ...(o.desc != null ? { desc: o.desc } : {}), fecha: Date.now(), intentos: 0, origen: 'movil' });
+    cola.push({ nombre: o.nombre || '', telefono: t9, email: o.email || '', carrera: o.carrera || '', plantilla: o.plantilla || '', ...(o.tipo ? { tipo: o.tipo } : {}), ...(o.desc != null ? { desc: o.desc } : {}), ...(o.validez ? { validez: o.validez } : {}), ...(o.texto ? { textoFinal: String(o.texto).slice(0, 4000) } : {}), fecha: Date.now(), intentos: 0, origen: 'movil' });
     await chrome.storage.local.set({ admisiongoColaWsp: cola });
     const r = await alCrm('repaso-cola', t9);
     return r?.error ? { ok: true, msg: `quedó en la cola de WhatsApp pendientes (${r.error})` } : { ok: true, msg: 'buscando en el CRM, enviando por WhatsApp Web y tipificando' };

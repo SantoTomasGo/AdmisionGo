@@ -226,6 +226,12 @@ export default function Atender() {
     setModo(esRemarketing ? 'remarketing' : 'troncal');
     setFrase(params.get('mensaje') || '');
     setPlantillaIdActiva(plantillaEntrante);
+    // Texto editado en AdmisionGo Móvil (Eduardo, 25-12-2026): es obligatoriamente lo que se envía al cliente.
+    const textoMovil = params.get('textofinal');
+    textoPropio.current = Boolean(textoMovil);
+    if (textoMovil) setEditado(textoMovil);
+    const vig = Number(params.get('validez'));
+    if ([24, 48].includes(vig)) setCond((c) => ({ ...c, validez: vig }));
   }, [queryKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const programa = programaCrm(params.get('programa'));

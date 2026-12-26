@@ -2,6 +2,16 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.146",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Lo que editas en AdmisionGo Móvil es exactamente lo que el PC envía al cliente (con la ficha).",
+        "Vigencia de la cotización siempre en horas hábiles (24 o 48), sin contar sábados, domingos ni feriados.",
+        "Cotización: inicio del mensaje más natural.",
+        "Guía: títulos siempre en masculino genérico."
+      ]
+    },
+    {
       "version": "3.0.145",
       "fecha": "2026-12-25",
       "cambios": [

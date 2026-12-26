@@ -1142,6 +1142,8 @@
         if (item.plantilla) lead.plantilla = item.plantilla; // pedido desde AdmisionGo Móvil con su plantilla
         if (item.tipo) lead.tipo = item.tipo; // cotización: el PC la arma con el cotizador
         if (item.desc != null) lead.desc = item.desc;
+        if (item.validez) lead.validez = item.validez;
+        if (item.textoFinal) lead.textoFinal = item.textoFinal; // lo que editaste en el celular, tal cual
         const enviado = await porWhatsAppWeb(lead);
         if (detener) break;
         if (lead.sinWhatsApp) { await sacarDeCola(item); continue; }

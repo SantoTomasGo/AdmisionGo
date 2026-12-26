@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { alCambiarLectura, cambiarVelocidad, detenerLectura, estadoLectura, leerGuiado, pausarLectura, saltarFrase, seguirLectura } from '../lib/lecturaGuiada.js';
 import { descuentoCampana, fechaCorta, proximoTramo } from '../lib/campana.js';
-import texto from '../../docs/guia-admision-sede-online-2027.md?raw';
+import textoGuia from '../../docs/guia-admision-sede-online-2027.md?raw';
+import { masculino } from '../lib/formato.js';
+
+// Títulos y cargos siempre en masculino genérico en toda la plataforma (Eduardo, 25-12-2026): «Ingeniero en…».
+const texto = masculino(textoGuia);
 
 // Guía de Admisión Sede Online 2027: piezas comunes para la página #/admision y la columna de Atender.
 // El contenido sale de docs/guia-admision-sede-online-2027.md (tupuedes.cl oficial + MÍMIR secundario),

@@ -351,6 +351,7 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
   const [texto, setTexto] = useState(null);
   const [aviso, setAviso] = useState('');
   const [verFicha, setVerFicha] = useState(false);
+  const [validez, setValidez] = useState(24);
   const { acciones } = useAcciones();
   const [descElegido, setDescElegido] = useState(() => { const g = sessionStorage.getItem('st-desc-guia'); return g === null ? null : Number(g); });
   useEffect(() => { const f = (e) => setDescElegido(e.detail); window.addEventListener('st-desc', f); return () => window.removeEventListener('st-desc', f); }, []);
@@ -386,11 +387,11 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
   const campana = descuentoCampana(carrera?.nombre);
   const desc = descElegido ?? campana?.porcentaje ?? 0;
   const gen = pl && cli.nombre.trim() ? (esCotiza && carrera
-    ? generar({ tipo: 'propuesta', canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: { descArancel: desc ? String(desc) : '', descMatricula: '', validez: 24 }, extra: { plantilla_id: pl.id } })
+    ? generar({ tipo: 'propuesta', canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: { descArancel: desc ? String(desc) : '', descMatricula: '', validez }, extra: { plantilla_id: pl.id } })
     : generar({ tipo: pl.categoria, canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: {}, extra: { plantilla_id: pl.id } })) : null;
   const faltaCarrera = (esCotiza && !carrera) || (gen?.faltan || []).some((x) => /carrera|valores/i.test(x));
   const final = texto ?? gen?.texto ?? '';
-  useEffect(() => { setTexto(null); }, [plId, carreraId, cli.nombre, cli.genero, desc]);
+  useEffect(() => { setTexto(null); }, [plId, carreraId, cli.nombre, cli.genero, desc, validez]);
   const ficha = fichaDe(carrera);
 
   const compartir = async () => {
@@ -426,13 +427,14 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
         {!cli.nombre.trim() && <p className="mv-suave">Escribe el nombre para armar el mensaje.</p>}
         {faltaCarrera && <p className="mv-alerta">{esCotiza ? 'Para cotizar, elige arriba la carrera online.' : 'Esta plantilla nombra la carrera: elígela arriba.'}</p>}
         {esCotiza && ficha && <CalculoDescuento ficha={ficha} />}
+        {esCotiza && <div className="mv-seg">{[24, 48].map((h) => <button key={h} className={validez === h ? 'on' : ''} onClick={() => setValidez(h)}>Válida {h} h hábiles</button>)}</div>}
         {gen && <textarea className="mv-msg" rows={12} value={final} onChange={(e) => setTexto(e.target.value)} />}
         {gen && <div className="mv-fila">
           <button className="mv-b wsp" disabled={!final.trim() || faltaCarrera} onClick={compartir}>Compartir por WhatsApp</button>
           <button className="mv-b sec" disabled={!final.trim()} onClick={() => copiarTexto(final).then(() => setAviso('Mensaje copiado.'))}>Copiar</button>
         </div>}
-        {gen && <button className="mv-b" disabled={faltaCarrera || nueve(cli.telefono).length !== 9} onClick={() => orden('encolar', { telefono: nueve(cli.telefono), nombre: cli.nombre.trim(), email: cli.email || '', carrera: carrera?.nombre || cli.carrera || '', plantilla: pl.id, ...(esCotiza ? { tipo: 'propuesta', desc } : {}) }, esCotiza ? `¿Enviar la cotización de ${carrera?.nombre} con ${desc}% de descuento en el arancel a ${cli.nombre.trim()} desde el PC? El PC la arma en AdmisionGo (cotizador), envía la ficha con valores y el mensaje por WhatsApp Web y tipifica.` : `¿Enviar «${pl.nombre}» a ${cli.nombre.trim()} desde el PC de la oficina? El PC lo busca en el CRM, envía por WhatsApp Web con tu número de la oficina y tipifica.`)}>{esCotiza ? '🖥️ Enviar cotización desde el PC (ficha + mensaje)' : '🖥️ Enviar desde el PC (WhatsApp Web + tipificar)'}</button>}
-        {gen && <p className="mv-suave">«Enviar desde el PC» usa la plantilla tal cual (los cambios que hagas aquí en el texto no viajan). «Compartir» usa el WhatsApp del celular con tu texto editado.</p>}
+        {gen && <button className="mv-b" disabled={faltaCarrera || nueve(cli.telefono).length !== 9} onClick={() => orden('encolar', { telefono: nueve(cli.telefono), nombre: cli.nombre.trim(), email: cli.email || '', carrera: carrera?.nombre || cli.carrera || '', plantilla: pl.id, ...(esCotiza ? { tipo: 'propuesta', desc, validez } : {}), ...(texto !== null && texto.trim() ? { texto: texto.trim() } : {}) }, esCotiza ? `¿Enviar la cotización de ${carrera?.nombre} con ${desc}% de descuento en el arancel a ${cli.nombre.trim()} desde el PC? El PC la arma en AdmisionGo (cotizador), envía la ficha con valores y el mensaje por WhatsApp Web y tipifica.` : `¿Enviar «${pl.nombre}» a ${cli.nombre.trim()} desde el PC de la oficina? El PC lo busca en el CRM, envía por WhatsApp Web con tu número de la oficina y tipifica.`)}>{esCotiza ? '🖥️ Enviar cotización desde el PC (ficha + mensaje)' : '🖥️ Enviar desde el PC (WhatsApp Web + tipificar)'}</button>}
+        {gen && <p className="mv-suave">{texto !== null ? '✏️ Editaste el mensaje: el PC enviará exactamente este texto (con la ficha).' : '«Enviar desde el PC» envía este mismo texto con la ficha; si lo editas, viaja tu versión.'}</p>}
         {avisoOrden && <p className="mv-ok">{avisoOrden}</p>}
         {aviso && <p className="mv-suave">{aviso}</p>}
         <p className="mv-suave">En el celular no se envía nada solo: eliges WhatsApp y el contacto. Al compartir, la gestión queda registrada con fecha y hora.</p>

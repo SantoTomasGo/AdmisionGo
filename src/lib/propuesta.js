@@ -44,19 +44,46 @@ function filasValores(k) {
   return f;
 }
 
-// Vigencia de la cotización (la elige el ejecutivo: 24 o 48 horas desde que se prepara).
+// Feriados legales de Chile (Eduardo, 25-12-2026: la vigencia se cuenta siempre en horas hábiles). Solo importan
+// los que caen de lunes a viernes. Fuente: calendario legal de feriados de Chile; revisar cada año.
+export const FERIADOS_CL = new Set([
+  '2026-01-01', '2026-04-03', '2026-05-01', '2026-05-21', '2026-06-29', '2026-07-16', '2026-09-18', '2026-10-12', '2026-11-01', '2026-12-08', '2026-12-25',
+  '2027-01-01', '2027-03-26', '2027-05-21', '2027-06-21', '2027-06-28', '2027-07-16', '2027-09-17', '2027-10-11', '2027-11-01', '2027-12-08', '2027-12-31',
+]);
+const diaIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const esDiaHabil = (d) => d.getDay() !== 0 && d.getDay() !== 6 && !FERIADOS_CL.has(diaIso(d));
+// Suma horas contando solo días hábiles (sin sábados, domingos ni feriados). Si se parte un día no hábil,
+// el plazo empieza a correr el siguiente día hábil a las 00:00.
+export function sumarHorasHabiles(desde, horas) {
+  let t = new Date(desde);
+  let quedan = horas * 3600000;
+  for (let i = 0; i < 400 && quedan > 0; i += 1) {
+    const finDia = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1);
+    if (!esDiaHabil(t)) { t = finDia; continue; }
+    const tramo = Math.min(quedan, finDia - t);
+    t = new Date(t.getTime() + tramo);
+    quedan -= tramo;
+  }
+  return t;
+}
+
+// Vigencia de la cotización: 24 o 48 horas HÁBILES desde que se prepara (lo elige el ejecutivo).
 export function textoVigencia(condiciones, ahora = new Date()) {
   const h = Number(condiciones?.validez);
   if (![24, 48].includes(h)) return '';
-  const hasta = new Date(ahora.getTime() + h * 3600000);
-  const f = hasta.toLocaleString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-  return `Esta cotización es válida por ${h} horas (hasta el ${f}).`;
+  let hasta = sumarHorasHabiles(ahora, h);
+  // Si termina justo a medianoche, se muestra como las 23:59 del día hábil anterior (más claro para el cliente).
+  if (hasta.getHours() === 0 && hasta.getMinutes() === 0) hasta = new Date(hasta.getTime() - 60000);
+  const dia = hasta.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+  const hora = `${String(hasta.getHours()).padStart(2, '0')}:${String(hasta.getMinutes()).padStart(2, '0')}`;
+  const f = `${dia} a las ${hora}`;
+  return `Esta cotización es válida por ${h} horas hábiles (hasta el ${f}).`;
 }
 
 export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, ejecutivo }) {
   const k = calcular(valor, condiciones);
   const l = [`Hola ${primerNombre(cliente?.nombre) || ''}:`.replace(' :', ':'), ''];
-  l.push(mensaje?.trim() || `Te comparto tu propuesta personalizada para estudiar *${carrera.nombre}*.`, '');
+  l.push(mensaje?.trim() || `Te dejo el detalle de *${carrera.nombre}* para que lo revises con calma.`, '');
   for (const [a, b] of filasFicha(carrera)) l.push(`• ${a}: ${b}`);
   if (k) { l.push(''); for (const [a, b] of filasValores(k)) l.push(`• ${a}: ${b}`); }
   else l.push('', '• Valores: por confirmar con la lista oficial vigente.');
@@ -78,7 +105,7 @@ export function propuestaHtml({ cliente, carrera, valor, condiciones, mensaje, e
   const firma = firmaHtml || (ejecutivo?.nombre ? `<p style="font-family:Arial,sans-serif;font-size:10.5pt;color:#222;margin:12px 0 0"><b style="color:${VERDE}">${esc(ejecutivo.nombre)}</b><br>${esc([ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '))}${ejecutivo.correo ? `<br>${esc(ejecutivo.correo)}` : ''}</p>` : '');
   return `<div style="font-family:Arial,sans-serif;font-size:10.5pt;color:#222">
 <p style="margin:0 0 10px">Hola ${esc(primerNombre(cliente?.nombre))}:</p>
-<p style="margin:0 0 14px">${esc(mensaje?.trim() || `Te comparto tu propuesta personalizada para estudiar ${carrera.nombre}.`).replace(/\n/g, '<br>')}</p>
+<p style="margin:0 0 14px">${esc(mensaje?.trim() || `Te dejo el detalle de ${carrera.nombre} para que lo revises con calma: valores, cómo se estudia y lo que necesitas para matricularte.`).replace(/\n/g, '<br>')}</p>
 <table cellpadding="0" cellspacing="0" border="0" width="560" style="width:560px;border-collapse:collapse;border:1px solid #DCE6DD">
 <tr><td colspan="2" bgcolor="${VERDE}" style="background:${VERDE};padding:12px 10px;border-bottom:3px solid ${CALIDO};font-family:Arial,sans-serif;color:#FFFFFF"><span style="font-size:9pt">Propuesta personalizada · Santo Tomás</span><br><span style="font-size:14pt;font-weight:bold">${esc(carrera.nombre)}</span></td></tr>
 ${filasFicha(carrera).map(fila).join('')}
@@ -124,7 +151,7 @@ export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaj
   const nombre = primerNombre(cliente?.nombre);
   const l = [`Hola${nombre ? ` ${nombre}` : ''} 👋`, ''];
   if (mensaje?.trim()) l.push(mensaje.trim(), '');
-  l.push('Te comparto tu *propuesta personalizada* para estudiar:', `🎓 *${carrera.nombre}*`);
+  l.push('Te dejo el detalle de la carrera para que lo revises con calma:', '', `🎓 *${carrera.nombre}*`);
   l.push(`_${[INSTITUCIONES[carrera.institucion], carrera.modalidades?.join(', ')].filter(Boolean).join(' · ')}_`, '');
   if (carrera.titulo) l.push(`📜 Título: ${tituloMasculino(carrera.titulo)}`);
   const dur = duracionTexto(carrera);
