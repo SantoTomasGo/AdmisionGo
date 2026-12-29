@@ -27,14 +27,15 @@ export const CONTEXTOS = {
 // El contexto de la etapa manda sobre el de la agenda (es más específico).
 export const contextoDe = ({ agenda = 'todos', etapa = '' } = {}) => (etapa && CONTEXTOS[etapa] ? etapa : CONTEXTOS[agenda] ? agenda : 'todos');
 
-export function mensajeSeguimiento(p, ctx = 'todos', { ejecutivo = '' } = {}) {
+export function mensajeSeguimiento(p, ctx = 'todos', { ejecutivo = '', promo = true } = {}) {
   const nom = primerNombre(p.nombre);
   const carrera = p.carreras?.nombre || arreglarCarrera(p.carrera_texto) || '';
-  const v = carrera ? resumenValores(carrera) : null;
+  const v0 = carrera ? resumenValores(carrera) : null;
+  const v = v0 && !promo ? { ...v0, pct: 0 } : v0;
   const yo = ejecutivo ? `soy *${ejecutivo}*, ejecutivo de Admisión de *Santo Tomás Online*` : 'te escribe Admisión de *Santo Tomás Online*';
   const l = [`Hola${nom ? ` ${nom}` : ''}, ${yo}.`];
   if (!carrera) {
-    l.push('¿Sigues interesado en estudiar una carrera online? Cuéntame cuál te interesa y te envío sus valores con la promoción vigente.');
+    l.push(`¿Sigues interesado en estudiar una carrera online? Cuéntame cuál te interesa y te envío sus valores${promo ? ' con la promoción vigente' : ''}.`);
     return l.join('\n\n');
   }
   const c = `*${v?.nombre || carrera}*`;

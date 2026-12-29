@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { promoGuardada } from '../lib/campana.js';
 import { useApp } from './comunes.jsx';
 import { CONTEXTOS, mensajeSeguimiento, candidatos, marcarEnviados, DIAS_SIN_REPETIR } from '../lib/masivoSeguimiento.js';
 
@@ -33,7 +34,7 @@ export default function MasivoSeguimiento({ lista = [], ctx = 'todos', abiertoIn
   const iniciar = () => {
     if (!elegidos.length) return;
     if (!window.confirm(`Masivo de seguimiento · ${titulo}\n\n${elegidos.length} clientes por ${MEDIOS.find(([m]) => m === medio)[1]}. La extensión busca a cada uno en el CRM, envía su mensaje y lo tipifica.\n\n¿Comenzar?`)) return;
-    const items = elegidos.map((p) => { const t = mensajeSeguimiento(p, ctx, { ejecutivo }); return { nombre: p.nombre, telefono: p.telefono, email: p.email || '', carrera: p.carreras?.nombre || p.carrera_texto || '', textoFinal: t, textoCorreo: t, medio, origen: 'seguimiento' }; });
+    const items = elegidos.map((p) => { const t = mensajeSeguimiento(p, ctx, { ejecutivo, promo: promoGuardada() }); return { nombre: p.nombre, telefono: p.telefono, email: p.email || '', carrera: p.carreras?.nombre || p.carrera_texto || '', textoFinal: t, textoCorreo: t, medio, origen: 'seguimiento' }; });
     window.postMessage({ fuente: 'admision-st', tipo: 'cola-wsp-agregar', items, reemplazar: true }, '*');
     marcarEnviados(items.map((x) => x.telefono)); setRev((n) => n + 1); // no se repiten en otro filtro
     setTimeout(() => window.postMessage({ fuente: 'admision-st', tipo: 'cola-wsp-enviar', telefonos: items.map((x) => x.telefono), directo: true, titulo }, '*'), 600);
@@ -56,7 +57,7 @@ export default function MasivoSeguimiento({ lista = [], ctx = 'todos', abiertoIn
           {muestra && (
             <div className="ms-ej">
               <div className="ms-ej-cab"><small>Mensaje para <b>{muestra.nombre}</b> ({muestra.carreras?.nombre || muestra.carrera_texto || 'sin carrera'})</small><button type="button" className="lnk" onClick={() => setEjemplo((n) => n + 1)}>Ver otro ejemplo</button></div>
-              <div className="at-burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(mensajeSeguimiento(muestra, ctx, { ejecutivo })) }} />
+              <div className="at-burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(mensajeSeguimiento(muestra, ctx, { ejecutivo, promo: promoGuardada() })) }} />
               <small className="suave">Cada cliente recibe su mensaje con su nombre, su carrera, los valores con la promoción vigente y el plazo.</small>
             </div>
           )}

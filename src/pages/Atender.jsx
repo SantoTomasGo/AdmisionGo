@@ -1,5 +1,5 @@
 /* global __VERSION_WEB__ */
-import { descuentoCampana, fechaCorta } from '../lib/campana.js';
+import { descuentoCampana, fechaCorta, promoGuardada, guardarPromo } from '../lib/campana.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -253,7 +253,8 @@ export default function Atender() {
     setFrase(params.get('mensaje') || '');
     setPlantillaIdActiva(plantillaEntrante);
     // Texto editado en AdmisionGo Móvil (Eduardo, 25-12-2026): es obligatoriamente lo que se envía al cliente.
-    const textoMovil = params.get('textofinal');
+    // Malla pendiente: solo la malla con su línea corta; nunca un texto anterior.
+    const textoMovil = params.get('adjunto') === 'malla' ? '' : params.get('textofinal');
     textoPropio.current = Boolean(textoMovil);
     if (textoMovil) setEditado(textoMovil);
     const vig = params.get('validez') === null ? NaN : Number(params.get('validez'));
@@ -373,9 +374,10 @@ export default function Atender() {
   // Campaña vigente (correo de Admisión): se propone sola en la propuesta si la carrera está en la lista.
   const campana = descuentoCampana(carrera?.nombre);
   // Promoción vigente (Eduardo, 29-12-2026): botón destacado que la incluye en el mensaje con su contexto y plazo.
-  const promoOn = Boolean(campana?.porcentaje) && cond.promo !== false;
+  // La casilla de la promoción se recuerda (Eduardo, 29-12-2026: «quité la casilla del 35% y la puso igual»).
+  const promoOn = Boolean(campana?.porcentaje) && (cond.promo ?? promoGuardada()) !== false;
   // Activar la promoción limpia el % elegido a mano (en esta promo la cotización va en 0%); elegir otro % la desmarca.
-  const ponerPromo = (v) => setCond((c) => ({ ...c, promo: v, ...(v ? { descArancel: String(campana?.porcentaje ?? '') } : Number(c.descArancel) === Number(campana?.porcentaje) ? { descArancel: '' } : {}) }));
+  const ponerPromo = (v) => guardarPromo(v) || setCond((c) => ({ ...c, promo: v, ...(v ? { descArancel: String(campana?.porcentaje ?? '') } : Number(c.descArancel) === Number(campana?.porcentaje) ? { descArancel: '' } : {}) }));
   const descUrl = params.get('desc');
   useEffect(() => {
     if (tipo !== 'propuesta') return;

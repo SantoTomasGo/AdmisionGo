@@ -102,7 +102,7 @@
           const k = t9(it.telefono); if (!k || nc[k]) continue;
           const i = cola.findIndex((c) => t9(c.telefono) === k);
           // Masivo de seguimiento (29-12-2026): trae su propio mensaje por cliente; reemplaza al pendiente anterior.
-          if (i >= 0 && event.data.reemplazar) cola[i] = { ...cola[i], ...it, fecha: Date.now(), intentos: 0 };
+          if (i >= 0 && event.data.reemplazar) cola[i] = { ...it, fecha: Date.now(), intentos: 0, origen: it.origen || 'bandejas' }; // el pedido nuevo manda entero: no hereda el texto del anterior
           else if (i < 0) cola.push({ ...it, fecha: Date.now(), intentos: 0, origen: it.origen || 'bandejas' });
         }
         return chrome.storage.local.set({ admisiongoColaWsp: cola });

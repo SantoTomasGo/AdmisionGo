@@ -360,7 +360,7 @@
     const desde = Date.now();
     // Autoriza a whatsapp.js a presionar Enviar solo para este número y por 4 minutos.
     await guardar('admisiongoEnvioAuto', { telefono: lead.telefono, hasta: Date.now() + 4 * 60000 });
-    abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true, ...(config.plantillaWsp && !lead.plantilla ? { plantilla: config.plantillaWsp } : {}) });
+    abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true, ...(config.plantillaWsp && !lead.plantilla && !lead.adjunto ? { plantilla: config.plantillaWsp } : {}) });
     log('WhatsApp Web', `${lead.nombre}: preparando y enviando…`);
     const sinWsp = async () => { const s = await leer('admisiongoSinWhatsApp', null); return s && s.fecha >= desde && s.telefono.slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? 'sinwsp' : false; };
     const noPudo = async () => { const f = await leer('admisiongoAutoFalla', null); return f && f.fecha >= desde && String(f.telefono || '').replace(/\D/g, '').slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? { falla: f.motivo } : false; };

@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.174",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Malla pendiente: el envío lleva solo la línea corta y la malla, sin el texto ni la plantilla de un envío anterior.",
+        "Un cliente que vuelve a la cola toma el pedido nuevo entero."
+      ]
+    },
+    {
       "version": "3.0.173",
       "fecha": "2026-12-29",
       "cambios": [
