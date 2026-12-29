@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.172",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "En el envío automático (masivo y «Enviar el WhatsApp solo»), si el mensaje lleva la malla, la extensión la adjunta y la envía justo después del texto, con pausa humana. Antes quedaba solo el botón «Preparar malla PDF»."
+      ]
+    },
+    {
       "version": "3.0.171",
       "fecha": "2026-12-29",
       "cambios": [

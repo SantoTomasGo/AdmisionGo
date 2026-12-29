@@ -202,3 +202,8 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 ## Plan de acción de hoy en láminas (29-12-2026)
 
 - En **Bandejas**, el «Plan de acción de hoy» muestra cada paso con clientes en una lámina (columnas): número grande de clientes, qué hacer y el tiempo estimado. Clic en la lámina para ver esos clientes. Lo listo y lo que no se toca queda en una línea al pie.
+
+## Malla PDF en el envío automático (29-12-2026)
+
+- Hasta la extensión 3.0.171, el masivo y «Enviar el WhatsApp solo» mandaban el texto pero **no la malla**: quedaba el botón «Preparar malla PDF en WhatsApp» y había que presionarlo.
+- Desde la 3.0.172, si «Malla PDF» está marcada, la extensión adjunta la malla y la envía justo después del texto, con pausa humana y alto ante avisos. Si no puede, avisa en la cápsula para que la envíes tú.

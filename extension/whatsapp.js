@@ -441,6 +441,26 @@
     if (!b) { report(p.id, 'aviso', 'no encontré el botón Enviar; presiónalo tú', true); return; }
     b.click();
     report(p.id, 'enviado', 'enviado por el recorrido');
+    // Malla PDF después del texto (Eduardo, 29-12-2026: el mensaje dice «Te adjunto la malla» y antes no llegaba en el
+    // envío automático). Va en la misma cola: el siguiente cliente espera a que la malla salga.
+    if (p.documento?.datos && !p.documento.conTexto) cola = cola.then(() => mallaAutomatica(p, detenido)).catch((e) => report(p.id, 'aviso', `malla: ${e.message}; envíala tú con «Preparar malla PDF»`, true));
+  }
+  async function mallaAutomatica(p, detenido) {
+    // Espera que el texto salga (la caja queda vacía) y una pausa humana antes de adjuntar.
+    await wait(() => { const box = messageBox(); return !box || !comparableText(valueOf(box)); }, 10000, 300);
+    await new Promise((r) => setTimeout(r, 2000 + Math.random() * 2500));
+    if (await detenido()) return show('recorrido detenido', 'no envío la malla: lo detuviste');
+    await attachFile(p.id, p.documento, 'la malla PDF');
+    if (!await wait(() => preview() || captionBox(), 15000)) throw new Error('WhatsApp no mostró la vista previa de la malla');
+    await new Promise((r) => setTimeout(r, 1500 + Math.random() * 2000));
+    if (await detenido()) return show('recorrido detenido', 'no envío la malla: lo detuviste');
+    const avisos = Array.from(document.querySelectorAll('[role="dialog"], [data-animate-modal-popup="true"]')).map((e) => e.innerText || '').join(' ');
+    if (AVISO.test(avisos)) throw new Error('WhatsApp muestra un aviso');
+    const b = botonEnviar();
+    if (!b) throw new Error('no encontré el botón Enviar de la malla');
+    b.click();
+    await wait(() => !(preview() || captionBox()), 10000, 300);
+    report(p.id, 'malla preparada', 'malla PDF enviada');
   }
   // Marca en coral el botón Enviar (➤) para que el ejecutivo lo encuentre al tiro. No lo presiona.
   function destacarEnviar() {
