@@ -393,3 +393,5 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-claude textarea { width: 100%; min-height: 200px; font: 12.5px/1.4 Roboto, sans-serif; border: 1px solid #cfe0dc; border-radius: 8px; padding: 8px; resize: vertical; }
 .at-claude small { color: #4b5d59; }
 .at-claude-pie { display: flex; align-items: center; gap: 10px; }
+.at-copias { display: inline-flex; gap: 4px; }
+.at-copias .btn { padding: 6px 10px; font-size: 13px; }

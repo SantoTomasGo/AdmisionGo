@@ -18,6 +18,7 @@ import { componerBannerCorreo, BANNERS } from '../lib/bannerCorreo.js';
 import { usarRecomendadas } from '../lib/preferencias.js';
 
 import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
+import { textoAHtmlRico, textoLimpio, htmlSimple, htmlAPng, imagenesEnLinea, blobADataUrl } from '../lib/copiarCorreo.js';
 import { enviarWhatsApp, puedeCompartir, compartirEnCelular, leerChatWsp } from '../lib/whatsapp.js';
 import { consultaParaClaude, urlProyecto } from '../lib/proyectoClaude.js';
 import { cargarMalla } from '../lib/malla.js';
@@ -577,7 +578,8 @@ export default function Atender() {
     if (r.ok || r.sinExtension) await registrar('whatsapp');
   }
   async function copiar() {
-    const ok = canal === 'outlook' ? await copiarHtml(editado ? textoComoHtml(editado) : gen.html, texto) : await copiarTexto(texto);
+    if (canal === 'outlook') return copiarRespuesta();
+    const ok = await copiarTexto(texto);
     if (!ok) return avisar('No se pudo copiar');
     await registrar(canal);
     avisar(canal === 'outlook' ? 'Correo copiado. En Outlook: Nuevo correo → Ctrl+V' : 'Mensaje copiado');
@@ -590,7 +592,21 @@ export default function Atender() {
   // 2.6: una sola firma. Si el texto cambió (sin saludo, adjuntos), el cuerpo se arma desde ese texto sin la firma
   // y se agrega solo la firma configurada en AdmisionGo. Si lo editaste, va tu texto tal cual (sin otra firma).
   const sinFirmaTexto = (t) => (gen?.firmaTexto ? String(t).replace(gen.firmaTexto, '').trimEnd() : t);
-  const correoDatos = () => ({ estilo: estiloCorreo, cuerpo: editado !== null ? textoComoHtml(editado) : texto !== gen.texto ? textoComoHtml(sinFirmaTexto(texto)) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
+  // El cuerpo HTML sale de la plantilla (tabla y negritas reales). Si solo cambió el saludo o la línea de adjuntos,
+  // se ajusta ese HTML en vez de rearmarlo desde texto plano (antes salían asteriscos y se perdía la tabla).
+  const cuerpoDesdeGen = () => {
+    let h = gen.html || '';
+    if (textoSaludo !== textoBase) h = h.replace(/<p[^>]*>(?:\s|<[^>]+>)*(?:Hola|Buenos d[ií]as|Buenas tardes|Buenas noches|Saludos)\b[^]*?<\/p>/i, '');
+    if (lineaAdjunto && texto.includes(lineaAdjunto) && !h.includes('Te adjunto')) {
+      const p = textoAHtmlRico(lineaAdjunto).replace(/^<div[^>]*>|<\/div>$/g, '');
+      const i = gen.firma ? h.lastIndexOf(gen.firma) : -1;
+      h = i >= 0 ? h.slice(0, i) + p + h.slice(i) : h.replace(/<\/div>\s*$/, `${p}</div>`);
+      if (h === gen.html) h += p;
+    }
+    return h;
+  };
+  const cuerpoCorreo = () => (editado !== null ? textoComoHtml(editado) : soloAdjuntos && (adjFicha || adjMalla) ? textoComoHtml(sinFirmaTexto(texto)) : texto !== gen.texto ? cuerpoDesdeGen() : gen.html);
+  const correoDatos = () => ({ estilo: estiloCorreo, cuerpo: cuerpoCorreo(), firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
     const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: [adjMalla && malla, adjFicha && ficha?.blob && { nombre: `${fichaCarrera.nombre}.png`, blob: ficha.blob }].filter(Boolean) };
@@ -610,14 +626,38 @@ export default function Atender() {
   // Responder un correo que te escribió el postulante (Eduardo, 29-12-2026): copia el cuerpo con formato y la firma,
   // sin asunto ni destinatario, para pegarlo con Ctrl+V en «Responder» de Outlook o de Outlook web.
   // El portapapeles lleva HTML (Outlook lo pega con formato) y texto plano (para cualquier otro programa).
-  async function copiarRespuesta() {
-    const d = correoDatos();
-    const html = `<div style="font-family:Calibri,Arial,Helvetica,sans-serif;font-size:11pt;color:#1f2a28;line-height:1.45">${d.cuerpo}${d.firma ? `<br>${d.firma}` : ''}</div>`;
-    const ok = await copiarHtml(html, texto);
-    if (!ok) return avisar('No se pudo copiar. Revisa el permiso del portapapeles.');
-    avisar('Respuesta copiada. En Outlook u Outlook web abre el correo del postulante, presiona Responder y pega con Ctrl+V.' + (adjMalla || adjFicha ? ' Los adjuntos (malla/ficha) agrégalos con el clip.' : ''));
+  const htmlVista = () => htmlCorreo({ ...correoDatos(), logo: logo?.url, banner: bannerCorreo?.url, malla: conMalla && Boolean(malla) });
+  const tipificarCorreo = async () => {
     if (params.get('auto') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
     await registrar('outlook');
+  };
+  const notaAdj = () => (adjMalla || adjFicha ? ' Los adjuntos (malla/ficha) agrégalos con el clip.' : '');
+  // Con formato: igual a la vista previa (banner, tabla, negritas). Las imágenes van dentro del portapapeles.
+  async function copiarRespuesta() {
+    const html = (await imagenesEnLinea(htmlVista())).replace(/^[\s\S]*?<body[^>]*>|<\/body>[\s\S]*$/gi, '');
+    const ok = await copiarHtml(html, textoLimpio(texto));
+    if (!ok) return avisar('No se pudo copiar. Revisa el permiso del portapapeles.');
+    avisar('Copiado con formato. En Outlook u Outlook web presiona Responder (o Nuevo correo) y pega con Ctrl+V.' + notaAdj());
+    await tipificarCorreo();
+  }
+  // Como imagen: PNG de la vista previa, para pegarlo en el correo.
+  async function copiarComoImagen() {
+    let ok = false;
+    try {
+      const png = htmlAPng(htmlVista(), 680);
+      if (window.ClipboardItem && navigator.clipboard?.write) { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); ok = true; } else ok = await copiarImagen(await png);
+    } catch { ok = false; }
+    avisar(ok ? 'Correo copiado como imagen. Pégalo con Ctrl+V en el correo.' : 'No se pudo copiar como imagen. Usa «Con formato».');
+    if (ok) await tipificarCorreo();
+  }
+  // Como texto: sin asteriscos; si el programa acepta HTML, pega además el banner y la ficha como imágenes.
+  async function copiarComoTexto() {
+    const imgs = [];
+    try { if (bannerCorreo?.blob) imgs.push(await blobADataUrl(bannerCorreo.blob)); if (adjFicha && ficha?.blob) imgs.push(await blobADataUrl(ficha.blob)); } catch { /* sin imágenes */ }
+    const ok = await copiarHtml(htmlSimple(texto, imgs), textoLimpio(texto));
+    if (!ok) return avisar('No se pudo copiar. Revisa el permiso del portapapeles.');
+    avisar('Copiado como texto limpio' + (imgs.length ? ' con imágenes (si el programa no las acepta, pega solo el texto)' : '') + '.' + notaAdj());
+    await tipificarCorreo();
   }
   // «Preguntar a Claude» (29-12-2026): lee el chat del cliente en WhatsApp Web (con la extensión), arma la consulta
   // con todo el chat y el contexto, y la muestra para copiarla y abrir el Proyecto de Claude. La respuesta vuelve
@@ -979,7 +1019,8 @@ export default function Atender() {
         {canal === 'whatsapp'
           ? <><button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
-        {canal === 'outlook' && !celular && <button type="button" className="btn grande at-responder" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarRespuesta)} title="Copia el cuerpo y tu firma, con formato, para pegarlo al responder un correo en Outlook u Outlook web (no crea un correo nuevo)"><Icono n="copiar" /> Copiar para responder</button>}
+        {canal === 'outlook' && !celular && <button type="button" className="btn grande at-responder" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarRespuesta)} title="Igual a la vista previa (banner, tabla y negritas), para responder o pegar en Outlook y Outlook web"><Icono n="copiar" /> Copiar con formato</button>}
+        {canal === 'outlook' && !celular && <span className="at-copias"><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoImagen)} title="Copia la vista previa del correo como imagen PNG">🖼 Imagen</button><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoTexto)} title="Texto limpio sin asteriscos, con el banner y la ficha como imágenes si el programa las acepta">📝 Texto</button></span>}
       </div>
     </footer>
   );
@@ -1001,8 +1042,9 @@ export default function Atender() {
   );
 }
 
+// Texto editado → HTML con negritas reales, listas y filas «• Dato: valor» como tabla (29-12-2026).
 function textoComoHtml(t) {
-  return `<div style="font-family:Arial,sans-serif;font-size:10.5pt;color:#222">${escHtml(t).split(/\n{2,}/).map((b) => `<p style="margin:0 0 10px">${b.replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+  return textoAHtmlRico(t);
 }
 
 // Trato del mensaje (bienvenido/bienvenida…). Se deduce del nombre; el ejecutivo lo corrige con un clic.
