@@ -235,3 +235,5 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - Plantillas que informan requisitos: «Cuando decidas avanzar, la matrícula se hace en línea: solo necesitas tu cédula de identidad, tu licencia y tu concentración de notas…».
 - Solo con el cliente interesado, cotizado, postulando o en documentación se piden directo: «Envíame por aquí tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media, y yo gestiono tu matrícula.»
 - El pie del correo («Recibes este correo…») tiene fondo claro en todos los diseños.
+
+- (Web 2.13.251) En **Inicio** aparece la lámina **«WhatsApp Web pendientes · N»** cuando hay clientes en la cola de la extensión: dice cuánto lleva el más antiguo, cuántos superan 1 hora, y tiene «Ver lista» (Actividad) y «▶ Enviar todos».

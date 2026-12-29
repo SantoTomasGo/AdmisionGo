@@ -9,6 +9,7 @@ import { ETAPAS, ETAPA, urgencia } from '../lib/seguimiento.js';
 import '../theme/inicio.css';
 import PlanSeguimiento from '../components/PlanSeguimiento.jsx';
 import MallaPendiente from '../components/MallaPendiente.jsx';
+import AvisoColaWsp from '../components/AvisoColaWsp.jsx';
 
 // Inicio: el día del ejecutivo de un vistazo. Todo sale de lo registrado en este equipo
 // (postulantes, próximo contacto y gestiones); no hay cifras ni textos de ejemplo.
@@ -337,6 +338,7 @@ export default function Inicio() {
       </section>
       <Novedad />
       <Kpis k={k} />
+      <AvisoColaWsp />
       <MallaPendiente />
       <PlanSeguimiento lista={lista} />
       <BarridoGeneral />
