@@ -44,3 +44,13 @@ export function generoPostulante(p) {
 }
 
 export const segun = (g, masc, fem, neutro) => (g === 'f' ? fem : g === 'm' ? masc : neutro);
+
+// Nombres de carrera que llegan mal escritos desde el CRM (29-12-2026: «TéCnico En EducacióN Especial», mayúscula
+// después de cada tilde) o todo en mayúsculas: se reescriben como en el catálogo («Técnico en Educación Especial»).
+// Si el texto ya viene bien, no se toca.
+const CONECTORES = new Set(['en', 'de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'o', 'u', 'para', 'con', 'a', 'al', 'por']);
+export function arreglarCarrera(texto) {
+  const t = String(texto ?? '').trim().replace(/\s+/g, ' ');
+  if (!t || !(/\p{Ll}\p{Lu}/u.test(t) || /^\p{Ll}/u.test(t) || (t === t.toLocaleUpperCase('es-CL') && /\p{L}{4}/u.test(t)) || /(^| )(En|De|Del|La|Las|Los|Y|Para|Con) /.test(t))) return t;
+  return t.toLocaleLowerCase('es-CL').split(' ').map((p, i) => (i > 0 && CONECTORES.has(p) ? p : p.replace(/\p{L}/u, (c) => c.toLocaleUpperCase('es-CL')))).join(' ');
+}

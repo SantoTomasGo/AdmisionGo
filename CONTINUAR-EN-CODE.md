@@ -842,3 +842,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Web 2.13.240: Bandejas, Plan de acción de hoy en láminas (.bj-laminas, 3 columnas, solo pasos con clientes, numeración seguida; listos y No tocar en .bj-plan-nota).
 - Web 2.13.241: clic en lámina del plan baja hasta la lista filtrada (#bj-filtro).
 - Web 2.13.242 / extensión 3.0.172: whatsapp.js mallaAutomatica(p): tras enviarSiRecorrido, si p.documento (malla, sin conTexto) se encola en 'cola' adjuntar malla y presionar Enviar (pausa humana, alto con detenido/AVISO). Antes la malla nunca salía en envío automático. Falta probar en WhatsApp real.
+- Web 2.13.243: nombres.js arreglarCarrera (mayúscula tras tilde / todo mayúsculas / minúscula inicial → estilo catálogo); usada en construirContexto (carrera_texto) y masivoSeguimiento. mensajes.js: línea de promoción sin 🎯. Test en masivo-seguimiento.test.js.

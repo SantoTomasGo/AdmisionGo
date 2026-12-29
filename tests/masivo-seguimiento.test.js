@@ -23,3 +23,13 @@ describe('masivo de seguimiento (29-12-2026)', () => {
   });
   it('la etapa manda sobre la agenda', () => { expect(contextoDe({ agenda: 'vencido', etapa: 'cotizado' })).toBe('cotizado'); });
 });
+
+import { arreglarCarrera } from '../src/lib/nombres.js';
+describe('nombre de carrera desde el CRM (29-12-2026)', () => {
+  it('corrige la mayúscula después de la tilde y las mayúsculas completas', () => {
+    expect(arreglarCarrera('TéCnico En EducacióN Especial')).toBe('Técnico en Educación Especial');
+    expect(arreglarCarrera('INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS')).toBe('Ingeniería en Administración de Empresas');
+    expect(arreglarCarrera('técnico en enfermería')).toBe('Técnico en Enfermería');
+    expect(arreglarCarrera('Contabilidad General')).toBe('Contabilidad General');
+  });
+});

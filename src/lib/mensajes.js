@@ -110,7 +110,7 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
     // No repite el nombre de la carrera si el texto ya lo dijo.
     const yaNombra = carrera?.nombre && bloques.slice(0, pos).join(' ').includes(carrera.nombre);
     const integrada = ofertaCampana(base.valor_usado, { campana: condiciones.campana, descArancel: descReal }, { negrita: canal === 'whatsapp', integrado: true, carrera: yaNombra ? '' : carrera?.nombre || '', categoria: tpl.categoria || tipo });
-    bloques.splice(Math.max(1, pos), 0, `🎯 ${integrada || ctx.oferta_campana}`);
+    bloques.splice(Math.max(1, pos), 0, integrada || ctx.oferta_campana);
     texto = bloques.join('\n\n');
   }
   if (mensaje?.trim()) texto = texto.replace(/\n\n/, `\n\n${mensaje.trim()}\n\n`);

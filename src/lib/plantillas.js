@@ -6,7 +6,7 @@
 // Regla: ningún precio ni beneficio se escribe en la plantilla; se toman del catálogo
 // con su estado de verificación y, si no hay dato, se deja un marcador visible.
 import { INSTITUCIONES, pesos, primerNombre, normalizarTexto, fecha, tituloMasculino, masculino , sinEmojis } from './formato.js';
-import { capitalizar, generoDe, generoPostulante, segun } from './nombres.js';
+import { capitalizar, generoDe, generoPostulante, segun, arreglarCarrera } from './nombres.js';
 
 const PRIORIDAD = { verificado: 3, secundario: 2, pendiente: 1, desactualizado: 0 };
 
@@ -136,7 +136,7 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
     email: postulante.email,
     mes_interes: postulante.mes_interes,
     anio_interes: postulante.anio_interes,
-    carrera: carrera?.nombre ?? postulante.carrera_texto,
+    carrera: carrera?.nombre ?? arreglarCarrera(postulante.carrera_texto),
     institucion: institucion,
     institucion_nombre: institucion ? INSTITUCIONES[institucion] : null,
     sede: postulante.sede,

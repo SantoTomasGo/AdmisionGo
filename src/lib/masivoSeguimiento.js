@@ -3,6 +3,7 @@
 // carrera y la promoción vigente. La extensión lo recorre en el CRM: busca al cliente, envía y tipifica.
 import { resumenValores } from './proyectoClaude.js';
 import { CERRADAS } from './seguimiento.js';
+import { arreglarCarrera } from './nombres.js';
 
 const primerNombre = (n) => { const x = String(n || '').trim().split(/\s+/)[0] || ''; return x ? x[0].toUpperCase() + x.slice(1).toLowerCase() : ''; };
 const nueve = (t) => String(t || '').replace(/\D/g, '').slice(-9);
@@ -28,7 +29,7 @@ export const contextoDe = ({ agenda = 'todos', etapa = '' } = {}) => (etapa && C
 
 export function mensajeSeguimiento(p, ctx = 'todos', { ejecutivo = '' } = {}) {
   const nom = primerNombre(p.nombre);
-  const carrera = p.carreras?.nombre || p.carrera_texto || '';
+  const carrera = p.carreras?.nombre || arreglarCarrera(p.carrera_texto) || '';
   const v = carrera ? resumenValores(carrera) : null;
   const yo = ejecutivo ? `soy *${ejecutivo}*, ejecutivo de Admisión de *Santo Tomás Online*` : 'te escribe Admisión de *Santo Tomás Online*';
   const l = [`Hola${nom ? ` ${nom}` : ''}, ${yo}.`];

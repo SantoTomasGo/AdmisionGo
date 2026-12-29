@@ -207,3 +207,8 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 
 - Hasta la extensión 3.0.171, el masivo y «Enviar el WhatsApp solo» mandaban el texto pero **no la malla**: quedaba el botón «Preparar malla PDF en WhatsApp» y había que presionarlo.
 - Desde la 3.0.172, si «Malla PDF» está marcada, la extensión adjunta la malla y la envía justo después del texto, con pausa humana y alto ante avisos. Si no puede, avisa en la cápsula para que la envíes tú.
+
+## Nombre de carrera mal escrito y sin emoji en la promoción (29-12-2026)
+
+- Si la carrera llega del CRM mal escrita («TéCnico En EducacióN Especial», todo en mayúsculas o en minúsculas) y no calza con el catálogo, AdmisionGo la reescribe bien («Técnico en Educación Especial») en WhatsApp, correo y masivo de seguimiento.
+- La línea de la promoción ya no lleva 🎯: nada que lee el cliente lleva emojis.
