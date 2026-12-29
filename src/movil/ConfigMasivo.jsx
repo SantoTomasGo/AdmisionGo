@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { plantillas as plApi } from '../lib/datos.js';
-import { ordenarPlantillas } from '../lib/mensajes.js';
+import { ordenarPlantillas, generar } from '../lib/mensajes.js';
 import { fechaHora } from '../lib/formato.js';
 
 // Réplica del masivo de la extensión en el celular (Eduardo, 25-12-2026): las mismas opciones que la cápsula del
@@ -18,7 +18,7 @@ const horaCorta = (t) => new Date(t).toLocaleTimeString('es-CL', { hourCycle: 'h
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const soloElegibles = (c = { gWeb: true, cerrar: true }) => ({ gWeb: !!c.gWeb, wspCola: !!c.wspCola, gCrm: !!c.gCrm, gCorreo: !!c.gCorreo, cerrar: c.cerrar !== false, alto: { modo: '', horas: 3, hora: '18:00', leads: 20, ...(c.alto || {}) }, plantillaWsp: c.plantillaWsp || '', plantillaCorreo: c.plantillaCorreo || '' });
 
-export default function ConfigMasivo({ masivo, orden, volver }) {
+export default function ConfigMasivo({ masivo, orden, volver, perfil = {} }) {
   const hayPc = Boolean(masivo && !masivo.error && masivo.config);
   const guardada = useMemo(() => soloElegibles(hayPc ? masivo.config : undefined), [hayPc, masivo?.config]); // eslint-disable-line react-hooks/exhaustive-deps
   const [c, setC] = useState(() => { try { return { ...guardada, ...JSON.parse(localStorage.getItem(CLAVE) || 'null') }; } catch { return guardada; } });
@@ -87,7 +87,8 @@ export default function ConfigMasivo({ masivo, orden, volver }) {
           <option value="">La recordada en AdmisionGo{m.mensajes?.whatsapp?.plantilla ? ` («${m.mensajes.whatsapp.plantilla}»)` : ''}</option>
           {plWsp.map((p) => <option key={p.id} value={p.id}>{p.categoria === 'remarketing' ? 'Remarketing · ' : ''}{p.nombre}</option>)}
         </select></label>}
-        {c.gWeb && !c.plantillaWsp && m.mensajes?.whatsapp?.texto && <details><summary>Ver el mensaje que les llegará</summary><pre className="mv-pre">{m.mensajes.whatsapp.texto}</pre></details>}
+        {/* 2.2 (Eduardo, 28-12-2026): vista previa siempre visible antes del masivo, con saludo (el masivo nunca lo quita). */}
+        {c.gWeb && (() => { const p = pl.find((x) => x.id === c.plantillaWsp); const t = p ? generar({ tipo: p.categoria, canal: 'whatsapp', postulante: { nombre: 'Nombre del cliente' }, carrera: null, valores: [], perfil, plantillas: pl, condiciones: {}, extra: { plantilla_id: p.id } })?.texto : m.mensajes?.whatsapp?.texto; return t ? <details open><summary>Vista previa del WhatsApp (así les llegará; el nombre y la carrera cambian por cliente)</summary><pre className="mv-pre">{t}</pre></details> : <p className="mv-alerta">Elige una plantilla para ver la vista previa antes de partir.</p>; })()}
         {c.gCorreo && <label>Plantilla de correo<select value={c.plantillaCorreo} onChange={(e) => set('plantillaCorreo', e.target.value)}>
           <option value="">La recordada en AdmisionGo{m.mensajes?.outlook?.plantilla ? ` («${m.mensajes.outlook.plantilla}»)` : ''}</option>
           {plCorreo.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}

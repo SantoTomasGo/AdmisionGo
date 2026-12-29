@@ -1242,7 +1242,7 @@
         if (item.plantilla) lead.plantilla = item.plantilla; // pedido desde AdmisionGo Móvil con su plantilla
         if (item.tipo) lead.tipo = item.tipo; // cotización: el PC la arma con el cotizador
         if (item.desc != null) lead.desc = item.desc;
-        if (item.validez) lead.validez = item.validez;
+        if (item.validez != null) lead.validez = item.validez; // 0 = sin caducidad
         if (item.textoFinal) lead.textoFinal = item.textoFinal; // lo que editaste en el celular, tal cual
         lead.flujo = 'pendientes'; // AdmisionGo deja el saludo y no encadena WhatsApp del CRM ni correo
         const enviado = await porWhatsAppWeb(lead);

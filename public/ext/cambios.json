@@ -2,6 +2,18 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.156",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Vigencia de la cotización: 24 h hábiles, 48 h hábiles o «Sin caducidad» (no menciona plazos). También en el celular.",
+        "Ficha y malla se eligen por separado en WhatsApp y en correo; el mensaje dice qué se adjunta. Nuevo «Solo adjuntos» para mandar solo la malla y/o la ficha con una línea corta.",
+        "Enviar: botones ↶ Deshacer y ↷ Rehacer para el texto.",
+        "Correo con una sola firma: la de AdmisionGo; Outlook web ya no deja la suya. El «Sin saludo» y los adjuntos ahora también se reflejan en el correo.",
+        "Celular: vista previa del WhatsApp siempre abierta antes de iniciar el masivo.",
+        "Cotizador: «Lámina de cotización» única (copiar imagen o descargar)."
+      ]
+    },
+    {
       "version": "3.0.155",
       "fecha": "2026-12-28",
       "cambios": [

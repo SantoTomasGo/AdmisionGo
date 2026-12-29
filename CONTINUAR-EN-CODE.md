@@ -739,3 +739,10 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
   - Bandejas: barra de filtro (#bj-filtro) con «Poner en WhatsApp pendientes»; «Ver conversación en WhatsApp Web» = verConversacionWsp (soloAbrir: whatsapp.js abre el chat y no limpia el borrador).
   - Etapa 1: cotizaEnPdf=false; flujoUno tipifica con forzar+nota (lead ya Contactado); ficha se cierra siempre (checkbox eliminado); .at-herr hace wrap y bajo 1500px Enviar va en su propia fila; Inicio: barrido debajo de los KPIs.
   - Pendiente: etapas 2 a 6.
+- 2.13.176 / 3.0.156 (28-12-2026, etapa 2; no probado en vivo):
+  - 2.3 validez 0 = sin caducidad (Atender, celular, fondo.js/recorrido.js/celular.js aceptan 0).
+  - 2.1 adjuntos por canal (claves ficha/malla y fichaCorreo/mallaCorreo en st-admision-adjuntos), lineaAdjunto «📎 Te adjunto…» si no editaste, check «Solo adjuntos»; correo adjunta la ficha PNG; correo.js muestra el recuadro de malla solo con PDF.
+  - 2.5 Deshacer/Rehacer: histTexto (useRef) sobre `editado`, se reinicia al cambiar de cliente.
+  - 2.6 una sola firma: generar devuelve firmaTexto; si el texto cambió, el cuerpo del correo se arma desde `texto` sin firma + gen.firma; owa.js espera y borra #Signature de Outlook antes y después de pegar.
+  - 2.2 vista previa del masivo: el PC ya tenía confirmarMensajes; el celular (ConfigMasivo) ahora la muestra siempre abierta con generar.
+  - 2.7 lámina única: componerFicha estilo 'B' con valores, copiar/descargar.

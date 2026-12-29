@@ -332,3 +332,6 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-envio .at-herr button { flex: 0 1 auto; white-space: normal; text-align: left; line-height: 1.2; padding: 4px 10px; }
 .at-envio .at-acciones { min-width: 0; justify-self: end; }
 @media (max-width: 1500px) { .at-envio { grid-template-columns: 1fr; } .at-envio .at-herr, .at-envio .at-acciones { grid-column: 1; } .at-envio .at-acciones { justify-self: stretch; justify-content: flex-end; } }
+.at-lamina { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 10px 0 0; padding: 8px 10px; border: 1px dashed #C9DDD7; border-radius: 10px; font-size: 13px; color: #00362F; }
+.at-lamina span { flex: 1 1 auto; font-weight: 600; }
+.at-lamina button { border: 1px solid #C9DDD7; background: #F5F9F8; color: #004F45; border-radius: 999px; padding: 4px 12px; font: 500 12.5px Roboto, sans-serif; cursor: pointer; }

@@ -95,6 +95,9 @@
     const cuerpo = dentro(CUERPO);
     if (!cuerpo) throw new Error('no encontré el cuerpo del mensaje en Outlook web');
     // El cuerpo nuevo trae la firma automática de Outlook u otro contenido: se borra antes de pegar.
+    // Outlook inserta su firma por defecto con un pequeño retraso: se espera a que aparezca para borrarla también.
+    const FIRMA_OWA = '#Signature, [id^="Signature"], [id*="signature" i], [id^="x_Signature"], [id*="ms-outlook-mobile-signature"]';
+    await esperar(() => cuerpo.querySelector(FIRMA_OWA), 2000);
     cuerpo.focus();
     document.execCommand('selectAll'); document.execCommand('delete');
     await pausa(300);
@@ -105,6 +108,9 @@
       document.execCommand('insertHTML', false, m.html || '');
       if (!(cuerpo.innerText || '').replace(/\s+/g, ' ').includes(muestra)) throw new Error('Outlook web no aceptó el texto del correo');
     }
+    // 2.6 (28-12-2026): una sola firma, la de AdmisionGo. Si Outlook volvió a poner la suya, se quita.
+    await pausa(800);
+    for (const f of cuerpo.querySelectorAll(FIRMA_OWA)) f.remove();
     // 5) Adjuntos (malla PDF): se sueltan sobre el cuerpo como si se arrastraran.
     for (const a of m.adjuntos || []) {
       avisar('correo', `adjuntando «${a.nombre}»…`);

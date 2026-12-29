@@ -21,7 +21,7 @@ import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
 import { enviarWhatsApp, puedeCompartir, compartirEnCelular } from '../lib/whatsapp.js';
 import { cargarMalla } from '../lib/malla.js';
 import { encontrarCarrera, esOnline } from '../lib/carreras.js';
-import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES } from '../lib/formato.js';
+import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES, primerNombre } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
 import { dentroDeUltimas24Horas, quitarSaludoInicial, tieneSaludoInicial } from '../lib/saludos.js';
@@ -95,6 +95,17 @@ export default function Atender() {
   const [plantillaIdActiva, setPlantillaIdActiva] = useState(() => params.get('plantilla') || configuracionInicial.plantillaId || '');
   const [extra, setExtra] = useState({});
   const [editado, setEditado] = useState(null);
+  // 2.5 Deshacer / Rehacer (Eduardo, 28-12-2026): guarda los estados del texto del mensaje.
+  const histTexto = useRef({ atras: [], adelante: [], previo: null, mover: false });
+  useEffect(() => {
+    const h = histTexto.current;
+    if (h.mover) { h.mover = false; h.previo = editado; return undefined; }
+    const t = setTimeout(() => { if (h.previo !== editado) { h.atras.push(h.previo); if (h.atras.length > 80) h.atras.shift(); h.adelante = []; h.previo = editado; setVerHist((n) => n + 1); } }, 500);
+    return () => clearTimeout(t);
+  }, [editado]);
+  const [, setVerHist] = useState(0);
+  const deshacer = () => { const h = histTexto.current; if (!h.atras.length) return; h.adelante.push(editado); h.mover = true; setEditado(h.atras.pop()); setVerHist((n) => n + 1); };
+  const rehacer = () => { const h = histTexto.current; if (!h.adelante.length) return; h.atras.push(editado); h.mover = true; setEditado(h.adelante.pop()); setVerHist((n) => n + 1); };
   // Texto propio (editado o pegado desde la IA): se conserva al ver la vista previa y al cambiar datos del
   // cliente o la carrera; solo se descarta con «Descartar cambios» o al elegir otra plantilla.
   const [editorAbierto, setEditorAbierto] = useState(false);
@@ -140,6 +151,7 @@ export default function Atender() {
     setEnvio(null);
     setListo(null);
     setEditado(null);
+    histTexto.current = { atras: [], adelante: [], previo: null, mover: true }; // otro cliente: el historial de Deshacer no se mezcla
     setExtra({});
     setCond(SIN_CONDICIONES); // los descuentos son de cada cliente
     setCarreraCrm('');
@@ -231,8 +243,8 @@ export default function Atender() {
     const textoMovil = params.get('textofinal');
     textoPropio.current = Boolean(textoMovil);
     if (textoMovil) setEditado(textoMovil);
-    const vig = Number(params.get('validez'));
-    if ([24, 48].includes(vig)) setCond((c) => ({ ...c, validez: vig }));
+    const vig = params.get('validez') === null ? NaN : Number(params.get('validez'));
+    if ([0, 24, 48].includes(vig)) setCond((c) => ({ ...c, validez: vig }));
   }, [queryKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const programa = programaCrm(params.get('programa'));
@@ -281,6 +293,7 @@ export default function Atender() {
   const arrastrando = useRef(null);
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
+  const [soloAdjuntos, setSoloAdjuntos] = useState(false); // envía solo la malla y/o la ficha con una línea corta
   const [outlookWeb, setOutlookWeb] = useState(() => leerAdjuntos().outlookWeb2 !== false); // por defecto activo (decisión de Eduardo, 22-12-2026)
   // Uno a uno semiautomático (lo elige el ejecutivo): el correo de Outlook web se envía solo y/o
   // el CRM tipifica solo como Contactado apenas se confirma el envío.
@@ -294,7 +307,8 @@ export default function Atender() {
     window.postMessage({ fuente: 'admision-st', tipo: 'flujo-uno', nombre: cli.nombre, telefono: cli.telefono, email: cli.email?.trim() || '', carrera: carrera?.nombre || '', plantilla: plantillaIdActiva || '', ...flujo, correo: flujo.correo && Boolean(cli.email?.trim()), correoSolo: flujo.correo || (canal === 'outlook' && correoSolo), tipificar: true, wspAuto: canal === 'whatsapp' && flujo.wspAuto }, '*');
   };
   // La extensión lee esta preferencia en el CRM al terminar el envío.
-  useEffect(() => { setConFicha(leerAdjuntos().ficha); setConMalla(leerAdjuntos().malla); }, [tipo, canal, carreraId]);
+  // 2.1 (Eduardo, 28-12-2026): ficha y malla se eligen por separado en WhatsApp y en correo.
+  useEffect(() => { const a = leerAdjuntos(); setConFicha(canal === 'outlook' ? Boolean(a.fichaCorreo) : a.ficha); setConMalla(canal === 'outlook' ? (a.mallaCorreo ?? a.malla) : a.malla); setSoloAdjuntos(false); }, [tipo, canal, carreraId]);
   useEffect(() => {
     let vivo = true;
     // Sin carrera elegida, la ficha general (foto propia de la lámina 13, sin valores).
@@ -388,7 +402,18 @@ export default function Atender() {
   const sinSaludoPorTipo = /propuesta|cotizaci|benef|beca/i.test(`${tipo} ${plantillaActiva?.categoria ?? ''} ${plantillaActiva?.nombre ?? ''}`);
   const conSaludoPorFlujo = params.get('auto') === '1' || params.get('flujo') === 'pendientes';
   const omitirSaludo = saludoManual !== null ? saludoManual : sinSaludoPorTipo ? true : conSaludoPorFlujo ? false : saludoReciente;
-  const texto = omitirSaludo ? quitarSaludoInicial(textoBase) : textoBase;
+  const textoSaludo = omitirSaludo ? quitarSaludoInicial(textoBase) : textoBase;
+  // Línea que dice qué se adjunta (2.1). Si editaste el texto, se respeta tal cual (sin agregar nada).
+  const adjFicha = conFicha && Boolean(fichaCarrera), adjMalla = conMalla && Boolean(malla) && Boolean(carrera);
+  const queAdjunto = [adjFicha && (canal === 'outlook' ? 'la ficha de la carrera (imagen)' : ''), adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ');
+  const nombreCarrera = carrera?.nombre || '';
+  const lineaAdjunto = queAdjunto ? `📎 Te adjunto ${queAdjunto}${nombreCarrera ? ` de *${nombreCarrera}*` : ''}.` : '';
+  const texto = soloAdjuntos && (adjFicha || adjMalla)
+    ? (canal === 'outlook'
+      ? `Hola ${primerNombre(cli.nombre) || ''}:`.replace(' :', ':') + `\n\nTe adjunto ${[adjFicha && 'la ficha', adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ')}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma.${gen?.firmaTexto ? `\n\n${gen.firmaTexto}` : ''}`
+      : `${adjFicha && !adjMalla ? 'Te dejo la ficha' : adjMalla && !adjFicha ? 'Te dejo la malla curricular en PDF' : 'Te dejo la ficha y la malla curricular en PDF'}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma 📎`)
+    : editado !== null || !lineaAdjunto || textoSaludo.includes('📎 Te adjunto') ? textoSaludo
+      : gen?.firmaTexto && textoSaludo.includes(gen.firmaTexto) ? textoSaludo.replace(gen.firmaTexto, `${lineaAdjunto}\n\n${gen.firmaTexto}`) : `${textoSaludo}\n\n${lineaAdjunto}`;
 
   // Mensaje recordado por canal: la extensión lo muestra en el CRM antes de cada masivo (Mantener / Cambiar).
   useEffect(() => {
@@ -487,6 +512,19 @@ export default function Atender() {
     const blob = await componerCotizacion({ cliente: cli, carrera, valor, condiciones: cond, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, telefono: perfil?.whatsapp || perfil?.telefono, correo: perfil?.correo } });
     return { blob, nombre: nombrePdfCotizacion(carrera, cli) };
   };
+  // 2.7 (Eduardo, 28-12-2026): lámina de cotización opcional, un solo diseño corporativo (Blanco editorial).
+  async function lamina(accion) {
+    try {
+      const blob = await componerFicha({ carrera, valor, condiciones: cond, estilo: 'B', genero: generoFicha });
+      if (accion === 'copiar' && navigator.clipboard?.write && typeof ClipboardItem !== 'undefined') {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        avisar('Lámina copiada: pégala con Ctrl+V donde quieras.');
+        return;
+      }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Cotización ${carrera.nombre}${cli.nombre ? ` - ${primerNombre(cli.nombre)}` : ''}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      avisar(accion === 'copiar' ? 'Tu navegador no deja copiar imágenes: la descargué.' : 'Lámina descargada.');
+    } catch (e) { avisar(`No pude armar la lámina: ${e.message}`); }
+  }
   async function enviarWsp(turno) {
     avisarFlujo();
     if (celular && cotizaEnPdf) {
@@ -542,10 +580,13 @@ export default function Atender() {
     avisar(ok ? 'Ficha PNG copiada. Pégala con Ctrl+V en WhatsApp.' : 'No se pudo copiar la ficha PNG. Revisa el permiso del portapapeles.');
   }
   // Correo listo en Outlook: destinatario, asunto, logo, ficha y firma. El ejecutivo revisa y envía.
-  const correoDatos = () => ({ estilo: estiloCorreo, cuerpo: editado !== null ? textoComoHtml(editado) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
+  // 2.6: una sola firma. Si el texto cambió (sin saludo, adjuntos), el cuerpo se arma desde ese texto sin la firma
+  // y se agrega solo la firma configurada en AdmisionGo. Si lo editaste, va tu texto tal cual (sin otra firma).
+  const sinFirmaTexto = (t) => (gen?.firmaTexto ? String(t).replace(gen.firmaTexto, '').trimEnd() : t);
+  const correoDatos = () => ({ estilo: estiloCorreo, cuerpo: editado !== null ? textoComoHtml(editado) : texto !== gen.texto ? textoComoHtml(sinFirmaTexto(texto)) : gen.html, firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
-    const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: conMalla && malla ? [malla] : [] };
+    const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: [adjMalla && malla, adjFicha && ficha?.blob && { nombre: `${fichaCarrera.nombre}.png`, blob: ficha.blob }].filter(Boolean) };
     let r;
     const usaWeb = outlookWeb || forzarWeb.current || params.get('owa') === '1' || params.get('auto') === '1';
     forzarWeb.current = false;
@@ -693,7 +734,7 @@ export default function Atender() {
       </div>}
       <div className="at-cotiza-vig">
         <span>Válida por</span>
-        <div className="at-seg" role="group" aria-label="Vigencia de la cotización">{[24, 48].map((h) => { const on = Number(cond.validez || 24) === h; return <button key={h} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, validez: h })}>{h} horas</button>; })}</div>
+        <div className="at-seg" role="group" aria-label="Vigencia de la cotización">{[24, 48, 0].map((h) => { const on = Number(cond.validez ?? 24) === h; return <button key={h} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, validez: h })} title={h ? `Válida por ${h} horas hábiles (sin sábados, domingos ni feriados)` : 'Sin caducidad: el mensaje no menciona plazos'}>{h ? `${h} h hábiles` : 'Sin caducidad'}</button>; })}</div>
       </div>
       <div className="at-cotiza-paso"><span className="at-cotiza-n">2</span> Resultado</div>
       <div className="at-cotiza-res">
@@ -704,6 +745,11 @@ export default function Atender() {
         {k?.ahorro > 0 && <div className="ahorro"><dt>Ahorro primer año</dt><dd>{pesos(k.ahorro)}</dd></div>}
       </dl>
       </div>
+      {carrera && <div className="at-lamina" title="Una sola lámina corporativa con los valores de esta cotización (opcional)">
+        <span>🖼 Lámina de cotización</span>
+        <button type="button" onClick={() => lamina('copiar')}>Copiar imagen</button>
+        <button type="button" onClick={() => lamina('descargar')}>Descargar</button>
+      </div>}
     </section>
   ) : plantillaCotizar && (
     <div className="at-cotiza-ir">
@@ -735,11 +781,12 @@ export default function Atender() {
         <button type="button" role="radio" aria-checked={outlookWeb} className={outlookWeb ? 'on' : ''} title="Redacta el correo en Outlook web (outlook.cloud.microsoft)" onClick={() => { setOutlookWeb(true); guardarAdjunto('outlookWeb2', true); }}>Outlook web</button>
       </div>}
       {canal === 'outlook' && <label className={`at-check${outlookWeb ? '' : ' apagado'}`} title={outlookWeb ? 'Outlook web presiona Enviar solo para este destinatario.' : 'Solo funciona con Outlook web'}><input type="checkbox" checked={outlookWeb && correoSolo} disabled={!outlookWeb} onChange={(e) => { setCorreoSolo(e.target.checked); guardarAdjunto('correoSolo2', e.target.checked); }} /> Enviar solo</label>}
-      {fichaCarrera && canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto('ficha', e.target.checked); }} /> Ficha</label>}
+      {fichaCarrera && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto(canal === 'outlook' ? 'fichaCorreo' : 'ficha', e.target.checked); }} /> {canal === 'outlook' ? 'Ficha (imagen)' : 'Ficha'}</label>}
       {canal === 'outlook' && <label className="at-banner-sel">Banner <select value={estiloBanner} onChange={async (e) => setPerfil(await perfilApi.guardar({ estilo_banner: e.target.value }))}>{BANNERS.map(([id, t]) => <option key={id} value={id}>{t}</option>)}</select></label>}
       {canal === 'outlook' && <div className="at-seg at-estilos" role="group" aria-label="Diseño del correo">{ESTILOS_CORREO.map(([id, t]) => <button key={id} type="button" title={`Diseño del correo: ${t}`} aria-pressed={estiloCorreo === id} className={estiloCorreo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_correo: id }))}>{t.split(' ')[0]}</button>)}</div>}
       {fichaCarrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
-      {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto('malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
+      {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto(canal === 'outlook' ? 'mallaCorreo' : 'malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
+      {((conFicha && fichaCarrera) || (conMalla && malla)) && <label className="at-check" title="Envía solo lo adjunto, con una línea corta que dice qué es (sin el mensaje de la plantilla)"><input type="checkbox" checked={soloAdjuntos} onChange={(e) => setSoloAdjuntos(e.target.checked)} /> Solo adjuntos</label>}
       {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={omitirSaludo} onChange={(e) => { setSaludoManual(e.target.checked); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Sin saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
     </div>
   );
@@ -749,6 +796,8 @@ export default function Atender() {
       {editado !== null && (editorAbierto
         ? <button type="button" onClick={() => setEditorAbierto(false)} title="Muestra cómo se verá tu texto en WhatsApp, sin perderlo">👁 Ver cómo queda</button>
         : <button type="button" onClick={() => setEditorAbierto(true)} title="Vuelve al editor con tu texto"><Icono n="editar" t={15} /> Seguir editando</button>)}
+      <button type="button" disabled={!histTexto.current.atras.length} onClick={deshacer} title="Deshacer el último cambio del texto">↶ Deshacer</button>
+      <button type="button" disabled={!histTexto.current.adelante.length} onClick={rehacer} title="Rehacer el cambio deshecho">↷ Rehacer</button>
       <button type="button" onClick={pegarRespuestaIA} title="Pega lo que copiaste de la IA con formato de WhatsApp (negrita con un asterisco, bloques separados)">📋 Pegar respuesta de la IA</button>
       {editado !== null && <button type="button" onClick={() => { if (window.confirm('¿Descartar tu texto y volver a la plantilla original?')) { textoPropio.current = false; setEditado(null); setEditorAbierto(false); } }} title="Vuelve a la plantilla original (se pierde tu texto)">Descartar cambios</button>}
       <button type="button" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)} title="Copiar el texto"><Icono n="copiar" t={15} /> Copiar</button>

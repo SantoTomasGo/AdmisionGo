@@ -96,5 +96,5 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
   if (canal === 'whatsapp') return { asunto: '', texto: paraWhatsApp(texto), html: '', faltan, pide };
   const asunto = asuntoTpl ? renderizar(asuntoTpl, ctx) : '';
   const html = textoAHtml(texto).replace(/<p[^>]*>§FIRMA§<\/p>|§FIRMA§/, firmaHtml);
-  return { asunto, texto: texto.replace('§FIRMA§', ctx.firma), html, firma: firmaHtml, faltan, pide };
+  return { asunto, texto: texto.replace('§FIRMA§', ctx.firma), html, firma: firmaHtml, firmaTexto: canal === 'outlook' && texto.includes('§FIRMA§') ? ctx.firma : '', faltan, pide };
 }

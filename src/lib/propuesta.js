@@ -67,7 +67,7 @@ export function sumarHorasHabiles(desde, horas) {
   return t;
 }
 
-// Vigencia de la cotización: 24 o 48 horas HÁBILES desde que se prepara (lo elige el ejecutivo).
+// Vigencia de la cotización: 24 o 48 horas HÁBILES desde que se prepara, o 0 = sin caducidad (no se menciona plazo).
 export function textoVigencia(condiciones, ahora = new Date()) {
   const h = Number(condiciones?.validez);
   if (![24, 48].includes(h)) return '';

@@ -204,7 +204,7 @@ export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, in
     carrera,
     institucion,
     estilo,
-    malla: adjuntos.length > 0,
+    malla: adjuntos.some((a) => /pdf$/i.test(a?.nombre || '') || a?.blob?.type === 'application/pdf'),
     logo: logoBlob ? 'cid:logo@admision-st' : null,
     banner: bannerBlob ? 'cid:banner@admision-st' : null,
   }));
@@ -304,7 +304,7 @@ async function cabeceraCorreo(logoBlob) {
 }
 export async function abrirEnOutlookWeb({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], nombre, telefono, estilo }) {
   if (!document.documentElement.dataset.admisionExt) return { ok: false, motivo: 'Para usar Outlook web necesitas la extensión de AdmisionGo activa.' };
-  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, estilo, malla: adjuntos.length > 0, logo: await imagenParaCorreo(logoBlob, '#004F45'), cabecera: await cabeceraCorreo(logoBlob).catch(() => null), banner: await imagenParaCorreo(bannerBlob) });
+  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, estilo, malla: adjuntos.some((a) => /pdf$/i.test(a?.nombre || '') || a?.blob?.type === 'application/pdf'), logo: await imagenParaCorreo(logoBlob, '#004F45'), cabecera: await cabeceraCorreo(logoBlob).catch(() => null), banner: await imagenParaCorreo(bannerBlob) });
   const adj = [];
   for (const a of adjuntos) if (a?.blob) adj.push({ nombre: a.nombre, tipo: a.blob.type || 'application/pdf', datos: (await aDataUrl(a.blob)).split(',')[1] });
   const id = `owa-${Date.now()}`;

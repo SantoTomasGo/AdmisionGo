@@ -515,7 +515,7 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
         {!cli.nombre.trim() && <p className="mv-suave">Escribe el nombre para armar el mensaje.</p>}
         {faltaCarrera && <p className="mv-alerta">{esCotiza ? 'Para cotizar, elige arriba la carrera online.' : 'Esta plantilla nombra la carrera: elígela arriba.'}</p>}
         {esCotiza && ficha && <CalculoDescuento ficha={ficha} />}
-        {esCotiza && <div className="mv-seg">{[24, 48].map((h) => <button key={h} className={validez === h ? 'on' : ''} onClick={() => setValidez(h)}>Válida {h} h hábiles</button>)}</div>}
+        {esCotiza && <div className="mv-seg">{[24, 48, 0].map((h) => <button key={h} className={validez === h ? 'on' : ''} onClick={() => setValidez(h)}>{h ? `Válida ${h} h hábiles` : 'Sin caducidad'}</button>)}</div>}
         {gen && <textarea className="mv-msg" rows={12} value={final} onChange={(e) => setTexto(e.target.value)} />}
         {gen && <div className="mv-fila">
           <button className="mv-b wsp" disabled={!final.trim() || faltaCarrera} onClick={compartir}>Compartir por WhatsApp</button>
@@ -627,7 +627,7 @@ export default function App() {
           </div>
         ) : cliente ? <Cliente cli={cliente} desde={{ hoy: 'Hoy', mensajes: 'Mensajes', clientes: 'Clientes' }[desde] || 'Volver'} volver={() => { setCliente(null); setTab(desde); }} atender={irAtender} alRegistrar={alRegistrar} orden={orden} />
         : tab === 'mensajes' ? <><Mensajes res={res} orden={orden} datos={datos} atender={irAtender} abrir={abrirCliente} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Conversaciones res={res} datos={datos} orden={orden} abrir={abrirCliente} /></>
-        : tab === 'hoy' ? (masivoAbierto ? <><ConfigMasivo masivo={res?.masivo} orden={orden} volver={() => setMasivoAbierto(false)} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Bitacora /></> : <Hoy res={res} datos={datos} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} abrirMasivo={() => setMasivoAbierto(true)} ir={ir} />)
+        : tab === 'hoy' ? (masivoAbierto ? <><ConfigMasivo masivo={res?.masivo} orden={orden} volver={() => setMasivoAbierto(false)} perfil={datos?.perfil || {}} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Bitacora /></> : <Hoy res={res} datos={datos} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} abrirMasivo={() => setMasivoAbierto(true)} ir={ir} />)
           : tab === 'clientes' ? <Clientes datos={datos} res={res} abrir={abrirCliente} rev={rev} filtro={filtroCli} setFiltro={setFiltroCli} />
             : tab === 'atender' ? <Atender inicial={aAtender} perfil={datos?.perfil || {}} alRegistrar={alRegistrar} orden={orden} aviso={avisoOrden} />
               : <div className="mv-guia"><Admision /></div>}
