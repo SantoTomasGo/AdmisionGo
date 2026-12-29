@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.166",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Nuevo cuadro «Iniciar masivo»: 6 configuraciones listas (Completo, WhatsApp Web + correo, Oficina, Solo WhatsApp Web, Solo correo, Solo WhatsApp del CRM), flujo por cliente con interruptores, alto en botones (sin alto, por tiempo, a una hora, por cantidad) y resumen de lo que hará."
+      ]
+    },
+    {
       "version": "3.0.165",
       "fecha": "2026-12-29",
       "cambios": [

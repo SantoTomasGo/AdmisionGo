@@ -794,49 +794,87 @@
 
   // ---------- Ventana previa: qué gestiones hace este recorrido ----------
   function preguntarGestiones() {
+    // Rediseño (Eduardo, 29-12-2026: «fea y poco práctica»): configuraciones listas arriba, flujo por cliente
+    // en pasos con interruptores, alto en botones y un resumen claro antes de comenzar.
     return new Promise((listo) => {
+      const F = 'Roboto, Arial, sans-serif';
+      const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
       const fondo = document.createElement('div');
-      Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: 2147483647, background: 'rgba(0,30,26,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Arial,sans-serif' });
+      Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: 2147483647, background: 'rgba(0,30,26,.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: `14px ${F}` });
       const v = document.createElement('div');
-      Object.assign(v.style, { width: 'min(460px, 92vw)', maxHeight: '92vh', overflowY: 'auto', background: '#fff', color: '#00362F', borderRadius: '16px', padding: '22px 24px', boxShadow: '0 20px 60px #0006', borderTop: '6px solid #F26549' });
+      Object.assign(v.style, { width: 'min(640px, 94vw)', maxHeight: '94vh', overflowY: 'auto', background: '#F6FAF9', color: '#00362F', borderRadius: '16px', boxShadow: '0 24px 70px #0007' });
       const lista = filas().map(datosFila);
       const van = lista.filter((x) => x.telefono && !bajaDe(x) && !(config.saltarContactados && /^Contactado$/i.test(x.estado)) && !(config.saltarTrabajados && reciente(trabajadoEl(x)))).length;
-      v.innerHTML = `<h2 style="margin:0 0 4px;font:700 20px Arial">Recorrido de la base</h2>
-        <p style="margin:0 0 14px;color:#4b6b66">${lista.length} leads en pantalla · irá a ${van} (salta contactados y trabajados).</p>
-        <b style="display:block;margin:6px 0">¿Qué gestiones hago en cada lead?</b>`;
-      const chk = (clave, texto, ayuda) => {
-        const l = document.createElement('label');
-        Object.assign(l.style, { display: 'flex', gap: '10px', alignItems: 'flex-start', padding: '8px 10px', margin: '4px 0', borderRadius: '10px', background: '#EEF6F4', cursor: 'pointer' });
-        const i = document.createElement('input'); i.type = 'checkbox'; i.checked = clave === 'tipificar' || Boolean(config[clave]); i.disabled = clave === 'tipificar'; i.dataset.clave = clave; i.style.marginTop = '3px';
-        l.append(i); const t = document.createElement('span'); t.innerHTML = `<b>${texto}</b><br><span style="font-size:12px;color:#4b6b66">${ayuda}</span>`; l.append(t);
-        v.append(l); return i;
-      };
-      const cajas = [
-        chk('gWeb', 'WhatsApp Web', 'Envía la ficha y el mensaje de la plantilla elegida en AdmisionGo.'),
-        chk('wspCola', '↳ Dejar el WhatsApp Web en cola para después', 'No lo envía ahora: hace lo demás y guarda el lead. Fuera de la oficina presionas «📨 WhatsApp pendientes» y se envían con su tipificación.'),
-        chk('gCrm', 'WhatsApp del CRM', 'Presiona la plantilla del botón verde (si el lead tiene plantillas disponibles).'),
-        chk('gCorreo', 'Correo por Outlook web', 'Redacta y envía el correo en outlook.cloud.microsoft (si el lead tiene correo).'),
-        chk('tipificar', 'Tipificar en el CRM (siempre)', 'Obligatorio después de cada envío. Contactado + medio + mañana 09:00 + nota con el mensaje, y confirma "Agendar y cambiar estado".'),
-        chk('cerrar', 'Cerrar la ficha del lead', 'Al terminar cada lead, antes de pasar al siguiente.'),
+      const sel = { gWeb: Boolean(config.gWeb), wspCola: Boolean(config.wspCola), gCrm: Boolean(config.gCrm), gCorreo: Boolean(config.gCorreo), cerrar: config.cerrar !== false, tipificar: true };
+      if (!sel.gWeb && !sel.gCrm && !sel.gCorreo) Object.assign(sel, { gWeb: true, gCorreo: true });
+      const alto = { modo: '', horas: 3, hora: '18:00', leads: 20, ...(config.alto || {}) };
+      const PRESETS = [
+        ['completo', 'Completo', 'WhatsApp Web + WhatsApp del CRM + correo', { gWeb: true, wspCola: false, gCrm: true, gCorreo: true }],
+        ['web-correo', 'WhatsApp Web + correo', 'Lo más usado', { gWeb: true, wspCola: false, gCrm: false, gCorreo: true }],
+        ['oficina', 'Oficina', 'Correo y CRM ahora; WhatsApp Web en cola', { gWeb: true, wspCola: true, gCrm: true, gCorreo: true }],
+        ['solo-web', 'Solo WhatsApp Web', 'Ficha y mensaje por WhatsApp', { gWeb: true, wspCola: false, gCrm: false, gCorreo: false }],
+        ['solo-correo', 'Solo correo', 'Outlook web', { gWeb: false, wspCola: false, gCrm: false, gCorreo: true }],
+        ['solo-crm', 'Solo WhatsApp del CRM', 'Plantilla del botón verde', { gWeb: false, wspCola: false, gCrm: true, gCorreo: false }],
       ];
-      const ritmo = document.createElement('p');
-      Object.assign(ritmo.style, { margin: '12px 0 0', fontSize: '12px', color: '#4b6b66' });
-      ritmo.innerHTML = `Cuidado de tu WhatsApp: máximo <b>${config.limite}</b> hoy, ${config.min}–${config.max} s entre chats, pausa larga cada 10 y alto ante cualquier aviso. Lo cambias en ⚙.`;
-      const valorAlto = seccionAlto(v, config.alto);
-      const err = document.createElement('p'); Object.assign(err.style, { color: '#c0392b', margin: '8px 0 0', fontSize: '13px' });
-      const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' });
-      const boton = (t, pri) => { const b = document.createElement('button'); b.textContent = t; Object.assign(b.style, { border: 0, borderRadius: '999px', padding: '10px 18px', font: '700 14px Arial', cursor: 'pointer', background: pri ? '#004F45' : '#E3EEEB', color: pri ? '#fff' : '#00362F' }); return b; };
-      const cancelar = boton('Cancelar'), comenzar = boton('▶ Comenzar', true);
-      pie.append(cancelar, comenzar); v.append(ritmo, err, pie); fondo.append(v);
+      const PASOS = [
+        ['gWeb', 'WhatsApp Web', 'Ficha y mensaje de la plantilla elegida en AdmisionGo.'],
+        ['wspCola', 'Dejar el WhatsApp Web en cola', 'No lo envía ahora; después usas «📨 WhatsApp pendientes».', 'gWeb'],
+        ['gCrm', 'WhatsApp del CRM', 'Presiona la plantilla del botón verde, si el lead tiene.'],
+        ['gCorreo', 'Correo por Outlook web', 'Redacta y envía el correo, si el lead tiene correo.'],
+        ['tipificar', 'Tipificar en el CRM', 'Siempre: Contactado + medio + nota con el mensaje.', '', true],
+        ['cerrar', 'Cerrar la ficha del lead', 'Antes de pasar al siguiente.'],
+      ];
+      const btn = (t, pri) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; Object.assign(b.style, { border: 0, borderRadius: '999px', padding: '11px 20px', font: `700 14px ${F}`, cursor: 'pointer', background: pri ? '#F26549' : '#E3EEEB', color: pri ? '#fff' : '#00362F' }); return b; };
+      const titulo = (n, t) => `<div style="display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 12px ${F};letter-spacing:.05em;text-transform:uppercase;color:#008272"><span style="display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#008272;color:#fff;font-size:11px">${n}</span>${t}</div>`;
+      const cuerpo = document.createElement('div'); cuerpo.style.padding = '16px 22px 6px';
+      const err = document.createElement('p'); Object.assign(err.style, { color: '#c0392b', margin: '0 22px', fontSize: '13px', minHeight: '18px' });
+      const resumen = document.createElement('div');
+      Object.assign(resumen.style, { margin: '0 22px', padding: '10px 12px', borderRadius: '10px', background: '#00362F', color: '#fff', fontSize: '13px', lineHeight: '1.45' });
+      const pintar = () => {
+        const actual = PRESETS.find(([, , , p]) => Object.entries(p).every(([k, x]) => sel[k] === x));
+        const tarjeta = ([id, t, d]) => { const on = actual?.[0] === id; return `<button type="button" data-p="${id}" style="text-align:left;border:2px solid ${on ? '#F26549' : '#D5E5E1'};background:${on ? '#FFF4F1' : '#fff'};border-radius:12px;padding:10px 12px;cursor:pointer;font:13px ${F};color:#00362F"><b style="display:block;font-size:14px">${on ? '✓ ' : ''}${esc(t)}</b><span style="font-size:12px;color:#4b6b66">${esc(d)}</span></button>`; };
+        const paso = ([k, t, d, depende, fijo], i) => {
+          const off = depende && !sel[depende]; const on = Boolean(sel[k]) && !off;
+          return `<label data-k="${k}" style="display:flex;align-items:center;gap:12px;padding:9px 12px;${depende ? 'margin-left:28px;' : ''}border-radius:10px;background:#fff;border:1px solid #DCEAE6;margin-bottom:6px;cursor:${fijo || off ? 'default' : 'pointer'};opacity:${off ? '.45' : '1'}">
+            <span style="flex:0 0 auto;width:38px;height:22px;border-radius:999px;background:${on ? '#009C88' : '#C9D6D3'};position:relative;transition:background .15s"><span style="position:absolute;top:3px;left:${on ? '19px' : '3px'};width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s"></span></span>
+            <span style="flex:1"><b>${depende ? '↳ ' : `${i + 1 - (i > 1 ? 1 : 0)}. `}${esc(t)}</b>${fijo ? ' <span style="font-size:11px;color:#F26549;font-weight:700">OBLIGATORIO</span>' : ''}<br><span style="font-size:12px;color:#4b6b66">${esc(d)}</span></span></label>`;
+        };
+        const ALTOS = [['', 'Sin alto'], ['horas', 'Por tiempo'], ['hora', 'A una hora'], ['leads', 'Por cantidad']];
+        const extra = alto.modo === 'horas' ? `Detener después de <select data-a="horas" style="font:13px ${F};padding:4px">${[0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6].map((h) => `<option value="${h}"${h === Number(alto.horas) ? ' selected' : ''}>${h} h</option>`).join('')}</select>`
+          : alto.modo === 'hora' ? `Detener a las <input data-a="hora" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${esc(alto.hora)}" style="width:70px;font:13px ${F};padding:4px"> (24 h)`
+          : alto.modo === 'leads' ? `Detener después de <input data-a="leads" type="number" min="1" max="500" value="${esc(alto.leads)}" style="width:64px;font:13px ${F};padding:4px"> clientes`
+          : 'Sigue hasta terminar los clientes en pantalla.';
+        cuerpo.innerHTML = `${titulo(1, 'Configuración rápida')}<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">${PRESETS.map(tarjeta).join('')}</div>
+          ${titulo(2, `Flujo en cada cliente${actual ? '' : ' · personalizado'}`)}<div style="margin-bottom:14px">${PASOS.map(paso).join('')}</div>
+          ${titulo(3, 'Cuándo parar')}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${ALTOS.map(([m, t]) => `<button type="button" data-alto="${m}" style="border:0;border-radius:999px;padding:7px 13px;font:700 12.5px ${F};cursor:pointer;background:${alto.modo === m ? '#004F45' : '#E3EEEB'};color:${alto.modo === m ? '#fff' : '#00362F'}">${t}</button>`).join('')}</div>
+          <div style="font-size:13px;margin-bottom:6px">${extra}</div><div style="font-size:11.5px;color:#4b6b66;margin-bottom:12px">Nunca corta un cliente a medias: termina el que está y se detiene.</div>`;
+        const pasos = [sel.gWeb && (sel.wspCola ? 'WhatsApp Web en cola' : 'WhatsApp Web'), sel.gCrm && 'WhatsApp del CRM', sel.gCorreo && 'correo', 'tipificar', sel.cerrar && 'cerrar ficha'].filter(Boolean);
+        resumen.innerHTML = `<b>En cada uno de los ${van} clientes:</b> ${pasos.join(' → ')}.<br><span style="opacity:.8;font-size:12px">Protección de tu WhatsApp: máximo ${config.limite} hoy, ritmo humano con pausas y alto ante cualquier aviso.</span>`;
+        cuerpo.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { Object.assign(sel, PRESETS.find(([id]) => id === b.dataset.p)[3]); err.textContent = ''; pintar(); }; });
+        cuerpo.querySelectorAll('label[data-k]').forEach((l) => { l.onclick = (e) => { e.preventDefault(); const k = l.dataset.k; const p = PASOS.find(([x]) => x === k); if (p[4] || (p[3] && !sel[p[3]])) return; sel[k] = !sel[k]; if (k === 'gWeb' && !sel.gWeb) sel.wspCola = false; err.textContent = ''; pintar(); }; });
+        cuerpo.querySelectorAll('[data-alto]').forEach((b) => { b.onclick = () => { alto.modo = b.dataset.alto; pintar(); }; });
+        cuerpo.querySelectorAll('[data-a]').forEach((i) => { i.oninput = i.onchange = () => { alto[i.dataset.a] = i.dataset.a === 'hora' ? i.value : Number(i.value); }; });
+      };
+      const cab = document.createElement('div');
+      Object.assign(cab.style, { background: '#004F45', color: '#fff', padding: '16px 22px', borderRadius: '16px 16px 0 0', borderBottom: '5px solid #F26549' });
+      cab.innerHTML = `<div style="font:700 21px Oswald, ${F};letter-spacing:.02em">Iniciar masivo</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <span style="background:rgba(255,255,255,.15);border-radius:999px;padding:3px 10px;font-size:12.5px">${lista.length} en pantalla</span>
+        <span style="background:#F26549;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700">${van} por trabajar</span>
+        <span style="background:rgba(255,255,255,.15);border-radius:999px;padding:3px 10px;font-size:12.5px">salta contactados, trabajados y bajas</span></div>`;
+      const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px', padding: '12px 22px 18px' });
+      const cancelar = btn('Cancelar'), comenzar = btn('▶ Comenzar masivo', true);
+      pie.append(cancelar, comenzar);
+      v.append(cab, cuerpo, resumen, err, pie); fondo.append(v);
+      pintar();
       for (const t of ['pointerdown', 'mousedown', 'click', 'keydown', 'focusin']) fondo.addEventListener(t, (e) => e.stopPropagation());
       document.documentElement.appendChild(fondo);
       cancelar.onclick = () => { fondo.remove(); listo(null); };
       comenzar.onclick = () => {
-        const r = Object.fromEntries(cajas.map((i) => [i.dataset.clave, i.checked]));
-        if (!r.gWeb) r.wspCola = false;
-        if (!r.gWeb && !r.gCrm && !r.gCorreo) { err.textContent = 'Elige al menos un envío (WhatsApp Web, WhatsApp del CRM o correo).'; return; }
+        const r = { gWeb: sel.gWeb, wspCola: sel.gWeb && sel.wspCola, gCrm: sel.gCrm, gCorreo: sel.gCorreo, tipificar: true, cerrar: sel.cerrar };
+        if (!r.gWeb && !r.gCrm && !r.gCorreo) { err.textContent = 'Elige al menos un envío: WhatsApp Web, WhatsApp del CRM o correo.'; return; }
+        if (alto.modo === 'hora' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(String(alto.hora))) { err.textContent = 'Escribe la hora de alto como HH:MM (24 h), por ejemplo 18:30.'; return; }
         fondo.remove();
-        listo({ ...r, alto: valorAlto(), medio: [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+') });
+        listo({ ...r, alto: { modo: alto.modo, horas: Number(alto.horas), hora: String(alto.hora), leads: Number(alto.leads) }, medio: [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+') });
       };
     });
   }

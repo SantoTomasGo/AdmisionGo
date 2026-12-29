@@ -143,3 +143,10 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - Al presionar Detener, la cápsula avisa al tiro «Masivo detenido» y en qué cliente quedó.
 - Aparece **«⏯ Terminar flujo de …»**: completa solo lo que le faltó a ese cliente (tipificar y cerrar la ficha). Si no quieres, **«Dejar así»**.
 - Al terminar el paso que estaba en curso aparece además el resumen del masivo.
+
+## Cuadro «Iniciar masivo» (29-12-2026)
+
+1. **Configuración rápida**: elige con un clic Completo, WhatsApp Web + correo, Oficina (WhatsApp Web en cola), Solo WhatsApp Web, Solo correo o Solo WhatsApp del CRM.
+2. **Flujo en cada cliente**: ajusta cada paso con su interruptor; tipificar es obligatorio.
+3. **Cuándo parar**: sin alto, por tiempo, a una hora o por cantidad de clientes.
+- Abajo ves el resumen de lo que hará en cada cliente antes de presionar **▶ Comenzar masivo**.
