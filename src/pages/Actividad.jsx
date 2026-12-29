@@ -4,6 +4,7 @@ import { interacciones } from '../lib/datos.js';
 import Icono from '../components/Icono.jsx';
 import ColaWsp from '../components/ColaWsp.jsx';
 import { coincideTelefono } from '../lib/formato.js';
+import BotonClaude from '../components/BotonClaude.jsx';
 
 // Actividad (23-12-2026): todo lo que se ha hecho, uno a uno y masivo (recorrido), día a día.
 // Lee las gestiones guardadas en este equipo; nada sale del navegador.
@@ -129,6 +130,7 @@ export default function Actividad() {
                       <div className="act-fila">
                         {i.postulante ? <Link to={`/postulantes/${i.postulante_id}`}>{i.postulante.nombre}</Link> : <b>(postulante eliminado)</b>}
                         <span className="act-canal">{t}</span>
+                        {i.postulante && <BotonClaude chico nombre={i.postulante.nombre} telefono={i.postulante.telefono} />}
                         {i.origen && <span className={`act-origen ${i.origen === 'masivo' ? 'm' : 'u'}`}>{i.origen === 'masivo' ? 'Masivo' : 'Uno a uno'}</span>}
                       </div>
                       {i.asunto && <p className="act-asunto">{i.asunto}</p>}

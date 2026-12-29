@@ -10,6 +10,7 @@ import { enviarWhatsApp } from '../lib/whatsapp.js';
 import { Trato } from './Atender.jsx';
 import { generoPostulante } from '../lib/nombres.js';
 import { primerNombre } from '../lib/formato.js';
+import BotonClaude from '../components/BotonClaude.jsx';
 
 const CANAL = { whatsapp: 'WhatsApp', outlook: 'Correo', llamada: 'Llamada', nota: 'Nota', sistema: 'Registro' };
 const aLocal = (iso) => (iso ? new Date(new Date(iso).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) : '');
@@ -57,6 +58,7 @@ export default function Postulante() {
         <div className="acciones">
           <button className="btn pri grande" onClick={() => nav(`/atender?p=${p.id}`)}><Icono n="enviar" /> Enviar información</button>
           {telefonoWhatsApp(p.telefono) && <button className="btn wsp" onClick={async () => avisar((await enviarWhatsApp(p.telefono, `Hola ${primerNombre(p.nombre)}`)).motivo)}><Icono n="whatsapp" t={16} /> Abrir chat</button>}
+          <BotonClaude nombre={p.nombre} telefono={p.telefono} carrera={p.carreras?.nombre || ''} />
         </div>
       </section>
 

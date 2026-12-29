@@ -847,3 +847,9 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .pc-lista { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .pc-lista small { color: #6b7a77; }
 .pc-aviso { color: #004F45; font-weight: 600; }
+.at-claude { position: fixed; z-index: 60; right: 24px; bottom: 90px; width: min(560px, calc(100vw - 48px)); display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1.5px solid #004F45; border-radius: 12px; background: #fff; box-shadow: 0 12px 32px rgba(0, 54, 47, .25); }
+.at-claude-cab { display: flex; justify-content: space-between; align-items: center; color: #004F45; }
+.at-claude-cab button { border: 0; background: none; font-size: 16px; cursor: pointer; }
+.at-claude textarea { width: 100%; min-height: 200px; font: 12.5px/1.4 Roboto, sans-serif; border: 1px solid #cfe0dc; border-radius: 8px; padding: 8px; resize: vertical; }
+.at-claude small { color: #4b5d59; }
+.at-claude-pie { display: flex; align-items: center; gap: 10px; }

@@ -786,3 +786,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Bandejas: «Mi Proyecto Claude» como primer destino de IA si está configurado.
 - Buscadores (Bandejas, Actividad, Postulantes, celular) y campo Teléfono de Enviar: un número pegado en cualquier formato se compara por los últimos 9 dígitos.
 - No probado en vivo.
+- Web 2.13.187: «🤖 Preguntar a Claude» también en Bandejas (usa el chat del CRM si WhatsApp Web no trae mensajes), Actividad y la ficha del postulante (components/BotonClaude.jsx).

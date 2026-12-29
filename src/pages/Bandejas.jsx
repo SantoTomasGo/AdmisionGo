@@ -12,6 +12,7 @@ const DESTINOS = urlProyecto() ? [['Mi Proyecto Claude', urlProyecto()], ...DEST
 import { enviarWhatsApp, verConversacionWsp } from '../lib/whatsapp.js';
 import ColaWsp from '../components/ColaWsp.jsx';
 import { coincideTelefono } from '../lib/formato.js';
+import BotonClaude from '../components/BotonClaude.jsx';
 
 // Bandejas del CRM (Eduardo, 23-12-2026): Outbound y Meta en un solo lugar, 100% leídas del CRM por la
 // extensión. Muestra a quién atender, qué plantillas recibió cada cliente (cuándo y quién las mandó),
@@ -209,6 +210,7 @@ export default function Bandejas() {
           {!l.noTrabajar && <button type="button" className={`btn${l.metaCerrada ? ' pri' : ''}`} onClick={() => { alternar(k, 'wsp'); marcarFoco(k); }} title="Pega la respuesta de la IA (o escríbela) y queda lista en WhatsApp Web; tú presionas Enviar. Queda en su historial">✍ Responder por WhatsApp Web</button>}
           <a className="btn" href={`https://www.crmstol.com/${l.origen === 'meta' ? 'flujo-meta-sales-managers' : 'flujo-outbound-sales-managers'}`} target="_blank" rel="noopener noreferrer" onClick={() => window.postMessage({ fuente: 'admision-st', tipo: 'crm-buscar', telefono: l.telefono, nombre: l.nombre, origen: l.origen }, '*')} title="Abre la bandeja del CRM en otra pestaña; la extensión busca a este cliente y abre su ficha (solo lectura)">Abrir en el CRM ↗</a>
           <button type="button" className="btn" onClick={async () => { marcarFoco(k); setEstadoWsp((a) => ({ ...a, [k]: 'Abriendo la conversación en WhatsApp Web…' })); const r = await verConversacionWsp(l.telefono); setEstadoWsp((a) => ({ ...a, [k]: r.motivo })); }} title="Abre su chat en WhatsApp Web sin escribir nada">💬 Ver conversación en WhatsApp Web</button>
+          <BotonClaude nombre={l.nombre} telefono={l.telefono} carrera={l.carrera || ''} mensajes={(l.mensajes || []).map((x) => ({ dir: x.dir, texto: x.texto, fecha: null }))} />
           <button type="button" className="btn" onClick={() => alternar(k, 'chat')}>{abierto[k] === 'chat' ? 'Ocultar' : 'Ver'} lo que hablaron en el CRM ({l.mensajes?.length || 0})</button>
           <button type="button" className="btn" onClick={() => alternar(k, 'hist')}>{abierto[k] === 'hist' ? 'Ocultar' : 'Ver'} historial en AdmisionGo ({h?.lista.length || 0})</button>
           {l.noTrabajar && <button type="button" className="btn" disabled>Ya lo atendí</button>}
