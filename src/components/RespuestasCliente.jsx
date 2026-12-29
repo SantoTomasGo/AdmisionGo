@@ -25,7 +25,7 @@ export function respuestasCliente() {
         '• Santo Tomás tiene *becas y descuentos internos* según tu situación (por ejemplo, convenio con tu empleador o institución, hermano estudiando en Santo Tomás, segunda carrera o pago al contado). Cuéntame tu caso y reviso cuál te corresponde.',
         ...(of ? ['', `🎯 ${of}`] : []),
         '',
-        '¿Te llamo unos minutos y lo revisamos juntos?',
+        'Indícame si aplica alguno de estos casos y comenzamos tu proceso de matrícula.',
       ].join('\n'),
     },
     {
@@ -37,7 +37,7 @@ export function respuestasCliente() {
         '• Cubre *hasta el arancel de referencia* de la carrera. *No cubre la matrícula*, que se paga al matricularte.',
         '• Si quedas seleccionado, el beneficio se aplica cuando se publican los resultados.',
         '',
-        '¿Ya completaste el FUAS? Si quieres, te explico por llamada cómo queda tu mensualidad.',
+        '¿Ya completaste el FUAS? Si quieres, te detallo por aquí cómo queda tu mensualidad.',
       ].join('\n'),
     },
     {
@@ -54,7 +54,7 @@ export function respuestasCliente() {
     },
     ...(of ? [{
       id: 'descuento', t: 'Descuento vigente', fuente: 'Comunicado interno de campaña (oficial). Recuerda: cotización y matrícula en 0% en sistema.',
-      texto: [`🎯 ${of}`, '', 'Es una muy buena oportunidad para asegurar tu cupo. ¿Te llamo hoy y lo dejamos listo?'].join('\n'),
+      texto: [`🎯 ${of}`, '', 'Es una muy buena oportunidad para asegurar tu cupo. ¿Comenzamos tu proceso de matrícula? Te guío paso a paso.'].join('\n'),
     }] : []),
     {
       id: 'matricula', t: 'Cómo matricularse', fuente: 'Guía 5.1 (oficial / correo de Admisión Online)',
@@ -64,7 +64,7 @@ export function respuestasCliente() {
         '• Te matriculas en *matriculaonline.santotomas.cl*',
         '• El pago es por *Webpay*, con débito o crédito.',
         '',
-        'Si quieres, te acompaño paso a paso por llamada. ¿En qué horario te acomoda?',
+        'Si quieres, te acompaño paso a paso por aquí mismo.',
       ].join('\n'),
     },
     {
