@@ -516,7 +516,7 @@ export default function Atender() {
   // «adjuntar documento» y se duplicaba). Solo existe la opción de adjuntar la malla en PDF.
   const cotizaEnPdf = false;
   const pdfCotizacion = async () => {
-    const blob = await componerCotizacion({ cliente: cli, carrera, valor, condiciones: cond, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, telefono: perfil?.whatsapp || perfil?.telefono, correo: perfil?.correo } });
+    const blob = await componerCotizacion({ cliente: cli, carrera, valor, condiciones: { ...cond, ...(campana?.hasta ? { campana } : {}) }, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, telefono: perfil?.whatsapp || perfil?.telefono, correo: perfil?.correo } });
     return { blob, nombre: nombrePdfCotizacion(carrera, cli) };
   };
   // 2.7 (Eduardo, 28-12-2026): lámina de cotización opcional, un solo diseño corporativo (Blanco editorial).
@@ -799,10 +799,13 @@ export default function Atender() {
           </div>
         )}
       </div>}
+      {/* Con campaña vigente no corre el plazo de 24/48 h: manda la fecha límite de la campaña (29-12-2026). */}
+      {campana?.hasta ? <div className="at-cotiza-vig"><span>Vigencia: la de la campaña, hasta el {fechaCorta(campana.hasta)} (el mensaje explica el plazo; no corre el de 24/48 h).</span></div> : <>
       <div className="at-cotiza-vig">
         <span>Válida por</span>
         <div className="at-seg" role="group" aria-label="Vigencia de la cotización">{[24, 48, 0].map((h) => { const on = Number(cond.validez ?? 24) === h; return <button key={h} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, validez: h })} title={h ? `Válida por ${h} horas hábiles (sin sábados, domingos ni feriados)` : 'Sin caducidad: el mensaje no menciona plazos'}>{h ? `${h} h hábiles` : 'Sin caducidad'}</button>; })}</div>
       </div>
+      </>}
       <div className="at-cotiza-paso"><span className="at-cotiza-n">2</span> Resultado</div>
       <div className="at-cotiza-res">
       <dl className="at-cotiza-filas">

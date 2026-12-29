@@ -25,10 +25,13 @@ describe('descuento de campaña', () => {
 describe('oferta de campaña en el mensaje', () => {
   it('cotización en 0% y la oferta del 35% va aparte, con el arancel que quedaría', async () => {
     const { ofertaCampana } = await import('../src/lib/propuesta.js');
-    const campana = { porcentaje: 35, mensaje_cliente: 'Tienes *35% de descuento en el arancel* si firmas y pagas tu contrato hasta el *lunes 4 de enero*.' };
+    const campana = { porcentaje: 35, hasta: '2027-01-04', mensaje_cliente: 'Tienes *35% de descuento en el arancel* si firmas y pagas tu contrato hasta el *lunes 4 de enero*.' };
     const valor = { anio: 2027, arancel_anual: 1000000, matricula: 75000, cuotas: 10 };
-    const t = ofertaCampana(valor, { descArancel: '0', campana });
-    expect(t).toMatch(/35% de descuento/);
+    const t = ofertaCampana(valor, { descArancel: '0', campana }, {}, new Date('2026-12-29T10:00:00'));
+    expect(t).toMatch(/35% en el arancel/);
+    expect(t).toMatch(/firmado y pagado a más tardar el lunes 4 de enero/);
+    expect(t).toMatch(/Quedan solo 6 días/);
+    expect(t).not.toMatch(/horas hábiles/);
     expect(t).toMatch(/\$650\.000/);
     expect(ofertaCampana(valor, { descArancel: '35', campana })).toBe('');
     expect(ofertaCampana(valor, { descArancel: '0' })).toBe('');

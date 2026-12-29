@@ -516,7 +516,8 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
         {!cli.nombre.trim() && <p className="mv-suave">Escribe el nombre para armar el mensaje.</p>}
         {faltaCarrera && <p className="mv-alerta">{esCotiza ? 'Para cotizar, elige arriba la carrera online.' : 'Esta plantilla nombra la carrera: elígela arriba.'}</p>}
         {esCotiza && ficha && <CalculoDescuento ficha={ficha} />}
-        {esCotiza && <div className="mv-seg">{[24, 48, 0].map((h) => <button key={h} className={validez === h ? 'on' : ''} onClick={() => setValidez(h)}>{h ? `Válida ${h} h hábiles` : 'Sin caducidad'}</button>)}</div>}
+        {esCotiza && campana?.hasta && <p className="mv-suave">Vigencia: la de la campaña (el mensaje explica el plazo).</p>}
+        {esCotiza && !campana?.hasta && <div className="mv-seg">{[24, 48, 0].map((h) => <button key={h} className={validez === h ? 'on' : ''} onClick={() => setValidez(h)}>{h ? `Válida ${h} h hábiles` : 'Sin caducidad'}</button>)}</div>}
         {gen && <textarea className="mv-msg" rows={12} value={final} onChange={(e) => setTexto(e.target.value)} />}
         {gen && <div className="mv-fila">
           <button className="mv-b wsp" disabled={!final.trim() || faltaCarrera} onClick={compartir}>Compartir por WhatsApp</button>

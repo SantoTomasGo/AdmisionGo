@@ -787,3 +787,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Buscadores (Bandejas, Actividad, Postulantes, celular) y campo Teléfono de Enviar: un número pegado en cualquier formato se compara por los últimos 9 dígitos.
 - No probado en vivo.
 - Web 2.13.187: «🤖 Preguntar a Claude» también en Bandejas (usa el chat del CRM si WhatsApp Web no trae mensajes), Actividad y la ficha del postulante (components/BotonClaude.jsx).
+- Web 2.13.188: campaña 35% con contexto completo en todo mensaje (WSP web, correo, PDF, propuesta, móvil): qué es, fecha límite firmado y pagado, días que quedan y arancel resultante. Con campaña vigente no se menciona la vigencia de 24/48 h (textoVigencia vacío, selector oculto). Instrucciones del Proyecto de Claude con la misma regla. No probado en vivo.

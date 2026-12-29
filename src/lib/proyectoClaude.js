@@ -56,6 +56,7 @@ Eres el asistente de ${yo}${cargo ? `, ${cargo}` : ', Ejecutivo de Admisión'} d
 ## Campaña vigente
 ${t ? `- ${t.mensaje_cliente || `${t.porcentaje}% de descuento en el arancel hasta el ${fechaCorta(t.hasta)}.`}\n- Solo para el ejecutivo (no decir al cliente): ${t.interno || t.condicion || ''}` : '- Hoy no hay campaña vigente: no ofrezcas descuentos con porcentaje.'}
 - Revisa el archivo «campaña y beneficios» para el detalle y las fechas.
+- Siempre que hables de valores, carrera o matrícula, incluye la oferta completa con su contexto: qué es (descuento especial de campaña sobre el arancel), la fecha límite exacta (contrato firmado y pagado), cuántos días quedan y cómo queda el arancel. Con campaña vigente NO menciones «válida por 24 o 48 horas»: el plazo es el de la campaña.
 
 ## Qué me entregas
 1. **Mensaje listo** para copiar (sin comillas, sin explicaciones antes).

@@ -91,6 +91,18 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
   }
   let texto = renderizar(cuerpoTpl, { ...ctx, firma: canal === 'outlook' ? '§FIRMA§' : ctx.firma });
   texto = sinEnlaces(texto);
+  // Campaña vigente (Eduardo, 29-12-2026): la oferta con su contexto y plazo va en todo mensaje de la carrera,
+  // aunque la plantilla no la nombre. Se pone antes de la pregunta final (o antes de la firma en correo).
+  if (ctx.oferta_campana && !cuerpoTpl.includes('oferta_campana') && !['cierre', 'primer_contacto_general'].includes(tpl.categoria)) {
+    const bloques = texto.split(/\n{2,}/);
+    let pos = bloques.findIndex((x) => x.includes('§FIRMA§'));
+    if (pos < 0) pos = bloques.length;
+    const preg = bloques.slice(0, pos).map((x, i) => [x, i]).reverse().find(([x]) => /\?[^\w]*$/.test(x.trim()));
+    if (preg) pos = preg[1];
+    else if (pos > 0 && /^(quedo|saludos|un abrazo)/i.test(bloques[pos - 1].trim())) pos -= 1;
+    bloques.splice(Math.max(1, pos), 0, `🎯 ${ctx.oferta_campana}`);
+    texto = bloques.join('\n\n');
+  }
   if (mensaje?.trim()) texto = texto.replace(/\n\n/, `\n\n${mensaje.trim()}\n\n`);
   const faltan = [...new Set([...texto.matchAll(/\[([a-záéíóúñ ]+)\]/gi)].map((m) => m[1]))];
   if (canal === 'whatsapp') return { asunto: '', texto: paraWhatsApp(texto), html: '', faltan, pide };

@@ -4,7 +4,7 @@
 // mínimo con la imagen JPEG. Solo usa los datos ya calculados por el cotizador: nada inventado.
 import { pesos, primerNombre, INSTITUCIONES, tituloMasculino } from './formato.js';
 import { duracionTexto, requisitosMatricula } from './plantillas.js';
-import { calcular, textoVigencia } from './propuesta.js';
+import { calcular, textoVigencia, ofertaCampana } from './propuesta.js';
 
 const VERDE = '#004F45', OSCURO = '#00362F', ACENTO = '#008272', CORAL = '#F26549', GRIS = '#5C666F', LINEA = '#DCE6DD';
 const W = 1240, H = 1754, M = 96; // A4 a 150 ppp
@@ -83,6 +83,16 @@ export async function componerCotizacion({ cliente, carrera, valor, condiciones,
   } else { c.fillStyle = '#222222'; c.font = `400 28px ${ROB}`; c.fillText('Valores por confirmar con la lista oficial vigente.', M, y); y += 60; }
   const vig = k ? textoVigencia(condiciones, ahora) : '';
   if (vig) { c.fillStyle = OSCURO; c.font = `700 26px ${ROB}`; for (const l of lineas(c, vig, W - 2 * M)) { c.fillText(l, M, y); y += 38; } }
+  // Campaña vigente (29-12-2026): en vez del plazo de 24/48 h va la oferta con su fecha límite y condición.
+  const oferta = condiciones?.campana ? ofertaCampana(valor, condiciones, { negrita: false }, ahora) : '';
+  if (oferta) {
+    c.font = `700 26px ${ROB}`;
+    const ls = oferta.split('\n').flatMap((p) => lineas(c, p, W - 2 * M - 40));
+    c.fillStyle = '#FDECE7'; c.fillRect(M, y - 34, W - 2 * M, ls.length * 38 + 30);
+    c.fillStyle = CORAL; c.fillRect(M, y - 34, 8, ls.length * 38 + 30);
+    c.fillStyle = OSCURO; for (const l of ls) { c.fillText(l, M + 26, y); y += 38; }
+    y += 20;
+  }
   y += 40;
 
   // Requisitos de matrícula.

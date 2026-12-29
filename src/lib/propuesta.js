@@ -68,7 +68,9 @@ export function sumarHorasHabiles(desde, horas) {
 }
 
 // Vigencia de la cotización: 24 o 48 horas HÁBILES desde que se prepara, o 0 = sin caducidad (no se menciona plazo).
+// Con campaña vigente (Eduardo, 29-12-2026) no corre el plazo de 24/48 h: manda la fecha límite de la campaña.
 export function textoVigencia(condiciones, ahora = new Date()) {
+  if (condiciones?.campana?.hasta) return '';
   const h = Number(condiciones?.validez);
   if (![24, 48].includes(h)) return '';
   let hasta = sumarHorasHabiles(ahora, h);
@@ -83,14 +85,20 @@ export function textoVigencia(condiciones, ahora = new Date()) {
 // Oferta de campaña para el cliente (Eduardo, 29-12-2026: 35% en arancel con contrato firmado y pagado al 4 de enero).
 // La cotización va con el descuento que elijas (en esta campaña, 0%); la oferta se muestra aparte, con el arancel
 // que quedaría. condiciones.campana = { porcentaje, mensaje_cliente } (viene de data/catalogo/descuentos-campana-*.json).
-export function ofertaCampana(valor, condiciones = {}, { negrita = true } = {}) {
+export function ofertaCampana(valor, condiciones = {}, { negrita = true } = {}, ahora = new Date()) {
   const c = condiciones?.campana;
-  if (!c?.mensaje_cliente || Number(condiciones.descArancel || 0) === Number(c.porcentaje)) return '';
+  if (!c?.porcentaje || Number(condiciones.descArancel || 0) === Number(c.porcentaje)) return '';
   const k = calcular(valor, { descArancel: c.porcentaje, descMatricula: 0 });
   const b = (t) => (negrita ? `*${t}*` : t);
-  const cifra = k?.arancelFinal != null ? ` Con este descuento, tu arancel anual queda en ${b(pesos(k.arancelFinal))}${k.cuota ? ` (${k.cuotas} cuotas de ${b(pesos(k.cuota))} aprox.)` : ''}.` : '';
-  const msg = negrita ? c.mensaje_cliente : c.mensaje_cliente.replace(/\*/g, '');
-  return `${msg}${cifra}`;
+  // Contexto completo: qué es, sobre qué se aplica, el plazo exacto, cuánto falta y cuánto queda pagando.
+  const fin = c.hasta ? new Date(`${c.hasta}T23:59:00`) : null;
+  const dia = fin ? fin.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '') : '';
+  const dias = fin ? Math.ceil((new Date(`${c.hasta}T00:00:00`) - new Date(ahora.toDateString())) / 86400000) : null;
+  const quedan = dias == null ? '' : dias <= 0 ? ' ¡Hoy es el último día!' : dias === 1 ? ' Queda solo 1 día.' : ` Quedan solo ${dias} días.`;
+  const l = [`${b(`Descuento especial de campaña: ${c.porcentaje}% en el arancel`)} de tu carrera.`];
+  if (dia) l.push(`Es por tiempo limitado: tu contrato debe quedar ${b(`firmado y pagado a más tardar el ${dia}`)}.${quedan}`);
+  if (k?.arancelFinal != null) l.push(`Con este descuento, tu arancel anual queda en ${b(pesos(k.arancelFinal))}${k.cuota ? ` (${k.cuotas} cuotas de ${b(pesos(k.cuota))} aprox.)` : ''}, en vez de ${pesos(k.arancel)}.`);
+  return l.join('\n');
 }
 
 export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, ejecutivo }) {
@@ -126,7 +134,7 @@ ${filasFicha(carrera).map(fila).join('')}
 ${k ? filasValores(k).map(fila).join('') : fila(['Valores', 'Por confirmar con la lista oficial vigente'])}
 ${destacado}
 </table>
-${k && ofertaCampana(valor, condiciones, { negrita: false }) ? `<p style="margin:12px 0 0;padding:8px 10px;border-left:4px solid #F26549;background:#FFF3EF;font-size:10.5pt;color:#00362F"><b>${esc(ofertaCampana(valor, condiciones, { negrita: false }))}</b></p>` : ''}
+${k && ofertaCampana(valor, condiciones, { negrita: false }) ? `<p style="margin:12px 0 0;padding:8px 10px;border-left:4px solid #F26549;background:#FFF3EF;font-size:10.5pt;color:#00362F"><b>${esc(ofertaCampana(valor, condiciones, { negrita: false })).replace(/\n/g, '<br>')}</b></p>` : ''}
 ${k && textoVigencia(condiciones) ? `<p style="margin:12px 0 0;font-size:10pt;color:#00362F"><b>${esc(textoVigencia(condiciones))}</b></p>` : ''}
 ${seccionesCorreo(carrera, valor)}
 <p style="margin:18px 0 0">¿Te ayudo a reservar tu cupo? Responde este correo o escríbeme por WhatsApp y lo dejamos listo.</p>
