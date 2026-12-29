@@ -180,3 +180,8 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 ## Mi cuenta en dos columnas (29-12-2026)
 
 - En **Mi cuenta**, tus datos y preferencias quedan a la izquierda y «Instalar la extensión» con el video, a la derecha. En pantallas angostas se apilan.
+
+## Cambiar la plantilla en «Iniciar masivo» (29-12-2026)
+
+- En el cuadro **«Iniciar masivo»** del CRM está el paso **«Plantilla del mensaje»**, con una lista para WhatsApp Web y otra para el correo. Puedes cambiarla siempre, aunque ya la hayas elegido antes. «La que dejaste en AdmisionGo» usa la plantilla recordada en Enviar.
+- La lista se llena al abrir AdmisionGo al menos una vez.

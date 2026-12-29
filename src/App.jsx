@@ -79,7 +79,10 @@ function Plataforma() {
   const recargarCatalogo = useCallback(() => catalogo.carreras().then(setCarreras).catch((e) => avisar(e.message)), [avisar]);
   const recargarPlantillas = useCallback(() => plApi.lista().then((lista) => {
     const tieneBase = lista.some((p) => p.canal === 'whatsapp' && p.categoria === 'primer_contacto_general');
-    setPlantillas(tieneBase ? lista : [...lista, PLANTILLA_PRIMER_CONTACTO_SIN_CARRERA]);
+    const todas = tieneBase ? lista : [...lista, PLANTILLA_PRIMER_CONTACTO_SIN_CARRERA];
+    setPlantillas(todas);
+    // Lista de plantillas para el cuadro «Iniciar masivo» de la extensión: ahí se puede cambiar siempre (29-12-2026).
+    try { localStorage.setItem('st-admision-plantillas', JSON.stringify(todas.filter((p) => p.id && ['whatsapp', 'outlook'].includes(p.canal)).map((p) => ({ id: p.id, nombre: p.nombre, canal: p.canal })))); } catch { /* sin almacenamiento */ }
   }).catch(() => {}), []);
   const [actualizando, setActualizando] = useState('');
   const limpiarCacheAplicacion = useCallback(async () => {

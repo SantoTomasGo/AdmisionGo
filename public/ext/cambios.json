@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.169",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "«Iniciar masivo» tiene el paso «Plantilla del mensaje»: eliges la plantilla de WhatsApp Web y la de correo ahí mismo, y puedes cambiarla cada vez, aunque ya la hayas elegido antes."
+      ]
+    },
+    {
       "version": "3.0.168",
       "fecha": "2026-12-29",
       "cambios": [

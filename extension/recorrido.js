@@ -808,6 +808,10 @@
       const sel = { gWeb: Boolean(config.gWeb), wspCola: Boolean(config.wspCola), gCrm: Boolean(config.gCrm), gCorreo: Boolean(config.gCorreo), cerrar: config.cerrar !== false, tipificar: true };
       if (!sel.gWeb && !sel.gCrm && !sel.gCorreo) Object.assign(sel, { gWeb: true, gCorreo: true });
       const alto = { modo: '', horas: 3, hora: '18:00', leads: 20, ...(config.alto || {}) };
+      // Plantilla siempre cambiable aquí, aunque ya se haya elegido antes (Eduardo, 29-12-2026: «me puedo arrepentir»).
+      const pl = { wsp: config.plantillaWsp || '', correo: config.plantillaCorreo || '' };
+      let lsPl = [];
+      leer('admisiongoListaPlantillas', []).then((l) => { lsPl = Array.isArray(l) ? l : []; pintar(); });
       const PRESETS = [
         ['completo', 'Completo', 'WhatsApp Web + WhatsApp del CRM + correo', { gWeb: true, wspCola: false, gCrm: true, gCorreo: true }],
         ['web-correo', 'WhatsApp Web + correo', 'Lo más usado', { gWeb: true, wspCola: false, gCrm: false, gCorreo: true }],
@@ -830,6 +834,9 @@
       const err = document.createElement('p'); Object.assign(err.style, { color: '#c0392b', margin: '0 22px', fontSize: '13px', minHeight: '18px' });
       const resumen = document.createElement('div');
       Object.assign(resumen.style, { margin: '0 22px', padding: '10px 12px', borderRadius: '10px', background: '#00362F', color: '#fff', fontSize: '13px', lineHeight: '1.45' });
+      let vistas = {};
+      leer('admisiongoVistaMensajes', {}).then((x) => { vistas = x || {}; pintar(); });
+      const vistaPl = (canal) => vistas?.[canal]?.plantilla || '';
       const pintar = () => {
         const actual = PRESETS.find(([, , , p]) => Object.entries(p).every(([k, x]) => sel[k] === x));
         const tarjeta = ([id, t, d]) => { const on = actual?.[0] === id; return `<button type="button" data-p="${id}" style="text-align:left;border:2px solid ${on ? '#F26549' : '#D5E5E1'};background:${on ? '#FFF4F1' : '#fff'};border-radius:12px;padding:10px 12px;cursor:pointer;font:13px ${F};color:#00362F"><b style="display:block;font-size:14px">${on ? '✓ ' : ''}${esc(t)}</b><span style="font-size:12px;color:#4b6b66">${esc(d)}</span></button>`; };
@@ -846,12 +853,14 @@
           : 'Sigue hasta terminar los clientes en pantalla.';
         cuerpo.innerHTML = `${titulo(1, 'Configuración rápida')}<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">${PRESETS.map(tarjeta).join('')}</div>
           ${titulo(2, `Flujo en cada cliente${actual ? '' : ' · personalizado'}`)}<div style="margin-bottom:14px">${PASOS.map(paso).join('')}</div>
-          ${titulo(3, 'Cuándo parar')}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${ALTOS.map(([m, t]) => `<button type="button" data-alto="${m}" style="border:0;border-radius:999px;padding:7px 13px;font:700 12.5px ${F};cursor:pointer;background:${alto.modo === m ? '#004F45' : '#E3EEEB'};color:${alto.modo === m ? '#fff' : '#00362F'}">${t}</button>`).join('')}</div>
+          ${sel.gWeb || sel.gCorreo ? `${titulo(3, 'Plantilla del mensaje')}<div style="display:grid;gap:8px;margin-bottom:14px">${[sel.gWeb && ['wsp', 'WhatsApp Web', 'whatsapp'], sel.gCorreo && ['correo', 'Correo', 'outlook']].filter(Boolean).map(([k, t, canal]) => `<label style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DCEAE6;border-radius:10px;padding:8px 12px"><b style="min-width:110px">${t}</b><select data-pl="${k}" style="flex:1;font:13px ${F};padding:6px;border-radius:8px;border:1px solid #B9CFCA"><option value="">La que dejaste en AdmisionGo${esc(vistaPl(canal) ? ` (${vistaPl(canal)})` : '')}</option>${lsPl.filter((p) => p.canal === canal).map((p) => `<option value="${esc(p.id)}"${pl[k] === p.id ? ' selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></label>`).join('')}${lsPl.length ? '' : '<div style="font-size:12px;color:#8a3b22">Abre AdmisionGo una vez para cargar la lista de plantillas aquí.</div>'}</div>` : ''}
+          ${titulo(sel.gWeb || sel.gCorreo ? 4 : 3, 'Cuándo parar')}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${ALTOS.map(([m, t]) => `<button type="button" data-alto="${m}" style="border:0;border-radius:999px;padding:7px 13px;font:700 12.5px ${F};cursor:pointer;background:${alto.modo === m ? '#004F45' : '#E3EEEB'};color:${alto.modo === m ? '#fff' : '#00362F'}">${t}</button>`).join('')}</div>
           <div style="font-size:13px;margin-bottom:6px">${extra}</div><div style="font-size:11.5px;color:#4b6b66;margin-bottom:12px">Nunca corta un cliente a medias: termina el que está y se detiene.</div>`;
         const pasos = [sel.gWeb && (sel.wspCola ? 'WhatsApp Web en cola' : 'WhatsApp Web'), sel.gCrm && 'WhatsApp del CRM', sel.gCorreo && 'correo', 'tipificar', sel.cerrar && 'cerrar ficha'].filter(Boolean);
         resumen.innerHTML = `<b>En cada uno de los ${van} clientes:</b> ${pasos.join(' → ')}.<br><span style="opacity:.8;font-size:12px">Protección de tu WhatsApp: máximo ${config.limite} hoy, ritmo humano con pausas y alto ante cualquier aviso.</span>`;
         cuerpo.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { Object.assign(sel, PRESETS.find(([id]) => id === b.dataset.p)[3]); err.textContent = ''; pintar(); }; });
         cuerpo.querySelectorAll('label[data-k]').forEach((l) => { l.onclick = (e) => { e.preventDefault(); const k = l.dataset.k; const p = PASOS.find(([x]) => x === k); if (p[4] || (p[3] && !sel[p[3]])) return; sel[k] = !sel[k]; if (k === 'gWeb' && !sel.gWeb) sel.wspCola = false; err.textContent = ''; pintar(); }; });
+        cuerpo.querySelectorAll('[data-pl]').forEach((x) => { x.onchange = () => { pl[x.dataset.pl] = x.value; }; });
         cuerpo.querySelectorAll('[data-alto]').forEach((b) => { b.onclick = () => { alto.modo = b.dataset.alto; pintar(); }; });
         cuerpo.querySelectorAll('[data-a]').forEach((i) => { i.oninput = i.onchange = () => { alto[i.dataset.a] = i.dataset.a === 'hora' ? i.value : Number(i.value); }; });
       };
@@ -874,7 +883,8 @@
         if (!r.gWeb && !r.gCrm && !r.gCorreo) { err.textContent = 'Elige al menos un envío: WhatsApp Web, WhatsApp del CRM o correo.'; return; }
         if (alto.modo === 'hora' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(String(alto.hora))) { err.textContent = 'Escribe la hora de alto como HH:MM (24 h), por ejemplo 18:30.'; return; }
         fondo.remove();
-        listo({ ...r, alto: { modo: alto.modo, horas: Number(alto.horas), hora: String(alto.hora), leads: Number(alto.leads) }, medio: [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+') });
+        const nom = (id) => lsPl.find((p) => p.id === id)?.nombre || '';
+        listo({ ...r, plantillaWsp: r.gWeb ? pl.wsp : (config.plantillaWsp || ''), plantillaCorreo: r.gCorreo ? pl.correo : (config.plantillaCorreo || ''), nombrePlWsp: nom(pl.wsp), nombrePlCorreo: nom(pl.correo), alto: { modo: alto.modo, horas: Number(alto.horas), hora: String(alto.hora), leads: Number(alto.leads) }, medio: [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+') });
       };
     });
   }
@@ -907,7 +917,8 @@
           : `<h2 style="margin:0 0 4px;font:700 20px Arial">Esto les llegará a los clientes</h2>
           <p style="margin:0 0 12px;color:#4b6b66;font-size:13px">Plantilla recordada en AdmisiónGo!. Si quieres ajustar algo (plantilla, diseño, ficha), presiona «Cambiar parámetros»: te llevo allá y el inicio siempre se da aquí, en el CRM.</p>`;
         for (const [canal, nombre] of canales) {
-          const x = vistas?.[canal];
+          const elegida = canal === 'whatsapp' ? elegido.plantillaWsp : elegido.plantillaCorreo;
+          const x = elegida ? { plantilla: (canal === 'whatsapp' ? elegido.nombrePlWsp : elegido.nombrePlCorreo) || 'elegida', modo: vistas?.[canal]?.modo, texto: 'Plantilla elegida en «Iniciar masivo». A cada cliente le llega armada con su nombre, su carrera y sus datos.', fecha: Date.now() } : vistas?.[canal];
           const caja = document.createElement('div');
           Object.assign(caja.style, { margin: '0 0 14px', padding: '12px 14px', borderRadius: '12px', border: '2px solid #2F8CFF', boxShadow: '0 0 10px 2px rgba(47,140,255,.7), 0 0 24px 6px rgba(47,140,255,.35)' });
           caja.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px"><b style="font-size:15px">${esc(nombre)}</b><span style="font-size:12px;color:#1F5FB8;font-weight:700">${x ? `${esc(x.plantilla)} · ${x.modo === 'remarketing' ? 'Remarketing' : 'Troncal'}` : 'sin plantilla recordada'}</span></div>`
@@ -938,6 +949,7 @@
           if (!c || c.t < t0) return;
           clearInterval(vigila);
           cambios += 1;
+          if (canal === 'whatsapp') elegido.plantillaWsp = ''; else elegido.plantillaCorreo = ''; // manda lo que elegiste en AdmisionGo
           log('recorrido', `parámetros de ${nombre} listos («${c.plantilla || 'elegido'}»). Falta tu confirmación para partir`);
           await pausa(600); // AdmisionGo alcanza a guardar el mensaje recordado
           pintar(await leer('admisiongoVistaMensajes', {}), true);

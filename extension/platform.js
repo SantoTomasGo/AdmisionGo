@@ -155,10 +155,12 @@
   });
   // Mensaje recordado por canal (Atender lo deja en localStorage): se copia a la extensión para que el CRM
   // muestre antes de cada masivo qué les llegará a los clientes (23-12-2026).
-  let vistaPrevia = '';
+  let vistaPrevia = ''; let listaPrevia = '';
   const copiarVista = () => {
     if (!vigente()) return;
     const v = { whatsapp: localStorage.getItem('st-admision-vista-whatsapp'), outlook: localStorage.getItem('st-admision-vista-outlook') };
+    const pls = localStorage.getItem('st-admision-plantillas');
+    if (pls && pls !== listaPrevia) { listaPrevia = pls; try { chrome.storage.local.set({ admisiongoListaPlantillas: JSON.parse(pls) }).catch(() => {}); } catch { /* lista inválida */ } }
     const firma = JSON.stringify(v);
     if (firma === vistaPrevia) return;
     vistaPrevia = firma;
