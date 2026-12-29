@@ -848,3 +848,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Web 2.13.246 / extensión 3.0.174: cola-wsp-agregar con reemplazar ya no hereda campos del pedido anterior (textoFinal); Atender ignora textofinal si adjunto=malla; recorrido no aplica plantillaWsp con adjunto; promoción recordada en localStorage st-admision-promo-en-mensajes (campana.js promoGuardada/guardarPromo) y respetada en mensajeSeguimiento.
 - Web 2.13.247: Atender, soloAdjuntos sin ficha → documento.conTexto=true (malla PDF con caption en un envío).
 - Web 2.13.248 / extensión 3.0.175: App.jsx guarda ejemplo renderizado (ejemploPlantilla con Camila y perfil) en st-admision-plantillas; recorrido preguntarGestiones vistaMsg muestra la vista previa bajo cada plantilla.
+- Web 2.13.249: correo.js Destacado, franja TU CARRERA #E3F1EE con título #004F45 en mayúsculas escritas (Outlook ignoraba text-transform y recoloreaba el verde oscuro).

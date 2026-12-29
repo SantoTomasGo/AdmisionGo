@@ -83,10 +83,10 @@ ${filas}
   const imgBanner = banner ? `<img src="${banner}" width="640" alt="${esc(alt)}" style="display:block;width:640px;max-width:100%;height:auto;border:0">` : '';
 
   if (estilo === 'destacado') {
-    // Destacado: banner, franja verde con el nombre de la carrera en grande, mensaje y botón coral.
+    // Destacado (29-12-2026: franja clara, igual en la vista previa y en Outlook): banner, franja con el nombre de la carrera en grande, mensaje y botón coral.
     return envolver('#E6EFEC', `${cabeceraVerde('16px 40px', 130)}
 ${imgBanner ? `<tr><td style="padding:0;line-height:0">${imgBanner}</td></tr>` : ''}
-${carrera ? `<tr><td bgcolor="${VERDE}" style="background:${VERDE};padding:22px 40px 24px;border-bottom:5px solid #F26549"><div style="${F};font-size:11px;letter-spacing:2px;font-weight:bold;color:#F26549">TU CARRERA</div><div style="${T};font-size:28px;line-height:1.15;font-weight:bold;color:#FFFFFF;text-transform:uppercase;margin-top:4px">${esc(carrera)}</div>${institucion ? `<div style="${F};font-size:14px;color:#B9DCD5;margin-top:4px">${esc(institucion)}</div>` : ''}</td></tr>` : ''}
+${carrera ? `<tr><td bgcolor="#E3F1EE" style="background:#E3F1EE;padding:22px 40px 24px;border-bottom:5px solid #F26549"><div style="${F};font-size:11px;letter-spacing:2px;font-weight:bold;color:#F26549">TU CARRERA</div><div style="${T};font-size:28px;line-height:1.15;font-weight:bold;color:#004F45;margin-top:4px">${esc(String(carrera).toLocaleUpperCase('es-CL'))}</div>${institucion ? `<div style="${F};font-size:14px;color:#008272;margin-top:4px">${esc(institucion)}</div>` : ''}</td></tr>` : ''}
 <tr><td style="padding:30px 40px 14px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
 ${llamado}
 ${adjunto('#D7E3DF')}

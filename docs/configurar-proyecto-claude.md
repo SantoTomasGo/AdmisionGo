@@ -226,3 +226,5 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.247) Solo la malla (sin ficha): el PDF sale con la línea corta como comentario, en un solo mensaje, igual que la cotización en PDF.
 
 - (Web 2.13.248 / extensión 3.0.175) En «Iniciar masivo», sección 3, bajo cada plantilla se ve el mensaje: el que tienes en AdmisionGo, o un ejemplo con «Camila» si eliges otra plantilla.
+
+- (Web 2.13.249) Correo diseño «Destacado»: la franja «TU CARRERA» es clara (verde muy suave, nombre en verde oscuro y mayúsculas escritas), para que se vea igual en la vista previa y en Outlook.
