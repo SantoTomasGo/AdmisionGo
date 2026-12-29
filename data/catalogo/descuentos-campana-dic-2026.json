@@ -26,7 +26,9 @@
       "condicion": "Con contrato firmado y pagado al lunes 4 de enero de 2027.",
       "interno": "OJO: la cotización y la matrícula se pasan en sistema con 0% de descuento. Después del pago de la matrícula se solicita el 35% completo en arancel.",
       "mensaje_cliente": "Tienes *35% de descuento en el arancel* si firmas y pagas tu contrato hasta el *lunes 4 de enero*.",
-      "fuente": "Comunicado interno al equipo de Admisión, 29-12-2026"
+      "fuente": "Comunicado interno al equipo de Admisión, 29-12-2026",
+      "todas_online": true,
+      "alcance": "Todas las carreras online (confirmado por Eduardo, 29-12-2026: solo vendemos online)."
     }
   ],
   "carreras": [

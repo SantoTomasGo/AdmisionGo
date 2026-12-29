@@ -79,7 +79,7 @@ Lee los requisitos exactos de cada P/C en la sección 7: el área del título ca
 - Beca Indígena: postulación **1-12-2026 al 29-01-2027**, según la DAE (MÍMIR). Beca Presidente de la República: solo continuidad o renovación.
 ### 5.4 Descuentos de campaña
 - **MÍMIR (cotizador 2027)**: descuento de arancel de **5% a 40%** y **50% de matrícula al contado**, solo los autorizados para la carrera y el periodo.
-- **Comunicado interno al equipo de Admisión (29-12-2026, oficial)**: **35% de descuento en el ARANCEL** con **contrato firmado y pagado al lunes 4 de enero de 2027**. **OJO:** la cotización y la matrícula se pasan en sistema **con 0% de descuento**; **después del pago de la matrícula** se solicita el **35% completo** en arancel. Lo demás sigue en revisión.
+- **Comunicado interno al equipo de Admisión (29-12-2026, oficial)**: **35% de descuento en el ARANCEL**, para **todas las carreras online**, con **contrato firmado y pagado al lunes 4 de enero de 2027**. **OJO:** la cotización y la matrícula se pasan en sistema **con 0% de descuento**; **después del pago de la matrícula** se solicita el **35% completo** en arancel. Lo demás sigue en revisión.
 - Antes (correo interno de Admisión, 22-12-2026): 15% del 21 al 27 de diciembre y 20% desde el 28 de diciembre, contra contrato enviado en sistema y con firma, para las 38 carreras online. El 35% lo reemplaza desde el 29-12-2026.
 ### 5.5 BECODE · beneficios internos de referencia (MÍMIR)
 Manual Online 2025 v1.0.25, entregado como vigente por Coordinación. **Confirmar aplicación 2027, requisitos y vigencia antes de ofrecer.**

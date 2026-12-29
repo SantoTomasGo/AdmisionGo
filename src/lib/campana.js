@@ -20,6 +20,7 @@ export const enCampana = (nombre) => LISTA.has(claveCarrera(nombre));
 // { porcentaje, desde, hasta, condicion } si la carrera está en la lista y hoy hay tramo vigente.
 export function descuentoCampana(nombre, fecha = new Date()) {
   const t = tramoVigente(fecha);
-  return t && enCampana(nombre) ? { ...t, condicion: t.condicion || d.condicion } : null;
+  // El 35% (29-12-2026) aplica a todas las carreras online, no solo a la lista (todas_online en el tramo).
+  return t && (t.todas_online || enCampana(nombre)) ? { ...t, condicion: t.condicion || d.condicion } : null;
 }
 export const fechaCorta = (iso) => { const [y, m, dd] = iso.split('-'); return `${dd}-${m}${y !== '2026' ? `-${y}` : ''}`; };

@@ -75,7 +75,7 @@ function campanaYBeneficios() {
     l.push(`- Vigencia: del ${fechaCorta(t.desde)} al ${fechaCorta(t.hasta)}.`);
     l.push(`- Condición: ${t.condicion || campanaDatos.condicion}`);
     if (t.interno) l.push(`- Solo para el ejecutivo (nunca decir al cliente): ${t.interno}`);
-    l.push(`- Aplica a las ${campanaDatos.carreras.length} carreras online de la lista: ${campanaDatos.carreras.join(' · ')}.`);
+    l.push(t.todas_online ? '- Aplica a todas las carreras online (solo vendemos online).' : `- Aplica a las ${campanaDatos.carreras.length} carreras online de la lista: ${campanaDatos.carreras.join(' · ')}.`);
   } else l.push('- Hoy no hay campaña vigente. No ofrezcas porcentajes de descuento.');
   l.push('', '## Lo que NO aplica a online', '- Gratuidad: no aplica a la modalidad online.', '- Beca de Matrícula: no está disponible para carreras de la Sede Online.');
   l.push('', '## Financiamiento', '- CAE (Crédito con Garantía Estatal): se postula con el FUAS del Mineduc, dentro del plazo del Mineduc. Cubre hasta el arancel de referencia; no cubre la matrícula. Si el estudiante queda seleccionado, se aplica cuando se publican los resultados.', '- Los descuentos de Admisión son solo para el primer año.', '- Becas y descuentos internos: existen según la situación del estudiante (convenios con empleadores e instituciones, hermano estudiando en Santo Tomás, segunda carrera, pago al contado, entre otros). Solo para el ejecutivo: los porcentajes son de referencia del manual 2025 y deben confirmarse antes de prometerlos; al cliente dile que existen y que revisas su caso.');
