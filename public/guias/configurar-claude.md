@@ -137,3 +137,9 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - «Preparar en WhatsApp Web» deja programado el flujo: apenas presionas Enviar, la extensión vuelve al CRM, abre el lead, lo tipifica con el mensaje como nota y cierra la ficha.
 - Si ya lo enviaste antes (o por otro lado), usa **«Ya lo envié: tipificar en CRM»**: deja el lead como Contactado con el mensaje como nota.
 - En **Actividad**, cada mensaje enviado o preparado tiene **«Tipificar en CRM»**: deja el lead como Contactado con ese mensaje como nota.
+
+## Detener el masivo (29-12-2026)
+
+- Al presionar Detener, la cápsula avisa al tiro «Masivo detenido» y en qué cliente quedó.
+- Aparece **«⏯ Terminar flujo de …»**: completa solo lo que le faltó a ese cliente (tipificar y cerrar la ficha). Si no quieres, **«Dejar así»**.
+- Al terminar el paso que estaba en curso aparece además el resumen del masivo.

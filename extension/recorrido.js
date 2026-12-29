@@ -52,6 +52,7 @@
   let pausado = false;
   let detener = false;
   let siguiente = null; // resuelve la espera actual cuando el ejecutivo presiona "Siguiente"
+  let enCurso = null; // cliente del masivo en curso (para ofrecer «Terminar flujo» apenas se detiene)
 
   // ---------- Panel de configuración en la cápsula ----------
   const caja = document.createElement('div');
@@ -108,13 +109,15 @@
   }
   const ponerCola = (c) => { nCola = Array.isArray(c) ? c.length : 0; bCola.textContent = `📨 WhatsApp pendientes (${nCola})`; mostrarControles(); };
   const mostrarControles = () => {
-    bPlay.textContent = !corriendo ? '▶ Iniciar masivo' : pausado ? '▶ Seguir masivo' : '⏸ Pausar masivo';
-    bSig.style.display = corriendo ? '' : 'none';
-    bStop.style.display = corriendo || flujoUnoEnCurso ? '' : 'none';
-    bAlto.style.display = corriendo ? '' : 'none';
+    const enMarcha = corriendo && !detener;
+    bPlay.textContent = !enMarcha ? '▶ Iniciar masivo' : pausado ? '▶ Seguir masivo' : '⏸ Pausar masivo';
+    bPlay.style.display = corriendo && detener ? 'none' : '';
+    bSig.style.display = enMarcha ? '' : 'none';
+    bStop.style.display = enMarcha || flujoUnoEnCurso ? '' : 'none';
+    bAlto.style.display = enMarcha ? '' : 'none';
     bCola.style.display = !corriendo && nCola > 0 ? '' : 'none';
     bPorTip.style.display = !corriendo && nPorTip > 0 ? '' : 'none'; bPorTip.textContent = `📋 Por tipificar (${nPorTip})`;
-    bTerm.style.display = bDejar.style.display = !corriendo && !flujoUnoEnCurso && pendienteFlujo ? '' : 'none';
+    bTerm.style.display = bDejar.style.display = (!corriendo || detener) && !flujoUnoEnCurso && pendienteFlujo ? '' : 'none';
     publicarEstado();
   };
   // Estado de los flujos para el menú de la extensión (23-12-2026): proceso, cliente y paso en curso,
@@ -143,6 +146,12 @@
     chrome.storage.local.remove(['admisiongoEnvioAuto', 'admisiongoCorreoAuto', 'admisiongoFlujoUno', 'admisiongoIniciarEnRemarketing', 'admisiongoTipificarAuto']).catch(() => {});
     if (!yaDetenido) guardar('admisiongoDetenerTodo', Date.now());
     if (!yaDetenido) log('recorrido detenido', `${motivo}. Corté todo lo pendiente (WhatsApp, correo, tipificación y cola)`);
+    // 29-12-2026: el aviso y «Terminar flujo» aparecen al tiro, sin esperar a que se corte el paso en curso.
+    if (!yaDetenido && corriendo && enCurso) {
+      ponerPendiente(enCurso);
+      const nom = String(enCurso.lead.nombre || 'el último cliente').split(/\s+/).slice(0, 2).join(' ');
+      setTimeout(() => log('masivo detenido', `Quedó a medias ${nom}. Presiona «⏯ Terminar flujo de ${nom}» para tipificarlo y cerrar su ficha, o «Dejar así»`), 300);
+    }
     mostrarControles();
   }
   guardar('admisiongoRecorriendo', false); // al cargar el CRM no hay recorrido en marcha
@@ -993,7 +1002,7 @@
     const hechos = new Set();
     const gestiones = [config.gWeb && (config.wspCola ? 'WhatsApp Web en cola' : 'WhatsApp Web'), config.gCrm && 'WhatsApp CRM', config.gCorreo && 'correo', 'tipificar', config.cerrar && 'cerrar ficha'].filter(Boolean).join(' + ');
     log('recorrido', `${gestiones} · ${filas().length} leads en pantalla`);
-    let n = 0, actual = null; // actual: el cliente en curso y qué pasos ya quedaron hechos
+    let n = 0, actual = null; enCurso = null; // actual: el cliente en curso y qué pasos ya quedaron hechos
     // Resumen del masivo (23-12-2026, Eduardo): al terminar, por el motivo que sea, un cuadro con todo lo hecho.
     const res = { inicio: Date.now(), leads: 0, web: 0, cola: 0, crm: 0, correo: 0, tip: 0, cerrar: 0, sinWsp: 0, sinContacto: 0, gestiones };
     let motivoFin = 'terminado';
@@ -1024,6 +1033,7 @@
         const paso = (t) => { log(`lead ${n}${deT} · ${lead.nombre}`, `${t}${eta ? ` · término estimado ${horaCorta(eta)}` : ''}`); publicarEstado({ proceso: 'Masivo', lead: lead.nombre, n, total: proy.total ? Math.max(proy.total, n) : 0, eta, paso: t }); };
         let contactado = false;
         actual = { lead: copiaLead(lead), desde: Date.now(), hecho: {}, contactado: false, cfg: { gWeb: config.gWeb, wspCola: config.wspCola, gCrm: config.gCrm, gCorreo: config.gCorreo, cerrar: config.cerrar } };
+        enCurso = actual;
         if (config.gWeb && config.wspCola) { const nc = await encolarWsp(lead); res.cola += 1; paso(`WhatsApp Web en cola para después (${nc} pendientes)`); await pausa(800); }
         else if (config.gWeb) { paso('WhatsApp Web'); const ok = await porWhatsAppWeb(lead); if (ok) res.web += 1; if (lead.sinWhatsApp) res.sinWsp += 1; contactado = ok || contactado; }
         if (!detener) actual.hecho.web = true;
@@ -1049,7 +1059,7 @@
         if (detener) break;
         // Cierra la ficha lateral de este cliente antes de pasar al siguiente.
         if (config.cerrar) { await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {}); paso('cerrando la ficha'); await cerrarPanel(); res.cerrar += 1; }
-        actual = null; // este cliente quedó completo
+        actual = null; enCurso = null; // este cliente quedó completo
         await esperaVisible(azar(1200, 2500), 'pausa humana', 'paso al siguiente lead');
       }
     } catch (e) {
@@ -1106,7 +1116,8 @@
 
   // Completa los pasos que le faltaron al último cliente del masivo detenido. No sigue con la base.
   async function terminarPendiente() {
-    const a = pendienteFlujo; if (!a || corriendo || flujoUnoEnCurso) return;
+    if (corriendo && detener) { log('terminar flujo', 'espero que se corte el paso en curso…'); const t = Date.now() + 90000; while (corriendo && Date.now() < t) await pausa(500); }
+    const a = pendienteFlujo; if (!a || corriendo || flujoUnoEnCurso) { if (corriendo) log('error', 'el masivo sigue cortando su último paso: vuelve a presionar «Terminar flujo» en unos segundos'); return; }
     pendienteFlujo = null; flujoUnoEnCurso = true; detener = false; mostrarControles();
     const { lead, cfg, hecho } = a;
     const paso = (t) => { log(`terminando · ${lead.nombre}`, t); publicarEstado({ proceso: 'Terminar flujo', lead: lead.nombre, n: 1, paso: t }); };

@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.165",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Al detener el masivo: aviso inmediato «Masivo detenido» con el cliente que quedó a medias y el botón «⏯ Terminar flujo de …» (tipifica y cierra su ficha) o «Dejar así». Ya no quedan visibles Pausar/Siguiente después de detener."
+      ]
+    },
+    {
       "version": "3.0.164",
       "fecha": "2026-12-29",
       "cambios": [
