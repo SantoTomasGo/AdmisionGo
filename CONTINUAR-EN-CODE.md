@@ -746,3 +746,12 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
   - 2.6 una sola firma: generar devuelve firmaTexto; si el texto cambió, el cuerpo del correo se arma desde `texto` sin firma + gen.firma; owa.js espera y borra #Signature de Outlook antes y después de pegar.
   - 2.2 vista previa del masivo: el PC ya tenía confirmarMensajes; el celular (ConfigMasivo) ahora la muestra siempre abierta con generar.
   - 2.7 lámina única: componerFicha estilo 'B' con valores, copiar/descargar.
+
+## Web 2.13.177 / Ext 3.0.157 (29-12-2026)
+- Campaña 35% en arancel (comunicado interno 29-12-2026): tramo nuevo en data/catalogo/descuentos-campana-dic-2026.json (29-12 al 04-01, con campos interno y mensaje_cliente). El tramo 20% se cortó al 28-12.
+- Cotizador (PC y celular) y Guía: con este tramo el descuento sugerido es 0% (así se pasa en sistema); aviso interno visible en cotizador, Guía e Inicio.
+- propuesta.js ofertaCampana(): línea con el 35% y el arancel resultante en propuesta WhatsApp/texto/HTML; variable {{oferta_campana}}; plantillas nuevas «Oferta de campaña» (whatsapp y outlook).
+- Enviar: paso 1 «¿Por dónde envías?» (WhatsApp Web, WhatsApp del CRM, Correo; se guarda en flujoUno2). Solo se ven las pestañas elegidas; el correo se encadena tras WhatsApp solo si ambos están elegidos.
+- Correo: «Copiar para responder» (HTML + texto plano, cuerpo + firma) para pegar en Responder de Outlook/Outlook web; registra y avisa a la extensión para tipificar.
+- Supuesto: el 35% aplica a las mismas 38 carreras de la lista de campaña (el comunicado no nombra carreras).
+- No probado en vivo.

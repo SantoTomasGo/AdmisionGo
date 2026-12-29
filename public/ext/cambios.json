@@ -2,6 +2,17 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.157",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Campaña 35% en arancel (contrato firmado y pagado al 4 de enero): la cotización queda en 0% y la oferta va escrita aparte en el mensaje al cliente, con el arancel que quedaría.",
+        "Aviso interno: matrícula y cotización con 0% en sistema; el 35% se pide después del pago de la matrícula.",
+        "Nueva plantilla «Oferta de campaña» para WhatsApp y correo.",
+        "Enviar: primero eliges por dónde (WhatsApp Web, WhatsApp del CRM, Correo) y aparecen solo esas opciones.",
+        "Correo: botón «Copiar para responder» para pegar en Responder de Outlook u Outlook web."
+      ]
+    },
+    {
       "version": "3.0.156",
       "fecha": "2026-12-28",
       "cambios": [
