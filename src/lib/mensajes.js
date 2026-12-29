@@ -98,9 +98,17 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
     let pos = bloques.findIndex((x) => x.includes('§FIRMA§'));
     if (pos < 0) pos = bloques.length;
     const preg = bloques.slice(0, pos).map((x, i) => [x, i]).reverse().find(([x]) => /\?[^\w]*$/.test(x.trim()));
-    if (preg) pos = preg[1];
-    else if (pos > 0 && /^(quedo|saludos|un abrazo)/i.test(bloques[pos - 1].trim())) pos -= 1;
-    bloques.splice(Math.max(1, pos), 0, `🎯 ${ctx.oferta_campana}`);
+    if (preg) {
+      pos = preg[1];
+      // Si la pregunta final viene pegada a una frase de contexto («Vi que te interesa X. ¿Te ayudo…?»), se separan:
+      // la promoción va después del contexto y justo antes de la pregunta, para que el texto siga un hilo.
+      const b = bloques[pos]; const q = b.lastIndexOf('¿');
+      if (q > 0 && b.slice(0, q).trim()) { bloques.splice(pos, 1, b.slice(0, q).trim(), b.slice(q).trim()); pos += 1; }
+    } else if (pos > 0 && /^(quedo|saludos|un abrazo)/i.test(bloques[pos - 1].trim())) pos -= 1;
+    // No repite el nombre de la carrera si el texto ya lo dijo.
+    const yaNombra = carrera?.nombre && bloques.slice(0, pos).join(' ').includes(carrera.nombre);
+    const integrada = ofertaCampana(base.valor_usado, { campana: condiciones.campana, descArancel: 0 }, { negrita: canal === 'whatsapp', integrado: true, carrera: yaNombra ? '' : carrera?.nombre || '', categoria: tpl.categoria || tipo });
+    bloques.splice(Math.max(1, pos), 0, `🎯 ${integrada || ctx.oferta_campana}`);
     texto = bloques.join('\n\n');
   }
   if (mensaje?.trim()) texto = texto.replace(/\n\n/, `\n\n${mensaje.trim()}\n\n`);

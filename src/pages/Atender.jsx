@@ -28,7 +28,7 @@ import { encontrarCarrera, esOnline } from '../lib/carreras.js';
 import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES, primerNombre, busquedaTelefono } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
-import { dentroDeUltimas24Horas, quitarSaludoInicial, tieneSaludoInicial } from '../lib/saludos.js';
+import { dentroDeUltimas24Horas, quitarSaludo, tieneSaludoInicial, tienePresentacion, quitarPresentacion, ponerPresentacion } from '../lib/saludos.js';
 import { enDias } from '../lib/seguimiento.js';
 
 const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_interes: '', anio_interes: '' };
@@ -52,6 +52,8 @@ const leerAdjuntos = () => { try { return { ficha: true, malla: true, ...JSON.pa
 const guardarAdjunto = (k, v) => localStorage.setItem('st-admision-adjuntos', JSON.stringify({ ...leerAdjuntos(), [k]: v }));
 // "Quitar saludo inicial" se recuerda por contacto durante 24 horas (después vuelve el saludo).
 const claveSaludo = (c) => { const k = String(c?.telefono || '').replace(/\D/g, '').slice(-9) || String(c?.email || '').trim().toLowerCase(); return k ? `st-admision-saludo-${k}` : ''; };
+const clavePresenta = (c) => { const k = claveSaludo(c); return k ? k.replace('saludo', 'presenta') : ''; };
+const leerPresenta = (c) => { try { const m = JSON.parse(localStorage.getItem(clavePresenta(c)) || 'null'); return m && dentroDeUltimas24Horas(m.fecha) ? m.valor : null; } catch { return null; } };
 const leerSaludo = (c) => { try { const m = JSON.parse(localStorage.getItem(claveSaludo(c)) || 'null'); return m && dentroDeUltimas24Horas(m.fecha) ? m.valor : null; } catch { return null; } };
 const SIN_CONDICIONES = { descArancel: '', descMatricula: '', validez: 24, promo: true };
 const tipoDeUrl = (params) => {
@@ -128,6 +130,7 @@ export default function Atender() {
   const [listo, setListo] = useState(null);
   const [envio, setEnvio] = useState(null); // respuesta real de la extensión
   const [saludoReciente, setSaludoReciente] = useState(false);
+  const [presManual, setPresManual] = useState(null); // null = va con el saludo
   const [saludoManual, setSaludoManual] = useState(null); // null = decisión automática según el historial
   const [carreraCrm, setCarreraCrm] = useState(''); // carrera tal como viene del CRM
   const [ocupado, setOcupado] = useState(false);
@@ -194,6 +197,7 @@ export default function Atender() {
     let vivo = true;
     setSaludoReciente(false);
     setSaludoManual(leerSaludo(cli));
+    setPresManual(leerPresenta(cli));
     const buscar = async () => {
       const ids = post?.id
         ? [post.id]
@@ -386,7 +390,10 @@ export default function Atender() {
 
   const postulante = { ...(post ?? {}), ...cli, ...(carreraCrm ? { carrera_texto: carreraCrm } : {}) };
   const mensajesCanal = useMemo(() => plantillas.filter((p) => p.canal === canal).sort(ordenarPlantillas), [plantillas, canal]);
-  const mensajesTroncal = mensajesCanal.filter((p) => p.categoria !== 'remarketing');
+  // Compartidos (Eduardo, 29-12-2026): sirven igual en troncal y en remarketing; van en una fila del ancho de ambas columnas.
+  const COMPARTIDAS = ['cotizacion', 'beneficios', 'objeciones', 'consultas', 'matricula', 'recordatorio', 'cierre'];
+  const mensajesCompartidos = mensajesCanal.filter((p) => COMPARTIDAS.includes(p.categoria));
+  const mensajesTroncal = mensajesCanal.filter((p) => p.categoria !== 'remarketing' && !COMPARTIDAS.includes(p.categoria));
   // Outlook no tiene remarketing propio: se ofrecen los mismos textos, con asunto y firma de correo.
   const mensajesRemarketing = useMemo(() => {
     const todos = plantillas.filter((p) => p.categoria === 'remarketing').sort(ordenarPlantillas);
@@ -418,7 +425,11 @@ export default function Atender() {
   const sinSaludoPorTipo = /propuesta|cotizaci|benef|beca/i.test(`${tipo} ${plantillaActiva?.categoria ?? ''} ${plantillaActiva?.nombre ?? ''}`);
   const conSaludoPorFlujo = params.get('auto') === '1' || params.get('flujo') === 'pendientes';
   const omitirSaludo = saludoManual !== null ? saludoManual : sinSaludoPorTipo ? true : conSaludoPorFlujo ? false : saludoReciente;
-  const textoSaludo = omitirSaludo ? quitarSaludoInicial(textoBase) : textoBase;
+  // Saludo y presentación por separado (29-12-2026). La presentación va por defecto con el saludo; cada una tiene su check.
+  const presOn = presManual !== null ? presManual : !omitirSaludo;
+  const frasePres = perfil?.nombre ? (canal === 'whatsapp' ? `Soy *${perfil.nombre}*, de *Santo Tomás*.` : `Soy ${perfil.nombre}${perfil.cargo ? `, ${perfil.cargo}` : ''} de Santo Tomás.`) : '';
+  const conSaludo = omitirSaludo ? quitarSaludo(textoBase) : textoBase;
+  const textoSaludo = editado !== null || !frasePres ? conSaludo : presOn ? ponerPresentacion(conSaludo, frasePres) : quitarPresentacion(conSaludo);
   // Línea que dice qué se adjunta (2.1). Si editaste el texto, se respeta tal cual (sin agregar nada).
   const adjFicha = conFicha && Boolean(fichaCarrera), adjMalla = conMalla && Boolean(malla) && Boolean(carrera);
   const queAdjunto = [adjFicha && (canal === 'outlook' ? 'la ficha de la carrera (imagen)' : ''), adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ');
@@ -604,7 +615,15 @@ export default function Atender() {
   // se ajusta ese HTML en vez de rearmarlo desde texto plano (antes salían asteriscos y se perdía la tabla).
   const cuerpoDesdeGen = () => {
     let h = gen.html || '';
-    if (textoSaludo !== textoBase) h = h.replace(/<p[^>]*>(?:\s|<[^>]+>)*(?:Hola|Buenos d[ií]as|Buenas tardes|Buenas noches|Saludos)\b[^]*?<\/p>/i, '');
+    if (textoSaludo !== textoBase) {
+      // Quita del HTML los párrafos iniciales de saludo/presentación y pone los que quedaron en el texto.
+      const plano = (x) => x.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+      let m;
+      while ((m = h.match(/^(\s*<div[^>]*>\s*)<p[^>]*>([\s\S]*?)<\/p>/)) && (tieneSaludoInicial(plano(m[2])) || tienePresentacion(plano(m[2])))) h = m[1] + h.slice(m[0].length);
+      const lead = [];
+      for (const b of textoSaludo.split(/\n{2,}/)) { if (tieneSaludoInicial(b) || tienePresentacion(b)) lead.push(b); else break; }
+      if (lead.length) h = h.replace(/^(\s*<div[^>]*>)/, (x) => x + textoAHtmlRico(lead.join('\n\n')).replace(/^<div[^>]*>|<\/div>$/g, ''));
+    }
     if (lineaAdjunto && texto.includes(lineaAdjunto) && !h.includes('Te adjunto')) {
       const p = textoAHtmlRico(lineaAdjunto).replace(/^<div[^>]*>|<\/div>$/g, '');
       const i = gen.firma ? h.lastIndexOf(gen.firma) : -1;
@@ -849,6 +868,7 @@ export default function Atender() {
       {tipo !== 'propuesta' && <div className="at-promo-vig">{vigenciaUI}</div>}
     </section>
   ) : null;
+  const filaCompartidos = mensajesCompartidos.length ? <nav className="at-compartidos" aria-label="Mensajes compartidos entre troncal y remarketing">{grupo('Compartidos · Troncal y Remarketing', 'compartido', mensajesCompartidos)}</nav> : null;
   const colTroncal = <nav className="at-col at-mensajes" aria-label="Mensajes troncales">{promoUI}{grupo('Troncal', 'troncal', mensajesTroncal)}</nav>;
 
   // Cotización: protagonista de la columna derecha (arriba de Remarketing). Con propuesta activa muestra
@@ -931,7 +951,8 @@ export default function Atender() {
       {fichaCarrera && canal === 'whatsapp' && conFicha && <label className="at-banner-sel">Estilo <select value={estilo} onChange={async (e) => setPerfil(await perfilApi.guardar({ estilo_ficha: e.target.value }))}>{ESTILOS_FICHA.map(([id, t]) => <option key={id} value={id}>{t}</option>)}</select></label>}
       {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto(canal === 'outlook' ? 'mallaCorreo' : 'malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
       {((conFicha && fichaCarrera) || (conMalla && malla)) && <label className="at-check" title="Envía solo lo adjunto, con una línea corta que dice qué es (sin el mensaje de la plantilla)"><input type="checkbox" checked={soloAdjuntos} onChange={(e) => setSoloAdjuntos(e.target.checked)} /> Solo adjuntos</label>}
-      {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={omitirSaludo} onChange={(e) => { setSaludoManual(e.target.checked); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Sin saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
+      {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={!omitirSaludo} onChange={(e) => { const v = !e.target.checked; setSaludoManual(v); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: v, fecha: new Date().toISOString() })); }} /> Saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
+      {frasePres && editado === null && <label className="at-check" title={`Inserta o quita «${frasePres.replace(/\*/g, '')}»`}><input type="checkbox" checked={presOn} onChange={(e) => { setPresManual(e.target.checked); const k = clavePresenta(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Presentación</label>}
       {canal === 'whatsapp' && medios.web && !celular && params.get('auto') !== '1' && <label className="at-check" title="La extensión presiona Enviar en WhatsApp Web. Después siempre se tipifica en el CRM."><input type="checkbox" checked={flujo.wspAuto} onChange={(e) => cambiarFlujo('wspAuto', e.target.checked)} /> Enviar solo</label>}
       <button type="button" className="at-reiniciar solo-icono" aria-label="Configuración recomendada" title="Vuelve a la configuración recomendada de WhatsApp y correo (no toca postulantes ni firma). Para respaldar la tuya: Mi cuenta." onClick={async () => { if (!confirm('¿Volver a la configuración recomendada de WhatsApp y correo?')) return; try { await usarRecomendadas(); setTimeout(() => location.reload(), 500); } catch (e) { avisar(e.message); } }}><Icono n="actualizar" t={14} /></button>
     </div>
@@ -1079,6 +1100,7 @@ export default function Atender() {
       </div>}
       {params.get('auto') !== '1' && slotBarra && createPortal(<BuscadorEnviar lista={lista} elegir={elegirPost} />, slotBarra)}
       <header className={`at-cliente${params.get('flujo') === 'bandeja' ? ' con-volver' : ''}`}>{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}{params.get('flujo') === 'bandeja' && <button type="button" className="btn at-volver-bandeja" onClick={() => nav('/bandejas')} title="Vuelves al mismo lugar de la lista, con este cliente destacado">← Bandejas</button>}</header>
+      {filaCompartidos}
       {colTroncal}
       <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>
       <section className="at-centro">{barraHerramientas}{flujoUnoUI}{invitaIA}{avisoPromo}{vistaPrevia}{barraEnvio}</section>

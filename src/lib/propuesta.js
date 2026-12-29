@@ -85,7 +85,7 @@ export function textoVigencia(condiciones, ahora = new Date()) {
 // Oferta de campaña para el cliente (Eduardo, 29-12-2026: 35% en arancel con contrato firmado y pagado al 4 de enero).
 // La cotización va con el descuento que elijas (en esta campaña, 0%); la oferta se muestra aparte, con el arancel
 // que quedaría. condiciones.campana = { porcentaje, mensaje_cliente } (viene de data/catalogo/descuentos-campana-*.json).
-export function ofertaCampana(valor, condiciones = {}, { negrita = true } = {}, ahora = new Date()) {
+export function ofertaCampana(valor, condiciones = {}, { negrita = true, integrado = false, carrera = '', categoria = '' } = {}, ahora = new Date()) {
   const c = condiciones?.campana;
   if (!c?.porcentaje || Number(condiciones.descArancel || 0) === Number(c.porcentaje)) return '';
   const k = calcular(valor, { descArancel: c.porcentaje, descMatricula: 0 });
@@ -100,6 +100,16 @@ export function ofertaCampana(valor, condiciones = {}, { negrita = true } = {}, 
     const v = { porcentaje: `${c.porcentaje}%`, fecha: dia, dias: dias == null ? '' : String(Math.max(dias, 0)), arancel: k?.arancelFinal != null ? pesos(k.arancelFinal) : '', cuotas: k?.cuotas ?? '', cuota: k?.cuota ? pesos(k.cuota) : '', arancel_normal: k ? pesos(k.arancel) : '' };
     const t = String(c.texto_cliente).replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m));
     return negrita ? t : t.replace(/\*/g, '');
+  }
+  // Integrado en el mensaje (Eduardo, 29-12-2026): un párrafo que se lee como parte de la conversación, no un bloque pegado.
+  if (integrado) {
+    const abre = /cotiza|propuesta/.test(categoria) ? 'Y lo mejor:' : 'Además, te tengo una buena noticia:';
+    const nombre = String(c.titulo || 'Promoción especial').toLowerCase();
+    const resta = dias == null ? '' : dias <= 0 ? ', y hoy es el último día' : dias === 1 ? ', y queda solo 1 día' : `, y quedan solo ${dias} días`;
+    const o = [`${abre} ${dia ? `hasta el ${b(dia)} ` : ''}tenemos una ${b(`${nombre} de ${c.porcentaje}% de descuento en el arancel`)}${carrera ? ` de ${carrera}` : ''}.`];
+    if (k?.arancelFinal != null) o.push(`Con ella, tu arancel anual queda en ${b(pesos(k.arancelFinal))}${k.cuota ? ` (${k.cuotas} cuotas de ${b(pesos(k.cuota))} aprox.)` : ''} en vez de ${pesos(k.arancel)}.`);
+    if (dia) o.push(`Eso sí, solo aplica si tu contrato queda ${b('firmado y pagado')} a más tardar ese día${resta}.`);
+    return o.join(' ');
   }
   const l = [`${b(`${c.titulo || 'Promoción especial'}: ${c.porcentaje}% de descuento en el arancel`)} de tu carrera.`];
   if (dia) l.push(`Es una promoción por tiempo limitado: solo aplica si tu contrato queda ${b(`firmado y pagado a más tardar el ${dia}`)}.${quedan}`);
