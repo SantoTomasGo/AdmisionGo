@@ -802,3 +802,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Web 2.13.200: cliente de ejemplo «Camila Rojas» (número de prueba). Copia local: admisiongo-local.ps1 reintenta la descarga (4 intentos curl/Invoke-WebRequest) y valida el ZIP con tar -tf; antes, una descarga cortada por la red dejaba la copia local pegada en 2.13.196.
 - Web 2.13.201: barra con buscador usa hasta 1900px y oculta textos del menú (salvo la pestaña abierta) bajo 1560px, para que no se encimen. La foto de la cuenta «flotando» era la copia local vieja (2.13.196), donde las acciones caían a una segunda fila.
 - Web 2.13.202: checks «Saludo» y «Presentación» juntos en una cápsula verde suave (.at-saludo-par).
+- Web 2.13.203: copiar el correo (formato/imagen/texto) ya no avisa «correo-enviado» a la extensión (eso saltaba al CRM y sacaba al ejecutivo de AdmisionGo). Aparece «✓ Ya lo envié · tipificar», que registra y tipifica.

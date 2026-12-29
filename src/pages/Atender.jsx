@@ -658,6 +658,9 @@ export default function Atender() {
     if (params.get('auto') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
     await registrar('outlook');
   };
+  // Copiar solo copia (Eduardo, 29-12-2026): no salta al CRM. Tipificar sigue siendo obligatorio, con «Ya lo envié».
+  const [porTipificar, setPorTipificar] = useState(false);
+  useEffect(() => { setPorTipificar(false); }, [cli.telefono, cli.email]);
   const notaAdj = () => (adjMalla || adjFicha ? ' Los adjuntos (malla/ficha) agrégalos con el clip.' : '');
   // Con formato: igual a la vista previa (banner, tabla, negritas). Las imágenes van dentro del portapapeles.
   async function copiarRespuesta() {
@@ -667,8 +670,8 @@ export default function Atender() {
     const html = paraOutlook((await imagenesEnLinea(htmlVista(logoCopia))).replace(/^[\s\S]*?<body[^>]*>|<\/body>[\s\S]*$/gi, ''));
     const ok = await copiarHtml(html, textoLimpio(texto));
     if (!ok) return avisar('No se pudo copiar. Revisa el permiso del portapapeles.');
-    avisar('Copiado con formato. En Outlook u Outlook web presiona Responder (o Nuevo correo) y pega con Ctrl+V.' + notaAdj());
-    await tipificarCorreo();
+    avisar('Copiado con formato. Pégalo en Outlook (app o web) con Ctrl+V. Cuando lo envíes, presiona «Ya lo envié».' + notaAdj());
+    setPorTipificar(true);
   }
   // Como imagen: PNG de la vista previa, para pegarlo en el correo.
   async function copiarComoImagen() {
@@ -678,7 +681,7 @@ export default function Atender() {
       if (window.ClipboardItem && navigator.clipboard?.write) { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); ok = true; } else ok = await copiarImagen(await png);
     } catch { ok = false; }
     avisar(ok ? 'Correo copiado como imagen. Pégalo con Ctrl+V en el correo.' : 'No se pudo copiar como imagen. Usa «Con formato».');
-    if (ok) await tipificarCorreo();
+    if (ok) setPorTipificar(true);
   }
   // Como texto: sin asteriscos; si el programa acepta HTML, pega además el banner y la ficha como imágenes.
   async function copiarComoTexto() {
@@ -687,7 +690,7 @@ export default function Atender() {
     const ok = await copiarHtml(htmlSimple(texto, imgs), textoLimpio(texto));
     if (!ok) return avisar('No se pudo copiar. Revisa el permiso del portapapeles.');
     avisar('Copiado como texto limpio' + (imgs.length ? ' con imágenes (si el programa no las acepta, pega solo el texto)' : '') + '.' + notaAdj());
-    await tipificarCorreo();
+    setPorTipificar(true);
   }
   // «Preguntar a Claude» (29-12-2026): lee el chat del cliente en WhatsApp Web (con la extensión), arma la consulta
   // con todo el chat y el contexto, y la muestra para copiarla y abrir el Proyecto de Claude. La respuesta vuelve
@@ -1086,6 +1089,7 @@ export default function Atender() {
           ? <><button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
         {canal === 'outlook' && !celular && <button type="button" className="btn grande at-responder" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarRespuesta)} title="Igual a la vista previa (banner, tabla y negritas), para responder o pegar en Outlook y Outlook web"><Icono n="copiar" /> Copiar con formato</button>}
+        {canal === 'outlook' && !celular && porTipificar && <button type="button" className="btn pri at-ya-envie" disabled={ocupado} onClick={accion(async () => { setPorTipificar(false); await tipificarCorreo(); })} title="Registra el correo y lo tipifica en el CRM">✓ Ya lo envié · tipificar</button>}
         {canal === 'outlook' && !celular && <span className="at-copias"><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoImagen)} title="Copia la vista previa del correo como imagen PNG">🖼 Imagen</button><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoTexto)} title="Texto limpio sin asteriscos, con el banner y la ficha como imágenes si el programa las acepta">📝 Texto</button></span>}
       </div>
     </footer>
