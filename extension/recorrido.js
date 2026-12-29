@@ -73,8 +73,10 @@
   // Si se cambia desde AdmisionGo (o en otra pestaña), la cápsula y el recorrido en curso lo toman al tiro.
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRecorridoConfig?.newValue) aplicarConfig(c.admisiongoRecorridoConfig.newValue); });
 
-  const bConfig = botonCapsula('Recorrido de la base ⚙', () => { caja.style.display = caja.style.display === 'none' ? 'block' : 'none'; }, { grupo: 'Recorrido y masivo' });
-  const bPlay = botonCapsula('▶ Iniciar recorrido', () => (corriendo ? alternarPausa() : iniciar()), { principal: true, grupo: 'Recorrido y masivo' });
+  const bConfig = botonCapsula('⚙ Configurar masivo', () => { caja.style.display = caja.style.display === 'none' ? 'block' : 'none'; }, { grupo: 'Recorrido y masivo' });
+  bConfig.title = 'Solo abre la configuración: qué leads, por qué medio (WhatsApp, correo, plantilla del CRM) y el ritmo. No envía nada.';
+  const bPlay = botonCapsula('▶ Iniciar masivo', () => (corriendo ? alternarPausa() : iniciar()), { principal: true, grupo: 'Recorrido y masivo' });
+  bPlay.title = 'Parte el envío masivo con la configuración guardada: recorre los leads uno por uno, envía y tipifica cada uno.';
   const bSig = botonCapsula('Siguiente ⏭', () => { if (siguiente) { const s = siguiente; siguiente = null; s('saltar'); } }, { grupo: 'Recorrido y masivo' });
   const bStop = botonCapsula('⏹ Detener', () => parar('detenido por ti'), { grupo: 'Recorrido y masivo' });
   let altoActual = () => 0;
@@ -106,7 +108,7 @@
   }
   const ponerCola = (c) => { nCola = Array.isArray(c) ? c.length : 0; bCola.textContent = `📨 WhatsApp pendientes (${nCola})`; mostrarControles(); };
   const mostrarControles = () => {
-    bPlay.textContent = !corriendo ? '▶ Iniciar recorrido' : pausado ? '▶ Seguir' : '⏸ Pausar';
+    bPlay.textContent = !corriendo ? '▶ Iniciar masivo' : pausado ? '▶ Seguir masivo' : '⏸ Pausar masivo';
     bSig.style.display = corriendo ? '' : 'none';
     bStop.style.display = corriendo || flujoUnoEnCurso ? '' : 'none';
     bAlto.style.display = corriendo ? '' : 'none';

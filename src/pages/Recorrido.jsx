@@ -113,7 +113,7 @@ export default function Recorrido() {
               </table>
             </div>
             <div className="fila">
-              {!vista.corriendo && <button className="btn pri" disabled={!van.length} onClick={() => accion('iniciar')}>▶ Iniciar recorrido en el CRM</button>}
+              {!vista.corriendo && <button className="btn pri" disabled={!van.length} onClick={() => accion('iniciar')}>▶ Iniciar masivo en el CRM</button>}
               {vista.corriendo && <button className="btn pri" onClick={() => accion(vista.pausado ? 'iniciar' : 'pausar')}>{vista.pausado ? '▶ Seguir' : '⏸ Pausar'}</button>}
               {vista.corriendo && <button className="btn peligro" onClick={() => accion('detener')}>⏹ Detener</button>}
               <button className="btn" onClick={revisar}>Actualizar vista</button>

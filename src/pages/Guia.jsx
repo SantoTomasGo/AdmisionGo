@@ -48,7 +48,7 @@ export default function Guia() {
 
       <S t="4. Masivo (recorrido de la base)">
         <ol>
-          <li>En el CRM, filtra la bandeja como quieras y presiona <b>▶ Iniciar recorrido</b> en la cápsula.</li>
+          <li>En el CRM, filtra la bandeja como quieras y presiona <b>▶ Iniciar masivo</b> en la cápsula (<b>⚙ Configurar masivo</b> solo abre las opciones; no envía nada).</li>
           <li>Elige las gestiones (WhatsApp Web, WhatsApp del CRM, correo) y un <b>alto</b>: por cantidad, por hora o por tiempo.</li>
           <li>Antes de partir te muestra cuántos clientes va a trabajar y a qué hora terminaría. Si pasa de las 21:00, te avisa.</li>
           <li>Durante el recorrido verás «cliente 3 de 20» y la hora estimada de término. Al terminar sale el resumen.</li>

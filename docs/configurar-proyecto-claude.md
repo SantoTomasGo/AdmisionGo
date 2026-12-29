@@ -123,3 +123,6 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - El avance usa siempre 2 líneas fijas (pasa el mouse para ver el texto completo).
 - Botones en grilla pareja; la acción principal ocupa todo el ancho.
 - Nuevo grupo **Ir a**: AdmisionGo, CRM, WhatsApp y Outlook, sin abrir pestañas repetidas.
+
+- **⚙ Configurar masivo**: solo abre las opciones del masivo (qué leads, por qué medio, ritmo). No envía nada.
+- **▶ Iniciar masivo**: parte el envío con esa configuración; recorre los leads uno por uno, envía y tipifica. Mientras corre cambia a «⏸ Pausar masivo» / «▶ Seguir masivo».
