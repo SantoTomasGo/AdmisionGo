@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { alCambiarLectura, cambiarVelocidad, detenerLectura, estadoLectura, leerGuiado, pausarLectura, saltarFrase, seguirLectura } from '../lib/lecturaGuiada.js';
-import { descuentoCampana, fechaCorta, proximoTramo } from '../lib/campana.js';
+import { descuentoCampana, fechaCorta, proximoTramo, tramoVigente } from '../lib/campana.js';
+import { guiaParaCliente } from '../lib/guiaCliente.js';
 import textoGuia from '../../docs/guia-admision-sede-online-2027.md?raw';
 import { masculino } from '../lib/formato.js';
 
 // Títulos y cargos siempre en masculino genérico en toda la plataforma (Eduardo, 25-12-2026): «Ingeniero en…».
-const texto = masculino(textoGuia);
+// Escrita para el cliente (29-12-2026): sin MÍMIR, sin fuentes ni notas internas (lib/guiaCliente.js).
+const ofertaHoy = (tramoVigente()?.mensaje_cliente || '').replace(/\*([^*]+)\*/g, '**$1**');
+const texto = masculino(guiaParaCliente(textoGuia, { oferta: ofertaHoy }));
 
 // Guía de Admisión Sede Online 2027: piezas comunes para la página #/admision y la columna de Atender.
 // El contenido sale de docs/guia-admision-sede-online-2027.md (tupuedes.cl oficial + MÍMIR secundario),
@@ -251,8 +254,8 @@ export function CalculoDescuento({ ficha, nombre }) {
         ? `Con ${pct}% de descuento, el arancel anual queda en ${pesosCL(arancel)}, en ${v.cuotas} cuotas de ${pesosCL(arancel / v.cuotas)}. La matrícula es ${pesosCL(v.matricula)}.`
         : `Sin descuento, el arancel anual es ${pesosCL(v.arancel)}, en ${v.cuotas} cuotas de ${pesosCL(v.arancel / v.cuotas)}. La matrícula es ${pesosCL(v.matricula)}.`}</p>
       <small className="adm-desc-fuente">
-        {camp ? `Campaña ${camp.porcentaje}% del ${fechaCorta(camp.desde)} al ${fechaCorta(camp.hasta)} (${camp.fuente || 'correo de Admisión'}, oficial). ${camp.condicion}${camp.interno ? ` ${camp.interno} La oferta va aparte en el mensaje al cliente.` : ''}` : 'Esta carrera no está en la lista de la campaña vigente: sin descuento sugerido.'}
-        {proximo ? ` Próximo tramo: ${proximo.porcentaje}% desde el ${fechaCorta(proximo.desde)}.` : ''} Valores base MÍMIR (secundaria); confirma con el cotizador antes de enviar la propuesta.
+        {camp ? `Campaña ${camp.porcentaje}% del ${fechaCorta(camp.desde)} al ${fechaCorta(camp.hasta)} ${camp.condicion}${camp.interno ? ` ${camp.interno} La oferta va aparte en el mensaje al cliente.` : ''}` : 'Esta carrera no está en la lista de la campaña vigente: sin descuento sugerido.'}
+        {proximo ? ` Próximo tramo: ${proximo.porcentaje}% desde el ${fechaCorta(proximo.desde)}.` : ''} Valores 2027 sin descuento; confirma con el cotizador antes de enviar la propuesta.
       </small>
     </div>
   );

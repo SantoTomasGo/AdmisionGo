@@ -13,7 +13,6 @@ const PESTANAS = [
   ['requisitos', 'Requisitos'],
   ['beneficios', 'Beneficios'],
   ['modalidad', 'Modalidad'],
-  ['respuestas', 'Respuestas'],
 ];
 
 export default function PanelGuia({ carrera }) {
@@ -43,7 +42,7 @@ export default function PanelGuia({ carrera }) {
     bloques = esPC ? [...pc, ...vias] : [...vias, ...pc];
   } else if (tab === 'beneficios') bloques = bloquesDe(sec(/Matrícula, valores/i));
   else if (tab === 'modalidad') bloques = bloquesDe(sec(/Cómo es estudiar/i));
-  else if (tab === 'respuestas') bloques = [...bloquesDe(sec(/Respuestas cortas/i)), ...bloquesDe(sec(/Lo esencial/i))];
+  else if (tab === 'cliente') bloques = bloquesDe(sec(/Lo esencial/i));
 
   return (
     <aside className="pg" aria-label="Guía de admisión de la carrera">
@@ -66,7 +65,7 @@ export default function PanelGuia({ carrera }) {
                 <CalculoDescuento ficha={ficha} />
                 <Cuerpo lineas={ficha.lineas.filter((l) => !/Valores 2027/.test(l))} />
               </div>
-              {matriz && <div className="pg-bloque"><h3>Convalidación y RAP (MÍMIR)</h3><Cuerpo lineas={matriz} /><p className="pg-fuente">«Sí» = figura en la matriz, no que esté aprobado: confirmar con la carrera.</p></div>}
+              {matriz && <div className="pg-bloque"><h3>Convalidación y RAP</h3><Cuerpo lineas={matriz} /><p className="pg-fuente">Cada solicitud la evalúa la carrera.</p></div>}
             </>)}
         {bloques.map((b) => (
           <div key={b.id} className="pg-bloque">
@@ -75,7 +74,7 @@ export default function PanelGuia({ carrera }) {
           </div>
         ))}
         {qn && !bloques.length && <p className="pg-vacio">Sin resultados para «{q}».</p>}
-        <p className="pg-fuente">Fuente: tupuedes.cl (oficial) y MÍMIR (secundaria), consultados el 24-12-2026. Guía completa en <a href="#/admision">Admisión</a>.</p>
+        <p className="pg-fuente">Guía completa en <a href="#/admision">Admisión</a>.</p>
       </div>
     </aside>
   );

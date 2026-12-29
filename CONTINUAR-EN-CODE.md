@@ -765,3 +765,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Atender: se quitó el cuadro «Flujo después de enviar»; «Enviar WhatsApp solo» quedó como check en la fila del paso 1; tipificar sigue siempre, sin mostrarse.
 - Menú principal: ya no se corta (safe center); bajo 1420 px quedan íconos y solo la sección abierta con nombre.
 - No probado en vivo.
+
+## Web 2.13.180 (29-12-2026)
+- Guía de Admisión escrita para el cliente: lib/guiaCliente.js quita MÍMIR, fuentes (oficial/secundaria), notas internas, BECODE y las secciones internas (respuestas de remarketing, autoevaluación, fuentes) al mostrar y al copiar. El .md conserva la procedencia.
+- 5.4 muestra la oferta vigente en palabras del cliente. Respuestas para el cliente ya no muestran la fuente. Panel Guía: pestaña «Respuestas» reemplazada por «Para el cliente».
+- No probado en vivo.

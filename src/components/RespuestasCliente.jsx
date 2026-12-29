@@ -5,7 +5,7 @@ import { copiarTexto } from '../lib/portapapeles.js';
 // Respuestas listas para pegar en WhatsApp Web (Eduardo, 29-12-2026): somos Sede Online, así que solo va lo que
 // le sirve a un cliente online (becas, CAE, gratuidad, descuento vigente…), con formato de WhatsApp (*negrita*).
 // Todo sale de la guía (docs/guia-admision-sede-online-2027.md) y del comunicado de campaña; nada se inventa aquí.
-// «fuente» es solo para el ejecutivo: nunca se copia al cliente (MÍMIR jamás se menciona al cliente).
+// «fuente» queda solo en el código como procedencia: no se muestra ni se copia.
 function oferta() {
   const t = tramoVigente();
   if (!t) return null;
@@ -98,7 +98,6 @@ export default function RespuestasCliente({ compacto = false }) {
       <pre className="rc-texto">{r.texto}</pre>
       <div className="rc-pie">
         <button type="button" className="btn wsp" onClick={copiar}>{copiado === r.id ? '✓ Copiado: pégalo en WhatsApp' : '📋 Copiar para WhatsApp'}</button>
-        <small>Solo para ti: {r.fuente}</small>
       </div>
     </section>
   );

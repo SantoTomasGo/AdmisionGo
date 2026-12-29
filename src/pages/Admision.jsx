@@ -16,7 +16,7 @@ export default function Admision() {
   return (
     <div className="adm">
       <h1>Admisión Sede Online 2027</h1>
-      <p className="adm-intro">Consulta rápida para atender al cliente: vías de ingreso, requisitos, beneficios y las 38 carreras online del IP y CFT. <b>Oficial</b> = tupuedes.cl o correo de Admisión; <b>MÍMIR</b> = apoyo no oficial, confirma antes de prometer.</p>
+      <p className="adm-intro">Todo lo que el cliente necesita saber de la Sede Online: cómo se estudia, vías de ingreso, requisitos, financiamiento y las 38 carreras online del IP y CFT. Escrito para copiar y pegar en WhatsApp.</p>
 
       <div className="adm-filtros">
         <label className="adm-campo">
