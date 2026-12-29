@@ -811,6 +811,18 @@ export default function Atender() {
     </div>
   );
   const diasPromo = campana?.hasta ? Math.ceil((new Date(`${campana.hasta}T00:00:00`) - new Date(new Date().toDateString())) / 86400000) : null;
+  // Vigencia (Eduardo, 29-12-2026): con promoción, la vigencia es la de la promoción (firmado y pagado al día límite),
+  // marcada por defecto y con sus condiciones a la vista. Elegir 24 h, 48 h o sin caducidad quita la promoción.
+  const vigenciaUI = (
+    <div className="at-cotiza-vig at-vig">
+      <span>Vigencia</span>
+      <div className="at-seg" role="group" aria-label="Vigencia de la cotización">
+        {campana?.porcentaje && <button type="button" aria-pressed={promoOn} className={`at-vig-promo${promoOn ? ' on' : ''}`} onClick={() => setCond({ ...cond, promo: true })} title="Vigencia de la promoción: contrato firmado y pagado a más tardar el día límite">🎯 Promoción · hasta {fechaCorta(campana.hasta)}</button>}
+        {[24, 48, 0].map((h) => { const on = !promoOn && Number(cond.validez ?? 24) === h; return <button key={h} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, validez: h, promo: false })} title={h ? `Válida por ${h} horas hábiles (sin sábados, domingos ni feriados)${campana ? '. Quita la promoción del mensaje.' : ''}` : 'Sin caducidad: el mensaje no menciona plazos'}>{h ? `${h} h hábiles` : 'Sin caducidad'}</button>; })}
+      </div>
+      {promoOn && <small className="at-vig-cond">Condición de la promoción: {campana.porcentaje}% en el arancel con contrato <b>firmado y pagado</b> a más tardar el <b>{fechaCorta(campana.hasta)}</b>. El mensaje al cliente lo explica con los días que quedan; no menciona 24/48 horas.</small>}
+    </div>
+  );
   const promoUI = campana?.porcentaje ? (
     <section className={`at-promo${promoOn ? ' on' : ''}`} aria-label="Promoción vigente">
       <button type="button" className="at-promo-btn" aria-pressed={promoOn} onClick={() => setCond({ ...cond, promo: !promoOn })} title={promoOn ? 'Quitar la promoción del mensaje' : 'Incluir la promoción en el mensaje'}>
@@ -823,6 +835,7 @@ export default function Atender() {
         {campana.interno && <li className="at-promo-int">⚠ Interno: {campana.interno}</li>}
         {campana.fuente && <li className="at-promo-fte">{campana.fuente}</li>}
       </ul>
+      {tipo !== 'propuesta' && <div className="at-promo-vig">{vigenciaUI}</div>}
     </section>
   ) : null;
   const colTroncal = <nav className="at-col at-mensajes" aria-label="Mensajes troncales">{promoUI}{grupo('Troncal', 'troncal', mensajesTroncal)}</nav>;
@@ -857,13 +870,7 @@ export default function Atender() {
           </div>
         )}
       </div>}
-      {/* Con campaña vigente no corre el plazo de 24/48 h: manda la fecha límite de la campaña (29-12-2026). */}
-      {promoOn ? <div className="at-cotiza-vig"><span>Vigencia: la de la campaña, hasta el {fechaCorta(campana.hasta)} (el mensaje explica el plazo; no corre el de 24/48 h).</span></div> : <>
-      <div className="at-cotiza-vig">
-        <span>Válida por</span>
-        <div className="at-seg" role="group" aria-label="Vigencia de la cotización">{[24, 48, 0].map((h) => { const on = Number(cond.validez ?? 24) === h; return <button key={h} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, validez: h })} title={h ? `Válida por ${h} horas hábiles (sin sábados, domingos ni feriados)` : 'Sin caducidad: el mensaje no menciona plazos'}>{h ? `${h} h hábiles` : 'Sin caducidad'}</button>; })}</div>
-      </div>
-      </>}
+      {vigenciaUI}
       <div className="at-cotiza-paso"><span className="at-cotiza-n">2</span> Resultado</div>
       <div className="at-cotiza-res">
       <dl className="at-cotiza-filas">
