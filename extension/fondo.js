@@ -439,6 +439,21 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     return true;
   }
   // Botón ✉ de la cápsula: solo lleva a Outlook web (la pestaña abierta o una nueva si no hay).
+  if (m?.tipo === 'st-ir') {
+    // «Ir a» de la cápsula: usa la pestaña que ya existe; solo si no hay, la abre.
+    (async () => {
+      const d = m.destino;
+      let tab = null;
+      if (d === 'crm') [tab] = await pestanasCrm();
+      else if (d === 'whatsapp') [tab] = await chrome.tabs.query({ url: WSP });
+      else if (d === 'outlook') [tab] = await chrome.tabs.query({ url: ['https://outlook.cloud.microsoft/*', 'https://outlook.office.com/*', 'https://outlook.office365.com/*'] });
+      else if (d === 'admisiongo') tab = await platformTab();
+      if (tab) await mostrarTab(tab);
+      else await chrome.tabs.create({ url: { crm: 'https://www.crmstol.com/remarketing', whatsapp: 'https://web.whatsapp.com/', outlook: 'https://outlook.cloud.microsoft/mail/' }[d] || baseActual(), active: true });
+      respond?.({ ok: true });
+    })().catch((e) => respond?.({ ok: false, motivo: e.message }));
+    return true;
+  }
   if (m?.tipo === 'st-ir-owa') {
     (async () => {
       const [tab] = await chrome.tabs.query({ url: ['https://outlook.cloud.microsoft/*', 'https://outlook.office.com/*', 'https://outlook.office365.com/*'] });

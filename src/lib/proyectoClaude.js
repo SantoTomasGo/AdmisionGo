@@ -250,6 +250,7 @@ export function contextoComercial({ carrera = '', mensajes = [], ahora = new Dat
     const dias = Math.max(0, Math.ceil((new Date(`${t.hasta}T23:59:59`) - ahora) / 86400000));
     l.push(`- Promoción vigente: ${pct}% de descuento en el arancel, con contrato firmado y pagado hasta el ${fechaCorta(t.hasta)} (quedan ${dias} día${dias === 1 ? '' : 's'}). Úsala como motivo para avanzar hoy, con su fecha exacta; nunca «24/48 horas».`);
   }
+  mensajes = mensajes.filter((m) => m.dir === 'in' || m.dir === 'out'); // las notas/tipificaciones no cuentan para la etapa
   const ins = mensajes.filter((m) => m.dir === 'in');
   const ultCli = ins[ins.length - 1];
   const ult = mensajes[mensajes.length - 1];
@@ -268,7 +269,7 @@ export function contextoComercial({ carrera = '', mensajes = [], ahora = new Dat
 
 export function consultaParaClaude({ nombre = '', carrera = '', canal = 'whatsapp', yaHablamosHoy = false, borrador = '', mensajes = [] } = {}) {
   const l = [
-    'Responde a este cliente. Lee todo el chat, identifica sus últimas consultas que siguen sin respuesta y contéstalas primero, con mi formato.',
+    'Responde a este cliente. Lee TODO el historial (WhatsApp, correos y registros), identifica sus últimas consultas que siguen sin respuesta y contéstalas primero, con mi formato.',
     '',
     `Cliente: ${String(nombre).trim().split(/\s+/)[0] || 'sin nombre'}`,
     `Carrera: ${carrera || 'no indicada (si en el chat no aparece, pregúntale cuál le interesa)'}`,
@@ -276,8 +277,18 @@ export function consultaParaClaude({ nombre = '', carrera = '', canal = 'whatsap
     `¿Ya hablamos hoy?: ${yaHablamosHoy ? 'sí (no saludes de nuevo)' : 'no (saluda y preséntate)'}`,
     '',
   ];
-  l.push(contextoComercial({ carrera, mensajes }), '', 'CHAT CON EL CLIENTE (del más antiguo al más reciente):');
-  if (mensajes.length) for (const m of mensajes) l.push(`[${fechaCorta24(m.fecha) || 's/f'}] ${m.dir === 'in' ? 'CLIENTE' : 'YO'}: ${ocultar(m.texto)}`);
+  l.push(contextoComercial({ carrera, mensajes }), '');
+  // Historial ordenado (29-12-2026): WhatsApp de todos mis números + correos que le envié + registros del CRM.
+  const N = { whatsapp: 'WhatsApp', whatsapp_crm: 'WhatsApp del CRM', outlook: 'Correo', correo: 'Correo', llamada: 'Llamada', nota: 'Nota', sistema: 'CRM', presencial: 'Presencial' };
+  const nCorreos = mensajes.filter((m) => /outlook|correo/.test(m.canal || '')).length;
+  l.push('HISTORIAL COMPLETO CON EL CLIENTE (del más antiguo al más reciente).', `Incluye el WhatsApp de todos mis números (a veces cambio de número: es la misma conversación), el WhatsApp del CRM, ${nCorreos ? `${nCorreos} correo${nCorreos === 1 ? '' : 's'} que le envié` : 'los correos que le envié (si hay)'} y los registros del CRM (notas y tipificaciones, solo para tu contexto).`, '');
+  if (mensajes.length) for (const m of mensajes) {
+    const f = fechaCorta24(m.fecha) || 's/f';
+    const canalM = N[m.canal] || 'WhatsApp';
+    if (m.dir === 'reg') { l.push(`[${f}] REGISTRO ${canalM}${m.asunto ? ` «${ocultar(m.asunto)}»` : ''}: ${ocultar(m.texto).replace(/\s+/g, ' ').slice(0, 300)}`); continue; }
+    if (/outlook|correo/.test(m.canal || '')) { l.push(`[${f}] ${m.dir === 'in' ? 'CLIENTE' : 'YO'} por Correo${m.asunto ? ` · asunto «${ocultar(m.asunto)}»` : ''}:`, ...ocultar(m.texto).slice(0, 1500).split('\n').map((x) => `    ${x}`)); continue; }
+    l.push(`[${f}] ${m.dir === 'in' ? 'CLIENTE' : 'YO'} por ${canalM}: ${ocultar(m.texto)}`);
+  }
   else l.push('«PEGA AQUÍ EL CHAT COMPLETO CON EL CLIENTE (en WhatsApp Web: selecciona los mensajes y copia)»');
   if (borrador.trim()) l.push('', 'Mi borrador actual (mejóralo si sirve):', ocultar(borrador.trim()));
   l.push('', `FORMATO: ${canal === 'outlook' ? 'Responde SOLO con el correo (asunto y cuerpo) dentro de UN bloque de código (\`\`\`), sin texto antes ni después.' : 'Responde SOLO con el mensaje para el cliente dentro de UN bloque de código (\`\`\`), listo para copiar y pegar directo en su WhatsApp. Sin texto antes ni después del bloque: ni explicaciones, ni versión corta, ni notas.'}`);

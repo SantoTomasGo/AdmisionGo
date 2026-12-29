@@ -3,6 +3,7 @@ import { leerChatWsp, hayExtension } from '../lib/whatsapp.js';
 import { consultaParaClaude, destinosClaude, consultaPara } from '../lib/proyectoClaude.js';
 import { useApp } from './comunes.jsx';
 import { copiarTexto } from '../lib/portapapeles.js';
+import { historialParaClaude } from '../lib/historialClaude.js';
 import { telefonoWhatsApp } from '../lib/formato.js';
 
 // «Preguntar a Claude» en cualquier pestaña donde aparece un cliente (Eduardo, 29-12-2026): lee el chat en
@@ -36,16 +37,21 @@ export function PieClaude({ texto, alListo, alFallar }) {
   return <span className="at-claude-destinos">{destinos.map((d, i) => <button key={d.url + i} type="button" className={`btn${i === 0 ? ' pri' : ''}`} onClick={() => ir(d)} title={d.url}>Copiar y abrir {d.nombre}</button>)}</span>;
 }
 
-export default function BotonClaude({ nombre = '', telefono = '', carrera = '', mensajes = null, canal = 'whatsapp', yaHablamosHoy = false, chico = false }) {
+export default function BotonClaude({ nombre = '', telefono = '', email = '', postulanteId = '', carrera = '', mensajes = null, canal = 'whatsapp', yaHablamosHoy = false, chico = false }) {
   const { perfil } = useApp();
   const [st, setSt] = useState(null);
   const abrir = async () => {
     setSt({ cargando: true });
     let msgs = Array.isArray(mensajes) ? mensajes : []; let motivo = msgs.length ? `${msgs.length} mensajes de esta pantalla.` : '';
+    let leidos = [];
     if (telefonoWhatsApp(telefono)) {
       const r = await leerChatWsp(telefono);
-      if (r.mensajes?.length) { msgs = r.mensajes; motivo = `Leí ${r.mensajes.length} mensajes del chat de WhatsApp Web.`; } else if (!msgs.length) motivo = r.motivo || 'No encontré mensajes en WhatsApp Web.';
+      leidos = r.mensajes || [];
+      if (!leidos.length && !msgs.length) motivo = r.motivo || 'No encontré mensajes en WhatsApp Web.';
     }
+    // Registro guardado + lo leído ahora + lo que trae la pantalla, sin duplicar y en orden.
+    const h = await historialParaClaude({ telefono, email, postulanteId, leidos: [...msgs, ...leidos] }).catch(() => null);
+    if (h?.mensajes.length) { msgs = h.mensajes; motivo = `Historial: ${h.mensajes.length} mensajes (${leidos.length} leídos ahora en WhatsApp Web${h.nuevos ? `, ${h.nuevos} nuevos guardados` : ''}${h.correos ? `, ${h.correos} correo${h.correos === 1 ? '' : 's'}` : ''}).`; } else if (leidos.length) msgs = leidos;
     const texto = consultaParaClaude({ nombre, carrera, canal, yaHablamosHoy, mensajes: msgs });
     if (msgs.length && await copiarYAbrirClaude(texto, perfil || {})) { setSt({ texto, motivo: `${motivo} Consulta copiada y Claude abierto: pégala con Ctrl+V.`, leidos: msgs.length, listo: true }); setTimeout(() => setSt((s) => (s?.listo ? null : s)), 6000); return; }
     setSt({ texto, motivo, leidos: msgs.length });

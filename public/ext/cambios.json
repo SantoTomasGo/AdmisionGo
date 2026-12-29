@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.163",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Cápsula ordenada: el avance ocupa siempre 2 líneas (ya no cambia de alto), botones en grilla pareja y grupo «Ir a» (AdmisionGo, CRM, WhatsApp, Outlook).",
+        "«Preguntar a la IA» envía el historial completo: WhatsApp de todos tus números, correos enviados y registros del CRM, sin duplicar y en orden."
+      ]
+    },
+    {
       "version": "3.0.162",
       "fecha": "2026-12-29",
       "cambios": [

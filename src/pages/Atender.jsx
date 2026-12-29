@@ -25,6 +25,7 @@ import { textoAHtmlRico, textoLimpio, htmlSimple, htmlAPng, imagenesEnLinea, blo
 import { enviarWhatsApp, puedeCompartir, compartirEnCelular, leerChatWsp } from '../lib/whatsapp.js';
 import { consultaParaClaude } from '../lib/proyectoClaude.js';
 import { PieClaude, copiarYAbrirClaude } from '../components/BotonClaude.jsx';
+import { historialParaClaude } from '../lib/historialClaude.js';
 import { cargarMalla } from '../lib/malla.js';
 import { encontrarCarrera, esOnline } from '../lib/carreras.js';
 import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES, primerNombre, busquedaTelefono, sinEmojis } from '../lib/formato.js';
@@ -708,6 +709,9 @@ export default function Atender() {
     setClaude({ cargando: true, texto: '' });
     let mensajes = []; let motivo = '';
     if (!celular && telefonoWhatsApp(cli.telefono)) { const r = await leerChatWsp(cli.telefono); mensajes = r.mensajes || []; motivo = r.ok ? (mensajes.length ? `Leí ${mensajes.length} mensajes del chat de WhatsApp Web.` : 'El chat de WhatsApp Web está vacío.') : r.motivo; }
+    // Historial completo (29-12-2026): registro guardado (todos mis números de WhatsApp, correos, CRM) + lo leído ahora.
+    const h = await historialParaClaude({ telefono: cli.telefono, email: cli.email, postulanteId: params.get('p') || cli.id || '', leidos: mensajes }).catch(() => null);
+    if (h?.mensajes.length) { const leidosAhora = mensajes.length; mensajes = h.mensajes; motivo = `Historial: ${mensajes.length} mensajes (${leidosAhora} leídos ahora en WhatsApp Web${h.nuevos ? `, ${h.nuevos} nuevos guardados` : ''}${h.correos ? `, ${h.correos} correo${h.correos === 1 ? '' : 's'}` : ''}).`; }
     const texto = consultaParaClaude({ nombre: cli.nombre, carrera: carrera?.nombre || '', canal, yaHablamosHoy: saludoReciente, borrador: editado ?? '', mensajes });
     // Un clic (29-12-2026): con el chat leído se copia y se abre Claude altiro; el cuadro queda solo como respaldo.
     if (mensajes.length && await copiarYAbrirClaude(texto, perfil || {})) { setClaude(null); avisar(`${motivo} Consulta copiada y Claude abierto: pégala con Ctrl+V. La respuesta vuelve con «Pegar IA».`); return; }

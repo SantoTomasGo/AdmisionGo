@@ -35,20 +35,21 @@
     const version = chrome.runtime.getManifest().version;
     const caja = document.createElement('aside');
     caja.dataset.admisiongoCapsula = pagina;
-    caja.innerHTML = '<div data-cab><b></b><span data-acc><button type="button" data-tam title="Tamaño compacto / normal">A</button><button type="button" data-owa title="Ir a Outlook web (usa la pestaña abierta; si no hay, la abre)">✉</button><button type="button" data-ver title="Ver el registro de todo el flujo">log</button><button type="button" data-min></button></span></div>'
+    caja.innerHTML = '<div data-cab><b></b><span data-acc><button type="button" data-tam title="Letra más chica o normal">Aa</button><button type="button" data-ver title="Ver el registro de todo el flujo">Registro</button><button type="button" data-min title="Minimizar o abrir"></button></span></div>'
       + '<div data-cuerpo><div data-texto></div><div data-zona></div><ol data-log></ol><button type="button" data-copiar>Copiar log</button></div>';
     Object.assign(caja.style, { position: 'fixed', left: '14px', bottom: '14px', zIndex: '2147483647', width: '290px', padding: '8px 10px', borderRadius: '10px', background: VERDE, color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 20px #0004', userSelect: 'none' });
     const $ = (s) => caja.querySelector(s);
     $('[data-cab] b').textContent = `AdmisionGo ${version}`;
     Object.assign($('[data-cab]').style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'grab', font: '600 12px Arial,sans-serif' });
     $('[data-acc]').style.cssText = 'display:flex;gap:4px';
-    const chico = { border: 0, borderRadius: '5px', padding: '0 7px', background: '#d9fdd3', color: VERDE, font: '700 12px Arial', lineHeight: '18px', cursor: 'pointer' };
-    Object.assign($('[data-ver]').style, chico); Object.assign($('[data-owa]').style, chico); Object.assign($('[data-min]').style, chico); Object.assign($('[data-tam]').style, chico);
+    const chico = { border: '1px solid rgba(255,255,255,.35)', borderRadius: '5px', padding: '0 7px', background: 'transparent', color: '#fff', font: '700 11px Arial', lineHeight: '18px', cursor: 'pointer' };
+    Object.assign($('[data-ver]').style, chico); Object.assign($('[data-min]').style, chico); Object.assign($('[data-tam]').style, chico);
     // Clave del lugar: la página; en AdmisionGo, además, la sección.
     const claveLugar = () => (pagina === 'plataforma' ? `plataforma:${seccionWeb()}` : pagina);
     const lugarFijo = () => (pagina === 'plataforma' ? LUGAR_WEB[seccionWeb()] : null) || LUGAR[pagina] || LUGAR.crm;
     Object.assign(caja.style, lugarFijo());
-    $('[data-texto]').style.cssText = 'margin-top:5px;line-height:1.35;font-weight:600';
+    // Avance en un espacio fijo de 2 líneas (Eduardo, 29-12-2026: la cápsula no debe cambiar de alto en pleno flujo).
+    $('[data-texto]').style.cssText = 'margin-top:6px;padding:5px 7px;line-height:1.35;height:2.7em;box-sizing:content-box;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600;background:rgba(0,0,0,.18);border-radius:6px'
     const zona = $('[data-zona]');
     zona.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
     const lista = $('[data-log]');
@@ -144,8 +145,6 @@
     // En «Enviar» abrir o minimizar es solo para esa vez: no cambia la preferencia de las otras secciones.
     $('[data-min]').onclick = (e) => { e.stopPropagation(); plegar(caja.dataset.min !== '1'); if (!(pagina === 'plataforma' && MINIMIZADA_EN.has(seccionWeb()))) guardar(); };
     $('[data-tam]').onclick = (e) => { e.stopPropagation(); compactar(caja.dataset.compacta !== '1'); guardar(); };
-    // Botón Outlook web (Eduardo, 29-12-2026): lleva a la pestaña de Outlook; no redacta ni envía nada.
-    $('[data-owa]').onclick = (e) => { e.stopPropagation(); chrome.runtime.sendMessage({ tipo: 'st-ir-owa' }).catch(() => {}); };
     $('[data-ver]').onclick = (e) => { e.stopPropagation(); verLog = !verLog; if (verLog) plegar(false); pintar(); };
     copiar.onclick = async (e) => {
       e.stopPropagation();
@@ -159,7 +158,9 @@
     const linea = (x) => `${new Date(x.t).toLocaleTimeString('es-CL', { hourCycle: 'h23' })} [${NOMBRES[x.pagina] ?? x.pagina}] ${x.detail ? `${x.stage}: ${x.detail}` : x.stage}`;
     function pintar() {
       const ultima = entradas.at(-1);
-      $('[data-texto]').textContent = ultima ? (ultima.detail ? `${ultima.stage}: ${ultima.detail}` : ultima.stage) : 'lista';
+      const tx = ultima ? (ultima.detail ? `${ultima.stage}: ${ultima.detail}` : ultima.stage) : 'lista';
+      $('[data-texto]').textContent = tx.charAt(0).toUpperCase() + tx.slice(1);
+      $('[data-texto]').title = tx; // texto completo al pasar el mouse
       const error = ultima?.stage === 'error';
       caja.style.background = error ? ROJO : VERDE;
       if (error && caja.dataset.min === '1') plegar(false);
@@ -190,7 +191,8 @@
       g.style.cssText = 'flex-basis:100%;display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px';
       const t = document.createElement('div'); t.textContent = nombre;
       t.style.cssText = 'font:700 10px Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.75';
-      const cuerpo = document.createElement('div'); cuerpo.style.cssText = 'display:flex;flex-wrap:wrap;gap:5px';
+      const cuerpo = document.createElement('div'); cuerpo.style.cssText = nombre === 'Ir a' ? 'display:grid;grid-template-columns:repeat(4,1fr);gap:4px' : 'display:grid;grid-template-columns:1fr 1fr;gap:5px';
+      if (nombre === 'Ir a') g.style.order = '99'; // siempre al final
       g.append(t, cuerpo); zona.appendChild(g); grupos.set(nombre, { g, cuerpo });
       return cuerpo;
     };
@@ -198,7 +200,10 @@
     const boton = (texto, accion, { principal = false, grupo = '' } = {}) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = texto;
-      Object.assign(b.style, { border: 0, borderRadius: '6px', padding: '6px 9px', cursor: 'pointer', font: '600 12px Arial,sans-serif', textAlign: 'left', background: principal ? '#F26549' : '#d9fdd3', color: principal ? '#fff' : VERDE });
+      Object.assign(b.style, { border: 0, borderRadius: '6px', padding: '6px 8px', minHeight: '30px', cursor: 'pointer', font: '600 12px Arial,sans-serif', lineHeight: '1.2', textAlign: 'center', whiteSpace: 'normal', background: principal ? '#F26549' : '#d9fdd3', color: principal ? '#fff' : VERDE });
+      // Acción principal y textos largos ocupan todo el ancho; el resto va de a dos por fila.
+      const ancho = () => { b.style.gridColumn = principal || grupo === 'Ir a' ? (grupo === 'Ir a' ? 'auto' : '1 / -1') : (b.textContent.length > 20 ? '1 / -1' : 'auto'); };
+      new MutationObserver(ancho).observe(b, { childList: true, characterData: true, subtree: true }); ancho();
       b.addEventListener('mousedown', (e) => e.preventDefault()); // no borra selecciones de la página
       b.addEventListener('click', (e) => { e.stopPropagation(); accion(b); });
       if (caja.dataset.compacta === '1') { b.style.padding = '3px 6px'; b.style.fontSize = '10.5px'; }
@@ -234,6 +239,14 @@
     // Los paneles del CRM (Radix) se cierran ante un clic o foco "afuera": la cápsula no deja
     // que sus clics lleguen a la página, así usarla nunca cierra el panel del lead.
     for (const t of ['pointerdown', 'mousedown', 'touchstart', 'focusin']) caja.addEventListener(t, (e) => e.stopPropagation());
+    // «Ir a» (29-12-2026): saltar a cualquiera de las cuatro pestañas de trabajo sin abrir duplicados.
+    const DESTINOS = [['admisiongo', 'AdmisionGo', 'plataforma'], ['crm', 'CRM', 'crm'], ['whatsapp', 'WhatsApp', 'whatsapp'], ['outlook', 'Outlook', 'owa']];
+    for (const [d, t, pag] of DESTINOS) {
+      if (pag === pagina) continue;
+      const b = boton(t, () => { chrome.runtime.sendMessage({ tipo: 'st-ir', destino: d }).catch(() => {}); }, { grupo: 'Ir a' });
+      Object.assign(b.style, { padding: '4px 2px', minHeight: '24px', fontSize: '11px', background: 'rgba(255,255,255,.12)', color: '#fff' });
+      b.title = `Ir a la pestaña de ${t} (si no está abierta, la abre)`;
+    }
     document.documentElement.appendChild(caja);
     plegar(false);
     // AdmisionGo es una sola página con secciones (#/...): al cambiar de sección cambia el lugar y, en «Enviar»,

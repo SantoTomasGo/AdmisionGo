@@ -112,3 +112,14 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - En **Postulantes → ficha del cliente → Registrar gestión** elige el **Resultado de la gestión** y presiona **Tipificar en CRM**. Puedes escribir arriba un detalle (por ejemplo «audio: ya estudia presencial en sede Santiago»).
 - La extensión pasa el CRM al frente, busca el lead, deja la nota, cambia el estado con su motivo (por ejemplo Cerrado · Interesado en Carrera Presencial) y finaliza la conversación si sigue abierta. Al terminar, AdmisionGo te avisa si quedó listo.
 - Debajo del selector ves exactamente qué estado y motivo quedarán en el CRM antes de presionar.
+
+## Historial completo para Claude (29-12-2026)
+
+- «Preguntar a la IA» ya no depende solo del chat abierto: junta el **registro guardado en AdmisionGo** (WhatsApp de todos tus números, WhatsApp del CRM, **correos que le enviaste** con su asunto, llamadas, notas y tipificaciones) con el chat leído ahora, sin duplicados y del más antiguo al más reciente.
+- Lo que lee nuevo de WhatsApp Web se guarda en la ficha del postulante, así no se pierde aunque cambies de número.
+
+## Cápsula de la extensión (29-12-2026)
+
+- El avance usa siempre 2 líneas fijas (pasa el mouse para ver el texto completo).
+- Botones en grilla pareja; la acción principal ocupa todo el ancho.
+- Nuevo grupo **Ir a**: AdmisionGo, CRM, WhatsApp y Outlook, sin abrir pestañas repetidas.

@@ -130,7 +130,7 @@ export default function Actividad() {
                       <div className="act-fila">
                         {i.postulante ? <Link to={`/postulantes/${i.postulante_id}`}>{i.postulante.nombre}</Link> : <b>(postulante eliminado)</b>}
                         <span className="act-canal">{t}</span>
-                        {i.postulante && <BotonClaude chico nombre={i.postulante.nombre} telefono={i.postulante.telefono} />}
+                        {i.postulante && <BotonClaude chico nombre={i.postulante.nombre} telefono={i.postulante.telefono} email={i.postulante.email || ''} postulanteId={i.postulante.id || ''} />}
                         {i.origen && <span className={`act-origen ${i.origen === 'masivo' ? 'm' : 'u'}`}>{i.origen === 'masivo' ? 'Masivo' : 'Uno a uno'}</span>}
                       </div>
                       {i.asunto && <p className="act-asunto">{i.asunto}</p>}

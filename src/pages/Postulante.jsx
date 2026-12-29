@@ -88,7 +88,7 @@ export default function Postulante() {
         <div className="acciones">
           <button className="btn pri grande" onClick={() => nav(`/atender?p=${p.id}`)}><Icono n="enviar" /> Enviar información</button>
           {telefonoWhatsApp(p.telefono) && <button className="btn wsp" onClick={async () => avisar((await enviarWhatsApp(p.telefono, `Hola ${primerNombre(p.nombre)}`)).motivo)}><Icono n="whatsapp" t={16} /> Abrir chat</button>}
-          <BotonClaude nombre={p.nombre} telefono={p.telefono} carrera={p.carreras?.nombre || ''} />
+          <BotonClaude nombre={p.nombre} telefono={p.telefono} email={p.email || ''} postulanteId={p.id} carrera={p.carreras?.nombre || ''} />
         </div>
       </section>
 
