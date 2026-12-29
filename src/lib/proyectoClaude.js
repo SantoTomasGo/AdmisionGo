@@ -91,7 +91,7 @@ function campanaYBeneficios() {
 
 function respuestasModelo({ ejecutivo = '' } = {}) {
   const l = ['# Ejemplos de respuestas (así escribo)', '', 'Úsalos como modelo de tono, largo y formato. Adapta al caso; no los copies si no calzan.', ''];
-  for (const r of respuestasCliente()) l.push(`## ${r.t}`, r.texto, '');
+  for (const r of respuestasCliente()) l.push(`## ${r.t}${r.interno ? ' (formato interno: nunca se envía al cliente; sirve para saber qué datos pedirle)' : ''}`, r.texto, '');
   l.push('# Plantillas que uso por WhatsApp', '', 'Las {{variables}} las completa AdmisionGo. Sirven para ver mi estilo.', '');
   for (const p of plantillasBase.plantillas.filter((x) => x.canal === 'whatsapp')) l.push(`## ${p.nombre}`, p.cuerpo.replace(/\{\{#(si|no) [^}]+\}\}|\{\{\/(si|no)\}\}/g, ''), '');
   return masculino(l.join('\n').replace(/\{\{ejecutivo\}\}/g, ejecutivo || '{{ejecutivo}}'));

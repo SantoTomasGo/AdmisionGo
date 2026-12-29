@@ -55,3 +55,27 @@ Si tu cuenta no tiene Proyectos, igual funciona:
 - Nunca menciona MÍMIR ni notas internas.
 - Si el cliente pide la baja, responde «No contactar».
 - Con campaña vigente, explica la promoción con su plazo (contrato firmado y pagado) y no usa «24 o 48 horas».
+
+## Convalidación u homologación (formato interno, 29-12-2026)
+
+Cuando un postulante viene de otra institución y quiere convalidar u homologar ramos, se envía al equipo de Admisión este formato (en AdmisionGo: Guía → Respuestas → «🔒 Solicitud interna (homologación)», con tu nombre ya puesto):
+
+```
+Nombre Postulante:
+RUT:
+Carrera postulación:
+Carrera técnica titulado(a):
+Bimestre de ingreso:
+Tipo de Postulante:
+Documentos Entregados:
+Ejecutivo Asignado:
+```
+
+Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / homologación», que le pide RUT, certificado de título y concentración de notas, y sus documentos de enseñanza media.
+
+## Cierre de venta (29-12-2026)
+
+- Todo mensaje cierra invitando a comenzar la matrícula: «¿Comenzamos tu proceso de matrícula? Te guío paso a paso.».
+- Cuando el cliente ya tiene claros carrera y valores, se piden los documentos: «Envíame por aquí tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media, y yo gestiono tu matrícula.» (en continuidad se agrega el certificado de título técnico con su concentración de notas).
+- No se ofrecen llamadas. Tono serio y profesional, sin caritas.
+- AdmisionGo no deja enviar ni copiar un mensaje que tenga un dato sin completar, como «[carrera]».

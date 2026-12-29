@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { tramoVigente, fechaCorta } from '../lib/campana.js';
 import { copiarTexto } from '../lib/portapapeles.js';
+import { useApp } from './comunes.jsx';
 
 // Respuestas listas para pegar en WhatsApp Web (Eduardo, 29-12-2026): somos Sede Online, así que solo va lo que
 // le sirve a un cliente online (becas, CAE, gratuidad, descuento vigente…), con formato de WhatsApp (*negrita*).
@@ -12,7 +13,7 @@ function oferta() {
   return t.mensaje_cliente || `Hoy tenemos *${t.porcentaje}% de descuento en el arancel* (hasta el ${fechaCorta(t.hasta)}).`;
 }
 
-export function respuestasCliente() {
+export function respuestasCliente({ ejecutivo = '' } = {}) {
   const of = oferta();
   return [
     {
@@ -22,7 +23,7 @@ export function respuestasCliente() {
         '',
         '• La *Gratuidad* y la *Beca de Matrícula* no aplican a las carreras online.',
         '• Sí puedes financiar tu arancel con el *CAE* (Crédito con Garantía Estatal), postulando con el *FUAS* del Mineduc.',
-        '• Santo Tomás tiene *becas y descuentos internos* según tu situación (por ejemplo, convenio con tu empleador o institución, hermano estudiando en Santo Tomás, segunda carrera o pago al contado). Cuéntame tu caso y reviso cuál te corresponde.',
+        '• Santo Tomás tiene *becas y descuentos internos* según tu situación (por ejemplo, convenio con tu empleador o institución, hermano estudiando en Santo Tomás, segunda carrera o pago al contado). Cuéntame tu caso y te indico cuál aplica.',
         ...(of ? ['', `🎯 ${of}`] : []),
         '',
         'Indícame si aplica alguno de estos casos y comenzamos tu proceso de matrícula.',
@@ -76,6 +77,34 @@ export function respuestasCliente() {
       texto: 'La modalidad online está pensada para quienes trabajan 💪 Las clases son *asincrónicas*: avanzas en tus horarios. Las sesiones en vivo son optativas y *quedan grabadas*. Lo importante es reservar tu tiempo y cumplir las fechas. ¿Revisamos juntos la carga de tu carrera?',
     },
     {
+      id: 'convalidacion', t: 'Convalidación / homologación', fuente: 'Guía 3.3 y 3.5 (oficial) · formato interno de Admisión 29-12-2026',
+      texto: [
+        'Si vienes de otra institución, puedes postular por *curso superior* y solicitar que te *convaliden u homologuen asignaturas* 📄',
+        '',
+        'Qué ramos se reconocen lo define el *jefe de carrera* con un *pre-informe*, revisando tus notas.',
+        '',
+        'Para solicitarlo necesito:',
+        '• Tu *RUT*',
+        '• Tu *certificado de título* (o de egreso) y tu *concentración de notas* de la otra institución',
+        '• Tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media',
+        '',
+        'Envíamelos por aquí y yo gestiono tu solicitud y tu matrícula.',
+      ].join('\n'),
+    },
+    {
+      id: 'solicitud-convalidacion', interno: true, t: '🔒 Solicitud interna (homologación)', fuente: 'Formato informado por Admisión el 29-12-2026',
+      texto: [
+        'Nombre Postulante: ',
+        'RUT: ',
+        'Carrera postulación: ',
+        'Carrera técnica titulado(a): ',
+        'Bimestre de ingreso: ',
+        'Tipo de Postulante: ',
+        'Documentos Entregados: ',
+        `Ejecutivo Asignado: ${ejecutivo}`,
+      ].join('\n'),
+    },
+    {
       id: 'acreditacion', t: 'Acreditación', fuente: 'Guía 5.6 (oficial)',
       texto: 'Santo Tomás está acreditado con *Nivel de Excelencia*: el *Instituto Profesional* por 7 años (hasta septiembre de 2033) y el *CFT* por 6 años (hasta diciembre de 2030) ✅',
     },
@@ -83,7 +112,8 @@ export function respuestasCliente() {
 }
 
 export default function RespuestasCliente({ compacto = false }) {
-  const lista = respuestasCliente();
+  const { perfil } = useApp();
+  const lista = respuestasCliente({ ejecutivo: perfil?.nombre || '' });
   const [sel, setSel] = useState(lista[0].id);
   const [copiado, setCopiado] = useState('');
   const r = lista.find((x) => x.id === sel) || lista[0];
@@ -95,9 +125,10 @@ export default function RespuestasCliente({ compacto = false }) {
       <div className="rc-chips" role="tablist">
         {lista.map((x) => <button key={x.id} type="button" role="tab" aria-selected={x.id === r.id} className={x.id === r.id ? 'on' : ''} onClick={() => setSel(x.id)}>{x.t}</button>)}
       </div>
+      {r.interno && <p className="rc-sub"><b>Uso interno:</b> complétala y envíala al equipo de Admisión para pedir el pre-informe. Nunca se envía al cliente.</p>}
       <pre className="rc-texto">{r.texto}</pre>
       <div className="rc-pie">
-        <button type="button" className="btn wsp" onClick={copiar}>{copiado === r.id ? '✓ Copiado: pégalo en WhatsApp' : '📋 Copiar para WhatsApp'}</button>
+        <button type="button" className="btn wsp" onClick={copiar}>{copiado === r.id ? '✓ Copiado' : r.interno ? '📋 Copiar formato interno' : '📋 Copiar para WhatsApp'}</button>
       </div>
     </section>
   );
