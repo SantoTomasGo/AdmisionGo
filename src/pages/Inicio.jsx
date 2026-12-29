@@ -263,7 +263,8 @@ function Novedad() {
         <div className="nov-tramos">
           {CAMPANA.tramos.map((t) => <div key={t.desde} className={hoy?.desde === t.desde ? 'on' : ''}><b>{t.porcentaje}%</b><span>{fechaCorta(t.desde)} al {fechaCorta(t.hasta)}</span>{hoy?.desde === t.desde && <i>vigente</i>}</div>)}
         </div>
-        <p className="nov-cond">{CAMPANA.condicion}</p>
+        <p className="nov-cond">{hoy?.condicion || CAMPANA.condicion}</p>
+        {hoy?.interno && <p className="nov-cond nov-ojo">⚠ {hoy.interno}</p>}
         <button type="button" className="nov-ver" onClick={() => setVer(!ver)}>{ver ? 'Ocultar carreras' : 'Ver carreras'}</button>
       </article>
       {ver && <div className="card nov-lista"><h3>Carreras con descuento</h3><ul>{CAMPANA.carreras.map((c) => <li key={c}>{c}</li>)}</ul><p className="suave peq">Fuente: correo de Admisión a los ejecutivos. En «Enviar información» → Propuesta el descuento se propone solo.</p></div>}

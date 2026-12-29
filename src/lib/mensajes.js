@@ -2,7 +2,7 @@ import { firmaInstitucional } from './firma.js';
 // Genera el contenido final de una comunicación (WhatsApp u Outlook) a partir de:
 // postulante + carrera + tipo de mensaje. Lo usan la plataforma y la extensión.
 import { construirContexto, renderizar, textoAHtml, paraWhatsApp } from './plantillas.js';
-import { propuestaHtml, propuestaTexto, propuestaWhatsApp } from './propuesta.js';
+import { propuestaHtml, propuestaTexto, propuestaWhatsApp, ofertaCampana } from './propuesta.js';
 import { elegirValor, campos, DOCUMENTOS_BASE, DOCUMENTOS_CONTINUIDAD } from './plantillas.js';
 
 // Datos que solo el ejecutivo conoce: se piden en pantalla con nombres simples.
@@ -84,7 +84,7 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
   const base = construirContexto({ postulante, carrera, valores, perfil });
   const usados = campos(`${asuntoTpl} ${cuerpoTpl}`);
   const pide = usados.filter((k) => PREGUNTAS[k]).map((k) => ({ id: k, ...PREGUNTAS[k], valor: extra[k] ?? base[k] ?? '' }));
-  const ctx = { ...base };
+  const ctx = { ...base, oferta_campana: ofertaCampana(base.valor_usado, { ...(condiciones?.campana ? { campana: condiciones.campana } : {}), descArancel: 0 }, { negrita: canal === 'whatsapp' }) || null };
   for (const p of pide) {
     const v = Array.isArray(p.valor) ? p.valor.map((d) => `- ${d}`).join('\n') : String(p.valor ?? '').trim();
     ctx[p.id] = v || null;

@@ -473,10 +473,10 @@ function Atender({ inicial, perfil, alRegistrar, orden, aviso: avisoOrden }) {
   // elegido (por defecto la campaña vigente). El PC la arma y envía con la ficha de valores.
   const esCotiza = Boolean(pl && ['cotizacion', 'propuesta'].includes(pl.categoria));
   const campana = descuentoCampana(carrera?.nombre);
-  const desc = descElegido ?? campana?.porcentaje ?? 0;
+  const desc = descElegido ?? (campana?.interno ? 0 : campana?.porcentaje) ?? 0; // campaña 35%: cotización en 0% y oferta aparte
   const gen = pl && cli.nombre.trim() ? (esCotiza && carrera
-    ? generar({ tipo: 'propuesta', canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: { descArancel: desc ? String(desc) : '', descMatricula: '', validez }, extra: { plantilla_id: pl.id } })
-    : generar({ tipo: pl.categoria, canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: {}, extra: { plantilla_id: pl.id } })) : null;
+    ? generar({ tipo: 'propuesta', canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: { descArancel: desc ? String(desc) : '', descMatricula: '', validez, ...(campana?.mensaje_cliente ? { campana } : {}) }, extra: { plantilla_id: pl.id } })
+    : generar({ tipo: pl.categoria, canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: campana?.mensaje_cliente ? { campana } : {}, extra: { plantilla_id: pl.id } })) : null;
   const faltaCarrera = (esCotiza && !carrera) || (gen?.faltan || []).some((x) => /carrera|valores/i.test(x));
   const final = texto ?? gen?.texto ?? '';
   useEffect(() => { setTexto(null); }, [plId, carreraId, cli.nombre, cli.genero, desc, validez]);

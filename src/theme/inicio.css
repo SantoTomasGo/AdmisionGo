@@ -167,3 +167,4 @@
 .ini-barrido button { border: 1px solid #C9DDD7; background: #F5F9F8; color: #004F45; border-radius: 999px; padding: 4px 12px; font: 500 12.5px Roboto, sans-serif; cursor: pointer; }
 .ini-barrido button.on { background: #004F45; border-color: #004F45; color: #fff; }
 .ini-barrido small { flex-basis: 100%; color: #00594e; }
+.nov-ojo { color: #8a3b22; font-weight: 700; }

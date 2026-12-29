@@ -80,7 +80,7 @@ export default function Atender() {
   const [carreraId, setCarreraId] = useState(params.get('c'));
   const [valores, setValores] = useState([]);
   const [conValores, setConValores] = useState(null); // null = todavía cargando
-  const [canal, setCanal] = useState(() => params.get('canal') || configuracionInicial.canal || 'whatsapp');
+  const [canal, setCanal] = useState(() => params.get('canal') || (leerAdjuntos().flujoUno2?.medioWeb === false ? 'outlook' : configuracionInicial.canal) || 'whatsapp');
   const [tipo, setTipo] = useState(() => {
     const t = tipoDeUrl(params) ?? configuracionInicial.tipo ?? 'propuesta';
     return t === 'cotizacion' ? 'propuesta' : t;
@@ -302,9 +302,14 @@ export default function Atender() {
   // Por defecto todo activo; tipificar es obligatorio siempre (decisión de Eduardo, 22-12-2026).
   const [flujo, setFlujo] = useState(() => ({ wspAuto: true, wspCrm: true, correo: true, cerrar: true, abierto: true, ...(leerAdjuntos().flujoUno2 || {}), tipificar: true }));
   const cambiarFlujo = (k, v) => { const n = { ...flujo, [k]: v, tipificar: true }; setFlujo(n); guardarAdjunto('flujoUno2', n); };
+  // El canal que está a la vista siempre está entre los medios elegidos (si llega otro desde el CRM o Bandejas, se suma).
+  useEffect(() => {
+    if (canal === 'whatsapp' && flujo.medioWeb === false) setFlujo((f) => ({ ...f, medioWeb: true }));
+    if (canal === 'outlook' && !flujo.correo) setFlujo((f) => ({ ...f, correo: true }));
+  }, [canal]); // eslint-disable-line react-hooks/exhaustive-deps
   const avisarFlujo = () => {
     if (params.get('auto') === '1' || celular) return;
-    window.postMessage({ fuente: 'admision-st', tipo: 'flujo-uno', nombre: cli.nombre, telefono: cli.telefono, email: cli.email?.trim() || '', carrera: carrera?.nombre || '', plantilla: plantillaIdActiva || '', ...flujo, correo: flujo.correo && Boolean(cli.email?.trim()), correoSolo: flujo.correo || (canal === 'outlook' && correoSolo), tipificar: true, wspAuto: canal === 'whatsapp' && flujo.wspAuto }, '*');
+    window.postMessage({ fuente: 'admision-st', tipo: 'flujo-uno', nombre: cli.nombre, telefono: cli.telefono, email: cli.email?.trim() || '', carrera: carrera?.nombre || '', plantilla: plantillaIdActiva || '', ...flujo, correo: flujo.correo && canal === 'whatsapp' && flujo.medioWeb !== false && Boolean(cli.email?.trim()), correoSolo: flujo.correo || (canal === 'outlook' && correoSolo), tipificar: true, wspAuto: canal === 'whatsapp' && flujo.wspAuto }, '*');
   };
   // La extensión lee esta preferencia en el CRM al terminar el envío.
   // 2.1 (Eduardo, 28-12-2026): ficha y malla se eligen por separado en WhatsApp y en correo.
@@ -357,7 +362,8 @@ export default function Atender() {
     if (tipo !== 'propuesta') return;
     // El descuento que pidió AdmisionGo Móvil (desc=) manda; si no, la campaña vigente se propone sola.
     if (descUrl != null && descUrl !== '') setCond((c) => (c.descArancel === descUrl ? c : { ...c, descArancel: descUrl }));
-    else if (campana) setCond((c) => (c.descArancel ? c : { ...c, descArancel: String(campana.porcentaje) }));
+    // Campaña del 35% (29-12-2026): la cotización se deja en 0% (así se pasa en sistema) y la oferta va aparte en el mensaje.
+    else if (campana && !campana.interno) setCond((c) => (c.descArancel ? c : { ...c, descArancel: String(campana.porcentaje) }));
   }, [carrera?.id, tipo, campana?.porcentaje, descUrl]); // eslint-disable-line react-hooks/exhaustive-deps
   const tipoInfo = TIPOS.find((t) => t.id === tipo);
   const tieneValores = (id) => Boolean(conValores?.has(id));
@@ -389,7 +395,7 @@ export default function Atender() {
   const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera && editado === null ? 'elegir la carrera (paso 2)' : null;
   // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
   // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
-  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: cond, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
+  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(campana?.mensaje_cliente ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   // Nunca dejar enviar un mensaje con "[carrera]" sin completar.
@@ -600,6 +606,18 @@ export default function Atender() {
     if (!outlookWeb && params.get('owa') !== '1' && params.get('auto') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
     await registrar('outlook');
   }
+  // Responder un correo que te escribió el postulante (Eduardo, 29-12-2026): copia el cuerpo con formato y la firma,
+  // sin asunto ni destinatario, para pegarlo con Ctrl+V en «Responder» de Outlook o de Outlook web.
+  // El portapapeles lleva HTML (Outlook lo pega con formato) y texto plano (para cualquier otro programa).
+  async function copiarRespuesta() {
+    const d = correoDatos();
+    const html = `<div style="font-family:Calibri,Arial,Helvetica,sans-serif;font-size:11pt;color:#1f2a28;line-height:1.45">${d.cuerpo}${d.firma ? `<br>${d.firma}` : ''}</div>`;
+    const ok = await copiarHtml(html, texto);
+    if (!ok) return avisar('No se pudo copiar. Revisa el permiso del portapapeles.');
+    avisar('Respuesta copiada. En Outlook u Outlook web abre el correo del postulante, presiona Responder y pega con Ctrl+V.' + (adjMalla || adjFicha ? ' Los adjuntos (malla/ficha) agrégalos con el clip.' : ''));
+    if (params.get('auto') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
+    await registrar('outlook');
+  }
   async function pdf() {
     const p = await registrar('sistema');
     if (!p) return;
@@ -668,12 +686,34 @@ export default function Atender() {
       <Icono n="enviar" t={17} /> Enviar todo <small>WhatsApp + Correo</small>
     </button>
   );
+  // Paso 1 (Eduardo, 29-12-2026): primero se eligen los medios (WhatsApp Web, WhatsApp del CRM, correo); luego
+  // aparecen las opciones de cada uno por separado. Así se puede mandar, por ejemplo, solo un correo de respuesta.
+  const medios = { web: flujo.medioWeb !== false, crm: Boolean(flujo.wspCrm), correo: Boolean(flujo.correo) };
+  const alternarMedio = (k) => {
+    const n = { ...medios, [k]: !medios[k] };
+    if (!n.web && !n.correo) return avisar('Elige al menos WhatsApp Web o correo (la plantilla del CRM se agrega después de tu envío).');
+    const nf = { ...flujo, medioWeb: n.web, wspCrm: n.crm, correo: n.correo, tipificar: true };
+    setFlujo(nf); guardarAdjunto('flujoUno2', nf);
+    if (canal === 'whatsapp' && !n.web) setCanal('outlook');
+    if (canal === 'outlook' && !n.correo) setCanal('whatsapp');
+    if (k === 'web' && n.web && !medios.web) setCanal('whatsapp');
+    if (k === 'correo' && n.correo && !medios.web) setCanal('outlook');
+  };
+  const selectorMedios = !celular && params.get('auto') !== '1' && (
+    <div className="at-medios" role="group" aria-label="Por dónde envías">
+      <span>1 · ¿Por dónde envías?</span>
+      {[['web', 'whatsapp', 'WhatsApp Web', 'Ficha y texto en tu WhatsApp Web'], ['crm', 'whatsapp', 'WhatsApp del CRM', 'La plantilla del botón verde del CRM, después de tu envío'], ['correo', 'correo', 'Correo', 'Outlook web u Outlook, o copiar para responder']].map(([k, ic, t, d]) => (
+        <button key={k} type="button" aria-pressed={medios[k]} className={medios[k] ? 'on' : ''} title={d} onClick={() => alternarMedio(k)}><span className="at-medio-check">{medios[k] ? '✓' : ''}</span><Icono n={ic} t={16} /> {t}</button>
+      ))}
+    </div>
+  );
   const canales = (
     // Nivel 1 (23-12-2026, Eduardo): dos categorías grandes, WhatsApp y Correo. Las opciones de cada una van debajo.
+    // Desde el 29-12-2026 solo aparecen los medios elegidos en el paso 1.
     <div className="at-canales-principal" role="tablist" aria-label="Canal de envío">
-      <button type="button" role="tab" aria-selected={canal === 'whatsapp'} className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" t={19} /> WhatsApp</button>
-      <button type="button" role="tab" aria-selected={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" t={19} /> Correo</button>
-      {botonTodo}
+      {(medios.web || celular || params.get('auto') === '1') && <button type="button" role="tab" aria-selected={canal === 'whatsapp'} className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" t={19} /> WhatsApp Web</button>}
+      {(medios.correo || celular || params.get('auto') === '1') && <button type="button" role="tab" aria-selected={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" t={19} /> Correo</button>}
+      {medios.web && medios.correo && botonTodo}
     </div>
   );
   // Orden propio del ejecutivo: arrastra un botón para subir los que más usa. Sin orden guardado,
@@ -718,7 +758,7 @@ export default function Atender() {
       {/* Cerrar en el mismo lugar donde estaba «Abrir cotizador» (Eduardo, 23-12-2026): vuelve al mensaje anterior. */}
       <button type="button" className="btn at-cotiza-cerrar" onClick={cerrarCotizador}><Icono n="flecha" t={15} /> Cerrar cotizador</button>
       <div className="at-cotiza-paso"><span className="at-cotiza-n">1</span> Elige las condiciones</div>
-      {campana && <div className="at-cotiza-camp"><span><b>Campaña {campana.porcentaje}%</b> · {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}</span>{Number(cond.descArancel) !== campana.porcentaje && <button type="button" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar</button>}<small>{campana.condicion}</small></div>}
+      {campana && <div className="at-cotiza-camp"><span><b>Campaña {campana.porcentaje}%</b> · {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}</span>{!campana.interno && Number(cond.descArancel) !== campana.porcentaje && <button type="button" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar</button>}<small>{campana.condicion}</small>{campana.interno && <p className="at-cotiza-interno">⚠ {campana.interno} La oferta del {campana.porcentaje}% ya va escrita en el mensaje al cliente.</p>}</div>}
       {valor && <div className="at-cotiza-desc">
         <h4>Descuento en arancel</h4>
         {DESC.aplica(valor) ? <>
@@ -807,17 +847,16 @@ export default function Atender() {
   // Flujo uno a uno: se elige aquí; la extensión lo hace solo apenas envías el primer mensaje.
   const flujoUnoUI = !celular && params.get('auto') !== '1' && (
     <details className="at-flujo" open={flujo.abierto ?? false} onToggle={(e) => cambiarFlujo('abierto', e.currentTarget.open)}>
-      <summary><b>Flujo después de enviar</b><span>{[canal === 'whatsapp' && flujo.wspAuto && 'WhatsApp solo', flujo.wspCrm && 'WhatsApp CRM', flujo.correo && 'correo', flujo.tipificar && 'tipificar', flujo.cerrar && 'cerrar ficha'].filter(Boolean).join(' · ') || 'nada automático'}</span></summary>
+      <summary><b>Flujo después de enviar</b><span>{[canal === 'whatsapp' && flujo.wspAuto && 'WhatsApp solo', flujo.wspCrm && 'WhatsApp CRM', canal === 'whatsapp' && flujo.correo && 'correo', flujo.tipificar && 'tipificar', flujo.cerrar && 'cerrar ficha'].filter(Boolean).join(' · ') || 'nada automático'}</span></summary>
       <p>Después de cada envío la extensión te lleva al CRM y hace sola lo marcado, a la vista. Tipificar es obligatorio:</p>
       <div className="at-flujo-op">
         {canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={flujo.wspAuto} onChange={(e) => cambiarFlujo('wspAuto', e.target.checked)} /> Enviar el WhatsApp solo</label>}
-        {<label className="at-check"><input type="checkbox" checked={flujo.wspCrm} onChange={(e) => cambiarFlujo('wspCrm', e.target.checked)} /> Plantilla del WhatsApp del CRM</label>}
-        {canal === 'whatsapp' && <label className="at-check" title={cli.email ? '' : 'Este postulante no tiene correo'}><input type="checkbox" checked={flujo.correo} disabled={!cli.email} onChange={(e) => cambiarFlujo('correo', e.target.checked)} /> Correo por Outlook web (se envía solo)</label>}
+        <small className="at-flujo-medios">{[medios.crm && 'luego la plantilla del WhatsApp del CRM', canal === 'whatsapp' && medios.correo && (cli.email ? 'luego el correo por Outlook web (se envía solo)' : 'correo: este postulante no tiene correo')].filter(Boolean).join(' · ') || 'Solo este envío'} (se cambia en el paso 1)</small>
         <label className="at-check" title="Siempre se tipifica después de enviar"><input type="checkbox" checked disabled /> Tipificar Contactado en el CRM (siempre)</label>
       </div>
     </details>
   );
-  const barraHerramientas = <div className="at-barra">{canales}{opcionesEnvio}</div>;
+  const barraHerramientas = <div className="at-barra">{selectorMedios}{canales}{opcionesEnvio}</div>;
 
   // Desde Bandejas («Responder desde AdmisionGo»): invitación a pegar la respuesta de la IA sobre la vista previa.
   const invitaIA = params.get('ia') === '1' && editado === null && (
@@ -907,6 +946,7 @@ export default function Atender() {
         {canal === 'whatsapp'
           ? <><button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
+        {canal === 'outlook' && !celular && <button type="button" className="btn grande at-responder" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarRespuesta)} title="Copia el cuerpo y tu firma, con formato, para pegarlo al responder un correo en Outlook u Outlook web (no crea un correo nuevo)"><Icono n="copiar" /> Copiar para responder</button>}
       </div>
     </footer>
   );

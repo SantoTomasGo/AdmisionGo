@@ -3,7 +3,8 @@
     "fuente": "Correo interno de Admisión a los ejecutivos de Sede Online, reenviado por Eduardo el 22-12-2026",
     "fecha_consulta": "2026-12-22",
     "estado": "oficial",
-    "nota": "Tabla de descuentos de campaña para las 2 semanas indicadas. Texto del correo: es el descuento que se puede ofrecer contra contrato enviado en sistema y con firma."
+    "nota": "Tabla de descuentos de campaña para las 2 semanas indicadas. Texto del correo: es el descuento que se puede ofrecer contra contrato enviado en sistema y con firma.",
+    "nota2": "Comunicado interno al equipo de Admisión (29-12-2026, reenviado por Eduardo): se autorizó 35% de descuento en ARANCEL con contrato firmado y pagado al 4 de enero de 2027. La cotización y la matrícula se pasan en sistema con 0% de descuento; después del pago de la matrícula se solicita el 35% completo. Se aplica a la misma lista de carreras (supuesto: el comunicado no nombra carreras)."
   },
   "condicion": "Contra contrato enviado en sistema y con firma.",
   "tramos": [
@@ -14,8 +15,18 @@
     },
     {
       "desde": "2026-12-28",
-      "hasta": "2027-01-03",
+      "hasta": "2026-12-28",
       "porcentaje": 20
+    },
+    {
+      "desde": "2026-12-29",
+      "hasta": "2027-01-04",
+      "porcentaje": 35,
+      "sobre": "arancel",
+      "condicion": "Con contrato firmado y pagado al lunes 4 de enero de 2027.",
+      "interno": "OJO: la cotización y la matrícula se pasan en sistema con 0% de descuento. Después del pago de la matrícula se solicita el 35% completo en arancel.",
+      "mensaje_cliente": "Tienes *35% de descuento en el arancel* si firmas y pagas tu contrato hasta el *lunes 4 de enero*.",
+      "fuente": "Comunicado interno al equipo de Admisión, 29-12-2026"
     }
   ],
   "carreras": [

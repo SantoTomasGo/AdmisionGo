@@ -20,6 +20,6 @@ export const enCampana = (nombre) => LISTA.has(claveCarrera(nombre));
 // { porcentaje, desde, hasta, condicion } si la carrera está en la lista y hoy hay tramo vigente.
 export function descuentoCampana(nombre, fecha = new Date()) {
   const t = tramoVigente(fecha);
-  return t && enCampana(nombre) ? { ...t, condicion: d.condicion } : null;
+  return t && enCampana(nombre) ? { ...t, condicion: t.condicion || d.condicion } : null;
 }
 export const fechaCorta = (iso) => { const [y, m, dd] = iso.split('-'); return `${dd}-${m}${y !== '2026' ? `-${y}` : ''}`; };

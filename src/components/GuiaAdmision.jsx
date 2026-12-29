@@ -220,7 +220,8 @@ export function CalculoDescuento({ ficha, nombre }) {
   const v = valoresDe(ficha);
   const n = nombre || (ficha ? sinNumero(ficha.t) : '');
   const camp = descuentoCampana(n);
-  const sugerido = camp?.porcentaje || 0;
+  // Campaña 35% (29-12-2026): la cotización queda en 0% (así se pasa en sistema); el 35% se ofrece aparte.
+  const sugerido = camp?.interno ? 0 : camp?.porcentaje || 0;
   const [elegido, setElegido] = useState(() => { const g = sessionStorage.getItem(CLAVE_DESC); return g === null ? null : Number(g); });
   // El % elegido vale para todas las carreras de la pantalla (y se mantiene mientras la pestaña esté abierta).
   useEffect(() => { const f = (e) => setElegido(e.detail); window.addEventListener('st-desc', f); return () => window.removeEventListener('st-desc', f); }, []);
@@ -250,7 +251,7 @@ export function CalculoDescuento({ ficha, nombre }) {
         ? `Con ${pct}% de descuento, el arancel anual queda en ${pesosCL(arancel)}, en ${v.cuotas} cuotas de ${pesosCL(arancel / v.cuotas)}. La matrícula es ${pesosCL(v.matricula)}.`
         : `Sin descuento, el arancel anual es ${pesosCL(v.arancel)}, en ${v.cuotas} cuotas de ${pesosCL(v.arancel / v.cuotas)}. La matrícula es ${pesosCL(v.matricula)}.`}</p>
       <small className="adm-desc-fuente">
-        {camp ? `Sugerido: campaña ${camp.porcentaje}% del ${fechaCorta(camp.desde)} al ${fechaCorta(camp.hasta)} (correo de Admisión, oficial). ${camp.condicion}` : 'Esta carrera no está en la lista de la campaña vigente: sin descuento sugerido.'}
+        {camp ? `Campaña ${camp.porcentaje}% del ${fechaCorta(camp.desde)} al ${fechaCorta(camp.hasta)} (${camp.fuente || 'correo de Admisión'}, oficial). ${camp.condicion}${camp.interno ? ` ${camp.interno} La oferta va aparte en el mensaje al cliente.` : ''}` : 'Esta carrera no está en la lista de la campaña vigente: sin descuento sugerido.'}
         {proximo ? ` Próximo tramo: ${proximo.porcentaje}% desde el ${fechaCorta(proximo.desde)}.` : ''} Valores base MÍMIR (secundaria); confirma con el cotizador antes de enviar la propuesta.
       </small>
     </div>

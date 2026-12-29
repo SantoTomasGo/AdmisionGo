@@ -79,7 +79,8 @@ Lee los requisitos exactos de cada P/C en la sección 7: el área del título ca
 - Beca Indígena: postulación **1-12-2026 al 29-01-2027**, según la DAE (MÍMIR). Beca Presidente de la República: solo continuidad o renovación.
 ### 5.4 Descuentos de campaña
 - **MÍMIR (cotizador 2027)**: descuento de arancel de **5% a 40%** y **50% de matrícula al contado**, solo los autorizados para la carrera y el periodo.
-- **Correo interno de Admisión (22-12-2026, oficial)**: **15%** del 21 al 27 de diciembre de 2026 y **20%** del 28 de diciembre de 2026 al 3 de enero de 2027, **contra contrato enviado en sistema y con firma**, para las 38 carreras online.
+- **Comunicado interno al equipo de Admisión (29-12-2026, oficial)**: **35% de descuento en el ARANCEL** con **contrato firmado y pagado al lunes 4 de enero de 2027**. **OJO:** la cotización y la matrícula se pasan en sistema **con 0% de descuento**; **después del pago de la matrícula** se solicita el **35% completo** en arancel. Lo demás sigue en revisión.
+- Antes (correo interno de Admisión, 22-12-2026): 15% del 21 al 27 de diciembre y 20% desde el 28 de diciembre, contra contrato enviado en sistema y con firma, para las 38 carreras online. El 35% lo reemplaza desde el 29-12-2026.
 ### 5.5 BECODE · beneficios internos de referencia (MÍMIR)
 Manual Online 2025 v1.0.25, entregado como vigente por Coordinación. **Confirmar aplicación 2027, requisitos y vigencia antes de ofrecer.**
 - Becas: Mejor egresado Colegio Santo Tomás 90% · Premio Sello Santo Tomás 100% · Beca Rectoría 10% a 100% · Fallecimiento del sostenedor 100% (progenitor no sostenedor 50%) · Rendimiento Escolar 20% · Deportista destacado en admisión: élite 100%, nacional 70%, destacado 50%.
@@ -539,6 +540,7 @@ Basadas en la sección Modalidad Online de MÍMIR. Acompañan la decisión **sin
 ## 10. Fuentes
 - tupuedes.cl (oficial), consultado el 24-12-2026: Sistemas de Admisión IP y CFT (Admisión regular, Planes de Continuidad, Articulación EMTP), Carreras Online, Becas y Beneficios, Beca Matrícula IPCFT, Acreditación y Gratuidad, y las 38 fichas de carrera online.
 - Correo interno de Admisión a ejecutivos de Sede Online, 22-12-2026 (oficial): tramos de descuento de campaña.
+- Comunicado interno al equipo de Admisión, 29-12-2026 (oficial): 35% en arancel con contrato firmado y pagado al 4 de enero de 2027; cotización y matrícula en 0% en sistema.
 - Correo tipo de Admisión Online, 16-12-2026 (secundario): fechas de inicio y pago.
 - MÍMIR (no oficial, uso interno), consultado el 24-12-2026: cotizador, Modalidad Online, BECODE, Vida estudiantil DAE, Gestión Académica y Mercado laboral de cada carrera.
 - Pendiente: CNED/INDICES como fuente oficial de aranceles, aún no integrada.
