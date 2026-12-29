@@ -198,3 +198,7 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - Trae perfil y firma, estilos, plantillas, postulantes, historial y la configuración de la extensión (masivo, plantillas fijas, bajas, cola, cápsula). Se une sin borrar nada; las bajas siempre se suman.
 - En Opera la extensión se carga en opera://extensions (Modo desarrollador → Cargar desempaquetada).
 - Firefox no sirve: exige extensiones firmadas por Mozilla.
+
+## Plan de acción de hoy en láminas (29-12-2026)
+
+- En **Bandejas**, el «Plan de acción de hoy» muestra cada paso con clientes en una lámina (columnas): número grande de clientes, qué hacer y el tiempo estimado. Clic en la lámina para ver esos clientes. Lo listo y lo que no se toca queda en una línea al pie.

@@ -310,10 +310,19 @@ export default function Bandejas() {
             {enPlan && <button type="button" className="btn" onClick={() => setEnPlan(false)}>Salir del plan</button>}
           </div>
           {totalPlan > 0 && <div className="bj-avance"><i style={{ width: `${(hechosHoy / totalPlan) * 100}%` }} /></div>}
-          <ol className="bj-pasos">
-            {plan.pasos.map((p, i) => <li key={p.id} className={p.clientes.length ? '' : 'vacio'} onClick={() => setFiltro(p.id)}><b>Paso {i + 1}. {p.titulo}</b> · {p.clientes.length} cliente(s){p.clientes.length ? ` · ~${horas(p.minutos)}` : ' · listo'}<small>{p.detalle}</small></li>)}
-            <li className="vacio"><b>No tocar</b> · {conteo.reactivar + conteo.esperar} sin respuesta (el CRM ya les mandó plantillas) · {conteo.baja} pidieron la baja</li>
-          </ol>
+          {/* Tres láminas en columnas (Eduardo, 29-12-2026): solo los pasos con clientes; lo listo y lo que no se toca, al pie. */}
+          <div className="bj-laminas">
+            {plan.pasos.filter((p) => p.clientes.length > 0).map((p, i) => (
+              <button type="button" key={p.id} className="bj-lamina" onClick={() => setFiltro(p.id)} title="Ver estos clientes">
+                <span className="bj-lamina-paso">Paso {i + 1}</span>
+                <b className="bj-lamina-n">{p.clientes.length}</b>
+                <span className="bj-lamina-t">{p.titulo}</span>
+                <small>{p.detalle}</small>
+                <span className="bj-lamina-pie">~{horas(p.minutos)} · Ver clientes →</span>
+              </button>
+            ))}
+          </div>
+          <p className="bj-plan-nota">{plan.pasos.filter((p) => !p.clientes.length).map((p) => <span key={p.id}>✓ {p.titulo}: listo</span>)}<span>No tocar: {conteo.reactivar + conteo.esperar} sin respuesta (el CRM ya les mandó plantillas) · {conteo.baja} pidieron la baja</span></p>
           {enPlan && (actualPlan ? (
             <div className="bj-plan-actual">
               <p className="bj-plan-n">Cliente {hechosHoy + saltados.length + 1} de {totalPlan} · {actualPlan.paso}</p>
