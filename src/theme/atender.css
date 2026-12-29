@@ -410,3 +410,12 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .be-hist { list-style: none; margin: 0 4px 8px 10px; padding: 0 0 0 10px; border-left: 3px solid #009C88; display: grid; gap: 3px; font-size: 12.5px; }
 .be-hist time { color: #5c666f; margin-right: 6px; }
 .be-canal { display: inline-block; padding: 0 6px; margin-right: 6px; border-radius: 6px; background: #EAF4F1; color: #004F45; font-weight: 600; }
+/* Promoción vigente destacada en la columna izquierda (29-12-2026) */
+.at-promo { margin: 0 0 10px; border: 1.5px solid #F26549; border-radius: 12px; background: #FFF6F3; overflow: hidden; }
+.at-promo-btn { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 12px; border: 0; cursor: pointer; background: #fff; color: #F26549; font: 600 16px Oswald, 'Roboto Condensed', sans-serif; letter-spacing: .3px; text-align: left; }
+.at-promo-btn span { font: 400 11.5px Roboto, sans-serif; color: #6b4a42; }
+.at-promo.on .at-promo-btn { background: #F26549; color: #fff; }
+.at-promo.on .at-promo-btn span { color: #fff; opacity: .92; }
+.at-promo-ctx { list-style: none; margin: 0; padding: 8px 12px 10px; display: grid; gap: 5px; font-size: 12.5px; color: #00362F; line-height: 1.35; }
+.at-promo-int { color: #8a3b28; background: #fde3dc; border-radius: 6px; padding: 4px 6px; }
+.at-promo-fte { color: #6b7a77; font-size: 11px; }

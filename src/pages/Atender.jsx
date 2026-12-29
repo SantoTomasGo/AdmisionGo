@@ -52,7 +52,7 @@ const guardarAdjunto = (k, v) => localStorage.setItem('st-admision-adjuntos', JS
 // "Quitar saludo inicial" se recuerda por contacto durante 24 horas (después vuelve el saludo).
 const claveSaludo = (c) => { const k = String(c?.telefono || '').replace(/\D/g, '').slice(-9) || String(c?.email || '').trim().toLowerCase(); return k ? `st-admision-saludo-${k}` : ''; };
 const leerSaludo = (c) => { try { const m = JSON.parse(localStorage.getItem(claveSaludo(c)) || 'null'); return m && dentroDeUltimas24Horas(m.fecha) ? m.valor : null; } catch { return null; } };
-const SIN_CONDICIONES = { descArancel: '', descMatricula: '', validez: 24 };
+const SIN_CONDICIONES = { descArancel: '', descMatricula: '', validez: 24, promo: true };
 const tipoDeUrl = (params) => {
   const t = params.get('remarketing') === '1' ? 'remarketing' : params.get('tipo');
   return t === 'cotizacion' ? 'propuesta' : t;
@@ -360,6 +360,8 @@ export default function Atender() {
   const k = calcular(valor, cond);
   // Campaña vigente (correo de Admisión): se propone sola en la propuesta si la carrera está en la lista.
   const campana = descuentoCampana(carrera?.nombre);
+  // Promoción vigente (Eduardo, 29-12-2026): botón destacado que la incluye en el mensaje con su contexto y plazo.
+  const promoOn = Boolean(campana?.porcentaje) && cond.promo !== false;
   const descUrl = params.get('desc');
   useEffect(() => {
     if (tipo !== 'propuesta') return;
@@ -398,7 +400,7 @@ export default function Atender() {
   const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera && editado === null ? 'elegir la carrera (paso 2)' : null;
   // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
   // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
-  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(campana?.mensaje_cliente ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
+  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   // Nunca dejar enviar un mensaje con "[carrera]" sin completar.
@@ -518,7 +520,7 @@ export default function Atender() {
   // «adjuntar documento» y se duplicaba). Solo existe la opción de adjuntar la malla en PDF.
   const cotizaEnPdf = false;
   const pdfCotizacion = async () => {
-    const blob = await componerCotizacion({ cliente: cli, carrera, valor, condiciones: { ...cond, ...(campana?.hasta ? { campana } : {}) }, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, telefono: perfil?.whatsapp || perfil?.telefono, correo: perfil?.correo } });
+    const blob = await componerCotizacion({ cliente: cli, carrera, valor, condiciones: { ...cond, ...(promoOn ? { campana } : {}) }, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, telefono: perfil?.whatsapp || perfil?.telefono, correo: perfil?.correo } });
     return { blob, nombre: nombrePdfCotizacion(carrera, cli) };
   };
   // 2.7 (Eduardo, 28-12-2026): lámina de cotización opcional, un solo diseño corporativo (Blanco editorial).
@@ -808,7 +810,22 @@ export default function Atender() {
         onDrop={(e) => { e.preventDefault(); soltarEn(clase, items, p.nombre); }}>{p.nombre.replace(/^Remarketing · /, '')}</button>)}
     </div>
   );
-  const colTroncal = <nav className="at-col at-mensajes" aria-label="Mensajes troncales">{grupo('Troncal', 'troncal', mensajesTroncal)}</nav>;
+  const diasPromo = campana?.hasta ? Math.ceil((new Date(`${campana.hasta}T00:00:00`) - new Date(new Date().toDateString())) / 86400000) : null;
+  const promoUI = campana?.porcentaje ? (
+    <section className={`at-promo${promoOn ? ' on' : ''}`} aria-label="Promoción vigente">
+      <button type="button" className="at-promo-btn" aria-pressed={promoOn} onClick={() => setCond({ ...cond, promo: !promoOn })} title={promoOn ? 'Quitar la promoción del mensaje' : 'Incluir la promoción en el mensaje'}>
+        🎯 Promoción {campana.porcentaje}%<span>{promoOn ? 'incluida en el mensaje' : 'no incluida · clic para agregarla'}</span>
+      </button>
+      <ul className="at-promo-ctx">
+        <li><b>{campana.porcentaje}% de descuento en el arancel</b>{campana.todas_online ? ', todas las carreras online' : ''}.</li>
+        <li>Plazo: contrato <b>firmado y pagado</b> a más tardar el <b>{fechaCorta(campana.hasta)}</b>{diasPromo != null ? (diasPromo <= 0 ? ' · ¡hoy es el último día!' : ` · quedan ${diasPromo} día${diasPromo === 1 ? '' : 's'}`) : ''}.</li>
+        <li>En el mensaje: qué es la promoción, el plazo, los días que quedan y cómo queda el arancel. Sin «24/48 horas».</li>
+        {campana.interno && <li className="at-promo-int">⚠ Interno: {campana.interno}</li>}
+        {campana.fuente && <li className="at-promo-fte">{campana.fuente}</li>}
+      </ul>
+    </section>
+  ) : null;
+  const colTroncal = <nav className="at-col at-mensajes" aria-label="Mensajes troncales">{promoUI}{grupo('Troncal', 'troncal', mensajesTroncal)}</nav>;
 
   // Cotización: protagonista de la columna derecha (arriba de Remarketing). Con propuesta activa muestra
   // valores, descuentos y ahorro; si no, un acceso directo para cotizar la carrera elegida.
@@ -841,7 +858,7 @@ export default function Atender() {
         )}
       </div>}
       {/* Con campaña vigente no corre el plazo de 24/48 h: manda la fecha límite de la campaña (29-12-2026). */}
-      {campana?.hasta ? <div className="at-cotiza-vig"><span>Vigencia: la de la campaña, hasta el {fechaCorta(campana.hasta)} (el mensaje explica el plazo; no corre el de 24/48 h).</span></div> : <>
+      {promoOn ? <div className="at-cotiza-vig"><span>Vigencia: la de la campaña, hasta el {fechaCorta(campana.hasta)} (el mensaje explica el plazo; no corre el de 24/48 h).</span></div> : <>
       <div className="at-cotiza-vig">
         <span>Válida por</span>
         <div className="at-seg" role="group" aria-label="Vigencia de la cotización">{[24, 48, 0].map((h) => { const on = Number(cond.validez ?? 24) === h; return <button key={h} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, validez: h })} title={h ? `Válida por ${h} horas hábiles (sin sábados, domingos ni feriados)` : 'Sin caducidad: el mensaje no menciona plazos'}>{h ? `${h} h hábiles` : 'Sin caducidad'}</button>; })}</div>

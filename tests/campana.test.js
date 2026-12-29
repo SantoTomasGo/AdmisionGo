@@ -31,7 +31,7 @@ describe('oferta de campaña en el mensaje', () => {
     const campana = { porcentaje: 35, hasta: '2027-01-04', mensaje_cliente: 'Tienes *35% de descuento en el arancel* si firmas y pagas tu contrato hasta el *lunes 4 de enero*.' };
     const valor = { anio: 2027, arancel_anual: 1000000, matricula: 75000, cuotas: 10 };
     const t = ofertaCampana(valor, { descArancel: '0', campana }, {}, new Date('2026-12-29T10:00:00'));
-    expect(t).toMatch(/35% en el arancel/);
+    expect(t).toMatch(/Promoción especial: 35% de descuento en el arancel/);
     expect(t).toMatch(/firmado y pagado a más tardar el lunes 4 de enero/);
     expect(t).toMatch(/Quedan solo 6 días/);
     expect(t).not.toMatch(/horas hábiles/);
