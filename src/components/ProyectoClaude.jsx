@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useApp } from './comunes.jsx';
-import { archivosProyecto, urlProyecto, guardarUrlProyecto } from '../lib/proyectoClaude.js';
+import { archivosProyecto, urlProyecto, guardarUrlProyecto, URL_GUIA_CLAUDE } from '../lib/proyectoClaude.js';
 import { copiarTexto } from '../lib/portapapeles.js';
 
 // Proyecto de Claude (Eduardo, 29-12-2026): descarga los archivos para «Conocimiento del proyecto» y guarda el
@@ -35,6 +35,7 @@ export default function ProyectoClaude() {
         <li><button type="button" className="btn" onClick={bajarTodos}>⬇ Descargar archivos de conocimiento ({archivos.length - 1})</button> y súbelos en <b>Conocimiento del proyecto</b>.{!mimir.length && <small> Con la extensión activa se agrega también el archivo de fichas detalladas.</small>}</li>
         <li>Pega aquí el enlace de tu proyecto: <span className="pc-url"><input type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://claude.ai/project/…" /><button type="button" className="btn pri" onClick={guardar}>Guardar</button></span></li>
       </ol>
+      <p className="pc-nota">Guía paso a paso para compañeros (también con Claude gratis): <a href={URL_GUIA_CLAUDE} target="_blank" rel="noopener">abrir guía</a> · <button type="button" className="adm-b" onClick={async () => setAviso(await copiarTexto(URL_GUIA_CLAUDE) ? 'Enlace de la guía copiado.' : 'No se pudo copiar.')}>🔗 copiar enlace</button>. Otras cuentas de Claude se agregan en Mi cuenta → Cuentas de Claude.</p>
       <p className="pc-nota">Cuando cambie la campaña, las carreras o tus plantillas, vuelve a descargar los archivos y reemplázalos en el proyecto. No llevan datos de postulantes.</p>
       <ul className="pc-lista">{archivos.map(([n, t]) => <li key={n}><button type="button" className="adm-b" onClick={() => bajar(n, t)}>⬇ {n}</button> <small>{Math.round(t.length / 1000)} mil caracteres</small></li>)}</ul>
       {aviso && <p className="pc-aviso">{aviso}</p>}

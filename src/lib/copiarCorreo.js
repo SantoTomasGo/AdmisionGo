@@ -83,6 +83,13 @@ export async function fondoOpaco(blob, color = '#004F45') {
 }
 
 // Outlook (Word) ignora el color y la letra puestos en la celda: se copian a un <span> alrededor del texto.
+function aHex(c) {
+  const v = String(c || '').trim();
+  if (/^#[0-9a-f]{3,6}$/i.test(v)) return v;
+  const m = v.match(/rgba?\((\d+)\D+(\d+)\D+(\d+)/i);
+  return m ? `#${[m[1], m[2], m[3]].map((x) => Number(x).toString(16).padStart(2, '0')).join('')}` : '';
+}
+
 export function paraOutlook(html) {
   // Outlook no hereda el color ni la letra del recuadro (29-12-2026: texto negro sobre verde). Cada texto recibe en
   // su propio <span> los valores que hereda de sus contenedores, buscando hacia arriba.
@@ -100,8 +107,11 @@ export function paraOutlook(html) {
     const lista = Object.entries(st);
     if (!lista.length) continue;
     const sp = doc.createElement('span');
-    sp.setAttribute('style', lista.map(([p, v]) => `${p}:${v}`).join(';'));
-    n.replaceWith(sp); sp.appendChild(n);
+    sp.setAttribute('style', lista.map(([p, v]) => `${p}:${v}${p === 'color' ? ' !important' : ''}`).join(';'));
+    n.replaceWith(sp);
+    // Además una etiqueta <font color> (Outlook de escritorio la respeta aunque ignore el estilo).
+    const hex = aHex(st.color);
+    if (hex) { const fo = doc.createElement('font'); fo.setAttribute('color', hex); fo.appendChild(n); sp.appendChild(fo); } else sp.appendChild(n);
   }
   return doc.body.innerHTML;
 }

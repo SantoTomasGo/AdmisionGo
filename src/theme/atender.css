@@ -482,3 +482,9 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-interno-izq b { display: block; margin-bottom: 3px; font: 700 12px/1.2 var(--fuente-condensada); letter-spacing: .3px; color: #C8432A; text-transform: uppercase; }
 .at-interno-izq p { margin: 0 0 4px; }
 .at-interno-izq p:last-child { margin: 0; color: #4C5A57; }
+/* Barra inferior compacta (29-12-2026): todo en una fila. Deshacer/Rehacer e Imagen/Texto solo con ícono (nombre al pasar el mouse). */
+.at-envio .at-herr { flex-wrap: nowrap; }
+.at-envio .at-herr button.at-ico { min-width: 30px; padding: 0 7px; justify-content: center; font-size: 15px; }
+.at-copias .btn[aria-label] { min-width: 36px; padding: 6px 8px; font-size: 15px; justify-content: center; }
+.at-envio .at-acciones { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
+.at-envio .at-acciones .grande { padding: 0 14px; }

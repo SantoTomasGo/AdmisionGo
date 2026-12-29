@@ -7,6 +7,7 @@ import escuelas from '../../data/conocimiento/escuelas.json';
 import conocimiento from '../../data/conocimiento/admision-2027.json';
 import plantillasBase from '../../data/plantillas.json';
 import campanaDatos from '../../data/catalogo/descuentos-campana-dic-2026.json';
+import catalogoOnline from '../../data/catalogo/sede-online-2027-mimir.json';
 import { guiaParaCliente } from './guiaCliente.js';
 import { tramoVigente, fechaCorta } from './campana.js';
 import { masculino } from './formato.js';
@@ -132,8 +133,9 @@ export function archivosProyecto({ perfil = {}, mimir = [] } = {}) {
     ['04-ejemplos-de-respuestas.md', respuestasModelo({ ejecutivo: perfil.nombre })],
     ['05-requisitos-por-escuela.md', masculino(escuelasYReglas())],
   ];
+  f.push(['06-catalogo-y-valores-2027.md', catalogoYValores()], ['07-plantillas-de-mensajes.md', plantillasParaProyecto()]);
   const det = fichasDetalle(mimir);
-  if (det) f.push(['06-fichas-detalladas.md', det]);
+  if (det) f.push(['08-fichas-detalladas.md', det]);
   return f;
 }
 
@@ -183,3 +185,33 @@ export function consultaPara(destino, consulta, perfil = {}) {
   ].join('\n\n');
 }
 export { default as guiaConfigurarClaude } from '../../docs/configurar-proyecto-claude.md?raw';
+// Enlace público de la guía para compañeros (public/guias/configurar-claude.md, copia de docs/configurar-proyecto-claude.md).
+export const URL_GUIA_CLAUDE = 'https://santotomasgo.github.io/AdmisionGo/guias/configurar-claude.md';
+
+// Catálogo online con valores 2027 y, si hay campaña, el arancel con el descuento (29-12-2026: sin esto el
+// proyecto no podía cotizar). Sin nombres de fuentes: el cliente nunca debe leerlas.
+const pesosTxt = (n) => `$${Math.round(n).toLocaleString('es-CL')}`;
+function catalogoYValores() {
+  const t = tramoVigente();
+  const pct = Number(t?.porcentaje) || 0;
+  const inst = { IP: 'Instituto Profesional Santo Tomás', CFT: 'Centro de Formación Técnica Santo Tomás' };
+  const l = ['# Catálogo de carreras online 2027 con valores', '', 'Valores 2027 de la Sede Online. Úsalos tal cual; no redondees ni inventes otros.'];
+  if (pct) l.push(`La columna «Con ${pct}%» es el arancel con la promoción vigente (contrato firmado y pagado a más tardar el ${fechaCorta(t.hasta)}). La matrícula no lleva descuento. Pasada esa fecha usa solo los valores normales.`);
+  for (const i of ['IP', 'CFT']) {
+    l.push('', `## ${inst[i]}`, '', `| Carrera | Título | Duración | Matrícula | Arancel anual | Cuotas${pct ? ` | Con ${pct}% (arancel) | Cuota con ${pct}%` : ''} |`, `|---|---|---|---|---|---${pct ? '|---|---' : ''}|`);
+    for (const c of (catalogoOnline.programas || []).filter((x) => x.institucion === i).sort((a, b) => a.nombre.localeCompare(b.nombre))) {
+      const v = c.valor_2027 || {}; const d = v.arancel_anual ? v.arancel_anual * (1 - pct / 100) : null;
+      l.push(`| ${c.nombre}${c.continuidad_estudios ? ' (continuidad de estudios)' : ''} | ${masculino(String(c.titulo || '').replace(/\/a\b/g, ''))} | ${c.duracion_bimestres ? `${c.duracion_bimestres} bimestres` : ''} | ${v.matricula ? pesosTxt(v.matricula) : 'por confirmar'} | ${v.arancel_anual ? pesosTxt(v.arancel_anual) : 'por confirmar'} | ${v.cuotas || ''}${pct ? ` | ${d ? pesosTxt(d) : ''} | ${d && v.cuotas ? pesosTxt(d / v.cuotas) : ''}` : ''} |`);
+    }
+  }
+  return l.join('\n');
+}
+function plantillasParaProyecto() {
+  const pl = plantillasBase.plantillas || [];
+  const l = ['# Mis plantillas de mensajes (WhatsApp y correo)', '', 'Textos que uso en cada etapa: base de estructura y tono. Lo que va entre {{ }} o [ ] se reemplaza con los datos del cliente. No copies enlaces.'];
+  for (const [c, n] of [['whatsapp', 'WhatsApp'], ['outlook', 'Correo']]) {
+    l.push('', `# ${n}`);
+    for (const p of pl.filter((x) => x.canal === c)) l.push('', `## ${p.nombre} (${p.categoria})`, ...(p.asunto ? [`Asunto: ${p.asunto}`] : []), '', String(p.cuerpo || p.texto || '').trim());
+  }
+  return l.join('\n');
+}

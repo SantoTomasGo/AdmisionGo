@@ -416,6 +416,15 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return true;
   }
+  // Botón ✉ de la cápsula: solo lleva a Outlook web (la pestaña abierta o una nueva si no hay).
+  if (m?.tipo === 'st-ir-owa') {
+    (async () => {
+      const [tab] = await chrome.tabs.query({ url: ['https://outlook.cloud.microsoft/*', 'https://outlook.office.com/*', 'https://outlook.office365.com/*'] });
+      if (tab) await mostrarTab(tab); else await chrome.tabs.create({ url: 'https://outlook.cloud.microsoft/mail/', active: true });
+      respond?.({ ok: true });
+    })().catch((e) => respond?.({ ok: false, motivo: e.message }));
+    return true;
+  }
   // Outlook web: busca (o abre) la pestaña de Outlook y le pide redactar el correo.
   if (m?.tipo === 'st-owa') {
     (async () => {

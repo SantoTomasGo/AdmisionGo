@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useApp } from './comunes.jsx';
-import { urlProyecto, guardarUrlProyecto, cuentasClaude, guardarCuentasClaude, esProyectoClaude, guiaConfigurarClaude } from '../lib/proyectoClaude.js';
+import { urlProyecto, guardarUrlProyecto, cuentasClaude, guardarCuentasClaude, esProyectoClaude, guiaConfigurarClaude, URL_GUIA_CLAUDE } from '../lib/proyectoClaude.js';
+import { copiarTexto } from '../lib/portapapeles.js';
 
 // Cuentas de Claude del ejecutivo (Eduardo, 29-12-2026): el proyecto principal y otras cuentas por si se acaban
 // los mensajes o se usa Claude gratis. Todo queda en este navegador; no se sube al repositorio.
@@ -37,6 +38,7 @@ export default function CuentasClaude() {
         <button type="button" className="btn" onClick={() => setLista([...lista, { nombre: '', url: '' }])}>+ Agregar cuenta</button>
         <button type="button" className="btn pri" onClick={guardar}>Guardar</button>
         <button type="button" className="btn" onClick={bajarGuia}>⬇ Guía para configurar Claude (.md)</button>
+        <button type="button" className="btn" onClick={async () => avisar(await copiarTexto(URL_GUIA_CLAUDE) ? 'Enlace de la guía copiado: pásaselo a tus compañeros.' : 'No se pudo copiar.')} title={URL_GUIA_CLAUDE}>🔗 Copiar enlace de la guía para compañeros</button>
       </div>
     </section>
   );

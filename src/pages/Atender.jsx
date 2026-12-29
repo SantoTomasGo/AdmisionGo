@@ -962,8 +962,8 @@ export default function Atender() {
       {editado !== null && (editorAbierto
         ? <button type="button" onClick={() => setEditorAbierto(false)} title="Muestra cómo se verá tu texto en WhatsApp, sin perderlo">👁 Ver cómo queda</button>
         : <button type="button" onClick={() => setEditorAbierto(true)} title="Vuelve al editor con tu texto"><Icono n="editar" t={15} /> Seguir editando</button>)}
-      <button type="button" disabled={!histTexto.current.atras.length} onClick={deshacer} title="Deshacer el último cambio del texto">↶ Deshacer</button>
-      <button type="button" disabled={!histTexto.current.adelante.length} onClick={rehacer} title="Rehacer el cambio deshecho">↷ Rehacer</button>
+      <button type="button" disabled={!histTexto.current.atras.length} onClick={deshacer} title="Deshacer el último cambio del texto" aria-label="Deshacer" className="at-ico">↶</button>
+      <button type="button" disabled={!histTexto.current.adelante.length} onClick={rehacer} title="Rehacer el cambio deshecho" aria-label="Rehacer" className="at-ico">↷</button>
       <button type="button" onClick={preguntarClaude} disabled={claude?.cargando} title="Copia todo el chat con el cliente y su contexto para tu Proyecto de Claude">🤖 Preguntar a Claude</button>
       <button type="button" onClick={pegarRespuestaIA} title="Pega lo que copiaste de la IA con formato de WhatsApp (negrita con un asterisco, bloques separados)">📋 Pegar IA</button>
       {editado !== null && <button type="button" onClick={() => { if (window.confirm('¿Descartar tu texto y volver a la plantilla original?')) { textoPropio.current = false; setEditado(null); setEditorAbierto(false); } }} title="Vuelve a la plantilla original (se pierde tu texto)">Descartar cambios</button>}
@@ -1085,7 +1085,7 @@ export default function Atender() {
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
         {canal === 'outlook' && !celular && <button type="button" className="btn grande at-responder" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarRespuesta)} title="Igual a la vista previa (banner, tabla y negritas), para responder o pegar en Outlook y Outlook web"><Icono n="copiar" /> Copiar con formato</button>}
         {canal === 'outlook' && !celular && porTipificar && <button type="button" className="btn pri at-ya-envie" disabled={ocupado} onClick={accion(async () => { setPorTipificar(false); await tipificarCorreo(); })} title="Registra el correo y lo tipifica en el CRM">✓ Ya lo envié · tipificar</button>}
-        {canal === 'outlook' && !celular && <span className="at-copias"><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoImagen)} title="Copia la vista previa del correo como imagen PNG">🖼 Imagen</button><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoTexto)} title="Texto limpio sin asteriscos, con el banner y la ficha como imágenes si el programa las acepta">📝 Texto</button></span>}
+        {canal === 'outlook' && !celular && <span className="at-copias"><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoImagen)} title="Copiar como imagen: la vista previa del correo en PNG" aria-label="Copiar como imagen">🖼</button><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoTexto)} title="Texto limpio sin asteriscos, con el banner y la ficha como imágenes si el programa las acepta" aria-label="Copiar como texto">📝</button></span>}
       </div>
     </footer>
   );

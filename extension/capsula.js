@@ -35,7 +35,7 @@
     const version = chrome.runtime.getManifest().version;
     const caja = document.createElement('aside');
     caja.dataset.admisiongoCapsula = pagina;
-    caja.innerHTML = '<div data-cab><b></b><span data-acc><button type="button" data-tam title="Tamaño compacto / normal">A</button><button type="button" data-ver title="Ver el registro de todo el flujo">log</button><button type="button" data-min></button></span></div>'
+    caja.innerHTML = '<div data-cab><b></b><span data-acc><button type="button" data-tam title="Tamaño compacto / normal">A</button><button type="button" data-owa title="Ir a Outlook web (usa la pestaña abierta; si no hay, la abre)">✉</button><button type="button" data-ver title="Ver el registro de todo el flujo">log</button><button type="button" data-min></button></span></div>'
       + '<div data-cuerpo><div data-texto></div><div data-zona></div><ol data-log></ol><button type="button" data-copiar>Copiar log</button></div>';
     Object.assign(caja.style, { position: 'fixed', left: '14px', bottom: '14px', zIndex: '2147483647', width: '290px', padding: '8px 10px', borderRadius: '10px', background: VERDE, color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 20px #0004', userSelect: 'none' });
     const $ = (s) => caja.querySelector(s);
@@ -43,7 +43,7 @@
     Object.assign($('[data-cab]').style, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'grab', font: '600 12px Arial,sans-serif' });
     $('[data-acc]').style.cssText = 'display:flex;gap:4px';
     const chico = { border: 0, borderRadius: '5px', padding: '0 7px', background: '#d9fdd3', color: VERDE, font: '700 12px Arial', lineHeight: '18px', cursor: 'pointer' };
-    Object.assign($('[data-ver]').style, chico); Object.assign($('[data-min]').style, chico); Object.assign($('[data-tam]').style, chico);
+    Object.assign($('[data-ver]').style, chico); Object.assign($('[data-owa]').style, chico); Object.assign($('[data-min]').style, chico); Object.assign($('[data-tam]').style, chico);
     // Clave del lugar: la página; en AdmisionGo, además, la sección.
     const claveLugar = () => (pagina === 'plataforma' ? `plataforma:${seccionWeb()}` : pagina);
     const lugarFijo = () => (pagina === 'plataforma' ? LUGAR_WEB[seccionWeb()] : null) || LUGAR[pagina] || LUGAR.crm;
@@ -144,6 +144,8 @@
     // En «Enviar» abrir o minimizar es solo para esa vez: no cambia la preferencia de las otras secciones.
     $('[data-min]').onclick = (e) => { e.stopPropagation(); plegar(caja.dataset.min !== '1'); if (!(pagina === 'plataforma' && MINIMIZADA_EN.has(seccionWeb()))) guardar(); };
     $('[data-tam]').onclick = (e) => { e.stopPropagation(); compactar(caja.dataset.compacta !== '1'); guardar(); };
+    // Botón Outlook web (Eduardo, 29-12-2026): lleva a la pestaña de Outlook; no redacta ni envía nada.
+    $('[data-owa]').onclick = (e) => { e.stopPropagation(); chrome.runtime.sendMessage({ tipo: 'st-ir-owa' }).catch(() => {}); };
     $('[data-ver]').onclick = (e) => { e.stopPropagation(); verLog = !verLog; if (verLog) plegar(false); pintar(); };
     copiar.onclick = async (e) => {
       e.stopPropagation();
