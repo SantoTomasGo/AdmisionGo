@@ -368,3 +368,13 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-envio .at-acciones { flex: 0 0 auto; margin-left: auto; flex-wrap: nowrap; gap: 6px; }
 .at-envio .at-acciones .grande { flex: none; min-height: 36px; padding: 0 16px; font-size: 14px; }
 @media (max-width: 1500px) { .at-envio .at-acciones { justify-content: flex-end; } }
+/* Pestañas de medio con check (29-12-2026). La pestaña activa se une al cuadro de opciones de abajo. */
+.at-barra { gap: 0; }
+.at-medios { gap: 4px; align-items: flex-end; margin: 0; }
+.at-medio { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px; border: 1.5px solid #D3E2DE; border-bottom: 0; border-radius: 10px 10px 0 0; background: #F4F7F6; color: #7b8b88; font: 500 13.5px Roboto, sans-serif; cursor: pointer; user-select: none; }
+.at-medio input { margin: 0; width: 16px; height: 16px; accent-color: #004F45; cursor: pointer; }
+.at-medio.elegido { color: #00362F; background: #fff; }
+.at-medio.activa { position: relative; background: #f3f8f7; border-color: #009C88; color: #004F45; font-weight: 700; }
+.at-medio.activa::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: #f3f8f7; }
+.at-medios .at-enviar-todo { margin: 0 0 4px auto; }
+.at-medios + .at-sub, .at-barra > .at-sub { border-top: 1.5px solid #009C88; border-left: 4px solid #009C88; border-radius: 0 8px 8px 8px; }

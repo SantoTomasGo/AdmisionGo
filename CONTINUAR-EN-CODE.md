@@ -776,3 +776,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Enviar compacto (maqueta en Figma «AdmisionGo · Enviar compacto»): fila 1 = medios + «Ver WhatsApp/Correo» + Enviar todo (las pestañas grandes quedan solo en celular/auto); fila 2 = opciones sin título, Diseño/Estilo como desplegables, «Enviar solo» de WhatsApp en la fila, configuración recomendada como ícono.
 - Barra de abajo en una fila: herramientas chicas a la izquierda y envío a la derecha («Pegar IA»).
 - No probado en vivo.
+- Web 2.13.183: pestañas de medio con su check (WhatsApp Web, WhatsApp del CRM, Correo) en una sola fila; tocar la pestaña muestra sus opciones; se quitó el selector «Ver».

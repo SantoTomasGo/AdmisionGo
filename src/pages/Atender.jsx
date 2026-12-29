@@ -700,12 +700,19 @@ export default function Atender() {
     if (k === 'correo' && n.correo && !medios.web) setCanal('outlook');
   };
   const selectorMedios = !celular && params.get('auto') !== '1' && (
-    <div className="at-medios" role="group" aria-label="Por dónde envías">
-      <span>Envío</span>
-      {[['web', 'whatsapp', 'WhatsApp Web', 'Ficha y texto en tu WhatsApp Web'], ['crm', 'whatsapp', 'WhatsApp del CRM', 'La plantilla del botón verde del CRM, después de tu envío'], ['correo', 'correo', 'Correo', 'Outlook web u Outlook, o copiar para responder']].map(([k, ic, t, d]) => (
-        <button key={k} type="button" aria-pressed={medios[k]} className={medios[k] ? 'on' : ''} title={d} onClick={() => alternarMedio(k)}><span className="at-medio-check">{medios[k] ? '✓' : ''}</span><Icono n={ic} t={16} /> {t}</button>
-      ))}
-      {medios.web && medios.correo && <div className="at-ver" role="tablist" aria-label="Qué mensaje estás viendo"><button type="button" role="tab" aria-selected={canal === 'whatsapp'} className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}>WhatsApp</button><button type="button" role="tab" aria-selected={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}>Correo</button></div>}
+    <div className="at-medios" role="tablist" aria-label="Por dónde envías">
+      {/* 29-12-2026 (Eduardo): una sola fila de pestañas. El check elige si se envía por ese medio; tocar la pestaña
+          muestra sus opciones (WhatsApp del CRM no tiene opciones: su pestaña solo se marca o desmarca). */}
+      {[['web', 'whatsapp', 'WhatsApp Web', 'whatsapp'], ['crm', 'whatsapp', 'WhatsApp del CRM', null], ['correo', 'correo', 'Correo', 'outlook']].map(([k, ic, t, c]) => {
+        const activa = c && canal === c;
+        const ver = () => { if (!c) return alternarMedio(k); if (!medios[k]) alternarMedio(k); else setCanal(c); };
+        return (
+          <div key={k} role={c ? 'tab' : undefined} aria-selected={c ? activa : undefined} className={`at-medio${medios[k] ? ' elegido' : ''}${activa ? ' activa' : ''}`} onClick={ver} title={c ? 'Toca para ver sus opciones' : 'La plantilla del botón verde del CRM, después de tu envío'}>
+            <input type="checkbox" checked={medios[k]} aria-label={`Enviar por ${t}`} onClick={(e) => e.stopPropagation()} onChange={() => alternarMedio(k)} />
+            <Icono n={ic} t={16} /> {t}
+          </div>
+        );
+      })}
       {medios.web && medios.correo && botonTodo}
     </div>
   );
