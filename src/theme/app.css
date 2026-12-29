@@ -880,3 +880,15 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 @media (max-width: 1320px) { .barra-in:has(#barra-slot:not(:empty)) { grid-template-columns: 178px minmax(0, 1fr) minmax(130px, 190px) auto; } }
 @media (max-width: 760px) { .barra-in:has(#barra-slot:not(:empty)) { grid-template-columns: 150px minmax(0, 1fr) 120px auto; } }
 .barra-slot { width: 100%; }
+/* Barra con buscador (29-12-2026): en pantallas anchas la barra usa más ancho para que el menú no se apriete;
+   en pantallas medianas el menú muestra solo íconos, salvo la pestaña abierta. */
+.barra-in:has(#barra-slot:not(:empty)) { max-width: 1900px; }
+.barra-in:has(#barra-slot:not(:empty)) > nav { min-width: 0; overflow: hidden; }
+@media (max-width: 1760px) {
+  .barra-in:has(#barra-slot:not(:empty)) .barra-acciones { min-width: 0; }
+  .barra-in:has(#barra-slot:not(:empty)) .barra-acciones .boton-cache span { display: none; }
+}
+@media (max-width: 1560px) {
+  .barra-in:has(#barra-slot:not(:empty)) nav a:not(.active) span { display: none; }
+  .barra-in:has(#barra-slot:not(:empty)) nav a:not(.active) { padding: 10px 9px; }
+}
