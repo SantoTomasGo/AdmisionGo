@@ -172,3 +172,7 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - Cada cliente recibe un mensaje según su filtro, con su nombre, su carrera, los valores con la promoción vigente y el plazo, y el cierre pidiendo documentos.
 - No se repite: salta a quien ya contactaste en los últimos 3 días (aunque esté en otro filtro), repetidos, bajas y cerrados. Si el cliente te escribió, sí entra.
 - La extensión busca a cada cliente en el CRM, envía y tipifica. La cápsula muestra el filtro, el cliente, el paso y el término estimado. Necesita la pestaña del CRM abierta.
+
+## Aviso «¿Abrir Microsoft Windows Based Script Host?» al actualizar (29-12-2026)
+
+- Al actualizar, la extensión abre la página «Actualizando la extensión Admisión ST». La primera vez marca **«Permitir siempre que santotomasgo.github.io abra este tipo de vínculos»** y presiona **Abrir**. Desde ahí no vuelve a preguntar.

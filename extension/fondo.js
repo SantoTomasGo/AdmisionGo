@@ -598,7 +598,9 @@ async function actualizarConWindows({ forzar = false, responder = null } = {}) {
   }
   registrar({ t: Date.now(), pagina: 'flujo', stage: 'actualizando', detail: 'Windows está descargando la versión nueva' });
   let ayudante = null;
-  try { ayudante = await chrome.tabs.create({ url: 'admisionst://actualizar', active: true }); } catch {}
+  // Se abre desde una página https propia: así Chrome/Edge ofrecen «Permitir siempre» y dejan de preguntar cada vez.
+  try { ayudante = await chrome.tabs.create({ url: 'https://santotomasgo.github.io/AdmisionGo/ext/actualizar.html', active: true }); } catch {}
+  if (!ayudante) { try { ayudante = await chrome.tabs.create({ url: 'admisionst://actualizar', active: true }); } catch {} }
   for (let i = 0; i < 90; i++) {
     await new Promise((r) => setTimeout(r, 2000));
     const nueva = await versionEnDisco();
