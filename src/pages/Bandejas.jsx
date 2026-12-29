@@ -124,9 +124,19 @@ export default function Bandejas() {
     if (!texto) return;
     marcarFoco(k);
     setEstadoWsp((a) => ({ ...a, [k]: 'Preparando en WhatsApp Web…' }));
+    // Tipificar siempre (Eduardo, 29-12-2026): apenas presionas Enviar, la extensión vuelve al CRM, abre el lead,
+    // lo tipifica con este mensaje como nota y cierra la ficha. El envío lo haces tú.
+    window.postMessage({ fuente: 'admision-st', tipo: 'flujo-uno', nombre: l.nombre, telefono: l.telefono, email: '', carrera: l.carrera || '', plantilla: '', wspAuto: false, wspCrm: false, correo: false, correoSolo: false, tipificar: true, cerrar: true }, '*');
     const r = await enviarWhatsApp(l.telefono, texto);
-    setEstadoWsp((a) => ({ ...a, [k]: r.motivo }));
+    setEstadoWsp((a) => ({ ...a, [k]: r.ok ? `${r.motivo} Al enviarlo, se tipifica solo en el CRM.` : r.motivo }));
     await anotar(l, 'Respuesta preparada en WhatsApp Web', `${l.metaCerrada ? 'Ventana de Meta cerrada: se respondió por WhatsApp Web. ' : ''}${r.ok ? 'Mensaje listo en el chat (lo envía el ejecutivo).' : `No se pudo preparar: ${r.motivo}`}\n\n${texto}`);
+  };
+  // Si ya lo enviaste (o lo mandaste por otro lado), tipifica igual: Contactado con el mensaje como nota.
+  const tipificarYa = (l, k) => {
+    const texto = formatoIA(respIA[k] || '');
+    window.postMessage({ fuente: 'admision-st', tipo: 'crm-finalizar', telefono: l.telefono, nombre: l.nombre, estado: 'Contactado', motivo: '', nota: `Respuesta enviada por WhatsApp Web desde AdmisionGo (${new Date().toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })})${texto ? `:\n${texto}` : '.'}` }, '*');
+    setEstadoWsp((a) => ({ ...a, [k]: 'Tipificando en el CRM: Contactado, con el mensaje como nota…' }));
+    anotar(l, 'Tipificado en el CRM', `Contactado (WhatsApp Web)${texto ? `\n\n${texto}` : ''}`);
   };
   const copiarIA = async (l, destino) => {
     const texto = contextoIA(l, { mimir: mimir.programas || [], ejecutivo: perfil?.nombre || '', anonimo });
@@ -222,11 +232,12 @@ export default function Bandejas() {
         {estadoWsp[k] && abierto[k] !== 'wsp' && <p className="bj-nota">{estadoWsp[k]}</p>}
         {abierto[k] === 'wsp' && (
           <div className="bj-wsp">
-            <p>1) En la IA copia solo el mensaje sugerido · 2) presiona «Pegar lo copiado» (corrige ** a * y separa los bloques) · 3) revisa · 4) «Preparar en WhatsApp Web». No se envía solo: tú presionas Enviar. Queda anotado en su historial.</p>
+            <p>1) En la IA copia solo el mensaje sugerido · 2) presiona «Pegar lo copiado» (corrige ** a * y separa los bloques) · 3) revisa · 4) «Preparar en WhatsApp Web». No se envía solo: tú presionas Enviar. Al enviarlo, se tipifica solo en el CRM y queda anotado en su historial.</p>
             <textarea rows={7} value={respIA[k] || ''} onChange={(e) => setRespIA((a) => ({ ...a, [k]: e.target.value }))} placeholder="Pega aquí la respuesta de la IA (Ctrl+V) o escríbela" />
             <div className="bj-acc">
               <button type="button" className="btn" onClick={() => pegarIA(k)}>📋 Pegar lo copiado</button>
               <button type="button" className="btn pri" disabled={!respIA[k]?.trim()} onClick={() => prepararWsp(l, k)}>Preparar en WhatsApp Web</button>
+              <button type="button" className="btn" title="Si ya lo enviaste: deja el lead como Contactado en el CRM con este mensaje como nota" onClick={() => tipificarYa(l, k)}>Ya lo envié: tipificar en CRM</button>
               {estadoWsp[k] && <small>{estadoWsp[k]}</small>}
             </div>
           </div>

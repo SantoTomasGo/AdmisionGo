@@ -131,3 +131,8 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 
 - Corregido: el actualizador podía quedar dañado (una sola línea) si dos actualizaciones corrían a la vez, y dejaba de bajar versiones. Ahora se escribe aparte y recién ahí reemplaza al anterior.
 - Si tu cápsula sigue en una versión vieja: abre https://santotomasgo.github.io/AdmisionGo/ext/ y ejecuta **instalar-admision.bat** una vez. Después se actualiza sola.
+
+## Respuestas de Claude en Bandejas: siempre se tipifican (29-12-2026)
+
+- «Preparar en WhatsApp Web» deja programado el flujo: apenas presionas Enviar, la extensión vuelve al CRM, abre el lead, lo tipifica con el mensaje como nota y cierra la ficha.
+- Si ya lo enviaste antes (o por otro lado), usa **«Ya lo envié: tipificar en CRM»**: deja el lead como Contactado con el mensaje como nota.
