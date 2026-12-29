@@ -872,7 +872,7 @@ export default function Atender() {
     </section>
   ) : null;
   const filaCompartidos = mensajesCompartidos.length ? <nav className="at-compartidos" aria-label="Mensajes compartidos entre troncal y remarketing">{grupo('Compartidos · Troncal y Remarketing', 'compartido', mensajesCompartidos)}</nav> : null;
-  const colTroncal = <nav className="at-col at-mensajes" aria-label="Mensajes troncales">{promoUI}{grupo('Troncal', 'troncal', mensajesTroncal)}</nav>;
+  const colTroncal = <nav className="at-col at-mensajes" aria-label="Mensajes troncales">{promoUI}{tipo === 'propuesta' && campana?.interno && <aside className="at-cotiza-interno at-interno-izq" aria-label="Cómo se ingresa en el sistema"><b>⚠ Solo para ti · en el sistema</b><p>{campana.interno.replace(/^OJO:\s*/i, '').replace(/^./, (x) => x.toUpperCase())}</p><p>Al cliente, en cambio, la cotización le muestra los valores con el {campana.porcentaje}% y el mensaje explica el plazo de la promoción.</p></aside>}{grupo('Troncal', 'troncal', mensajesTroncal)}</nav>;
 
   // Cotización: protagonista de la columna derecha (arriba de Remarketing). Con propuesta activa muestra
   // valores, descuentos y ahorro; si no, un acceso directo para cotizar la carrera elegida.
@@ -890,7 +890,7 @@ export default function Atender() {
       {/* Cerrar en el mismo lugar donde estaba «Abrir cotizador» (Eduardo, 23-12-2026): vuelve al mensaje anterior. */}
       <button type="button" className="btn at-cotiza-cerrar" onClick={cerrarCotizador}><Icono n="flecha" t={15} /> Cerrar cotizador</button>
       <div className="at-cotiza-paso"><span className="at-cotiza-n">1</span> Elige las condiciones</div>
-      {campana && <div className="at-cotiza-camp"><span><b>Campaña {campana.porcentaje}%</b> · {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}</span>{!campana.interno && Number(cond.descArancel) !== campana.porcentaje && <button type="button" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar</button>}<small>{campana.condicion}</small>{campana.interno && <p className="at-cotiza-interno">⚠ {campana.interno} La oferta del {campana.porcentaje}% ya va escrita en el mensaje al cliente.</p>}</div>}
+      {campana && <div className="at-cotiza-camp"><span><b>Campaña {campana.porcentaje}%</b> · {fechaCorta(campana.desde)} al {fechaCorta(campana.hasta)}</span>{Number(cond.descArancel) !== campana.porcentaje && <button type="button" onClick={() => setCond({ ...cond, descArancel: String(campana.porcentaje) })}>Aplicar</button>}<small>{campana.condicion}</small></div>}
       {valor && <div className="at-cotiza-desc">
         <h4>Descuento en arancel</h4>
         {DESC.aplica(valor) ? <>

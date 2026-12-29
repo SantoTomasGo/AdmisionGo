@@ -201,9 +201,9 @@ export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaj
   if (dur) l.push(`⏱️ Duración: ${dur}`);
   l.push('');
   if (k) {
-    l.push(`💳 *Valores ${k.anio}*`);
     // Descuento protagonista (Eduardo, 29-12-2026): el porcentaje va en su propia línea, antes de los valores.
-    if (k.da || k.dm) l.push(`🔥 *${[k.da ? `${k.da}% DE DESCUENTO EN TU ARANCEL` : '', k.dm ? `${k.dm}% EN LA MATRÍCULA` : ''].filter(Boolean).join(' + ')}* 🔥`);
+    if (k.da || k.dm) l.push(`🔥 *${[k.da ? `${k.da}% DE DESCUENTO EN TU ARANCEL` : '', k.dm ? `${k.dm}% EN LA MATRÍCULA` : ''].filter(Boolean).join(' + ')}* 🔥`, '');
+    l.push(`💳 *Valores ${k.anio}*`);
     if (k.matricula != null) l.push(`• Matrícula: ${k.dm ? `*${pesos(k.matriculaFinal)}* ~${pesos(k.matricula)}~ (-${k.dm}%)` : pesos(k.matricula)}`);
     if (k.arancel != null) l.push(`• Arancel anual: ${k.da ? `*${pesos(k.arancelFinal)}* ~${pesos(k.arancel)}~ (-${k.da}%)` : pesos(k.arancel)}`);
     if (k.cuota) l.push(`• *Mensualidad: ${k.cuotas} cuotas de ${pesos(k.cuota)}* aprox.`);

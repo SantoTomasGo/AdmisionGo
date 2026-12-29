@@ -477,3 +477,8 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-saludo-par { display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px; border: 1px solid #D3E7E2; border-radius: 9px; background: linear-gradient(180deg, #F4FAF8, #EAF4F1); white-space: nowrap; }
 .at-saludo-par .at-check { padding: 2px 8px; margin: 0; }
 .at-saludo-par .at-check + .at-check { border-left: 1px solid #D3E7E2; }
+/* Aviso interno de la promoción en la zona izquierda del cotizador (29-12-2026). */
+.at-interno-izq { flex-shrink: 0; margin: 0 0 8px; padding: 9px 11px; border: 1px solid #F6C9BC; border-left: 4px solid #F26549; border-radius: 10px; background: #FFF6F3; font-size: 12.5px; line-height: 1.35; color: #00362F; }
+.at-interno-izq b { display: block; margin-bottom: 3px; font: 700 12px/1.2 var(--fuente-condensada); letter-spacing: .3px; color: #C8432A; text-transform: uppercase; }
+.at-interno-izq p { margin: 0 0 4px; }
+.at-interno-izq p:last-child { margin: 0; color: #4C5A57; }
