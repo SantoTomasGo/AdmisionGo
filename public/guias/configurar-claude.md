@@ -77,7 +77,7 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 
 - Todo mensaje cierra invitando a comenzar la matrícula: «¿Comenzamos tu proceso de matrícula? Te guío paso a paso.».
 - Cuando el cliente ya tiene claros carrera y valores, se piden los documentos: «Envíame por aquí tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media, y yo gestiono tu matrícula.» (en continuidad se agrega el certificado de título técnico con su concentración de notas).
-- No se ofrecen llamadas. Tono serio y profesional, sin caritas.
+- No se ofrecen llamadas. Tono serio y profesional: **sin emojis ni emoticones** (AdmisionGo los quita solo de todos los mensajes al cliente).
 - AdmisionGo no deja enviar ni copiar un mensaje que tenga un dato sin completar, como «[carrera]».
 
 ## Becas, convenios y descuentos internos (29-12-2026)
