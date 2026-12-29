@@ -1004,3 +1004,11 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .ps-lista b small { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #004F45; color: #fff; font-size: 12px; }
 .ps-lista span:not(.ps-n) { font-size: 13px; color: #4b6b66; }
 .ps-n { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #F26549; color: #fff; font-weight: 700; }
+
+/* Mi cuenta en dos columnas: datos a la izquierda, instalar extensión y video a la derecha (29-12-2026) */
+.mc-ancho { max-width: 1500px; width: 100%; }
+.mc-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.mc-izq { min-width: 0; }
+.mc-der { min-width: 0; }
+.mc-der .panel { margin-top: 0; }
+@media (max-width: 1100px) { .mc-dos { grid-template-columns: 1fr; } .mc-der { order: -1; } }

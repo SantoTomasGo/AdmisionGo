@@ -70,9 +70,10 @@ export default function MiCuenta() {
   }
 
   return (
-    <div className="col angosto">
+    <div className="col mc-ancho">
       <h1>Mi cuenta</h1>
-      <InstalarExtension />
+      <div className="mc-dos">
+      <div className="mc-izq">
       <section className="panel">
         <h2>Mis datos para la firma</h2>
         <div className="dos"><label>Nombre y apellido<input value={p.nombre ?? ''} onChange={set('nombre')} /></label><label>Cargo<input value={p.cargo ?? ''} onChange={set('cargo')} /></label></div>
@@ -118,6 +119,9 @@ export default function MiCuenta() {
           </div>
         </section>
       )}
+      </div>
+      <aside className="mc-der"><InstalarExtension /></aside>
+      </div>
     </div>
   );
 }

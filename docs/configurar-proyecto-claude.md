@@ -176,3 +176,7 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 ## Aviso «¿Abrir Microsoft Windows Based Script Host?» al actualizar (29-12-2026)
 
 - Al actualizar, la extensión abre la página «Actualizando la extensión Admisión ST». La primera vez marca **«Permitir siempre que santotomasgo.github.io abra este tipo de vínculos»** y presiona **Abrir**. Desde ahí no vuelve a preguntar.
+
+## Mi cuenta en dos columnas (29-12-2026)
+
+- En **Mi cuenta**, tus datos y preferencias quedan a la izquierda y «Instalar la extensión» con el video, a la derecha. En pantallas angostas se apilan.
