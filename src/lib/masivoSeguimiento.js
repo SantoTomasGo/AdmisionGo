@@ -43,7 +43,9 @@ export function mensajeSeguimiento(p, ctx = 'todos', { ejecutivo = '', promo = t
   l[0] = `${l[0].replace(/\.$/, '')}: ${ap}`;
   if (v?.pct && v.cuota) l.push(`Hasta el *${v.hasta}* sigue la promoción de *${v.pct}% de descuento en el arancel*: quedarías en *${v.cuotas} cuotas de ${v.cuota}* aprox.${v.matricula ? `, más matrícula de ${v.matricula}` : ''}. Es con contrato firmado y pagado dentro del plazo${v.dias != null ? `; quedan ${v.dias} día${v.dias === 1 ? '' : 's'}` : ''}.`);
   else if (v?.pct) l.push(`Hasta el *${v.hasta}* sigue la promoción de *${v.pct}% de descuento en el arancel*, con contrato firmado y pagado dentro del plazo.`);
-  l.push(`¿Avanzamos con tu matrícula? Envíame por aquí ${DOCUMENTOS} y yo la gestiono.`);
+  // Documentos solo si ya avanzó; si no, se invita a responder (29-12-2026).
+  const listo = ['documentacion', 'postulando', 'cotizado', 'interesado'].includes(ctx) || ['documentacion', 'postulando', 'cotizado', 'interesado'].includes(p.estado);
+  l.push(listo ? `¿Avanzamos con tu matrícula? Envíame por aquí ${DOCUMENTOS} y yo la gestiono.` : '¿Te interesa avanzar? Respóndeme y te explico los pasos para asegurar tu cupo. Todo el proceso es en línea y te acompaño en cada uno.');
   return l.join('\n\n');
 }
 

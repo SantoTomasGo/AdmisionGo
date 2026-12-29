@@ -849,3 +849,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Web 2.13.247: Atender, soloAdjuntos sin ficha → documento.conTexto=true (malla PDF con caption en un envío).
 - Web 2.13.248 / extensión 3.0.175: App.jsx guarda ejemplo renderizado (ejemploPlantilla con Camila y perfil) en st-admision-plantillas; recorrido preguntarGestiones vistaMsg muestra la vista previa bajo cada plantilla.
 - Web 2.13.249: correo.js Destacado, franja TU CARRERA #E3F1EE con título #004F45 en mayúsculas escritas (Outlook ignoraba text-transform y recoloreaba el verde oscuro).
+- Web 2.13.250: plantillas.js pedirDocumentos({directo}) + avanzado(estado) + invitar_avanzar; «Remarketing · Comenzar matrícula» usa {{invitar_avanzar}}; masivoSeguimiento pide documentos solo en etapas avanzadas; proyectoClaude: no pedir documentos en primer contacto; correo.js pie claro (#F5F8F7).

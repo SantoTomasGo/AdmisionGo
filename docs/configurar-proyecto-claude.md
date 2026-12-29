@@ -228,3 +228,10 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.248 / extensión 3.0.175) En «Iniciar masivo», sección 3, bajo cada plantilla se ve el mensaje: el que tienes en AdmisionGo, o un ejemplo con «Camila» si eliges otra plantilla.
 
 - (Web 2.13.249) Correo diseño «Destacado»: la franja «TU CARRERA» es clara (verde muy suave, nombre en verde oscuro y mayúsculas escritas), para que se vea igual en la vista previa y en Outlook.
+
+## Cierre según la etapa del cliente (29-12-2026, web 2.13.250)
+
+- Primer contacto o cliente que no ha respondido: no se piden documentos. Se cierra con «¿Te interesa avanzar? Respóndeme y te explico los pasos para asegurar tu cupo. Todo el proceso es en línea y te acompaño en cada uno.»
+- Plantillas que informan requisitos: «Cuando decidas avanzar, la matrícula se hace en línea: solo necesitas tu cédula de identidad, tu licencia y tu concentración de notas…».
+- Solo con el cliente interesado, cotizado, postulando o en documentación se piden directo: «Envíame por aquí tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media, y yo gestiono tu matrícula.»
+- El pie del correo («Recibes este correo…») tiene fondo claro en todos los diseños.

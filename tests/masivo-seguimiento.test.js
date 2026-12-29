@@ -48,3 +48,13 @@ describe('malla pendiente (29-12-2026)', () => {
     expect(mallaPendiente(lista, g).map((p) => p.id)).toEqual(['a']);
   });
 });
+
+import { pedirDocumentos, avanzado } from '../src/lib/plantillas.js';
+describe('cierre según la etapa (29-12-2026)', () => {
+  it('no exige documentos en primer contacto', () => {
+    expect(avanzado('nuevo')).toBe(false);
+    expect(avanzado('cotizado')).toBe(true);
+    expect(pedirDocumentos(null, { directo: false })).toMatch(/^Cuando decidas avanzar/);
+    expect(pedirDocumentos(null)).toMatch(/^Envíame por aquí/);
+  });
+});

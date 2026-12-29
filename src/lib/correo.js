@@ -91,7 +91,7 @@ ${carrera ? `<tr><td bgcolor="#E3F1EE" style="background:#E3F1EE;padding:22px 40
 ${llamado}
 ${adjunto('#D7E3DF')}
 ${firmaHtml('#F26549')}
-${pie('#00362F', '#B9DCD5')}`, 'border-radius:12px;overflow:hidden');
+${pie('#F5F8F7', '#4A5753')}`, 'border-radius:12px;overflow:hidden');
   }
   if (estilo === 'carta') {
     // Carta personal: sin banner publicitario; franja verde fina con el logo, texto amplio y firma destacada.
@@ -135,7 +135,7 @@ ${imgBanner ? `<tr><td style="padding:0;line-height:0">${imgBanner}</td></tr>` :
 <tr><td style="padding:4px 40px 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#E6F2EF" style="background:#E6F2EF;border-radius:8px;padding:16px 20px;${F};font-size:14px;line-height:1.5;color:#00362F"><b>¿Conversamos?</b> Responde este correo y te ayudo a avanzar con tu postulación.</td></tr></table></td></tr>
 ${adjunto('#D7E3DF')}
 ${firmaHtml('#004F45')}
-${pie('#00362F', '#B9DCD5')}`, 'border-radius:8px;overflow:hidden');
+${pie('#F5F8F7', '#4A5753')}`, 'border-radius:8px;overflow:hidden');
   }
   if (estilo === 'academico') {
     // Académico: sobrio, tipo carta institucional; filete doble verde, sin banner y firma formal.

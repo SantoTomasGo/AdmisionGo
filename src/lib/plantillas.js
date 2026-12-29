@@ -108,10 +108,17 @@ export function requisitosMatricula(carrera = null, institucion = carrera?.insti
   return l;
 }
 
-export function pedirDocumentos(carrera = null) {
+// Cierre según la etapa (Eduardo, 29-12-2026: «un correo de la nada pidiendo documentos sensibles se lee agresivo»).
+// Los documentos se piden directo solo cuando el cliente ya avanzó (interesado, cotizado, postulando, documentación).
+// En el primer contacto se informa qué se necesita, sin exigirlo, o se invita a responder para avanzar.
+export const ETAPAS_AVANZADAS = ['interesado', 'cotizado', 'postulando', 'documentacion'];
+export const avanzado = (estado) => ETAPAS_AVANZADAS.includes(String(estado || '').toLowerCase());
+export function pedirDocumentos(carrera = null, { directo = true } = {}) {
   const extra = carrera?.continuidad_estudios ? ', y tu certificado de título técnico con su concentración de notas' : '';
+  if (!directo) return `Cuando decidas avanzar, la matrícula se hace en línea: solo necesitas tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media${extra}, y yo te acompaño en cada paso.`;
   return `Envíame por aquí tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media${extra}, y yo gestiono tu matrícula.`;
 }
+export const INVITAR_AVANZAR = '¿Te interesa avanzar? Respóndeme y te explico los pasos para asegurar tu cupo. Todo el proceso es en línea y te acompaño en cada uno.';
 
 export function construirContexto({ postulante = {}, carrera = null, valores = [], perfil = {}, beneficios = [] } = {}) {
   const valor = elegirValor(valores, { sede: postulante.sede, jornada: postulante.jornada });
@@ -158,7 +165,8 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
     ficha_carrera_corta: fichaCarrera(carrera, true),
     documentos_matricula: docs.map((d) => `- ${d}`).join('\n'),
     // Cierre de venta (Eduardo, 29-12-2026): pedir los documentos para que el ejecutivo gestione la matrícula.
-    pedir_documentos: pedirDocumentos(carrera),
+    pedir_documentos: pedirDocumentos(carrera, { directo: avanzado(postulante.estado) }),
+    invitar_avanzar: avanzado(postulante.estado) ? pedirDocumentos(carrera) : INVITAR_AVANZAR,
     beneficios_resumen: benef.length
       ? benef.map((b) => `• ${b.nombre}${b.estado !== 'verificado' ? ' (por confirmar)' : ''}`).join('\n')
       : '• Gratuidad, becas y créditos del Estado: postulación vía FUAS en portal.beneficiosestudiantiles.cl\n• Beneficios internos de Santo Tomás: te confirmo cuáles aplican a tu caso.',
