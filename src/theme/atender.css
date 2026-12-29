@@ -473,3 +473,7 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
   .at:has(> .at-compartidos) > .at-centro { grid-row: 2 / 4; grid-column: 3; }
   .at:has(> .at-compartidos) > .pg { grid-row: 2 / 4; grid-column: 4; }
 }
+/* Saludo y presentación juntos (29-12-2026): una sola cápsula sutil, en la misma fila. */
+.at-saludo-par { display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px; border: 1px solid #D3E7E2; border-radius: 9px; background: linear-gradient(180deg, #F4FAF8, #EAF4F1); white-space: nowrap; }
+.at-saludo-par .at-check { padding: 2px 8px; margin: 0; }
+.at-saludo-par .at-check + .at-check { border-left: 1px solid #D3E7E2; }
