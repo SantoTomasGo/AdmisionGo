@@ -313,7 +313,7 @@ export default function Bandejas() {
           {/* Tres láminas en columnas (Eduardo, 29-12-2026): solo los pasos con clientes; lo listo y lo que no se toca, al pie. */}
           <div className="bj-laminas">
             {plan.pasos.filter((p) => p.clientes.length > 0).map((p, i) => (
-              <button type="button" key={p.id} className="bj-lamina" onClick={() => setFiltro(p.id)} title="Ver estos clientes">
+              <button type="button" key={p.id} className="bj-lamina" onClick={() => { setFiltro(p.id); setTimeout(() => document.getElementById('bj-filtro')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }} title="Ver estos clientes">
                 <span className="bj-lamina-paso">Paso {i + 1}</span>
                 <b className="bj-lamina-n">{p.clientes.length}</b>
                 <span className="bj-lamina-t">{p.titulo}</span>
