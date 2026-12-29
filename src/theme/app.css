@@ -892,3 +892,9 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
   .barra-in:has(#barra-slot:not(:empty)) nav a:not(.active) span { display: none; }
   .barra-in:has(#barra-slot:not(:empty)) nav a:not(.active) { padding: 10px 9px; }
 }
+/* Cuentas de Claude (Mi cuenta, 29-12-2026). */
+.cc .cc-fila { display: grid; gap: 6px; margin: 6px 0; }
+.cc .cc-alt { grid-template-columns: minmax(140px, 1fr) minmax(220px, 2fr) auto auto; align-items: center; }
+.cc .cc-alt small { color: var(--texto-suave, #5c666f); white-space: nowrap; }
+.at-claude-destinos { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 760px) { .cc .cc-alt { grid-template-columns: 1fr; } }

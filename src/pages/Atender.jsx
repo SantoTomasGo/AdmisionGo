@@ -22,7 +22,8 @@ import { usarRecomendadas } from '../lib/preferencias.js';
 import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
 import { textoAHtmlRico, textoLimpio, htmlSimple, htmlAPng, imagenesEnLinea, blobADataUrl, fondoOpaco, paraOutlook } from '../lib/copiarCorreo.js';
 import { enviarWhatsApp, puedeCompartir, compartirEnCelular, leerChatWsp } from '../lib/whatsapp.js';
-import { consultaParaClaude, urlProyecto } from '../lib/proyectoClaude.js';
+import { consultaParaClaude } from '../lib/proyectoClaude.js';
+import { PieClaude } from '../components/BotonClaude.jsx';
 import { cargarMalla } from '../lib/malla.js';
 import { encontrarCarrera, esOnline } from '../lib/carreras.js';
 import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES, primerNombre, busquedaTelefono } from '../lib/formato.js';
@@ -703,12 +704,6 @@ export default function Atender() {
     const texto = consultaParaClaude({ nombre: cli.nombre, carrera: carrera?.nombre || '', canal, yaHablamosHoy: saludoReciente, borrador: editado ?? '', mensajes });
     setClaude({ cargando: false, texto, motivo, leidos: mensajes.length });
   }
-  async function copiarYAbrirClaude() {
-    if (!(await copiarTexto(claude.texto))) return avisar('No se pudo copiar. Revisa el permiso del portapapeles.');
-    window.open(urlProyecto() || 'https://claude.ai/new', '_blank', 'noopener');
-    setClaude(null);
-    avisar('Consulta copiada. En Claude pega con Ctrl+V y presiona Enter. Después copia la respuesta y aquí usa «📋 Pegar IA».');
-  }
   async function pdf() {
     const p = await registrar('sistema');
     if (!p) return;
@@ -1079,7 +1074,7 @@ export default function Atender() {
         {claude.cargando ? <p>Leyendo el chat en WhatsApp Web…</p> : <>
           {claude.motivo && <small>{claude.motivo}{!claude.leidos ? ' Pega el chat donde dice «PEGA AQUÍ».' : ''}</small>}
           <textarea value={claude.texto} onChange={(e) => setClaude({ ...claude, texto: e.target.value })} rows={10} />
-          <div className="at-claude-pie"><button type="button" className="btn pri" onClick={copiarYAbrirClaude}>Copiar y abrir {urlProyecto() ? 'mi Proyecto' : 'Claude'}</button><small>Sin teléfonos, correos ni RUT.</small></div>
+          <div className="at-claude-pie"><PieClaude texto={claude.texto} alListo={() => { setClaude(null); avisar('Consulta copiada. En Claude pega con Ctrl+V y presiona Enter. Después copia la respuesta y aquí usa «📋 Pegar IA».'); }} alFallar={() => avisar('No se pudo copiar. Revisa el permiso del portapapeles.')} /><small>Sin teléfonos, correos ni RUT.</small></div>
         </>}
       </div>}
       <div className="at-acciones">

@@ -5,6 +5,7 @@ import { firmaInstitucional } from '../lib/firma.js';
 import { exportarRespaldo, importarRespaldo, resumenRespaldo } from '../lib/datos-local.js';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
+import CuentasClaude from '../components/CuentasClaude.jsx';
 import { exportarPreferencias, aplicarPreferencias, usarRecomendadas, mantenerPropias, origenPreferencias } from '../lib/preferencias.js';
 
 export default function MiCuenta() {
@@ -91,6 +92,7 @@ export default function MiCuenta() {
           <button className="btn pri" onClick={guardar}><Icono n="guardar" t={16} /> Guardar</button>
         </div>
       </section>
+      <CuentasClaude />
       {modoLocal && (
         <section className="panel">
           <h2>Estilo y preferencias de WhatsApp y correo</h2>

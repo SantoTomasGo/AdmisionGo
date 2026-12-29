@@ -156,3 +156,30 @@ export function consultaParaClaude({ nombre = '', carrera = '', canal = 'whatsap
   if (borrador.trim()) l.push('', 'Mi borrador actual (mejóralo si sirve):', ocultar(borrador.trim()));
   return l.join('\n');
 }
+
+// Cuentas alternativas de Claude (Eduardo, 29-12-2026): si se acaban los mensajes de una cuenta o un ejecutivo usa
+// Claude gratis (sin Proyectos), cada ejecutivo guarda otras direcciones en Mi cuenta. Se guardan en su navegador.
+export const CLAVE_CUENTAS = 'st-claude-cuentas';
+export function cuentasClaude() {
+  try { const l = JSON.parse(localStorage.getItem(CLAVE_CUENTAS) || '[]'); return Array.isArray(l) ? l.filter((c) => c?.url) : []; } catch { return []; }
+}
+export function guardarCuentasClaude(lista) {
+  try { localStorage.setItem(CLAVE_CUENTAS, JSON.stringify((lista || []).map((c) => ({ nombre: String(c.nombre || '').trim(), url: String(c.url || '').trim() })).filter((c) => c.url))); } catch { /* sin almacenamiento */ }
+}
+export const esProyectoClaude = (url) => /claude\.ai\/project\//i.test(String(url || ''));
+// Lugares donde abrir la consulta: el proyecto principal y las cuentas alternativas.
+export function destinosClaude() {
+  return [{ nombre: 'mi Proyecto', url: urlProyecto() }, ...cuentasClaude().map((c, i) => ({ nombre: c.nombre || `Cuenta ${i + 2}`, url: c.url }))];
+}
+// Un chat sin Proyecto no tiene los archivos: se le pegan las instrucciones y los datos clave antes de la consulta.
+export function consultaPara(destino, consulta, perfil = {}) {
+  if (esProyectoClaude(destino?.url)) return consulta;
+  return [
+    masculino(instrucciones({ ejecutivo: perfil.nombre, cargo: perfil.cargo })),
+    masculino(campanaYBeneficios()),
+    masculino(escuelasYReglas()),
+    '---',
+    consulta,
+  ].join('\n\n');
+}
+export { default as guiaConfigurarClaude } from '../../docs/configurar-proyecto-claude.md?raw';
