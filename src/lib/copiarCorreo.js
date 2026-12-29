@@ -69,3 +69,32 @@ export async function htmlAPng(html, ancho = 700) {
   const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.scale(k, k); x.drawImage(img, 0, 0);
   return new Promise((ok) => c.toBlob(ok, 'image/png'));
 }
+
+// Outlook instalado aplana la transparencia de los PNG a blanco: el logo blanco quedaba como un cuadro blanco.
+// Para copiar, el logo se dibuja sobre el mismo verde de la banda.
+export async function fondoOpaco(blob, color = '#004F45') {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+    const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const x = c.getContext('2d'); x.fillStyle = color; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0);
+    return c.toDataURL('image/png');
+  } finally { URL.revokeObjectURL(url); }
+}
+
+// Outlook (Word) ignora el color y la letra puestos en la celda: se copian a un <span> alrededor del texto.
+export function paraOutlook(html) {
+  const doc = new DOMParser().parseFromString(String(html), 'text/html');
+  const props = ['color', 'font-family', 'font-size', 'font-weight', 'letter-spacing', 'line-height'];
+  for (const el of doc.body.querySelectorAll('[style]')) {
+    const st = props.map((p) => [p, el.style.getPropertyValue(p)]).filter(([, v]) => v);
+    if (!st.length) continue;
+    for (const n of [...el.childNodes]) {
+      if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+      const sp = doc.createElement('span');
+      sp.setAttribute('style', st.map(([p, v]) => `${p}:${v}`).join(';'));
+      n.replaceWith(sp); sp.appendChild(n);
+    }
+  }
+  return doc.body.innerHTML;
+}
