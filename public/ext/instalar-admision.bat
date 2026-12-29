@@ -59,6 +59,10 @@ rem Marca para la extension: esta carpeta la mantiene al dia el actualizador de 
 rem Actualizador local: baja siempre el instalador mas nuevo y lo ejecuta (pasa "/silencioso" si viene de la tarea)
 rem La redireccion va AL PRINCIPIO (>>"%ACT%" echo ...): al final, "1>>" o "2>>" se leen como redireccion y se pierde el texto.
 set "ACT=%BASE%\actualizar-admision.bat"
+rem Se escribe completo en un archivo aparte y recien ahi reemplaza al actual (29-12-2026: si dos actualizaciones
+rem corrian a la vez, el actualizador quedaba con una sola linea y dejaba de actualizar).
+set "ACTF=%ACT%"
+set "ACT=%BASE%\actualizar-admision.nuevo"
 >"%ACT%" echo @echo off
 >>"%ACT%" echo title Admision Santo Tomas
 >>"%ACT%" echo del /q "%%TEMP%%\instalar-admision.bat" 2^>nul
@@ -72,6 +76,8 @@ set "ACT=%BASE%\actualizar-admision.bat"
 >>"%ACT%" echo echo.
 >>"%ACT%" echo echo   No se pudo descargar desde GitHub. Vuelve a intentarlo en unos minutos.
 >>"%ACT%" echo timeout /t 8 ^>nul
+for %%Z in ("%ACT%") do if %%~zZ GTR 300 move /y "%ACT%" "%ACTF%" >nul
+set "ACT=%ACTF%"
 
 rem Registro compartido entre Edge y Chrome + acceso directo AdmisionGo con su icono oficial (23-12-2026).
 rem Se repite en cada actualizacion: asi autoriza tambien los navegadores donde se cargue la extension despues.

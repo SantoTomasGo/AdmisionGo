@@ -126,3 +126,8 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 
 - **⚙ Configurar masivo**: solo abre las opciones del masivo (qué leads, por qué medio, ritmo). No envía nada.
 - **▶ Iniciar masivo**: parte el envío con esa configuración; recorre los leads uno por uno, envía y tipifica. Mientras corre cambia a «⏸ Pausar masivo» / «▶ Seguir masivo».
+
+## Si la extensión no se actualiza (29-12-2026)
+
+- Corregido: el actualizador podía quedar dañado (una sola línea) si dos actualizaciones corrían a la vez, y dejaba de bajar versiones. Ahora se escribe aparte y recién ahí reemplaza al anterior.
+- Si tu cápsula sigue en una versión vieja: abre https://santotomasgo.github.io/AdmisionGo/ext/ y ejecuta **instalar-admision.bat** una vez. Después se actualiza sola.
