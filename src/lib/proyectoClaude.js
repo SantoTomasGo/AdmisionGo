@@ -10,9 +10,10 @@ import campanaDatos from '../../data/catalogo/descuentos-campana-dic-2026.json';
 import catalogoOnline from '../../data/catalogo/sede-online-2027-mimir.json';
 import { guiaParaCliente } from './guiaCliente.js';
 import { tramoVigente, fechaCorta } from './campana.js';
-import { masculino } from './formato.js';
+import { masculino, normalizarTexto } from './formato.js';
 import { respuestasCliente } from '../components/RespuestasCliente.jsx';
 import { becodeParaProyecto } from './becode.js';
+import guiaVenta from '../../docs/guia-de-venta-claude.md?raw';
 
 export const CLAVE_URL = 'st-proyecto-claude';
 // Proyecto «AdmisionGo · Consultas de clientes» creado en claude.ai el 29-12-2026 con las instrucciones y los archivos
@@ -48,6 +49,10 @@ Eres el asistente de ${yo}${cargo ? `, ${cargo}` : ', Ejecutivo de Admisión'} d
 8. Títulos y cargos siempre en masculino genérico: «Ingeniero en…», «Técnico en…», «Contador Auditor».
 9. Horas en formato 24 h (15:30, nunca 3:30 pm).
 10. Si lo atendió otro asesor antes, preséntate como nuevo ejecutivo y retoma sin culpar a nadie. No repitas ofertas antiguas de otros asesores: trátalas como vencidas.
+
+## Venta (lo más importante)
+- Sigue el archivo «guía de venta»: identifica la etapa del cliente y su objeción, responde con un dato concreto y avanza siempre al siguiente paso (que te envíe sus documentos para gestionar la matrícula).
+- Usa el CONTEXTO COMERCIAL que viene en cada consulta (valores de su carrera con la promoción, plazo y días que quedan, etapa). Esos valores mandan sobre cualquier ejemplo.
 
 ## Cómo escribo (estilo WhatsApp de ${yo})
 - Español de Chile, cercano, cálido y profesional. Tuteo. Frases cortas.
@@ -138,13 +143,65 @@ export function archivosProyecto({ perfil = {}, mimir = [] } = {}) {
   f.push(['06-catalogo-y-valores-2027.md', catalogoYValores()], ['07-plantillas-de-mensajes.md', plantillasParaProyecto()]);
   const det = fichasDetalle(mimir);
   if (det) f.push(['08-fichas-detalladas.md', det]);
-  f.push(['09-beneficios-internos.md', becodeParaProyecto()]);
+  f.push(['09-beneficios-internos.md', becodeParaProyecto()], ['10-guia-de-venta.md', masculino(guiaVenta)]);
   return f;
 }
 
 // Lo que se pega en el Proyecto desde Enviar: la conversación completa (sin teléfonos, correos ni RUT) y el contexto.
 const ocultar = (t) => String(t || '').replace(/(\+?56)?\s?9[\s\d]{8,10}/g, '[teléfono]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[correo]').replace(/\b\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b/g, '[RUT]');
 const fechaCorta24 = (iso) => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); };
+// Contexto comercial para cada consulta (Eduardo, 29-12-2026: «les falta contexto y orientación comercial»).
+// Va con la consulta: valores de SU carrera con la promoción, plazo y días que quedan, en qué etapa está el cliente
+// según el chat y qué paso de venta toca. Todo con datos de AdmisionGo; nada inventado.
+const ETAPAS = [
+  ['no_interesado', /(no (me )?interesa|ya no|no gracias|estoy estudiando|me matricul[eé]|otra (universidad|instituci[oó]n)|no puedo por ahora)/i, 'Pide no seguir o ya decidió otra cosa: agradece, deja la puerta abierta en una línea y no insistas.'],
+  ['precio', /(precio|valor|cu[aá]nto (sale|cuesta|es)|arancel|mensualidad|cuota|caro|plata|pagar|descuento)/i, 'Objeción o pregunta de precio: da la mensualidad con la promoción (no solo el arancel anual), el ahorro y la fecha límite; luego pide los documentos.'],
+  ['financiamiento', /(beca|cae|cr[eé]dito|gratuidad|fuas|financ|convenio|funcionari|pensionad)/i, 'Pregunta por financiamiento: explica CAE/FUAS y becas internas según el archivo de beneficios; si un beneficio no es compatible, compáralo con la promoción y di cuál le conviene.'],
+  ['tiempo', /(tiempo|horario|trabajo|turno|clases|en vivo|asincr|cu[aá]ntas horas|compatib)/i, 'Duda de tiempo: clases asincrónicas, sesiones en vivo grabadas, avanza en sus horarios; luego pide los documentos.'],
+  ['convalidacion', /(convalid|homolog|ya estudi[eé]|t[ií]tulo t[eé]cnico|curso superior|ramos aprobados)/i, 'Viene con estudios previos: pide RUT, certificado de título y concentración de notas para gestionar la solicitud de convalidación junto con la matrícula.'],
+  ['documentos', /(documento|c[eé]dula|licencia|concentraci[oó]n|certificado|requisito|qu[eé] necesito)/i, 'Pregunta qué necesita: lista los documentos y pídele que te los envíe por aquí para gestionar tú la matrícula.'],
+  ['listo', /(quiero (matricularme|inscribirme|postular)|c[oó]mo me matriculo|me interesa|s[ií],? (quiero|me interesa)|empezar|comenzar)/i, 'Está listo para avanzar: no vuelvas a explicar todo; pide los documentos ahora y confirma que tú gestionas la matrícula hoy.'],
+];
+function carreraCatalogo(nombre = '') {
+  const n = normalizarTexto(nombre);
+  if (!n) return null;
+  const ps = catalogoOnline.programas || [];
+  return ps.find((c) => normalizarTexto(c.nombre) === n) || ps.find((c) => n.includes(normalizarTexto(c.nombre)) || normalizarTexto(c.nombre).includes(n)) || null;
+}
+export function contextoComercial({ carrera = '', mensajes = [], ahora = new Date() } = {}) {
+  const l = ['CONTEXTO COMERCIAL (solo para ti; úsalo para vender, no lo copies tal cual):'];
+  const t = tramoVigente(ahora);
+  const pct = Number(t?.porcentaje) || 0;
+  const c = carreraCatalogo(carrera);
+  if (c) {
+    const v = c.valor_2027 || {};
+    l.push(`- Carrera: ${c.nombre} (${c.institucion === 'IP' ? 'Instituto Profesional' : 'CFT'} Santo Tomás, online${c.duracion_bimestres ? `, ${c.duracion_bimestres} bimestres` : ''}${c.continuidad_estudios ? ', continuidad de estudios: pide certificado de título técnico' : ''}). Título: ${masculino(String(c.titulo || '').replace(/\/a\b/g, ''))}.`);
+    if (v.arancel_anual) {
+      const d = pct ? v.arancel_anual * (1 - pct / 100) : v.arancel_anual;
+      l.push(`- Valores 2027: matrícula ${pesosTxt(v.matricula || 0)}; arancel anual ${pesosTxt(v.arancel_anual)}${pct ? ` → con ${pct}%: ${pesosTxt(d)} (ahorro ${pesosTxt(v.arancel_anual - d)})` : ''}; ${v.cuotas || 11} cuotas de ${pesosTxt(d / (v.cuotas || 11))} aprox.`);
+    }
+  } else if (carrera) l.push(`- Carrera indicada: ${carrera} (no está en el catálogo online: confirma la carrera antes de dar valores).`);
+  else l.push('- Carrera: no indicada. Si el chat no la dice, pregunta cuál le interesa antes de dar valores.');
+  if (pct && t?.hasta) {
+    const dias = Math.max(0, Math.ceil((new Date(`${t.hasta}T23:59:59`) - ahora) / 86400000));
+    l.push(`- Promoción vigente: ${pct}% de descuento en el arancel, con contrato firmado y pagado hasta el ${fechaCorta(t.hasta)} (quedan ${dias} día${dias === 1 ? '' : 's'}). Úsala como motivo para avanzar hoy, con su fecha exacta; nunca «24/48 horas».`);
+  }
+  const ins = mensajes.filter((m) => m.dir === 'in');
+  const ultCli = ins[ins.length - 1];
+  const ult = mensajes[mensajes.length - 1];
+  const reciente = ins.slice(-3).map((m) => m.texto).join(' \n ');
+  const etapa = ETAPAS.find(([, re]) => re.test(reciente));
+  if (!mensajes.length) l.push('- Etapa: sin chat. Trátalo como primer contacto.');
+  else if (ult?.dir === 'out') {
+    const f = ult.fecha ? new Date(ult.fecha) : null;
+    const dias = f && !Number.isNaN(+f) ? Math.floor((ahora - f) / 86400000) : null;
+    l.push(`- Etapa: el último mensaje es mío${dias != null ? ` (hace ${dias} día${dias === 1 ? '' : 's'})` : ''} y el cliente no ha respondido. Escribe un seguimiento breve que retome lo último que preguntó${ultCli ? ` («${ocultar(ultCli.texto).slice(0, 120)}»)` : ''}, recuerde la promoción y su plazo, y termine pidiendo los documentos. No repitas el mensaje anterior.`);
+  } else l.push(`- Etapa: ${etapa ? etapa[2] : 'El cliente escribió y espera respuesta: contesta exactamente lo que preguntó y avanza al siguiente paso.'}`);
+  l.push('- Objetivo de cada mensaje: que el cliente avance un paso hacia la matrícula. Siguiente paso concreto: que te envíe por aquí cédula de identidad, licencia y concentración de notas de enseñanza media para que tú gestiones su matrícula.');
+  l.push('- Una sola pregunta de cierre al final. Sin llamadas, sin emojis, tono serio y profesional. Si duda, resuelve la duda en una línea y vuelve al cierre.');
+  return l.join('\n');
+}
+
 export function consultaParaClaude({ nombre = '', carrera = '', canal = 'whatsapp', yaHablamosHoy = false, borrador = '', mensajes = [] } = {}) {
   const l = [
     'Responde a este cliente. Lee todo el chat, identifica sus últimas consultas que siguen sin respuesta y contéstalas primero, con mi formato.',
@@ -154,8 +211,8 @@ export function consultaParaClaude({ nombre = '', carrera = '', canal = 'whatsap
     `Canal de la respuesta: ${canal === 'outlook' ? 'correo' : 'WhatsApp'}`,
     `¿Ya hablamos hoy?: ${yaHablamosHoy ? 'sí (no saludes de nuevo)' : 'no (saluda y preséntate)'}`,
     '',
-    'CHAT CON EL CLIENTE (del más antiguo al más reciente):',
   ];
+  l.push(contextoComercial({ carrera, mensajes }), '', 'CHAT CON EL CLIENTE (del más antiguo al más reciente):');
   if (mensajes.length) for (const m of mensajes) l.push(`[${fechaCorta24(m.fecha) || 's/f'}] ${m.dir === 'in' ? 'CLIENTE' : 'YO'}: ${ocultar(m.texto)}`);
   else l.push('«PEGA AQUÍ EL CHAT COMPLETO CON EL CLIENTE (en WhatsApp Web: selecciona los mensajes y copia)»');
   if (borrador.trim()) l.push('', 'Mi borrador actual (mejóralo si sirve):', ocultar(borrador.trim()));

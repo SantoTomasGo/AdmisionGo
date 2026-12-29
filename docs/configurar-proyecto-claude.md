@@ -94,3 +94,9 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 
 - Claude responde **solo con el mensaje dentro de un cuadro de código**, sin texto antes ni después, para copiarlo con su botón y pegarlo directo en el WhatsApp del cliente.
 - «Preguntar a la IA» lee el chat en segundo plano (no te cambia a WhatsApp Web), copia la consulta y abre tu Proyecto de Claude altiro: solo pega con Ctrl+V y presiona Enter.
+
+## Guía de venta del proyecto (29-12-2026)
+
+- El proyecto tiene el archivo **10-guia-de-venta.md**: etapas del cliente, respuestas a objeciones (precio, tiempo, desconfianza del online, «lo voy a pensar», convalidación), cierre siempre pidiendo documentos, urgencia solo con el plazo real de la promoción y ejemplos.
+- Cada consulta desde AdmisionGo lleva un **contexto comercial**: valores de la carrera del cliente con la promoción, días que quedan, etapa detectada en el chat y el siguiente paso de venta.
+- Si armaste tu proyecto antes, descarga de nuevo los archivos desde Guía → Proyecto de Claude y sube el 10.
