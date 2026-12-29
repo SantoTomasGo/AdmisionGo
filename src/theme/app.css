@@ -866,3 +866,12 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .promo-ed-campos small { color: #6b7a77; }
 .promo-ed-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .promo-ed-aviso { color: #004F45; font-weight: 600; }
+/* Buscador de clientes dentro de la barra superior (solo en Enviar) */
+.barra-slot { flex: 0 1 280px; min-width: 0; }
+.barra-slot:empty { display: none; }
+.barra-slot .be { margin: 0; }
+.barra-slot .be > input { width: 100%; padding: 7px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; font: 13px Roboto, sans-serif; }
+.barra-slot .be > input::placeholder { color: rgba(255,255,255,.75); }
+.barra-slot .be > input:focus { outline: none; background: #fff; color: #00362F; }
+.barra-slot .be-res { width: min(560px, 90vw); left: auto; right: 0; }
+@media (max-width: 1100px) { .barra-slot { flex-basis: 180px; } }

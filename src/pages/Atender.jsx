@@ -2,6 +2,7 @@
 import { descuentoCampana, fechaCorta } from '../lib/campana.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi, modoLocal } from '../lib/datos.js';
 import '../theme/atender.css';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
@@ -94,6 +95,8 @@ export default function Atender() {
     return configuracionInicial.modo || localStorage.getItem('st-admision-modo') || 'troncal';
   });
   const [cond, setCond] = useState(SIN_CONDICIONES);
+  const [slotBarra, setSlotBarra] = useState(null);
+  useEffect(() => { setSlotBarra(document.getElementById('barra-slot')); }, []);
   const [frase, setFrase] = useState(() => params.get('mensaje') ?? '');
   const [plantillaIdActiva, setPlantillaIdActiva] = useState(() => params.get('plantilla') || configuracionInicial.plantillaId || '');
   const [extra, setExtra] = useState({});
@@ -362,6 +365,8 @@ export default function Atender() {
   const campana = descuentoCampana(carrera?.nombre);
   // Promoción vigente (Eduardo, 29-12-2026): botón destacado que la incluye en el mensaje con su contexto y plazo.
   const promoOn = Boolean(campana?.porcentaje) && cond.promo !== false;
+  // Activar la promoción limpia el % elegido a mano (en esta promo la cotización va en 0%); elegir otro % la desmarca.
+  const ponerPromo = (v) => setCond((c) => ({ ...c, promo: v, ...(v ? { descArancel: campana?.interno ? '' : String(campana?.porcentaje ?? '') } : {}) }));
   const descUrl = params.get('desc');
   useEffect(() => {
     if (tipo !== 'propuesta') return;
@@ -817,7 +822,7 @@ export default function Atender() {
     <div className="at-cotiza-vig at-vig">
       <span>Vigencia</span>
       <div className="at-seg" role="group" aria-label="Vigencia de la cotización">
-        {campana?.porcentaje && <button type="button" aria-pressed={promoOn} className={`at-vig-promo${promoOn ? ' on' : ''}`} onClick={() => setCond({ ...cond, promo: true })} title="Vigencia de la promoción: contrato firmado y pagado a más tardar el día límite">🎯 Promoción · hasta {fechaCorta(campana.hasta)}</button>}
+        {campana?.porcentaje && <button type="button" aria-pressed={promoOn} className={`at-vig-promo${promoOn ? ' on' : ''}`} onClick={() => ponerPromo(true)} title="Vigencia de la promoción: contrato firmado y pagado a más tardar el día límite">🎯 Promoción · hasta {fechaCorta(campana.hasta)}</button>}
         {[24, 48, 0].map((h) => { const on = !promoOn && Number(cond.validez ?? 24) === h; return <button key={h} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, validez: h, promo: false })} title={h ? `Válida por ${h} horas hábiles (sin sábados, domingos ni feriados)${campana ? '. Quita la promoción del mensaje.' : ''}` : 'Sin caducidad: el mensaje no menciona plazos'}>{h ? `${h} h hábiles` : 'Sin caducidad'}</button>; })}
       </div>
       {promoOn && <small className="at-vig-cond">Condición de la promoción: {campana.porcentaje}% en el arancel con contrato <b>firmado y pagado</b> a más tardar el <b>{fechaCorta(campana.hasta)}</b>. El mensaje al cliente lo explica con los días que quedan; no menciona 24/48 horas.</small>}
@@ -825,7 +830,7 @@ export default function Atender() {
   );
   const promoUI = campana?.porcentaje ? (
     <section className={`at-promo${promoOn ? ' on' : ''}`} aria-label="Promoción vigente">
-      <button type="button" className="at-promo-btn" aria-pressed={promoOn} onClick={() => setCond({ ...cond, promo: !promoOn })} title={promoOn ? 'Quitar la promoción del mensaje' : 'Incluir la promoción en el mensaje'}>
+      <button type="button" className="at-promo-btn" aria-pressed={promoOn} onClick={() => ponerPromo(!promoOn)} title={promoOn ? 'Quitar la promoción del mensaje' : 'Incluir la promoción en el mensaje'}>
         🎯 Promoción {campana.porcentaje}%<span>{promoOn ? 'incluida en el mensaje' : 'no incluida · clic para agregarla'}</span>
       </button>
       <p className="at-promo-plazo">Firmado y pagado hasta el <b>{fechaCorta(campana.hasta)}</b>{diasPromo != null ? (diasPromo <= 0 ? ' · ¡último día!' : ` · quedan ${diasPromo} día${diasPromo === 1 ? '' : 's'}`) : ''}</p>
@@ -863,7 +868,7 @@ export default function Atender() {
       {valor && <div className="at-cotiza-desc">
         <h4>Descuento en arancel</h4>
         {DESC.aplica(valor) ? <>
-          <div className="at-seg at-desc" role="group" aria-label="Descuento en arancel">{DESC.campana_arancel.map((n) => { const on = Number(cond.descArancel || 0) === n; return <button key={n} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, descArancel: n ? String(n) : '' })}>{n ? `${n}%` : 'Sin'}</button>; })}</div>
+          <div className="at-seg at-desc" role="group" aria-label="Descuento en arancel">{DESC.campana_arancel.map((n) => { const on = Number(cond.descArancel || 0) === n; return <button key={n} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, descArancel: n ? String(n) : '', ...(n ? { promo: false } : {}) })}>{n ? `${n}%` : 'Sin'}</button>; })}</div>
           <label className="at-check"><input type="checkbox" checked={Number(cond.descMatricula) === DESC.matricula_contado.porcentaje} onChange={(e) => setCond({ ...cond, descMatricula: e.target.checked ? String(DESC.matricula_contado.porcentaje) : '' })} /> {DESC.matricula_contado.nombre}</label>
           <details className="at-fuente"><summary>Fuente secundaria (MÍMIR)</summary>Campaña de diciembre, periodo 202732. {DESC.condiciones}</details>
         </> : (
@@ -957,7 +962,7 @@ export default function Atender() {
   const llevaPromo = promoOn && Boolean(gen?.texto) && texto.includes(`${campana.porcentaje}%`);
   const avisoPromo = campana?.porcentaje && gen && !falta ? (
     <label className={`at-promo-aviso${llevaPromo ? ' on' : ''}`}>
-      <input type="checkbox" checked={promoOn} onChange={() => setCond({ ...cond, promo: !promoOn })} />
+      <input type="checkbox" checked={promoOn} onChange={() => ponerPromo(!promoOn)} />
       <span>🎯 <b>Incluir promoción {campana.porcentaje}%</b> · {llevaPromo ? `este mensaje la incluye (vence el ${fechaCorta(campana.hasta)})` : promoOn ? 'este mensaje no la lleva (plantilla sin carrera o de cierre)' : 'este mensaje va normal, sin la promoción'}</span>
     </label>
   ) : null;
@@ -1069,7 +1074,7 @@ export default function Atender() {
         <b>Masivo en pausa:</b> {plantillaId && plantillaId !== neon.inicial ? <>elegiste «{plantillaActiva?.nombre}».</> : <>este es el mensaje {neon.canal === 'outlook' ? 'de correo' : 'de WhatsApp'} que les llegará a los clientes (marco azul).</>} Ajusta lo que quieras con calma (plantilla, diseño, ficha). El masivo no parte desde aquí: lo confirmas en el CRM.
         <button type="button" className="btn pri" onClick={volverAlCrm}>Listo, volver al CRM →</button>
       </div>}
-      {params.get('auto') !== '1' && <BuscadorEnviar lista={lista} elegir={elegirPost} />}
+      {params.get('auto') !== '1' && slotBarra && createPortal(<BuscadorEnviar lista={lista} elegir={elegirPost} />, slotBarra)}
       <header className={`at-cliente${params.get('flujo') === 'bandeja' ? ' con-volver' : ''}`}>{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}{params.get('flujo') === 'bandeja' && <button type="button" className="btn at-volver-bandeja" onClick={() => nav('/bandejas')} title="Vuelves al mismo lugar de la lista, con este cliente destacado">← Bandejas</button>}</header>
       {colTroncal}
       <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>
