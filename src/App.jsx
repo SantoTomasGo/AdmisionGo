@@ -6,6 +6,7 @@ import { modoLocal, catalogo, perfil as perfilApi, plantillas as plApi, postulan
 import { AppCtx } from './components/comunes.jsx';
 import Icono from './components/Icono.jsx';
 import Version from './components/Version.jsx';
+import BuscadorGlobal from './components/BuscadorGlobal.jsx';
 import Login from './pages/Login.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Atender from './pages/Atender.jsx';
@@ -190,7 +191,7 @@ function Plataforma() {
           <NavLink to="/" className="marca" aria-label="AdmisiónGo!"><img src={logoAdmisionGo} alt="AdmisiónGo!" /></NavLink>
           <nav aria-label="Navegación principal">{MENU.map(([to, ic, t, largo]) => <NavLink key={to} to={to} end={to === '/'} title={largo} aria-label={largo}><Icono n={ic} t={18} /><span>{t}</span></NavLink>)}</nav>
           {/* Lugar para el buscador de clientes de Enviar (29-12-2026): la página lo pone aquí con un portal. */}
-          <div id="barra-slot" className="barra-slot" />
+          <div id="barra-slot" className="barra-slot"><BuscadorGlobal /></div>
           <div className="barra-acciones">
           <Version />
           <button className="boton-cache" type="button" onClick={limpiarCacheAplicacion} disabled={Boolean(actualizando)} title="Fuerza la última versión de la web y de la extensión; conserva todos los datos">

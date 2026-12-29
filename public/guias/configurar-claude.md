@@ -150,3 +150,12 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 2. **Flujo en cada cliente**: ajusta cada paso con su interruptor; tipificar es obligatorio.
 3. **Cuándo parar**: sin alto, por tiempo, a una hora o por cantidad de clientes.
 - Abajo ves el resumen de lo que hará en cada cliente antes de presionar **▶ Comenzar masivo**.
+
+## Respuestas de Claude: siempre por Enviar información (29-12-2026)
+
+- Después de «Preguntar a Claude» (ficha, Actividad, Bandejas) aparece **«📋 Pegar respuesta y llevar a Enviar»**: copia la respuesta en Claude y presiónalo. Se abre Enviar información con el cliente y el mensaje en la vista previa; ahí sumas ficha, malla o adjuntos, envías y se tipifica sola en el CRM.
+- En Bandejas, el botón principal de la caja de IA es **«Llevar a Enviar»**.
+
+## Buscador de clientes arriba (29-12-2026)
+
+- El buscador está en la barra de arriba en todas las secciones. En Enviar carga al cliente; en las demás, **«Abrir ficha»** abre su ficha con su historial.

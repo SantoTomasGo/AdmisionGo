@@ -9,7 +9,7 @@ import { coincideTelefono, busquedaTelefono, fechaHora } from '../lib/formato.js
 const CANAL = { whatsapp: 'WhatsApp', outlook: 'Correo', llamada: 'Llamada', nota: 'Nota', sistema: 'Registro' };
 const soloRut = (s) => String(s ?? '').replace(/[^0-9kK]/g, '').toLowerCase();
 
-export default function BuscadorEnviar({ lista = [], elegir }) {
+export default function BuscadorEnviar({ lista = [], elegir, textoElegir = 'Cargar' }) {
   const [q, setQ] = useState('');
   const [abierto, setAbierto] = useState(null);
   const [hist, setHist] = useState({});
@@ -43,7 +43,7 @@ export default function BuscadorEnviar({ lista = [], elegir }) {
               <div className="be-cab">
                 <button type="button" className="be-nom" onClick={() => verHist(p)} title="Ver historial"><b>{p.nombre}</b><span>{[p.carreras?.nombre, p.telefono, p.email].filter(Boolean).join(' · ')}</span></button>
                 <button type="button" className="btn" onClick={() => verHist(p)}>{abierto === p.id ? 'Ocultar' : 'Historial'}</button>
-                <button type="button" className="btn pri" onClick={() => { elegir(p); setQ(''); setAbierto(null); }}>Cargar</button>
+                <button type="button" className="btn pri" onClick={() => { elegir(p); setQ(''); setAbierto(null); }}>{textoElegir}</button>
               </div>
               {abierto === p.id && (
                 <ul className="be-hist">

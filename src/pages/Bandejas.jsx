@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { enlaceEnviar } from '../lib/llevarAEnviar.js';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
 import { PRIORIDADES, ordenar, enlaceAtender, nueve, informe, planDeAccion } from '../lib/bandejas.js';
@@ -25,6 +26,7 @@ const fecha = (iso) => new Date(iso).toLocaleString('es-CL', { weekday: 'short',
 const COLOR_QUIEN = { 'CRM automático': '#8A9A96', 'Tu extensión': '#008272', 'Otros asesores': '#E08A00' };
 
 export default function Bandejas() {
+  const navegar = useNavigate();
   const { perfil, avisar } = useApp();
   const [datos, setDatos] = useState(() => leerLocal(CLAVE, {}));
   const [noContactar, setNoContactar] = useState({});
@@ -232,11 +234,12 @@ export default function Bandejas() {
         {estadoWsp[k] && abierto[k] !== 'wsp' && <p className="bj-nota">{estadoWsp[k]}</p>}
         {abierto[k] === 'wsp' && (
           <div className="bj-wsp">
-            <p>1) En la IA copia solo el mensaje sugerido · 2) presiona «Pegar lo copiado» (corrige ** a * y separa los bloques) · 3) revisa · 4) «Preparar en WhatsApp Web». No se envía solo: tú presionas Enviar. Al enviarlo, se tipifica solo en el CRM y queda anotado en su historial.</p>
+            <p>1) En la IA copia solo el mensaje sugerido · 2) presiona «Pegar lo copiado» (corrige ** a * y separa los bloques) · 3) revisa · 4) «Llevar a Enviar» (sumas ficha o adjuntos y se tipifica sola) o «Preparar en WhatsApp Web». No se envía solo: tú presionas Enviar. Al enviarlo, se tipifica solo en el CRM y queda anotado en su historial.</p>
             <textarea rows={7} value={respIA[k] || ''} onChange={(e) => setRespIA((a) => ({ ...a, [k]: e.target.value }))} placeholder="Pega aquí la respuesta de la IA (Ctrl+V) o escríbela" />
             <div className="bj-acc">
               <button type="button" className="btn" onClick={() => pegarIA(k)}>📋 Pegar lo copiado</button>
-              <button type="button" className="btn pri" disabled={!respIA[k]?.trim()} onClick={() => prepararWsp(l, k)}>Preparar en WhatsApp Web</button>
+              <button type="button" className="btn pri" disabled={!respIA[k]?.trim()} title="Abre Enviar información con el cliente y este mensaje: ahí sumas ficha o adjuntos, envías y se tipifica sola" onClick={() => navegar(enlaceEnviar({ nombre: l.nombre, telefono: l.telefono, email: l.email || '', carrera: carreraReal(l), texto: respIA[k] }))}>Llevar a Enviar</button>
+              <button type="button" className="btn" disabled={!respIA[k]?.trim()} onClick={() => prepararWsp(l, k)}>Preparar en WhatsApp Web</button>
               <button type="button" className="btn" title="Si ya lo enviaste: deja el lead como Contactado en el CRM con este mensaje como nota" onClick={() => tipificarYa(l, k)}>Ya lo envié: tipificar en CRM</button>
               {estadoWsp[k] && <small>{estadoWsp[k]}</small>}
             </div>
