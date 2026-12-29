@@ -24,7 +24,7 @@ import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
 import { textoAHtmlRico, textoLimpio, htmlSimple, htmlAPng, imagenesEnLinea, blobADataUrl, fondoOpaco, paraOutlook } from '../lib/copiarCorreo.js';
 import { enviarWhatsApp, puedeCompartir, compartirEnCelular, leerChatWsp } from '../lib/whatsapp.js';
 import { consultaParaClaude } from '../lib/proyectoClaude.js';
-import { PieClaude } from '../components/BotonClaude.jsx';
+import { PieClaude, copiarYAbrirClaude } from '../components/BotonClaude.jsx';
 import { cargarMalla } from '../lib/malla.js';
 import { encontrarCarrera, esOnline } from '../lib/carreras.js';
 import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES, primerNombre, busquedaTelefono, sinEmojis } from '../lib/formato.js';
@@ -709,6 +709,8 @@ export default function Atender() {
     let mensajes = []; let motivo = '';
     if (!celular && telefonoWhatsApp(cli.telefono)) { const r = await leerChatWsp(cli.telefono); mensajes = r.mensajes || []; motivo = r.ok ? (mensajes.length ? `Leí ${mensajes.length} mensajes del chat de WhatsApp Web.` : 'El chat de WhatsApp Web está vacío.') : r.motivo; }
     const texto = consultaParaClaude({ nombre: cli.nombre, carrera: carrera?.nombre || '', canal, yaHablamosHoy: saludoReciente, borrador: editado ?? '', mensajes });
+    // Un clic (29-12-2026): con el chat leído se copia y se abre Claude altiro; el cuadro queda solo como respaldo.
+    if (mensajes.length && await copiarYAbrirClaude(texto, perfil || {})) { setClaude(null); avisar(`${motivo} Consulta copiada y Claude abierto: pégala con Ctrl+V. La respuesta vuelve con «Pegar IA».`); return; }
     setClaude({ cargando: false, texto, motivo, leidos: mensajes.length });
   }
   async function pdf() {

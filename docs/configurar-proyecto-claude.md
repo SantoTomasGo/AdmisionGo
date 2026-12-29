@@ -89,3 +89,8 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - Distingue bien el caso: Armada **funcionario activo 20%**, Armada **Capredena (retiro o pensionado) 10%**, Armada familiares 10%; Carabineros funcionarios 20%, familiares 10%; Ejército 10%; FACh 10%; MOP 10%; Arauco 15%; DGAC contado 15% / cuotas 10%; Sindicato BancoEstado 20% / familiares 10%.
 - Son porcentajes de referencia (Manual Online 2025): confirma el de 2027 con Admisión antes de prometerlo. Al cliente nunca se le nombra la fuente ni el código.
 - Guía → Respuestas → **«Convenios»** tiene un mensaje general para preguntar el caso del cliente.
+
+## Respuestas de Claude listas para pegar (29-12-2026)
+
+- Claude responde **solo con el mensaje dentro de un cuadro de código**, sin texto antes ni después, para copiarlo con su botón y pegarlo directo en el WhatsApp del cliente.
+- «Preguntar a la IA» lee el chat en segundo plano (no te cambia a WhatsApp Web), copia la consulta y abre tu Proyecto de Claude altiro: solo pega con Ctrl+V y presiona Enter.

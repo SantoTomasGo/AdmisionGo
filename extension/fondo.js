@@ -88,8 +88,10 @@ async function mostrarTab(tab) {
 async function findOrOpenWhatsApp(w) {
   let tabs = await chrome.tabs.query({ url: WSP });
   let tab = tabs.find((t) => t.active) || tabs[0];
-  if (!tab) tab = await chrome.tabs.create({ url: 'https://web.whatsapp.com/', active: true });
-  await mostrarTab(tab);
+  // «Preguntar a la IA» (29-12-2026): leer el chat no cambia de pestaña; el ejecutivo sigue en AdmisionGo.
+  const fondo = Boolean(w?.leerChat);
+  if (!tab) tab = await chrome.tabs.create({ url: 'https://web.whatsapp.com/', active: !fondo });
+  if (!fondo) await mostrarTab(tab);
   w.waTabId = tab.id;
   await sendStageToOrigin(w, 'WhatsApp Web encontrado');
   return tab;
@@ -278,6 +280,12 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       }
       respond({ ok: k.length === 9 });
     })();
+    return true;
+  }
+  if (m?.tipo === 'st-abrir-claude') {
+    // Abre Claude desde la extensión: el navegador no lo bloquea aunque la lectura del chat haya tardado.
+    const url = /^https:\/\/claude\.ai\//.test(String(m.url || '')) ? m.url : 'https://claude.ai/new';
+    chrome.tabs.create({ url, active: true, ...(sender.tab?.windowId != null ? { windowId: sender.tab.windowId, index: sender.tab.index + 1 } : {}) }).then(() => respond({ ok: true })).catch((e) => respond({ ok: false, motivo: e.message }));
     return true;
   }
   if (m?.tipo === 'st-whatsapp') {

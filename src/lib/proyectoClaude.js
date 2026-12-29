@@ -66,11 +66,10 @@ ${t ? `- ${t.mensaje_cliente || `${t.porcentaje}% de descuento en el arancel has
 - Siempre que hables de valores, carrera o matrícula, incluye la oferta completa con su contexto: qué es (una promoción especial: descuento sobre el arancel), la fecha límite exacta (contrato firmado y pagado), cuántos días quedan y cómo queda el arancel. Con campaña vigente NO menciones «válida por 24 o 48 horas»: el plazo es el de la campaña.
 
 ## Qué me entregas
-1. **Mensaje listo** para copiar (sin comillas, sin explicaciones antes).
-2. Debajo, separado por una línea «---», una **versión más corta**.
-3. Si falta un dato para responder bien, al final una línea «Verificar: …» (solo para mí).
+- Responde SOLO con el mensaje para el cliente dentro de UN bloque de código (\`\`\`), listo para copiar y pegar directo en su WhatsApp. Sin texto antes ni después del bloque: ni explicaciones, ni versión corta, ni notas. (Eduardo, 29-12-2026.)
+- Si falta un dato, el mismo mensaje se lo pregunta al cliente; no me escribas notas fuera del bloque.
 
-Si te pido «correo», entrega asunto y cuerpo. Si te pego solo la pregunta del cliente sin más contexto, asume primer contacto del día.`;
+Si te pido «correo», entrega asunto y cuerpo, también dentro de un solo bloque de código. Si te pego solo la pregunta del cliente sin más contexto, asume primer contacto del día.`;
 }
 
 function campanaYBeneficios() {
@@ -160,6 +159,7 @@ export function consultaParaClaude({ nombre = '', carrera = '', canal = 'whatsap
   if (mensajes.length) for (const m of mensajes) l.push(`[${fechaCorta24(m.fecha) || 's/f'}] ${m.dir === 'in' ? 'CLIENTE' : 'YO'}: ${ocultar(m.texto)}`);
   else l.push('«PEGA AQUÍ EL CHAT COMPLETO CON EL CLIENTE (en WhatsApp Web: selecciona los mensajes y copia)»');
   if (borrador.trim()) l.push('', 'Mi borrador actual (mejóralo si sirve):', ocultar(borrador.trim()));
+  l.push('', `FORMATO: ${canal === 'outlook' ? 'Responde SOLO con el correo (asunto y cuerpo) dentro de UN bloque de código (\`\`\`), sin texto antes ni después.' : 'Responde SOLO con el mensaje para el cliente dentro de UN bloque de código (\`\`\`), listo para copiar y pegar directo en su WhatsApp. Sin texto antes ni después del bloque: ni explicaciones, ni versión corta, ni notas.'}`);
   return l.join('\n');
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { leerChatWsp } from '../lib/whatsapp.js';
+import { leerChatWsp, hayExtension } from '../lib/whatsapp.js';
 import { consultaParaClaude, destinosClaude, consultaPara } from '../lib/proyectoClaude.js';
 import { useApp } from './comunes.jsx';
 import { copiarTexto } from '../lib/portapapeles.js';
@@ -9,18 +9,35 @@ import { telefonoWhatsApp } from '../lib/formato.js';
 // WhatsApp Web (o usa los mensajes que ya trae la pantalla, por ejemplo los del CRM), arma la consulta sin
 // teléfonos, correos ni RUT y la deja lista para copiar y abrir el Proyecto de Claude.
 // Botones para abrir la consulta en el proyecto principal o en una cuenta alternativa (Mi cuenta → Cuentas de Claude).
+// Abre Claude en una pestaña nueva. Con la extensión la abre ella: así funciona aunque la lectura del chat
+// haya tardado (el navegador bloquea ventanas que no vienen de un clic reciente).
+export function abrirClaude(url) {
+  const u = url || 'https://claude.ai/new';
+  if (hayExtension()) { window.postMessage({ fuente: 'admision-st', tipo: 'abrir-claude', url: u }, '*'); return true; }
+  return Boolean(window.open(u, '_blank'));
+}
+// «Preguntar a la IA» de un clic (Eduardo, 29-12-2026): el chat se lee en segundo plano (sin cambiar de pestaña),
+// la consulta se copia y se abre altiro el Proyecto de Claude. Si algo falla, se muestra el cuadro de siempre.
+export async function copiarYAbrirClaude(texto, perfil = {}) {
+  const [d] = destinosClaude();
+  if (!(await copiarTexto(consultaPara(d, texto, perfil)))) return false;
+  abrirClaude(d.url);
+  return true;
+}
+
 export function PieClaude({ texto, alListo, alFallar }) {
   const { perfil } = useApp();
   const destinos = destinosClaude();
   const ir = async (d) => {
     if (!(await copiarTexto(consultaPara(d, texto, perfil || {})))) return alFallar?.();
-    window.open(d.url || 'https://claude.ai/new', '_blank', 'noopener');
+    abrirClaude(d.url);
     alListo?.(d);
   };
   return <span className="at-claude-destinos">{destinos.map((d, i) => <button key={d.url + i} type="button" className={`btn${i === 0 ? ' pri' : ''}`} onClick={() => ir(d)} title={d.url}>Copiar y abrir {d.nombre}</button>)}</span>;
 }
 
 export default function BotonClaude({ nombre = '', telefono = '', carrera = '', mensajes = null, canal = 'whatsapp', yaHablamosHoy = false, chico = false }) {
+  const { perfil } = useApp();
   const [st, setSt] = useState(null);
   const abrir = async () => {
     setSt({ cargando: true });
@@ -29,7 +46,9 @@ export default function BotonClaude({ nombre = '', telefono = '', carrera = '', 
       const r = await leerChatWsp(telefono);
       if (r.mensajes?.length) { msgs = r.mensajes; motivo = `Leí ${r.mensajes.length} mensajes del chat de WhatsApp Web.`; } else if (!msgs.length) motivo = r.motivo || 'No encontré mensajes en WhatsApp Web.';
     }
-    setSt({ texto: consultaParaClaude({ nombre, carrera, canal, yaHablamosHoy, mensajes: msgs }), motivo, leidos: msgs.length });
+    const texto = consultaParaClaude({ nombre, carrera, canal, yaHablamosHoy, mensajes: msgs });
+    if (msgs.length && await copiarYAbrirClaude(texto, perfil || {})) { setSt({ texto, motivo: `${motivo} Consulta copiada y Claude abierto: pégala con Ctrl+V.`, leidos: msgs.length, listo: true }); setTimeout(() => setSt((s) => (s?.listo ? null : s)), 6000); return; }
+    setSt({ texto, motivo, leidos: msgs.length });
   };
   return (
     <>
