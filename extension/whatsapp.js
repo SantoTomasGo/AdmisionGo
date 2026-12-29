@@ -317,6 +317,12 @@
     await cerrarVistaPrevia(p.id);
     await openChat(p.id, number, p.chatAbierto);
     // «Ver conversación en WhatsApp Web» (28-12-2026): solo abre el chat; no borra ni escribe nada.
+    // «Preguntar a Claude» (29-12-2026): además lee la conversación visible para pasarla completa a la IA.
+    if (p.soloAbrir && p.leerChat) {
+      await wait(() => document.querySelector('#main [data-pre-plain-text]'), 5000, 200);
+      await new Promise((r) => setTimeout(r, 600));
+      return { ok: true, motivo: 'Conversación leída en WhatsApp Web.', mensajes: leerMensajes(80) };
+    }
     if (p.soloAbrir) return { ok: true, motivo: 'Conversación abierta en WhatsApp Web (no se escribió nada).' };
     await clearDraft(p.id);
     if (p.documento?.datos && p.documento.conTexto) {
@@ -506,7 +512,7 @@
     const vista = (spans[1]?.getAttribute('title') || '').trim();
     return { titulo, hora, fecha: fechaFila(hora), noLeidos, vista, clave: `${titulo}|${vista}` };
   };
-  const leerMensajes = () => Array.from(document.querySelectorAll('#main [data-pre-plain-text]')).slice(-40).map((e) => {
+  const leerMensajes = (n = 40) => Array.from(document.querySelectorAll('#main [data-pre-plain-text]')).slice(-n).map((e) => {
     const pre = a24(e.getAttribute('data-pre-plain-text') || '');
     const m = pre.match(/\[(\d{1,2}:\d{2})[^,]*,\s*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})\]/);
     const fecha = m ? new Date(Number(m[4].length === 2 ? `20${m[4]}` : m[4]), Number(m[3]) - 1, Number(m[2]), Number(m[1].split(':')[0]), Number(m[1].split(':')[1])).toISOString() : null;

@@ -59,3 +59,17 @@ export function masculino(t) {
     .replace(/[ \t]{2,}/g, ' ');
 }
 export const tituloMasculino = (t) => (typeof t === 'string' ? masculino(t).trim() : t);
+
+// Buscadores (Eduardo, 29-12-2026): si se pega un número en cualquier formato («+56 9 6448 4163», «56964484163»,
+// «(9) 6448-4163»), se quitan espacios, signos y el +56, y se comparan los últimos 9 dígitos.
+export function busquedaTelefono(q) {
+  const s = String(q ?? '').trim();
+  if (!/^[+\d\s().\-]+$/.test(s)) return '';
+  const d = s.replace(/\D/g, '');
+  if (d.length < 4) return '';
+  return d.length > 9 ? d.slice(-9) : d;
+}
+export const coincideTelefono = (q, ...telefonos) => {
+  const d = busquedaTelefono(q);
+  return Boolean(d) && telefonos.some((t) => String(t ?? '').replace(/\D/g, '').includes(d));
+};

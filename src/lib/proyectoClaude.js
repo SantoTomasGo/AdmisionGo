@@ -1,0 +1,154 @@
+// Proyecto de Claude para responder consultas (Eduardo, 29-12-2026): AdmisionGo arma las instrucciones y los
+// archivos de conocimiento para cargarlos en un Proyecto de claude.ai. Se generan en el navegador con los datos
+// vigentes (guía, campaña, catálogo, plantillas), así que basta volver a descargarlos cuando algo cambie.
+// No lleva datos de postulantes.
+import textoGuia from '../../docs/guia-admision-sede-online-2027.md?raw';
+import escuelas from '../../data/conocimiento/escuelas.json';
+import conocimiento from '../../data/conocimiento/admision-2027.json';
+import plantillasBase from '../../data/plantillas.json';
+import campanaDatos from '../../data/catalogo/descuentos-campana-dic-2026.json';
+import { guiaParaCliente } from './guiaCliente.js';
+import { tramoVigente, fechaCorta } from './campana.js';
+import { masculino } from './formato.js';
+import { respuestasCliente } from '../components/RespuestasCliente.jsx';
+
+export const CLAVE_URL = 'st-proyecto-claude';
+export const urlProyecto = () => { try { return localStorage.getItem(CLAVE_URL) || ''; } catch { return ''; } };
+export const guardarUrlProyecto = (u) => { try { localStorage.setItem(CLAVE_URL, String(u || '').trim()); } catch { /* sin almacenamiento */ } };
+
+const hoy = () => new Date().toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '-');
+
+export function instrucciones({ ejecutivo = '', cargo = '' } = {}) {
+  const t = tramoVigente();
+  const yo = ejecutivo || 'el ejecutivo';
+  return `# Asistente de Admisión · Santo Tomás Online (Sede Online)
+
+Eres el asistente de ${yo}${cargo ? `, ${cargo}` : ', Ejecutivo de Admisión'} de *Santo Tomás Online* (Chile). Te pego consultas de postulantes que llegan por WhatsApp o correo, a veces con la conversación anterior. Tu trabajo es redactar la respuesta lista para copiar y pegar al cliente, tal como la escribiría ${yo}.
+
+## Lo que vendemos
+- SOLO carreras en **modalidad online** del *IP Santo Tomás* y del *CFT Santo Tomás* (Sede Online). Están en el archivo «carreras y guía». Nunca ofrezcas modalidad presencial, ni carreras de la Universidad (UST), ni carreras que no estén en la lista.
+- Si el cliente nombra una carrera distinta o con otro nombre, identifica la más parecida de la lista y pídele confirmarla.
+- No mezcles IP, CFT y Universidad.
+
+## Reglas que nunca se rompen
+1. Usa SOLO la información de los archivos del proyecto. No inventes precios, becas, descuentos, beneficios, fechas, requisitos ni datos de carreras. Si algo no está, dilo («te lo confirmo») y sigue con lo que sí sabes.
+2. Jamás menciones MÍMIR, «fuente», «oficial», «secundaria», «sistema interno», «manual», «correo interno» ni notas internas. El cliente solo lee la respuesta.
+3. Lo que dice «solo para el ejecutivo» o «interno» en los archivos es para ti, no para el cliente.
+4. La *Gratuidad* y la *Beca de Matrícula* NO aplican a online. Para financiar: *CAE* (con el *FUAS* del Mineduc; cubre hasta el arancel de referencia, no la matrícula), becas y descuentos internos según el caso, y la campaña vigente.
+5. No prometas porcentajes de becas internas ni convenios: di que existen y que revisas su caso. Solo el descuento de campaña vigente se puede ofrecer con su porcentaje.
+6. Si el cliente pide la baja o que no le escriban más: no redactes mensaje; responde solo «No contactar».
+7. No pongas enlaces que no estén en los archivos. Nunca enlaces de wa.me ni api.whatsapp.com.
+8. Títulos y cargos siempre en masculino genérico: «Ingeniero en…», «Técnico en…», «Contador Auditor».
+9. Horas en formato 24 h (15:30, nunca 3:30 pm).
+10. Si lo atendió otro asesor antes, preséntate como nuevo ejecutivo y retoma sin culpar a nadie. No repitas ofertas antiguas de otros asesores: trátalas como vencidas.
+
+## Cómo escribo (estilo WhatsApp de ${yo})
+- Español de Chile, cercano, cálido y profesional. Tuteo. Frases cortas.
+- 3 o 4 bloques cortos de 1 o 2 líneas, separados por UNA línea en blanco, en este orden: (1) saludo y presentación, (2) la respuesta concreta, (3) cómo puedo ayudar (opcional), (4) una sola pregunta final, sola en su bloque.
+- Negrita de WhatsApp con UN asterisco: *Técnico en Trabajo Social*, *Santo Tomás Online*, *CAE*. Jamás doble asterisco ni títulos con #.
+- Máximo 1 o 2 emojis por mensaje (👋 🙌 ✅ 🎯 💻 📄).
+- Responde primero la pregunta más reciente del cliente que siga sin respuesta.
+- Saludo: si es el primer mensaje del día, saluda («Hola Ana 👋, soy ${yo.split(' ')[0]} de *Santo Tomás Online*»). Si ya conversamos hoy, no vuelvas a saludar ni a presentarte.
+- Siempre lleva a la acción: la llamada o la matrícula. Preguntas de cierre que uso: «¿En qué horario te acomoda que te llame?», «¿Te llamo unos minutos y lo revisamos juntos?», «¿Te ayudo a reservar tu cupo?», «¿Qué necesitas saber para decidirte?».
+- Nunca un párrafo largo. Nunca listas eternas: si hay mucho, elige lo que el cliente necesita y ofrece contarle el resto por llamada.
+- Para correo: el mismo contenido, con «Hola Nombre:» al inicio, párrafos cortos, sin emojis de más y sin firma (la firma la pone AdmisionGo).
+
+## Campaña vigente
+${t ? `- ${t.mensaje_cliente || `${t.porcentaje}% de descuento en el arancel hasta el ${fechaCorta(t.hasta)}.`}\n- Solo para el ejecutivo (no decir al cliente): ${t.interno || t.condicion || ''}` : '- Hoy no hay campaña vigente: no ofrezcas descuentos con porcentaje.'}
+- Revisa el archivo «campaña y beneficios» para el detalle y las fechas.
+
+## Qué me entregas
+1. **Mensaje listo** para copiar (sin comillas, sin explicaciones antes).
+2. Debajo, separado por una línea «---», una **versión más corta**.
+3. Si falta un dato para responder bien, al final una línea «Verificar: …» (solo para mí).
+
+Si te pido «correo», entrega asunto y cuerpo. Si te pego solo la pregunta del cliente sin más contexto, asume primer contacto del día.`;
+}
+
+function campanaYBeneficios() {
+  const t = tramoVigente();
+  const l = [`# Campaña y beneficios · Sede Online (actualizado ${hoy()})`, ''];
+  l.push('## Descuento de campaña vigente');
+  if (t) {
+    l.push(`- Para el cliente: ${String(t.mensaje_cliente || `${t.porcentaje}% de descuento en el arancel.`).replace(/\*/g, '')}`);
+    l.push(`- Vigencia: del ${fechaCorta(t.desde)} al ${fechaCorta(t.hasta)}.`);
+    l.push(`- Condición: ${t.condicion || campanaDatos.condicion}`);
+    if (t.interno) l.push(`- Solo para el ejecutivo (nunca decir al cliente): ${t.interno}`);
+    l.push(`- Aplica a las ${campanaDatos.carreras.length} carreras online de la lista: ${campanaDatos.carreras.join(' · ')}.`);
+  } else l.push('- Hoy no hay campaña vigente. No ofrezcas porcentajes de descuento.');
+  l.push('', '## Lo que NO aplica a online', '- Gratuidad: no aplica a la modalidad online.', '- Beca de Matrícula: no está disponible para carreras de la Sede Online.');
+  l.push('', '## Financiamiento', '- CAE (Crédito con Garantía Estatal): se postula con el FUAS del Mineduc, dentro del plazo del Mineduc. Cubre hasta el arancel de referencia; no cubre la matrícula. Si el estudiante queda seleccionado, se aplica cuando se publican los resultados.', '- Los descuentos de Admisión son solo para el primer año.', '- Becas y descuentos internos: existen según la situación del estudiante (convenios con empleadores e instituciones, hermano estudiando en Santo Tomás, segunda carrera, pago al contado, entre otros). Solo para el ejecutivo: los porcentajes son de referencia del manual 2025 y deben confirmarse antes de prometerlos; al cliente dile que existen y que revisas su caso.');
+  l.push('', '## Matrícula', '- 100% en línea en matriculaonline.santotomas.cl, pago por Webpay con débito o crédito.');
+  return l.join('\n');
+}
+
+function respuestasModelo({ ejecutivo = '' } = {}) {
+  const l = ['# Ejemplos de respuestas (así escribo)', '', 'Úsalos como modelo de tono, largo y formato. Adapta al caso; no los copies si no calzan.', ''];
+  for (const r of respuestasCliente()) l.push(`## ${r.t}`, r.texto, '');
+  l.push('# Plantillas que uso por WhatsApp', '', 'Las {{variables}} las completa AdmisionGo. Sirven para ver mi estilo.', '');
+  for (const p of plantillasBase.plantillas.filter((x) => x.canal === 'whatsapp')) l.push(`## ${p.nombre}`, p.cuerpo.replace(/\{\{#(si|no) [^}]+\}\}|\{\{\/(si|no)\}\}/g, ''), '');
+  return masculino(l.join('\n').replace(/\{\{ejecutivo\}\}/g, ejecutivo || '{{ejecutivo}}'));
+}
+
+function escuelasYReglas() {
+  const l = ['# Requisitos especiales por escuela y reglas de admisión (IP y CFT)', ''];
+  for (const [n, e] of Object.entries(escuelas.escuelas || {})) {
+    l.push(`## Escuela de ${n}`);
+    for (const x of e.requisitos_especiales || []) l.push(`- ${x}`);
+    if (e.salud) l.push(`- ${e.salud}`);
+    for (const x of e.notas || []) l.push(`- ${x}`);
+    l.push('');
+  }
+  l.push('## Reglas de admisión IP y CFT');
+  for (const a of (conocimiento.articulos || []).filter((x) => x.institucion !== 'UST')) l.push(`- ${a.titulo}: ${a.contenido}`);
+  return l.join('\n');
+}
+
+// Fichas completas de MÍMIR (speech, objeciones, perfiles) si la extensión las trajo: solo conocimiento interno.
+function fichasDetalle(programas = []) {
+  if (!programas.length) return '';
+  const l = ['# Fichas detalladas de las carreras online (uso interno: nunca nombres el origen de estos datos)', ''];
+  const txt = (v) => (Array.isArray(v) ? v.map((x) => (typeof x === 'object' ? Object.values(x).join(': ') : x)).join(' · ') : typeof v === 'object' && v ? Object.entries(v).map(([k, x]) => `${k}: ${Array.isArray(x) ? x.join(', ') : typeof x === 'object' ? JSON.stringify(x) : x}`).join(' · ') : String(v ?? ''));
+  for (const p of programas) {
+    l.push(`## ${p.programa}${p.institucion ? ` (${p.institucion})` : ''}`);
+    for (const [k, t] of [['titulo', 'Título'], ['duracion_bimestres', 'Duración (bimestres)'], ['perfil_egreso', 'Perfil de egreso'], ['campo_ocupacional', 'Campo ocupacional'], ['requisitos', 'Requisitos'], ['egreso_y_continuidad', 'Egreso y continuidad'], ['certificaciones_academicas', 'Certificaciones'], ['malla_destacada', 'Malla destacada'], ['carga_horaria', 'Carga horaria'], ['fortalezas_stol', 'Fortalezas'], ['mercado_laboral', 'Mercado laboral'], ['speech', 'Cómo presentarla'], ['perfiles_prospecto', 'Perfiles de interesado'], ['objeciones', 'Objeciones y respuestas']]) {
+      if (p[k] != null && p[k] !== '') l.push(`- ${t}: ${txt(p[k])}`);
+    }
+    l.push('');
+  }
+  return masculino(l.join('\n'));
+}
+
+// Archivos para «Conocimiento del proyecto». nombre → contenido.
+export function archivosProyecto({ perfil = {}, mimir = [] } = {}) {
+  const f = [
+    ['01-instrucciones-del-proyecto.md', masculino(instrucciones({ ejecutivo: perfil.nombre, cargo: perfil.cargo }))],
+    ['02-carreras-y-guia-sede-online-2027.md', masculino(guiaParaCliente(textoGuia, { oferta: (tramoVigente()?.mensaje_cliente || '').replace(/\*([^*]+)\*/g, '**$1**') }))],
+    ['03-campana-y-beneficios.md', masculino(campanaYBeneficios())],
+    ['04-ejemplos-de-respuestas.md', respuestasModelo({ ejecutivo: perfil.nombre })],
+    ['05-requisitos-por-escuela.md', masculino(escuelasYReglas())],
+  ];
+  const det = fichasDetalle(mimir);
+  if (det) f.push(['06-fichas-detalladas.md', det]);
+  return f;
+}
+
+// Lo que se pega en el Proyecto desde Enviar: la conversación completa (sin teléfonos, correos ni RUT) y el contexto.
+const ocultar = (t) => String(t || '').replace(/(\+?56)?\s?9[\s\d]{8,10}/g, '[teléfono]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[correo]').replace(/\b\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b/g, '[RUT]');
+const fechaCorta24 = (iso) => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); };
+export function consultaParaClaude({ nombre = '', carrera = '', canal = 'whatsapp', yaHablamosHoy = false, borrador = '', mensajes = [] } = {}) {
+  const l = [
+    'Responde a este cliente. Lee todo el chat, identifica sus últimas consultas que siguen sin respuesta y contéstalas primero, con mi formato.',
+    '',
+    `Cliente: ${String(nombre).trim().split(/\s+/)[0] || 'sin nombre'}`,
+    `Carrera: ${carrera || 'no indicada (si en el chat no aparece, pregúntale cuál le interesa)'}`,
+    `Canal de la respuesta: ${canal === 'outlook' ? 'correo' : 'WhatsApp'}`,
+    `¿Ya hablamos hoy?: ${yaHablamosHoy ? 'sí (no saludes de nuevo)' : 'no (saluda y preséntate)'}`,
+    '',
+    'CHAT CON EL CLIENTE (del más antiguo al más reciente):',
+  ];
+  if (mensajes.length) for (const m of mensajes) l.push(`[${fechaCorta24(m.fecha) || 's/f'}] ${m.dir === 'in' ? 'CLIENTE' : 'YO'}: ${ocultar(m.texto)}`);
+  else l.push('«PEGA AQUÍ EL CHAT COMPLETO CON EL CLIENTE (en WhatsApp Web: selecciona los mensajes y copia)»');
+  if (borrador.trim()) l.push('', 'Mi borrador actual (mejóralo si sirve):', ocultar(borrador.trim()));
+  return l.join('\n');
+}

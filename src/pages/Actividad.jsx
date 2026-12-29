@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { interacciones } from '../lib/datos.js';
 import Icono from '../components/Icono.jsx';
 import ColaWsp from '../components/ColaWsp.jsx';
+import { coincideTelefono } from '../lib/formato.js';
 
 // Actividad (23-12-2026): todo lo que se ha hecho, uno a uno y masivo (recorrido), día a día.
 // Lee las gestiones guardadas en este equipo; nada sale del navegador.
@@ -70,7 +71,7 @@ export default function Actividad() {
       if (b && f >= b) return false;
       if (origen === 'sin' ? i.origen : origen && i.origen !== origen) return false;
       if (canal && claseDe(i) !== canal) return false;
-      if (txt && !`${i.postulante?.nombre ?? ''} ${i.postulante?.telefono ?? ''} ${i.asunto ?? ''} ${i.contenido ?? ''}`.toLowerCase().includes(txt)) return false;
+      if (txt && !coincideTelefono(q, i.postulante?.telefono) && !`${i.postulante?.nombre ?? ''} ${i.postulante?.telefono ?? ''} ${i.asunto ?? ''} ${i.contenido ?? ''}`.toLowerCase().includes(txt)) return false;
       return true;
     });
   }, [todas, periodo, origen, canal, q]);

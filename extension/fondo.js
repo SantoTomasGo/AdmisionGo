@@ -175,7 +175,7 @@ async function execute(w) {
   const tab = await findOrOpenWhatsApp(w);
   const listo = await waitForWhatsAppScript(tab.id);
   if (!listo) throw new Error('WhatsApp Web todavía está cargando. Espera a que aparezcan tus chats y vuelve a intentar.');
-  const request = { tipo: 'st-abrir-chat', id: w.id, telefono: w.telefono, texto: w.texto, imagen: prepareImage(w.imagen), documento: w.documento?.datos ? w.documento : null, soloAbrir: Boolean(w.soloAbrir) };
+  const request = { tipo: 'st-abrir-chat', id: w.id, telefono: w.telefono, texto: w.texto, imagen: prepareImage(w.imagen), documento: w.documento?.datos ? w.documento : null, soloAbrir: Boolean(w.soloAbrir), leerChat: Boolean(w.leerChat) };
   const pedir = async (extra = {}) => {
     try { return await chrome.tabs.sendMessage(tab.id, { ...request, ...extra }); }
     catch (e) { throw new Error(`No pude comunicarme con WhatsApp Web: ${e.message}`); }
@@ -292,7 +292,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       stage(w, 'solicitud recibida');
       try {
         const r = await execute(w);
-        respond({ ok: true, motivo: r.motivo || 'Imagen visible; esperando envío manual.' });
+        respond({ ok: true, motivo: r.motivo || 'Imagen visible; esperando envío manual.', ...(r.mensajes ? { mensajes: r.mensajes } : {}) });
       } catch (e) {
         stage(w, 'error', e.message);
         respond({ ok: false, motivo: e.message });

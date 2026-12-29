@@ -779,3 +779,10 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Web 2.13.183: pestañas de medio con su check (WhatsApp Web, WhatsApp del CRM, Correo) en una sola fila; tocar la pestaña muestra sus opciones; se quitó el selector «Ver».
 - Web 2.13.184: pestañas de medio cortas en pantallas angostas (WSP Web / WSP CRM / Correo) y Banner/Diseño en línea.
 - Web 2.13.185: WhatsApp del CRM sale de las pestañas; queda como check «+ WhatsApp del CRM» junto a los botones de envío.
+
+## Web 2.13.186 / Ext 3.0.158 (29-12-2026)
+- Proyecto de Claude: lib/proyectoClaude.js arma instrucciones (estilo de Eduardo, reglas online, sin MÍMIR al cliente, campaña vigente) y 5-6 archivos de conocimiento (guía para el cliente, campaña y beneficios, ejemplos de respuestas y plantillas, requisitos por escuela, fichas detalladas si la extensión trae MÍMIR). Sección «🤖 Proyecto de Claude» en la Guía de Admisión: copiar instrucciones, descargar archivos, guardar enlace del proyecto (localStorage st-proyecto-claude).
+- Enviar: «🤖 Preguntar a Claude» lee el chat del cliente en WhatsApp Web (extensión: soloAbrir+leerChat, últimos 80 mensajes), arma la consulta sin teléfonos/correos/RUT y la muestra para copiar y abrir el proyecto. La respuesta vuelve con «Pegar IA».
+- Bandejas: «Mi Proyecto Claude» como primer destino de IA si está configurado.
+- Buscadores (Bandejas, Actividad, Postulantes, celular) y campo Teléfono de Enviar: un número pegado en cualquier formato se compara por los últimos 9 dígitos.
+- No probado en vivo.

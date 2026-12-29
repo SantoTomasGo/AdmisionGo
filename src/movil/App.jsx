@@ -11,7 +11,7 @@ import { compartirEnCelular } from '../lib/whatsapp.js';
 import { copiarTexto } from '../lib/portapapeles.js';
 import { generoPostulante } from '../lib/nombres.js';
 import { ETAPA, TIPIFICACIONES, TIPIFICACION, enDias, notaTipificacion } from '../lib/seguimiento.js';
-import { fechaHora } from '../lib/formato.js';
+import { fechaHora, busquedaTelefono, coincideTelefono } from '../lib/formato.js';
 import { ETIQUETAS, etiqueta } from '../lib/etiquetas.js';
 import Conversacion, { esPropio } from '../components/Conversacion.jsx';
 import { descuentoCampana } from '../lib/campana.js';
@@ -395,7 +395,8 @@ function Clientes({ datos, res, abrir, rev, filtro, setFiltro }) {
   const lista = useMemo(() => {
     const hoy = new Date(); hoy.setHours(23, 59, 59, 999);
     let l = datos?.clientes || [];
-    if (q.trim()) l = l.map((c) => ({ c, p: buscar(q, c.nombre, c.telefono, c.email, c.carrera, nueve(c.telefono)) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p).map((x) => x.c);
+    if (busquedaTelefono(q)) l = l.filter((c) => coincideTelefono(q, c.telefono));
+    else if (q.trim()) l = l.map((c) => ({ c, p: buscar(q, c.nombre, c.telefono, c.email, c.carrera, nueve(c.telefono)) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p).map((x) => x.c);
     else if (filtro === 'hoy') l = l.filter((c) => c.proximo && new Date(c.proximo) <= hoy && !['matriculado', 'descartado'].includes(c.estado)).sort((a, b) => String(a.proximo).localeCompare(String(b.proximo)));
     else if (filtro === 'contactados') l = l.filter((c) => (c.hist || []).some((h) => esHoy(h.f) && ['whatsapp', 'outlook', 'llamada'].includes(h.c))).sort((a, b) => String(b.hist?.[0]?.f).localeCompare(String(a.hist?.[0]?.f)));
     else if (filtro === 'escribieron') { const tels = new Set(avisosDe(res, datos).map((a) => nueve(a.telefono))); l = l.filter((c) => tels.has(nueve(c.telefono))); }

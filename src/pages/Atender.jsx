@@ -18,10 +18,11 @@ import { componerBannerCorreo, BANNERS } from '../lib/bannerCorreo.js';
 import { usarRecomendadas } from '../lib/preferencias.js';
 
 import { copiarHtml, copiarImagen, copiarTexto } from '../lib/portapapeles.js';
-import { enviarWhatsApp, puedeCompartir, compartirEnCelular } from '../lib/whatsapp.js';
+import { enviarWhatsApp, puedeCompartir, compartirEnCelular, leerChatWsp } from '../lib/whatsapp.js';
+import { consultaParaClaude, urlProyecto } from '../lib/proyectoClaude.js';
 import { cargarMalla } from '../lib/malla.js';
 import { encontrarCarrera, esOnline } from '../lib/carreras.js';
-import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES, primerNombre } from '../lib/formato.js';
+import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES, primerNombre, busquedaTelefono } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
 import { dentroDeUltimas24Horas, quitarSaludoInicial, tieneSaludoInicial } from '../lib/saludos.js';
@@ -618,6 +619,23 @@ export default function Atender() {
     if (params.get('auto') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
     await registrar('outlook');
   }
+  // «Preguntar a Claude» (29-12-2026): lee el chat del cliente en WhatsApp Web (con la extensión), arma la consulta
+  // con todo el chat y el contexto, y la muestra para copiarla y abrir el Proyecto de Claude. La respuesta vuelve
+  // con «Pegar IA». Se copia con un clic propio porque el portapapeles exige que la página tenga el foco.
+  const [claude, setClaude] = useState(null);
+  async function preguntarClaude() {
+    setClaude({ cargando: true, texto: '' });
+    let mensajes = []; let motivo = '';
+    if (!celular && telefonoWhatsApp(cli.telefono)) { const r = await leerChatWsp(cli.telefono); mensajes = r.mensajes || []; motivo = r.ok ? (mensajes.length ? `Leí ${mensajes.length} mensajes del chat de WhatsApp Web.` : 'El chat de WhatsApp Web está vacío.') : r.motivo; }
+    const texto = consultaParaClaude({ nombre: cli.nombre, carrera: carrera?.nombre || '', canal, yaHablamosHoy: saludoReciente, borrador: editado ?? '', mensajes });
+    setClaude({ cargando: false, texto, motivo, leidos: mensajes.length });
+  }
+  async function copiarYAbrirClaude() {
+    if (!(await copiarTexto(claude.texto))) return avisar('No se pudo copiar. Revisa el permiso del portapapeles.');
+    window.open(urlProyecto() || 'https://claude.ai/new', '_blank', 'noopener');
+    setClaude(null);
+    avisar('Consulta copiada. En Claude pega con Ctrl+V y presiona Enter. Después copia la respuesta y aquí usa «📋 Pegar IA».');
+  }
   async function pdf() {
     const p = await registrar('sistema');
     if (!p) return;
@@ -649,7 +667,7 @@ export default function Atender() {
       </div>}
     </div>
   );
-  const campoTelefono = <div className="at-campo at-tel"><label htmlFor="at-tel">Teléfono</label><input id="at-tel" value={cli.telefono} onFocus={(e) => { if (esEjemplo(cli)) e.target.select(); }} onChange={(e) => setCli(esEjemplo(cli) ? { ...NUEVO, telefono: e.target.value } : { ...cli, telefono: e.target.value })} placeholder="WhatsApp" inputMode="tel" /></div>;
+  const campoTelefono = <div className="at-campo at-tel"><label htmlFor="at-tel">Teléfono</label><input id="at-tel" value={cli.telefono} onFocus={(e) => { if (esEjemplo(cli)) e.target.select(); }} onChange={(e) => setCli(esEjemplo(cli) ? { ...NUEVO, telefono: e.target.value } : { ...cli, telefono: e.target.value })} onPaste={(e) => { const t = e.clipboardData?.getData('text') || ''; const d = busquedaTelefono(t); if (d.length === 9) { e.preventDefault(); setCli(esEjemplo(cli) ? { ...NUEVO, telefono: d } : { ...cli, telefono: d }); } }} placeholder="WhatsApp" inputMode="tel" /></div>;
   const campoCorreo = <div className="at-campo at-mail"><label htmlFor="at-mail">Correo</label><input id="at-mail" value={cli.email} onChange={(e) => setCli({ ...cli, email: e.target.value })} placeholder="Opcional para WhatsApp" type="email" /></div>;
   const trato = generoPostulante(cli) ?? 'n';
   const campoTrato = (
@@ -847,6 +865,7 @@ export default function Atender() {
         : <button type="button" onClick={() => setEditorAbierto(true)} title="Vuelve al editor con tu texto"><Icono n="editar" t={15} /> Seguir editando</button>)}
       <button type="button" disabled={!histTexto.current.atras.length} onClick={deshacer} title="Deshacer el último cambio del texto">↶ Deshacer</button>
       <button type="button" disabled={!histTexto.current.adelante.length} onClick={rehacer} title="Rehacer el cambio deshecho">↷ Rehacer</button>
+      <button type="button" onClick={preguntarClaude} disabled={claude?.cargando} title="Copia todo el chat con el cliente y su contexto para tu Proyecto de Claude">🤖 Preguntar a Claude</button>
       <button type="button" onClick={pegarRespuestaIA} title="Pega lo que copiaste de la IA con formato de WhatsApp (negrita con un asterisco, bloques separados)">📋 Pegar IA</button>
       {editado !== null && <button type="button" onClick={() => { if (window.confirm('¿Descartar tu texto y volver a la plantilla original?')) { textoPropio.current = false; setEditado(null); setEditorAbierto(false); } }} title="Vuelve a la plantilla original (se pierde tu texto)">Descartar cambios</button>}
       <button type="button" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)} title="Copiar el texto"><Icono n="copiar" t={15} /> Copiar</button>
@@ -943,6 +962,14 @@ export default function Atender() {
       {listo && <div className="at-aviso ok"><span>Guardado en <Link to={`/postulantes/${listo.post.id}`}>{listo.post.nombre}</Link>. ¿Cuándo lo vuelves a contactar?</span>
         {[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} type="button" onClick={accion(() => proximo(d))}>{t}</button>)}</div>}
       {herramientas}
+      {claude && <div className="at-claude" role="dialog" aria-label="Consulta para Claude">
+        <div className="at-claude-cab"><b>🤖 Consulta para Claude</b><button type="button" onClick={() => setClaude(null)} aria-label="Cerrar">✕</button></div>
+        {claude.cargando ? <p>Leyendo el chat en WhatsApp Web…</p> : <>
+          {claude.motivo && <small>{claude.motivo}{!claude.leidos ? ' Pega el chat donde dice «PEGA AQUÍ».' : ''}</small>}
+          <textarea value={claude.texto} onChange={(e) => setClaude({ ...claude, texto: e.target.value })} rows={10} />
+          <div className="at-claude-pie"><button type="button" className="btn pri" onClick={copiarYAbrirClaude}>Copiar y abrir {urlProyecto() ? 'mi Proyecto' : 'Claude'}</button><small>Sin teléfonos, correos ni RUT.</small></div>
+        </>}
+      </div>}
       <div className="at-acciones">
         {/* 29-12-2026 (Eduardo): la plantilla del WhatsApp del CRM no la maneja el ejecutivo: es un check aparte, no una pestaña. */}
         {!celular && params.get('auto') !== '1' && <label className="at-check at-crm" title="Después de tu envío, la extensión manda la plantilla del botón verde del CRM"><input type="checkbox" checked={medios.crm} onChange={() => alternarMedio('crm')} /> + WhatsApp del CRM</label>}

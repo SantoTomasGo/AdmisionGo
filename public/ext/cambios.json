@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.158",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "«Preguntar a Claude»: la extensión abre el chat del cliente en WhatsApp Web y lee la conversación (sin escribir nada) para pasarla completa a tu Proyecto de Claude."
+      ]
+    },
+    {
       "version": "3.0.157",
       "fecha": "2026-12-29",
       "cambios": [

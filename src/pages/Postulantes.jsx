@@ -5,7 +5,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { postulantes, interacciones } from '../lib/datos.js';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { normalizarTexto, fecha, fechaHora } from '../lib/formato.js';
+import { normalizarTexto, fecha, fechaHora, busquedaTelefono } from '../lib/formato.js';
 import { formatearRut } from '../lib/rut.js';
 import { ETAPAS, ETAPA, TIPIFICACIONES, TIPIFICACION, aplicarTipificacion, urgencia, planillaCSV } from '../lib/seguimiento.js';
 
@@ -71,7 +71,7 @@ export default function Postulantes() {
 
   const filtrados = useMemo(() => {
     const n = normalizarTexto(q).trim();
-    const d = n.replace(/\D/g, '');
+    const d = busquedaTelefono(q) || n.replace(/\D/g, '');
     const ok = filas.filter((p) => (agenda === 'todos' || p.urg === agenda || (agenda === 'semana' && p.urg === 'hoy') || (agenda === 'duplicado' && p.dup))
       && (!etapa || (p.estado ?? 'nuevo') === etapa)
       && (!inst || p.carreras?.institucion === inst)

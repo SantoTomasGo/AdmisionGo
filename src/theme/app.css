@@ -837,3 +837,13 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .barra nav a { flex: 0 1 auto; min-width: 0; }
 @media (max-width: 1560px) { .barra nav a { padding: 9px 8px; gap: 5px; font-size: 13px; } }
 @media (max-width: 1420px) { .barra nav a:not(.active) span { display: none; } .barra nav a { padding: 9px 10px; } }
+.pc > summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: #00362F; }
+.pc > summary span { font-size: 12px; color: #008272; }
+.pc-pasos { margin: 10px 0 6px 18px; display: grid; gap: 8px; font-size: 14px; }
+.pc-pasos small { display: block; color: #6b7a77; }
+.pc-url { display: inline-flex; gap: 6px; margin-left: 4px; }
+.pc-url input { min-width: 280px; padding: 5px 8px; border: 1px solid #cfe0dc; border-radius: 6px; }
+.pc-nota { font-size: 12.5px; color: #4b5d59; }
+.pc-lista { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.pc-lista small { color: #6b7a77; }
+.pc-aviso { color: #004F45; font-weight: 600; }

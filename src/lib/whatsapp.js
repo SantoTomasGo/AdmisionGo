@@ -42,6 +42,21 @@ export function verConversacionWsp(telefono) {
   });
 }
 
+// «Preguntar a Claude» (29-12-2026): abre el chat del cliente en WhatsApp Web y devuelve sus últimos mensajes
+// ({ dir: 'in'|'out', fecha, texto }). No escribe ni borra nada.
+export function leerChatWsp(telefono) {
+  const numero = telefonoWhatsApp(telefono);
+  if (!numero) return Promise.resolve({ ok: false, motivo: 'Falta un teléfono válido.', mensajes: [] });
+  if (!hayExtension()) return Promise.resolve({ ok: false, motivo: 'Necesitas la extensión para leer el chat de WhatsApp Web.', mensajes: [] });
+  const id = Math.random().toString(36).slice(2);
+  return new Promise((ok) => {
+    const t = setTimeout(() => { removeEventListener('message', fn); ok({ ok: false, motivo: 'WhatsApp no respondió.', mensajes: [] }); }, 60000);
+    function fn(e) { if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.id !== id) return; clearTimeout(t); removeEventListener('message', fn); ok({ ok: Boolean(e.data.ok), motivo: e.data.motivo || '', mensajes: e.data.mensajes || [] }); }
+    addEventListener('message', fn);
+    window.postMessage({ fuente: 'admision-st', tipo: 'whatsapp', id, telefono: numero, texto: '', soloAbrir: true, leerChat: true }, '*');
+  });
+}
+
 // Celular (sin extensión): compartir con la función nativa del teléfono. El ejecutivo elige WhatsApp
 // y el contacto; nada se envía solo. El texto queda además copiado por si WhatsApp no lo toma.
 export const puedeCompartir = () => typeof navigator !== 'undefined' && Boolean(navigator.share) && !hayExtension() && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);

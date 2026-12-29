@@ -5,9 +5,13 @@ import Icono from '../components/Icono.jsx';
 import { PRIORIDADES, ordenar, enlaceAtender, nueve, informe, planDeAccion } from '../lib/bandejas.js';
 import { interacciones } from '../lib/datos.js';
 import { incorporarExternos } from '../lib/registroExterno.js';
-import { contextoIA, DESTINOS, catalogoOnline, detectarCarrera } from '../lib/contextoIA.js';
+import { contextoIA, DESTINOS as DESTINOS_BASE, catalogoOnline, detectarCarrera } from '../lib/contextoIA.js';
+import { urlProyecto } from '../lib/proyectoClaude.js';
+// Con el Proyecto de Claude configurado (Guía de Admisión), aparece primero como destino (29-12-2026).
+const DESTINOS = urlProyecto() ? [['Mi Proyecto Claude', urlProyecto()], ...DESTINOS_BASE] : DESTINOS_BASE;
 import { enviarWhatsApp, verConversacionWsp } from '../lib/whatsapp.js';
 import ColaWsp from '../components/ColaWsp.jsx';
+import { coincideTelefono } from '../lib/formato.js';
 
 // Bandejas del CRM (Eduardo, 23-12-2026): Outbound y Meta en un solo lugar, 100% leídas del CRM por la
 // extensión. Muestra a quién atender, qué plantillas recibió cada cliente (cuándo y quién las mandó),
@@ -34,7 +38,7 @@ export default function Bandejas() {
   const [lectura, setLectura] = useState(null);
   const [registroLectura, setRegistroLectura] = useState([]);
   const [mimir, setMimir] = useState({ programas: [] });
-  const destino = 'Claude'; // por defecto; cada tarjeta elige otra IA en su propio desplegable
+  const destino = DESTINOS[0][0]; // por defecto (tu Proyecto de Claude si está configurado); cada tarjeta elige otra IA en su propio desplegable
   const [anonimo, setAnonimo] = useState(true);
   const [copiado, setCopiado] = useState('');
   const [enPlan, setEnPlan] = useState(false);
@@ -134,7 +138,7 @@ export default function Bandejas() {
   const listo = (l) => anotar(l, 'Atendido desde Bandejas', `Revisado en la bandeja ${l.origen === 'meta' ? 'Meta' : 'Outbound'} (columna «${l.columna}»).`);
 
   const todos = useMemo(() => ordenar(datos, perfil?.nombre || '', noContactar, enviosExt), [datos, perfil?.nombre, noContactar, enviosExt]);
-  const visibles = todos.filter((l) => (!origen || l.origen === origen) && (!q || `${l.nombre} ${l.telefono} ${l.carrera} ${l.email}`.toLowerCase().includes(q.toLowerCase())));
+  const visibles = todos.filter((l) => (!origen || l.origen === origen) && (!q || coincideTelefono(q, l.telefono) || `${l.nombre} ${l.telefono} ${l.carrera} ${l.email}`.toLowerCase().includes(q.trim().toLowerCase())));
   const hoyIso = new Date().toISOString().slice(0, 10);
   const atendidoHoy = (l) => (historial[nueve(l.telefono)]?.lista || []).some((i) => String(i.created_at).slice(0, 10) === hoyIso && i.asunto !== 'Contexto copiado para IA');
   const conteo = Object.fromEntries(PRIORIDADES.map(([id]) => [id, visibles.filter((l) => l.prioridad === id).length]));

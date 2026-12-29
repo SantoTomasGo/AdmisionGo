@@ -264,14 +264,14 @@
   });
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'whatsapp' || !event.data.id) return;
-    const { id, telefono, texto, imagen, documento, soloAbrir } = event.data;
+    const { id, telefono, texto, imagen, documento, soloAbrir, leerChat } = event.data;
     limpiarBotones();
     workflowId = id;
     fichaActual = imagen || null;
     mallaActual = documento || null;
     showFicha();
     setStatus('solicitud recibida');
-    pedir({ tipo: 'st-whatsapp', id, crmFlowId: flujoActual(), telefono, texto, imagen, documento, ...(soloAbrir ? { soloAbrir: true, forzarBaja: true } : {}) }, (result, error) => {
+    pedir({ tipo: 'st-whatsapp', id, crmFlowId: flujoActual(), telefono, texto, imagen, documento, ...(soloAbrir ? { soloAbrir: true, forzarBaja: true } : {}), ...(leerChat ? { leerChat: true } : {}) }, (result, error) => {
       window.postMessage({ fuente: 'admision-st-ext', id, ...(result || { ok: false, motivo: error || 'La extensión no respondió' }) }, '*');
     });
   });
