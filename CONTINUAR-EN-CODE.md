@@ -771,3 +771,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - 5.4 muestra la oferta vigente en palabras del cliente. Respuestas para el cliente ya no muestran la fuente. Panel Guía: pestaña «Respuestas» reemplazada por «Para el cliente».
 - No probado en vivo.
 - Web 2.13.181: corrige la prueba de la guía; «Ojo:» de requisitos oficiales pasa a «Importante:».
+
+## Web 2.13.182 (29-12-2026)
+- Enviar compacto (maqueta en Figma «AdmisionGo · Enviar compacto»): fila 1 = medios + «Ver WhatsApp/Correo» + Enviar todo (las pestañas grandes quedan solo en celular/auto); fila 2 = opciones sin título, Diseño/Estilo como desplegables, «Enviar solo» de WhatsApp en la fila, configuración recomendada como ícono.
+- Barra de abajo en una fila: herramientas chicas a la izquierda y envío a la derecha («Pegar IA»).
+- No probado en vivo.

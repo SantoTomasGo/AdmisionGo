@@ -701,14 +701,15 @@ export default function Atender() {
   };
   const selectorMedios = !celular && params.get('auto') !== '1' && (
     <div className="at-medios" role="group" aria-label="Por dónde envías">
-      <span>1 · ¿Por dónde envías?</span>
+      <span>Envío</span>
       {[['web', 'whatsapp', 'WhatsApp Web', 'Ficha y texto en tu WhatsApp Web'], ['crm', 'whatsapp', 'WhatsApp del CRM', 'La plantilla del botón verde del CRM, después de tu envío'], ['correo', 'correo', 'Correo', 'Outlook web u Outlook, o copiar para responder']].map(([k, ic, t, d]) => (
         <button key={k} type="button" aria-pressed={medios[k]} className={medios[k] ? 'on' : ''} title={d} onClick={() => alternarMedio(k)}><span className="at-medio-check">{medios[k] ? '✓' : ''}</span><Icono n={ic} t={16} /> {t}</button>
       ))}
-      {medios.web && <label className="at-medio-solo" title="La extensión presiona Enviar en WhatsApp Web. Después siempre se tipifica en el CRM."><input type="checkbox" checked={flujo.wspAuto} onChange={(e) => cambiarFlujo('wspAuto', e.target.checked)} /> Enviar WhatsApp solo</label>}
+      {medios.web && medios.correo && <div className="at-ver" role="tablist" aria-label="Qué mensaje estás viendo"><button type="button" role="tab" aria-selected={canal === 'whatsapp'} className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}>WhatsApp</button><button type="button" role="tab" aria-selected={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}>Correo</button></div>}
+      {medios.web && medios.correo && botonTodo}
     </div>
   );
-  const canales = (
+  const canales = (celular || params.get('auto') === '1') && (
     // Nivel 1 (23-12-2026, Eduardo): dos categorías grandes, WhatsApp y Correo. Las opciones de cada una van debajo.
     // Desde el 29-12-2026 solo aparecen los medios elegidos en el paso 1.
     <div className="at-canales-principal" role="tablist" aria-label="Canal de envío">
@@ -812,8 +813,6 @@ export default function Atender() {
   ));
   const opcionesEnvio = (
     <div className="at-incluye at-sub" role="group" aria-label={canal === 'outlook' ? 'Opciones del correo' : 'Opciones de WhatsApp'}>
-      <span className="at-sub-t">{canal === 'outlook' ? 'Opciones del correo' : 'Opciones de WhatsApp'}
-        <button type="button" className="at-reiniciar" title="Vuelve a la configuración recomendada de WhatsApp y correo (no toca postulantes ni firma). Para respaldar la tuya: Mi cuenta." onClick={async () => { if (!confirm('¿Volver a la configuración recomendada de WhatsApp y correo?')) return; try { await usarRecomendadas(); setTimeout(() => location.reload(), 500); } catch (e) { avisar(e.message); } }}><Icono n="actualizar" t={12} /> Configuración recomendada</button></span>
       {/* Interruptor Outlook app ↔ Outlook web (23-12-2026, Eduardo): a la vista se entiende que es uno u otro.
           «Enviar solo» queda siempre en su lugar; con Outlook app se ve apagado porque solo funciona en la web. */}
       {canal === 'outlook' && <div className="at-interruptor" role="radiogroup" aria-label="Dónde se abre el correo">
@@ -824,11 +823,13 @@ export default function Atender() {
       {canal === 'outlook' && <label className={`at-check${outlookWeb ? '' : ' apagado'}`} title={outlookWeb ? 'Outlook web presiona Enviar solo para este destinatario.' : 'Solo funciona con Outlook web'}><input type="checkbox" checked={outlookWeb && correoSolo} disabled={!outlookWeb} onChange={(e) => { setCorreoSolo(e.target.checked); guardarAdjunto('correoSolo2', e.target.checked); }} /> Enviar solo</label>}
       {fichaCarrera && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto(canal === 'outlook' ? 'fichaCorreo' : 'ficha', e.target.checked); }} /> {canal === 'outlook' ? 'Ficha (imagen)' : 'Ficha'}</label>}
       {canal === 'outlook' && <label className="at-banner-sel">Banner <select value={estiloBanner} onChange={async (e) => setPerfil(await perfilApi.guardar({ estilo_banner: e.target.value }))}>{BANNERS.map(([id, t]) => <option key={id} value={id}>{t}</option>)}</select></label>}
-      {canal === 'outlook' && <div className="at-seg at-estilos" role="group" aria-label="Diseño del correo">{ESTILOS_CORREO.map(([id, t]) => <button key={id} type="button" title={`Diseño del correo: ${t}`} aria-pressed={estiloCorreo === id} className={estiloCorreo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_correo: id }))}>{t.split(' ')[0]}</button>)}</div>}
-      {fichaCarrera && canal === 'whatsapp' && conFicha && <div className="at-seg at-estilos" role="group" aria-label="Estilo de la ficha">{ESTILOS_FICHA.map(([id, t]) => <button key={id} type="button" title={t} aria-pressed={estilo === id} className={estilo === id ? 'on' : ''} onClick={async () => setPerfil(await perfilApi.guardar({ estilo_ficha: id }))}>{t.split(' ')[0]}</button>)}</div>}
+      {canal === 'outlook' && <label className="at-banner-sel">Diseño <select value={estiloCorreo} onChange={async (e) => setPerfil(await perfilApi.guardar({ estilo_correo: e.target.value }))}>{ESTILOS_CORREO.map(([id, t]) => <option key={id} value={id}>{t}</option>)}</select></label>}
+      {fichaCarrera && canal === 'whatsapp' && conFicha && <label className="at-banner-sel">Estilo <select value={estilo} onChange={async (e) => setPerfil(await perfilApi.guardar({ estilo_ficha: e.target.value }))}>{ESTILOS_FICHA.map(([id, t]) => <option key={id} value={id}>{t}</option>)}</select></label>}
       {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto(canal === 'outlook' ? 'mallaCorreo' : 'malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
       {((conFicha && fichaCarrera) || (conMalla && malla)) && <label className="at-check" title="Envía solo lo adjunto, con una línea corta que dice qué es (sin el mensaje de la plantilla)"><input type="checkbox" checked={soloAdjuntos} onChange={(e) => setSoloAdjuntos(e.target.checked)} /> Solo adjuntos</label>}
       {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={omitirSaludo} onChange={(e) => { setSaludoManual(e.target.checked); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Sin saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
+      {canal === 'whatsapp' && medios.web && !celular && params.get('auto') !== '1' && <label className="at-check" title="La extensión presiona Enviar en WhatsApp Web. Después siempre se tipifica en el CRM."><input type="checkbox" checked={flujo.wspAuto} onChange={(e) => cambiarFlujo('wspAuto', e.target.checked)} /> Enviar solo</label>}
+      <button type="button" className="at-reiniciar solo-icono" aria-label="Configuración recomendada" title="Vuelve a la configuración recomendada de WhatsApp y correo (no toca postulantes ni firma). Para respaldar la tuya: Mi cuenta." onClick={async () => { if (!confirm('¿Volver a la configuración recomendada de WhatsApp y correo?')) return; try { await usarRecomendadas(); setTimeout(() => location.reload(), 500); } catch (e) { avisar(e.message); } }}><Icono n="actualizar" t={14} /></button>
     </div>
   );
   const herramientas = !falta && (
@@ -839,7 +840,7 @@ export default function Atender() {
         : <button type="button" onClick={() => setEditorAbierto(true)} title="Vuelve al editor con tu texto"><Icono n="editar" t={15} /> Seguir editando</button>)}
       <button type="button" disabled={!histTexto.current.atras.length} onClick={deshacer} title="Deshacer el último cambio del texto">↶ Deshacer</button>
       <button type="button" disabled={!histTexto.current.adelante.length} onClick={rehacer} title="Rehacer el cambio deshecho">↷ Rehacer</button>
-      <button type="button" onClick={pegarRespuestaIA} title="Pega lo que copiaste de la IA con formato de WhatsApp (negrita con un asterisco, bloques separados)">📋 Pegar respuesta de la IA</button>
+      <button type="button" onClick={pegarRespuestaIA} title="Pega lo que copiaste de la IA con formato de WhatsApp (negrita con un asterisco, bloques separados)">📋 Pegar IA</button>
       {editado !== null && <button type="button" onClick={() => { if (window.confirm('¿Descartar tu texto y volver a la plantilla original?')) { textoPropio.current = false; setEditado(null); setEditorAbierto(false); } }} title="Vuelve a la plantilla original (se pierde tu texto)">Descartar cambios</button>}
       <button type="button" disabled={ocupado || Boolean(bloqueo)} onClick={accion(copiar)} title="Copiar el texto"><Icono n="copiar" t={15} /> Copiar</button>
       {tipo === 'propuesta' && carrera && <button type="button" disabled={ocupado} onClick={accion(pdf)} title="Propuesta en PDF"><Icono n="documento" t={15} /> PDF</button>}
