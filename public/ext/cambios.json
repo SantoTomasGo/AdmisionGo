@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.175",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Iniciar masivo: bajo cada plantilla se ve cómo es el mensaje (WhatsApp en burbuja verde, correo en blanco) antes de partir."
+      ]
+    },
+    {
       "version": "3.0.174",
       "fecha": "2026-12-29",
       "cambios": [

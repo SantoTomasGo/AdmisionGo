@@ -25,6 +25,7 @@ import MiCuenta from './pages/MiCuenta.jsx';
 import GuiaFuentes from './pages/GuiaFuentes.jsx';
 import Bienvenida from './pages/Bienvenida.jsx';
 import { incorporarExternos } from './lib/registroExterno.js';
+import { renderizar, construirContexto } from './lib/plantillas.js';
 import { iniciarRegistroCompartido } from './lib/registroCompartido.js';
 import { iniciarPreferencias } from './lib/preferencias.js';
 import logoAdmisionGo from './assets/logo-admisiongo.png';
@@ -68,6 +69,15 @@ const MENU = [
   ['/mensajes', 'mensajes', 'Mensajes', 'Mensajes listos'],
 ];
 
+// Ejemplo de cada plantilla para verlo antes de iniciar un masivo (Eduardo, 29-12-2026: «es como empezarlo a ciegas»).
+// Usa un cliente de ejemplo; lo que depende de la carrera y sus valores queda entre corchetes.
+function ejemploPlantilla(p, perfil = {}) {
+  try {
+    const ctx = construirContexto({ postulante: { nombre: 'Camila Rojas' }, perfil });
+    return renderizar(p.cuerpo || '', { ...ctx, primer_nombre: 'Camila', nombre: 'Camila Rojas' }).slice(0, 1500);
+  } catch { return ''; }
+}
+
 function Plataforma() {
   const [perfil, setPerfil] = useState(null);
   const [carreras, setCarreras] = useState([]);
@@ -82,8 +92,11 @@ function Plataforma() {
     const todas = tieneBase ? lista : [...lista, PLANTILLA_PRIMER_CONTACTO_SIN_CARRERA];
     setPlantillas(todas);
     // Lista de plantillas para el cuadro «Iniciar masivo» de la extensión: ahí se puede cambiar siempre (29-12-2026).
-    try { localStorage.setItem('st-admision-plantillas', JSON.stringify(todas.filter((p) => p.id && ['whatsapp', 'outlook'].includes(p.canal)).map((p) => ({ id: p.id, nombre: p.nombre, canal: p.canal })))); } catch { /* sin almacenamiento */ }
   }).catch(() => {}), []);
+  useEffect(() => {
+    const todas = plantillas;
+    try { localStorage.setItem('st-admision-plantillas', JSON.stringify(todas.filter((p) => p.id && ['whatsapp', 'outlook'].includes(p.canal)).map((p) => ({ id: p.id, nombre: p.nombre, canal: p.canal, ejemplo: ejemploPlantilla(p, perfil ?? {}) })))); } catch { /* sin almacenamiento */ }
+  }, [plantillas, perfil]);
   const [actualizando, setActualizando] = useState('');
   const limpiarCacheAplicacion = useCallback(async () => {
     // Actualiza a la fuerza la extensión y la web. Solo elimina cachés técnicas del navegador:
