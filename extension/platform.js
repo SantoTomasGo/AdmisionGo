@@ -94,8 +94,20 @@
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st') return;
     if (event.data.tipo === 'cola-wsp-pedir') chrome.storage.local.get('admisiongoColaWsp').then((r) => publicarCola(r.admisiongoColaWsp)).catch(() => {});
+    if (event.data.tipo === 'cola-wsp-agregar') {
+      const t9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
+      chrome.storage.local.get(['admisiongoColaWsp', 'admisiongoNoContactar']).then((r) => {
+        const cola = r.admisiongoColaWsp || []; const nc = r.admisiongoNoContactar || {};
+        for (const it of event.data.items || []) { const k = t9(it.telefono); if (k && !nc[k] && !cola.some((c) => t9(c.telefono) === k)) cola.push({ ...it, fecha: Date.now(), intentos: 0, origen: 'bandejas' }); }
+        return chrome.storage.local.set({ admisiongoColaWsp: cola });
+      }).catch(() => {});
+    }
+    if (event.data.tipo === 'cola-wsp-quitar') {
+      const fuera = new Set((event.data.telefonos || []).map((t) => String(t || '').replace(/\D/g, '').slice(-9)));
+      chrome.storage.local.get('admisiongoColaWsp').then((r) => chrome.storage.local.set({ admisiongoColaWsp: (r.admisiongoColaWsp || []).filter((c) => !fuera.has(String(c.telefono || '').replace(/\D/g, '').slice(-9))) })).catch(() => {});
+    }
     if (event.data.tipo === 'cola-wsp-enviar') {
-      pedir({ tipo: 'st-recorrido', accion: 'repaso-cola', telefono: event.data.telefono || '' }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'cola-wsp-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
+      pedir({ tipo: 'st-recorrido', accion: 'repaso-cola', telefono: event.data.telefono || '', telefonos: event.data.telefonos || [] }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'cola-wsp-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
     }
   });
   // Bandejas del CRM (Outbound / Meta) para la sección «Bandejas» de AdmisionGo (23-12-2026).
@@ -252,14 +264,14 @@
   });
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'whatsapp' || !event.data.id) return;
-    const { id, telefono, texto, imagen, documento } = event.data;
+    const { id, telefono, texto, imagen, documento, soloAbrir } = event.data;
     limpiarBotones();
     workflowId = id;
     fichaActual = imagen || null;
     mallaActual = documento || null;
     showFicha();
     setStatus('solicitud recibida');
-    pedir({ tipo: 'st-whatsapp', id, crmFlowId: flujoActual(), telefono, texto, imagen, documento }, (result, error) => {
+    pedir({ tipo: 'st-whatsapp', id, crmFlowId: flujoActual(), telefono, texto, imagen, documento, ...(soloAbrir ? { soloAbrir: true, forzarBaja: true } : {}) }, (result, error) => {
       window.postMessage({ fuente: 'admision-st-ext', id, ...(result || { ok: false, motivo: error || 'La extensión no respondió' }) }, '*');
     });
   });

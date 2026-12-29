@@ -333,8 +333,8 @@ export default function Inicio() {
         <Buscador lista={lista} carreras={carreras} />
       </section>
       <Novedad />
-      <BarridoGeneral />
       <Kpis k={k} />
+      <BarridoGeneral />
       <section className="ini-grid">
         <Agenda pend={pend} total={lista.length} proximo={proximo} />
         <Accesos />

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { interacciones } from '../lib/datos.js';
 import Icono from '../components/Icono.jsx';
+import ColaWsp from '../components/ColaWsp.jsx';
 
 // Actividad (23-12-2026): todo lo que se ha hecho, uno a uno y masivo (recorrido), día a día.
 // Lee las gestiones guardadas en este equipo; nada sale del navegador.
@@ -108,15 +109,7 @@ export default function Actividad() {
         </div>
       </div>
 
-      {cola?.length > 0 && <section className="act-cola" aria-label="WhatsApp pendientes">
-        <header><h2>WhatsApp pendientes <span>{cola.length}</span></h2><p>Quedaron en cola en el masivo. Se envían desde el CRM (búsqueda, WhatsApp Web y tipificación), con ritmo humano.</p>
-          <button type="button" className="btn pri" onClick={() => enviarCola('')}><Icono n="whatsapp" t={16} /> Enviar todos</button></header>
-        {avisoCola && <p className="act-cola-aviso">{avisoCola}</p>}
-        <ul>{cola.map((x) => <li key={x.telefono}>
-          <div><b>{x.nombre || x.telefono}</b><span>{[x.carrera, x.telefono, x.fecha && `en cola desde ${new Date(x.fecha).toLocaleString('es-CL', { day: '2-digit', month: 'short', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}`, x.intentos ? '1 intento fallido' : ''].filter(Boolean).join(' · ')}</span></div>
-          <button type="button" className="btn" onClick={() => enviarCola(x.telefono)}><Icono n="enviar" t={15} /> Enviar</button>
-        </li>)}</ul>
-      </section>}
+      <ColaWsp />
 
       <div className="act-kpis">{kpis.map(([t, n, color]) => <div key={t} className="act-kpi" style={{ '--k': color }}><b>{n}</b><span>{t}</span></div>)}</div>
 

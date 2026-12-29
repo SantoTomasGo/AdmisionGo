@@ -6,7 +6,8 @@ import { PRIORIDADES, ordenar, enlaceAtender, nueve, informe, planDeAccion } fro
 import { interacciones } from '../lib/datos.js';
 import { incorporarExternos } from '../lib/registroExterno.js';
 import { contextoIA, DESTINOS, catalogoOnline, detectarCarrera } from '../lib/contextoIA.js';
-import { enviarWhatsApp } from '../lib/whatsapp.js';
+import { enviarWhatsApp, verConversacionWsp } from '../lib/whatsapp.js';
+import ColaWsp from '../components/ColaWsp.jsx';
 
 // Bandejas del CRM (Eduardo, 23-12-2026): Outbound y Meta en un solo lugar, 100% leídas del CRM por la
 // extensión. Muestra a quién atender, qué plantillas recibió cada cliente (cuándo y quién las mandó),
@@ -19,7 +20,7 @@ const fecha = (iso) => new Date(iso).toLocaleString('es-CL', { weekday: 'short',
 const COLOR_QUIEN = { 'CRM automático': '#8A9A96', 'Tu extensión': '#008272', 'Otros asesores': '#E08A00' };
 
 export default function Bandejas() {
-  const { perfil } = useApp();
+  const { perfil, avisar } = useApp();
   const [datos, setDatos] = useState(() => leerLocal(CLAVE, {}));
   const [noContactar, setNoContactar] = useState({});
   const [enviosExt, setEnviosExt] = useState([]);
@@ -203,6 +204,7 @@ export default function Bandejas() {
           <Link className="btn" to={irA(l, true)} onClick={() => marcarFoco(k)} title="Lleva sus datos a «Enviar información» para responderle desde AdmisionGo; con «Volver a Bandejas» regresas aquí con este cliente destacado">Responder desde AdmisionGo</Link>
           {!l.noTrabajar && <button type="button" className={`btn${l.metaCerrada ? ' pri' : ''}`} onClick={() => { alternar(k, 'wsp'); marcarFoco(k); }} title="Pega la respuesta de la IA (o escríbela) y queda lista en WhatsApp Web; tú presionas Enviar. Queda en su historial">✍ Responder por WhatsApp Web</button>}
           <a className="btn" href={`https://www.crmstol.com/${l.origen === 'meta' ? 'flujo-meta-sales-managers' : 'flujo-outbound-sales-managers'}`} target="_blank" rel="noopener noreferrer" onClick={() => window.postMessage({ fuente: 'admision-st', tipo: 'crm-buscar', telefono: l.telefono, nombre: l.nombre, origen: l.origen }, '*')} title="Abre la bandeja del CRM en otra pestaña; la extensión busca a este cliente y abre su ficha (solo lectura)">Abrir en el CRM ↗</a>
+          <button type="button" className="btn" onClick={async () => { marcarFoco(k); setEstadoWsp((a) => ({ ...a, [k]: 'Abriendo la conversación en WhatsApp Web…' })); const r = await verConversacionWsp(l.telefono); setEstadoWsp((a) => ({ ...a, [k]: r.motivo })); }} title="Abre su chat en WhatsApp Web sin escribir nada">💬 Ver conversación en WhatsApp Web</button>
           <button type="button" className="btn" onClick={() => alternar(k, 'chat')}>{abierto[k] === 'chat' ? 'Ocultar' : 'Ver'} lo que hablaron en el CRM ({l.mensajes?.length || 0})</button>
           <button type="button" className="btn" onClick={() => alternar(k, 'hist')}>{abierto[k] === 'hist' ? 'Ocultar' : 'Ver'} historial en AdmisionGo ({h?.lista.length || 0})</button>
           {l.noTrabajar && <button type="button" className="btn" disabled>Ya lo atendí</button>}
@@ -211,6 +213,7 @@ export default function Bandejas() {
             ? <button type="button" className="btn" onClick={() => bloquear(l, true)} title="Solo si el cliente volvió a pedir información">Volvió a interesarse: permitir escribirle</button>
             : <button type="button" className="btn bj-rojo" onClick={() => bloquear(l)}>Pidió la baja: no contactar</button>}
         </div>
+        {estadoWsp[k] && abierto[k] !== 'wsp' && <p className="bj-nota">{estadoWsp[k]}</p>}
         {abierto[k] === 'wsp' && (
           <div className="bj-wsp">
             <p>1) En la IA copia solo el mensaje sugerido · 2) presiona «Pegar lo copiado» (corrige ** a * y separa los bloques) · 3) revisa · 4) «Preparar en WhatsApp Web». No se envía solo: tú presionas Enviar. Queda anotado en su historial.</p>
@@ -321,10 +324,16 @@ export default function Bandejas() {
       <div className="chips" role="group" aria-label="Origen">
         {[['', 'Todas'], ['outbound', 'Outbound'], ['meta', 'Meta']].map(([id, t]) => <button key={id} type="button" className={`chip${origen === id ? ' on' : ''}`} onClick={() => setOrigen(id)}>{t}</button>)}
       </div>
+      <ColaWsp />
       <div className="bj-prios">
-        {PRIORIDADES.map(([id, t, d, c]) => <button key={id} type="button" title={d} className={`bj-kpi${filtro === id ? ' on' : ''}`} style={{ '--p': c }} onClick={() => setFiltro(filtro === id ? '' : id)}><b>{conteo[id]}</b><span>{t}</span><small>{d}</small></button>)}
+        {PRIORIDADES.map(([id, t, d, c]) => <button key={id} type="button" title={d} className={`bj-kpi${filtro === id ? ' on' : ''}`} style={{ '--p': c }} onClick={() => { setFiltro(filtro === id ? '' : id); setTimeout(() => document.getElementById('bj-filtro')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }}><b>{conteo[id]}</b><span>{t}</span><small>{d}</small></button>)}
       </div>
 
+      <div id="bj-filtro" className="bj-filtro">
+        <b>{filtro ? PRIORIDADES.find((p) => p[0] === filtro)?.[1] : 'Todos (sin cerrados)'}</b><span>{lista.length} cliente(s){filtro ? ` · ${PRIORIDADES.find((p) => p[0] === filtro)?.[2]}` : ''}</span>
+        {filtro && <button type="button" className="btn" onClick={() => setFiltro('')}>Ver todos</button>}
+        {!['baja', 'auto', 'cerrado', 'esperar'].includes(filtro) && lista.some((l) => !l.noTrabajar) && <button type="button" className="btn pri" onClick={() => { const xs = lista.filter((l) => !l.noTrabajar && l.telefono); window.postMessage({ fuente: 'admision-st', tipo: 'cola-wsp-agregar', items: xs.map((l) => ({ nombre: l.nombre || '', telefono: l.telefono, email: l.email || '', carrera: typeof l.carrera === 'string' ? l.carrera : '' })) }, '*'); avisar?.(`${xs.length} cliente(s) en la cola de WhatsApp pendientes. Revísalos arriba antes de enviar.`); }} title="Los deja en «WhatsApp pendientes»: solo WhatsApp Web, con saludo; tú eliges a quién enviar">📨 Poner en WhatsApp pendientes ({lista.filter((l) => !l.noTrabajar).length})</button>}
+      </div>
       <ul className="bj-lista">{lista.map(tarjeta)}</ul>
       {!lista.length && todos.length > 0 && <p className="vacio">Nada en este grupo.</p>}
     </div>

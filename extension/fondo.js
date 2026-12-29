@@ -150,8 +150,10 @@ function aSitio(url) {
   return resto == null ? url : baseActual() + resto;
 }
 const baseValida = (u) => typeof u === 'string' && (u.startsWith(BASE_PAGES) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u));
+// La carrera puede venir del CRM como objeto: nunca debe llegar «[object Object]» al mensaje (Eduardo, 28-12-2026).
+const textoCarrera = (v) => { const t = typeof v === 'string' ? v : v && typeof v === 'object' ? v.nombre || v.label || v.texto || v.name || '' : ''; return /\[object|^undefined$|^null$/i.test(String(t)) ? '' : String(t).trim(); };
 function urlAdmisionGo(lead) {
-  const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: lead.carrera || '', mes_interes: lead.mes_interes || '', anio_interes: lead.anio_interes || '', tipo: 'seguimiento', canal: lead.canal || 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
+  const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: textoCarrera(lead.carrera), mes_interes: lead.mes_interes || '', anio_interes: lead.anio_interes || '', tipo: 'seguimiento', canal: lead.canal || 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
   // Recorrido de la base: plantilla elegida y preparación automática (sin enviar).
   if (lead.plantilla) query.set('plantilla', lead.plantilla);
   if (lead.auto) query.set('auto', '1');
@@ -173,7 +175,7 @@ async function execute(w) {
   const tab = await findOrOpenWhatsApp(w);
   const listo = await waitForWhatsAppScript(tab.id);
   if (!listo) throw new Error('WhatsApp Web todavía está cargando. Espera a que aparezcan tus chats y vuelve a intentar.');
-  const request = { tipo: 'st-abrir-chat', id: w.id, telefono: w.telefono, texto: w.texto, imagen: prepareImage(w.imagen), documento: w.documento?.datos ? w.documento : null };
+  const request = { tipo: 'st-abrir-chat', id: w.id, telefono: w.telefono, texto: w.texto, imagen: prepareImage(w.imagen), documento: w.documento?.datos ? w.documento : null, soloAbrir: Boolean(w.soloAbrir) };
   const pedir = async (extra = {}) => {
     try { return await chrome.tabs.sendMessage(tab.id, { ...request, ...extra }); }
     catch (e) { throw new Error(`No pude comunicarme con WhatsApp Web: ${e.message}`); }

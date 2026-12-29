@@ -327,3 +327,8 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 @media (max-width: 1299px) {
   .pg { position: fixed; top: 70px; right: 8px; bottom: 8px; width: min(380px, 92vw); z-index: 45; box-shadow: 0 10px 30px #0003; }
 }
+/* 1.4 (Eduardo, 28-12-2026): el botón de WhatsApp ya no tapa las herramientas: estas bajan de línea si no caben. */
+.at-envio .at-herr { flex-wrap: wrap; min-width: 0; }
+.at-envio .at-herr button { flex: 0 1 auto; white-space: normal; text-align: left; line-height: 1.2; padding: 4px 10px; }
+.at-envio .at-acciones { min-width: 0; justify-self: end; }
+@media (max-width: 1500px) { .at-envio { grid-template-columns: 1fr; } .at-envio .at-herr, .at-envio .at-acciones { grid-column: 1; } .at-envio .at-acciones { justify-self: stretch; justify-content: flex-end; } }

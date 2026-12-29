@@ -316,6 +316,8 @@
     if (!await waitForSession(p.id)) throw new Error('WhatsApp Web no está listo');
     await cerrarVistaPrevia(p.id);
     await openChat(p.id, number, p.chatAbierto);
+    // «Ver conversación en WhatsApp Web» (28-12-2026): solo abre el chat; no borra ni escribe nada.
+    if (p.soloAbrir) return { ok: true, motivo: 'Conversación abierta en WhatsApp Web (no se escribió nada).' };
     await clearDraft(p.id);
     if (p.documento?.datos && p.documento.conTexto) {
       // Cotización en PDF (25-12-2026): el documento abre su vista previa con campo de texto; ahí va el mensaje,

@@ -2,6 +2,18 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.155",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Nunca más «[object Object]»: si el CRM no trae la carrera como texto, va el mensaje genérico que pregunta qué carrera le interesa.",
+        "WhatsApp pendientes: solo WhatsApp Web y siempre con saludo (salvo que lo saques). En Actividad, Bandejas y el cuadro del CRM puedes marcar, «Seleccionar todo», quitar de la cola (✕) y enviar solo los marcados.",
+        "Bandejas: al tocar una categoría baja a ese filtro con sus acciones. Nuevo «💬 Ver conversación en WhatsApp Web».",
+        "Cotización: ya no se adjunta en PDF; va solo el texto (la malla PDF sigue opcional). Masivos con saludo por defecto; cotización y becas sin saludo.",
+        "Uno a uno: si el lead ya estaba Contactado, igual se tipifica o queda la nota del envío. La ficha del lead se cierra sola.",
+        "Enviar: el botón de WhatsApp ya no tapa los botones. Inicio: el barrido ya no queda tapado."
+      ]
+    },
+    {
       "version": "3.0.154",
       "fecha": "2026-12-26",
       "cambios": [

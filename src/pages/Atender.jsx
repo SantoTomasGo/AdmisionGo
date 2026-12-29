@@ -59,7 +59,7 @@ const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 const vistaWsp = (t) => escHtml(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g, '$1<i>$2</i>').replace(/~([^~\n]+)~/g, '<s>$1</s>').replace(/(https?:\/\/\S+)/g, '<u>$1</u>');
 
 // El CRM a veces trae la carrera como "Sin especificar": eso no es una carrera.
-const programaCrm = (v) => { const t = String(v ?? '').trim(); return /^(sin especificar|no especificad[ao]|no especifica|sin informaci[oó]n|sin carrera|n\/?a|ninguna?|-+|—)$/i.test(t) ? '' : t; };
+const programaCrm = (v) => { const t = String(v ?? '').trim(); return /^(sin especificar|no especificad[ao]|no especifica|sin informaci[oó]n|sin carrera|n\/?a|ninguna?|-+|—|undefined|null)$/i.test(t) || /\[object/i.test(t) ? '' : t; };
 
 export default function Atender() {
   const { carreras, perfil, setPerfil, plantillas, avisar } = useApp();
@@ -383,7 +383,11 @@ export default function Atender() {
   const bloqueo = editado !== null ? '' : sinCarrera ? 'Este mensaje nombra la carrera: elígela en el paso 2.'
     : pendientes.length ? `Completa en el paso 3: ${pendientes.map((x) => x.label.toLowerCase()).join(', ')}.` : '';
   const textoBase = editado ?? gen?.texto ?? '';
-  const omitirSaludo = saludoManual === null ? saludoReciente : saludoManual;
+  // Saludo por defecto (Eduardo, 28-12-2026): en masivos y en WhatsApp pendientes va siempre con saludo, salvo que
+  // lo saques tú; cotizaciones y becas van sin saludo; en lo demás manda el historial de 24 horas.
+  const sinSaludoPorTipo = /propuesta|cotizaci|benef|beca/i.test(`${tipo} ${plantillaActiva?.categoria ?? ''} ${plantillaActiva?.nombre ?? ''}`);
+  const conSaludoPorFlujo = params.get('auto') === '1' || params.get('flujo') === 'pendientes';
+  const omitirSaludo = saludoManual !== null ? saludoManual : sinSaludoPorTipo ? true : conSaludoPorFlujo ? false : saludoReciente;
   const texto = omitirSaludo ? quitarSaludoInicial(textoBase) : textoBase;
 
   // Mensaje recordado por canal: la extensión lo muestra en el CRM antes de cada masivo (Mantener / Cambiar).
@@ -476,7 +480,9 @@ export default function Atender() {
   };
 
   // Cotización (Eduardo, 25-12-2026): sin ficha de imagen; va la cotización en PDF con el mensaje como texto del adjunto.
-  const cotizaEnPdf = tipo === 'propuesta' && Boolean(carrera);
+  // Cambio (Eduardo, 28-12-2026): la cotización ya va como texto; NUNCA se adjunta además en PDF (quedaba pegada en
+  // «adjuntar documento» y se duplicaba). Solo existe la opción de adjuntar la malla en PDF.
+  const cotizaEnPdf = false;
   const pdfCotizacion = async () => {
     const blob = await componerCotizacion({ cliente: cli, carrera, valor, condiciones: cond, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, telefono: perfil?.whatsapp || perfil?.telefono, correo: perfil?.correo } });
     return { blob, nombre: nombrePdfCotizacion(carrera, cli) };
@@ -759,7 +765,6 @@ export default function Atender() {
         {<label className="at-check"><input type="checkbox" checked={flujo.wspCrm} onChange={(e) => cambiarFlujo('wspCrm', e.target.checked)} /> Plantilla del WhatsApp del CRM</label>}
         {canal === 'whatsapp' && <label className="at-check" title={cli.email ? '' : 'Este postulante no tiene correo'}><input type="checkbox" checked={flujo.correo} disabled={!cli.email} onChange={(e) => cambiarFlujo('correo', e.target.checked)} /> Correo por Outlook web (se envía solo)</label>}
         <label className="at-check" title="Siempre se tipifica después de enviar"><input type="checkbox" checked disabled /> Tipificar Contactado en el CRM (siempre)</label>
-        <label className="at-check"><input type="checkbox" checked={flujo.cerrar} onChange={(e) => cambiarFlujo('cerrar', e.target.checked)} /> Cerrar la ficha del lead</label>
       </div>
     </details>
   );

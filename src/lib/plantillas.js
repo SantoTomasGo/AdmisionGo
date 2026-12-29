@@ -10,7 +10,16 @@ import { capitalizar, generoDe, generoPostulante, segun } from './nombres.js';
 
 const PRIORIDAD = { verificado: 3, secundario: 2, pendiente: 1, desactualizado: 0 };
 
-export function renderizar(plantilla, ctx) {
+export function renderizar(plantilla, ctx0) {
+  // Ningún valor puede salir como «[object Object]»: un objeto se lee por su nombre o queda vacío y la plantilla
+  // usa su versión genérica (sin carrera). Eduardo, 28-12-2026.
+  const ctx = {};
+  for (const [k, v] of Object.entries(ctx0 ?? {})) {
+    let x = v;
+    if (x && typeof x === 'object' && !Array.isArray(x)) x = x.nombre || x.label || x.texto || '';
+    if (typeof x === 'string' && /\[object \w+\]|^(undefined|null)$/i.test(x.trim())) x = '';
+    ctx[k] = x;
+  }
   let s = String(plantilla ?? '');
   // Condicionales (permite anidar repitiendo hasta que no cambie)
   let previo;

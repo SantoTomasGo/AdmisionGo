@@ -28,6 +28,20 @@ export async function enviarWhatsApp(telefono, texto, imagen = null, documento =
   });
 }
 
+// Abre la conversación del cliente en WhatsApp Web sin escribir ni borrar nada (Eduardo, 28-12-2026).
+export function verConversacionWsp(telefono) {
+  const numero = telefonoWhatsApp(telefono);
+  if (!numero) return Promise.resolve({ ok: false, motivo: 'Falta un teléfono válido.' });
+  if (!hayExtension()) return Promise.resolve({ ok: false, motivo: 'Necesitas la extensión para abrir WhatsApp Web.' });
+  const id = Math.random().toString(36).slice(2);
+  return new Promise((ok) => {
+    const t = setTimeout(() => { removeEventListener('message', fn); ok({ ok: false, motivo: 'WhatsApp no respondió.' }); }, 60000);
+    function fn(e) { if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.id !== id) return; clearTimeout(t); removeEventListener('message', fn); ok({ ok: Boolean(e.data.ok), motivo: e.data.motivo || '' }); }
+    addEventListener('message', fn);
+    window.postMessage({ fuente: 'admision-st', tipo: 'whatsapp', id, telefono: numero, texto: '', soloAbrir: true }, '*');
+  });
+}
+
 // Celular (sin extensión): compartir con la función nativa del teléfono. El ejecutivo elige WhatsApp
 // y el contacto; nada se envía solo. El texto queda además copiado por si WhatsApp no lo toma.
 export const puedeCompartir = () => typeof navigator !== 'undefined' && Boolean(navigator.share) && !hayExtension() && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
