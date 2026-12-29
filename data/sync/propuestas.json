@@ -1,6 +1,6 @@
 [
  {
-  "id": "UST/agronomia@2026-12-16",
+  "id": "UST/agronomia@2026-12-28",
   "entidad": "carreras",
   "clave": "UST/agronomia",
   "datos_propuestos": {
@@ -9,7 +9,7 @@
    "nombre": "Agronomía",
    "area": "Centros de investigación",
    "titulo": "Ingeniero(a) Agrónomo(a)",
-   "grado": "Licenciado en Agronomía",
+   "grado": "Licenciado/a en Ciencias Agrarias",
    "duracion_semestres": 10,
    "duracion_bimestres": null,
    "perfil_egreso_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/5/2020/11/Perfil-de-Egreso-Agronomia-UST-2021.pdf",
@@ -19,19 +19,17 @@
    "jornadas": [
     "Diurna"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": "Descargar Malla",
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/UST_Agronomia_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/agronomia/",
    "fuente_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/agronomia/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/universidad-santo-tomas/agronomia/",
-  "detectado_at": "2026-12-16T19:28:16.153Z"
+  "detectado_at": "2026-12-28T10:51:14.681Z"
  },
  {
   "id": "UST/biotecnologia@2026-12-16",
@@ -580,7 +578,7 @@
   "detectado_at": "2026-12-16T19:28:44.917Z"
  },
  {
-  "id": "IP/analista-programador@2026-12-16",
+  "id": "IP/analista-programador@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/analista-programador",
   "datos_propuestos": {
@@ -600,22 +598,20 @@
     "Diurna",
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": "Descargar Malla",
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ANALISTA-PROGRAMADOR_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador/",
-  "detectado_at": "2026-12-16T19:28:46.706Z"
+  "detectado_at": "2026-12-28T10:50:25.224Z"
  },
  {
-  "id": "IP/comunicacion-audiovisual-digital@2026-12-16",
+  "id": "IP/comunicacion-audiovisual-digital@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/comunicacion-audiovisual-digital",
   "datos_propuestos": {
@@ -634,19 +630,17 @@
    "jornadas": [
     "Diurna"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": "Descargar Malla",
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_COMUNICACION-AUDIOVISUAL-DIGITAL_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/comunicacion-audiovisual-digital/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/comunicacion-audiovisual-digital/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/comunicacion-audiovisual-digital/",
-  "detectado_at": "2026-12-16T19:28:48.495Z"
+  "detectado_at": "2026-12-28T10:50:26.970Z"
  },
  {
   "id": "IP/construccion-civil@2026-12-16",
@@ -684,7 +678,7 @@
   "detectado_at": "2026-12-16T19:28:50.281Z"
  },
  {
-  "id": "IP/contador-auditor@2026-12-16",
+  "id": "IP/contador-auditor@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/contador-auditor",
   "datos_propuestos": {
@@ -704,19 +698,17 @@
     "Diurna",
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": "Descargar Malla",
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_CONTADOR-AUDITOR_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/contador-auditor/",
-  "detectado_at": "2026-12-16T19:28:52.067Z"
+  "detectado_at": "2026-12-28T10:50:28.853Z"
  },
  {
   "id": "IP/diseno-grafico@2026-12-16",
@@ -753,7 +745,7 @@
   "detectado_at": "2026-12-16T19:28:53.856Z"
  },
  {
-  "id": "IP/ingenieria-administracion-de-empresas@2026-12-16",
+  "id": "IP/ingenieria-administracion-de-empresas@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/ingenieria-administracion-de-empresas",
   "datos_propuestos": {
@@ -773,22 +765,20 @@
     "Diurna",
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": null,
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-ADMIN-DE-EMPRESAS_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-de-empresas/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-de-empresas/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-administracion-de-empresas/",
-  "detectado_at": "2026-12-16T19:28:55.640Z"
+  "detectado_at": "2026-12-28T10:50:30.741Z"
  },
  {
-  "id": "IP/ingenieria-en-administracion-de-recursos-humanos@2026-12-16",
+  "id": "IP/ingenieria-en-administracion-de-recursos-humanos@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/ingenieria-en-administracion-de-recursos-humanos",
   "datos_propuestos": {
@@ -808,19 +798,17 @@
     "Diurna",
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": null,
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-ADMIN-DE-RRHH_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-recursos-humanos/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-recursos-humanos/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-administracion-de-recursos-humanos/",
-  "detectado_at": "2026-12-16T19:28:57.431Z"
+  "detectado_at": "2026-12-28T10:50:32.492Z"
  },
  {
   "id": "IP/ingenieria-en-automatizacion-e-instrumentacion-industrial@2026-12-16",
@@ -857,7 +845,7 @@
   "detectado_at": "2026-12-16T19:28:59.224Z"
  },
  {
-  "id": "IP/ingenieria-en-comercio-exterior@2026-12-16",
+  "id": "IP/ingenieria-en-comercio-exterior@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/ingenieria-en-comercio-exterior",
   "datos_propuestos": {
@@ -876,19 +864,17 @@
    "jornadas": [
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": null,
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-COMERCIO-EXTERIOR_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior/",
-  "detectado_at": "2026-12-16T19:29:01.018Z"
+  "detectado_at": "2026-12-28T10:50:34.786Z"
  },
  {
   "id": "IP/ingenieria-en-electricidad-y-electronica-industrial@2026-12-16",
@@ -926,7 +912,7 @@
   "detectado_at": "2026-12-16T19:29:02.808Z"
  },
  {
-  "id": "IP/ingenieria-en-informatica@2026-12-16",
+  "id": "IP/ingenieria-en-informatica@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/ingenieria-en-informatica",
   "datos_propuestos": {
@@ -946,19 +932,17 @@
     "Diurna",
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": null,
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ING-EN-INFORMATICA_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica/",
-  "detectado_at": "2026-12-16T19:29:04.600Z"
+  "detectado_at": "2026-12-28T10:50:36.682Z"
  },
  {
   "id": "IP/ingenieria-en-mantenimiento-industrial@2026-12-16",
@@ -1029,7 +1013,7 @@
   "detectado_at": "2026-12-16T19:29:08.175Z"
  },
  {
-  "id": "IP/ingenieria-en-sonido@2026-12-16",
+  "id": "IP/ingenieria-en-sonido@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/ingenieria-en-sonido",
   "datos_propuestos": {
@@ -1048,19 +1032,17 @@
    "jornadas": [
     "Diurna"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": null,
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_INGENIERIA-EN-SONIDO_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-sonido/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-sonido/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-sonido/",
-  "detectado_at": "2026-12-16T19:29:10.420Z"
+  "detectado_at": "2026-12-28T10:50:38.772Z"
  },
  {
   "id": "IP/operacion-y-gestion-de-equipos-moviles-mineros@2026-12-16",
@@ -1097,7 +1079,7 @@
   "detectado_at": "2026-12-16T19:29:12.649Z"
  },
  {
-  "id": "IP/publicidad@2026-12-16",
+  "id": "IP/publicidad@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/publicidad",
   "datos_propuestos": {
@@ -1116,19 +1098,17 @@
    "jornadas": [
     "Diurna"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": null,
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_PUBLICIDAD_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/publicidad/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/publicidad/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/publicidad/",
-  "detectado_at": "2026-12-16T19:29:14.442Z"
+  "detectado_at": "2026-12-28T10:50:40.667Z"
  },
  {
   "id": "IP/servicio-social@2026-12-16",
@@ -1651,7 +1631,7 @@
   "detectado_at": "2026-12-16T19:29:41.731Z"
  },
  {
-  "id": "IP/tecnico-comunicacion-audiovisual-digital@2026-12-16",
+  "id": "IP/tecnico-comunicacion-audiovisual-digital@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/tecnico-comunicacion-audiovisual-digital",
   "datos_propuestos": {
@@ -1670,22 +1650,20 @@
    "jornadas": [
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": null,
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_TEC-EN-COMUNICACION-AUDIVISUAL-DIGITAL_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-comunicacion-audiovisual-digital/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-comunicacion-audiovisual-digital/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-comunicacion-audiovisual-digital/",
-  "detectado_at": "2026-12-16T19:29:43.519Z"
+  "detectado_at": "2026-12-28T10:50:44.470Z"
  },
  {
-  "id": "IP/animacion-digital-y-multimedia@2026-12-16",
+  "id": "IP/animacion-digital-y-multimedia@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/animacion-digital-y-multimedia",
   "datos_propuestos": {
@@ -1704,19 +1682,17 @@
    "jornadas": [
     "Diurna"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": "Descargar Malla",
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_ANIMACION-DIGITAL-Y-MULTIMEDIA_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/animacion-digital-y-multimedia/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/animacion-digital-y-multimedia/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/animacion-digital-y-multimedia/",
-  "detectado_at": "2026-12-16T19:29:45.302Z"
+  "detectado_at": "2026-12-28T10:50:46.219Z"
  },
  {
   "id": "CFT/tecnico-en-enfermeria@2026-12-16",
@@ -2405,7 +2381,7 @@
   "detectado_at": "2026-12-16T19:30:21.103Z"
  },
  {
-  "id": "IP/tecnico-en-trabajo-social-carrera-online@2026-12-16",
+  "id": "IP/tecnico-en-trabajo-social-carrera-online@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/tecnico-en-trabajo-social-carrera-online",
   "datos_propuestos": {
@@ -2429,12 +2405,12 @@
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/09/IP_Tecnico-en-Trabajo-Social_online_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-trabajo-social-carrera-online/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-trabajo-social-carrera-online/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-en-trabajo-social-carrera-online/",
-  "detectado_at": "2026-12-16T19:30:22.894Z"
+  "detectado_at": "2026-12-28T10:50:50.558Z"
  },
  {
   "id": "IP/ingenieria-en-prevencion-de-riesgos-carrera-online@2026-12-16",
@@ -2963,7 +2939,7 @@
   "detectado_at": "2026-12-16T19:30:54.133Z"
  },
  {
-  "id": "IP/analista-programador-carrera-online@2026-12-16",
+  "id": "IP/analista-programador-carrera-online@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/analista-programador-carrera-online",
   "datos_propuestos": {
@@ -2987,15 +2963,15 @@
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_Analista-Programador_online_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador-carrera-online/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador-carrera-online/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/analista-programador-carrera-online/",
-  "detectado_at": "2026-12-16T19:30:55.920Z"
+  "detectado_at": "2026-12-28T10:50:54.336Z"
  },
  {
-  "id": "IP/ingenieria-en-informatica-carrera-online@2026-12-16",
+  "id": "IP/ingenieria-en-informatica-carrera-online@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/ingenieria-en-informatica-carrera-online",
   "datos_propuestos": {
@@ -3019,12 +2995,12 @@
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_Ingenieria-en-informatica_online_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica-carrera-online/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica-carrera-online/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-informatica-carrera-online/",
-  "detectado_at": "2026-12-16T19:30:57.709Z"
+  "detectado_at": "2026-12-28T10:50:56.089Z"
  },
  {
   "id": "IP/ingenieria-en-marketing-digital-carrera-online@2026-12-16",
@@ -3255,7 +3231,7 @@
   "detectado_at": "2026-12-16T19:31:11.460Z"
  },
  {
-  "id": "IP/ingenieria-logistica-pce-carrera-online@2026-12-16",
+  "id": "IP/ingenieria-logistica-pce-carrera-online@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/ingenieria-logistica-pce-carrera-online",
   "datos_propuestos": {
@@ -3279,12 +3255,12 @@
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2024/09/IP_Ingenieria-en-Logistica-PCE_online_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-logistica-pce-carrera-online/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-logistica-pce-carrera-online/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-logistica-pce-carrera-online/",
-  "detectado_at": "2026-12-16T19:31:13.248Z"
+  "detectado_at": "2026-12-28T10:50:58.779Z"
  },
  {
   "id": "IP/ingenieria-prevencion-riesgos-pce-carrera-online@2026-12-16",
@@ -3351,7 +3327,7 @@
   "detectado_at": "2026-12-16T19:31:16.825Z"
  },
  {
-  "id": "IP/ingenieria-en-comercio-exterior-carrera-online@2026-12-16",
+  "id": "IP/ingenieria-en-comercio-exterior-carrera-online@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/ingenieria-en-comercio-exterior-carrera-online",
   "datos_propuestos": {
@@ -3375,12 +3351,12 @@
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2025/12/IP_Ingenieria-en-Comercio-Exterior_online_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior-carrera-online/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior-carrera-online/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-en-comercio-exterior-carrera-online/",
-  "detectado_at": "2026-12-16T19:31:19.012Z"
+  "detectado_at": "2026-12-28T10:51:00.805Z"
  },
  {
   "id": "IP/ingenieria-geomensura@2026-12-16",
@@ -3417,7 +3393,7 @@
   "detectado_at": "2026-12-16T19:31:20.802Z"
  },
  {
-  "id": "IP/psicopedagogia@2026-12-16",
+  "id": "IP/psicopedagogia@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/psicopedagogia",
   "datos_propuestos": {
@@ -3437,19 +3413,17 @@
     "Diurna",
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": "Descargar Malla",
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2016/11/IP_PSICOPEDAGOGIA_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/psicopedagogia/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/psicopedagogia/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/psicopedagogia/",
-  "detectado_at": "2026-12-16T19:31:22.594Z"
+  "detectado_at": "2026-12-28T10:51:02.693Z"
  },
  {
   "id": "IP/psicopedagogia-carrera-online@2026-12-16",
@@ -3484,7 +3458,7 @@
   "detectado_at": "2026-12-16T19:31:24.380Z"
  },
  {
-  "id": "IP/servicio-social-carrera-online@2026-12-16",
+  "id": "IP/servicio-social-carrera-online@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/servicio-social-carrera-online",
   "datos_propuestos": {
@@ -3508,12 +3482,12 @@
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2023/09/IP_Servicio-Social_online_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-carrera-online/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-carrera-online/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/servicio-social-carrera-online/",
-  "detectado_at": "2026-12-16T19:31:26.169Z"
+  "detectado_at": "2026-12-28T10:51:04.576Z"
  },
  {
   "id": "CFT/tecnico-educacion-parvularia-carrera-online@2026-12-16",
@@ -3968,7 +3942,7 @@
   "detectado_at": "2026-12-16T19:31:52.501Z"
  },
  {
-  "id": "IP/tecnico-sonido@2026-12-16",
+  "id": "IP/tecnico-sonido@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/tecnico-sonido",
   "datos_propuestos": {
@@ -3988,19 +3962,17 @@
     "Diurna",
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": null,
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2015/11/IP_TEC-EN-SONIDO_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-sonido/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-sonido/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/tecnico-sonido/",
-  "detectado_at": "2026-12-16T19:31:54.289Z"
+  "detectado_at": "2026-12-28T10:51:08.213Z"
  },
  {
   "id": "CFT/tecnico-administracion-logistica-carrera-online@2026-12-16",
@@ -4575,7 +4547,7 @@
   "detectado_at": "2026-12-16T19:32:25.139Z"
  },
  {
-  "id": "IP/ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios@2026-12-16",
+  "id": "IP/ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios",
   "datos_propuestos": {
@@ -4592,21 +4564,20 @@
     "Presencial"
    ],
    "jornadas": [
+    "Diurna",
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
+   "sedes": [],
    "requisitos": "Descargar Malla Curricular",
    "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2019/09/IP_ING-EN-ELECTRICIDAD-Y-ELECTRONICA-INDUSTRIAL-PCE-LA-SERENA_st.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-electricidad-electronica-industrial-plan-continuidad-estudios/",
-  "detectado_at": "2026-12-16T19:32:26.932Z"
+  "detectado_at": "2026-12-28T10:51:12.934Z"
  },
  {
   "id": "IP/ingenieria-mantenimiento-industrial-plan-continuidad-estudios@2026-12-16",
@@ -4710,7 +4681,7 @@
   "detectado_at": "2026-12-16T19:32:32.301Z"
  },
  {
-  "id": "IP/ingenieria-informatica-plan-continuidad-estudios@2026-12-16",
+  "id": "IP/ingenieria-informatica-plan-continuidad-estudios@2026-12-28",
   "entidad": "carreras",
   "clave": "IP/ingenieria-informatica-plan-continuidad-estudios",
   "datos_propuestos": {
@@ -4729,19 +4700,17 @@
    "jornadas": [
     "Vespertina"
    ],
-   "sedes": [
-    "Selecciona una Sede"
-   ],
-   "requisitos": "Más información",
-   "malla_url": null,
+   "sedes": [],
+   "requisitos": "Descargar Malla",
+   "malla_url": "https://www.tupuedes.cl/web/wp-content/uploads/sites/28/2019/09/IP_ING-EN-INFORMATICA-PCE-2027_vfin.pdf",
    "ficha_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-informatica-plan-continuidad-estudios/",
    "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-informatica-plan-continuidad-estudios/",
-   "fecha_consulta": "2026-12-16",
+   "fecha_consulta": "2026-12-28",
    "estado": "pendiente"
   },
   "origen": "sync:tupuedes",
   "fuente_url": "https://www.tupuedes.cl/carreras/instituto-profesional/ingenieria-informatica-plan-continuidad-estudios/",
-  "detectado_at": "2026-12-16T19:32:34.093Z"
+  "detectado_at": "2026-12-28T10:51:16.838Z"
  },
  {
   "id": "CFT/tecnico-educacion-inclusiva-y-diversidad@2026-12-16",
