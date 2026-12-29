@@ -37,7 +37,7 @@
       if (m.accion === 'nota-movil') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: la nota queda para después.' }); notaMovil({ nombre: m.nombre || '', telefono: m.telefono || '' }, m.texto || '').then((ok) => chrome.storage.local.set({ admisiongoNotaMovilResultado: { telefono: m.telefono, ok, t: Date.now() } })).catch(() => {}); return responder({ ok: true }); }
       if (m.accion === 'tipificar-movil') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); tipificarMovil({ nombre: m.nombre || '', telefono: m.telefono || '' }, m.texto || ''); return responder({ ok: true }); }
       if (m.accion === 'finalizar-lead') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); finalizarLead({ nombre: m.nombre || '', telefono: m.telefono || '' }, m).then((r) => chrome.storage.local.set({ admisiongoFinalizarResultado: { telefono: m.telefono, nombre: m.nombre || '', ...r, t: Date.now() } })).catch(() => {}); return responder({ ok: true }); }
-      if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || '', m.telefonos || []); return responder({ ok: true }); }
+      if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || '', m.telefonos || [], { directo: Boolean(m.directo), titulo: m.titulo || '' }); return responder({ ok: true }); }
       if (m.accion === 'revision') { const desde = Number(m.desde) || Date.now() - 7 * 86400000; if (revisando || corriendo || flujoUnoEnCurso) return responder({ error: 'hay un masivo, flujo o revisión en curso' }); revisionCompleta(desde); return responder({ ok: true, msg: 'revisión completa iniciada' }); }
       if (m.accion === 'detener') { if (corriendo || flujoUnoEnCurso) parar('detenido desde el menú de la extensión'); return responder({ ok: true }); }
       return responder({ error: 'acción desconocida' });
@@ -1277,25 +1277,27 @@
   }
   // soloTel: enviar solo ese pendiente (botón «Enviar» de Actividad en AdmisionGo), sin preguntar el alto.
   // telefonos: solo los marcados en AdmisionGo (Actividad o Bandejas).
-  async function repasoCola(soloTel = '', telefonos = []) {
+  async function repasoCola(soloTel = '', telefonos = [], { directo = false, titulo = '' } = {}) {
+    const nombreProc = titulo ? `Masivo de seguimiento · ${titulo}` : 'WhatsApp pendientes';
     if (corriendo) return;
     const marcados = new Set((telefonos || []).map(ultimos9).filter(Boolean));
     const vale = (x) => (!soloTel || ultimos9(x.telefono) === ultimos9(soloTel)) && (!marcados.size || marcados.has(ultimos9(x.telefono)));
     let cola0 = (await leer('admisiongoColaWsp', [])).filter(vale);
     if (!cola0.length) return log('WhatsApp pendientes', soloTel ? 'ese cliente ya no está en la cola' : 'no hay WhatsApp en cola');
-    const elegido = soloTel ? { alto: null } : await preguntarRepaso(cola0);
+    // Desde AdmisionGo (masivo de seguimiento) ya viene configurado: parte sin preguntar.
+    const elegido = soloTel || directo ? { alto: null } : await preguntarRepaso(cola0);
     if (!elegido) return;
     if (elegido.telefonos) { const k = new Set(elegido.telefonos); cola0 = cola0.filter((x) => k.has(ultimos9(x.telefono))); if (!cola0.length) return log('WhatsApp pendientes', 'no marcaste ningún cliente'); for (const t of k) marcados.add(t); }
     const altoR = calcularAlto(elegido.alto);
     const proy = await proyectar({ gWeb: true }, altoR, altoR.leads || altoR.fin ? cola0.length : cola0.length);
-    if (!soloTel && !await avisarProyeccion(proy, 'WhatsApp pendientes')) return log('WhatsApp pendientes', 'cancelado: proyección muy tarde');
+    if (!soloTel && !await avisarProyeccion(proy, nombreProc)) return log(nombreProc, 'cancelado: proyección muy tarde');
     const inicioR = Date.now();
     corriendo = true; pausado = false; detener = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
     caja.style.display = 'none';
     let n = 0;
     alto = calcularAlto(elegido.alto);
     altoActual = () => n;
-    log('WhatsApp pendientes', `${cola0.length} en cola${alto.texto ? ` · me detengo ${alto.texto}` : ''}`);
+    log(nombreProc, `${cola0.length} clientes${alto.texto ? ` · me detengo ${alto.texto}` : ''}`);
     const vistos = new Set();
     try {
       while (!detener) {
@@ -1308,7 +1310,7 @@
         if (bajaDe(item)) { log('no contactar', `${item.nombre} pidió la baja: lo saco de la cola sin escribirle`); await guardar('admisiongoColaWsp', (await leer('admisiongoColaWsp', [])).filter((x) => ultimos9(x.telefono) !== ultimos9(item.telefono))); continue; }
         n += 1;
         const totR = Math.max(proy.total, n), etaR = etaViva(inicioR, n, totR, proy.por);
-        const paso = (t) => { log(`pendiente ${n} de ${totR} · ${item.nombre}`, `${t} · término estimado ${horaCorta(etaR)}`); publicarEstado({ proceso: 'WhatsApp pendientes', lead: item.nombre, n, total: totR, eta: etaR, paso: t }); };
+        const paso = (t) => { log(`pendiente ${n} de ${totR} · ${item.nombre}`, `${t} · término estimado ${horaCorta(etaR)}`); publicarEstado({ proceso: nombreProc, lead: item.nombre, n, total: totR, eta: etaR, paso: t }); };
         paso('buscando en el buscador del CRM');
         await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
         let f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, item.telefono));
@@ -1324,21 +1326,29 @@
         if (item.validez != null) lead.validez = item.validez; // 0 = sin caducidad
         if (item.textoFinal) lead.textoFinal = item.textoFinal; // lo que editaste en el celular, tal cual
         lead.flujo = 'pendientes'; // AdmisionGo deja el saludo y no encadena WhatsApp del CRM ni correo
-        const enviado = await porWhatsAppWeb(lead);
-        if (detener) break;
-        if (lead.sinWhatsApp) { await sacarDeCola(item); continue; }
+        // Medio del masivo de seguimiento: WhatsApp Web, correo o ambos (por defecto WhatsApp Web).
+        const medio = item.medio || 'web';
+        if (item.email && !lead.email) lead.email = item.email;
+        let enviado = false;
+        if (medio !== 'correo') { enviado = await porWhatsAppWeb(lead); if (detener) break; }
+        if ((medio === 'correo' || medio === 'web+correo' || lead.sinWhatsApp) && lead.email) {
+          paso('correo por Outlook web');
+          if (await porCorreo({ ...lead, textoFinal: item.textoCorreo || item.textoFinal })) enviado = true;
+          if (detener) break;
+        }
+        if (lead.sinWhatsApp && !enviado) { await sacarDeCola(item); continue; }
         if (!enviado) { await fallaEnCola(item, 'no se envió'); continue; }
         await sacarDeCola(item);
         paso('tipificando en el CRM');
         await tipificarLead(lead, { forzar: true }); // es ley: siempre se tipifica
-        if (!detener) await asegurarNotaCrm(lead, item.origen === 'movil' ? 'WhatsApp Web enviado desde AdmisionGo Móvil' : 'WhatsApp Web enviado (repaso de pendientes)');
+        if (!detener) await asegurarNotaCrm(lead, item.origen === 'movil' ? 'WhatsApp Web enviado desde AdmisionGo Móvil' : titulo ? `Seguimiento (${titulo}) enviado desde AdmisionGo` : 'WhatsApp Web enviado (repaso de pendientes)');
         if (detener) break;
         await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
         await cerrarPanel();
         await esperaVisible(azar(1200, 2500), 'pausa humana', 'paso al siguiente pendiente');
       }
     } catch (e) {
-      log('error', `WhatsApp pendientes: ${e.message}`);
+      log('error', `${nombreProc}: ${e.message}`);
     } finally {
       corriendo = false; siguiente = null; estadoExtra = {}; mostrarControles(); guardar('admisiongoRecorriendo', false); pantallaEspera(null);
       limpiarBuscador(true).catch(() => {});

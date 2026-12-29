@@ -7,6 +7,7 @@ import Icono from '../components/Icono.jsx';
 import { normalizarTexto, fechaHora } from '../lib/formato.js';
 import { ETAPAS, ETAPA, urgencia } from '../lib/seguimiento.js';
 import '../theme/inicio.css';
+import PlanSeguimiento from '../components/PlanSeguimiento.jsx';
 
 // Inicio: el día del ejecutivo de un vistazo. Todo sale de lo registrado en este equipo
 // (postulantes, próximo contacto y gestiones); no hay cifras ni textos de ejemplo.
@@ -335,6 +336,7 @@ export default function Inicio() {
       </section>
       <Novedad />
       <Kpis k={k} />
+      <PlanSeguimiento lista={lista} />
       <BarridoGeneral />
       <section className="ini-grid">
         <Agenda pend={pend} total={lista.length} proximo={proximo} />

@@ -164,3 +164,11 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 
 - En **Mi cuenta**, arriba: botón **«⬇ Descargar instalador»** y un **video instructivo** paso a paso (reproducir, pausar, pasos, velocidad y acercamientos) para quien nunca ha instalado una extensión.
 - Resumen: descargar y abrir instalar-admision.bat → esperar «LISTO» → chrome://extensions (o edge://extensions) → activar «Modo de desarrollador» → «Cargar descomprimida» → pegar la ruta con Ctrl+V → «Seleccionar carpeta» → recargar con F5 WhatsApp, CRM y AdmisionGo. Después se actualiza sola.
+
+## Masivo de seguimiento por filtro y plan del día (29-12-2026)
+
+- En **Inicio** está **«Tu plan de seguimiento de hoy»**: los filtros en orden (Documentación, Postulando, Cotizados, Interesados, Para hoy, Atrasados, No contesta) con cuántos clientes hay. **«▶ Gestionar en masivo»** abre Postulantes con ese filtro y el masivo listo.
+- En **Postulantes**, al elegir un filtro aparece **«Masivo de seguimiento · filtro»**: eliges medio (WhatsApp Web, correo o ambos) y cuántos clientes, ves el mensaje de ejemplo y presionas **«▶ Iniciar masivo de seguimiento»**.
+- Cada cliente recibe un mensaje según su filtro, con su nombre, su carrera, los valores con la promoción vigente y el plazo, y el cierre pidiendo documentos.
+- No se repite: salta a quien ya contactaste en los últimos 3 días (aunque esté en otro filtro), repetidos, bajas y cerrados. Si el cliente te escribió, sí entra.
+- La extensión busca a cada cliente en el CRM, envía y tipifica. La cápsula muestra el filtro, el cliente, el paso y el término estimado. Necesita la pestaña del CRM abierta.

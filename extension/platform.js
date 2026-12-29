@@ -98,7 +98,13 @@
       const t9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
       chrome.storage.local.get(['admisiongoColaWsp', 'admisiongoNoContactar']).then((r) => {
         const cola = r.admisiongoColaWsp || []; const nc = r.admisiongoNoContactar || {};
-        for (const it of event.data.items || []) { const k = t9(it.telefono); if (k && !nc[k] && !cola.some((c) => t9(c.telefono) === k)) cola.push({ ...it, fecha: Date.now(), intentos: 0, origen: 'bandejas' }); }
+        for (const it of event.data.items || []) {
+          const k = t9(it.telefono); if (!k || nc[k]) continue;
+          const i = cola.findIndex((c) => t9(c.telefono) === k);
+          // Masivo de seguimiento (29-12-2026): trae su propio mensaje por cliente; reemplaza al pendiente anterior.
+          if (i >= 0 && event.data.reemplazar) cola[i] = { ...cola[i], ...it, fecha: Date.now(), intentos: 0 };
+          else if (i < 0) cola.push({ ...it, fecha: Date.now(), intentos: 0, origen: it.origen || 'bandejas' });
+        }
         return chrome.storage.local.set({ admisiongoColaWsp: cola });
       }).catch(() => {});
     }
@@ -107,7 +113,7 @@
       chrome.storage.local.get('admisiongoColaWsp').then((r) => chrome.storage.local.set({ admisiongoColaWsp: (r.admisiongoColaWsp || []).filter((c) => !fuera.has(String(c.telefono || '').replace(/\D/g, '').slice(-9))) })).catch(() => {});
     }
     if (event.data.tipo === 'cola-wsp-enviar') {
-      pedir({ tipo: 'st-recorrido', accion: 'repaso-cola', telefono: event.data.telefono || '', telefonos: event.data.telefonos || [] }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'cola-wsp-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
+      pedir({ tipo: 'st-recorrido', accion: 'repaso-cola', telefono: event.data.telefono || '', telefonos: event.data.telefonos || [], directo: Boolean(event.data.directo), titulo: event.data.titulo || '' }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'cola-wsp-respuesta', ok: Boolean(r && !r.error && !err), error: r?.error || err || '' }, '*'));
     }
   });
   // Bandejas del CRM (Outbound / Meta) para la sección «Bandejas» de AdmisionGo (23-12-2026).

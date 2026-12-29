@@ -1,0 +1,97 @@
+// Masivo de seguimiento desde Postulantes (Eduardo, 29-12-2026): toma el filtro que está a la vista (atrasados,
+// para hoy, cotizados, interesados…) y arma un mensaje por cliente según ese contexto, con los valores reales de su
+// carrera y la promoción vigente. La extensión lo recorre en el CRM: busca al cliente, envía y tipifica.
+import { resumenValores } from './proyectoClaude.js';
+import { CERRADAS } from './seguimiento.js';
+
+const primerNombre = (n) => { const x = String(n || '').trim().split(/\s+/)[0] || ''; return x ? x[0].toUpperCase() + x.slice(1).toLowerCase() : ''; };
+const nueve = (t) => String(t || '').replace(/\D/g, '').slice(-9);
+const DOCUMENTOS = 'tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media';
+
+// Contexto de cada filtro: cómo se abre el mensaje.
+export const CONTEXTOS = {
+  cotizado: { titulo: 'Cotizados', apertura: (c) => `te escribo por la cotización de ${c} que te envié.` },
+  interesado: { titulo: 'Interesados', apertura: (c) => `retomo tu interés en ${c}.` },
+  postulando: { titulo: 'Postulando', apertura: (c) => `te escribo para terminar tu postulación a ${c}.` },
+  documentacion: { titulo: 'Documentación', apertura: (c) => `te escribo para completar tu matrícula en ${c}: solo nos faltan tus documentos.` },
+  sin_respuesta: { titulo: 'No contesta', apertura: (c) => `vuelvo a escribirte por ${c}, por si no alcanzaste a ver mi mensaje anterior.` },
+  contactado: { titulo: 'Contactados', apertura: (c) => `te escribo para retomar tu consulta por ${c}.` },
+  nuevo: { titulo: 'Nuevos', apertura: (c) => `te escribo por tu interés en ${c}.` },
+  vencido: { titulo: 'Atrasados', apertura: (c) => `retomo tu postulación a ${c}.` },
+  hoy: { titulo: 'Para hoy', apertura: (c) => `te escribo como quedamos, por ${c}.` },
+  semana: { titulo: 'Próximos 7 días', apertura: (c) => `te escribo para seguir con tu postulación a ${c}.` },
+  sin_fecha: { titulo: 'Sin fecha', apertura: (c) => `retomo tu consulta por ${c}.` },
+  todos: { titulo: 'Todos', apertura: (c) => `te escribo por ${c}.` },
+};
+// El contexto de la etapa manda sobre el de la agenda (es más específico).
+export const contextoDe = ({ agenda = 'todos', etapa = '' } = {}) => (etapa && CONTEXTOS[etapa] ? etapa : CONTEXTOS[agenda] ? agenda : 'todos');
+
+export function mensajeSeguimiento(p, ctx = 'todos', { ejecutivo = '' } = {}) {
+  const nom = primerNombre(p.nombre);
+  const carrera = p.carreras?.nombre || p.carrera_texto || '';
+  const v = carrera ? resumenValores(carrera) : null;
+  const yo = ejecutivo ? `soy *${ejecutivo}*, ejecutivo de Admisión de *Santo Tomás Online*` : 'te escribe Admisión de *Santo Tomás Online*';
+  const l = [`Hola${nom ? ` ${nom}` : ''}, ${yo}.`];
+  if (!carrera) {
+    l.push('¿Sigues interesado en estudiar una carrera online? Cuéntame cuál te interesa y te envío sus valores con la promoción vigente.');
+    return l.join('\n\n');
+  }
+  const c = `*${v?.nombre || carrera}*`;
+  const ap = (CONTEXTOS[ctx] || CONTEXTOS.todos).apertura(c);
+  l[0] = `${l[0].replace(/\.$/, '')}: ${ap}`;
+  if (v?.pct && v.cuota) l.push(`Hasta el *${v.hasta}* sigue la promoción de *${v.pct}% de descuento en el arancel*: quedarías en *${v.cuotas} cuotas de ${v.cuota}* aprox.${v.matricula ? `, más matrícula de ${v.matricula}` : ''}. Es con contrato firmado y pagado dentro del plazo${v.dias != null ? `; quedan ${v.dias} día${v.dias === 1 ? '' : 's'}` : ''}.`);
+  else if (v?.pct) l.push(`Hasta el *${v.hasta}* sigue la promoción de *${v.pct}% de descuento en el arancel*, con contrato firmado y pagado dentro del plazo.`);
+  l.push(`¿Avanzamos con tu matrícula? Envíame por aquí ${DOCUMENTOS} y yo la gestiono.`);
+  return l.join('\n\n');
+}
+
+// Registro de a quién ya se le escribió por un masivo de seguimiento (en este navegador), para no repetir
+// entre filtros: un mismo cliente puede estar en Atrasados y en Cotizados (Eduardo, 29-12-2026: «para no aburrirlo»).
+const CLAVE_ENVIADOS = 'st-seguimiento-enviados';
+export const DIAS_SIN_REPETIR = 3;
+export function enviadosSeguimiento() { try { return JSON.parse(localStorage.getItem(CLAVE_ENVIADOS) || '{}'); } catch { return {}; } }
+export function marcarEnviados(telefonos = []) {
+  const e = enviadosSeguimiento(); const ahora = Date.now();
+  for (const t of telefonos) { const k = nueve(t); if (k) e[k] = ahora; }
+  for (const [k, f] of Object.entries(e)) if (ahora - f > 30 * 86400000) delete e[k];
+  try { localStorage.setItem(CLAVE_ENVIADOS, JSON.stringify(e)); } catch { /* sin almacenamiento */ }
+}
+const ENTRANTE = /cliente escribi|te escribi|respondi[oó] el cliente|mensaje del cliente/i;
+
+// Quiénes entran: con teléfono (y correo si es por correo), sin baja, sin etapa cerrada, sin repetir, y sin
+// contacto tuyo en los últimos días (si el cliente te escribió, sí entra: hay que responderle).
+// Devuelve la lista y cuántos se saltan por cada motivo.
+export function candidatos(lista = [], { medio = 'web', noContactar = {}, dias = DIAS_SIN_REPETIR, ahora = Date.now() } = {}) {
+  const vistos = new Set(); const env = enviadosSeguimiento();
+  const saltados = { cerrado: 0, baja: 0, sinDato: 0, repetido: 0, reciente: 0 };
+  const lim = ahora - dias * 86400000;
+  const van = lista.filter((p) => {
+    if (CERRADAS.includes(p.estado)) { saltados.cerrado += 1; return false; }
+    const t = nueve(p.telefono);
+    if (t && noContactar[t]) { saltados.baja += 1; return false; }
+    const conTel = t.length === 9, conMail = /@/.test(p.email || '');
+    if (!conTel || (medio === 'correo' && !conMail)) { saltados.sinDato += 1; return false; }
+    if (vistos.has(t)) { saltados.repetido += 1; return false; }
+    vistos.add(t);
+    const u = p.ultima; const fu = u?.created_at ? +new Date(u.created_at) : 0;
+    if ((env[t] && env[t] > lim) || (fu > lim && !ENTRANTE.test(u.asunto || ''))) { saltados.reciente += 1; return false; }
+    return true;
+  });
+  return { van, saltados };
+}
+
+// Plan para Inicio: qué filtros recorrer hoy y en qué orden (lo más cerca de matricular primero).
+export function planSeguimiento(filas = []) {
+  const abiertos = filas.filter((p) => !CERRADAS.includes(p.estado));
+  const n = (f) => abiertos.filter(f).length;
+  const urg = (p) => p.urg === 'vencido' || p.urg === 'hoy';
+  return [
+    { id: 'documentacion', etapa: 'documentacion', titulo: 'Documentación', motivo: 'Están a un paso: pide los documentos que faltan.', n: n((p) => p.estado === 'documentacion') },
+    { id: 'postulando', etapa: 'postulando', titulo: 'Postulando', motivo: 'Termina su postulación antes del plazo de la promoción.', n: n((p) => p.estado === 'postulando') },
+    { id: 'cotizado', etapa: 'cotizado', titulo: 'Cotizados', motivo: 'Ya tienen valores: recuérdales la promoción y su fecha.', n: n((p) => p.estado === 'cotizado') },
+    { id: 'interesado', etapa: 'interesado', titulo: 'Interesados', motivo: 'Mostraron interés: dales los valores con promoción.', n: n((p) => p.estado === 'interesado') },
+    { id: 'hoy', agenda: 'hoy', titulo: 'Para hoy', motivo: 'Les prometiste contacto hoy.', n: n((p) => p.urg === 'hoy') },
+    { id: 'vencido', agenda: 'vencido', titulo: 'Atrasados', motivo: 'Se te pasó la fecha: reitera antes de que se enfríen.', n: n((p) => p.urg === 'vencido') },
+    { id: 'sin_respuesta', etapa: 'sin_respuesta', titulo: 'No contesta', motivo: 'Un último intento por otro medio (correo).', n: n((p) => p.estado === 'sin_respuesta' && urg(p)) },
+  ].filter((x) => x.n > 0);
+}

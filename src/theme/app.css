@@ -975,3 +975,32 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .ie-ctrl select { width: auto; flex: none; }
 .ie-barra { min-width: 120px; }
 .ie-lista li button { display: block; width: 100%; }
+
+/* Masivo de seguimiento en Postulantes y plan del día en Inicio (29-12-2026) */
+.ms { margin: 4px 0 14px; border: 2px solid #F26549; border-radius: 14px; background: #FFF8F5; overflow: hidden; }
+.ms-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; flex-wrap: wrap; }
+.ms-cab b { display: block; font: 700 17px Oswald, Roboto, sans-serif; color: #00362F; }
+.ms-cab span { font-size: 13px; color: #4b6b66; }
+.ms-cuerpo { padding: 0 16px 14px; display: grid; gap: 12px; }
+.ms-opc { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; }
+.ms-opc small { display: block; font-weight: 700; color: #008272; margin-bottom: 4px; }
+.ms-opc input { width: 90px; }
+.ms-seg { display: flex; gap: 4px; background: #E3EEEB; padding: 3px; border-radius: 999px; }
+.ms-seg button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; font: 700 13px Roboto, sans-serif; color: #00362F; cursor: pointer; }
+.ms-seg button.on { background: #004F45; color: #fff; }
+.ms-nota { flex: 1; min-width: 220px; font-size: 12px; color: #4b6b66; }
+.ms-ej { background: #fff; border: 1px solid #E5D9D4; border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
+.ms-ej-cab { display: flex; justify-content: space-between; gap: 10px; }
+.ms-ej .at-burbuja { max-width: 640px; }
+.ms-pie { display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ms-estado { font-size: 13px; color: #00766a; font-weight: 700; }
+.ms-aviso { font-size: 13px; color: #a3263a; }
+.ps { margin: 18px 0; padding: 16px 18px; border-radius: 16px; background: #fff; border-left: 6px solid #F26549; box-shadow: 0 4px 16px rgba(0,54,47,.08); }
+.ps-cab h2 { margin: 0 0 4px; font: 700 20px Oswald, Roboto, sans-serif; color: #00362F; }
+.ps-cab p { margin: 0 0 10px; font-size: 13.5px; color: #4b6b66; }
+.ps-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ps-lista li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #F6FAF9; }
+.ps-lista li > div { flex: 1; display: flex; flex-direction: column; }
+.ps-lista b small { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #004F45; color: #fff; font-size: 12px; }
+.ps-lista span:not(.ps-n) { font-size: 13px; color: #4b6b66; }
+.ps-n { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #F26549; color: #fff; font-weight: 700; }

@@ -7,6 +7,8 @@ import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
 import { normalizarTexto, fecha, fechaHora, busquedaTelefono } from '../lib/formato.js';
 import { formatearRut } from '../lib/rut.js';
+import MasivoSeguimiento from '../components/MasivoSeguimiento.jsx';
+import { contextoDe } from '../lib/masivoSeguimiento.js';
 import { ETAPAS, ETAPA, TIPIFICACIONES, TIPIFICACION, aplicarTipificacion, urgencia, planillaCSV } from '../lib/seguimiento.js';
 
 // Planilla de seguimiento: una fila por postulante, etapa con color, tipificación de cada
@@ -147,6 +149,8 @@ export default function Postulantes() {
             </button>
           ))}
         </div>
+
+        <MasivoSeguimiento lista={filtrados} ctx={contextoDe({ agenda, etapa })} abiertoInicial={params.get('masivo') === '1'} />
 
         <div className="planilla-envoltura">
           <table className="planilla">

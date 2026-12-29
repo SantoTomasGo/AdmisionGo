@@ -351,3 +351,19 @@ function plantillasParaProyecto() {
   }
   return l.join('\n');
 }
+
+// Valores de una carrera con la promoción vigente, para mensajes armados por AdmisionGo (masivo de seguimiento).
+// Solo datos del catálogo y de la campaña; si falta algo, se devuelve null en ese campo (nunca se inventa).
+export function resumenValores(carrera = '', ahora = new Date()) {
+  const t = tramoVigente(ahora);
+  const pct = Number(t?.porcentaje) || 0;
+  const c = carreraCatalogo(carrera);
+  const v = c?.valor_2027 || {};
+  const cuotas = v.cuotas || 11;
+  const arancel = v.arancel_anual ? (pct ? v.arancel_anual * (1 - pct / 100) : v.arancel_anual) : null;
+  const dias = pct && t?.hasta ? Math.max(0, Math.ceil((new Date(`${t.hasta}T23:59:59`) - ahora) / 86400000)) : null;
+  return {
+    nombre: c?.nombre || '', pct, hasta: pct && t?.hasta ? fechaCorta(t.hasta) : '', dias,
+    matricula: v.matricula ? pesosTxt(v.matricula) : '', cuotas, cuota: arancel ? pesosTxt(arancel / cuotas) : '',
+  };
+}
