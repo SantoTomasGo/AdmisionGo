@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { plantillas as api } from '../lib/datos.js';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
+import PromoEditor from '../components/PromoEditor.jsx';
 import { TIPOS, ordenarPlantillas } from '../lib/mensajes.js';
 
 const NOMBRE_TIPO = Object.fromEntries(TIPOS.map((t) => [t.id, t.nombre]));
@@ -72,6 +73,7 @@ export default function Plantillas() {
   return (
     <div className="col">
       <div className="titulo-fila"><h1>Mensajes listos</h1></div>
+      <PromoEditor />
       <p className="suave">Todo queda visible por campaña. La última plantilla y configuración usada se conserva para el siguiente contacto.</p>
       <div className="canales">
         <button className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" /> WhatsApp</button>

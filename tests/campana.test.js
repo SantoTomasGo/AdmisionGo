@@ -20,6 +20,9 @@ describe('descuento de campaña', () => {
     expect(enCampana('Ingeniería en Geomensura P/C')).toBe(false);
     expect(descuentoCampana('Enfermería', new Date('2026-12-22T12:00'))).toBeNull();
   });
+  it('después de la fecha límite los mensajes vuelven a la normalidad', () => {
+    expect(descuentoCampana('Técnico en Trabajo Social', new Date('2027-01-05T09:00'))).toBeNull();
+  });
   it('el 35% aplica a todas las carreras online', () => {
     expect(descuentoCampana('Ingeniería en Geomensura P/C', new Date('2026-12-30T12:00'))?.porcentaje).toBe(35);
   });

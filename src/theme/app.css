@@ -853,3 +853,16 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .at-claude textarea { width: 100%; min-height: 200px; font: 12.5px/1.4 Roboto, sans-serif; border: 1px solid #cfe0dc; border-radius: 8px; padding: 8px; resize: vertical; }
 .at-claude small { color: #4b5d59; }
 .at-claude-pie { display: flex; align-items: center; gap: 10px; }
+.promo-ed { margin: 0 0 14px; border: 1.5px solid #F26549; border-radius: 12px; background: #FFF6F3; padding: 10px 14px; }
+.promo-ed > summary { display: flex; justify-content: space-between; gap: 10px; cursor: pointer; color: #00362F; }
+.promo-ed > summary span { font-size: 12.5px; color: #F26549; }
+.promo-ed-info { font-size: 13px; color: #00362F; }
+.promo-ed-info p { margin: 8px 0; }
+.promo-ed-campos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; }
+.promo-ed-campos label { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: #4b5d59; }
+.promo-ed-campos .ancho { grid-column: 1 / -1; }
+.promo-ed-campos .chk { flex-direction: row; align-items: center; gap: 6px; }
+.promo-ed-campos input:not([type=checkbox]), .promo-ed-campos textarea { padding: 5px 8px; border: 1px solid #e3c9c1; border-radius: 6px; font: 13px Roboto, sans-serif; background: #fff; }
+.promo-ed-campos small { color: #6b7a77; }
+.promo-ed-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.promo-ed-aviso { color: #004F45; font-weight: 600; }

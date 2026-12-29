@@ -10,8 +10,24 @@ export const claveCarrera = (s) => String(s ?? '').normalize('NFD').replace(/[̀
 const LISTA = new Set(d.carreras.map(claveCarrera));
 const dia = (f) => new Date(f).toLocaleDateString('sv-SE');
 
+// Promoción propia (Eduardo, 29-12-2026): editable en «Mensajes listos» sin tocar el código. Si está activa y hoy
+// cae entre sus fechas, manda sobre la del archivo. Fuera de fechas, los mensajes vuelven solos a la normalidad.
+export const CLAVE_PROMO = 'st-promo-propia';
+export function promoPropia() {
+  try { return typeof localStorage === 'undefined' ? null : JSON.parse(localStorage.getItem(CLAVE_PROMO) || 'null'); } catch { return null; }
+}
+export function guardarPromoPropia(p) {
+  if (typeof localStorage === 'undefined') return;
+  if (p) localStorage.setItem(CLAVE_PROMO, JSON.stringify(p)); else localStorage.removeItem(CLAVE_PROMO);
+  try { window.dispatchEvent(new Event('st-promo')); } catch { /* sin ventana */ }
+}
 export function tramoVigente(fecha = new Date()) {
   const h = dia(fecha);
+  const p = promoPropia();
+  if (p && p.activa !== false && Number(p.porcentaje) > 0 && p.desde && p.hasta) {
+    if (h >= p.desde && h <= p.hasta) return { ...p, porcentaje: Number(p.porcentaje), todas_online: p.todas_online !== false, propia: true };
+    if (p.reemplaza) return null; // la promoción propia reemplaza a la del archivo aunque ya no esté vigente
+  }
   return d.tramos.find((t) => h >= t.desde && h <= t.hasta) || null;
 }
 export const proximoTramo = (fecha = new Date()) => d.tramos.find((t) => t.desde > dia(fecha)) || null;

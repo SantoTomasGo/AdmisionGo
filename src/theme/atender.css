@@ -447,3 +447,6 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-mensajes .at-promo-vig .at-seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px; }
 .at-mensajes .at-promo-vig .at-vig-promo { grid-column: 1 / -1; }
 .at-mensajes .at-promo-vig .at-vig-cond { display: none; }
+.at-promo-aviso { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 5px 10px; border-radius: 8px; border: 1px dashed #b9c9c4; background: #f6f9f8; font-size: 12.5px; color: #4b5d59; cursor: pointer; }
+.at-promo-aviso.on { border: 1px solid #F26549; background: #FFF1EC; color: #00362F; }
+.at-promo-aviso.on b { color: #F26549; }

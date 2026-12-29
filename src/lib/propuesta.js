@@ -95,7 +95,13 @@ export function ofertaCampana(valor, condiciones = {}, { negrita = true } = {}, 
   const dia = fin ? fin.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '') : '';
   const dias = fin ? Math.ceil((new Date(`${c.hasta}T00:00:00`) - new Date(ahora.toDateString())) / 86400000) : null;
   const quedan = dias == null ? '' : dias <= 0 ? ' ¡Hoy es el último día!' : dias === 1 ? ' Queda solo 1 día.' : ` Quedan solo ${dias} días.`;
-  const l = [`${b(`Promoción especial: ${c.porcentaje}% de descuento en el arancel`)} de tu carrera.`];
+  // Texto propio (editor de promoción): {porcentaje} {fecha} {dias} {arancel} {cuotas} {cuota} {arancel_normal}.
+  if (c.texto_cliente) {
+    const v = { porcentaje: `${c.porcentaje}%`, fecha: dia, dias: dias == null ? '' : String(Math.max(dias, 0)), arancel: k?.arancelFinal != null ? pesos(k.arancelFinal) : '', cuotas: k?.cuotas ?? '', cuota: k?.cuota ? pesos(k.cuota) : '', arancel_normal: k ? pesos(k.arancel) : '' };
+    const t = String(c.texto_cliente).replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m));
+    return negrita ? t : t.replace(/\*/g, '');
+  }
+  const l = [`${b(`${c.titulo || 'Promoción especial'}: ${c.porcentaje}% de descuento en el arancel`)} de tu carrera.`];
   if (dia) l.push(`Es una promoción por tiempo limitado: solo aplica si tu contrato queda ${b(`firmado y pagado a más tardar el ${dia}`)}.${quedan}`);
   if (k?.arancelFinal != null) l.push(`Con este descuento, tu arancel anual queda en ${b(pesos(k.arancelFinal))}${k.cuota ? ` (${k.cuotas} cuotas de ${b(pesos(k.cuota))} aprox.)` : ''}, en vez de ${pesos(k.arancel)}.`);
   return l.join('\n');

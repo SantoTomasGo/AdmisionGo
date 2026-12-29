@@ -953,6 +953,14 @@ export default function Atender() {
   const invitaIA = params.get('ia') === '1' && editado === null && (
     <div className="at-invita-ia"><span>¿Ya tienes la respuesta de la IA? Cópiala allá y pégala aquí: se verá al instante en la vista previa.</span><button type="button" className="btn pri" onClick={pegarRespuestaIA}>📋 Pegar respuesta de la IA</button></div>
   );
+  // Aviso en cada mensaje (Eduardo, 29-12-2026): dice si el mensaje lleva la promoción y la quita o agrega con un check.
+  const llevaPromo = promoOn && Boolean(gen?.texto) && texto.includes(`${campana.porcentaje}%`);
+  const avisoPromo = campana?.porcentaje && gen && !falta ? (
+    <label className={`at-promo-aviso${llevaPromo ? ' on' : ''}`}>
+      <input type="checkbox" checked={promoOn} onChange={() => setCond({ ...cond, promo: !promoOn })} />
+      <span>🎯 <b>Incluir promoción {campana.porcentaje}%</b> · {llevaPromo ? `este mensaje la incluye (vence el ${fechaCorta(campana.hasta)})` : promoOn ? 'este mensaje no la lleva (plantilla sin carrera o de cierre)' : 'este mensaje va normal, sin la promoción'}</span>
+    </label>
+  ) : null;
   const vistaPrevia = falta ? (
     <div className="at-vista at-espera"><Icono n="mensajes" t={30} /><p>Falta {falta.replace(/ \(paso \d\)/, '')}.</p>{cli.nombre.trim() && <button type="button" className="btn" onClick={pegarRespuestaIA} title="Pega la respuesta de la IA sin elegir plantilla">📋 Pegar respuesta de la IA</button>}</div>
   ) : editado !== null && editorAbierto ? (
@@ -1065,7 +1073,7 @@ export default function Atender() {
       <header className={`at-cliente${params.get('flujo') === 'bandeja' ? ' con-volver' : ''}`}>{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}{params.get('flujo') === 'bandeja' && <button type="button" className="btn at-volver-bandeja" onClick={() => nav('/bandejas')} title="Vuelves al mismo lugar de la lista, con este cliente destacado">← Bandejas</button>}</header>
       {colTroncal}
       <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>
-      <section className="at-centro">{barraHerramientas}{flujoUnoUI}{invitaIA}{vistaPrevia}{barraEnvio}</section>
+      <section className="at-centro">{barraHerramientas}{flujoUnoUI}{invitaIA}{avisoPromo}{vistaPrevia}{barraEnvio}</section>
       <PanelGuia carrera={carrera} campana={campana} />
     </div>
   );
