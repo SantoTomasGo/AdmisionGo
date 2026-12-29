@@ -6,6 +6,7 @@ import { exportarRespaldo, importarRespaldo, resumenRespaldo } from '../lib/dato
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
 import CuentasClaude from '../components/CuentasClaude.jsx';
+import InstalarExtension from '../components/InstalarExtension.jsx';
 import { exportarPreferencias, aplicarPreferencias, usarRecomendadas, mantenerPropias, origenPreferencias } from '../lib/preferencias.js';
 
 export default function MiCuenta() {
@@ -71,6 +72,7 @@ export default function MiCuenta() {
   return (
     <div className="col angosto">
       <h1>Mi cuenta</h1>
+      <InstalarExtension />
       <section className="panel">
         <h2>Mis datos para la firma</h2>
         <div className="dos"><label>Nombre y apellido<input value={p.nombre ?? ''} onChange={set('nombre')} /></label><label>Cargo<input value={p.cargo ?? ''} onChange={set('cargo')} /></label></div>

@@ -912,3 +912,66 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 /* Tipificar en CRM desde la ficha (29-12-2026) */
 .res-crm { margin-top: 8px; gap: 8px; }
 .res-crm select { flex: 1; min-width: 220px; }
+
+/* Instalar la extensión: video instructivo en HTML (29-12-2026) */
+.ie-acciones { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 16px; }
+.ie h3 { margin: 8px 0; }
+.ie-video { border-radius: 14px; overflow: hidden; background: #00362F; box-shadow: 0 8px 24px rgba(0,54,47,.25); }
+.ie-marco { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #DDE7E4; }
+.ie-zoom { position: absolute; inset: 0; transition: transform .25s linear; }
+.ie-sub { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; background: rgba(0,54,47,.92); color: #fff; font: 14px/1.4 Roboto, sans-serif; }
+.ie-sub b { color: #F26549; margin-right: 6px; }
+.ie-cursor { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 3px solid #F26549; background: rgba(242,101,73,.25); transition: left .9s ease, top .9s ease; animation: ie-pulso 1.2s infinite; pointer-events: none; }
+@keyframes ie-pulso { 50% { box-shadow: 0 0 0 10px rgba(242,101,73,.15); } }
+.ie-web, .ie-escritorio { position: absolute; inset: 0; font: 13px Roboto, sans-serif; color: #00362F; }
+.ie-web { background: #fff; }
+.ie-escritorio { background: linear-gradient(135deg, #0b4f8a, #1b7fc4); }
+.ie-nav { height: 13%; display: flex; align-items: center; padding: 0 4%; background: #004F45; color: #fff; font-weight: 700; }
+.ie-card { position: absolute; left: 8%; top: 30%; width: 40%; padding: 3%; border-radius: 12px; border: 1px solid #D5E5E1; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.ie-b { display: inline-block; border: 0; border-radius: 8px; padding: 6px 12px; background: #E3EEEB; color: #00362F; font: 700 12px Roboto, sans-serif; }
+.ie-b.pri { background: #F26549; color: #fff; }
+.ie-b.gris { background: #e5e5e5; color: #222; }
+.ie-b.borde { background: #fff; border: 1px solid #1a73e8; color: #1a73e8; }
+.ie-descargas { position: absolute; left: 0; right: 0; bottom: 0; height: 16%; display: flex; align-items: center; gap: 12px; padding: 0 3%; background: #f1f3f4; border-top: 1px solid #ccc; }
+.ie-chip { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 6px 10px; }
+.ie-chip small { color: #1a73e8; margin-left: 6px; font-weight: 700; }
+.ie-conservar b { color: #1a73e8; margin-left: 6px; }
+.ie-smart { position: absolute; left: 22%; top: 18%; width: 56%; height: 66%; padding: 3% 4%; background: #1f5fa8; color: #fff; display: flex; flex-direction: column; gap: 8px; }
+.ie-smart h4 { margin: 0; font: 300 22px Roboto, sans-serif; }
+.ie-smart u { cursor: default; }
+.ie-smart-pie { margin-top: auto; display: flex; justify-content: flex-end; gap: 8px; }
+.ie-cmd, .ie-dialogo { position: absolute; left: 14%; top: 14%; width: 62%; height: 64%; background: #0c0c0c; color: #e6e6e6; border: 1px solid #555; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.ie-cmd pre { margin: 0; padding: 3%; font: 12px/1.5 Consolas, monospace; white-space: pre-wrap; }
+.ie-cmd-t { padding: 6px 10px; background: #fff; color: #222; font-size: 12px; }
+.ie-dialogo { background: #fff; color: #222; display: flex; flex-direction: column; }
+.ie-ruta { margin: 3%; padding: 7px 10px; border: 2px solid #1a73e8; border-radius: 4px; font-size: 12px; }
+.ie-carpetas { flex: 1; margin: 0 3%; padding: 8px; background: #f6f6f6; }
+.ie-dialogo-pie { display: flex; justify-content: flex-end; gap: 8px; padding: 3%; }
+.ie-url { height: 11%; display: flex; align-items: center; margin: 2% 3% 0; padding: 0 2%; border-radius: 999px; background: #f1f3f4; color: #333; }
+.ie-ext-cab { display: flex; justify-content: space-between; align-items: center; padding: 3% 4% 2%; font-size: 16px; }
+.ie-dev { font-size: 12px; display: flex; align-items: center; gap: 8px; }
+.ie i { display: inline-block; width: 32px; height: 16px; border-radius: 999px; background: #bbb; position: relative; }
+.ie i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: left .3s; }
+.ie i.on { background: #1a73e8; }
+.ie i.on::after { left: 18px; }
+.ie-ext-bar { display: flex; gap: 10px; padding: 0 4% 2%; border-bottom: 1px solid #e3e3e3; }
+.ie-ext-card { position: absolute; left: 6%; top: 44%; width: 44%; padding: 2.5%; border: 1px solid #ddd; border-radius: 10px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.ie-ext-card span { font-size: 11px; color: #555; }
+.ie-ext-card i { align-self: flex-end; }
+.ie-listo { position: absolute; right: 8%; top: 46%; padding: 10px 16px; border-radius: 12px; background: #009C88; color: #fff; font: 700 16px Oswald, Roboto, sans-serif; }
+.ie-ctrl { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+.ie-ctrl > button, .ie-ctrl select { border: 0; border-radius: 8px; padding: 6px 10px; background: rgba(255,255,255,.12); color: #fff; font-size: 15px; cursor: pointer; }
+.ie-ctrl select option { color: #00362F; }
+.ie-ctrl button:disabled { opacity: .35; cursor: default; }
+.ie-ctrl .ie-play { background: #F26549; width: 44px; }
+.ie-barra { flex: 1; display: flex; gap: 3px; }
+.ie-barra button { flex: 1; height: 8px; padding: 0; border: 0; border-radius: 4px; background: rgba(255,255,255,.22); overflow: hidden; cursor: pointer; }
+.ie-barra i { display: block; height: 100%; background: #F26549; border-radius: 0; width: 0; }
+.ie-barra i::after { display: none; }
+.ie-lista { margin: 12px 0 0; padding-left: 22px; font-size: 13px; }
+.ie-lista li { margin: 3px 0; }
+.ie-lista li button { border: 0; background: none; padding: 2px 0; text-align: left; color: inherit; cursor: pointer; font: inherit; }
+.ie-lista li.on button { color: #008272; font-weight: 700; }
+.ie-ctrl select { width: auto; flex: none; }
+.ie-barra { min-width: 120px; }
+.ie-lista li button { display: block; width: 100%; }

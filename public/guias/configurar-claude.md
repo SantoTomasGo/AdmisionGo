@@ -159,3 +159,8 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 ## Buscador de clientes arriba (29-12-2026)
 
 - El buscador está en la barra de arriba en todas las secciones. En Enviar carga al cliente; en las demás, **«Abrir ficha»** abre su ficha con su historial.
+
+## Instalar la extensión desde Mi cuenta (29-12-2026)
+
+- En **Mi cuenta**, arriba: botón **«⬇ Descargar instalador»** y un **video instructivo** paso a paso (reproducir, pausar, pasos, velocidad y acercamientos) para quien nunca ha instalado una extensión.
+- Resumen: descargar y abrir instalar-admision.bat → esperar «LISTO» → chrome://extensions (o edge://extensions) → activar «Modo de desarrollador» → «Cargar descomprimida» → pegar la ruta con Ctrl+V → «Seleccionar carpeta» → recargar con F5 WhatsApp, CRM y AdmisionGo. Después se actualiza sola.
