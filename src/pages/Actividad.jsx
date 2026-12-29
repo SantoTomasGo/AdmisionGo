@@ -33,6 +33,15 @@ function desde(periodo) {
 }
 
 export default function Actividad() {
+  // Tipificar siempre (Eduardo, 29-12-2026): desde cada gestión se puede tipificar en el CRM con el flujo completo.
+  const [tipificando, setTipificando] = useState({});
+  const tipificarCrm = (i) => {
+    const p = i.postulante; const correo = /correo|outlook/i.test(`${i.canal} ${i.asunto}`);
+    const texto = String(i.contenido || '').replace(/^Mensaje listo en el chat \(lo envía el ejecutivo\)\.\s*/, '').trim();
+    window.postMessage({ fuente: 'admision-st', tipo: 'crm-finalizar', telefono: p.telefono, nombre: p.nombre, estado: 'Contactado', motivo: '', nota: `${correo ? 'Correo' : 'WhatsApp Web'} enviado desde AdmisionGo (${new Date(i.created_at).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })})${texto ? `:\n${texto.slice(0, 1500)}` : '.'}` }, '*');
+    interacciones.registrar({ postulante_id: i.postulante_id, canal: 'sistema', tipo: 'tipificacion', asunto: 'Tipificado en el CRM', contenido: `Contactado (${correo ? 'Correo' : 'WhatsApp'})` }).catch(() => {});
+    setTipificando((a) => ({ ...a, [i.id]: 'Tipificando en el CRM…' }));
+  };
   const [todas, setTodas] = useState(null);
   const [periodo, setPeriodo] = useState('hoy');
   const [origen, setOrigen] = useState('');
@@ -131,6 +140,7 @@ export default function Actividad() {
                         {i.postulante ? <Link to={`/postulantes/${i.postulante_id}`}>{i.postulante.nombre}</Link> : <b>(postulante eliminado)</b>}
                         <span className="act-canal">{t}</span>
                         {i.postulante && <BotonClaude chico nombre={i.postulante.nombre} telefono={i.postulante.telefono} email={i.postulante.email || ''} postulanteId={i.postulante.id || ''} />}
+                        {i.postulante && /preparad|enviad|respuesta|correo|mensaje/i.test(i.asunto || '') && !/tipificad/i.test(i.asunto || '') && <button type="button" className="btn" style={{ padding: "3px 9px", fontSize: 12 }} title="Deja el lead como Contactado en el CRM con este mensaje como nota (la extensión abre el lead y lo tipifica)" onClick={() => tipificarCrm(i)}>{tipificando[i.id] || 'Tipificar en CRM'}</button>}
                         {i.origen && <span className={`act-origen ${i.origen === 'masivo' ? 'm' : 'u'}`}>{i.origen === 'masivo' ? 'Masivo' : 'Uno a uno'}</span>}
                       </div>
                       {i.asunto && <p className="act-asunto">{i.asunto}</p>}

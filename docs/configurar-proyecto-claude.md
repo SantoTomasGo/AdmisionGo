@@ -136,3 +136,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 
 - «Preparar en WhatsApp Web» deja programado el flujo: apenas presionas Enviar, la extensión vuelve al CRM, abre el lead, lo tipifica con el mensaje como nota y cierra la ficha.
 - Si ya lo enviaste antes (o por otro lado), usa **«Ya lo envié: tipificar en CRM»**: deja el lead como Contactado con el mensaje como nota.
+- En **Actividad**, cada mensaje enviado o preparado tiene **«Tipificar en CRM»**: deja el lead como Contactado con ese mensaje como nota.
