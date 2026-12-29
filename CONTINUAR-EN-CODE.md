@@ -760,3 +760,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Nuevo src/components/RespuestasCliente.jsx: respuestas listas para WhatsApp (Becas, CAE, Gratuidad, Descuento vigente, Cómo matricularse, PAES, Trabajo/poco tiempo, Acreditación), solo con datos de la guía y del comunicado de campaña; botón «Copiar para WhatsApp»; la fuente se muestra solo al ejecutivo (MÍMIR nunca va al cliente).
 - Va arriba en la Guía de Admisión (#/admision, también en la pestaña Guía del celular) y como primera pestaña «Para el cliente» del panel Guía en Enviar.
 - No probado en vivo.
+
+## Web 2.13.179 (29-12-2026)
+- Atender: se quitó el cuadro «Flujo después de enviar»; «Enviar WhatsApp solo» quedó como check en la fila del paso 1; tipificar sigue siempre, sin mostrarse.
+- Menú principal: ya no se corta (safe center); bajo 1420 px quedan íconos y solo la sección abierta con nombre.
+- No probado en vivo.

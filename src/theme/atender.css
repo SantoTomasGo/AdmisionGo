@@ -344,3 +344,4 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-medio-check { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid currentColor; font-size: 11px; line-height: 1; }
 .at-flujo-medios { display: block; flex-basis: 100%; color: #4b5d59; font-size: 12.5px; }
 .at-responder { border: 1.5px solid #004F45; color: #004F45; background: #fff; }
+.at-medio-solo { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; font: 500 13px Roboto, sans-serif; color: #3f4d4a; cursor: pointer; }

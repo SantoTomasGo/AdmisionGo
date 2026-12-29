@@ -705,6 +705,7 @@ export default function Atender() {
       {[['web', 'whatsapp', 'WhatsApp Web', 'Ficha y texto en tu WhatsApp Web'], ['crm', 'whatsapp', 'WhatsApp del CRM', 'La plantilla del botón verde del CRM, después de tu envío'], ['correo', 'correo', 'Correo', 'Outlook web u Outlook, o copiar para responder']].map(([k, ic, t, d]) => (
         <button key={k} type="button" aria-pressed={medios[k]} className={medios[k] ? 'on' : ''} title={d} onClick={() => alternarMedio(k)}><span className="at-medio-check">{medios[k] ? '✓' : ''}</span><Icono n={ic} t={16} /> {t}</button>
       ))}
+      {medios.web && <label className="at-medio-solo" title="La extensión presiona Enviar en WhatsApp Web. Después siempre se tipifica en el CRM."><input type="checkbox" checked={flujo.wspAuto} onChange={(e) => cambiarFlujo('wspAuto', e.target.checked)} /> Enviar WhatsApp solo</label>}
     </div>
   );
   const canales = (
@@ -845,17 +846,9 @@ export default function Atender() {
     </div>
   );
   // Flujo uno a uno: se elige aquí; la extensión lo hace solo apenas envías el primer mensaje.
-  const flujoUnoUI = !celular && params.get('auto') !== '1' && (
-    <details className="at-flujo" open={flujo.abierto ?? false} onToggle={(e) => cambiarFlujo('abierto', e.currentTarget.open)}>
-      <summary><b>Flujo después de enviar</b><span>{[canal === 'whatsapp' && flujo.wspAuto && 'WhatsApp solo', flujo.wspCrm && 'WhatsApp CRM', canal === 'whatsapp' && flujo.correo && 'correo', flujo.tipificar && 'tipificar', flujo.cerrar && 'cerrar ficha'].filter(Boolean).join(' · ') || 'nada automático'}</span></summary>
-      <p>Después de cada envío la extensión te lleva al CRM y hace sola lo marcado, a la vista. Tipificar es obligatorio:</p>
-      <div className="at-flujo-op">
-        {canal === 'whatsapp' && <label className="at-check"><input type="checkbox" checked={flujo.wspAuto} onChange={(e) => cambiarFlujo('wspAuto', e.target.checked)} /> Enviar el WhatsApp solo</label>}
-        <small className="at-flujo-medios">{[medios.crm && 'luego la plantilla del WhatsApp del CRM', canal === 'whatsapp' && medios.correo && (cli.email ? 'luego el correo por Outlook web (se envía solo)' : 'correo: este postulante no tiene correo')].filter(Boolean).join(' · ') || 'Solo este envío'} (se cambia en el paso 1)</small>
-        <label className="at-check" title="Siempre se tipifica después de enviar"><input type="checkbox" checked disabled /> Tipificar Contactado en el CRM (siempre)</label>
-      </div>
-    </details>
-  );
+  // 29-12-2026 (Eduardo): el cuadro «Flujo después de enviar» ocupaba mucho; tipificar va siempre (sin mostrarlo)
+  // y «WhatsApp solo» quedó como un check chico en la fila del paso 1.
+  const flujoUnoUI = null;
   const barraHerramientas = <div className="at-barra">{selectorMedios}{canales}{opcionesEnvio}</div>;
 
   // Desde Bandejas («Responder desde AdmisionGo»): invitación a pegar la respuesta de la IA sobre la vista previa.
