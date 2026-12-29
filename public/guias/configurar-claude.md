@@ -237,3 +237,5 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - El pie del correo («Recibes este correo…») tiene fondo claro en todos los diseños.
 
 - (Web 2.13.251) En **Inicio** aparece la lámina **«WhatsApp Web pendientes · N»** cuando hay clientes en la cola de la extensión: dice cuánto lleva el más antiguo, cuántos superan 1 hora, y tiene «Ver lista» (Actividad) y «▶ Enviar todos».
+
+- (Web 2.13.252) «Remarketing · Retomar contacto» ya no habla de becas ni dice el mes en que dejó los datos (ese dato del CRM es el mes de inicio que le interesa). Cierra con «¿Me escribes por aquí para orientarte en tu proceso de matrícula y en el próximo inicio de clases?»; la promoción va antes de esa pregunta.

@@ -851,3 +851,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Web 2.13.249: correo.js Destacado, franja TU CARRERA #E3F1EE con título #004F45 en mayúsculas escritas (Outlook ignoraba text-transform y recoloreaba el verde oscuro).
 - Web 2.13.250: plantillas.js pedirDocumentos({directo}) + avanzado(estado) + invitar_avanzar; «Remarketing · Comenzar matrícula» usa {{invitar_avanzar}}; masivoSeguimiento pide documentos solo en etapas avanzadas; proyectoClaude: no pedir documentos en primer contacto; correo.js pie claro (#F5F8F7).
 - Web 2.13.251: AvisoColaWsp.jsx en Inicio (cola-wsp de la extensión: cantidad, antigüedad, >1 h, Enviar todos / Ver lista).
+- Web 2.13.252: plantilla Remarketing · Retomar contacto sin becas ni mes_interes; cierre invita a escribir para orientar matrícula e inicio de clases.
