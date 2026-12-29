@@ -36,7 +36,7 @@ const NUEVO = { nombre: '', telefono: '', email: '', rut: '', genero: '', mes_in
 // (autorizado por él, 23-12-2026), para que cada ejecutivo vea y configure el flujo completo.
 // 23-12-2026 (Eduardo): el ejemplo viene completo, sin nada ambiguo. Correo en example.com (dominio reservado,
 // nunca llega a nadie) y RUT de prueba 11.111.111-1. Además se elige sola una carrera Online (ver efecto abajo).
-const EJEMPLO = { ...NUEVO, nombre: 'Cliente de Ejemplo', telefono: '+56927690949', email: 'cliente.ejemplo@example.com', rut: '11.111.111-1', genero: 'm', mes_interes: 'Marzo', anio_interes: '2027' };
+const EJEMPLO = { ...NUEVO, nombre: 'Camila Rojas', telefono: '+56927690949', email: 'camila.rojas@example.com', rut: '11.111.111-1', genero: 'f', mes_interes: 'Marzo', anio_interes: '2027' };
 const esEjemplo = (c) => c.nombre === EJEMPLO.nombre && c.telefono === EJEMPLO.telefono;
 const leerConfiguracionAtender = () => {
   try { return JSON.parse(localStorage.getItem('st-admision-config-atender') || 'null') || {}; } catch { return {}; }

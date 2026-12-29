@@ -26,8 +26,17 @@ Write-Host 'Bajando la ultima version de AdmisionGo (puede tardar un par de minu
 try {
   $zip = Join-Path $env:TEMP ("admisiongo-local-" + [guid]::NewGuid().ToString('N') + '.zip')
   $tmp = Join-Path $env:TEMP ("admisiongo-local-" + [guid]::NewGuid().ToString('N'))
-  & curl.exe -fsSL --ssl-no-revoke 'https://codeload.github.com/SantoTomasGo/AdmisionGo/zip/refs/heads/sitio-compilado' -o $zip
-  if (-not (Test-Path $zip) -or (Get-Item $zip).Length -lt 10000) { Invoke-WebRequest -UseBasicParsing -Uri 'https://codeload.github.com/SantoTomasGo/AdmisionGo/zip/refs/heads/sitio-compilado' -OutFile $zip }
+  # La red corporativa a veces corta la descarga a mitad (29-12-2026): se reintenta y se revisa que el ZIP venga completo.
+  $url = 'https://codeload.github.com/SantoTomasGo/AdmisionGo/zip/refs/heads/sitio-compilado'
+  $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
+  $ok = $false
+  for ($i = 1; $i -le 4 -and -not $ok; $i++) {
+    Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
+    if ($i % 2 -eq 1) { & curl.exe -fsSL --ssl-no-revoke --retry 3 --retry-delay 3 $url -o $zip 2>$null } else { try { Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip } catch { } }
+    if ((Test-Path $zip) -and (Get-Item $zip).Length -gt 10000) { & $tar -tf $zip *> $null; $ok = ($LASTEXITCODE -eq 0) }
+    if (-not $ok) { Write-Host "Descarga incompleta (intento $i de 4), reintento..."; Start-Sleep -Seconds 3 }
+  }
+  if (-not $ok) { throw 'la descarga llego incompleta despues de 4 intentos' }
   New-Item -ItemType Directory -Force -Path $tmp | Out-Null
   & (Join-Path $env:SystemRoot "System32\tar.exe") -xf $zip -C $tmp 2>$null
   if (-not (Get-ChildItem -LiteralPath $tmp -Recurse -Filter index.html -ErrorAction SilentlyContinue)) { Expand-Archive -Force -LiteralPath $zip -DestinationPath $tmp }
