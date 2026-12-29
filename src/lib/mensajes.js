@@ -121,3 +121,8 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
   const html = textoAHtml(texto).replace(/<p[^>]*>§FIRMA§<\/p>|§FIRMA§/, firmaHtml);
   return { asunto, texto: texto.replace('§FIRMA§', ctx.firma), html, firma: firmaHtml, firmaTexto: canal === 'outlook' && texto.includes('§FIRMA§') ? ctx.firma : '', faltan, pide };
 }
+
+// Devuelve los datos que quedaron como «[campo]» sin completar (no toma enlaces [texto](url) ni casillas [ ] / [x]).
+export function datosSinCompletar(texto = '') {
+  return [...new Set([...String(texto).matchAll(/\[([a-záéíóúñ][a-záéíóúñ ]{2,40})\](?!\()/gi)].map((x) => `«[${x[1]}]»`))];
+}

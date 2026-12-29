@@ -108,6 +108,11 @@ export function requisitosMatricula(carrera = null, institucion = carrera?.insti
   return l;
 }
 
+export function pedirDocumentos(carrera = null) {
+  const extra = carrera?.continuidad_estudios ? ', y tu certificado de título técnico con su concentración de notas' : '';
+  return `Envíame por aquí tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media${extra}, y yo gestiono tu matrícula.`;
+}
+
 export function construirContexto({ postulante = {}, carrera = null, valores = [], perfil = {}, beneficios = [] } = {}) {
   const valor = elegirValor(valores, { sede: postulante.sede, jornada: postulante.jornada });
   const textoSituacion = normalizarTexto(`${postulante.situacion_academica ?? ''} ${postulante.experiencia_laboral ?? ''} ${postulante.disponibilidad ?? ''}`);
@@ -152,6 +157,8 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
     ficha_carrera: fichaCarrera(carrera),
     ficha_carrera_corta: fichaCarrera(carrera, true),
     documentos_matricula: docs.map((d) => `- ${d}`).join('\n'),
+    // Cierre de venta (Eduardo, 29-12-2026): pedir los documentos para que el ejecutivo gestione la matrícula.
+    pedir_documentos: pedirDocumentos(carrera),
     beneficios_resumen: benef.length
       ? benef.map((b) => `• ${b.nombre}${b.estado !== 'verificado' ? ' (por confirmar)' : ''}`).join('\n')
       : '• Gratuidad, becas y créditos del Estado: postulación vía FUAS en portal.beneficiosestudiantiles.cl\n• Beneficios internos de Santo Tomás: te confirmo cuáles aplican a tu caso.',

@@ -9,7 +9,7 @@ import { useApp, EstadoDato } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
 import PanelGuia from '../components/PanelGuia.jsx';
 import BuscadorEnviar from '../components/BuscadorEnviar.jsx';
-import { TIPOS, generar, ordenarPlantillas, plantillaPara } from '../lib/mensajes.js';
+import { TIPOS, generar, ordenarPlantillas, plantillaPara, datosSinCompletar } from '../lib/mensajes.js';
 import { componerFicha, blobABase64, fichaGeneral, ESTILOS_FICHA, ESTILO_FICHA_DEFECTO } from '../lib/ficha.js';
 import { componerCotizacion, nombrePdfCotizacion } from '../lib/cotizacionPdf.js';
 import { calcular } from '../lib/propuesta.js';
@@ -418,7 +418,7 @@ export default function Atender() {
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   // Nunca dejar enviar un mensaje con "[carrera]" sin completar.
   const sinCarrera = (gen?.faltan ?? []).some((x) => /carrera|valores/i.test(x));
-  const bloqueo = editado !== null ? '' : sinCarrera ? 'Este mensaje nombra la carrera: elígela en el paso 2.'
+  const bloqueoBase = editado !== null ? '' : sinCarrera ? 'Este mensaje nombra la carrera: elígela en el paso 2.'
     : pendientes.length ? `Completa en el paso 3: ${pendientes.map((x) => x.label.toLowerCase()).join(', ')}.` : '';
   const textoBase = editado ?? gen?.texto ?? '';
   // Saludo por defecto (Eduardo, 28-12-2026): en masivos y en WhatsApp pendientes va siempre con saludo, salvo que
@@ -442,6 +442,10 @@ export default function Atender() {
       : `${adjFicha && !adjMalla ? 'Te dejo la ficha' : adjMalla && !adjFicha ? 'Te dejo la malla curricular en PDF' : 'Te dejo la ficha y la malla curricular en PDF'}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma 📎`)
     : editado !== null || !lineaAdjunto || textoSaludo.includes('📎 Te adjunto') ? textoSaludo
       : gen?.firmaTexto && textoSaludo.includes(gen.firmaTexto) ? textoSaludo.replace(gen.firmaTexto, `${lineaAdjunto}\n\n${gen.firmaTexto}`) : `${textoSaludo}\n\n${lineaAdjunto}`;
+
+  // Ningún mensaje sale con un dato sin completar, ni siquiera editado a mano (Eduardo, 29-12-2026: llegó un asunto con «[carrera]»).
+  const restos = datosSinCompletar(`${canal === 'outlook' ? (gen?.asunto ?? '') : ''}\n${texto}`);
+  const bloqueo = bloqueoBase || (restos.length ? `Falta completar ${restos.join(', ')} en el mensaje antes de enviarlo.` : '');
 
   // Mensaje recordado por canal: la extensión lo muestra en el CRM antes de cada masivo (Mantener / Cambiar).
   useEffect(() => {
