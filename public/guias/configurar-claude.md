@@ -222,3 +222,5 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.245) En «Malla pendiente» hay una lista con casillas: marca o desmarca a quién mandarle la malla («Todos» / «Ninguno») y presiona «▶ Mandar la malla (N)».
 
 - (Web 2.13.246 / extensión 3.0.174) La malla pendiente va sola (línea corta + PDF), sin el texto de cotización anterior. La casilla «Incluir promoción» se recuerda: si la quitas, tampoco va en el masivo de seguimiento hasta que la vuelvas a marcar.
+
+- (Web 2.13.247) Solo la malla (sin ficha): el PDF sale con la línea corta como comentario, en un solo mensaje, igual que la cotización en PDF.

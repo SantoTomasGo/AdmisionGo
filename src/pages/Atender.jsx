@@ -600,7 +600,8 @@ export default function Atender() {
     // La malla puede seguir cargando: se espera en vez de omitirla.
     const mallaEnvio = conMalla && carrera ? (malla ?? await cargarMalla(carrera).catch(() => null)) : null;
     const imagen = conFicha && fichaEnvio ? { datos: await blobABase64(fichaEnvio.blob), tipo: 'image/png', nombre: `${fichaCarrera.nombre}.png` } : null;
-    const documento = mallaEnvio ? { datos: await blobABase64(mallaEnvio.blob), tipo: 'application/pdf', nombre: mallaEnvio.nombre } : null;
+    // Solo la malla (sin ficha): el PDF sale con la línea corta como comentario, en un mismo envío (Eduardo, 29-12-2026).
+    const documento = mallaEnvio ? { datos: await blobABase64(mallaEnvio.blob), tipo: 'application/pdf', nombre: mallaEnvio.nombre, ...(soloAdjuntos && !imagen ? { conTexto: true } : {}) } : null;
     if (turno !== cliente.current) return;
     setEnvio({ ok: null, motivo: 'Abriendo el chat en tu WhatsApp…' });
     const r = await enviarWhatsApp(cli.telefono, texto, imagen, documento);
