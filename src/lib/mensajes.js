@@ -116,7 +116,8 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
   if (mensaje?.trim()) texto = texto.replace(/\n\n/, `\n\n${mensaje.trim()}\n\n`);
   const faltan = [...new Set([...texto.matchAll(/\[([a-záéíóúñ ]+)\]/gi)].map((m) => m[1]))];
   if (canal === 'whatsapp') return { asunto: '', texto: paraWhatsApp(texto), html: '', faltan, pide };
-  const asunto = asuntoTpl ? renderizar(asuntoTpl, ctx) : '';
+  // El asunto nunca lleva un dato sin completar (29-12-2026: salió «¿sigues pensando en estudiar [carrera]?»).
+  const asunto = asuntoTpl ? renderizar(asuntoTpl, ctx).replace(/\s+(?:de|sobre|en|para)?\s*\[[^\]]+\]/gi, '').replace(/\s+([?!,.])/g, '$1').trim() : '';
   const html = textoAHtml(texto).replace(/<p[^>]*>§FIRMA§<\/p>|§FIRMA§/, firmaHtml);
   return { asunto, texto: texto.replace('§FIRMA§', ctx.firma), html, firma: firmaHtml, firmaTexto: canal === 'outlook' && texto.includes('§FIRMA§') ? ctx.firma : '', faltan, pide };
 }
