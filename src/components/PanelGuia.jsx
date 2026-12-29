@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import RespuestasCliente from './RespuestasCliente.jsx';
 import { SECCIONES, CalculoDescuento, Cuerpo, buscar, fichaDe, matrizDe, seccion, sinNumero, useAcciones } from './GuiaAdmision.jsx';
 
 // Columna derecha de Atender (Eduardo, 24-12-2026): datos esenciales de la carrera cargada para
@@ -7,6 +8,7 @@ import { SECCIONES, CalculoDescuento, Cuerpo, buscar, fichaDe, matrizDe, seccion
 const CLAVE = 'st-panel-guia';
 
 const PESTANAS = [
+  ['cliente', 'Para el cliente'],
   ['carrera', 'Carrera'],
   ['requisitos', 'Requisitos'],
   ['beneficios', 'Beneficios'],
@@ -16,7 +18,7 @@ const PESTANAS = [
 
 export default function PanelGuia({ carrera }) {
   const [abierto, setAbierto] = useState(() => { try { const g = localStorage.getItem(CLAVE); return g ? g === '1' : window.innerWidth >= 1300; } catch { return window.innerWidth >= 1300; } });
-  const [tab, setTab] = useState('carrera');
+  const [tab, setTab] = useState('cliente');
   const [q, setQ] = useState('');
   const { acciones, voz } = useAcciones();
   useEffect(() => { try { localStorage.setItem(CLAVE, abierto ? '1' : '0'); } catch { /* sin almacenamiento */ } }, [abierto]);
@@ -53,6 +55,7 @@ export default function PanelGuia({ carrera }) {
       {!qn && <nav className="pg-tabs" role="tablist">{PESTANAS.map(([id, t]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => { voz.parar(); setTab(id); }}>{t}</button>)}</nav>}
 
       <div className="pg-cuerpo">
+        {!qn && tab === 'cliente' && <RespuestasCliente compacto />}
         {!qn && tab === 'carrera' && (!carrera
           ? <p className="pg-vacio">Elige una carrera en el paso de arriba y aquí verás su título, duración, valores, requisitos, campo laboral y certificaciones.</p>
           : !ficha

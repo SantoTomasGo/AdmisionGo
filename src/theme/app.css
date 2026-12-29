@@ -821,3 +821,13 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .bj-filtro { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 8px; padding: 10px 14px; border-radius: 10px; background: #EEF6F4; color: #00362F; scroll-margin-top: 110px; }
 .bj-filtro b { font: 700 17px Oswald, 'Roboto Condensed', sans-serif; }
 .bj-filtro span { flex: 1 1 260px; font-size: 13px; color: #4b5d59; }
+/* Respuestas para el cliente (WhatsApp), 29-12-2026 */
+.rc-sub { margin: 0 0 8px; color: #4b5d59; font-size: 13px; }
+.rc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.rc-chips button { border: 1.5px solid #C9DDD7; background: #fff; color: #00362F; border-radius: 999px; padding: 5px 12px; font: 500 13px Roboto, sans-serif; cursor: pointer; }
+.rc-chips button.on { background: #004F45; border-color: #004F45; color: #fff; }
+.rc-texto { white-space: pre-wrap; margin: 0; padding: 12px 14px; background: #DCF8C6; border-radius: 10px 10px 10px 2px; color: #111b21; font: 14px/1.45 Roboto, sans-serif; max-height: 360px; overflow: auto; }
+.rc-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.rc-pie small { color: #6b7a77; font-size: 11.5px; }
+.rc.compacto h2 { font-size: 15px; margin: 0; }
+.rc.compacto .rc-texto { font-size: 13px; max-height: 300px; }

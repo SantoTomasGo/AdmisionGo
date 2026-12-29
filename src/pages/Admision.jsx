@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import RespuestasCliente from '../components/RespuestasCliente.jsx';
 import { SECCIONES, CARRERAS, CalculoDescuento, Cuerpo, buscar, sinNumero, useAcciones, valoresDe } from '../components/GuiaAdmision.jsx';
 
 // Guía de Admisión Sede Online 2027 (Eduardo, 24-12-2026): consulta rápida mientras se atiende a un cliente.
@@ -30,6 +31,8 @@ export default function Admision() {
           <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setCarrera(''); }} placeholder="Busca por tema, aunque tenga faltas: extranjero, plata, convalidar, sicopedagogia, cred*" />
         </label>
       </div>
+
+      {!qn && <RespuestasCliente />}
 
       {ficha && (
         <section className="adm-s adm-ficha">

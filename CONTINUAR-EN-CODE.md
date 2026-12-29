@@ -755,3 +755,8 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Correo: «Copiar para responder» (HTML + texto plano, cuerpo + firma) para pegar en Responder de Outlook/Outlook web; registra y avisa a la extensión para tipificar.
 - Supuesto: el 35% aplica a las mismas 38 carreras de la lista de campaña (el comunicado no nombra carreras).
 - No probado en vivo.
+
+## Web 2.13.178 (29-12-2026)
+- Nuevo src/components/RespuestasCliente.jsx: respuestas listas para WhatsApp (Becas, CAE, Gratuidad, Descuento vigente, Cómo matricularse, PAES, Trabajo/poco tiempo, Acreditación), solo con datos de la guía y del comunicado de campaña; botón «Copiar para WhatsApp»; la fuente se muestra solo al ejecutivo (MÍMIR nunca va al cliente).
+- Va arriba en la Guía de Admisión (#/admision, también en la pestaña Guía del celular) y como primera pestaña «Para el cliente» del panel Guía en Enviar.
+- No probado en vivo.
