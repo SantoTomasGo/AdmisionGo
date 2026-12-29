@@ -2,7 +2,7 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
-      "version": "3.0.158",
+      "version": "3.0.159",
       "fecha": "2026-12-29",
       "cambios": [
         "Botón ✉ en la cápsula: lleva a Outlook web (usa la pestaña abierta; si no hay, la abre)."

@@ -27,12 +27,13 @@ try {
   $zip = Join-Path $env:TEMP ("admisiongo-local-" + [guid]::NewGuid().ToString('N') + '.zip')
   $tmp = Join-Path $env:TEMP ("admisiongo-local-" + [guid]::NewGuid().ToString('N'))
   # La red corporativa a veces corta la descarga a mitad (29-12-2026): se reintenta y se revisa que el ZIP venga completo.
-  $url = 'https://codeload.github.com/SantoTomasGo/AdmisionGo/zip/refs/heads/sitio-compilado'
+  $urlZip = 'https://codeload.github.com/SantoTomasGo/AdmisionGo/zip/refs/heads/sitio-compilado'
   $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
   $ok = $false
   for ($i = 1; $i -le 4 -and -not $ok; $i++) {
     Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
-    if ($i % 2 -eq 1) { & curl.exe -fsSL --ssl-no-revoke --retry 3 --retry-delay 3 $url -o $zip 2>$null } else { try { Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip } catch { } }
+    # curl va por cmd: en PowerShell 5.1 su mensaje de error cortaba el reintento.
+    if ($i % 2 -eq 1) { & cmd.exe /c "curl.exe -fsSL --ssl-no-revoke --retry 3 --retry-delay 3 $urlZip -o `"$zip`" 2>nul" } else { try { Invoke-WebRequest -UseBasicParsing -Uri $urlZip -OutFile $zip } catch { } }
     if ((Test-Path $zip) -and (Get-Item $zip).Length -gt 10000) { & $tar -tf $zip *> $null; $ok = ($LASTEXITCODE -eq 0) }
     if (-not $ok) { Write-Host "Descarga incompleta (intento $i de 4), reintento..."; Start-Sleep -Seconds 3 }
   }
