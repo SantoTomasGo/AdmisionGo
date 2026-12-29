@@ -16,6 +16,7 @@ const CAMBIOS = [
   [/^Valores \*\*sin descuento\*\* de MÍMIR.*$/, 'Valores 2027 sin descuento. Requisitos, campo laboral y certificaciones según la ficha de cada carrera.'],
   [/: confirma si la carrera online del postulante es[^.]*\./, '.'],
   [/el postulante/gi, 'el estudiante'],
+  [/ · Ojo: /g, ' · Importante: '],
   [/\s*\(ficha oficial\)/gi, ''],
   [/\s*y se rigen por el \*\*Manual BECODE\*\* del año/gi, ''],
   [/\s*según la guía 2026/gi, ''],

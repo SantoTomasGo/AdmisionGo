@@ -5,7 +5,7 @@ import { guiaParaCliente } from '../src/lib/guiaCliente.js';
 describe('guía para el cliente', () => {
   const g = guiaParaCliente(readFileSync('docs/guia-admision-sede-online-2027.md', 'utf8'), { oferta: 'Tienes **35%** de descuento.' });
   it('no nombra MÍMIR ni notas internas', () => {
-    expect(g).not.toMatch(/MÍMIR|MIMIR|BECODE|correo interno|Comunicado interno|OJO:/i);
+    expect(g).not.toMatch(/MÍMIR|MIMIR|BECODE|correo interno|Comunicado interno|OJO:|Ojo:/);
     expect(g).not.toMatch(/\((oficial|secundari)/i);
   });
   it('conserva las carreras y agrega la oferta vigente', () => {

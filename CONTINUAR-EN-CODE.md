@@ -770,3 +770,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Guía de Admisión escrita para el cliente: lib/guiaCliente.js quita MÍMIR, fuentes (oficial/secundaria), notas internas, BECODE y las secciones internas (respuestas de remarketing, autoevaluación, fuentes) al mostrar y al copiar. El .md conserva la procedencia.
 - 5.4 muestra la oferta vigente en palabras del cliente. Respuestas para el cliente ya no muestran la fuente. Panel Guía: pestaña «Respuestas» reemplazada por «Para el cliente».
 - No probado en vivo.
+- Web 2.13.181: corrige la prueba de la guía; «Ojo:» de requisitos oficiales pasa a «Importante:».
