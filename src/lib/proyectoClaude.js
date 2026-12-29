@@ -13,7 +13,10 @@ import { masculino } from './formato.js';
 import { respuestasCliente } from '../components/RespuestasCliente.jsx';
 
 export const CLAVE_URL = 'st-proyecto-claude';
-export const urlProyecto = () => { try { return localStorage.getItem(CLAVE_URL) || ''; } catch { return ''; } };
+// Proyecto «AdmisionGo · Consultas de clientes» creado en claude.ai el 29-12-2026 con las instrucciones y los archivos
+// de AdmisionGo. Cada ejecutivo puede poner el suyo en Guía → Proyecto de Claude (se guarda en su navegador).
+export const URL_PROYECTO_BASE = 'https://claude.ai/project/01a2c23f-e817-740f-8d76-6e6086b07996';
+export const urlProyecto = () => { try { return localStorage.getItem(CLAVE_URL) || URL_PROYECTO_BASE; } catch { return URL_PROYECTO_BASE; } };
 export const guardarUrlProyecto = (u) => { try { localStorage.setItem(CLAVE_URL, String(u || '').trim()); } catch { /* sin almacenamiento */ } };
 
 const hoy = () => new Date().toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '-');

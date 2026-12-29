@@ -84,17 +84,24 @@ export async function fondoOpaco(blob, color = '#004F45') {
 
 // Outlook (Word) ignora el color y la letra puestos en la celda: se copian a un <span> alrededor del texto.
 export function paraOutlook(html) {
+  // Outlook no hereda el color ni la letra del recuadro (29-12-2026: texto negro sobre verde). Cada texto recibe en
+  // su propio <span> los valores que hereda de sus contenedores, buscando hacia arriba.
   const doc = new DOMParser().parseFromString(String(html), 'text/html');
   const props = ['color', 'font-family', 'font-size', 'font-weight', 'letter-spacing', 'line-height'];
-  for (const el of doc.body.querySelectorAll('[style]')) {
-    const st = props.map((p) => [p, el.style.getPropertyValue(p)]).filter(([, v]) => v);
-    if (!st.length) continue;
-    for (const n of [...el.childNodes]) {
-      if (n.nodeType !== 3 || !n.textContent.trim()) continue;
-      const sp = doc.createElement('span');
-      sp.setAttribute('style', st.map(([p, v]) => `${p}:${v}`).join(';'));
-      n.replaceWith(sp); sp.appendChild(n);
+  const caminar = doc.createTreeWalker(doc.body, 4);
+  const textos = [];
+  while (caminar.nextNode()) if (caminar.currentNode.textContent.trim()) textos.push(caminar.currentNode);
+  for (const n of textos) {
+    const st = {};
+    for (let el = n.parentElement; el && el !== doc.body; el = el.parentElement) {
+      for (const p of props) if (!st[p] && el.style?.getPropertyValue(p)) st[p] = el.style.getPropertyValue(p);
+      if (!st.color && el.getAttribute('color')) st.color = el.getAttribute('color');
     }
+    const lista = Object.entries(st);
+    if (!lista.length) continue;
+    const sp = doc.createElement('span');
+    sp.setAttribute('style', lista.map(([p, v]) => `${p}:${v}`).join(';'));
+    n.replaceWith(sp); sp.appendChild(n);
   }
   return doc.body.innerHTML;
 }
