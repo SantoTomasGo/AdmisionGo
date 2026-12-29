@@ -370,14 +370,14 @@ export default function Atender() {
   // Promoción vigente (Eduardo, 29-12-2026): botón destacado que la incluye en el mensaje con su contexto y plazo.
   const promoOn = Boolean(campana?.porcentaje) && cond.promo !== false;
   // Activar la promoción limpia el % elegido a mano (en esta promo la cotización va en 0%); elegir otro % la desmarca.
-  const ponerPromo = (v) => setCond((c) => ({ ...c, promo: v, ...(v ? { descArancel: campana?.interno ? '' : String(campana?.porcentaje ?? '') } : {}) }));
+  const ponerPromo = (v) => setCond((c) => ({ ...c, promo: v, ...(v ? { descArancel: String(campana?.porcentaje ?? '') } : Number(c.descArancel) === Number(campana?.porcentaje) ? { descArancel: '' } : {}) }));
   const descUrl = params.get('desc');
   useEffect(() => {
     if (tipo !== 'propuesta') return;
     // El descuento que pidió AdmisionGo Móvil (desc=) manda; si no, la campaña vigente se propone sola.
     if (descUrl != null && descUrl !== '') setCond((c) => (c.descArancel === descUrl ? c : { ...c, descArancel: descUrl }));
-    // Campaña del 35% (29-12-2026): la cotización se deja en 0% (así se pasa en sistema) y la oferta va aparte en el mensaje.
-    else if (campana && !campana.interno) setCond((c) => (c.descArancel ? c : { ...c, descArancel: String(campana.porcentaje) }));
+    // Promoción marcada (Eduardo, 29-12-2026): la cotización lleva el descuento de la promoción en los números.
+    else if (campana && cond.promo !== false) setCond((c) => (c.descArancel ? c : { ...c, descArancel: String(campana.porcentaje) }));
   }, [carrera?.id, tipo, campana?.porcentaje, descUrl]); // eslint-disable-line react-hooks/exhaustive-deps
   const tipoInfo = TIPOS.find((t) => t.id === tipo);
   const tieneValores = (id) => Boolean(conValores?.has(id));
@@ -894,7 +894,7 @@ export default function Atender() {
       {valor && <div className="at-cotiza-desc">
         <h4>Descuento en arancel</h4>
         {DESC.aplica(valor) ? <>
-          <div className="at-seg at-desc" role="group" aria-label="Descuento en arancel">{DESC.campana_arancel.map((n) => { const on = Number(cond.descArancel || 0) === n; return <button key={n} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, descArancel: n ? String(n) : '', ...(n ? { promo: false } : {}) })}>{n ? `${n}%` : 'Sin'}</button>; })}</div>
+          <div className="at-seg at-desc" role="group" aria-label="Descuento en arancel">{DESC.campana_arancel.map((n) => { const on = Number(cond.descArancel || 0) === n; return <button key={n} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setCond({ ...cond, descArancel: n ? String(n) : '', ...(n ? { promo: Number(n) === Number(campana?.porcentaje) } : {}) })}>{n ? `${n}%` : 'Sin'}</button>; })}</div>
           <label className="at-check"><input type="checkbox" checked={Number(cond.descMatricula) === DESC.matricula_contado.porcentaje} onChange={(e) => setCond({ ...cond, descMatricula: e.target.checked ? String(DESC.matricula_contado.porcentaje) : '' })} /> {DESC.matricula_contado.nombre}</label>
           <details className="at-fuente"><summary>Fuente secundaria (MÍMIR)</summary>Campaña de diciembre, periodo 202732. {DESC.condiciones}</details>
         </> : (

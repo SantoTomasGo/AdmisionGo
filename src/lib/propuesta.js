@@ -87,7 +87,8 @@ export function textoVigencia(condiciones, ahora = new Date()) {
 // que quedaría. condiciones.campana = { porcentaje, mensaje_cliente } (viene de data/catalogo/descuentos-campana-*.json).
 export function ofertaCampana(valor, condiciones = {}, { negrita = true, integrado = false, carrera = '', categoria = '' } = {}, ahora = new Date()) {
   const c = condiciones?.campana;
-  if (!c?.porcentaje || Number(condiciones.descArancel || 0) === Number(c.porcentaje)) return '';
+  // Aunque la cotización ya lleve el descuento de la promoción, se explica su plazo y condición.
+  if (!c?.porcentaje) return '';
   const k = calcular(valor, { descArancel: c.porcentaje, descMatricula: 0 });
   const b = (t) => (negrita ? `*${t}*` : t);
   // Contexto completo: qué es, sobre qué se aplica, el plazo exacto, cuánto falta y cuánto queda pagando.
@@ -107,13 +108,14 @@ export function ofertaCampana(valor, condiciones = {}, { negrita = true, integra
     const nombre = String(c.titulo || 'Promoción especial').toLowerCase();
     const resta = dias == null ? '' : dias <= 0 ? ', y hoy es el último día' : dias === 1 ? ', y queda solo 1 día' : `, y quedan solo ${dias} días`;
     const o = [`${abre} ${dia ? `hasta el ${b(dia)} ` : ''}tenemos una ${b(`${nombre} de ${c.porcentaje}% de descuento en el arancel`)}${carrera ? ` de ${carrera}` : ''}.`];
-    if (k?.arancelFinal != null) o.push(`Con ella, tu arancel anual queda en ${b(pesos(k.arancelFinal))}${k.cuota ? ` (${k.cuotas} cuotas de ${b(pesos(k.cuota))} aprox.)` : ''} en vez de ${pesos(k.arancel)}.`);
+    if (k?.arancelFinal != null && Number(condiciones.descArancel || 0) !== Number(c.porcentaje)) o.push(`Con ella, tu arancel anual queda en ${b(pesos(k.arancelFinal))}${k.cuota ? ` (${k.cuotas} cuotas de ${b(pesos(k.cuota))} aprox.)` : ''} en vez de ${pesos(k.arancel)}.`);
     if (dia) o.push(`Eso sí, solo aplica si tu contrato queda ${b('firmado y pagado')} a más tardar ese día${resta}.`);
     return o.join(' ');
   }
   const l = [`${b(`${c.titulo || 'Promoción especial'}: ${c.porcentaje}% de descuento en el arancel`)} de tu carrera.`];
   if (dia) l.push(`Es una promoción por tiempo limitado: solo aplica si tu contrato queda ${b(`firmado y pagado a más tardar el ${dia}`)}.${quedan}`);
-  if (k?.arancelFinal != null) l.push(`Con este descuento, tu arancel anual queda en ${b(pesos(k.arancelFinal))}${k.cuota ? ` (${k.cuotas} cuotas de ${b(pesos(k.cuota))} aprox.)` : ''}, en vez de ${pesos(k.arancel)}.`);
+  const yaAplicado = Number(condiciones.descArancel || 0) === Number(c.porcentaje);
+  if (k?.arancelFinal != null && !yaAplicado) l.push(`Con este descuento, tu arancel anual queda en ${b(pesos(k.arancelFinal))}${k.cuota ? ` (${k.cuotas} cuotas de ${b(pesos(k.cuota))} aprox.)` : ''}, en vez de ${pesos(k.arancel)}.`);
   return l.join('\n');
 }
 

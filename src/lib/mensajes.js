@@ -84,7 +84,9 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
   const base = construirContexto({ postulante, carrera, valores, perfil });
   const usados = campos(`${asuntoTpl} ${cuerpoTpl}`);
   const pide = usados.filter((k) => PREGUNTAS[k]).map((k) => ({ id: k, ...PREGUNTAS[k], valor: extra[k] ?? base[k] ?? '' }));
-  const ctx = { ...base, oferta_campana: ofertaCampana(base.valor_usado, { ...(condiciones?.campana ? { campana: condiciones.campana } : {}), descArancel: 0 }, { negrita: canal === 'whatsapp' }) || null };
+  // Solo la cotización muestra los valores con el descuento; ahí la promo no repite el monto.
+  const descReal = tipo === 'propuesta' || tpl?.categoria === 'cotizacion' ? condiciones?.descArancel || 0 : 0;
+  const ctx = { ...base, oferta_campana: ofertaCampana(base.valor_usado, { ...(condiciones?.campana ? { campana: condiciones.campana } : {}), descArancel: descReal }, { negrita: canal === 'whatsapp' }) || null };
   for (const p of pide) {
     const v = Array.isArray(p.valor) ? p.valor.map((d) => `- ${d}`).join('\n') : String(p.valor ?? '').trim();
     ctx[p.id] = v || null;
@@ -107,7 +109,7 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
     } else if (pos > 0 && /^(quedo|saludos|un abrazo)/i.test(bloques[pos - 1].trim())) pos -= 1;
     // No repite el nombre de la carrera si el texto ya lo dijo.
     const yaNombra = carrera?.nombre && bloques.slice(0, pos).join(' ').includes(carrera.nombre);
-    const integrada = ofertaCampana(base.valor_usado, { campana: condiciones.campana, descArancel: 0 }, { negrita: canal === 'whatsapp', integrado: true, carrera: yaNombra ? '' : carrera?.nombre || '', categoria: tpl.categoria || tipo });
+    const integrada = ofertaCampana(base.valor_usado, { campana: condiciones.campana, descArancel: descReal }, { negrita: canal === 'whatsapp', integrado: true, carrera: yaNombra ? '' : carrera?.nombre || '', categoria: tpl.categoria || tipo });
     bloques.splice(Math.max(1, pos), 0, `🎯 ${integrada || ctx.oferta_campana}`);
     texto = bloques.join('\n\n');
   }

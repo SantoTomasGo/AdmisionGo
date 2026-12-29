@@ -39,7 +39,10 @@ describe('oferta de campaña en el mensaje', () => {
     expect(t).toMatch(/Quedan solo 6 días/);
     expect(t).not.toMatch(/horas hábiles/);
     expect(t).toMatch(/\$650\.000/);
-    expect(ofertaCampana(valor, { descArancel: '35', campana })).toBe('');
+    // Con el 35% ya aplicado en la cotización, se explica el plazo sin repetir el monto.
+    const ya = ofertaCampana(valor, { descArancel: '35', campana });
+    expect(ya).toMatch(/firmado y pagado/);
+    expect(ya).not.toMatch(/en vez de/);
     expect(ofertaCampana(valor, { descArancel: '0' })).toBe('');
   });
 });
