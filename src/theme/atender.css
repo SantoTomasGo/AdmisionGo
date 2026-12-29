@@ -378,3 +378,11 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-medio.activa::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: #f3f8f7; }
 .at-medios .at-enviar-todo { margin: 0 0 4px auto; }
 .at-medios + .at-sub, .at-barra > .at-sub { border-top: 1.5px solid #009C88; border-left: 4px solid #009C88; border-radius: 0 8px 8px 8px; }
+.at-medios { flex-wrap: nowrap; }
+.at-medio { flex: 0 1 auto; min-width: 0; padding: 0 11px; gap: 6px; white-space: nowrap; font-size: 13px; }
+.at-medio-c { display: none; }
+@container (max-width: 640px) { .at-medio-t { display: none; } .at-medio-c { display: inline; } }
+.at-barra { container-type: inline-size; }
+.at-medios .at-enviar-todo { flex: none; min-height: 30px; padding: 0 10px; white-space: nowrap; }
+.at-sub .at-banner-sel { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 5px; }
+.at-sub .at-banner-sel select { width: auto; }

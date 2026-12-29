@@ -703,13 +703,13 @@ export default function Atender() {
     <div className="at-medios" role="tablist" aria-label="Por dónde envías">
       {/* 29-12-2026 (Eduardo): una sola fila de pestañas. El check elige si se envía por ese medio; tocar la pestaña
           muestra sus opciones (WhatsApp del CRM no tiene opciones: su pestaña solo se marca o desmarca). */}
-      {[['web', 'whatsapp', 'WhatsApp Web', 'whatsapp'], ['crm', 'whatsapp', 'WhatsApp del CRM', null], ['correo', 'correo', 'Correo', 'outlook']].map(([k, ic, t, c]) => {
+      {[['web', 'whatsapp', 'WhatsApp Web', 'whatsapp', 'WSP Web'], ['crm', 'whatsapp', 'WhatsApp del CRM', null, 'WSP CRM'], ['correo', 'correo', 'Correo', 'outlook', 'Correo']].map(([k, ic, t, c, corto]) => {
         const activa = c && canal === c;
         const ver = () => { if (!c) return alternarMedio(k); if (!medios[k]) alternarMedio(k); else setCanal(c); };
         return (
           <div key={k} role={c ? 'tab' : undefined} aria-selected={c ? activa : undefined} className={`at-medio${medios[k] ? ' elegido' : ''}${activa ? ' activa' : ''}`} onClick={ver} title={c ? 'Toca para ver sus opciones' : 'La plantilla del botón verde del CRM, después de tu envío'}>
             <input type="checkbox" checked={medios[k]} aria-label={`Enviar por ${t}`} onClick={(e) => e.stopPropagation()} onChange={() => alternarMedio(k)} />
-            <Icono n={ic} t={16} /> {t}
+            <Icono n={ic} t={15} /> <span className="at-medio-t">{t}</span><span className="at-medio-c">{corto}</span>
           </div>
         );
       })}
