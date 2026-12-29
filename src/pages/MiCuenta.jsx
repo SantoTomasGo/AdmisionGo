@@ -49,9 +49,19 @@ export default function MiCuenta() {
     avisar('Datos guardados');
   }
 
-  function descargar() {
+  // Configuración de la extensión (masivo, bajas, cola, cápsula…), para que el respaldo sirva en otro navegador.
+  const conExt = (tipo, datos) => new Promise((ok) => {
+    if (!document.documentElement.dataset.admisionExt) return ok(null);
+    const t = setTimeout(() => { window.removeEventListener('message', m); ok(null); }, 4000);
+    const m = (e) => { if (e.source === window && e.data?.fuente === 'admision-st-ext' && e.data.tipo === 'ext-respaldo-respuesta') { clearTimeout(t); window.removeEventListener('message', m); ok(e.data); } };
+    window.addEventListener('message', m);
+    window.postMessage({ fuente: 'admision-st', tipo, datos }, '*');
+  });
+  async function descargar() {
+    const ext = await conExt('ext-respaldo-pedir');
+    const j = JSON.parse(exportarRespaldo()); if (ext?.datos) j.extension = ext.datos;
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([exportarRespaldo()], { type: 'application/json' }));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(j)], { type: 'application/json' }));
     a.download = `respaldo-admisiongo-${new Date().toLocaleDateString('sv-SE')}.json`;
     a.click();
     avisar('Respaldo descargado: perfil, configuración e historial. Contiene datos de postulantes: guárdalo solo en tus cosas.');
@@ -65,7 +75,9 @@ export default function MiCuenta() {
       const r = resumenRespaldo(texto);
       const fecha = r.fecha ? new Date(r.fecha).toLocaleString('es-CL', { hourCycle: 'h23' }) : 'sin fecha';
       if (!window.confirm(`Respaldo del ${fecha}: ${r.postulantes} postulantes, ${r.interacciones} contactos y ${r.config} ajustes.\n\nSe UNE con lo que hay en este computador (no se borra nada). Los postulantes repetidos (mismo RUT o teléfono) quedan una sola vez, con todos sus contactos. ¿Unirlo?`)) return;
-      const n = importarRespaldo(texto); avisar(`Respaldo unido: ${n.nuevos} postulantes nuevos, ${n.unidos} unificados y ${n.contactos} contactos agregados`); setTimeout(() => window.location.reload(), 900);
+      const n = importarRespaldo(texto);
+      const ext = JSON.parse(texto).extension ? await conExt('ext-respaldo-cargar', JSON.parse(texto).extension) : null;
+      avisar(`Respaldo unido: ${n.nuevos} postulantes nuevos, ${n.unidos} unificados y ${n.contactos} contactos agregados${ext?.ok ? ` · extensión: ${ext.cargados} ajustes y listas (bajas incluidas)` : JSON.parse(texto).extension ? ' · instala la extensión y vuelve a importar para traer su configuración' : ''}`); setTimeout(() => window.location.reload(), 900);
     } catch (err) { avisar(err.message); }
   }
 
@@ -74,6 +86,16 @@ export default function MiCuenta() {
       <h1>Mi cuenta</h1>
       <div className="mc-dos">
       <div className="mc-izq">
+      {modoLocal && (
+        <section className="panel mc-pasar">
+          <h2>Pasar AdmisionGo a otro navegador o PC</h2>
+          <p className="suave">Para no partir de cero en Opera, Edge, Chrome u otro PC: en el navegador que ya usas presiona <b>Exportar todo</b>; en el nuevo, instala la extensión y presiona <b>Importar todo</b>. Trae tu perfil y firma, estilos, plantillas, postulantes e historial, y la configuración de la extensión (masivo, plantillas fijas, bajas, cola y cápsula). Se une con lo que ya haya, sin borrar nada. El archivo tiene datos de postulantes: guárdalo solo en tus cosas.</p>
+          <div className="fila">
+            <button className="btn pri" onClick={descargar}><Icono n="guardar" t={16} /> Exportar todo</button>
+            <label className="btn">⬆ Importar todo<input type="file" accept=".json,application/json" onChange={restaurar} hidden /></label>
+          </div>
+        </section>
+      )}
       <section className="panel">
         <h2>Mis datos para la firma</h2>
         <div className="dos"><label>Nombre y apellido<input value={p.nombre ?? ''} onChange={set('nombre')} /></label><label>Cargo<input value={p.cargo ?? ''} onChange={set('cargo')} /></label></div>
@@ -106,16 +128,6 @@ export default function MiCuenta() {
             <button className="btn" onClick={() => { mantenerPropias(); avisar('Listo: se mantiene tu propia selección'); }}>Mantener la mía</button>
             <button className="btn" onClick={() => exportarPreferencias().then(() => avisar('Preferencias descargadas: preferencias-admisiongo.json'))}><Icono n="guardar" t={16} /> Respaldar mis preferencias</button>
             <label className="btn">Cargar preferencias<input type="file" accept=".json,application/json" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { await aplicarPreferencias(JSON.parse(await f.text())); location.reload(); } catch (err) { avisar(err.message); } }} /></label>
-          </div>
-        </section>
-      )}
-      {modoLocal && (
-        <section className="panel">
-          <h2>Respaldo: perfil, configuración e historial</h2>
-          <p className="suave">Todo se guarda en este computador. Exporta un respaldo y, en otro PC (o en la versión publicada), impórtalo para seguir donde quedaste (se une con lo que ya tengas, sin borrar nada): tu perfil y firma, estilos y ajustes, postulantes y contactos. El archivo tiene datos de postulantes: no lo compartas con nadie más.</p>
-          <div className="fila">
-            <button className="btn" onClick={descargar}><Icono n="guardar" t={16} /> Exportar respaldo</button>
-            <label className="btn">Importar respaldo<input type="file" accept=".json,application/json" onChange={restaurar} hidden /></label>
           </div>
         </section>
       )}

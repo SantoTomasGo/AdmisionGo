@@ -254,6 +254,25 @@
     if (accion === 'guardar') return responder({ ok: true });
     pedir({ tipo: 'st-recorrido', accion }, (r, err) => responder(r || { error: err || 'sin respuesta de la extensión' }));
   });
+  // Pasar AdmisionGo a otro navegador (Eduardo, 29-12-2026: «no quiero hacer todo desde cero»): el respaldo de
+  // Mi cuenta también lleva la configuración de la extensión. Solo ajustes y listas de trabajo; nunca claves ni enlaces
+  // con el celular. Al cargar, lo que ya existe aquí se respeta, salvo las bajas, que siempre se suman.
+  const CLAVES_RESPALDO = ['admisiongoRecorridoConfig', 'admisiongoNoContactar', 'admisiongoColaWsp', 'admisiongoTrabajados', 'admisiongoPorTipificar', 'admisiongoRegistroExterno', 'admisiongoConversaciones', 'admisiongoBandejas', 'admisiongoBandejasRespaldo', 'admisiongoRespuestasWsp', 'admisiongoRespuestasCrm', 'admisiongoCapsula', 'admisiongoCapsulaLugar', 'admisiongoRitmo', 'admisiongoRelojChico', 'admisiongoTipificarAuto', 'admisiongoAlertaWsp', 'admisiongoFlotante', 'admisiongoWspDiario', 'admisiongoTramosCrm'];
+  window.addEventListener('message', async (event) => {
+    if (event.source !== window || event.data?.fuente !== 'admision-st' || !['ext-respaldo-pedir', 'ext-respaldo-cargar'].includes(event.data.tipo)) return;
+    const responder = (r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'ext-respaldo-respuesta', ...r }, '*');
+    if (!vigente()) return responder({ error: 'La extensión se actualizó: recarga esta página.' });
+    const actual = await chrome.storage.local.get(CLAVES_RESPALDO).catch(() => ({}));
+    if (event.data.tipo === 'ext-respaldo-pedir') return responder({ datos: actual, version: chrome.runtime.getManifest().version });
+    const nuevo = event.data.datos || {}; const poner = {};
+    for (const k of CLAVES_RESPALDO) {
+      if (!(k in nuevo)) continue;
+      if (k === 'admisiongoNoContactar') poner[k] = { ...(nuevo[k] || {}), ...(actual[k] || {}) };
+      else if (actual[k] == null) poner[k] = nuevo[k];
+    }
+    await chrome.storage.local.set(poner).catch(() => {});
+    responder({ ok: true, cargados: Object.keys(poner).length });
+  });
   // 💾 Plantilla fija de los masivos (Eduardo, 29-12-2026): guarda la plantilla de WhatsApp Web o de correo en la
   // configuración del masivo, para que venga elegida siempre (igual se puede cambiar en «Iniciar masivo»).
   window.addEventListener('message', async (event) => {

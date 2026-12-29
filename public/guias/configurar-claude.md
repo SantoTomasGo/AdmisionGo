@@ -191,3 +191,10 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - En **«Iniciar masivo»**, al lado de la plantilla de WhatsApp Web y de la de correo, el botón **💾 Guardar** la deja fija: viene elegida en cada masivo (queda en **💾 Guardada**).
 - En **Enviar**, el aviso **«Masivo en pausa»** tiene **💾 Guardar «plantilla» para siempre** para el canal que estás viendo.
 - Igual puedes cambiarla en cualquier masivo.
+
+## Pasar AdmisionGo a otro navegador u otro PC (29-12-2026)
+
+- En **Mi cuenta**, arriba: **«Pasar AdmisionGo a otro navegador o PC»**. En el navegador que ya usas presiona **Exportar todo**; en el nuevo (Opera, Edge, Chrome u otro PC) instala la extensión y presiona **Importar todo**.
+- Trae perfil y firma, estilos, plantillas, postulantes, historial y la configuración de la extensión (masivo, plantillas fijas, bajas, cola, cápsula). Se une sin borrar nada; las bajas siempre se suman.
+- En Opera la extensión se carga en opera://extensions (Modo desarrollador → Cargar desempaquetada).
+- Firefox no sirve: exige extensiones firmadas por Mozilla.

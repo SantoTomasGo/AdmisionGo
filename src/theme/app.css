@@ -1012,3 +1012,4 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .mc-der { min-width: 0; }
 .mc-der .panel { margin-top: 0; }
 @media (max-width: 1100px) { .mc-dos { grid-template-columns: 1fr; } .mc-der { order: -1; } }
+.mc-pasar { border-left: 6px solid #F26549; }

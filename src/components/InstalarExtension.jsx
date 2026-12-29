@@ -13,7 +13,7 @@ const PASOS = [
   { p: 'descarga', t: 'Abajo (o arriba a la derecha) aparece el archivo «instalar-admision.bat». Haz clic para abrirlo. Si el navegador pregunta, elige «Conservar».', z: [25, 85, 1.6], c: [18, 88] },
   { p: 'aviso', t: 'Si Windows muestra «Windows protegió su PC», presiona «Más información» y luego «Ejecutar de todas formas». Es el instalador de AdmisionGo: no pide claves ni permisos de administrador.', z: [50, 55, 1.35], c: [62, 77] },
   { p: 'consola', t: 'Se abre una ventana negra. Espera a que diga «LISTO». La ruta de la carpeta ya queda copiada. Presiona cualquier tecla para cerrarla.', z: [40, 40, 1.35], c: [40, 34] },
-  { p: 'extensiones', t: 'Abre una pestaña nueva y escribe chrome://extensions (en Edge: edge://extensions). Presiona Enter.', z: [5, 10, 1.6], c: [26, 9] },
+  { p: 'extensiones', t: 'Abre una pestaña nueva y escribe chrome://extensions (en Edge: edge://extensions; en Opera: opera://extensions). Presiona Enter.', z: [5, 10, 1.6], c: [26, 9] },
   { p: 'extensiones', t: 'Arriba a la derecha, activa «Modo de desarrollador».', z: [94, 22, 1.6], c: [93, 22], dev: true },
   { p: 'extensiones', t: 'Presiona «Cargar descomprimida» (en Edge: «Cargar desempaquetada»).', z: [5, 33, 1.6], c: [13, 33], dev: true },
   { p: 'carpeta', t: 'Se abre una ventana para elegir carpeta. Haz clic en la barra de ruta, pega con Ctrl+V y presiona Enter. Luego «Seleccionar carpeta».', z: [50, 50, 1.3], c: [74, 80], dev: true },
