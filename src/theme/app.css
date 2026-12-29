@@ -908,3 +908,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .at-benef-res.beneficio, .at-benef-res.cascada { color: #F26549; }
 .at-benef ul { margin: 4px 0 6px 18px; padding: 0; }
 .at-benef-acc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+
+/* Tipificar en CRM desde la ficha (29-12-2026) */
+.res-crm { margin-top: 8px; gap: 8px; }
+.res-crm select { flex: 1; min-width: 220px; }

@@ -6,7 +6,8 @@ import Icono from '../components/Icono.jsx';
 import SelectorCarrera from '../components/SelectorCarrera.jsx';
 import { ESTADOS_POSTULANTE, fechaHora, telefonoWhatsApp } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
-import { enviarWhatsApp } from '../lib/whatsapp.js';
+import { enviarWhatsApp, hayExtension } from '../lib/whatsapp.js';
+import { RESULTADOS_CRM, resultadoCrm } from '../lib/resultadosCrm.js';
 import { Trato } from './Atender.jsx';
 import { generoPostulante } from '../lib/nombres.js';
 import { primerNombre } from '../lib/formato.js';
@@ -24,6 +25,8 @@ export default function Postulante() {
   const [hist, setHist] = useState([]);
   const [props, setProps] = useState([]);
   const [nota, setNota] = useState('');
+  const [resultado, setResultado] = useState('');
+  const [crm, setCrm] = useState(null); // null | 'enviando' | 'en-crm'
 
   const cargar = () => {
     postulantes.uno(id).then((d) => { const x = { ...d, proximo_seguimiento: aLocal(d.proximo_seguimiento) }; setP(x); setOrig(JSON.stringify(x)); }).catch(() => nav('/postulantes'));
@@ -31,6 +34,17 @@ export default function Postulante() {
     propuestas.de(id).then(setProps);
   };
   useEffect(cargar, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Respuesta de la extensión al «Tipificar en CRM»: primero «recibido», luego el resultado del flujo en el CRM.
+  useEffect(() => {
+    const fn = (e) => {
+      if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.tipo !== 'crm-finalizar') return;
+      if (e.data.paso === 'enviado') { if (!e.data.ok) { setCrm(null); avisar(`No pude tipificar en el CRM: ${e.data.motivo}`); } else setCrm('en-crm'); return; }
+      setCrm(null);
+      avisar(e.data.ok ? `Tipificado en el CRM${e.data.ya ? ' (ya estaba así)' : ''}.${e.data.aviso ? ` Ojo: ${e.data.aviso}.` : ''}` : `El CRM no terminó: ${e.data.motivo}. Revísalo en el CRM.`);
+    };
+    addEventListener('message', fn);
+    return () => removeEventListener('message', fn);
+  }, [avisar]);
   if (!p) return <div className="vacio">Cargando…</div>;
   const set = (k) => (e) => setP({ ...p, [k]: e.target.value });
   const cambiado = JSON.stringify(p) !== orig;
@@ -47,6 +61,22 @@ export default function Postulante() {
     await interacciones.registrar({ postulante_id: p.id, canal, tipo: 'gestion', contenido: nota.trim() });
     setNota(''); interacciones.de(id).then(setHist); avisar('Gestión registrada');
   }
+
+  // «Tipificar en CRM» (Eduardo, 29-12-2026): eliges el resultado final y la extensión hace todo el flujo en el CRM.
+  async function tipificarCrm() {
+    const r = resultadoCrm(resultado);
+    if (!r) return avisar('Elige el resultado de la gestión');
+    if (!telefonoWhatsApp(p.telefono)) return avisar('Falta un teléfono válido para encontrar el lead en el CRM');
+    if (!hayExtension()) return avisar('Necesitas la extensión de AdmisionGo para tipificar en el CRM');
+    const texto = nota.trim() ? `${r.nota} ${nota.trim()}` : r.nota;
+    await interacciones.registrar({ postulante_id: p.id, canal: 'sistema', tipo: 'gestion', asunto: `Resultado: ${r.t}`, contenido: `${texto}\nCRM: ${r.estado}${r.motivo ? ` · ${r.motivo}` : ''}` });
+    if (r.local && p.estado !== r.local) { const g = await postulantes.guardar({ ...p, estado: r.local, proximo_seguimiento: p.proximo_seguimiento ? new Date(`${p.proximo_seguimiento}T10:00`).toISOString() : null }); const x = { ...g, proximo_seguimiento: aLocal(g.proximo_seguimiento), carreras: p.carreras }; setP(x); setOrig(JSON.stringify(x)); }
+    setNota(''); interacciones.de(id).then(setHist);
+    setCrm('enviando');
+    window.postMessage({ fuente: 'admision-st', tipo: 'crm-finalizar', telefono: p.telefono, nombre: p.nombre, estado: r.estado, motivo: r.motivo, nota: texto }, '*');
+    avisar('Tipificando en el CRM: la extensión busca el lead, deja la nota y cambia el estado.');
+  }
+  const resSel = resultadoCrm(resultado);
 
   return (
     <div className="ficha">
@@ -85,6 +115,11 @@ export default function Postulante() {
           <h2>Registrar gestión</h2>
           <textarea rows={2} value={nota} onChange={(e) => setNota(e.target.value)} placeholder="Ej.: Llamé, pide la malla y volver a llamar el viernes" />
           <div className="fila"><button className="btn" onClick={() => registrar('llamada')}><Icono n="telefono" t={16} /> Fue una llamada</button><button className="btn" onClick={() => registrar('nota')}><Icono n="editar" t={16} /> Guardar como nota</button></div>
+          <div className="fila res-crm">
+            <select value={resultado} onChange={(e) => setResultado(e.target.value)} aria-label="Resultado de la gestión"><option value="">Resultado de la gestión…</option>{RESULTADOS_CRM.map((r) => <option key={r.id} value={r.id}>{r.t}</option>)}</select>
+            <button className="btn pri" disabled={!resultado || Boolean(crm)} onClick={tipificarCrm}>{crm ? 'Tipificando en CRM…' : 'Tipificar en CRM'}</button>
+          </div>
+          {resSel && <small className="suave">En el CRM queda: <b>{resSel.estado}{resSel.motivo ? ` · ${resSel.motivo}` : ''}</b>. Nota: «{resSel.nota}{nota.trim() ? ` ${nota.trim()}` : ''}». Si la conversación sigue abierta, se finaliza con el mismo motivo.</small>}
           <h2 className="mt">Historial</h2>
           {props.length > 0 && <div className="props">{props.map((x) => <button key={x.id} className="btn peq" onClick={() => nav(`/propuesta/${x.id}`)}><Icono n="documento" t={14} /> {x.titulo}</button>)}</div>}
           {hist.length ? <ul className="historial">{hist.map((h) => (

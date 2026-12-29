@@ -282,6 +282,20 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return true;
   }
+  if (m?.tipo === 'st-crm-finalizar') {
+    // «Tipificar en CRM» desde la ficha del postulante: el CRM pasa al frente y hace el flujo completo.
+    (async () => {
+      let tabs = await pestanasCrm();
+      if (!tabs.length) { await chrome.tabs.create({ url: 'https://www.crmstol.com/remarketing', active: true }); await new Promise((r) => setTimeout(r, 12000)); tabs = await pestanasCrm(); }
+      const tab = tabs[0];
+      if (tab) { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
+      const t9 = String(m.telefono || '').replace(/\D/g, '').slice(-9);
+      if (t9.length !== 9) return respond({ ok: false, motivo: 'falta un teléfono válido' });
+      try { const { r } = await hablarCrm({ tipo: 'st-recorrido', accion: 'finalizar-lead', telefono: t9, nombre: m.nombre || '', estado: m.estado, motivo: m.motivo || '', nota: m.nota || '' }); respond(r?.error ? { ok: false, motivo: r.error } : { ok: true }); }
+      catch (e) { respond({ ok: false, motivo: `el CRM no responde: ${e.message}` }); }
+    })();
+    return true;
+  }
   if (m?.tipo === 'st-abrir-claude') {
     // Abre Claude desde la extensión: el navegador no lo bloquea aunque la lectura del chat haya tardado.
     const url = /^https:\/\/claude\.ai\//.test(String(m.url || '')) ? m.url : 'https://claude.ai/new';

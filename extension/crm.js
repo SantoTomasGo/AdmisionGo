@@ -498,5 +498,63 @@
   instalarBoton();
 
   // Herramientas que usa el recorrido de la base (recorrido.js), sin duplicar código.
-  globalThis.AdmisionGoCrm = { vigente, cap, setCapsule, botonCapsula, marcar, pausa, clic, esperar, panel, leadDelPanel, textoDe, visible, dialogoAgendar, intentarTipificar, agregarNotaPanel, mismoTelefono, abrirAdmisionGo };
+  // Resultado final desde AdmisionGo (29-12-2026): cambia el estado del lead y, si el CRM lo pide, elige el motivo.
+  const escRe = (t) => String(t || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const ESTADOS_CRM = /^(Nuevo|Reabierto|Contactado|En Proceso|No contesta|En espera de documentos|Enviado a Matricular|En proceso de firma|Interesado Futuro|Cerrado|Matriculado|Lista Negra|Convalidaci[oó]n\/Homologaci[oó]n|Reasignaci[oó]n Hist[oó]rica)$/i;
+  const selectorEstado = () => { const p = panel(); return p && Array.from(p.querySelectorAll('button[role="combobox"]')).find((b) => visible(b) && ESTADOS_CRM.test(textoDe(b))); };
+  const dialogoMotivo = () => Array.from(document.querySelectorAll('[role="dialog"]')).filter(visible).find((d) => /Motivo de/i.test(textoDe(d).slice(0, 80)));
+  async function cambiarEstadoCrm(estado, motivo = '') {
+    const reE = new RegExp(`^${escRe(estado)}$`, 'i');
+    const reM = motivo ? new RegExp(`^${escRe(motivo)}$`, 'i') : null;
+    const trig = selectorEstado();
+    if (!trig) return { ok: false, motivo: 'no encontré «Cambiar Estado» en la ficha del lead' };
+    const p = panel();
+    const motivoActual = () => { const b = Array.from((panel() || document).querySelectorAll('button')).find((x) => visible(x) && /^Cambiar$/i.test(textoDe(x))); return b ? textoDe(b.parentElement).replace(/^Motivo:\s*/i, '').replace(/\s*Cambiar$/i, '').replace(/^"|"$/g, '').trim() : ''; }; // chip junto a «Cambiar» (el historial también dice «Motivo:»)
+    if (reE.test(textoDe(trig))) {
+      if (!reM || reM.test(motivoActual())) return { ok: true, ya: true };
+      const cambiar = Array.from(p.querySelectorAll('button')).find((b) => visible(b) && /^Cambiar$/i.test(textoDe(b)));
+      if (!cambiar) return { ok: false, motivo: 'el lead ya tiene ese estado y no encontré «Cambiar» para el motivo' };
+      await marcar(cambiar, 'motivo', 'cambiando el motivo');
+      clic(cambiar);
+    } else {
+      await elegirEnSelector(trig, reE, 'estado', () => reE.test(textoDe(selectorEstado() || trig)) || Boolean(dialogoMotivo()) || Boolean(dialogoAgendar()));
+    }
+    if (reM) {
+      const d = await esperar(dialogoMotivo, 6000);
+      if (!d) return { ok: false, motivo: `el CRM no pidió el motivo; revisa que quedó «${estado}»` };
+      const cb = d.querySelector('button[role="combobox"]');
+      if (!cb || !(await elegirEnSelector(cb, reM, 'motivo'))) return { ok: false, motivo: `no pude elegir el motivo «${motivo}»; elígelo tú en el diálogo` };
+      const conf = Array.from(d.querySelectorAll('button')).find((b) => /^Confirmar$/i.test(textoDe(b)) && !b.disabled);
+      if (!conf) return { ok: false, motivo: 'no encontré «Confirmar» en el motivo' };
+      await marcar(conf, 'motivo', motivo);
+      clic(conf);
+      await esperar(() => !dialogoMotivo(), 8000);
+    } else if (await esperar(() => dialogoMotivo() || dialogoAgendar(), 2500)) {
+      return { ok: false, motivo: 'el CRM pide más datos (motivo o agenda): complétalos tú en el diálogo abierto' };
+    }
+    const ok = await esperar(() => { const t = selectorEstado(); return t && reE.test(textoDe(t)) && (!reM || reM.test(motivoActual())); }, 10000);
+    return ok ? { ok: true } : { ok: false, motivo: `no pude confirmar que quedó «${estado}${motivo ? ` · ${motivo}` : ''}»; revísalo` };
+  }
+  // Si la conversación del lead sigue abierta, se finaliza con el mismo motivo (cuando existe en esa lista).
+  async function finalizarConversacionCrm(motivo, comentario = '') {
+    const p = panel();
+    const b = p && Array.from(p.querySelectorAll('button')).find((x) => visible(x) && /^Finalizar conversaci[oó]n$/i.test(textoDe(x)));
+    if (!b) return { ok: true, nada: true };
+    await marcar(b, 'finalizar', 'finalizando la conversación');
+    clic(b);
+    const dlg = () => Array.from(document.querySelectorAll('[role="dialog"]')).filter(visible).find((d) => /Finalizar/i.test(textoDe(d).slice(0, 120)));
+    const d = await esperar(dlg, 6000);
+    if (!d) return { ok: false, motivo: 'no se abrió «Finalizar conversación»' };
+    const cb = d.querySelector('button[role="combobox"]');
+    if (cb && !(await elegirEnSelector(cb, new RegExp(`^${escRe(motivo)}$`, 'i'), 'motivo de finalización'))) return { ok: false, motivo: `elige tú el motivo de finalización (no encontré «${motivo}»)` };
+    const caja = d.querySelector('textarea');
+    if (caja && comentario) fijarValor(caja, comentario);
+    for (const re of [/^Continuar$/i, /^Finalizar( conversaci[oó]n)?$/i]) {
+      const bt = await esperar(() => { const dd = dlg(); return dd && Array.from(dd.querySelectorAll('button')).find((x) => re.test(textoDe(x)) && !x.disabled); }, 4000);
+      if (bt) { clic(bt); await pausa(1200); }
+    }
+    const listo = await esperar(() => !dlg(), 8000);
+    return listo ? { ok: true } : { ok: false, motivo: 'revisa el diálogo de finalización: quedó abierto' };
+  }
+  globalThis.AdmisionGoCrm = { cambiarEstadoCrm, finalizarConversacionCrm, vigente, cap, setCapsule, botonCapsula, marcar, pausa, clic, esperar, panel, leadDelPanel, textoDe, visible, dialogoAgendar, intentarTipificar, agregarNotaPanel, mismoTelefono, abrirAdmisionGo };
 })();

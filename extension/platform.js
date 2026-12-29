@@ -115,6 +115,7 @@
   // «No contactar» (pidieron la baja): AdmisionGo lo muestra en Bandejas y avisa antes de escribirles.
   const publicarNoContactar = () => chrome.storage.local.get('admisiongoNoContactar').then((r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'no-contactar', lista: r.admisiongoNoContactar || {} }, '*')).catch(() => {});
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoNoContactar) publicarNoContactar(); });
+  chrome.storage.onChanged.addListener((c, area) => { const r = area === 'local' && c.admisiongoFinalizarResultado?.newValue; if (r && vigente()) window.postMessage({ fuente: 'admision-st-ext', tipo: 'crm-finalizar', paso: 'resultado', ...r }, '*'); });
   const publicarEstadoBandeja = (e) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'bandejas-estado', estado: e || null }, '*');
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoBandejaEstado) publicarEstadoBandeja(c.admisiongoBandejaEstado.newValue); });
   const publicarEnviosExt = () => chrome.storage.local.get('admisiongoEnviosExt').then((r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'envios-ext', lista: r.admisiongoEnviosExt || [] }, '*')).catch(() => {});
@@ -125,6 +126,7 @@
     if (event.data.tipo === 'bandejas-pedir') { chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {}); publicarNoContactar(); publicarEnviosExt(); }
     if (event.data.tipo === 'crm-buscar') chrome.storage.local.set({ admisiongoCrmBuscar: { telefono: event.data.telefono || '', nombre: event.data.nombre || '', origen: event.data.origen || '', hasta: Date.now() + 2 * 60000 } });
     if (event.data.tipo === 'bandejas-control') chrome.storage.local.set({ admisiongoBandejaControl: event.data.accion === 'seguir' ? '' : event.data.accion });
+    if (event.data.tipo === 'crm-finalizar') pedir({ tipo: 'st-crm-finalizar', telefono: event.data.telefono, nombre: event.data.nombre, estado: event.data.estado, motivo: event.data.motivo, nota: event.data.nota }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'crm-finalizar', paso: 'enviado', ...(r || { ok: false, motivo: err || 'La extensión no respondió' }) }, '*'));
     if (event.data.tipo === 'abrir-claude') pedir({ tipo: 'st-abrir-claude', url: event.data.url }, () => {});
     if (event.data.tipo === 'mimir-pedir') pedir({ tipo: 'st-mimir', forzar: Boolean(event.data.forzar) }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'mimir', ...(r || {}), error: r?.error || err || '' }, '*'));
     if (event.data.tipo === 'no-contactar') pedir({ tipo: 'st-no-contactar', telefono: event.data.telefono, nombre: event.data.nombre, email: event.data.email, frase: event.data.frase, quitar: Boolean(event.data.quitar), origen: 'manual' }, () => publicarNoContactar());

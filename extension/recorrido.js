@@ -36,6 +36,7 @@
       if (m.accion === 'seguir') { if (corriendo && pausado) alternarPausa(); return responder({ ok: true }); }
       if (m.accion === 'nota-movil') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: la nota queda para después.' }); notaMovil({ nombre: m.nombre || '', telefono: m.telefono || '' }, m.texto || '').then((ok) => chrome.storage.local.set({ admisiongoNotaMovilResultado: { telefono: m.telefono, ok, t: Date.now() } })).catch(() => {}); return responder({ ok: true }); }
       if (m.accion === 'tipificar-movil') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); tipificarMovil({ nombre: m.nombre || '', telefono: m.telefono || '' }, m.texto || ''); return responder({ ok: true }); }
+      if (m.accion === 'finalizar-lead') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); finalizarLead({ nombre: m.nombre || '', telefono: m.telefono || '' }, m).then((r) => chrome.storage.local.set({ admisiongoFinalizarResultado: { telefono: m.telefono, nombre: m.nombre || '', ...r, t: Date.now() } })).catch(() => {}); return responder({ ok: true }); }
       if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || '', m.telefonos || []); return responder({ ok: true }); }
       if (m.accion === 'revision') { const desde = Number(m.desde) || Date.now() - 7 * 86400000; if (revisando || corriendo || flujoUnoEnCurso) return responder({ error: 'hay un masivo, flujo o revisión en curso' }); revisionCompleta(desde); return responder({ ok: true, msg: 'revisión completa iniciada' }); }
       if (m.accion === 'detener') { if (corriendo || flujoUnoEnCurso) parar('detenido desde el menú de la extensión'); return responder({ ok: true }); }
@@ -536,6 +537,33 @@
   }
 
   // Resumen de un tramo de conversación desde el celular: solo agrega la nota (el lead ya se tipificó en el tramo).
+  // Resultado final elegido en AdmisionGo (29-12-2026): abre el lead, deja la nota, cambia el estado con su motivo
+  // y finaliza la conversación si seguía abierta.
+  async function finalizarLead(lead, { estado = '', motivo = '', nota = '' } = {}) {
+    flujoUnoEnCurso = true;
+    const quien = lead.nombre || lead.telefono;
+    try {
+      await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
+      await pausa(800);
+      const abierto = leadDelPanel(panel());
+      if (!abierto || !mismoTelefono(abierto.telefono, lead.telefono)) {
+        let f = filas().map(datosFila).find((x) => mismoTelefono(x.telefono, lead.telefono));
+        if (!f) f = await buscarEnCrm(lead);
+        if (f) await abrirLead(f);
+      }
+      const p = panel();
+      if (!p || !mismoTelefono(leadDelPanel(p)?.telefono, lead.telefono)) { log('tipificar', `${quien}: no encontré su ficha en el CRM`); return { ok: false, motivo: 'no encontré al lead en el CRM' }; }
+      log('tipificar', `${quien}: ${estado}${motivo ? ` · ${motivo}` : ''}`);
+      if (nota) await C.agregarNotaPanel?.(nota);
+      const r = await C.cambiarEstadoCrm(estado, motivo);
+      if (!r.ok) { log('tipificar', `${quien}: ${r.motivo}`); return r; }
+      if (motivo) { const f = await C.finalizarConversacionCrm(motivo, nota); if (!f.ok) { log('tipificar', `${quien}: ${f.motivo}`); return { ok: true, aviso: f.motivo }; } }
+      log('tipificar', `${quien}: listo en el CRM (${estado}${motivo ? ` · ${motivo}` : ''})`);
+      return { ok: true, ya: r.ya };
+    } catch (e) { log('tipificar', `${quien}: ${e.message}`); return { ok: false, motivo: e.message }; }
+    finally { flujoUnoEnCurso = false; }
+  }
+
   async function notaMovil(lead, texto) {
     flujoUnoEnCurso = true;
     try {

@@ -106,3 +106,9 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - Nuevos archivos: **08b-fichas-comerciales-por-carrera.md** (38 carreras online: perfil, campo laboral, certificaciones, malla destacada, fortalezas, empleabilidad pública, argumento principal, perfiles de cliente y objeciones típicas) y **11-biblioteca-de-objeciones.md** (79 situaciones con técnicas de respuesta y qué evitar).
 - Las instrucciones traen **límites obligatorios** (sin datos inventados, máximo 90 palabras o 130 con valores, una sola pregunta de cierre, sin emojis ni llamadas, sin fuentes internas, promo con fecha exacta, solo un bloque para copiar) y una **revisión antes de responder**.
 - Para tu proyecto: Guía → Proyecto de Claude → descarga los archivos, sube 08b, 10 y 11, y pega las instrucciones nuevas.
+
+## Tipificar en CRM desde AdmisionGo (29-12-2026)
+
+- En **Postulantes → ficha del cliente → Registrar gestión** elige el **Resultado de la gestión** y presiona **Tipificar en CRM**. Puedes escribir arriba un detalle (por ejemplo «audio: ya estudia presencial en sede Santiago»).
+- La extensión pasa el CRM al frente, busca el lead, deja la nota, cambia el estado con su motivo (por ejemplo Cerrado · Interesado en Carrera Presencial) y finaliza la conversación si sigue abierta. Al terminar, AdmisionGo te avisa si quedó listo.
+- Debajo del selector ves exactamente qué estado y motivo quedarán en el CRM antes de presionar.
