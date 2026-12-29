@@ -218,3 +218,5 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - Si a algún cliente le llegó «Te adjunto la malla» por WhatsApp (últimos 3 días) y no le llegó la malla, en **Inicio** aparece **«Malla pendiente · N clientes»** con **«▶ Mandar la malla a todos»**.
 - Cada uno recibe «Te dejo la malla curricular en PDF de [carrera] para que la revises con calma.» y la malla PDF. La extensión lo busca en el CRM, envía y tipifica. Necesita el CRM y WhatsApp Web abiertos.
 - Solo funciona si la carrera del cliente está en el catálogo (sin carrera reconocida no hay malla).
+
+- (Web 2.13.245) En «Malla pendiente» hay una lista con casillas: marca o desmarca a quién mandarle la malla («Todos» / «Ninguno») y presiona «▶ Mandar la malla (N)».
