@@ -703,7 +703,7 @@ export default function Atender() {
     <div className="at-medios" role="tablist" aria-label="Por dónde envías">
       {/* 29-12-2026 (Eduardo): una sola fila de pestañas. El check elige si se envía por ese medio; tocar la pestaña
           muestra sus opciones (WhatsApp del CRM no tiene opciones: su pestaña solo se marca o desmarca). */}
-      {[['web', 'whatsapp', 'WhatsApp Web', 'whatsapp', 'WSP Web'], ['crm', 'whatsapp', 'WhatsApp del CRM', null, 'WSP CRM'], ['correo', 'correo', 'Correo', 'outlook', 'Correo']].map(([k, ic, t, c, corto]) => {
+      {[['web', 'whatsapp', 'WhatsApp Web', 'whatsapp', 'WSP Web'], ['correo', 'correo', 'Correo', 'outlook', 'Correo']].map(([k, ic, t, c, corto]) => {
         const activa = c && canal === c;
         const ver = () => { if (!c) return alternarMedio(k); if (!medios[k]) alternarMedio(k); else setCanal(c); };
         return (
@@ -944,6 +944,8 @@ export default function Atender() {
         {[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} type="button" onClick={accion(() => proximo(d))}>{t}</button>)}</div>}
       {herramientas}
       <div className="at-acciones">
+        {/* 29-12-2026 (Eduardo): la plantilla del WhatsApp del CRM no la maneja el ejecutivo: es un check aparte, no una pestaña. */}
+        {!celular && params.get('auto') !== '1' && <label className="at-check at-crm" title="Después de tu envío, la extensión manda la plantilla del botón verde del CRM"><input type="checkbox" checked={medios.crm} onChange={() => alternarMedio('crm')} /> + WhatsApp del CRM</label>}
         {canal === 'whatsapp'
           ? <><button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
