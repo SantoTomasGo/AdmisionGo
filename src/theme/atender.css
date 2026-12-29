@@ -426,3 +426,24 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-vig-cond { display: block; width: 100%; margin-top: 4px; font-size: 12px; color: #00362F; background: #FFF6F3; border-left: 3px solid #F26549; padding: 4px 8px; border-radius: 4px; }
 .at-promo-vig { padding: 0 12px 10px; }
 .at-promo-vig .at-cotiza-vig { margin: 0; }
+/* El buscador ocupa una fila delgada de ancho completo sobre los datos del cliente (29-12-2026). */
+.at > .be { grid-column: 1 / -1; margin: 0; }
+.at > .be > input { padding: 5px 12px; font-size: 13px; }
+@media (min-width: 1001px) {
+  .at:has(> .be) { grid-template-rows: auto auto minmax(0, 1fr); }
+}
+/* Columna izquierda angosta: la tarjeta de promoción en letra compacta. */
+.at-mensajes .at-promo-btn { font-size: 14px; padding: 7px 10px; }
+.at-mensajes .at-promo-ctx { font-size: 11.5px; padding: 6px 10px 8px; }
+.at-mensajes .at-promo-vig { padding: 0 8px 8px; }
+.at-mensajes .at-promo-vig .at-seg button { font-size: 11px; padding: 3px 6px; }
+.at-promo { flex-shrink: 0; }
+.at-promo-plazo { margin: 0; padding: 6px 10px 2px; font-size: 12px; color: #00362F; }
+.at-promo-det { padding: 0 10px 6px; font-size: 12px; }
+.at-promo-det summary { cursor: pointer; color: #F26549; font-weight: 600; }
+.at-promo-det .at-promo-ctx { padding: 4px 0 0; }
+.at-mensajes .at-promo-vig .at-cotiza-vig { display: block; }
+.at-mensajes .at-promo-vig .at-cotiza-vig > span { display: block; font-size: 11px; color: #5c666f; margin: 0 0 3px; }
+.at-mensajes .at-promo-vig .at-seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px; }
+.at-mensajes .at-promo-vig .at-vig-promo { grid-column: 1 / -1; }
+.at-mensajes .at-promo-vig .at-vig-cond { display: none; }

@@ -828,13 +828,16 @@ export default function Atender() {
       <button type="button" className="at-promo-btn" aria-pressed={promoOn} onClick={() => setCond({ ...cond, promo: !promoOn })} title={promoOn ? 'Quitar la promoción del mensaje' : 'Incluir la promoción en el mensaje'}>
         🎯 Promoción {campana.porcentaje}%<span>{promoOn ? 'incluida en el mensaje' : 'no incluida · clic para agregarla'}</span>
       </button>
-      <ul className="at-promo-ctx">
-        <li><b>{campana.porcentaje}% de descuento en el arancel</b>{campana.todas_online ? ', todas las carreras online' : ''}.</li>
-        <li>Plazo: contrato <b>firmado y pagado</b> a más tardar el <b>{fechaCorta(campana.hasta)}</b>{diasPromo != null ? (diasPromo <= 0 ? ' · ¡hoy es el último día!' : ` · quedan ${diasPromo} día${diasPromo === 1 ? '' : 's'}`) : ''}.</li>
-        <li>En el mensaje: qué es la promoción, el plazo, los días que quedan y cómo queda el arancel. Sin «24/48 horas».</li>
-        {campana.interno && <li className="at-promo-int">⚠ Interno: {campana.interno}</li>}
-        {campana.fuente && <li className="at-promo-fte">{campana.fuente}</li>}
-      </ul>
+      <p className="at-promo-plazo">Firmado y pagado hasta el <b>{fechaCorta(campana.hasta)}</b>{diasPromo != null ? (diasPromo <= 0 ? ' · ¡último día!' : ` · quedan ${diasPromo} día${diasPromo === 1 ? '' : 's'}`) : ''}</p>
+      <details className="at-promo-det"><summary>Condiciones y contexto</summary>
+        <ul className="at-promo-ctx">
+          <li><b>{campana.porcentaje}% de descuento en el arancel</b>{campana.todas_online ? ', todas las carreras online' : ''}.</li>
+          <li>Plazo: contrato <b>firmado y pagado</b> a más tardar el <b>{fechaCorta(campana.hasta)}</b>{diasPromo != null ? (diasPromo <= 0 ? ' · ¡hoy es el último día!' : ` · quedan ${diasPromo} día${diasPromo === 1 ? '' : 's'}`) : ''}.</li>
+          <li>En el mensaje: qué es la promoción, el plazo, los días que quedan y cómo queda el arancel. Sin «24/48 horas».</li>
+          {campana.interno && <li className="at-promo-int">⚠ Interno: {campana.interno}</li>}
+          {campana.fuente && <li className="at-promo-fte">{campana.fuente}</li>}
+        </ul>
+      </details>
       {tipo !== 'propuesta' && <div className="at-promo-vig">{vigenciaUI}</div>}
     </section>
   ) : null;
