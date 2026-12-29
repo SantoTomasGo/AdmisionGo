@@ -164,7 +164,8 @@ function urlAdmisionGo(lead) {
   if (lead.desc != null && lead.desc !== '') query.set('desc', String(lead.desc));
   if (lead.validez != null && lead.validez !== '') query.set('validez', String(lead.validez)); // 0 = sin caducidad
   if (lead.textoFinal) query.set('textofinal', String(lead.textoFinal).slice(0, 4000)); // lo editado en el celular se envía tal cual
-  if (lead.owa) query.set('owa', '1'); // recorrido: correo por Outlook web
+  if (lead.owa) query.set('owa', '1');
+  if (lead.adjunto) query.set('adjunto', String(lead.adjunto)); // solo la malla (malla pendiente) // recorrido: correo por Outlook web
   // En el recorrido la pestaña se carga de nuevo (?v=…): si cambiara solo el #, seguiría con la versión
   // vieja en memoria (la que bajaba un .eml en vez de usar Outlook web). Entre leads no hay envío en curso.
   if (lead.auto) return `${baseActual()}?v=${Date.now()}#/atender?${query}`;

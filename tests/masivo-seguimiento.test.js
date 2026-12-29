@@ -33,3 +33,18 @@ describe('nombre de carrera desde el CRM (29-12-2026)', () => {
     expect(arreglarCarrera('Contabilidad General')).toBe('Contabilidad General');
   });
 });
+
+import { mallaPendiente } from '../src/lib/masivoSeguimiento.js';
+describe('malla pendiente (29-12-2026)', () => {
+  it('toma a quien recibió «Te adjunto la malla» y salta a quien después recibió la malla', () => {
+    const h = new Date().toISOString(); const d = new Date(Date.now() + 60000).toISOString();
+    const lista = [{ id: 'a', telefono: '911111111' }, { id: 'b', telefono: '922222222' }, { id: 'c', telefono: '933333333' }];
+    const g = [
+      { postulante_id: 'a', canal: 'whatsapp', created_at: h, contenido: 'Hola... Te adjunto la malla curricular en PDF de X.' },
+      { postulante_id: 'b', canal: 'whatsapp', created_at: h, contenido: 'Te adjunto la malla curricular en PDF.' },
+      { postulante_id: 'b', canal: 'whatsapp', created_at: d, contenido: 'Te dejo la malla curricular en PDF de *X* para que la revises con calma.' },
+      { postulante_id: 'c', canal: 'outlook', created_at: h, contenido: 'Te adjunto la malla' },
+    ];
+    expect(mallaPendiente(lista, g).map((p) => p.id)).toEqual(['a']);
+  });
+});

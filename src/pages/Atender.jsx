@@ -327,6 +327,8 @@ export default function Atender() {
   // La extensión lee esta preferencia en el CRM al terminar el envío.
   // 2.1 (Eduardo, 28-12-2026): ficha y malla se eligen por separado en WhatsApp y en correo.
   useEffect(() => { const a = leerAdjuntos(); setConFicha(canal === 'outlook' ? Boolean(a.fichaCorreo) : a.ficha); setConMalla(canal === 'outlook' ? (a.mallaCorreo ?? a.malla) : a.malla); setSoloAdjuntos(false); }, [tipo, canal, carreraId]);
+  // «Mandar la malla pendiente» (29-12-2026): llega con adjunto=malla y envía solo la malla con una línea corta.
+  useEffect(() => { if (params.get('adjunto') !== 'malla') return; setConFicha(false); setConMalla(true); setSoloAdjuntos(true); }, [tipo, canal, carreraId, params]);
   useEffect(() => {
     let vivo = true;
     // Sin carrera elegida, la ficha general (foto propia de la lámina 13, sin valores).

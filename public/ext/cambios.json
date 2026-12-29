@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.173",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "«Malla pendiente» en Inicio: manda solo la malla PDF, en masivo, a quienes recibieron «Te adjunto la malla» sin el archivo. La extensión busca a cada uno en el CRM, envía una línea corta con la malla y tipifica."
+      ]
+    },
+    {
       "version": "3.0.172",
       "fecha": "2026-12-29",
       "cambios": [

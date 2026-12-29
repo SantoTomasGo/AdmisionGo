@@ -212,3 +212,9 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 
 - Si la carrera llega del CRM mal escrita («TéCnico En EducacióN Especial», todo en mayúsculas o en minúsculas) y no calza con el catálogo, AdmisionGo la reescribe bien («Técnico en Educación Especial») en WhatsApp, correo y masivo de seguimiento.
 - La línea de la promoción ya no lleva 🎯: nada que lee el cliente lleva emojis.
+
+## Malla pendiente en Inicio (29-12-2026)
+
+- Si a algún cliente le llegó «Te adjunto la malla» por WhatsApp (últimos 3 días) y no le llegó la malla, en **Inicio** aparece **«Malla pendiente · N clientes»** con **«▶ Mandar la malla a todos»**.
+- Cada uno recibe «Te dejo la malla curricular en PDF de [carrera] para que la revises con calma.» y la malla PDF. La extensión lo busca en el CRM, envía y tipifica. Necesita el CRM y WhatsApp Web abiertos.
+- Solo funciona si la carrera del cliente está en el catálogo (sin carrera reconocida no hay malla).

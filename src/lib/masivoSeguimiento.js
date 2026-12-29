@@ -96,3 +96,26 @@ export function planSeguimiento(filas = []) {
     { id: 'sin_respuesta', etapa: 'sin_respuesta', titulo: 'No contesta', motivo: 'Un último intento por otro medio (correo).', n: n((p) => p.estado === 'sin_respuesta' && urg(p)) },
   ].filter((x) => x.n > 0);
 }
+
+// Malla pendiente (29-12-2026): clientes a los que el WhatsApp les dijo «Te adjunto la malla» pero la malla no salió
+// (envíos automáticos antes de la extensión 3.0.172). Se descartan los que después recibieron «Te dejo la malla».
+const DIJO_MALLA = /te adjunto (la|tu) malla/i;
+const MANDO_MALLA = /te dejo (la ficha y )?la malla/i;
+export function mallaPendiente(lista = [], gestiones = [], { dias = 3, ahora = Date.now() } = {}) {
+  const lim = ahora - dias * 86400000;
+  const porP = new Map();
+  for (const g of gestiones) {
+    if (g.canal !== 'whatsapp' || !g.postulante_id) continue;
+    const f = +new Date(g.created_at || 0);
+    const x = porP.get(g.postulante_id) || { dijo: 0, mando: 0 };
+    if (f >= lim && DIJO_MALLA.test(g.contenido || '')) x.dijo = Math.max(x.dijo, f);
+    if (MANDO_MALLA.test(g.contenido || '')) x.mando = Math.max(x.mando, f);
+    porP.set(g.postulante_id, x);
+  }
+  const vistos = new Set();
+  return lista.filter((p) => {
+    const x = porP.get(p.id); const t = nueve(p.telefono);
+    if (!x || !x.dijo || x.mando >= x.dijo || t.length !== 9 || vistos.has(t) || CERRADAS.includes(p.estado)) return false;
+    vistos.add(t); return true;
+  });
+}

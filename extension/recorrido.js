@@ -1291,6 +1291,7 @@
   }
   // soloTel: enviar solo ese pendiente (botón «Enviar» de Actividad en AdmisionGo), sin preguntar el alto.
   // telefonos: solo los marcados en AdmisionGo (Actividad o Bandejas).
+  const textoCarreraLead = (l) => (typeof l?.carrera === 'string' ? l.carrera : l?.carrera?.nombre || '').trim();
   async function repasoCola(soloTel = '', telefonos = [], { directo = false, titulo = '' } = {}) {
     const nombreProc = titulo ? `Masivo de seguimiento · ${titulo}` : 'WhatsApp pendientes';
     if (corriendo) return;
@@ -1339,6 +1340,8 @@
         if (item.desc != null) lead.desc = item.desc;
         if (item.validez != null) lead.validez = item.validez; // 0 = sin caducidad
         if (item.textoFinal) lead.textoFinal = item.textoFinal; // lo que editaste en el celular, tal cual
+        if (item.adjunto) lead.adjunto = item.adjunto; // malla pendiente: solo la malla con una línea corta
+        if (item.carrera && !textoCarreraLead(lead)) lead.carrera = item.carrera;
         lead.flujo = 'pendientes'; // AdmisionGo deja el saludo y no encadena WhatsApp del CRM ni correo
         // Medio del masivo de seguimiento: WhatsApp Web, correo o ambos (por defecto WhatsApp Web).
         const medio = item.medio || 'web';
