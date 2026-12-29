@@ -52,7 +52,24 @@ export function datosFicha({ carrera, valor, condiciones = {} }) {
     nota = conDesc ? '' : 'Pregúntame por los descuentos y beneficios vigentes para tu caso.';
   }
   const etiqueta = [online ? 'CARRERA ONLINE' : null, continuidad ? 'PLAN CONTINUIDAD DE ESTUDIOS' : null].filter(Boolean).join(' · ') || 'ADMISIÓN 2027';
-  return { nombre, institucion: INSTITUCIONES[carrera.institucion] ?? carrera.institucion, etiqueta, titulo: tituloMasculino(carrera.titulo) || nombre, datos, valores, tituloValores, nota };
+  return { nombre, institucion: INSTITUCIONES[carrera.institucion] ?? carrera.institucion, etiqueta, titulo: tituloMasculino(carrera.titulo) || nombre, datos, valores, tituloValores, nota, descuento: k?.da || 0 };
+}
+
+// Sello del descuento (Eduardo, 29-12-2026): el porcentaje tiene protagonismo en la ficha, en todos los estilos.
+function selloDescuento(c, pct) {
+  if (!pct) return;
+  const r = 118, x = W - M - r + 18, y = 300;
+  c.save();
+  c.translate(x, y); c.rotate(-0.17);
+  c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = 22; c.shadowOffsetY = 8;
+  c.fillStyle = CORAL; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();
+  c.shadowColor = 'transparent';
+  c.strokeStyle = BLANCO; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, r - 12, 0, Math.PI * 2); c.stroke();
+  c.fillStyle = BLANCO; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = '700 92px Oswald'; c.fillText(`${pct}%`, 0, -14);
+  c.font = '700 25px "Roboto Condensed"'; c.fillText('DE DESCUENTO', 0, 52);
+  c.font = '400 21px "Roboto Condensed"'; c.fillText('EN TU ARANCEL', 0, 80);
+  c.restore();
 }
 
 async function cargarImagen(url) {
@@ -97,6 +114,7 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
   let c = real;
   if (ESTILOS_NUEVOS.some(([id]) => id === estilo)) {
     dibujarEstilo(estilo, { c: real, d, foto, logo, W, H });
+    selloDescuento(real, d.descuento);
     return new Promise((ok, mal) => cv.toBlob((b) => (b ? ok(b) : mal(new Error('No se pudo crear la imagen'))), 'image/png'));
   }
   c.textBaseline = 'top';
@@ -346,6 +364,7 @@ export async function componerFicha({ carrera, valor, condiciones, base, estilo 
     c.fillStyle = OSCURO; c.fillRect(0, B0, W, 176);
     cta(B0 + 22); nota(B0 + 110, SUAVE);
   }
+  selloDescuento(real, d.descuento);
   return new Promise((ok, mal) => cv.toBlob((b) => (b ? ok(b) : mal(new Error('No se pudo crear la imagen'))), 'image/png'));
 }
 

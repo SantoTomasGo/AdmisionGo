@@ -139,8 +139,10 @@ export function propuestaHtml({ cliente, carrera, valor, condiciones, mensaje, e
   const k = calcular(valor, condiciones);
   const td = 'font-family:Arial,sans-serif;font-size:10.5pt;color:#222;padding:6px 10px;border-bottom:1px solid #DCE6DD';
   const fila = ([a, b]) => `<tr><td style="${td};color:#5C666F;width:38%">${esc(a)}</td><td style="${td};font-weight:bold">${esc(b)}</td></tr>`;
+  // Descuento protagonista (Eduardo, 29-12-2026): grande a la derecha del recuadro de la mensualidad.
+  const pctDest = k?.da || Number(condiciones?.campana?.porcentaje) || 0;
   const destacado = k?.cuota
-    ? `<tr><td colspan="2" style="padding:14px 10px;background:#EAF4F1;font-family:Arial,sans-serif;color:${VERDE}"><span style="font-size:10pt">Tu mensualidad</span><br><span style="font-size:20pt;font-weight:bold">${esc(pesos(k.cuota))}</span><span style="font-size:10pt"> x ${k.cuotas} cuotas aprox.</span>${k.ahorro > 0 ? `<br><span style="font-size:10pt;color:${CALIDO};font-weight:bold">Ahorro total con tus descuentos: ${esc(pesos(k.ahorro))}</span>` : ''}</td></tr>`
+    ? `<tr><td colspan="2" style="padding:14px 10px;background:#EAF4F1"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse"><tr><td style="font-family:Arial,sans-serif;color:${VERDE};vertical-align:middle"><span style="font-size:10pt">Tu mensualidad</span><br><span style="font-size:20pt;font-weight:bold">${esc(pesos(k.cuota))}</span><span style="font-size:10pt"> x ${k.cuotas} cuotas aprox.</span>${k.ahorro > 0 ? `<br><span style="font-size:10pt;color:${CALIDO};font-weight:bold">Ahorro total con tus descuentos: ${esc(pesos(k.ahorro))}</span>` : ''}</td>${pctDest ? `<td align="right" style="font-family:Arial,sans-serif;color:${CALIDO};text-align:right;vertical-align:middle;white-space:nowrap"><span style="font-size:32pt;font-weight:bold;line-height:1">${pctDest}%</span><br><span style="font-size:9.5pt;font-weight:bold">de descuento en tu arancel</span></td>` : ''}</tr></table></td></tr>`
     : '';
   const firma = firmaHtml || (ejecutivo?.nombre ? `<p style="font-family:Arial,sans-serif;font-size:10.5pt;color:#222;margin:12px 0 0"><b style="color:${VERDE}">${esc(ejecutivo.nombre)}</b><br>${esc([ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '))}${ejecutivo.correo ? `<br>${esc(ejecutivo.correo)}` : ''}</p>` : '');
   return `<div style="font-family:Arial,sans-serif;font-size:10.5pt;color:#222">
@@ -200,6 +202,8 @@ export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaj
   l.push('');
   if (k) {
     l.push(`💳 *Valores ${k.anio}*`);
+    // Descuento protagonista (Eduardo, 29-12-2026): el porcentaje va en su propia línea, antes de los valores.
+    if (k.da || k.dm) l.push(`🔥 *${[k.da ? `${k.da}% DE DESCUENTO EN TU ARANCEL` : '', k.dm ? `${k.dm}% EN LA MATRÍCULA` : ''].filter(Boolean).join(' + ')}* 🔥`);
     if (k.matricula != null) l.push(`• Matrícula: ${k.dm ? `*${pesos(k.matriculaFinal)}* ~${pesos(k.matricula)}~ (-${k.dm}%)` : pesos(k.matricula)}`);
     if (k.arancel != null) l.push(`• Arancel anual: ${k.da ? `*${pesos(k.arancelFinal)}* ~${pesos(k.arancel)}~ (-${k.da}%)` : pesos(k.arancel)}`);
     if (k.cuota) l.push(`• *Mensualidad: ${k.cuotas} cuotas de ${pesos(k.cuota)}* aprox.`);
