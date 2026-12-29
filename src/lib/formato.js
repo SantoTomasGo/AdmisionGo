@@ -73,3 +73,15 @@ export const coincideTelefono = (q, ...telefonos) => {
   const d = busquedaTelefono(q);
   return Boolean(d) && telefonos.some((t) => String(t ?? '').replace(/\D/g, '').includes(d));
 };
+
+// Tono serio (Eduardo, 29-12-2026: «los emoticones se ven poco serios y chabacanos»): ningún mensaje al cliente
+// lleva emojis. Se quitan al final de cada mensaje generado; se mantienen viñetas (•), negritas y tachados.
+export function sinEmojis(t) {
+  return String(t ?? '')
+    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}]\uFE0F?/gu, '')
+    .replace(/[\uFE0F\u200D\u20E3]/g, '')
+    .replace(/[ \t]+([,.:;!?])/g, '$1')
+    .replace(/^[ \t]+/gm, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/[ \t]+$/gm, '');
+}

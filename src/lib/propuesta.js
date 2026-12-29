@@ -1,6 +1,6 @@
 // Propuesta rápida: cálculo y salida (Outlook HTML, texto WhatsApp).
 // Los descuentos los ingresa el ejecutivo (autorizados para su caso); nunca se suponen.
-import { pesos, primerNombre, INSTITUCIONES, tituloMasculino, masculino } from './formato.js';
+import { pesos, primerNombre, INSTITUCIONES, tituloMasculino, masculino, sinEmojis } from './formato.js';
 import { avisoValor, duracionTexto, requisitosMatricula } from './plantillas.js';
 
 const VERDE = '#004F45';
@@ -129,9 +129,9 @@ export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, 
   if (k && ofertaCampana(valor, condiciones, { negrita: false })) l.push('', ofertaCampana(valor, condiciones, { negrita: false }));
   if (k && textoVigencia(condiciones)) l.push('', textoVigencia(condiciones));
   l.push('', 'Para matricularte necesitas:', ...requisitosMatricula(carrera).map((d) => `• ${d}`));
-  l.push('', '¿Te ayudo a reservar tu cupo?');
+  l.push('', '¿Comenzamos tu proceso de matrícula? Envíame estos documentos y yo gestiono tu matrícula.');
   if (ejecutivo?.nombre) l.push('', ejecutivo.nombre, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
-  return masculino(l.join('\n'));
+  return sinEmojis(masculino(l.join('\n')));
 }
 
 // HTML con tablas y estilos en línea: es lo que Outlook de escritorio (motor de Word) respeta al pegar.
@@ -157,7 +157,7 @@ ${destacado}
 ${k && ofertaCampana(valor, condiciones, { negrita: false }) ? `<p style="margin:12px 0 0;padding:8px 10px;border-left:4px solid #F26549;background:#FFF3EF;font-size:10.5pt;color:#00362F"><b>${esc(ofertaCampana(valor, condiciones, { negrita: false })).replace(/\n/g, '<br>')}</b></p>` : ''}
 ${k && textoVigencia(condiciones) ? `<p style="margin:12px 0 0;font-size:10pt;color:#00362F"><b>${esc(textoVigencia(condiciones))}</b></p>` : ''}
 ${seccionesCorreo(carrera, valor)}
-<p style="margin:18px 0 0">¿Te ayudo a reservar tu cupo? Responde este correo o escríbeme por WhatsApp y lo dejamos listo.</p>
+<p style="margin:18px 0 0">¿Comenzamos tu proceso de matrícula? Responde este correo con tus documentos y yo gestiono tu matrícula.</p>
 ${firma}
 </div>`;
 }
@@ -192,27 +192,27 @@ export function seccionesCorreo(carrera, valor) {
 export function propuestaWhatsApp({ cliente, carrera, valor, condiciones, mensaje, ejecutivo }) {
   const k = calcular(valor, condiciones);
   const nombre = primerNombre(cliente?.nombre);
-  const l = [`Hola${nombre ? ` ${nombre}` : ''} 👋`, ''];
+  const l = [`Hola${nombre ? ` ${nombre}` : ''}:`, ''];
   if (mensaje?.trim()) l.push(mensaje.trim(), '');
-  l.push('Te dejo el detalle de la carrera para que lo revises con calma:', '', `🎓 *${carrera.nombre}*`);
+  l.push('Te dejo el detalle de la carrera:', '', `*${carrera.nombre}*`);
   l.push(`_${[INSTITUCIONES[carrera.institucion], carrera.modalidades?.join(', ')].filter(Boolean).join(' · ')}_`, '');
-  if (carrera.titulo) l.push(`📜 Título: ${tituloMasculino(carrera.titulo)}`);
+  if (carrera.titulo) l.push(`Título: ${tituloMasculino(carrera.titulo)}`);
   const dur = duracionTexto(carrera);
-  if (dur) l.push(`⏱️ Duración: ${dur}`);
+  if (dur) l.push(`Duración: ${dur}`);
   l.push('');
   if (k) {
     // Descuento protagonista (Eduardo, 29-12-2026): el porcentaje va en su propia línea, antes de los valores.
-    if (k.da || k.dm) l.push(`🔥 *${[k.da ? `${k.da}% DE DESCUENTO EN TU ARANCEL` : '', k.dm ? `${k.dm}% EN LA MATRÍCULA` : ''].filter(Boolean).join(' + ')}* 🔥`, '');
-    l.push(`💳 *Valores ${k.anio}*`);
+    // Descuento destacado en el título de los valores, sin mayúsculas ni íconos (tono serio, 29-12-2026).
+    l.push(`*Valores ${k.anio}${k.da || k.dm ? ` con ${[k.da ? `${k.da}% de descuento en el arancel` : '', k.dm ? `${k.dm}% en la matrícula` : ''].filter(Boolean).join(' y ')}` : ''}*`);
     if (k.matricula != null) l.push(`• Matrícula: ${k.dm ? `*${pesos(k.matriculaFinal)}* ~${pesos(k.matricula)}~ (-${k.dm}%)` : pesos(k.matricula)}`);
     if (k.arancel != null) l.push(`• Arancel anual: ${k.da ? `*${pesos(k.arancelFinal)}* ~${pesos(k.arancel)}~ (-${k.da}%)` : pesos(k.arancel)}`);
     if (k.cuota) l.push(`• *Mensualidad: ${k.cuotas} cuotas de ${pesos(k.cuota)}* aprox.`);
-    if (k.ahorro > 0) l.push(`✅ Ahorras *${pesos(k.ahorro)}* con tus descuentos`);
-  } else l.push('💳 Valores: por confirmar con la lista oficial vigente.');
-  if (k && ofertaCampana(valor, condiciones)) l.push('', `🎯 ${ofertaCampana(valor, condiciones)}`);
-  if (k && textoVigencia(condiciones)) l.push('', `⏳ _${textoVigencia(condiciones)}_`);
-  l.push('', '📄 *Para matricularte necesitas:*', ...requisitosMatricula(carrera).map((d) => `• ${d}`));
-  l.push('', '¿Te ayudo a reservar tu cupo? 🙌');
+    if (k.ahorro > 0) l.push(`• Ahorro en el primer año: *${pesos(k.ahorro)}*`);
+  } else l.push('Valores: por confirmar con la lista oficial vigente.');
+  if (k && ofertaCampana(valor, condiciones)) l.push('', ofertaCampana(valor, condiciones));
+  if (k && textoVigencia(condiciones)) l.push('', `_${textoVigencia(condiciones)}_`);
+  l.push('', '*Para matricularte necesitas:*', ...requisitosMatricula(carrera).map((d) => `• ${d}`));
+  l.push('', '¿Comenzamos tu proceso de matrícula? Envíame por aquí estos documentos y yo gestiono tu matrícula.');
   if (ejecutivo?.nombre) l.push('', `*${ejecutivo.nombre}*`, [ejecutivo.cargo, 'Santo Tomás'].filter(Boolean).join(' · '));
-  return masculino(l.join('\n'));
+  return sinEmojis(masculino(l.join('\n')));
 }

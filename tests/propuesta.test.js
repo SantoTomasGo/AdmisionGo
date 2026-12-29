@@ -35,7 +35,8 @@ import { propuestaWhatsApp } from '../src/lib/propuesta.js';
 describe('propuesta para WhatsApp', () => {
   it('usa formato nativo de WhatsApp y no inventa montos sin valores', () => {
     const t = propuestaWhatsApp({ cliente: { nombre: 'Ana Soto' }, carrera, valor, condiciones: { descArancel: 20 } });
-    expect(t).toContain('🎓 *Analista Programador*');
+    expect(t).toContain('*Analista Programador*');
+    expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(t).toMatch(/~\$\s?2\.249\.000~/);
     expect(t).not.toContain('**');
     const s = propuestaWhatsApp({ cliente: { nombre: 'Ana' }, carrera, valor: null });
@@ -56,5 +57,12 @@ describe('nombres', () => {
     expect(generoDe('María José Soto')).toBe('f');
     expect(generoDe('Alex Rivas')).toBe(null);
     expect(generoDe('Xochitl')).toBe(null);
+  });
+});
+
+import { sinEmojis } from '../src/lib/formato.js';
+describe('sinEmojis (tono serio, 29-12-2026)', () => {
+  it('quita emojis y deja viñetas, negritas y tachados', () => {
+    expect(sinEmojis('Hola Ana 👋\n🎯 *35%* ~$1~ 🔥\n• Uno ✅')).toBe('Hola Ana\n*35%* ~$1~\n• Uno');
   });
 });

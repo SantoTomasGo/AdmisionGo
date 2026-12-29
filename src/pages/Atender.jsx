@@ -27,7 +27,7 @@ import { consultaParaClaude } from '../lib/proyectoClaude.js';
 import { PieClaude } from '../components/BotonClaude.jsx';
 import { cargarMalla } from '../lib/malla.js';
 import { encontrarCarrera, esOnline } from '../lib/carreras.js';
-import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES, primerNombre, busquedaTelefono } from '../lib/formato.js';
+import { normalizarTexto, pesos, telefonoWhatsApp, INSTITUCIONES, primerNombre, busquedaTelefono, sinEmojis } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
 import { capitalizar, generoPostulante } from '../lib/nombres.js';
 import { dentroDeUltimas24Horas, quitarSaludo, tieneSaludoInicial, tienePresentacion, quitarPresentacion, ponerPresentacion } from '../lib/saludos.js';
@@ -436,14 +436,16 @@ export default function Atender() {
   const adjFicha = conFicha && Boolean(fichaCarrera), adjMalla = conMalla && Boolean(malla) && Boolean(carrera);
   const queAdjunto = [adjFicha && (canal === 'outlook' ? 'la ficha de la carrera (imagen)' : ''), adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ');
   const nombreCarrera = carrera?.nombre || '';
-  const lineaAdjunto = queAdjunto ? `📎 Te adjunto ${queAdjunto}${nombreCarrera ? ` de *${nombreCarrera}*` : ''}.` : '';
-  const texto = soloAdjuntos && (adjFicha || adjMalla)
+  const lineaAdjunto = queAdjunto ? `Te adjunto ${queAdjunto}${nombreCarrera ? ` de *${nombreCarrera}*` : ''}.` : '';
+  const textoConIconos = soloAdjuntos && (adjFicha || adjMalla)
     ? (canal === 'outlook'
       ? `Hola ${primerNombre(cli.nombre) || ''}:`.replace(' :', ':') + `\n\nTe adjunto ${[adjFicha && 'la ficha', adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ')}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma.${gen?.firmaTexto ? `\n\n${gen.firmaTexto}` : ''}`
-      : `${adjFicha && !adjMalla ? 'Te dejo la ficha' : adjMalla && !adjFicha ? 'Te dejo la malla curricular en PDF' : 'Te dejo la ficha y la malla curricular en PDF'}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma 📎`)
-    : editado !== null || !lineaAdjunto || textoSaludo.includes('📎 Te adjunto') ? textoSaludo
+      : `${adjFicha && !adjMalla ? 'Te dejo la ficha' : adjMalla && !adjFicha ? 'Te dejo la malla curricular en PDF' : 'Te dejo la ficha y la malla curricular en PDF'}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma.`)
+    : editado !== null || !lineaAdjunto || textoSaludo.includes('Te adjunto ') ? textoSaludo
       : gen?.firmaTexto && textoSaludo.includes(gen.firmaTexto) ? textoSaludo.replace(gen.firmaTexto, `${lineaAdjunto}\n\n${gen.firmaTexto}`) : `${textoSaludo}\n\n${lineaAdjunto}`;
 
+  // Sin emojis en nada de lo que lee el cliente (Eduardo, 29-12-2026); si lo editas a mano, se respeta tal cual.
+  const texto = editado !== null ? textoConIconos : sinEmojis(textoConIconos);
   // Ningún mensaje sale con un dato sin completar, ni siquiera editado a mano (Eduardo, 29-12-2026: llegó un asunto con «[carrera]»).
   const restos = datosSinCompletar(`${canal === 'outlook' ? (gen?.asunto ?? '') : ''}\n${texto}`);
   const bloqueo = bloqueoBase || (restos.length ? `Falta completar ${restos.join(', ')} en el mensaje antes de enviarlo.` : '');
