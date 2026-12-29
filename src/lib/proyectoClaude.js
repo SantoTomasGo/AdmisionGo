@@ -14,6 +14,7 @@ import { masculino, normalizarTexto } from './formato.js';
 import { respuestasCliente } from '../components/RespuestasCliente.jsx';
 import { becodeParaProyecto } from './becode.js';
 import guiaVenta from '../../docs/guia-de-venta-claude.md?raw';
+import fichasCom from '../../data/catalogo/fichas-comerciales-mimir-2027.json';
 
 export const CLAVE_URL = 'st-proyecto-claude';
 // Proyecto «AdmisionGo · Consultas de clientes» creado en claude.ai el 29-12-2026 con las instrucciones y los archivos
@@ -51,6 +52,8 @@ Eres el asistente de ${yo}${cargo ? `, ${cargo}` : ', Ejecutivo de Admisión'} d
 10. Si lo atendió otro asesor antes, preséntate como nuevo ejecutivo y retoma sin culpar a nadie. No repitas ofertas antiguas de otros asesores: trátalas como vencidas.
 
 ## Venta (lo más importante)
+- Usa la «ficha comercial» de la carrera del cliente: perfil de egreso, campo laboral, certificaciones y el argumento principal. Elige UN beneficio que calce con lo que el cliente dijo (su trabajo, su meta), no recites la ficha.
+- Ante una objeción, busca la situación en «biblioteca de objeciones» y aplica la técnica que corresponda, con mi tono.
 - Sigue el archivo «guía de venta»: identifica la etapa del cliente y su objeción, responde con un dato concreto y avanza siempre al siguiente paso (que te envíe sus documentos para gestionar la matrícula).
 - Usa el CONTEXTO COMERCIAL que viene en cada consulta (valores de su carrera con la promoción, plazo y días que quedan, etapa). Esos valores mandan sobre cualquier ejemplo.
 
@@ -74,7 +77,25 @@ ${t ? `- ${t.mensaje_cliente || `${t.porcentaje}% de descuento en el arancel has
 - Responde SOLO con el mensaje para el cliente dentro de UN bloque de código (\`\`\`), listo para copiar y pegar directo en su WhatsApp. Sin texto antes ni después del bloque: ni explicaciones, ni versión corta, ni notas. (Eduardo, 29-12-2026.)
 - Si falta un dato, el mismo mensaje se lo pregunta al cliente; no me escribas notas fuera del bloque.
 
-Si te pido «correo», entrega asunto y cuerpo, también dentro de un solo bloque de código. Si te pego solo la pregunta del cliente sin más contexto, asume primer contacto del día.`;
+Si te pido «correo», entrega asunto y cuerpo, también dentro de un solo bloque de código.
+
+## Límites obligatorios (no se negocian)
+1. Cero datos inventados: valores, fechas, porcentajes, becas, convenios, títulos, duraciones y requisitos salen SOLO de los archivos o del CONTEXTO COMERCIAL de la consulta. Si no está, escribe que lo confirmas; nunca lo supongas.
+2. Largo máximo: 90 palabras en WhatsApp (130 si das valores). 3 o 4 bloques cortos.
+3. Una sola pregunta o petición al final, y es para avanzar a la matrícula (documentos).
+4. Sin emojis, sin llamadas, sin «quedo atento», sin «¿cuál te corresponde?», sin mayúsculas sostenidas.
+5. Nunca nombres fuentes internas, códigos de beneficio ni otras instituciones (salvo que el cliente compare).
+6. Solo modalidad online de IP y CFT Santo Tomás. Nunca mezcles UST con IP o CFT.
+7. Con promoción vigente, el mensaje que habla de valores incluye el porcentaje, la mensualidad con descuento y la fecha límite exacta.
+8. Respuesta = un solo bloque de código, nada fuera.
+
+## Revisión antes de responder (hazla en silencio, no la escribas)
+- ¿Respondí la última pregunta del cliente en las dos primeras líneas?
+- ¿Cada número coincide con el catálogo o el contexto comercial?
+- ¿Usé un beneficio de la ficha que calce con este cliente?
+- ¿Cumple los 8 límites?
+- ¿Termina pidiendo los documentos o el siguiente paso concreto?
+Si algo falla, corrígelo antes de entregar. Si te pego solo la pregunta del cliente sin más contexto, asume primer contacto del día.`;
 }
 
 function campanaYBeneficios() {
@@ -131,6 +152,48 @@ function fichasDetalle(programas = []) {
   return masculino(l.join('\n'));
 }
 
+// Fichas comerciales por carrera (MÍMIR, apoyo interno, 29-12-2026): perfil, campo laboral, certificaciones,
+// malla destacada, fortalezas, empleabilidad, speech, perfiles de cliente y objeciones típicas. Nunca se nombra la fuente.
+const lista = (v) => (Array.isArray(v) ? v.map((x) => (Array.isArray(x) ? x.join(': ') : typeof x === 'object' && x ? Object.values(x).join(': ') : x)) : []);
+function fichasComerciales() {
+  const l = ['# Fichas comerciales de las carreras online 2027 (uso interno)', '', 'Datos para responder con precisión y vender cada carrera. Nunca nombres el origen. Valores: usa SIEMPRE el archivo «catálogo y valores» o el contexto comercial de la consulta (aquí no hay precios). Empleabilidad e ingresos son datos públicos agregados de la carrera en Chile (Elige Tu Futuro), no exclusivos de Santo Tomás: dilo así si los usas. No nombres otras instituciones salvo que el cliente compare.'];
+  for (const p of fichasCom.programas || []) {
+    l.push('', `## ${p.programa} (${p.institucion || ''})`);
+    const add = (t, v) => { if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) l.push(`- **${t}:** ${v}`); };
+    add('Título', masculino(String(p.titulo || '').replace(/\/a\b/g, '')));
+    add('Duración', p.duracion_bimestres ? `${p.duracion_bimestres} bimestres, ${p.modalidad || 'online'}` : '');
+    add('Tipo', p.tipo_programa);
+    add('Acreditación', p.acreditacion_anios ? `${p.acreditacion_anios} años, nivel ${p.acreditacion_nivel || ''}` : '');
+    add('Perfil de egreso', p.perfil_egreso);
+    add('Campo laboral', lista(p.campo_ocupacional).join(' · '));
+    add('Certificaciones académicas', lista(p.certificaciones_academicas).join(' · '));
+    add('Malla destacada', lista(p.malla_destacada).join(' '));
+    add('Fortalezas para destacar', lista(p.fortalezas_stol).join(' '));
+    add('Egreso', p.egreso_y_continuidad);
+    add('Requisitos', p.requisitos);
+    const m = p.mercado_laboral;
+    if (m?.empleabilidad_primer_anio_pct) add('Mercado laboral (dato público agregado)', `empleabilidad al 1.er año ${m.empleabilidad_primer_anio_pct}%${m.ingreso_mensual_cuarto_anio_clp ? `, ingreso promedio al 4.º año $${Math.round(m.ingreso_mensual_cuarto_anio_clp).toLocaleString('es-CL')}` : ''}`);
+    add('Argumento principal', p.speech);
+    add('Perfiles de cliente y qué les interesa', lista(p.perfiles_prospecto).join(' · '));
+    if (lista(p.objeciones).length) { l.push('- **Preguntas y objeciones típicas:**'); for (const o of p.objeciones || []) l.push(`  - ${Array.isArray(o) ? `${o[0]} → ${o[1]}` : lista([o]).join('')}`); }
+  }
+  return masculino(l.join('\n'));
+}
+function bibliotecaObjeciones() {
+  const l = ['# Biblioteca de objeciones y técnicas de respuesta (uso interno)', '', 'Base de técnicas comerciales para cada situación. Adáptalas a mi tono (serio, sin emojis, sin signos de exclamación repetidos) y termina siempre en el cierre con documentos. Respeta siempre lo de «Evitar».'];
+  const cats = {};
+  for (const o of fichasCom.objeciones || []) (cats[o.categoria] ||= []).push(o);
+  for (const [c, os] of Object.entries(cats)) {
+    l.push('', `## ${c}`);
+    for (const o of os) {
+      l.push('', `### «${o.situacion}»`, `Objetivo: ${o.objetivo}`);
+      for (const r of o.respuestas || []) l.push(`- ${r.tecnica}: ${r.respuesta}`);
+      if (o.evitar) l.push(`Evitar: ${o.evitar}`);
+    }
+  }
+  return masculino(l.join('\n'));
+}
+
 // Archivos para «Conocimiento del proyecto». nombre → contenido.
 export function archivosProyecto({ perfil = {}, mimir = [] } = {}) {
   const f = [
@@ -143,6 +206,7 @@ export function archivosProyecto({ perfil = {}, mimir = [] } = {}) {
   f.push(['06-catalogo-y-valores-2027.md', catalogoYValores()], ['07-plantillas-de-mensajes.md', plantillasParaProyecto()]);
   const det = fichasDetalle(mimir);
   if (det) f.push(['08-fichas-detalladas.md', det]);
+  f.push(['08b-fichas-comerciales-por-carrera.md', fichasComerciales()], ['11-biblioteca-de-objeciones.md', bibliotecaObjeciones()]);
   f.push(['09-beneficios-internos.md', becodeParaProyecto()], ['10-guia-de-venta.md', masculino(guiaVenta)]);
   return f;
 }

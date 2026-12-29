@@ -100,3 +100,9 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - El proyecto tiene el archivo **10-guia-de-venta.md**: etapas del cliente, respuestas a objeciones (precio, tiempo, desconfianza del online, «lo voy a pensar», convalidación), cierre siempre pidiendo documentos, urgencia solo con el plazo real de la promoción y ejemplos.
 - Cada consulta desde AdmisionGo lleva un **contexto comercial**: valores de la carrera del cliente con la promoción, días que quedan, etapa detectada en el chat y el siguiente paso de venta.
 - Si armaste tu proyecto antes, descarga de nuevo los archivos desde Guía → Proyecto de Claude y sube el 10.
+
+## Proyecto entrenado para vender (29-12-2026)
+
+- Nuevos archivos: **08b-fichas-comerciales-por-carrera.md** (38 carreras online: perfil, campo laboral, certificaciones, malla destacada, fortalezas, empleabilidad pública, argumento principal, perfiles de cliente y objeciones típicas) y **11-biblioteca-de-objeciones.md** (79 situaciones con técnicas de respuesta y qué evitar).
+- Las instrucciones traen **límites obligatorios** (sin datos inventados, máximo 90 palabras o 130 con valores, una sola pregunta de cierre, sin emojis ni llamadas, sin fuentes internas, promo con fecha exacta, solo un bloque para copiar) y una **revisión antes de responder**.
+- Para tu proyecto: Guía → Proyecto de Claude → descarga los archivos, sube 08b, 10 y 11, y pega las instrucciones nuevas.
