@@ -254,6 +254,17 @@
     if (accion === 'guardar') return responder({ ok: true });
     pedir({ tipo: 'st-recorrido', accion }, (r, err) => responder(r || { error: err || 'sin respuesta de la extensión' }));
   });
+  // 💾 Plantilla fija de los masivos (Eduardo, 29-12-2026): guarda la plantilla de WhatsApp Web o de correo en la
+  // configuración del masivo, para que venga elegida siempre (igual se puede cambiar en «Iniciar masivo»).
+  window.addEventListener('message', async (event) => {
+    if (event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'plantilla-fija') return;
+    const { canal, id = '' } = event.data;
+    const clave = canal === 'outlook' ? 'plantillaCorreo' : 'plantillaWsp';
+    if (!vigente()) return window.postMessage({ fuente: 'admision-st-ext', tipo: 'plantilla-fija-respuesta', ok: false, error: 'La extensión se actualizó: recarga esta página.' }, '*');
+    const r = await chrome.storage.local.get('admisiongoRecorridoConfig').catch(() => ({}));
+    await chrome.storage.local.set({ admisiongoRecorridoConfig: { ...(r.admisiongoRecorridoConfig || {}), [clave]: String(id) } }).catch(() => {});
+    window.postMessage({ fuente: 'admision-st-ext', tipo: 'plantilla-fija-respuesta', ok: true, canal, id }, '*');
+  });
   // Botón "Actualizar aplicación" de la web: fuerza la extensión a la última versión publicada.
   window.addEventListener('message', (event) => {
     if (event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'actualizar-todo') return;

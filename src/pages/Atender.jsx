@@ -1110,7 +1110,10 @@ export default function Atender() {
     <div className={`at con-guia${carrera && tipo === 'propuesta' ? ' at-cotizando' : ''}${neon ? ' at-con-neon' : ''}`}>
       {neon && <div className="at-masivo-aviso" role="status">
         <b>Masivo en pausa:</b> {plantillaId && plantillaId !== neon.inicial ? <>elegiste «{plantillaActiva?.nombre}».</> : <>este es el mensaje {neon.canal === 'outlook' ? 'de correo' : 'de WhatsApp'} que les llegará a los clientes (marco azul).</>} Ajusta lo que quieras con calma (plantilla, diseño, ficha). El masivo no parte desde aquí: lo confirmas en el CRM.
-        <button type="button" className="btn pri" onClick={volverAlCrm}>Listo, volver al CRM →</button>
+        <span className="at-masivo-botones">
+          {plantillaId && <button type="button" className="btn" title="Queda elegida en cada masivo. Igual puedes cambiarla en «Iniciar masivo»." onClick={() => { window.postMessage({ fuente: 'admision-st', tipo: 'plantilla-fija', canal, id: plantillaId }, '*'); avisar(`💾 Guardada: «${plantillaActiva?.nombre}» será la plantilla de ${canal === 'outlook' ? 'correo' : 'WhatsApp Web'} en cada masivo`); }}>💾 Guardar «{plantillaActiva?.nombre}» para siempre ({canal === 'outlook' ? 'correo' : 'WhatsApp'})</button>}
+          <button type="button" className="btn pri" onClick={volverAlCrm}>Listo, volver al CRM →</button>
+        </span>
       </div>}
       {params.get('auto') !== '1' && slotBarra && createPortal(<BuscadorEnviar lista={lista} elegir={elegirPost} />, slotBarra)}
       <header className={`at-cliente${params.get('flujo') === 'bandeja' ? ' con-volver' : ''}`}>{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}{params.get('flujo') === 'bandeja' && <button type="button" className="btn at-volver-bandeja" onClick={() => nav('/bandejas')} title="Vuelves al mismo lugar de la lista, con este cliente destacado">← Bandejas</button>}</header>

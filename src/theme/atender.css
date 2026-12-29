@@ -488,3 +488,5 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-copias .btn[aria-label] { min-width: 36px; padding: 6px 8px; font-size: 15px; justify-content: center; }
 .at-envio .at-acciones { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
 .at-envio .at-acciones .grande { padding: 0 14px; }
+.at-masivo-botones { display: flex; gap: 8px; flex-wrap: wrap; }
+.at-masivo-botones .btn:not(.pri) { background: #fff; color: #0B2545; }

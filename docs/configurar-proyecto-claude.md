@@ -185,3 +185,9 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 
 - En el cuadro **«Iniciar masivo»** del CRM está el paso **«Plantilla del mensaje»**, con una lista para WhatsApp Web y otra para el correo. Puedes cambiarla siempre, aunque ya la hayas elegido antes. «La que dejaste en AdmisionGo» usa la plantilla recordada en Enviar.
 - La lista se llena al abrir AdmisionGo al menos una vez.
+
+## 💾 Plantilla fija de los masivos (29-12-2026)
+
+- En **«Iniciar masivo»**, al lado de la plantilla de WhatsApp Web y de la de correo, el botón **💾 Guardar** la deja fija: viene elegida en cada masivo (queda en **💾 Guardada**).
+- En **Enviar**, el aviso **«Masivo en pausa»** tiene **💾 Guardar «plantilla» para siempre** para el canal que estás viendo.
+- Igual puedes cambiarla en cualquier masivo.
