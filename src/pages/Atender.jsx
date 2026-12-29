@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { catalogo, postulantes, propuestas, interacciones, perfil as perfilApi, modoLocal } from '../lib/datos.js';
 import '../theme/atender.css';
 import { useApp, EstadoDato } from '../components/comunes.jsx';
+import BeneficioCliente from '../components/BeneficioCliente.jsx';
 import Icono from '../components/Icono.jsx';
 import PanelGuia from '../components/PanelGuia.jsx';
 import BuscadorEnviar from '../components/BuscadorEnviar.jsx';
@@ -903,6 +904,7 @@ export default function Atender() {
           </div>
         )}
       </div>}
+      {valor && <BeneficioCliente promo={promoOn ? campana?.porcentaje : 0} hasta={promoOn && campana?.hasta ? fechaCorta(campana.hasta) : ''} carrera={carrera.nombre} nombre={primerNombre(cli.nombre) || ''} onAplicar={(n) => setCond({ ...cond, descArancel: String(n), promo: false })} />}
       {vigenciaUI}
       <div className="at-cotiza-paso"><span className="at-cotiza-n">2</span> Resultado</div>
       <div className="at-cotiza-res">

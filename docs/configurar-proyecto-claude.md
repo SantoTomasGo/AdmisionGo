@@ -79,3 +79,13 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - Cuando el cliente ya tiene claros carrera y valores, se piden los documentos: «Envíame por aquí tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media, y yo gestiono tu matrícula.» (en continuidad se agrega el certificado de título técnico con su concentración de notas).
 - No se ofrecen llamadas. Tono serio y profesional, sin caritas.
 - AdmisionGo no deja enviar ni copiar un mensaje que tenga un dato sin completar, como «[carrera]».
+
+## Becas, convenios y descuentos internos (29-12-2026)
+
+- En AdmisionGo, al abrir el cotizador aparece **«Beneficio del cliente»**: eliges el convenio, la beca o el descuento que declara el cliente (29 beneficios internos de la Sede Online) y te muestra requisitos, documentos y código Banner (solo para ti).
+- Lo compara con la promoción vigente: si **no es compatible, se aplica el mayor**. Por ejemplo, con la promo del 35%, a un convenio del 10% o del 20% le conviene más la promoción.
+- Botón **«Copiar respuesta para WhatsApp»**: arma el mensaje al cliente con el porcentaje, la comparación y el cierre pidiendo documentos.
+- Si el beneficio supera la promoción, botón **«Aplicar X% al cotizador»**.
+- Distingue bien el caso: Armada **funcionario activo 20%**, Armada **Capredena (retiro o pensionado) 10%**, Armada familiares 10%; Carabineros funcionarios 20%, familiares 10%; Ejército 10%; FACh 10%; MOP 10%; Arauco 15%; DGAC contado 15% / cuotas 10%; Sindicato BancoEstado 20% / familiares 10%.
+- Son porcentajes de referencia (Manual Online 2025): confirma el de 2027 con Admisión antes de prometerlo. Al cliente nunca se le nombra la fuente ni el código.
+- Guía → Respuestas → **«Convenios»** tiene un mensaje general para preguntar el caso del cliente.

@@ -12,6 +12,7 @@ import { guiaParaCliente } from './guiaCliente.js';
 import { tramoVigente, fechaCorta } from './campana.js';
 import { masculino } from './formato.js';
 import { respuestasCliente } from '../components/RespuestasCliente.jsx';
+import { becodeParaProyecto } from './becode.js';
 
 export const CLAVE_URL = 'st-proyecto-claude';
 // Proyecto «AdmisionGo · Consultas de clientes» creado en claude.ai el 29-12-2026 con las instrucciones y los archivos
@@ -138,6 +139,7 @@ export function archivosProyecto({ perfil = {}, mimir = [] } = {}) {
   f.push(['06-catalogo-y-valores-2027.md', catalogoYValores()], ['07-plantillas-de-mensajes.md', plantillasParaProyecto()]);
   const det = fichasDetalle(mimir);
   if (det) f.push(['08-fichas-detalladas.md', det]);
+  f.push(['09-beneficios-internos.md', becodeParaProyecto()]);
   return f;
 }
 

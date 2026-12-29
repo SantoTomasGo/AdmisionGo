@@ -1,0 +1,751 @@
+{
+ "_procedencia": {
+  "fuente": "MÍMIR · BECODE (Manual Online 2025 v1.0.25, entregado como vigente por Coordinación)",
+  "url": "https://mimir-stol.victoracosta83.workers.dev/#becode",
+  "fecha_consulta": "2026-12-29",
+  "estado": "secundario",
+  "nota": "Porcentajes y códigos de referencia interna. Confirmar aplicación 2027, requisitos y vigencia antes de ofrecer o cotizar. No implica aprobación del beneficio. Nunca mencionar MÍMIR al cliente.",
+  "regla_compatibilidad": "Si los descuentos son compatibles se aplican en cascada sobre el mismo arancel; si ambos son incompatibles, se considera el mayor (manual).",
+  "decision_ejecutivo": "29-12-2026 (Eduardo): con promoción de campaña vigente y beneficio no compatible, se aplica el mayor; se explica al cliente que le conviene más la promoción."
+ },
+ "beneficios": [
+  {
+   "codigo": "B003",
+   "nombre": "Mejor egresado Colegio Santo Tomás",
+   "tipo": "Beca",
+   "porcentaje": 90,
+   "detalle": "90%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Acreditar ser el mejor alumno egresado de Colegio “Santo Tomás”.",
+    "Tener postulación FUAS (validar período vigente)"
+   ],
+   "documentos": [
+    "Certificado Original de Concentración de Notas de Enseñanza Media.",
+    "Certificado o Resolución que indique la asignación de la Beca Mejor Egresado Colegio “Santo Tomás”, emitido por el colegio."
+   ],
+   "renovacion": [
+    "Renovable por un nuevo año académico, teniendo como límite la duración formal de la carrera.",
+    "Avance Académico igual al 100% de las asignaturas inscritas anualmente."
+   ],
+   "banner": [
+    "CFT Online: OBA6",
+    "IPST Online: QBA6"
+   ]
+  },
+  {
+   "codigo": "B095",
+   "nombre": "Premio Sello Santo Tomás",
+   "tipo": "Beca",
+   "porcentaje": 100,
+   "detalle": "100%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser el mejor alumno de la sede en cuanto a resultados académicos, competencias y compromiso con la Institución.",
+    "Ser alumno regular que estudie una carrera en Centro de Formación Técnica o Instituto Profesional online.",
+    "Promedio ponderado mayor o igual a 5,0 y no haber reprobado ninguna asignatura durante su vida académica.",
+    "Constituirse como un referente para su pares y profesores en el ámbito del liderazgo y el servicio.",
+    "Participar o haber participado en proyectos de responsabilidad social o de compromiso activo con la Institución (Centro de alumnos, Federación de estudiantes, pastoral, trabajos voluntarios de invierno – verano, etc.)",
+    "Dado que se trata del mejor alumno, sólo se considerará un estudiante por sede y por institución al año, como máximo."
+   ],
+   "documentos": [
+    "Certificado académico donde se presente el promedio ponderado de notas de la carrera mayor o igual a 5,0, y las asignaturas cursadas históricas con su estado de aprobación.",
+    "Resolución emitida por sede para la aplicación del beneficio."
+   ],
+   "renovacion": [
+    "Este beneficio no es renovable."
+   ],
+   "banner": [
+    "CFT Online: OBD2",
+    "IPST Online: QBD2"
+   ]
+  },
+  {
+   "codigo": "B099",
+   "nombre": "Beca Rectoría",
+   "tipo": "Beca",
+   "porcentaje": null,
+   "detalle": "Desde un 10% hasta un 100%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Resolución dictada por el Rector de cada sede.",
+    "Alumnos nuevos: Acreditar una NEM (Promedio de Notas de Enseñanza Media) igual o mayor a 5,00.",
+    "Alumnos antiguos: no deben tener más de 1 asignatura reprobada en los 2 últimos semestres cursados y un promedio de notas igual o mayor que 4,50 en los 2 últimos semestres cursados.",
+    "La sede puede solicitar algún requisito adicional para focalizar a los beneficiados, tal como el requisito de no poseer Becas Mineduc o Crédito CAE (opcional).",
+    "Postular al FUAS en el año en curso."
+   ],
+   "documentos": [
+    "Certificado Original de Concentración de Notas de Enseñanza Media y/o avance académico."
+   ],
+   "renovacion": [
+    "No renovable, sin embargo, el alumno puede postular nuevamente al beneficio."
+   ],
+   "banner": [
+    "CFT Online: OBD5",
+    "IPST Online: QBD5"
+   ]
+  },
+  {
+   "codigo": "B105",
+   "nombre": "Fallecimiento sostenedor o progenitor",
+   "tipo": "Beca",
+   "porcentaje": null,
+   "detalle": "Fallecimiento sostenedor: 100% IP o CFT online. Fallecimiento progenitor no sostenedor: 50% IP o CFT online.",
+   "compatible": true,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Encontrarse afectado por alguna de las siguientes situaciones: fallecimiento del sostenedor o del progenitor no sostenedor y, que el hecho cause efectivamente un menoscabo en la situación socioeconómica del alumno.",
+    "Estar con matrícula vigente.",
+    "No tener sanciones disciplinarias.",
+    "Estar al día en pago de colegiatura.",
+    "No tener deudas con la institución ni financieras ni de biblioteca.",
+    "Descargar los decretos de cada Institución aquí."
+   ],
+   "documentos": [
+    "Certificado de defunción del sostenedor o progenitor no sostenedor.",
+    "Informe Social de situación socioeconómica en cualquiera de ambos eventos vía Aplicación Forms.",
+    "Certificado médico (en caso de suspensión de estudios)."
+   ],
+   "renovacion": [
+    "Renovable por un nuevo año académico, teniendo como límite la duración de la carrera según plan de estudios.",
+    "Cumplir con la aprobación de al menos un 60% de la totalidad de las asignaturas cursadas y evaluadas durante el año en que se le otorgó o renovó la beca y los años sucesivos.",
+    "Acreditar condición socioeconómica con Informe Social.",
+    "No tener sanciones disciplinarias.",
+    "No realizar cambio de carrera."
+   ],
+   "banner": [
+    "CFT Online: OBD7",
+    "IPST Online: QBD7"
+   ]
+  },
+  {
+   "codigo": "BNEM",
+   "nombre": "Beca Rendimiento Escolar",
+   "tipo": "Beca",
+   "porcentaje": 20,
+   "detalle": "20%",
+   "compatible": false,
+   "carreras": "Técnicas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Alumnos nuevos, que acrediten contar con un promedio NEM (Notas de Enseñanza Media) mayor o igual que 6,5 y, que se matriculen en una carrera técnica del CFT o IP y Postular al FUAS para el año académico actual.",
+    "Postular al FUAS en el año en curso."
+   ],
+   "documentos": [
+    "Certificado Original de Concentración de Notas de Enseñanza Media."
+   ],
+   "renovacion": [
+    "Renovable por un nuevo año académico, teniendo como límite la duración formal de la carrera.",
+    "Cumplir con máximo 1 asignatura reprobada en el año académico anterior a la renovación.",
+    "Cumplir con un promedio de notas igual o superior a 5,50 en el año académico anterior al período de renovación.",
+    "Estar matriculado en la misma carrera en la que se originó la asignación del beneficio."
+   ],
+   "banner": [
+    "CFT Online: OBA3",
+    "IPST Online: QBA3"
+   ]
+  },
+  {
+   "codigo": "B071",
+   "nombre": "Deportista destacado (admisión)",
+   "tipo": "Beca",
+   "porcentaje": null,
+   "detalle": "Alumnos de primer año: Deportista Elite (alto rendimiento): 100% Deportista Nacional: 70% Deportista Destacado: 50%.",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Acreditar ser Deportista de Alto Rendimiento y que tenga figuración regional, nacional o internacional.",
+    "Postular al FUAS para el año académico en curso."
+   ],
+   "documentos": [
+    "Fotografía postulante tamaño carnet.",
+    "CV deportivo en formato “Santo Tomás”, firmado por Club Federado.",
+    "Ficha de postulación Beca Deportiva.",
+    "Carta del club que acredite condición de deportista destacado.",
+    "Documento del club que acredite libertad de acción para representación deportiva en “Santo Tomás” (pase).",
+    "Certificado médico de salud, acreditando que el alumno puede realizar deporte o actividad física.",
+    "Todos los documentos anteriores deberán ser presentados al Director de Asuntos Estudiantiles de la sede de la carrera, para que éste envíe la documentación al Comité Deportivo Nacional, que seleccionará a los alumnos beneficiarios."
+   ],
+   "renovacion": [
+    "Aprobar al menos el 75% de las asignaturas inscritas en el año.",
+    "Informe de DAE que acredite una participación en la selección deportiva correspondiente.",
+    "Mantener condición de deportista destacado y activo con 75% de participación en entrenamientos y partidos oficiales.",
+    "Mantener condición de alumno regular.",
+    "Comportamiento adecuado en todas las actividades deportivas y académicas."
+   ],
+   "banner": [
+    "CFT Online: OBB6",
+    "IPST Online: QBB6"
+   ]
+  },
+  {
+   "codigo": "B072",
+   "nombre": "Deportista destacado (curso superior)",
+   "tipo": "Beca",
+   "porcentaje": 25,
+   "detalle": "25%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser parte de las selecciones de “Santo Tomás”.",
+    "Contar con un 75% de aprobación de las asignaturas inscritas en el año académico anterior.",
+    "No ser beneficiario de otro beneficio interno “Santo Tomás”.",
+    "Postular al FUAS en el año en curso."
+   ],
+   "documentos": [],
+   "renovacion": [],
+   "banner": [
+    "CFT Online: OBB7",
+    "IPST Online: QBB7"
+   ]
+  },
+  {
+   "codigo": "B073",
+   "nombre": "Deportista alto rendimiento (curso superior)",
+   "tipo": "Beca",
+   "porcentaje": 70,
+   "detalle": "70%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Acreditar ser Deportista de Alto Rendimiento y que tenga figuración regional, nacional o internacional.",
+    "Postular al FUAS en el año en curso."
+   ],
+   "documentos": [
+    "Fotografía postulante tamaño carnet.",
+    "CV deportivo en formato “Santo Tomás”, firmado por Club Federado.",
+    "Ficha de postulación Beca Deportiva.",
+    "Carta del club que acredite condición de deportista destacado.",
+    "Documento del club que acredite libertad de acción para representación deportiva en “Santo Tomás” (pase).",
+    "Certificado médico de salud, acreditando que el alumno puede realizar deporte o actividad física.",
+    "Todos los documentos anteriores deberán ser presentados a la Dirección de Asuntos Estudiantiles de la sede, para que ésta envíe la documentación al Comité Deportivo Nacional que seleccionará a los alumnos beneficiarios."
+   ],
+   "renovacion": [
+    "Los requisitos para los alumnos que pueden renovar son:",
+    "Cumplir con los requisitos de admisión de la carrera.",
+    "Ser seleccionado o preseleccionado nacional o regional y participar activamente en las ligas federadas oficiales.",
+    "Deportista activo.",
+    "Cada club debe acreditar el CV deportivo y entregar un pase de libertad de acción del alumno.",
+    "No tener antecedentes de conductas antideportivas en su historial.",
+    "Aprobar al menos el 75% de las asignaturas inscritas en el año.",
+    "Informe de DAE que acredite una participación en la selección deportiva correspondiente."
+   ],
+   "banner": [
+    "CFT Online: OBB8",
+    "IPST Online: QBB8"
+   ]
+  },
+  {
+   "codigo": "BMAT 8",
+   "nombre": "Beca matrícula (renovación)",
+   "tipo": "Beca",
+   "porcentaje": null,
+   "detalle": "El beneficio cubre desde un 0 al 100% del costo de la matrícula establecida según carrera de IP o CFT online.",
+   "compatible": true,
+   "carreras": "Carreras seleccionadas por admisión",
+   "aplica_a": "Matrícula",
+   "requisitos": [
+    "Consultar con DAFA la condición específica de asignación; el encabezado del manual y la sección de renovación no son consistentes."
+   ],
+   "documentos": [],
+   "renovacion": [
+    "Beneficio no renovable, válido solo para el año de ingreso a la carrera."
+   ],
+   "banner": [
+    "CFT Online: TBF2",
+    "IPST Online: PBF2"
+   ]
+  },
+  {
+   "codigo": "C004",
+   "nombre": "Carabineros – familiares",
+   "tipo": "Convenio",
+   "porcentaje": 10,
+   "detalle": "10%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser hijo o cónyuge de Carabineros de Chile en servicio activo o en retiro.",
+    "Mantener la condición que dio origen al beneficio."
+   ],
+   "documentos": [
+    "Documento emitido por el superior jerárquico o Dirección de Bienestar sobre la condición de Carabinero en servicio activo o en retiro. No es suficiente presentar credencial.",
+    "Acreditar el parentesco con certificado de nacimiento donde aparece el nombre de los padres.",
+    "Certificado de matrimonio en el caso de ser cónyuge del funcionario."
+   ],
+   "renovacion": [
+    "Estar cursando la carrera dentro de la duración formal de la misma."
+   ],
+   "banner": [
+    "CFT Online: ONA1",
+    "IPST Online: QNA1"
+   ]
+  },
+  {
+   "codigo": "C005",
+   "nombre": "Carabineros – funcionarios",
+   "tipo": "Convenio",
+   "porcentaje": 20,
+   "detalle": "20%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser funcionario de Carabineros de Chile en servicio activo o en retiro.",
+    "Mantener la condición que dio origen al beneficio."
+   ],
+   "documentos": [
+    "Certificado emitido por el superior jerárquico o la Dirección de Bienestar de la Institución. No es suficiente presentar credencial."
+   ],
+   "renovacion": [
+    "Estar cursando la carrera dentro de la duración formal de la misma."
+   ],
+   "banner": [
+    "CFT Online: ONA2",
+    "IPST Online: QNA2"
+   ]
+  },
+  {
+   "codigo": "C009",
+   "nombre": "Ministerio de Obras Públicas",
+   "tipo": "Convenio",
+   "porcentaje": 10,
+   "detalle": "10%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser socio del Servicio de Bienestar del Ministerio de Obras Públicas, o carga reconocida de éste."
+   ],
+   "documentos": [
+    "Documento que acredite calidad de socio, preparado por las Asistentes Sociales del Servicio Regional de Bienestar M.O.P.",
+    "Certificado que acredite calidad de carga familiar."
+   ],
+   "renovacion": [
+    "Se renueva automáticamente por la duración formal de la carrera."
+   ],
+   "banner": [
+    "CFT Online: ONA4",
+    "IPST Online: QNA4"
+   ]
+  },
+  {
+   "codigo": "C029",
+   "nombre": "Fuerza Aérea de Chile",
+   "tipo": "Convenio",
+   "porcentaje": 10,
+   "detalle": "10%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Hijo, cónyuge (incluyendo con estado civil de Conviviente Civil) y/o funcionario de la Fuerza Aérea de Chile en servicio activo."
+   ],
+   "documentos": [
+    "Certificado emitido por la División de Bienestar Social FACH, en el que conste su nexo con la Fuerza Aérea. No es suficiente presentar credencial.",
+    "En caso de ser hijo o cónyuge, certificado que acredite parentesco."
+   ],
+   "renovacion": [
+    "Certificado emitido por la División de Bienestar Social FACH que certifique que mantiene la condición de funcionario en servicio activo.",
+    "Permanecer dentro de la duración formal de la carrera."
+   ],
+   "banner": [
+    "CFT Online: ONA7",
+    "IPST Online: QNA7"
+   ]
+  },
+  {
+   "codigo": "C037",
+   "nombre": "Sindicato BancoEstado – funcionarios",
+   "tipo": "Convenio",
+   "porcentaje": 20,
+   "detalle": "20%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Funcionario afiliado al Sindicato de funcionario del Banco Estado."
+   ],
+   "documentos": [
+    "Certificado que acredite calidad de socio del sindicato."
+   ],
+   "renovacion": [
+    "Certificado que acredite permanencia en el Sindicato de funcionarios de Banco Estado."
+   ],
+   "banner": [
+    "CFT Online: ONB0",
+    "IPST Online: QNB0"
+   ]
+  },
+  {
+   "codigo": "C041",
+   "nombre": "Sindicato BancoEstado – familiares",
+   "tipo": "Convenio",
+   "porcentaje": 10,
+   "detalle": "10%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser hijo o cónyuge (incluyendo con estado civil de Conviviente Civil) de afiliado al Sindicato de Banco Estado."
+   ],
+   "documentos": [
+    "Certificado que acredite calidad de socio del sindicato.",
+    "Certificado que acredite parentesco."
+   ],
+   "renovacion": [
+    "Certificado que acredite permanencia de socio en Sindicato de funcionarios de Banco Estado."
+   ],
+   "banner": [
+    "CFT Online: ONB1",
+    "IPST Online: QNB1"
+   ]
+  },
+  {
+   "codigo": "C053",
+   "nombre": "Ejército de Chile",
+   "tipo": "Convenio",
+   "porcentaje": 10,
+   "detalle": "10%",
+   "compatible": false,
+   "carreras": "Todas, exceptuando carreras de la Salud",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser personal en servicio activo o en condición de retiro, hijo o cónyuge (incluyendo con estado civil de Conviviente Civil)."
+   ],
+   "documentos": [
+    "Certificado emitido por la Dirección de Bienestar Social. No es suficiente presentar credencial.",
+    "En caso de hijo o cónyuge, certificado que acredite parentesco."
+   ],
+   "renovacion": [
+    "Estar estudiando dentro de la duración formal de la carrera"
+   ],
+   "banner": [
+    "CFT Online: ONB3",
+    "IPST Online: QNB3"
+   ]
+  },
+  {
+   "codigo": "C178",
+   "nombre": "Armada – funcionarios",
+   "tipo": "Convenio",
+   "porcentaje": 20,
+   "detalle": "20%",
+   "compatible": false,
+   "carreras": "Todas, exceptuando carreras del Área de Salud",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser funcionario activo de la Armada."
+   ],
+   "documentos": [
+    "Certificado de la repartición a la que pertenece, que certifique que es funcionario activo. No es suficiente presentar credencial."
+   ],
+   "renovacion": [
+    "Certificado de la repartición a la que pertenece, que dé cuenta que sigue siendo funcionario activo."
+   ],
+   "banner": [
+    "CFT Online: ONF6",
+    "IPST Online: QNF6"
+   ]
+  },
+  {
+   "codigo": "C182",
+   "nombre": "Armada – Capredena",
+   "tipo": "Convenio",
+   "porcentaje": 10,
+   "detalle": "10%",
+   "compatible": false,
+   "carreras": "Se exceptúan carreras del Área de la Salud",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser funcionario en retiro o jubilado de la Armada, pensionados en Capredena."
+   ],
+   "documentos": [
+    "Una copia de su última papeleta de sueldo como imponente en Capredena."
+   ],
+   "renovacion": [
+    "Renovación automática por la duración formal de la carrera."
+   ],
+   "banner": [
+    "CFT Online: ONF7",
+    "IPST Online: QNF7"
+   ]
+  },
+  {
+   "codigo": "C183",
+   "nombre": "Empresa Arauco",
+   "tipo": "Convenio",
+   "porcentaje": 15,
+   "detalle": "15%",
+   "compatible": false,
+   "carreras": "Se exceptúan carreras del Área de la Salud",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser trabajador de Celulosa Arauco – Constitución, hijo y/o cónyuge, incluyendo con estado civil de Conviviente Civil de éste."
+   ],
+   "documentos": [
+    "Certificado emitido por RRHH de empresa Arauco que acredite ser trabajador vigente de la misma.",
+    "En caso de hijo o cónyuge, certificado que acredite parentesco."
+   ],
+   "renovacion": [
+    "Presentar documento que acredite calidad de trabajador emitido por RRHH de la empresa."
+   ],
+   "banner": [
+    "CFT Online: ONF8",
+    "IPST Online: QNF8"
+   ]
+  },
+  {
+   "codigo": "C189",
+   "nombre": "Armada – familiares",
+   "tipo": "Convenio",
+   "porcentaje": 10,
+   "detalle": "10%",
+   "compatible": false,
+   "carreras": "Todas, exceptuando carreras del Área de Salud",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser hijo y/o cónyuge (incluyendo con estado civil de Conviviente Civil), de funcionario de la Armada."
+   ],
+   "documentos": [
+    "Certificado de la repartición a la que pertenece emitido por RRHH. No es suficiente presentar credencial.",
+    "Certificado que acredite parentesco, en caso de hijo o cónyuge."
+   ],
+   "renovacion": [
+    "Certificado de la repartición a la que pertenece."
+   ],
+   "banner": [
+    "CFT Online: ONG3",
+    "IPST Online: QNG3"
+   ]
+  },
+  {
+   "codigo": "C064",
+   "nombre": "DGAC – pago contado",
+   "tipo": "Convenio",
+   "porcentaje": 15,
+   "detalle": "15%",
+   "compatible": false,
+   "carreras": "Todas (no incluye Área Salud)",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser funcionario o empleado activo en la Institución."
+   ],
+   "documentos": [
+    "Certificado que indique la calidad de funcionario o empleado activo en la Institución, emitido por el área de RRHH."
+   ],
+   "renovacion": [
+    "Estar dentro de la duración formal de la carrera."
+   ],
+   "banner": [
+    "CFT Online: ONB8",
+    "IPST Online: QNB8"
+   ]
+  },
+  {
+   "codigo": "C066",
+   "nombre": "DGAC – pago en cuotas",
+   "tipo": "Convenio",
+   "porcentaje": 10,
+   "detalle": "10%",
+   "compatible": false,
+   "carreras": "Todas (no incluye Área Salud)",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Ser funcionario o empleado activo en la Institución."
+   ],
+   "documentos": [
+    "Certificado que indique la calidad de funcionario o empleado activo en la Institución, emitido por el área de RRHH."
+   ],
+   "renovacion": [
+    "Estar dentro de la duración formal de la carrera."
+   ],
+   "banner": [
+    "CFT Online: ONC0",
+    "IPST Online: QNC0"
+   ]
+  },
+  {
+   "codigo": "D037",
+   "nombre": "Hermano estudiante Santo Tomás",
+   "tipo": "Descuento",
+   "porcentaje": 10,
+   "detalle": "10%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Que el hermano sea alumno regular de alguna de las instituciones de Educación Superior de “Santo Tomás”."
+   ],
+   "documentos": [
+    "Certificado de matrícula del hermano inscrito previamente en “Santo Tomás”, por el cual se le entregará el beneficio, las cuales serán recibidas vía formulario. (Aplicación Forms)",
+    "Certificado de nacimiento de ambos hermanos, con nombre de los padres."
+   ],
+   "renovacion": [
+    "Que ambos sigan siendo alumnos regulares matriculados en “Santo Tomás”."
+   ],
+   "banner": [
+    "CFT Online: ODA5",
+    "IPST Online: QDA5"
+   ]
+  },
+  {
+   "codigo": "D038",
+   "nombre": "Egresado colegio ST – tres años",
+   "tipo": "Descuento",
+   "porcentaje": 10,
+   "detalle": "10%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Egresados de Colegio “Santo Tomás”."
+   ],
+   "documentos": [
+    "Licencia de Enseñanza Media."
+   ],
+   "renovacion": [
+    "Renovación automática por la duración formal de la carrera."
+   ],
+   "banner": [
+    "CFT Online: ODA6",
+    "IPST Online: QDA6"
+   ]
+  },
+  {
+   "codigo": "D039",
+   "nombre": "Egresado colegio ST – cuatro años o más",
+   "tipo": "Descuento",
+   "porcentaje": 15,
+   "detalle": "15%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Egresados de Colegio “Santo Tomás”."
+   ],
+   "documentos": [
+    "Licencia de Enseñanza Media."
+   ],
+   "renovacion": [
+    "Renovación automática por la duración formal de la carrera."
+   ],
+   "banner": [
+    "CFT Online: ODA7",
+    "IPST Online: QDA7"
+   ]
+  },
+  {
+   "codigo": "D072",
+   "nombre": "Pago contado posterior a matrícula",
+   "tipo": "Descuento",
+   "porcentaje": 3,
+   "detalle": "3%",
+   "compatible": true,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Estar matriculado.",
+    "Pagar la totalidad del arancel en una sola cuota posterior a la matrícula."
+   ],
+   "documentos": [],
+   "renovacion": [
+    "No es renovable."
+   ],
+   "banner": [
+    "CFT Online: ODB2",
+    "IPST Online: QDB2"
+   ]
+  },
+  {
+   "codigo": "D135",
+   "nombre": "Egresados o titulados – segunda carrera",
+   "tipo": "Descuento",
+   "porcentaje": 15,
+   "detalle": "15%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Contar con el estado de egresado o titulado de una de las carreras de “Santo Tomás”."
+   ],
+   "documentos": [
+    "Certificado de egreso o título."
+   ],
+   "renovacion": [
+    "Renovable por la duración formal de la carrera."
+   ],
+   "banner": [
+    "CFT Online: ODE1",
+    "IPST Online: QDE1"
+   ]
+  },
+  {
+   "codigo": "PPGO",
+   "nombre": "Pago contado al matricularse",
+   "tipo": "Descuento",
+   "porcentaje": 3,
+   "detalle": "3%",
+   "compatible": true,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Estar matriculado."
+   ],
+   "documentos": [],
+   "renovacion": [
+    "No es renovable."
+   ],
+   "banner": [
+    "CFT Online: ODPC",
+    "IPST Online: QDPC"
+   ]
+  },
+  {
+   "codigo": "CPN01",
+   "nombre": "Cupón de pago Admisión",
+   "tipo": "Descuento",
+   "porcentaje": null,
+   "detalle": "5% - 25%",
+   "compatible": false,
+   "carreras": "Todas",
+   "aplica_a": "Arancel",
+   "requisitos": [
+    "Haber manifestado el interés por matricularse en la carrera afecta al código.",
+    "Estar en las listas generadas vía nomina masiva de admisión para la aplicación del código.",
+    "Dependiendo del avance del proceso y el año de éste, las carreras que pueden ser consideradas para este descuento, deben cumplir con alguno de los siguientes requisitos:",
+    "▪ Llevar un bajo porcentaje de avance en el cumplimiento de su meta, en comparación con otras carreras del mismo tipo.",
+    "▪ Estar con un número de matrículas bajo el umbral de cierre definido en el contrato de prestación de servicios.",
+    "▪ Haber sido considerada, por su historial, de bajo cumplimiento de la meta en períodos anteriores.",
+    "▪ Ser una carrera nueva o estar en alguna área que, la institución, desea potenciar."
+   ],
+   "documentos": [],
+   "renovacion": [
+    "No es renovable."
+   ],
+   "banner": [
+    "CFT Online 5%: ODQ3",
+    "CFT Online 10%: ODQ2",
+    "CFT Online 15%: ODQ1",
+    "CFT Online 20%: ODQ4",
+    "CFT Online 25%: ODQ5",
+    "IPST Online 5%: QDQ3",
+    "IPST Online 10%: QDQ2",
+    "IPST Online 15%: QDQ1",
+    "IPST Online 20%: QDQ4",
+    "IPST Online 25%: QDQ5"
+   ]
+  }
+ ]
+}

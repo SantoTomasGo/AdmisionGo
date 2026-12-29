@@ -898,3 +898,13 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .cc .cc-alt small { color: var(--texto-suave, #5c666f); white-space: nowrap; }
 .at-claude-destinos { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 @media (max-width: 760px) { .cc .cc-alt { grid-template-columns: 1fr; } }
+
+/* Beneficio del cliente en el cotizador (29-12-2026) */
+.at-benef { margin-top: 10px; padding: 10px; border: 1px solid var(--borde, #d7e3e0); border-radius: 10px; background: #f6faf9; }
+.at-benef h4 { margin: 0 0 6px; font-size: 13px; }
+.at-benef select { width: 100%; }
+.at-benef-res { margin: 8px 0 4px; font-size: 13px; font-weight: 600; color: #00362F; }
+.at-benef-res.promo { color: #008272; }
+.at-benef-res.beneficio, .at-benef-res.cascada { color: #F26549; }
+.at-benef ul { margin: 4px 0 6px 18px; padding: 0; }
+.at-benef-acc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }

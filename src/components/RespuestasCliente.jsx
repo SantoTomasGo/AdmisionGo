@@ -77,6 +77,17 @@ export function respuestasCliente({ ejecutivo = '' } = {}) {
       texto: 'La modalidad online está pensada para quienes trabajan 💪 Las clases son *asincrónicas*: avanzas en tus horarios. Las sesiones en vivo son optativas y *quedan grabadas*. Lo importante es reservar tu tiempo y cumplir las fechas. ¿Revisamos juntos la carga de tu carrera?',
     },
     {
+      id: 'convenios', t: 'Convenios', fuente: 'BECODE (secundaria, Manual Online 2025): confirmar % 2027. Detalle y comparación con la promo en el cotizador → Beneficio del cliente.',
+      texto: [
+        'Santo Tomás tiene *convenios de descuento en el arancel* con instituciones como Carabineros, Ejército, Armada (funcionarios, pensionados Capredena y familiares), Fuerza Aérea, MOP, DGAC, Sindicato BancoEstado y Empresa Arauco.',
+        '',
+        'Indícame cuál es tu caso (funcionario activo, en retiro o familiar) y te confirmo el descuento que aplica y cómo se compara con la promoción vigente.',
+        ...(of ? ['', `🎯 ${of}`] : []),
+        '',
+        '¿Comenzamos tu proceso de matrícula? Te guío paso a paso.',
+      ].join('\n'),
+    },
+    {
       id: 'convalidacion', t: 'Convalidación / homologación', fuente: 'Guía 3.3 y 3.5 (oficial) · formato interno de Admisión 29-12-2026',
       texto: [
         'Si vienes de otra institución, puedes postular por *curso superior* y solicitar que te *convaliden u homologuen asignaturas* 📄',
