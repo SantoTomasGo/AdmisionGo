@@ -728,7 +728,7 @@ export default function Atender() {
     const html = paraOutlook((await imagenesEnLinea(htmlVista(logoCopia))).replace(/^[\s\S]*?<body[^>]*>|<\/body>[\s\S]*$/gi, ''));
     const ok = await copiarHtml(html, textoLimpio(texto));
     if (!ok) return avisar('No se pudo copiar. Revisa el permiso del portapapeles.');
-    avisar('Copiado con formato. Pégalo en Outlook (app o web) con Ctrl+V. Cuando lo envíes, presiona «Ya lo envié».' + notaAdj());
+    avisar('Copiado con formato. Pégalo en Outlook (app o web) con Ctrl+V. Cuando lo envíes, presiona «Ya lo respondí · tipificar en CRM».' + notaAdj());
     setPorTipificar(true);
   }
   // Como imagen: PNG de la vista previa, para pegarlo en el correo.
@@ -1224,7 +1224,7 @@ export default function Atender() {
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
         {canal === 'outlook' && !celular && <span className="at-copiar-txt">Copiar:</span>}
         {canal === 'outlook' && !celular && <button type="button" className="btn grande at-responder" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarRespuesta)} title="Igual a la vista previa (banner, tabla y negritas), para responder o pegar en Outlook y Outlook web"><Icono n="copiar" t={16} /> Con formato</button>}
-        {canal === 'outlook' && !celular && porTipificar && <button type="button" className="btn pri at-ya-envie" disabled={ocupado} onClick={accion(async () => { setPorTipificar(false); await tipificarCorreo(); })} title="Registra el correo y lo tipifica en el CRM">✓ Ya lo envié · tipificar</button>}
+        {canal === 'outlook' && !celular && porTipificar && <button type="button" className="btn pri at-ya-envie" disabled={ocupado} onClick={accion(async () => { setPorTipificar(false); await tipificarCorreo(); })} title="Cuando ya respondiste en Outlook web: la extensión busca el lead en el CRM, lo tipifica (Contactado · Correo) y pega este correo como nota de la gestión">✓ Ya lo respondí · tipificar en CRM</button>}
         {canal === 'outlook' && !celular && <span className="at-copias"><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoImagen)} title="Copia la vista previa del correo como una sola imagen, para pegarla donde no se aceptan correos con formato"><Icono n="copiar" t={16} /> Como imagen</button><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoTexto)} title="Copia solo el texto, sin asteriscos ni formato, por si el programa no acepta el formato"><Icono n="documento" t={16} /> Texto simple</button></span>}
         </div>
       </div>

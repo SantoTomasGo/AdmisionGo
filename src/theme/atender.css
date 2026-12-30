@@ -532,3 +532,6 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-cotizar-zona .at-cotizar-btn { width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1.5px solid #008272; border-radius: 8px; background: #fff; color: #004F45; font: 600 14px Roboto, sans-serif; cursor: pointer; }
 .at-cotizar-zona .at-cotizar-btn:hover { background: #004F45; border-color: #004F45; color: #fff; }
 .at-cotizar-zona .at-cotizar-btn:focus-visible { outline: 2px solid #009C88; outline-offset: 2px; }
+/* «Ya lo respondí · tipificar en CRM» (30-12-2026): visible, en coral, junto al envío. */
+.at-fila-cliente .at-ya-envie { min-height: 44px; padding: 0 18px; background: #F26549; border-color: #F26549; color: #fff; font: 600 14px Roboto, sans-serif; }
+.at-fila-cliente .at-ya-envie:hover:not(:disabled) { background: #d9533a; border-color: #d9533a; }
