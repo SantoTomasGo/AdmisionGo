@@ -8,7 +8,6 @@ import { normalizarTexto, fechaHora } from '../lib/formato.js';
 import { ETAPAS, ETAPA, urgencia } from '../lib/seguimiento.js';
 import '../theme/inicio.css';
 import PlanSeguimiento from '../components/PlanSeguimiento.jsx';
-import MallaPendiente from '../components/MallaPendiente.jsx';
 import AvisoColaWsp from '../components/AvisoColaWsp.jsx';
 
 // Inicio: el día del ejecutivo de un vistazo. Todo sale de lo registrado en este equipo
@@ -339,7 +338,7 @@ export default function Inicio() {
       <Novedad />
       <Kpis k={k} />
       <AvisoColaWsp />
-      <MallaPendiente />
+      {/* Lámina «Malla pendiente» quitada a pedido de Eduardo (30-12-2026). Los datos siguen guardados. */}
       <PlanSeguimiento lista={lista} />
       <BarridoGeneral />
       <section className="ini-grid">
