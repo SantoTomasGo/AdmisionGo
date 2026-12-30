@@ -119,6 +119,24 @@ export function ofertaCampana(valor, condiciones = {}, { negrita = true, integra
   return l.join('\n');
 }
 
+// Detalle de la «beca aprobada» del masivo (Eduardo, 30-12-2026: clientes que responden «¿cuál es la beca?»).
+// Es la campaña vigente (comunicado interno de Admisión): % en el arancel con contrato firmado y pagado al plazo.
+// Sale siempre que haya campaña, aunque la casilla de promoción esté desmarcada: es justo lo que el cliente pregunta.
+export function detalleBeca(valor, campana, { negrita = true } = {}, ahora = new Date()) {
+  const c = campana;
+  if (!c?.porcentaje) return '';
+  const b = (t) => (negrita ? `*${t}*` : t);
+  const fin = c.hasta ? new Date(`${c.hasta}T23:59:00`) : null;
+  const dia = fin ? fin.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '') : '';
+  const dias = fin ? Math.ceil((new Date(`${c.hasta}T00:00:00`) - new Date(ahora.toDateString())) / 86400000) : null;
+  const quedan = dias == null ? '' : dias <= 0 ? ' Hoy es el último día.' : dias === 1 ? ' Queda solo 1 día.' : ` Quedan solo ${dias} días.`;
+  const k = calcular(valor, { descArancel: c.porcentaje, descMatricula: 0 });
+  const l = [`Corresponde a un ${b(`${c.porcentaje}% de descuento en el arancel`)} de tu carrera.`];
+  if (k?.arancelFinal != null) l.push(`Con la beca, tu arancel anual queda en ${b(pesos(k.arancelFinal))}${k.cuota ? ` (${k.cuotas} cuotas de ${b(pesos(k.cuota))} aprox.)` : ''}, en vez de ${pesos(k.arancel)}.`);
+  if (dia) l.push(`Para mantenerla, tu contrato debe quedar ${b('firmado y pagado')} a más tardar el ${b(dia)}.${quedan}`);
+  return l.join('\n\n');
+}
+
 export function propuestaTexto({ cliente, carrera, valor, condiciones, mensaje, ejecutivo }) {
   const k = calcular(valor, condiciones);
   const l = [`Hola ${primerNombre(cliente?.nombre) || ''}:`.replace(' :', ':'), ''];

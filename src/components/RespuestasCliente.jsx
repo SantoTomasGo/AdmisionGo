@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { tramoVigente, fechaCorta } from '../lib/campana.js';
+import { detalleBeca } from '../lib/propuesta.js';
 import { copiarTexto } from '../lib/portapapeles.js';
 import { useApp } from './comunes.jsx';
 
@@ -15,7 +16,22 @@ function oferta() {
 
 export function respuestasCliente({ ejecutivo = '' } = {}) {
   const of = oferta();
+  const beca = detalleBeca(null, tramoVigente());
   return [
+    // 30-12-2026 (Eduardo, correo de una clienta: «¿cuál es la beca que usted me dice?»): respuesta para quien
+    // contesta el «Masivo Jeannette». La «beca aprobada» es la campaña vigente del comunicado de Admisión.
+    ...(beca ? [{
+      id: 'cual-beca', t: '¿Cuál es la beca?', fuente: 'Comunicado interno de campaña (oficial), mismo dato que el masivo «Masivo Jeannette»',
+      texto: [
+        'Gracias por responder. Te cuento el detalle de la *beca aprobada* para estudiar online:',
+        '',
+        beca,
+        '',
+        'La matrícula es 100% en línea y yo te acompaño en cada paso. Indícame tu carrera y te envío el valor con la beca aplicada.',
+        '',
+        '¿Comenzamos tu proceso de matrícula? Te guío paso a paso.',
+      ].join('\n'),
+    }] : []),
     {
       id: 'becas', t: 'Becas', fuente: 'Guía 5.2 (oficial) · 5.3 y 5.5 (secundaria: confirmar antes de prometer %)',
       texto: [
@@ -244,7 +260,7 @@ export default function RespuestasCliente({ compacto = false }) {
   const [sel, setSel] = useState(lista[0].id);
   const [copiado, setCopiado] = useState('');
   const r = lista.find((x) => x.id === sel) || lista[0];
-  const copiar = async () => { if (await copiarTexto(r.texto)) { setCopiado(r.id); setTimeout(() => setCopiado(''), 1800); } };
+  const copiar = async (paraCorreo = false) => { if (await copiarTexto(paraCorreo ? r.texto.replace(/\*/g, '') : r.texto)) { setCopiado(`${r.id}${paraCorreo ? '-c' : ''}`); setTimeout(() => setCopiado(''), 1800); } };
   return (
     <section className={`rc ${compacto ? 'compacto' : 'adm-s'}`} aria-label="Respuestas listas para WhatsApp">
       <div className="adm-cab"><h2>Respuestas para el cliente (WhatsApp)</h2></div>
@@ -255,7 +271,8 @@ export default function RespuestasCliente({ compacto = false }) {
       {r.interno && <p className="rc-sub"><b>Uso interno:</b> complétala y envíala al equipo de Admisión para pedir el pre-informe. Nunca se envía al cliente.</p>}
       <pre className="rc-texto">{r.texto}</pre>
       <div className="rc-pie">
-        <button type="button" className="btn wsp" onClick={copiar}>{copiado === r.id ? '✓ Copiado' : r.interno ? 'Copiar formato interno' : 'Copiar para WhatsApp'}</button>
+        <button type="button" className="btn wsp" onClick={() => copiar()}>{copiado === r.id ? '✓ Copiado' : r.interno ? 'Copiar formato interno' : 'Copiar para WhatsApp'}</button>
+        {!r.interno && <button type="button" className="btn" title="El mismo texto sin asteriscos, para pegarlo en la respuesta de Outlook web" onClick={() => copiar(true)}>{copiado === `${r.id}-c` ? '✓ Copiado' : 'Copiar para correo'}</button>}
       </div>
     </section>
   );

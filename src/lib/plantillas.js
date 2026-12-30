@@ -138,7 +138,8 @@ export function construirContexto({ postulante = {}, carrera = null, valores = [
     nombre: capitalizar(postulante.nombre),
     // Trato según género (neutro si no se sabe)
     bienvenido: segun(g, 'Bienvenido', 'Bienvenida', 'Te damos la bienvenida'),
-    estimado: segun(g, 'Estimado', 'Estimada', 'Estimado(a)'),
+    // Sin género conocido: «Hola», porque «Estimado(a)» quedaba «Estimado» al pasar a masculino (30-12-2026, «Estimado Cinthia»).
+    estimado: segun(g, 'Estimado', 'Estimada', 'Hola'),
     sigues_interesado: segun(g, 'sigues interesado en', 'sigues interesada en', 'aún te interesa'),
     atento_ej: segun(gEj, 'atento', 'atenta', 'pendiente'),
     primer_nombre: primerNombre(postulante.nombre),
