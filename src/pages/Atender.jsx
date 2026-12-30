@@ -1147,6 +1147,9 @@ export default function Atender() {
         {/* 29-12-2026 (Eduardo): la plantilla del WhatsApp del CRM no la maneja el ejecutivo: es un check aparte, no una pestaña. */}
         {!celular && params.get('auto') !== '1' && <label className="at-check at-crm" title="Después de tu envío, la extensión manda la plantilla del botón verde del CRM"><input type="checkbox" checked={medios.crm} onChange={() => alternarMedio('crm')} /> + WhatsApp del CRM</label>}
         {!celular && params.get('auto') !== '1' && medios.web && <label className="at-check at-crm" title="Solo para masivos: marcado, el masivo no envía el WhatsApp Web (sin pausas anti-bloqueo) y lo deja en «WhatsApp pendientes» para después. Se guarda con «💾 Guardar configuración»."><input type="checkbox" checked={colaWsp ?? Boolean(masivoCfg?.wspCola)} onChange={(e) => setColaWsp(e.target.checked)} /> Masivo: WhatsApp Web en cola</label>}
+        {/* En la pantalla que abre el flujo/masivo (auto=1) no hay checks ni Guardar, a propósito. Este botón lleva a la
+            pantalla normal de Enviar para cambiar la configuración del masivo (Eduardo, 30-12-2026). */}
+        {!celular && params.get('auto') === '1' && <button type="button" className="btn at-guardar-masivo" onClick={() => nav('/atender')} title="Abre Enviar en modo normal: ahí marcas los medios, «Masivo: WhatsApp Web en cola» y presionas «💾 Guardar configuración». Si hay un masivo corriendo, deténlo antes desde la cápsula.">⚙ Configuración del masivo</button>}
         {/* Un solo botón para guardar configuraciones (Eduardo, 30-12-2026). Guarda la ficha y la malla de esta plantilla
             y, para los masivos, esta plantilla (en su pestaña), los medios marcados y la promoción. «Iniciar masivo» del CRM
             muestra esto tal cual, sin preguntar. «▶ Lanzar masivo» guarda y parte en el CRM con esta configuración. */}
