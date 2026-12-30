@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.198",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«WhatsApp pendientes» del CRM ya no deja elegir la plantilla: muestra la guardada en AdmisionGo › Enviar (con o sin promoción) y el botón «Cambiar en AdmisionGo › Enviar», que cierra el cuadro y te lleva a Enviar.",
+        "«Configurar masivo» y «Ir a AdmisionGo» abren Enviar con el botón «← Volver al CRM»."
+      ]
+    },
+    {
       "version": "3.0.197",
       "fecha": "2026-12-30",
       "cambios": [

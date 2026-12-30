@@ -1243,7 +1243,7 @@ export default function Atender() {
         </span>
       </div>}
       {params.get('auto') !== '1' && slotBarra && createPortal(<BuscadorEnviar lista={lista} elegir={elegirPost} />, slotBarra)}
-      <header className={`at-cliente${params.get('flujo') === 'bandeja' ? ' con-volver' : ''}`}>{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}{params.get('flujo') === 'bandeja' && <button type="button" className="btn at-volver-bandeja" onClick={() => nav('/bandejas')} title="Vuelves al mismo lugar de la lista, con este cliente destacado">← Bandejas</button>}</header>
+      <header className={`at-cliente${params.get('flujo') === 'bandeja' || params.get('desde') === 'crm' ? ' con-volver' : ''}`}>{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}{params.get('desde') === 'crm' && <button type="button" className="btn at-volver-bandeja" onClick={() => window.postMessage({ fuente: 'admision-st', tipo: 'ir-crm' }, '*')} title="Vuelve a la pestaña del CRM. Lo que guardaste con «💾 Guardar configuración» ya lo usa «WhatsApp pendientes».">← Volver al CRM</button>}{params.get('flujo') === 'bandeja' && <button type="button" className="btn at-volver-bandeja" onClick={() => nav('/bandejas')} title="Vuelves al mismo lugar de la lista, con este cliente destacado">← Bandejas</button>}</header>
       {filaCompartidos}
       {colTroncal}
       <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>

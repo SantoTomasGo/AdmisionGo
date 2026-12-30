@@ -173,6 +173,8 @@
   copiarVista(); setInterval(copiarVista, 2000);
   // «Cambiar» desde el CRM: al elegir (o mantener) la plantilla, AdmisionGo avisa y se vuelve al CRM.
   window.addEventListener('message', (event) => {
+    // «← Volver al CRM» de Enviar (30-12-2026): vuelve a la pestaña del CRM que ya existe.
+    if (vigente() && event.source === window && event.data?.fuente === 'admision-st' && event.data.tipo === 'ir-crm') return pedir({ tipo: 'st-ir', destino: 'crm' });
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'masivo-plantilla-lista') return;
     vistaPrevia = ''; copiarVista();
     setTimeout(() => {

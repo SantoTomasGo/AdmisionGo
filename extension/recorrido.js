@@ -81,7 +81,7 @@
   // Las protecciones fijas siguen igual; su texto ya no se muestra aquí (está en el resumen de «Iniciar masivo»).
   const bConfig = botonCapsula('⚙ Configurar masivo', () => {
     if (corriendo) return log('masivo en curso', 'para cambiar la configuración, primero detén el masivo');
-    chrome.runtime.sendMessage({ tipo: 'st-ir', destino: 'admisiongo', ruta: '/atender' }).catch?.(() => {});
+    chrome.runtime.sendMessage({ tipo: 'st-ir', destino: 'admisiongo', ruta: '/atender?desde=crm' }).catch?.(() => {});
   }, { grupo: 'Recorrido y masivo' });
   bConfig.title = 'Abre AdmisionGo › Enviar para elegir medios, plantilla, promoción y «WhatsApp Web en cola», y presionar «💾 Guardar configuración».';
   const bPlay = botonCapsula('▶ Iniciar masivo', () => (corriendo ? alternarPausa() : iniciar()), { principal: true, grupo: 'Recorrido y masivo' });
@@ -851,7 +851,7 @@
       for (const t of ['pointerdown', 'mousedown', 'click', 'keydown', 'focusin']) fondo.addEventListener(t, (e) => e.stopPropagation());
       document.documentElement.appendChild(fondo);
       cancelar.onclick = () => { fondo.remove(); listo(null); };
-      ir.onclick = () => { fondo.remove(); listo(null); chrome.runtime.sendMessage({ tipo: 'st-ir', destino: 'admisiongo' }).catch?.(() => {}); };
+      ir.onclick = () => { fondo.remove(); listo(null); chrome.runtime.sendMessage({ tipo: 'st-ir', destino: 'admisiongo', ruta: '/atender?desde=crm' }).catch?.(() => {}); };
       comenzar.onclick = () => {
         const alto = valorAlto();
         if (alto.modo === 'hora' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(String(alto.hora))) { err.textContent = 'Escribe la hora de alto como HH:MM (24 h), por ejemplo 18:30.'; return; }
@@ -1282,37 +1282,33 @@
       todo.onchange = () => { marcados.clear(); if (todo.checked) for (const x of cola) marcados.add(ultimos9(x.telefono)); pintar(); };
       quitarSel.onclick = () => quitar([...marcados]);
       v.append(barra, lista);
-      // Plantilla obligatoria (Eduardo, 30-12-2026): sin elegirla no se envía nada. No hay plantilla por defecto,
-      // ni la que traía cada cliente al quedar en cola, ni cotización.
+      // 30-12-2026 (Eduardo: «no quiero que jamás la plantilla se escoja desde ahí, sino que derive directamente a la
+      // pestaña Enviar con el botón de volver»): aquí solo se muestra la plantilla y la promoción guardadas en
+      // AdmisionGo › Enviar (💾 Guardar configuración). Para cambiarlas, el botón lleva a Enviar, que trae «← Volver al CRM».
       const escP = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
       const cajaPl = document.createElement('div');
       Object.assign(cajaPl.style, { margin: '12px 0 0', padding: '10px 12px', borderRadius: '10px', border: '2px solid #F26549', background: '#FFF8F5' });
-      cajaPl.innerHTML = '<div style="font:700 12px Arial;letter-spacing:.05em;text-transform:uppercase;color:#008272;margin-bottom:6px">Plantilla del mensaje <span style="color:#F26549">· obligatorio</span></div>';
-      const selPl = document.createElement('select');
-      Object.assign(selPl.style, { width: '100%', font: '13px Arial', padding: '6px' });
-      const promoL = document.createElement('label');
-      Object.assign(promoL.style, { display: 'flex', alignItems: 'center', gap: '6px', margin: '8px 0 0', fontSize: '12.5px', cursor: 'pointer' });
-      promoL.innerHTML = '<input type="checkbox"> Incluir la promoción vigente';
-      const promoC = promoL.querySelector('input');
+      cajaPl.innerHTML = '<div style="font:700 13px Arial;color:#004F45;margin-bottom:6px">Mensaje que les llega</div>';
+      // Se mantienen los nombres selPl/promoC (ahora con el valor guardado, no elegible) para no tocar el resto.
+      const selPl = { value: '' };
+      const promoC = { checked: false };
       const vista = document.createElement('div');
-      Object.assign(vista.style, { margin: '8px 0 0', fontSize: '12.5px', color: '#4b6b66' });
-      cajaPl.append(selPl, promoL, vista); v.append(cajaPl);
+      Object.assign(vista.style, { margin: '4px 0 0', fontSize: '12.5px', color: '#4b6b66' });
+      const cambiar = document.createElement('button');
+      cambiar.textContent = 'Cambiar en AdmisionGo › Enviar';
+      Object.assign(cambiar.style, { marginTop: '8px', border: '1.5px solid #008272', borderRadius: '999px', padding: '7px 14px', font: '700 13px Arial', cursor: 'pointer', background: '#fff', color: '#004F45' });
+      cambiar.onclick = () => { fondo.remove(); listo(null); chrome.runtime.sendMessage({ tipo: 'st-ir', destino: 'admisiongo', ruta: '/atender?desde=crm' }).catch?.(() => {}); };
+      cajaPl.append(vista, cambiar); v.append(cajaPl);
       let plantillas = [];
       const pintarPl = () => {
         const wsp = plantillas.filter((p) => p.canal === 'whatsapp');
-        const op = (p) => `<option value="${escP(p.id)}"${selPl.value === p.id ? ' selected' : ''}>${escP(p.nombre)}</option>`;
-        const grupo = (t, l) => (l.length ? `<optgroup label="${t}">${l.map(op).join('')}</optgroup>` : '');
-        const actual = selPl.value;
-        selPl.innerHTML = `<option value="">Elige una plantilla…</option>${grupo('Troncal', wsp.filter((p) => p.categoria !== 'remarketing'))}${grupo('Remarketing', wsp.filter((p) => p.categoria === 'remarketing'))}`;
-        selPl.value = actual;
         const p = plantillas.find((x) => x.id === selPl.value);
         vista.innerHTML = !wsp.length ? 'Abre AdmisionGo una vez para cargar aquí las plantillas.'
-          : !p ? 'Elige la plantilla para poder comenzar. A todos los marcados les llega esa misma plantilla.'
-          : p.ejemplo ? `<div style="max-height:150px;overflow:auto;font:13px/1.45 Arial;color:#1b2b28;padding:8px 10px;border-radius:8px;background:#DCF8C6;border:1px solid #BFE3A8">${escP(p.ejemplo).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div><div style="font-size:11.5px;margin-top:3px">Ejemplo con «Camila». A cada cliente le llega con su nombre y su carrera.</div>` : 'Sin ejemplo guardado de esta plantilla.';
-        if (typeof comenzar !== 'undefined') { comenzar.disabled = !p || !marcados.size; comenzar.style.opacity = comenzar.disabled ? '.5' : '1'; comenzar.title = !p ? 'Primero elige la plantilla' : !marcados.size ? 'Marca al menos un cliente' : ''; }
+          : !p ? '<b style="color:#8a3b22">Aún no hay plantilla de WhatsApp guardada.</b> Ve a AdmisionGo › Enviar, elige el mensaje y presiona «💾 Guardar configuración»; luego vuelve con «← Volver al CRM».'
+          : `<div style="margin-bottom:6px"><b>«${escP(p.nombre)}»</b> · ${promoC.checked ? 'con' : 'sin'} promoción · guardada en AdmisionGo › Enviar</div>` + (p.ejemplo ? `<div style="max-height:150px;overflow:auto;font:13px/1.45 Arial;color:#1b2b28;padding:8px 10px;border-radius:8px;background:#DCF8C6;border:1px solid #BFE3A8">${escP(p.ejemplo).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div><div style="font-size:11.5px;margin-top:3px">Ejemplo con «Camila». A cada cliente le llega con su nombre y su carrera.</div>` : 'Sin ejemplo guardado de esta plantilla.');
+        if (typeof comenzar !== 'undefined') { comenzar.disabled = !p || !marcados.size; comenzar.style.opacity = comenzar.disabled ? '.5' : '1'; comenzar.title = !p ? 'Primero guarda la plantilla en AdmisionGo › Enviar' : !marcados.size ? 'Marca al menos un cliente' : ''; }
       };
-      selPl.onchange = pintarPl;
-      leer('admisiongoListaPlantillas', []).then((l) => { plantillas = Array.isArray(l) ? l : []; pintarPl(); });
+      Promise.all([leer('admisiongoListaPlantillas', []), leer('admisiongoRecorridoConfig', {})]).then(([l, cfg]) => { plantillas = Array.isArray(l) ? l : []; selPl.value = cfg?.plantillaWsp || ''; promoC.checked = cfg?.promo === true; pintarPl(); });
       const valorAlto = seccionAlto(v, { modo: 'hora', hora: '21:00' });
       const ojo = document.createElement('p');
       Object.assign(ojo.style, { margin: '10px 0 0', fontSize: '12px', color: '#8a3b22' });
