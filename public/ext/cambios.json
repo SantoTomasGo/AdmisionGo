@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.178",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«Iniciar masivo» es ahora una sola ventana: eliges flujo, plantilla (ordenada en Troncal y Remarketing, con vista previa) y alto, y presionas Comenzar. Ya no aparece la segunda ventana «Esto les llegará» ni la cuenta 3-2-1.",
+        "La plantilla fija de cada canal se guarda en AdmisionGo con «💾 Guardar para masivos». Elegir otra en «Iniciar masivo» vale solo para ese masivo y no cambia la guardada."
+      ]
+    },
+    {
       "version": "3.0.177",
       "fecha": "2026-12-30",
       "cambios": [

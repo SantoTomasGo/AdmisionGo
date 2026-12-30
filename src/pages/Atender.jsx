@@ -472,6 +472,18 @@ export default function Atender() {
   // (23-12-2026, Eduardo: sin cuenta regresiva aquí; la cuenta 3-2-1 con «Cancelar» la muestra el CRM).
   const resaltar = params.get('resaltar');
   const [neon, setNeon] = useState(null);
+  // «💾 Guardar para masivos» (Eduardo, 30-12-2026): la configuración del masivo se guarda aquí, en AdmisionGo,
+  // cuando te gusta un mensaje: su plantilla (por canal) y los medios marcados. «Iniciar masivo» del CRM la trae lista.
+  const [masivoCfg, setMasivoCfg] = useState(null);
+  const pedirRecorrido = (accion, config) => new Promise((listo) => {
+    if (!document.documentElement.dataset.admisionExt) return listo({ error: 'Necesitas la extensión de AdmisionGo activa.' });
+    const id = `rec-${Date.now()}-${Math.random()}`;
+    const fin = setTimeout(() => { window.removeEventListener('message', m); listo({ error: 'La extensión no respondió.' }); }, 8000);
+    function m(e) { if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.tipo !== 'recorrido-respuesta' || e.data.id !== id) return; clearTimeout(fin); window.removeEventListener('message', m); listo(e.data); }
+    window.addEventListener('message', m);
+    window.postMessage({ fuente: 'admision-st', tipo: 'recorrido', id, accion, config }, '*');
+  });
+  useEffect(() => { const t = setTimeout(() => pedirRecorrido('leer-config').then((r) => r.config && setMasivoCfg(r.config)), 1500); return () => clearTimeout(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!resaltar) return;
     const m = leerConfiguracionCanal(resaltar);
@@ -1102,6 +1114,20 @@ export default function Atender() {
       <div className="at-acciones">
         {/* 29-12-2026 (Eduardo): la plantilla del WhatsApp del CRM no la maneja el ejecutivo: es un check aparte, no una pestaña. */}
         {!celular && params.get('auto') !== '1' && <label className="at-check at-crm" title="Después de tu envío, la extensión manda la plantilla del botón verde del CRM"><input type="checkbox" checked={medios.crm} onChange={() => alternarMedio('crm')} /> + WhatsApp del CRM</label>}
+        {!celular && params.get('auto') !== '1' && plantillaId && (() => {
+          const clave = canal === 'outlook' ? 'plantillaCorreo' : 'plantillaWsp';
+          const ya = masivoCfg?.[clave] === plantillaId && Boolean(masivoCfg?.gWeb) === medios.web && Boolean(masivoCfg?.gCrm) === medios.crm && Boolean(masivoCfg?.gCorreo) === medios.correo;
+          const guardarMasivo = async () => {
+            const r = await pedirRecorrido('leer-config');
+            if (r.error) return avisar(r.error);
+            const c = { ...(r.config || {}), [clave]: plantillaId, gWeb: medios.web, gCrm: medios.crm, gCorreo: medios.correo, ...(medios.web ? {} : { wspCola: false }) };
+            const w = await pedirRecorrido('guardar', c);
+            if (w.error) return avisar(w.error);
+            setMasivoCfg(c);
+            avisar(`💾 Guardado para tus masivos: «${plantillaActiva?.nombre}» en ${canal === 'outlook' ? 'correo' : 'WhatsApp Web'}, con ${[medios.web && 'WhatsApp Web', medios.crm && 'WhatsApp del CRM', medios.correo && 'correo'].filter(Boolean).join(' + ')}. «Iniciar masivo» en el CRM ya viene así.`);
+          };
+          return <button type="button" className={`btn at-guardar-masivo${ya ? ' on' : ''}`} onClick={guardarMasivo} title={ya ? 'Esta plantilla y estos medios ya son los de tus masivos. Presiona otra vez para volver a guardarlos.' : `Guarda «${plantillaActiva?.nombre}» y los medios marcados (${[medios.web && 'WhatsApp Web', medios.crm && 'WhatsApp del CRM', medios.correo && 'correo'].filter(Boolean).join(', ')}) para que «Iniciar masivo» del CRM venga así`}>{ya ? '✓ Guardado para masivos' : '💾 Guardar para masivos'}</button>;
+        })()}
         {canal === 'whatsapp'
           ? <><button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}

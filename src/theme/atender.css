@@ -493,3 +493,7 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-envio .at-acciones .grande { padding: 0 14px; }
 .at-masivo-botones { display: flex; gap: 8px; flex-wrap: wrap; }
 .at-masivo-botones .btn:not(.pri) { background: #fff; color: #0B2545; }
+
+/* «💾 Guardar para masivos» junto a Enviar (30-12-2026). */
+.at-guardar-masivo { border: 1px solid #008272; color: #004F45; background: #fff; font-weight: 600; }
+.at-guardar-masivo.on { background: #E3F1EE; border-color: #009C88; color: #00594e; }

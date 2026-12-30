@@ -95,7 +95,7 @@ function Plataforma() {
   }).catch(() => {}), []);
   useEffect(() => {
     const todas = plantillas;
-    try { localStorage.setItem('st-admision-plantillas', JSON.stringify(todas.filter((p) => p.id && ['whatsapp', 'outlook'].includes(p.canal)).map((p) => ({ id: p.id, nombre: p.nombre, canal: p.canal, ejemplo: ejemploPlantilla(p, perfil ?? {}) })))); } catch { /* sin almacenamiento */ }
+    try { localStorage.setItem('st-admision-plantillas', JSON.stringify(todas.filter((p) => p.id && ['whatsapp', 'outlook'].includes(p.canal)).map((p) => ({ id: p.id, nombre: p.nombre, canal: p.canal, categoria: p.categoria || '', ejemplo: ejemploPlantilla(p, perfil ?? {}) })))); } catch { /* sin almacenamiento */ }
   }, [plantillas, perfil]);
   const [actualizando, setActualizando] = useState('');
   const limpiarCacheAplicacion = useCallback(async () => {

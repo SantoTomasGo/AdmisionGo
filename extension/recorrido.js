@@ -48,6 +48,7 @@
 
   let config = { ...DEFECTO };
   let corriendo = false;
+  let plMasivo = null; // plantillas elegidas para el masivo en curso («solo hoy»); la guardada queda intacta
   let flujoUnoEnCurso = false; // declarado arriba: mostrarControles() lo lee al cargar
   let pausado = false;
   let detener = false;
@@ -360,7 +361,7 @@
     const desde = Date.now();
     // Autoriza a whatsapp.js a presionar Enviar solo para este número y por 4 minutos.
     await guardar('admisiongoEnvioAuto', { telefono: lead.telefono, hasta: Date.now() + 4 * 60000 });
-    abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true, ...(config.plantillaWsp && !lead.plantilla && !lead.adjunto ? { plantilla: config.plantillaWsp } : {}) });
+    abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true, ...((plMasivo || config).plantillaWsp && !lead.plantilla && !lead.adjunto ? { plantilla: (plMasivo || config).plantillaWsp } : {}) });
     log('WhatsApp Web', `${lead.nombre}: preparando y enviando…`);
     const sinWsp = async () => { const s = await leer('admisiongoSinWhatsApp', null); return s && s.fecha >= desde && s.telefono.slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? 'sinwsp' : false; };
     const noPudo = async () => { const f = await leer('admisiongoAutoFalla', null); return f && f.fecha >= desde && String(f.telefono || '').replace(/\D/g, '').slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? { falla: f.motivo } : false; };
@@ -381,7 +382,7 @@
     const desde = Date.now();
     // Con Outlook web activo en AdmisionGo, owa.js envía solo a este destinatario (5 minutos).
     await guardar('admisiongoCorreoAuto', { email: lead.email, hasta: Date.now() + 5 * 60000 });
-    abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true, owa: true, ...(config.plantillaCorreo ? { plantilla: config.plantillaCorreo } : {}) });
+    abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true, owa: true, ...((plMasivo || config).plantillaCorreo ? { plantilla: (plMasivo || config).plantillaCorreo } : {}) });
     log('correo', `${lead.nombre}: preparando el correo (Outlook web lo envía solo; en Outlook de escritorio, preséntalo tú)`);
     const noPudo = async () => { const f = await leer('admisiongoAutoFalla', null); return f && f.fecha >= desde && f.email && String(f.email).toLowerCase() === String(lead.email).toLowerCase() ? { falla: f.motivo } : false; };
     const r = await esperarO(async () => (await noPudo()) || envioNuevo(desde, 'correo', false)(), 5 * 60000, `correo de ${lead.nombre}`);
@@ -810,7 +811,7 @@
       const alto = { modo: '', horas: 3, hora: '18:00', leads: 20, ...(config.alto || {}) };
       // Plantilla siempre cambiable aquí, aunque ya se haya elegido antes (Eduardo, 29-12-2026: «me puedo arrepentir»).
       const pl = { wsp: config.plantillaWsp || '', correo: config.plantillaCorreo || '' };
-      const fijas = { ...pl }; // lo guardado para siempre
+      const fijas = { ...pl }; // lo guardado en AdmisionGo con «💾 Guardar para masivos»
       let lsPl = [];
       leer('admisiongoListaPlantillas', []).then((l) => { lsPl = Array.isArray(l) ? l : []; pintar(); });
       const PRESETS = [
@@ -838,6 +839,16 @@
       let vistas = {};
       leer('admisiongoVistaMensajes', {}).then((x) => { vistas = x || {}; pintar(); });
       const vistaPl = (canal) => vistas?.[canal]?.plantilla || '';
+      // Opciones ordenadas como en AdmisionGo: Troncal y Remarketing. El correo también ofrece los textos de
+      // remarketing de WhatsApp que no tienen versión de correo (AdmisionGo los arma como correo).
+      const opcionesPl = (k, canal) => {
+        const propias = lsPl.filter((p) => p.canal === canal);
+        const prestadas = canal === 'outlook' ? lsPl.filter((p) => p.canal === 'whatsapp' && p.categoria === 'remarketing' && !propias.some((q) => q.nombre === p.nombre)) : [];
+        const todas = [...propias, ...prestadas];
+        const op = (p) => `<option value="${esc(p.id)}"${pl[k] === p.id ? ' selected' : ''}>${esc(p.nombre)}${fijas[k] === p.id ? ' (guardada)' : ''}</option>`;
+        const grupo = (t, l) => (l.length ? `<optgroup label="${t}">${l.map(op).join('')}</optgroup>` : '');
+        return `<option value="">La última que usaste en AdmisionGo${esc(vistaPl(canal) ? ` (${vistaPl(canal)})` : '')}</option>${grupo('Troncal', todas.filter((p) => p.categoria !== 'remarketing'))}${grupo('Remarketing', todas.filter((p) => p.categoria === 'remarketing'))}`;
+      };
       // Vista previa del mensaje bajo cada plantilla (29-12-2026): así no se parte a ciegas.
       const vistaMsg = (k, canal) => {
         const elegida = pl[k] ? lsPl.find((p) => p.id === pl[k]) : null;
@@ -863,7 +874,7 @@
           : 'Sigue hasta terminar los clientes en pantalla.';
         cuerpo.innerHTML = `${titulo(1, 'Configuración rápida')}<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">${PRESETS.map(tarjeta).join('')}</div>
           ${titulo(2, `Flujo en cada cliente${actual ? '' : ' · personalizado'}`)}<div style="margin-bottom:14px">${PASOS.map(paso).join('')}</div>
-          ${sel.gWeb || sel.gCorreo ? `${titulo(3, 'Plantilla del mensaje')}<div style="display:grid;gap:8px;margin-bottom:14px">${[sel.gWeb && ['wsp', 'WhatsApp Web', 'whatsapp'], sel.gCorreo && ['correo', 'Correo', 'outlook']].filter(Boolean).map(([k, t, canal]) => `<div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DCEAE6;border-radius:10px;padding:8px 12px"><b style="min-width:110px">${t}</b><select data-pl="${k}" style="flex:1;font:13px ${F};padding:6px;border-radius:8px;border:1px solid #B9CFCA"><option value="">La que dejaste en AdmisionGo${esc(vistaPl(canal) ? ` (${vistaPl(canal)})` : '')}</option>${lsPl.filter((p) => p.canal === canal).map((p) => `<option value="${esc(p.id)}"${pl[k] === p.id ? ' selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select><button type="button" data-fija="${k}" title="Guardar esta plantilla para siempre: vendrá elegida en cada masivo" style="white-space:nowrap;flex:none;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;font:700 13px ${F};background:${fijas[k] === pl[k] ? '#009C88' : '#E3EEEB'};color:${fijas[k] === pl[k] ? '#fff' : '#00362F'}">${fijas[k] === pl[k] ? '💾 Guardada' : '💾 Guardar'}</button></div>${vistaMsg(k, canal)}`).join('')}${lsPl.length ? '' : '<div style="font-size:12px;color:#8a3b22">Abre AdmisionGo una vez para cargar la lista de plantillas aquí.</div>'}</div>` : ''}
+          ${sel.gWeb || sel.gCorreo ? `${titulo(3, 'Plantilla del mensaje')}<div style="display:grid;gap:8px;margin-bottom:14px">${[sel.gWeb && ['wsp', 'WhatsApp Web', 'whatsapp'], sel.gCorreo && ['correo', 'Correo', 'outlook']].filter(Boolean).map(([k, t, canal]) => `<div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DCEAE6;border-radius:10px;padding:8px 12px"><b style="min-width:110px">${t}</b><select data-pl="${k}" style="flex:1;font:13px ${F};padding:6px;border-radius:8px;border:1px solid #B9CFCA">${opcionesPl(k, canal)}</select>${fijas[k] && pl[k] === fijas[k] ? `<span title="La guardaste en AdmisionGo con «💾 Guardar para masivos»" style="flex:none;font:700 12px ${F};color:#00594e;background:#E3F1EE;border-radius:8px;padding:5px 9px">✓ Guardada</span>` : fijas[k] ? `<span title="Solo para este masivo; la guardada sigue igual" style="flex:none;font:700 12px ${F};color:#8a3b22;background:#FFF1EC;border-radius:8px;padding:5px 9px">Solo hoy</span>` : ''}</div>${vistaMsg(k, canal)}`).join('')}<div style="font-size:11.5px;color:#4b6b66;margin:0 4px">${lsPl.length ? 'Para dejar otra fija: en AdmisionGo elige el mensaje y presiona «💾 Guardar para masivos».' : 'Abre AdmisionGo una vez para cargar la lista de plantillas aquí.'}</div></div>` : ''}
           ${titulo(sel.gWeb || sel.gCorreo ? 4 : 3, 'Cuándo parar')}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${ALTOS.map(([m, t]) => `<button type="button" data-alto="${m}" style="border:0;border-radius:999px;padding:7px 13px;font:700 12.5px ${F};cursor:pointer;background:${alto.modo === m ? '#004F45' : '#E3EEEB'};color:${alto.modo === m ? '#fff' : '#00362F'}">${t}</button>`).join('')}</div>
           <div style="font-size:13px;margin-bottom:6px">${extra}</div><div style="font-size:11.5px;color:#4b6b66;margin-bottom:12px">Nunca corta un cliente a medias: termina el que está y se detiene.</div>`;
         const pasos = [sel.gWeb && (sel.wspCola ? 'WhatsApp Web en cola' : 'WhatsApp Web'), sel.gCrm && 'WhatsApp del CRM', sel.gCorreo && 'correo', 'tipificar', sel.cerrar && 'cerrar ficha'].filter(Boolean);
@@ -871,7 +882,6 @@
         cuerpo.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { Object.assign(sel, PRESETS.find(([id]) => id === b.dataset.p)[3]); err.textContent = ''; pintar(); }; });
         cuerpo.querySelectorAll('label[data-k]').forEach((l) => { l.onclick = (e) => { e.preventDefault(); const k = l.dataset.k; const p = PASOS.find(([x]) => x === k); if (p[4] || (p[3] && !sel[p[3]])) return; sel[k] = !sel[k]; if (k === 'gWeb' && !sel.gWeb) sel.wspCola = false; err.textContent = ''; pintar(); }; });
         cuerpo.querySelectorAll('[data-pl]').forEach((x) => { x.onchange = () => { pl[x.dataset.pl] = x.value; pintar(); }; });
-        cuerpo.querySelectorAll('[data-fija]').forEach((b) => { b.onclick = async () => { const k = b.dataset.fija; fijas[k] = pl[k]; const c = await leer('admisiongoRecorridoConfig', {}); await guardar('admisiongoRecorridoConfig', { ...c, [k === 'wsp' ? 'plantillaWsp' : 'plantillaCorreo']: pl[k] }); pintar(); }; });
         cuerpo.querySelectorAll('[data-alto]').forEach((b) => { b.onclick = () => { alto.modo = b.dataset.alto; pintar(); }; });
         cuerpo.querySelectorAll('[data-a]').forEach((i) => { i.oninput = i.onchange = () => { alto[i.dataset.a] = i.dataset.a === 'hora' ? i.value : Number(i.value); }; });
       };
@@ -900,92 +910,8 @@
     });
   }
 
-  // ---------- Mensaje que llegará (antes de cada masivo, decisión de Eduardo 23-12-2026) ----------
-  // Muestra la plantilla que AdmisionGo tiene recordada para cada canal del masivo, en marco neón azul.
-  // «Cambiar» abre AdmisionGo con esa plantilla resaltada; allá el ejecutivo presiona «Continuar» y vuelve aquí,
-  // donde una cuenta 3-2-1 en medio de la pantalla (con «Cancelar») da paso al masivo (23-12-2026).
-  function confirmarMensajes(elegido) {
-    const canales = [elegido.gWeb && ['whatsapp', elegido.wspCola ? 'WhatsApp Web (queda en cola)' : 'WhatsApp Web'], elegido.gCorreo && ['outlook', 'Correo (Outlook web)']].filter(Boolean);
-    if (!canales.length) return Promise.resolve(true);
-    return new Promise((listo) => {
-      const fondo = document.createElement('div');
-      Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: 2147483647, background: 'rgba(0,20,40,.62)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Arial,sans-serif' });
-      const v = document.createElement('div');
-      Object.assign(v.style, { width: 'min(620px, 94vw)', maxHeight: '92vh', overflowY: 'auto', background: '#fff', color: '#00362F', borderRadius: '16px', padding: '20px 22px', boxShadow: '0 20px 60px #0006', borderTop: '6px solid #2F8CFF' });
-      fondo.append(v);
-      for (const t of ['pointerdown', 'mousedown', 'click', 'keydown', 'focusin']) fondo.addEventListener(t, (e) => e.stopPropagation());
-      document.documentElement.appendChild(fondo);
-      const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
-      const boton = (t, color, texto = '#fff') => { const b = document.createElement('button'); b.textContent = t; Object.assign(b.style, { border: 0, borderRadius: '999px', padding: '10px 18px', font: '700 14px Arial', cursor: 'pointer', background: color, color: texto }); return b; };
-      const cerrar = (r) => { clearInterval(vigila); fondo.remove(); listo(r); };
-      let vigila = null, cambios = 0;
-      // cambiado = volvió de AdmisionGo tras cambiar parámetros: es la tercera confirmación («ya configuré todo»).
-      const pintar = (vistas, cambiado = false) => {
-        Object.assign(v.style, { width: 'min(620px, 94vw)', textAlign: 'left', padding: '20px 22px' });
-        v.innerHTML = cambiado
-          ? `<h2 style="margin:0 0 4px;font:700 20px Arial">¿Ya configuraste todo?</h2>
-          <p style="margin:0 0 12px;color:#4b6b66;font-size:13px">Así quedó lo que les llegará a los clientes después de tus cambios. Si está bien, confirma y parto; si falta algo, vuelve a cambiar parámetros.</p>`
-          : `<h2 style="margin:0 0 4px;font:700 20px Arial">Esto les llegará a los clientes</h2>
-          <p style="margin:0 0 12px;color:#4b6b66;font-size:13px">Plantilla recordada en AdmisiónGo!. Si quieres ajustar algo (plantilla, diseño, ficha), presiona «Cambiar parámetros»: te llevo allá y el inicio siempre se da aquí, en el CRM.</p>`;
-        for (const [canal, nombre] of canales) {
-          const elegida = canal === 'whatsapp' ? elegido.plantillaWsp : elegido.plantillaCorreo;
-          const x = elegida ? { plantilla: (canal === 'whatsapp' ? elegido.nombrePlWsp : elegido.nombrePlCorreo) || 'elegida', modo: vistas?.[canal]?.modo, texto: 'Plantilla elegida en «Iniciar masivo». A cada cliente le llega armada con su nombre, su carrera y sus datos.', fecha: Date.now() } : vistas?.[canal];
-          const caja = document.createElement('div');
-          Object.assign(caja.style, { margin: '0 0 14px', padding: '12px 14px', borderRadius: '12px', border: '2px solid #2F8CFF', boxShadow: '0 0 10px 2px rgba(47,140,255,.7), 0 0 24px 6px rgba(47,140,255,.35)' });
-          caja.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px"><b style="font-size:15px">${esc(nombre)}</b><span style="font-size:12px;color:#1F5FB8;font-weight:700">${x ? `${esc(x.plantilla)} · ${x.modo === 'remarketing' ? 'Remarketing' : 'Troncal'}` : 'sin plantilla recordada'}</span></div>`
-            + (x ? `${x.asunto ? `<div style="font-size:12.5px;margin-bottom:4px"><b>Asunto:</b> ${esc(x.asunto)}</div>` : ''}<pre style="white-space:pre-wrap;margin:0;max-height:210px;overflow:auto;background:#F2F7FF;border-radius:8px;padding:9px 11px;font:13px/1.45 Arial,sans-serif;color:#1d2b33">${esc(x.texto)}</pre><div style="font-size:11.5px;color:#6b7f8c;margin-top:5px">${x.ejemplo ? `Ejemplo armado con el último lead que viste (${esc(x.ejemplo)}); a cada cliente le llega con sus datos.` : 'Los [campos] se completan con los datos de cada cliente.'} Elegida ${new Date(x.fecha).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}.</div>`
-              : '<p style="margin:0;font-size:13px;color:#8a3b22">AdmisionGo todavía no tiene una plantilla recordada para este canal. Presiona «Cambiar» y elígela.</p>');
-          const cambiar = boton('Cambiar parámetros', '#2F8CFF'); cambiar.style.marginTop = '8px';
-          cambiar.onclick = () => esperarCambio(canal, nombre);
-          caja.append(cambiar); v.append(caja);
-        }
-        const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '4px' });
-        const cancelar = boton('Cancelar', '#E3EEEB', '#00362F'), mantener = boton(cambiado ? '✓ Ya configuré todo · Comenzar' : '▶ Comenzar', '#004F45');
-        cancelar.onclick = () => cerrar(false); mantener.onclick = () => (cambiado ? cuentaRegresiva() : cerrar(true));
-        pie.append(cancelar, mantener); v.append(pie);
-      };
-      const esperarCambio = async (canal, nombre) => {
-        const t0 = Date.now();
-        v.innerHTML = `<h2 style="margin:0 0 6px;font:700 19px Arial">Elige el mensaje en AdmisionGo</h2><p style="margin:0 0 14px;color:#4b6b66">Te llevé a AdmisionGo con el mensaje de ${esc(nombre)} en marco azul. Ajusta lo que quieras con calma y presiona «Listo, volver al CRM» allá. Nada parte hasta que lo confirmes aquí.</p>`;
-        const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px' });
-        const volver = boton('Volver sin cambiar', '#E3EEEB', '#00362F'), cancelar = boton('Cancelar masivo', '#8b1e2d');
-        volver.onclick = async () => { clearInterval(vigila); pintar(await leer('admisiongoVistaMensajes', {}), cambios > 0); };
-        cancelar.onclick = () => cerrar(false);
-        pie.append(volver, cancelar); v.append(pie);
-        log('recorrido', `cambiando el mensaje de ${nombre} en AdmisionGo`);
-        await chrome.runtime.sendMessage({ tipo: 'st-cambiar-plantilla', canal }).catch(() => {});
-        clearInterval(vigila);
-        vigila = setInterval(async () => {
-          const c = await leer('admisiongoPlantillaConfirmada', null);
-          if (!c || c.t < t0) return;
-          clearInterval(vigila);
-          cambios += 1;
-          if (canal === 'whatsapp') elegido.plantillaWsp = ''; else elegido.plantillaCorreo = ''; // manda lo que elegiste en AdmisionGo
-          log('recorrido', `parámetros de ${nombre} listos («${c.plantilla || 'elegido'}»). Falta tu confirmación para partir`);
-          await pausa(600); // AdmisionGo alcanza a guardar el mensaje recordado
-          pintar(await leer('admisiongoVistaMensajes', {}), true);
-        }, 700);
-      };
-      // Cuenta 3, 2, 1 en medio de la pantalla, con «Cancelar»; al llegar a cero, parte el masivo.
-      const cuentaRegresiva = () => {
-        Object.assign(v.style, { width: 'min(360px, 90vw)', textAlign: 'center', padding: '28px 24px 22px' });
-        v.innerHTML = '<div style="font:700 16px Arial;color:#4b6b66">El masivo parte en</div>';
-        const num = document.createElement('div');
-        Object.assign(num.style, { font: '700 120px/1.1 Arial', color: '#004F45', margin: '6px 0 14px', textShadow: '0 0 18px rgba(47,140,255,.55)' });
-        const cancelar = boton('Cancelar', '#8b1e2d');
-        v.append(num, cancelar);
-        let n = 3; num.textContent = n;
-        const reloj = setInterval(() => {
-          n -= 1;
-          if (n > 0) { num.textContent = n; return; }
-          clearInterval(reloj); num.textContent = '¡Parte!'; num.style.fontSize = '64px';
-          setTimeout(() => cerrar(true), 600);
-        }, 1000);
-        cancelar.onclick = () => { clearInterval(reloj); log('recorrido', 'masivo cancelado en la cuenta regresiva'); cerrar(false); };
-      };
-      leer('admisiongoVistaMensajes', {}).then(pintar);
-    });
-  }
+  // 30-12-2026 (Eduardo: «muy tonto y reiterativo»): ya no hay segunda ventana «Esto les llegará» ni cuenta 3-2-1.
+  // La vista previa está en «Iniciar masivo» y la plantilla fija se guarda en AdmisionGo («💾 Guardar para masivos»).
 
   (async () => {
     const t = await leer('admisiongoIniciarEnRemarketing', 0);
@@ -1049,9 +975,10 @@
     const elegido = remoto ? { ...config, ...remoto } : await preguntarGestiones();
     if (!elegido) return log('recorrido', 'cancelado');
     if (remoto && !elegido.gWeb && !elegido.gCrm && !elegido.gCorreo) return { error: 'elige al menos un envío' };
-    // Antes de cada masivo: qué mensaje les llegará a los clientes, con opción de cambiarlo en AdmisionGo.
-    if (!remoto && !await confirmarMensajes(elegido)) return log('recorrido', 'cancelado');
-    config = { ...config, ...elegido };
+    // La plantilla elegida en «Iniciar masivo» vale para este masivo; la fija se guarda en AdmisionGo (30-12-2026).
+    const resto = { ...elegido }; const pW = resto.plantillaWsp, pC = resto.plantillaCorreo; for (const k of ['plantillaWsp', 'plantillaCorreo', 'nombrePlWsp', 'nombrePlCorreo']) delete resto[k];
+    plMasivo = { plantillaWsp: pW ?? config.plantillaWsp ?? '', plantillaCorreo: pC ?? config.plantillaCorreo ?? '' };
+    config = { ...config, ...resto };
     guardar('admisiongoRecorridoConfig', config);
     const base0 = plan().filter((x) => x.va).length;
     let proy = await proyectar(config, calcularAlto(config.alto), calcularAlto(config.alto).leads || calcularAlto(config.alto).fin ? 0 : base0);
@@ -1126,7 +1053,7 @@
     } catch (e) {
       log('error', `recorrido: ${e.message}`); motivoFin = `error: ${e.message}`;
     } finally {
-      corriendo = false; siguiente = null; estadoExtra = {}; guardar('admisiongoRecorriendo', false); pantallaEspera(null);
+      corriendo = false; plMasivo = null; siguiente = null; estadoExtra = {}; guardar('admisiongoRecorriendo', false); pantallaEspera(null);
       if (detener && motivoFin === 'terminado') motivoFin = ultimoMotivo || 'detenido';
       mostrarResumen({ ...res, fin: Date.now(), motivo: motivoFin, aMedias: actual && detener ? actual.lead.nombre : '' });
       if (actual && detener) {
