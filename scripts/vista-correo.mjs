@@ -36,7 +36,8 @@ mkdirSync(salida, { recursive: true });
 const entrada = path.join(raiz, 'src', '__vista-correo.mjs');
 const bundle = path.join(salida, 'vista.mjs');
 writeFileSync(entrada, `
-import { generar } from './lib/mensajes.js';
+import { generar, invitaCorreo, ponerLineaAdjunto } from './lib/mensajes.js';
+import { textoAHtmlRico } from './lib/copiarCorreo.js';
 import { htmlCorreo } from './lib/correo.js';
 import { descuentoCampana } from './lib/campana.js';
 import plantillasJson from '../data/plantillas.json';
@@ -48,6 +49,18 @@ const carrera = o.carrera ? { nombre: o.carrera, institucion: 'IP' } : null;
 const campana = o.promo && carrera ? descuentoCampana(carrera.nombre) : null;
 const perfil = { nombre: o.ejecutivo, cargo: 'Ejecutivo de Admisión Santo Tomás Sede OnLine', telefono: '+56900000000', whatsapp: '+56900000000' };
 const g = generar({ tipo: tpl.categoria || 'remarketing', canal: o.canal, postulante: { nombre: o.nombre, telefono: '+56927690949' }, carrera, valores: [], perfil, plantillas: lista, condiciones: campana ? { campana } : {}, extra: { plantilla_id: tpl.id } });
+// Igual que Atender: con malla, el correo lleva la invitación a escribir antes del botón (o de la firma).
+if (o.malla && o.canal === 'outlook') {
+  const linea = invitaCorreo(carrera?.nombre || '');
+  g.texto = ponerLineaAdjunto(g.texto, linea, g.firmaTexto);
+  if (!g.html.includes('Escríbeme y te cuento todo')) {
+    const p = textoAHtmlRico(linea).replace(/^<div[^>]*>/, '').replace(/<.div>$/, '');
+    const ib0 = g.html.search(/bot[oó]n de WhatsApp/);
+    const ib = ib0 >= 0 ? g.html.lastIndexOf('<p', ib0) : -1;
+    const i = ib >= 0 ? ib : g.firma ? g.html.lastIndexOf(g.firma) : -1;
+    g.html = i >= 0 ? g.html.slice(0, i) + p + g.html.slice(i) : g.html + p;
+  }
+}
 const html = o.canal === 'outlook'
   ? htmlCorreo({ cuerpo: g.html, firma: g.firma, centrado: Boolean(tpl.centrado), malla: o.malla, carrera: carrera?.nombre, whatsapp: { telefono: perfil.whatsapp, texto: g.wspCliente || '' } })
   : null;

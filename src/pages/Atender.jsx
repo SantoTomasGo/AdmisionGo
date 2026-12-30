@@ -10,7 +10,7 @@ import BeneficioCliente from '../components/BeneficioCliente.jsx';
 import Icono from '../components/Icono.jsx';
 import PanelGuia from '../components/PanelGuia.jsx';
 import BuscadorEnviar from '../components/BuscadorEnviar.jsx';
-import { TIPOS, generar, ordenarPlantillas, plantillaPara, datosSinCompletar } from '../lib/mensajes.js';
+import { TIPOS, generar, ordenarPlantillas, plantillaPara, datosSinCompletar, invitaCorreo, ponerLineaAdjunto } from '../lib/mensajes.js';
 import { componerFicha, blobABase64, fichaGeneral, ESTILOS_FICHA, ESTILO_FICHA_DEFECTO } from '../lib/ficha.js';
 import { componerCotizacion, nombrePdfCotizacion } from '../lib/cotizacionPdf.js';
 import { calcular } from '../lib/propuesta.js';
@@ -447,14 +447,13 @@ export default function Atender() {
   // 30-12-2026 (Eduardo: «error grave»): el correo ya no dice «Te adjunto la ficha de la carrera (imagen)»; solo se nombra la malla.
   const queAdjunto = [adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ');
   const nombreCarrera = carrera?.nombre || '';
-  const lineaAdjunto = queAdjunto ? `Te adjunto ${queAdjunto}${nombreCarrera ? ` de *${nombreCarrera}*` : ''}.` : '';
+  // Correo (Eduardo, 30-12-2026): no se anuncia la malla; se invita a escribir para que el cliente responda.
+  const lineaAdjunto = !queAdjunto ? '' : canal === 'outlook' ? invitaCorreo(nombreCarrera) : `Te adjunto ${queAdjunto}${nombreCarrera ? ` de *${nombreCarrera}*` : ''}.`;
   const textoConIconos = soloAdjuntos && (adjFicha || adjMalla)
     ? (canal === 'outlook'
       ? `Hola ${primerNombre(cli.nombre) || ''}:`.replace(' :', ':') + `\n\nTe adjunto ${[adjFicha && 'la ficha', adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ')}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma.${gen?.firmaTexto ? `\n\n${gen.firmaTexto}` : ''}`
       : `${adjFicha && !adjMalla ? 'Te dejo la ficha' : adjMalla && !adjFicha ? 'Te dejo la malla curricular en PDF' : 'Te dejo la ficha y la malla curricular en PDF'}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma.`)
-    : editado !== null || !lineaAdjunto || textoSaludo.includes('Te adjunto ') ? textoSaludo
-      : /\n\n[^\n]*bot[oó]n de WhatsApp/.test(textoSaludo) ? textoSaludo.replace(/\n\n([^\n]*bot[oó]n de WhatsApp)/, `\n\n${lineaAdjunto}\n\n$1`)
-      : gen?.firmaTexto && textoSaludo.includes(gen.firmaTexto) ? textoSaludo.replace(gen.firmaTexto, `${lineaAdjunto}\n\n${gen.firmaTexto}`) : `${textoSaludo}\n\n${lineaAdjunto}`;
+    : editado !== null ? textoSaludo : ponerLineaAdjunto(textoSaludo, lineaAdjunto, gen?.firmaTexto);
 
   // Sin emojis en nada de lo que lee el cliente (Eduardo, 29-12-2026); si lo editas a mano, se respeta tal cual.
   const texto = editado !== null ? textoConIconos : sinEmojis(textoConIconos);
@@ -657,7 +656,7 @@ export default function Atender() {
       for (const b of textoSaludo.split(/\n{2,}/)) { if (tieneSaludoInicial(b) || tienePresentacion(b)) lead.push(b); else break; }
       if (lead.length) h = h.replace(/^(\s*<div[^>]*>)/, (x) => x + textoAHtmlRico(lead.join('\n\n')).replace(/^<div[^>]*>|<\/div>$/g, ''));
     }
-    if (lineaAdjunto && texto.includes(lineaAdjunto) && !h.includes('Te adjunto')) {
+    if (lineaAdjunto && texto.includes(lineaAdjunto) && !h.includes('Te adjunto') && !h.includes('Escríbeme y te cuento todo')) {
       const p = textoAHtmlRico(lineaAdjunto).replace(/^<div[^>]*>|<\/div>$/g, '');
       const ib = h.search(/<p[^>]*>(?:(?!<\/p>)[\s\S])*bot[oó]n de WhatsApp/);
       const i = ib >= 0 ? ib : gen.firma ? h.lastIndexOf(gen.firma) : -1;

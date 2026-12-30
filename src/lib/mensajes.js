@@ -133,3 +133,13 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
 export function datosSinCompletar(texto = '') {
   return [...new Set([...String(texto).matchAll(/\[([a-záéíóúñ][a-záéíóúñ ]{2,40})\](?!\()/gi)].map((x) => `«[${x[1]}]»`))];
 }
+
+// Correo con malla (Eduardo, 30-12-2026): no se anuncia «Te adjunto la malla»; se invita a escribir.
+export const invitaCorreo = (carrera = '') => `¿Quieres saber más${carrera ? ` sobre *${carrera}*` : ''}? Escríbeme y te cuento todo sobre la malla, el arancel, las becas, los plazos y el inicio de clases.`;
+// Pone la línea de adjuntos/invitación antes del párrafo del botón de WhatsApp; si no hay, antes de la firma.
+export function ponerLineaAdjunto(texto, linea, firmaTexto = '') {
+  if (!linea || texto.includes('Te adjunto ') || texto.includes('Escríbeme y te cuento todo')) return texto;
+  if (/\n\n[^\n]*bot[oó]n de WhatsApp/.test(texto)) return texto.replace(/\n\n([^\n]*bot[oó]n de WhatsApp)/, `\n\n${linea}\n\n$1`);
+  if (firmaTexto && texto.includes(firmaTexto)) return texto.replace(firmaTexto, `${linea}\n\n${firmaTexto}`);
+  return `${texto}\n\n${linea}`;
+}

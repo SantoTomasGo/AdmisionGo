@@ -52,6 +52,16 @@ export function botonWhatsapp(whatsapp, imgIncrustada = '') {
   return `<tr><td align="center" style="padding:10px 40px 26px;text-align:center"><a href="${esc(url)}" target="_blank" style="display:inline-block;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-size:16px;font-weight:bold;color:#008272"><img src="${img}" width="300" height="78" alt="Escríbeme por WhatsApp" style="display:block;width:300px;max-width:100%;height:auto;border:0;margin:0 auto"></a></td></tr>`;
 }
 
+// Celular (Eduardo, 30-12-2026: «feo si lo mira desde un celular»): en pantallas angostas el correo usa todo el ancho,
+// los márgenes de 40 px bajan a 16 px y las imágenes se achican. Gmail, Outlook y Apple Mail leen este <style>;
+// los que no, muestran el diseño normal.
+const CSS_CELULAR = '<style>@media only screen and (max-width:620px){.st-w{width:100%!important}.st-p{padding-left:16px!important;padding-right:16px!important}.st-w img{max-width:100%!important;height:auto!important}}</style>';
+function paraCelular(html) {
+  return html
+    .replace('</head>', `${CSS_CELULAR}</head>`)
+    .replace(/<table role="presentation" width="640"/g, '<table class="st-w" role="presentation" width="640"')
+    .replace(/<td ((?:bgcolor="[^"]*" )?)style="([^"]*?padding:[^";]*\b40px[^"]*)"/g, '<td class="st-p" $1style="$2"');
+}
 export function htmlCorreo(datos) {
   // Va justo después del texto del mensaje, en todos los estilos (marca fija: antes buscaba el texto y fallaba).
   // Texto centrado (plantillas como «Masivo Jeannette», 30-12-2026): todo lo anterior a la firma; la firma queda igual.
@@ -61,7 +71,7 @@ export function htmlCorreo(datos) {
     const antes = corte >= 0 ? datos.cuerpo.slice(0, corte) : datos.cuerpo;
     d = { ...datos, cuerpo: `<div style="text-align:center">${antes}</div>${corte >= 0 ? datos.cuerpo.slice(corte) : ''}` };
   }
-  return htmlCorreoBase(d).replace('<!--st-wsp-->', botonWhatsapp(datos.whatsapp, datos.botonImg));
+  return paraCelular(htmlCorreoBase(d).replace('<!--st-wsp-->', botonWhatsapp(datos.whatsapp, datos.botonImg)));
 }
 
 function htmlCorreoBase({ cuerpo, firma = '', logo, banner, carrera, institucion, malla = false, cabecera = null, estilo = ESTILO_CORREO_DEFECTO }) {

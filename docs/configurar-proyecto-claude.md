@@ -261,3 +261,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.265) La promoción 35% ya no viene marcada; el correo «Masivo Jeannette» tiene un recuadro con la beca y el botón de WhatsApp limpio.
 - (Extensión 3.0.183) La cápsula muestra el nombre del masivo y el conteo «3 de 41» con barra de avance.
 - (Web 2.13.266) El botón de WhatsApp del correo va incrustado: se ve también en el Outlook de escritorio.
+- (Web 2.13.267) Los correos invitan a escribir en vez de decir «Te adjunto la malla», y se ven bien en el celular.
