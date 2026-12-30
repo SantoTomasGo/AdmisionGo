@@ -501,3 +501,6 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 /* Check del masivo en las pestañas de la pantalla auto (30-12-2026) */
 .at-canales-principal .at-canal-check { margin: 0 2px 0 0; width: 16px; height: 16px; accent-color: #004F45; cursor: pointer; }
 .at-canales-principal button.on .at-canal-check { accent-color: #fff; }
+
+/* 30-12-2026 (Eduardo: «hay botones ocultos»): la fila de checks + Guardar + Lanzar + Enviar ya no se sale del recuadro; baja a otra línea. */
+.at-envio .at-acciones { flex: 1 1 100%; min-width: 0; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
