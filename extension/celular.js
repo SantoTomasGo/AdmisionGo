@@ -148,7 +148,9 @@ export async function subirCelular(interactivo = false, forzar = false) {
     await api(tk, `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: cuerpo });
     const movil = await sincronizarMovil(tk).catch((e) => ({ error: e.message }));
     const { admisiongoCelular: c2 = {} } = await chrome.storage.local.get('admisiongoCelular');
-    await chrome.storage.local.set({ admisiongoCelular: { ...c2, archivo: id, ultimo: Date.now(), error: movil?.error ? `móvil: ${movil.error}` : '' } });
+    // 30-12-2026 (Eduardo: «siempre sale Reconectar aunque le pongo reconectar»): el aviso de reconectar se apaga
+    // apenas una sincronización resulta (antes quedaba prendido para siempre).
+    await chrome.storage.local.set({ admisiongoCelular: { ...c2, archivo: id, ultimo: Date.now(), conectado: true, reconectar: false, error: movil?.error ? `móvil: ${movil.error}` : '' } });
     return { ok: true, movil };
   } catch (e) {
     const { admisiongoCelular: c2 = {} } = await chrome.storage.local.get('admisiongoCelular');

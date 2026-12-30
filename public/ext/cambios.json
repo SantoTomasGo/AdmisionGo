@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.195",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Celular: el botón ya no queda en «Reconectar» para siempre. Muestra «Celular ✓» con la hora de la última sincronización (cada 10 min) y solo pide reconectar si lleva más de 30 min sin sincronizar."
+      ]
+    },
+    {
       "version": "3.0.194",
       "fecha": "2026-12-30",
       "cambios": [

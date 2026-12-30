@@ -406,7 +406,15 @@ chrome.storage.local.get(['admisiongoSitio', 'admisiongoBaseLocal']).then(({ adm
 $('conectar-celular').onclick = async () => {
   const b = $('conectar-celular'); b.textContent = '📱 Conectando…';
   const r = await chrome.runtime.sendMessage({ tipo: 'st-celular-conectar' }).catch((e) => ({ error: e.message }));
-  b.textContent = r?.ok ? '📱 Celular ✓' : '📱 Celular ✗';
+  b.textContent = r?.ok ? `📱 Celular ✓ ${new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}` : '📱 Celular ✗';
   b.title = r?.ok ? 'Conectado: el resumen se sube cada 10 min. Abre santotomasgo.github.io/AdmisionGo/celular/ en el celular.' : `No se pudo: ${r?.error || 'sin respuesta'}`;
 };
-chrome.storage.local.get('admisiongoCelular').then(({ admisiongoCelular: c }) => { if (c?.conectado) $('conectar-celular').textContent = c.reconectar ? '📱 Reconectar' : '📱 Celular ✓'; });
+// Estado real del celular (30-12-2026): ✓ si sincronizó en los últimos 30 min, con la hora; si no, Reconectar.
+chrome.storage.local.get('admisiongoCelular').then(({ admisiongoCelular: c }) => {
+  if (!c?.conectado) return;
+  const b = $('conectar-celular');
+  const hora = c.ultimo ? new Date(c.ultimo).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : '';
+  const reciente = c.ultimo && Date.now() - c.ultimo < 30 * 60000;
+  b.textContent = reciente ? `📱 Celular ✓ ${hora}` : '📱 Reconectar';
+  b.title = reciente ? `Sincronizado con la app del celular a las ${hora}. Se actualiza cada 10 min.` : `Sin sincronizar desde ${hora || 'hace rato'}${c.error ? ` (${c.error})` : ''}. Presiona para reconectar.`;
+});

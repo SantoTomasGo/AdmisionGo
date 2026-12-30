@@ -285,3 +285,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.286) Botón «⚙ Configuración del masivo» en la pantalla que abre el flujo.
 - (Extensión 3.0.194) «⚙ Configurar masivo» lleva a AdmisionGo › Enviar.
 - (Web 2.13.287) Guía 8.1 con la forma de vender de una compañera y 5 respuestas nuevas para el cliente.
+- (Extensión 3.0.195) Botón del celular con el estado real y la hora de la última sincronización.
