@@ -200,3 +200,9 @@ html, body { line-height: 1.6; }
 .mv-etapas button:disabled { opacity: .4; }
 .mv-marcar { max-height: 260px; overflow-y: auto; }
 .mv-marcar li { padding: 0; }
+
+/* Versión a la vista (30-12-2026) */
+.mv-versiones { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0 2px; }
+.mv-versiones .mv-ver { margin: 0; font-size: 12px; border: 0; color: #fff; }
+.mv-ver.ok { background: #ffffff26; }
+.mv-ver.vieja { background: #F26549; font-weight: 600; }

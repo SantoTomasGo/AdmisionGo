@@ -268,6 +268,28 @@ function Revision({ res, orden }) {
 }
 
 // ---------- Hoy: monitoreo del PC (masivo, cola, bandejas) ----------
+// Versión a la vista (Eduardo, 30-12-2026: «la app debe tener la versión a la vista, para saber si está al día»).
+// Compara con la publicada (version-web.json y ext/version.json); si hay una nueva, un toque la trae.
+const comparar = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+function VersionMovil({ ext }) {
+  const [pub, setPub] = useState({});
+  useEffect(() => {
+    const leerV = () => Promise.all(['../version-web.json', '../ext/version.json'].map((u) => fetch(`${u}?t=${Date.now()}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+      .then(([w, e]) => setPub({ web: w?.version || '', ext: e?.version || '' }));
+    leerV(); const t = setInterval(leerV, 10 * 60000); return () => clearInterval(t);
+  }, []);
+  const webVieja = pub.web && comparar(pub.web, __VERSION_WEB__) > 0;
+  const extVieja = ext && pub.ext && comparar(pub.ext, ext) > 0;
+  const actualizar = async () => { try { const r = await navigator.serviceWorker?.getRegistration(); await r?.update(); const k = await caches.keys(); await Promise.all(k.map((x) => caches.delete(x))); } catch { /* sin caché */ } location.reload(); };
+  return (
+    <div className="mv-versiones">
+      {webVieja ? <button className="mv-ver vieja" onClick={actualizar}>App {__VERSION_WEB__} · llegó la {pub.web}: tocar para actualizar</button>
+        : <span className="mv-ver ok">App {__VERSION_WEB__}{pub.web ? ' ✓ al día' : ''}</span>}
+      {ext && <span className={`mv-ver ${extVieja ? 'vieja' : 'ok'}`} title={extVieja ? 'El PC la instala solo cuando no estés atendiendo.' : ''}>Extensión PC {ext}{extVieja ? ` · llega la ${pub.ext}` : pub.ext ? ' ✓' : ''}</span>}
+    </div>
+  );
+}
+
 function Hoy({ res, datos, recargar, orden, aviso, atender, abrirMasivo, ir }) {
   if (!res) return <div className="mv-card"><h2>Aún no hay resumen del PC</h2><p className="mv-suave">En el PC, la extensión lo sube cada 10 minutos mientras Edge esté abierto (botón «📱 Celular» de la extensión).</p><button className="mv-b sec" onClick={recargar}>Revisar de nuevo</button></div>;
   const viejo = Date.now() - res.fecha > 30 * 60000;
@@ -612,7 +634,7 @@ export default function App() {
     <div className="mv">
       <header className="mv-top">
         <img src="../logos/admisiongo-icono.png" alt="" />
-        <div><b>AdmisionGo Móvil <span className="mv-ver">Web {__VERSION_WEB__}{res?.ext ? ` · Ext PC ${res.ext}` : ''}</span></b><small>{cargando ? 'Sincronizando…' : res?.fecha ? `PC al día ${hace(res.fecha)} (${new Date(res.fecha).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })})` : datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small>
+        <div><b>AdmisionGo Móvil </b><VersionMovil ext={res?.ext} /><small>{cargando ? 'Sincronizando…' : res?.fecha ? `PC al día ${hace(res.fecha)} (${new Date(res.fecha).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })})` : datos ? `Datos del PC ${hace(datos.fecha)}` : 'Versión para el celular'}{pendientes ? ` · ${pendientes} por enviar` : ''}</small>
           {listo && <small className="mv-sinc">☁ {datos?.registro ? `${datos.registro} gestiones en la nube` : 'registro en la nube aún no creado'}{res?.sincronia?.subido ? ` · nube ${new Date(res.sincronia.subido).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}` : ''}{ultimaSinc ? ` · revisado ${new Date(ultimaSinc).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}` : ''}{pendientes ? ' · ⏳ falta subir lo del celular' : ' · ✓ al día'}</small>}</div>
         {listo && <button className="mv-recargar" onClick={cargar} disabled={cargando} aria-label="Actualizar">{cargando ? '…' : '↻'}</button>}
       </header>

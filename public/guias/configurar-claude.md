@@ -275,3 +275,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Extensión 3.0.186) «WhatsApp pendientes» exige elegir la plantilla; ya no usa la que traía cada cliente ni cotizaciones.
 - (Web 2.13.279 / Extensión 3.0.187) Bandejas se leen en profundidad solas a las 07:00 y a las 21:00.
 - (Web 2.13.280 / Extensión 3.0.188) App móvil: Hoy trae los masivos con plantilla obligatoria; el botón de WhatsApp se ve en la vista previa del correo.
+- (Web 2.13.281) La app móvil muestra su versión y avisa si está al día o si llegó una nueva.
