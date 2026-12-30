@@ -459,7 +459,10 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       else if (d === 'whatsapp') [tab] = await chrome.tabs.query({ url: WSP });
       else if (d === 'outlook') [tab] = await chrome.tabs.query({ url: ['https://outlook.cloud.microsoft/*', 'https://outlook.office.com/*', 'https://outlook.office365.com/*'] });
       else if (d === 'admisiongo') tab = await platformTab();
+      // AdmisionGo con ruta (⚙ Configurar masivo): cambia solo el #, sin recargar la página.
+      if (tab && d === 'admisiongo' && m.ruta) { const u = String(tab.url || '').split('#')[0]; await chrome.tabs.update(tab.id, { url: `${u}#${m.ruta}` }).catch(() => {}); }
       if (tab) await mostrarTab(tab);
+      else if (d === 'admisiongo' && m.ruta) await chrome.tabs.create({ url: `${baseActual().split('#')[0]}#${m.ruta}`, active: true });
       else await chrome.tabs.create({ url: { crm: 'https://www.crmstol.com/remarketing', whatsapp: 'https://web.whatsapp.com/', outlook: 'https://outlook.cloud.microsoft/mail/' }[d] || baseActual(), active: true });
       respond?.({ ok: true });
     })().catch((e) => respond?.({ ok: false, motivo: e.message }));

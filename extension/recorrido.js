@@ -76,8 +76,14 @@
   // Si se cambia desde AdmisionGo (o en otra pestaña), la cápsula y el recorrido en curso lo toman al tiro.
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRecorridoConfig?.newValue) aplicarConfig(c.admisiongoRecorridoConfig.newValue); });
 
-  const bConfig = botonCapsula('⚙ Configurar masivo', () => { caja.style.display = caja.style.display === 'none' ? 'block' : 'none'; }, { grupo: 'Recorrido y masivo' });
-  bConfig.title = 'Solo abre la configuración: qué leads, por qué medio (WhatsApp, correo, plantilla del CRM) y el ritmo. No envía nada.';
+  // 30-12-2026 (Eduardo: «ese botón es inútil, no deja configurar nada, solo muestra un texto tremendo»): ahora lleva
+  // a AdmisionGo › Enviar (pantalla normal), donde se marcan los medios, «WhatsApp Web en cola» y «Guardar configuración».
+  // Las protecciones fijas siguen igual; su texto ya no se muestra aquí (está en el resumen de «Iniciar masivo»).
+  const bConfig = botonCapsula('⚙ Configurar masivo', () => {
+    if (corriendo) return log('masivo en curso', 'para cambiar la configuración, primero detén el masivo');
+    chrome.runtime.sendMessage({ tipo: 'st-ir', destino: 'admisiongo', ruta: '/atender' }).catch?.(() => {});
+  }, { grupo: 'Recorrido y masivo' });
+  bConfig.title = 'Abre AdmisionGo › Enviar para elegir medios, plantilla, promoción y «WhatsApp Web en cola», y presionar «💾 Guardar configuración».';
   const bPlay = botonCapsula('▶ Iniciar masivo', () => (corriendo ? alternarPausa() : iniciar()), { principal: true, grupo: 'Recorrido y masivo' });
   bPlay.title = 'Parte el envío masivo con la configuración guardada: recorre los leads uno por uno, envía y tipifica cada uno.';
   const bSig = botonCapsula('Siguiente ⏭', () => { if (siguiente) { const s = siguiente; siguiente = null; s('saltar'); } }, { grupo: 'Recorrido y masivo' });
