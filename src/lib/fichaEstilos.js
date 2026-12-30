@@ -222,7 +222,8 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     const titulo = (y0) => {
       let y = y0;
       esp(M, y, d.etiqueta, `700 26px ${RC}`, TINTA_ST, 3); y += 48;
-      const t = ajustar(nombre, W - 2 * M, 120, 66, 3, 700, OSW, 1.0);
+      // Título más contenido (30-12-2026, Eduardo: «la modelo quedó muy tapada»): deja más alto para la foto.
+      const t = ajustar(nombre, W - 2 * M, 100, 60, 3, 700, OSW, 1.0);
       t.ls.forEach((l, k) => { izq([l], M, y, t.f, k === t.ls.length - 1 && t.ls.length > 1 ? VERDE_ST : TINTA_ST, t.lh); y += t.lh; });
       if (!sinInst) y = izq([d.institucion.toUpperCase()], M, y + 14, `700 28px ${RC}`, '#55544D', 34);
       return y;
@@ -252,14 +253,14 @@ export function dibujarEstilo(estilo, { c, d, foto, logo, W = 1080, H = 1620 }) 
     };
     c.fillStyle = GREIGE; c.fillRect(0, 0, W, H);
     logoColor(M, 56, 86, VERDE);
-    const yT = titulo(200);
-    const altoA = medir(abajo), yF = yT + 56, yA = H - 60 - altoA, FH = Math.max(480, yA - 50 - yF);
-    const D = 26, x0 = M + D, CUT = 150;
+    const yT = titulo(176);
+    const altoA = medir(abajo), yF = yT + 44, yA = H - 60 - altoA, FH = Math.max(520, yA - 40 - yF);
+    const D = 26, x0 = M + D, CUT = 96;
     const forma = (dx, dy) => { c.beginPath(); c.moveTo(x0 + dx, yF + CUT + dy); c.lineTo(x0 + CUT + dx, yF + dy); c.lineTo(W, yF + dy); c.lineTo(W, yF + FH + dy); c.lineTo(x0 + dx, yF + FH + dy); c.closePath(); };
     c.fillStyle = VERDE_ST; forma(-D, -D); c.fill();
     c.save(); forma(0, 0); c.clip(); cubrir(x0, yF, W - x0, FH, 0);
     c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(x0, yF, W - x0, FH); c.restore();
-    abajo(yF + FH + 50);
+    abajo(yF + FH + 40);
   } else if (estilo === 'X') {
     // X · Experiencia (23-12-2026), según las piezas por carrera de la campaña oficial: foto a color arriba, franja con
     // el color de la institución (IP celeste, CFT morado, UST burdeo, como en sus anuncios) y el nombre en blanco.

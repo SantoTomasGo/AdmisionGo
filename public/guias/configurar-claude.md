@@ -281,3 +281,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.283 / Extensión 3.0.191) «Iniciar masivo» muestra lo guardado en AdmisionGo sin preguntar; botón «▶ Lanzar masivo» en Enviar.
 - (Web 2.13.284 / Extensión 3.0.192) Check «Masivo: WhatsApp Web en cola» en Enviar; el resumen del masivo dice si hay pausas.
 - (Extensión 3.0.193) Cápsula unificada en todas las pestañas (también Outlook), con el mismo bloque de masivo: avance, reloj de pausa y Pausar/Siguiente/Detener.
+- (Web 2.13.285) Ficha «Región»: título más contenido y foto más alta; la persona se ve completa.
