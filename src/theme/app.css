@@ -392,6 +392,9 @@ button.link { background: none; border: 0; color: var(--marca-acento); cursor: p
 .firma-pegar:empty::before { content: 'Pega aquí tu firma de Outlook (Ctrl+V)'; color: var(--texto-suave); }
 .bienvenida { max-width: 520px; margin: 40px auto; background: #fff; border-radius: 18px; padding: 30px; border-top: 6px solid var(--marca-calido); box-shadow: 0 12px 40px rgba(0, 54, 47, .12); display: flex; flex-direction: column; gap: 12px; }
 .bienvenida h1 { font-size: 32px; margin: 0; }
+.bienvenida-importar { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 6px; padding-top: 14px; border-top: 1px solid #E1EAE7; text-align: center; }
+.bienvenida-importar span { font-weight: 600; color: var(--marca-oscuro, #00362F); }
+.bienvenida-importar small { color: #5b6f6b; line-height: 1.4; }
 
 @media (max-width: 1000px) {
   .accesos { grid-template-columns: 1fr 1fr; }

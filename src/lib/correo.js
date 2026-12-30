@@ -35,7 +35,10 @@ export function botonWhatsapp(whatsapp) {
   if (d.length < 11) return '';
   const url = `https://wa.me/${d}${whatsapp.texto ? `?text=${encodeURIComponent(whatsapp.texto)}` : ''}`;
   const F = "font-family:Roboto,'Segoe UI',Arial,Helvetica,sans-serif";
-  return `<tr><td align="left" style="padding:4px 40px 18px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#008272" style="background:#008272;border-radius:8px"><a href="${esc(url)}" target="_blank" style="display:inline-block;padding:13px 24px;${F};font-size:15px;font-weight:bold;color:#FFFFFF;text-decoration:none">Escríbeme por WhatsApp</a></td></tr></table></td></tr>`;
+  // Centrado y con el verde y el ícono de WhatsApp, para que se reconozca al tiro (Eduardo, 30-12-2026).
+  // El ícono es un PNG publicado (los correos no muestran SVG); si el correo bloquea imágenes, queda el texto.
+  const icono = 'https://santotomasgo.github.io/AdmisionGo/iconos/whatsapp-blanco.png';
+  return `<tr><td align="center" style="padding:8px 40px 22px;text-align:center"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;width:auto"><tr><td bgcolor="#25D366" style="background:#25D366;border-radius:999px"><a href="${esc(url)}" target="_blank" style="display:inline-block;padding:12px 26px 12px 20px;${F};font-size:16px;line-height:24px;font-weight:bold;color:#FFFFFF;text-decoration:none"><img src="${icono}" width="24" height="24" alt="" style="display:inline-block;width:24px;height:24px;border:0;vertical-align:middle;margin-right:10px">Escríbeme por WhatsApp</a></td></tr></table></td></tr>`;
 }
 
 export function htmlCorreo(datos) {
