@@ -1285,7 +1285,8 @@
         if (item.desc != null) lead.desc = item.desc;
         if (item.validez != null) lead.validez = item.validez; // 0 = sin caducidad
         if (item.textoFinal) lead.textoFinal = item.textoFinal; // lo que editaste en el celular, tal cual
-        if (item.adjunto) lead.adjunto = item.adjunto; // malla pendiente: solo la malla con una línea corta
+        // Solo el masivo de «malla pendiente» manda solo la malla; en cualquier otro masivo nunca (Eduardo, 30-12-2026).
+        if (item.adjunto && item.origen === 'malla') lead.adjunto = item.adjunto; else delete lead.adjunto;
         if (item.carrera && !textoCarreraLead(lead)) lead.carrera = item.carrera;
         lead.flujo = 'pendientes'; // AdmisionGo deja el saludo y no encadena WhatsApp del CRM ni correo
         // Medio del masivo de seguimiento: WhatsApp Web, correo o ambos (por defecto WhatsApp Web).

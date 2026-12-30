@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.184",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«Solo adjuntos» ya no queda marcado en ningún masivo: solo el masivo de «malla pendiente» envía solo la malla; en los demás, nunca."
+      ]
+    },
+    {
       "version": "3.0.183",
       "fecha": "2026-12-30",
       "cambios": [

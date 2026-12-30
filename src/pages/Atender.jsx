@@ -1,5 +1,6 @@
 /* global __VERSION_WEB__ */
 import { descuentoCampana, fechaCorta, guardarPromo } from '../lib/campana.js';
+import { configDe, guardarLocal, guardarGlobal } from '../lib/configPlantilla.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -308,6 +309,7 @@ export default function Atender() {
   const arrastrando = useRef(null);
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
+  const [preguntaGlobal, setPreguntaGlobal] = useState(false); // «¿guardar para todos los navegadores?»
   const [soloAdjuntos, setSoloAdjuntos] = useState(false); // envía solo la malla y/o la ficha con una línea corta
   const [outlookWeb, setOutlookWeb] = useState(() => leerAdjuntos().outlookWeb2 !== false); // por defecto activo (decisión de Eduardo, 22-12-2026)
   // Uno a uno semiautomático (lo elige el ejecutivo): el correo de Outlook web se envía solo y/o
@@ -328,9 +330,15 @@ export default function Atender() {
   };
   // La extensión lee esta preferencia en el CRM al terminar el envío.
   // 2.1 (Eduardo, 28-12-2026): ficha y malla se eligen por separado en WhatsApp y en correo.
-  useEffect(() => { const a = leerAdjuntos(); setConFicha(canal === 'outlook' ? Boolean(a.fichaCorreo) : a.ficha); setConMalla(canal === 'outlook' ? (a.mallaCorreo ?? a.malla) : a.malla); setSoloAdjuntos(false); }, [tipo, canal, carreraId]);
+  // 30-12-2026 (Eduardo): cada plantilla recuerda su ficha y malla (lib/configPlantilla.js); por defecto ambas marcadas.
+  // «Solo adjuntos» vuelve a desmarcarse con cada cliente y cada plantilla: es siempre manual, nunca por defecto.
+  useEffect(() => { const c = configDe(plantillaIdActiva, canal); setConFicha(c.ficha); setConMalla(c.malla); setSoloAdjuntos(false); setPreguntaGlobal(false); }, [tipo, canal, carreraId, plantillaIdActiva, params]);
   // «Mandar la malla pendiente» (29-12-2026): llega con adjunto=malla y envía solo la malla con una línea corta.
-  useEffect(() => { if (params.get('adjunto') !== 'malla') return; setConFicha(false); setConMalla(true); setSoloAdjuntos(true); }, [tipo, canal, carreraId, params]);
+  // Va con su propia marca (mallaPendiente), no con la casilla «Solo adjuntos», que nunca se marca sola.
+  const mallaPendiente = params.get('adjunto') === 'malla';
+  useEffect(() => { if (!mallaPendiente) return; setConFicha(false); setConMalla(true); }, [tipo, canal, carreraId, params, mallaPendiente]);
+  const cambiarConfig = (campo, v) => { if (campo === 'ficha') setConFicha(v); else setConMalla(v); guardarLocal(plantillaIdActiva, canal, { [campo]: v }); avisar('Preferencia guardada'); if (params.get('auto') !== '1') setPreguntaGlobal(true); };
+  const soloEfectivo = soloAdjuntos || mallaPendiente;
   useEffect(() => {
     let vivo = true;
     // Sin carrera elegida, la ficha general (foto propia de la lámina 13, sin valores).
@@ -449,7 +457,7 @@ export default function Atender() {
   const nombreCarrera = carrera?.nombre || '';
   // Correo (Eduardo, 30-12-2026): no se anuncia la malla; se invita a escribir para que el cliente responda.
   const lineaAdjunto = !queAdjunto ? '' : canal === 'outlook' ? invitaCorreo(nombreCarrera) : `Te adjunto ${queAdjunto}${nombreCarrera ? ` de *${nombreCarrera}*` : ''}.`;
-  const textoConIconos = soloAdjuntos && (adjFicha || adjMalla)
+  const textoConIconos = soloEfectivo && (adjFicha || adjMalla)
     ? (canal === 'outlook'
       ? `Hola ${primerNombre(cli.nombre) || ''}:`.replace(' :', ':') + `\n\nTe adjunto ${[adjFicha && 'la ficha', adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ')}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma.${gen?.firmaTexto ? `\n\n${gen.firmaTexto}` : ''}`
       : `${adjFicha && !adjMalla ? 'Te dejo la ficha' : adjMalla && !adjFicha ? 'Te dejo la malla curricular en PDF' : 'Te dejo la ficha y la malla curricular en PDF'}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma.`)
@@ -619,7 +627,7 @@ export default function Atender() {
     const mallaEnvio = conMalla && carrera ? (malla ?? await cargarMalla(carrera).catch(() => null)) : null;
     const imagen = conFicha && fichaEnvio ? { datos: await blobABase64(fichaEnvio.blob), tipo: 'image/png', nombre: `${fichaCarrera.nombre}.png` } : null;
     // Solo la malla (sin ficha): el PDF sale con la línea corta como comentario, en un mismo envío (Eduardo, 29-12-2026).
-    const documento = mallaEnvio ? { datos: await blobABase64(mallaEnvio.blob), tipo: 'application/pdf', nombre: mallaEnvio.nombre, ...(soloAdjuntos && !imagen ? { conTexto: true } : {}) } : null;
+    const documento = mallaEnvio ? { datos: await blobABase64(mallaEnvio.blob), tipo: 'application/pdf', nombre: mallaEnvio.nombre, ...(soloEfectivo && !imagen ? { conTexto: true } : {}) } : null;
     if (turno !== cliente.current) return;
     setEnvio({ ok: null, motivo: 'Abriendo el chat en tu WhatsApp…' });
     const r = await enviarWhatsApp(cli.telefono, texto, imagen, documento);
@@ -665,7 +673,7 @@ export default function Atender() {
     }
     return h;
   };
-  const cuerpoCorreo = () => (editado !== null ? textoComoHtml(editado) : soloAdjuntos && (adjFicha || adjMalla) ? textoComoHtml(sinFirmaTexto(texto)) : texto !== gen.texto ? cuerpoDesdeGen() : gen.html);
+  const cuerpoCorreo = () => (editado !== null ? textoComoHtml(editado) : soloEfectivo && (adjFicha || adjMalla) ? textoComoHtml(sinFirmaTexto(texto)) : texto !== gen.texto ? cuerpoDesdeGen() : gen.html);
   const correoDatos = () => ({ estilo: estiloCorreo, cuerpo: cuerpoCorreo(), firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion], whatsapp: { telefono: perfil?.whatsapp || perfil?.telefono, texto: gen?.wspCliente || '' }, centrado: editado === null && Boolean(plantillaActiva?.centrado) });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
@@ -983,12 +991,14 @@ export default function Atender() {
         <button type="button" role="radio" aria-checked={outlookWeb} className={outlookWeb ? 'on' : ''} title="Redacta el correo en Outlook web (outlook.cloud.microsoft)" onClick={() => { setOutlookWeb(true); guardarAdjunto('outlookWeb2', true); }}>Outlook web</button>
       </div>}
       {canal === 'outlook' && <label className={`at-check${outlookWeb ? '' : ' apagado'}`} title={outlookWeb ? 'Outlook web presiona Enviar solo para este destinatario.' : 'Solo funciona con Outlook web'}><input type="checkbox" checked={outlookWeb && correoSolo} disabled={!outlookWeb} onChange={(e) => { setCorreoSolo(e.target.checked); guardarAdjunto('correoSolo2', e.target.checked); }} /> Enviar solo</label>}
-      {fichaCarrera && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => { setConFicha(e.target.checked); guardarAdjunto(canal === 'outlook' ? 'fichaCorreo' : 'ficha', e.target.checked); }} /> {canal === 'outlook' ? 'Ficha (imagen)' : 'Ficha'}</label>}
+      {fichaCarrera && <label className="at-check"><input type="checkbox" checked={conFicha} onChange={(e) => cambiarConfig('ficha', e.target.checked)} /> {canal === 'outlook' ? 'Ficha (imagen)' : 'Ficha'}</label>}
       {canal === 'outlook' && <label className="at-banner-sel">Banner <select value={estiloBanner} onChange={async (e) => setPerfil(await perfilApi.guardar({ estilo_banner: e.target.value }))}>{BANNERS.map(([id, t]) => <option key={id} value={id}>{t}</option>)}</select></label>}
       {canal === 'outlook' && <label className="at-banner-sel">Diseño <select value={estiloCorreo} onChange={async (e) => setPerfil(await perfilApi.guardar({ estilo_correo: e.target.value }))}>{ESTILOS_CORREO.map(([id, t]) => <option key={id} value={id}>{t}</option>)}</select></label>}
       {fichaCarrera && canal === 'whatsapp' && conFicha && <label className="at-banner-sel">Estilo <select value={estilo} onChange={async (e) => setPerfil(await perfilApi.guardar({ estilo_ficha: e.target.value }))}>{ESTILOS_FICHA.map(([id, t]) => <option key={id} value={id}>{t}</option>)}</select></label>}
-      {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => { setConMalla(e.target.checked); guardarAdjunto(canal === 'outlook' ? 'mallaCorreo' : 'malla', e.target.checked); }} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
+      {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => cambiarConfig('malla', e.target.checked)} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
       {((conFicha && fichaCarrera) || (conMalla && malla)) && <label className="at-check" title="Envía solo lo adjunto, con una línea corta que dice qué es (sin el mensaje de la plantilla)"><input type="checkbox" checked={soloAdjuntos} onChange={(e) => setSoloAdjuntos(e.target.checked)} /> Solo adjuntos</label>}
+      {mallaPendiente && <span className="at-check" title="Masivo de malla pendiente: va solo la malla con una línea corta">Malla pendiente: solo la malla</span>}
+      {preguntaGlobal && <span className="at-pref-global" role="group">¿Desea guardar esta configuración para esta plantilla de mensaje en todos los navegadores? <button type="button" className="btn peq pri" onClick={() => { guardarGlobal(plantillaIdActiva, canal, { ficha: conFicha, malla: conMalla }); setPreguntaGlobal(false); avisar('Guardada para todos los navegadores'); }}>Sí, en todos</button> <button type="button" className="btn peq" onClick={() => setPreguntaGlobal(false)}>Solo aquí</button></span>}
       {(tieneSaludoInicial(textoBase) || (frasePres && editado === null)) && <span className="at-saludo-par" role="group" aria-label="Saludo y presentación">
         {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={!omitirSaludo} onChange={(e) => { const v = !e.target.checked; setSaludoManual(v); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: v, fecha: new Date().toISOString() })); }} /> Saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
         {frasePres && editado === null && <label className="at-check" title={`Inserta o quita «${frasePres.replace(/\*/g, '')}»`}><input type="checkbox" checked={presOn} onChange={(e) => { setPresManual(e.target.checked); const k = clavePresenta(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Presentación</label>}</span>}

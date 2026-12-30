@@ -1,4 +1,5 @@
 import { capitalizar } from './nombres.js';
+import { CLAVE_GLOBAL, unirConfig } from './configPlantilla.js';
 // Modo "solo GitHub": misma API que datos-supabase.js, guardada en este navegador.
 // - Catálogo, fuentes, biblioteca y plantillas base vienen de los JSON del repositorio
 //   (los actualiza la sincronización semanal de GitHub Actions y se publican con GitHub Pages).
@@ -136,6 +137,8 @@ export function importarRespaldo(texto) {
   db = actual; guardar();
   // Ajustes: solo se agregan los que no existen aquí (los de este computador se respetan).
   try { for (const [k, v] of Object.entries(j.config ?? {})) if (esConfig(k) && typeof v === 'string' && localStorage.getItem(k) == null) localStorage.setItem(k, v); } catch { /* sin almacenamiento */ }
+  // Configuración por plantilla confirmada para todos los navegadores: se une por fecha (gana la más reciente).
+  try { const g = j.config?.[CLAVE_GLOBAL]; if (typeof g === 'string') localStorage.setItem(CLAVE_GLOBAL, JSON.stringify(unirConfig(JSON.parse(localStorage.getItem(CLAVE_GLOBAL) || '{}'), JSON.parse(g)))); } catch { /* respaldo sin esa clave */ }
   return r;
 }
 
