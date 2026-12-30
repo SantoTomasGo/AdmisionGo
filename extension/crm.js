@@ -530,7 +530,10 @@
       clic(conf);
       await esperar(() => !dialogoMotivo(), 8000);
     } else if (await esperar(() => dialogoMotivo() || dialogoAgendar(), 2500)) {
-      return { ok: false, motivo: 'el CRM pide más datos (motivo o agenda): complétalos tú en el diálogo abierto' };
+      // «En Proceso» pide agendar el seguimiento (30-12-2026): el ejecutivo lo completa y confirma; se espera hasta 5 min.
+      if (!dialogoAgendar() || dialogoMotivo()) return { ok: false, motivo: 'el CRM pide el motivo: complétalo tú en el diálogo abierto' };
+      setCapsule('aviso', `el CRM pide agendar el seguimiento para dejarlo «${estado}»: elige el tipo (WhatsApp o Correo), la fecha y presiona «Agendar y cambiar estado»`);
+      if (!await esperar(() => !dialogoAgendar(), 5 * 60000, 300)) return { ok: false, motivo: 'no se confirmó la agenda del seguimiento en 5 minutos' };
     }
     const ok = await esperar(() => { const t = selectorEstado(); return t && reE.test(textoDe(t)) && (!reM || reM.test(motivoActual())); }, 10000);
     return ok ? { ok: true } : { ok: false, motivo: `no pude confirmar que quedó «${estado}${motivo ? ` · ${motivo}` : ''}»; revísalo` };

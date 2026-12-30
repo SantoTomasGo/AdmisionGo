@@ -1198,7 +1198,7 @@
         todo.checked = cola.length > 0 && cola.every((x) => marcados.has(ultimos9(x.telefono)));
         quitarSel.textContent = `✕ Quitar de la cola (${marcados.size})`;
         quitarSel.disabled = !marcados.size;
-        if (typeof comenzar !== 'undefined') comenzar.textContent = `▶ Comenzar (${marcados.size})`;
+        if (typeof comenzar !== 'undefined') { comenzar.textContent = `▶ Comenzar (${marcados.size})`; if (typeof pintarPl === 'function') pintarPl(); }
         v.querySelector('p').textContent = `${cola.length} lead(s) en cola. Solo WhatsApp Web y con saludo (el WhatsApp del CRM y el correo ya salieron). Busco cada uno en el CRM, envío con el ritmo de siempre (mismo tope diario) y lo tipifico.`;
       };
       const quitar = async (ks) => {
@@ -1212,6 +1212,37 @@
       todo.onchange = () => { marcados.clear(); if (todo.checked) for (const x of cola) marcados.add(ultimos9(x.telefono)); pintar(); };
       quitarSel.onclick = () => quitar([...marcados]);
       v.append(barra, lista);
+      // Plantilla obligatoria (Eduardo, 30-12-2026): sin elegirla no se envía nada. No hay plantilla por defecto,
+      // ni la que traía cada cliente al quedar en cola, ni cotización.
+      const escP = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+      const cajaPl = document.createElement('div');
+      Object.assign(cajaPl.style, { margin: '12px 0 0', padding: '10px 12px', borderRadius: '10px', border: '2px solid #F26549', background: '#FFF8F5' });
+      cajaPl.innerHTML = '<div style="font:700 12px Arial;letter-spacing:.05em;text-transform:uppercase;color:#008272;margin-bottom:6px">Plantilla del mensaje <span style="color:#F26549">· obligatorio</span></div>';
+      const selPl = document.createElement('select');
+      Object.assign(selPl.style, { width: '100%', font: '13px Arial', padding: '6px' });
+      const promoL = document.createElement('label');
+      Object.assign(promoL.style, { display: 'flex', alignItems: 'center', gap: '6px', margin: '8px 0 0', fontSize: '12.5px', cursor: 'pointer' });
+      promoL.innerHTML = '<input type="checkbox"> Incluir la promoción vigente';
+      const promoC = promoL.querySelector('input');
+      const vista = document.createElement('div');
+      Object.assign(vista.style, { margin: '8px 0 0', fontSize: '12.5px', color: '#4b6b66' });
+      cajaPl.append(selPl, promoL, vista); v.append(cajaPl);
+      let plantillas = [];
+      const pintarPl = () => {
+        const wsp = plantillas.filter((p) => p.canal === 'whatsapp');
+        const op = (p) => `<option value="${escP(p.id)}"${selPl.value === p.id ? ' selected' : ''}>${escP(p.nombre)}</option>`;
+        const grupo = (t, l) => (l.length ? `<optgroup label="${t}">${l.map(op).join('')}</optgroup>` : '');
+        const actual = selPl.value;
+        selPl.innerHTML = `<option value="">Elige una plantilla…</option>${grupo('Troncal', wsp.filter((p) => p.categoria !== 'remarketing'))}${grupo('Remarketing', wsp.filter((p) => p.categoria === 'remarketing'))}`;
+        selPl.value = actual;
+        const p = plantillas.find((x) => x.id === selPl.value);
+        vista.innerHTML = !wsp.length ? 'Abre AdmisionGo una vez para cargar aquí las plantillas.'
+          : !p ? 'Elige la plantilla para poder comenzar. A todos los marcados les llega esa misma plantilla.'
+          : p.ejemplo ? `<div style="max-height:150px;overflow:auto;font:13px/1.45 Arial;color:#1b2b28;padding:8px 10px;border-radius:8px;background:#DCF8C6;border:1px solid #BFE3A8">${escP(p.ejemplo).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div><div style="font-size:11.5px;margin-top:3px">Ejemplo con «Camila». A cada cliente le llega con su nombre y su carrera.</div>` : 'Sin ejemplo guardado de esta plantilla.';
+        if (typeof comenzar !== 'undefined') { comenzar.disabled = !p || !marcados.size; comenzar.style.opacity = comenzar.disabled ? '.5' : '1'; comenzar.title = !p ? 'Primero elige la plantilla' : !marcados.size ? 'Marca al menos un cliente' : ''; }
+      };
+      selPl.onchange = pintarPl;
+      leer('admisiongoListaPlantillas', []).then((l) => { plantillas = Array.isArray(l) ? l : []; pintarPl(); });
       const valorAlto = seccionAlto(v, { modo: 'hora', hora: '21:00' });
       const ojo = document.createElement('p');
       Object.assign(ojo.style, { margin: '10px 0 0', fontSize: '12px', color: '#8a3b22' });
@@ -1228,7 +1259,7 @@
         await guardar('admisiongoColaWsp', []); fondo.remove(); log('WhatsApp pendientes', 'cola vaciada'); listo(null);
       };
       cancelar.onclick = () => { fondo.remove(); listo(null); };
-      comenzar.onclick = () => { if (!marcados.size) return; fondo.remove(); listo({ alto: valorAlto(), telefonos: [...marcados] }); };
+      comenzar.onclick = () => { if (!marcados.size || !selPl.value) return; fondo.remove(); listo({ alto: valorAlto(), telefonos: [...marcados], plantilla: selPl.value, promo: promoC.checked }); };
       pintar();
     });
   }
@@ -1243,7 +1274,10 @@
     let cola0 = (await leer('admisiongoColaWsp', [])).filter(vale);
     if (!cola0.length) return log('WhatsApp pendientes', soloTel ? 'ese cliente ya no está en la cola' : 'no hay WhatsApp en cola');
     // Desde AdmisionGo (masivo de seguimiento) ya viene configurado: parte sin preguntar.
-    const elegido = soloTel || directo ? { alto: null } : await preguntarRepaso(cola0);
+    // Siempre se elige la plantilla (30-12-2026), también con «Enviar» de un solo cliente en Actividad. Solo no pregunta
+    // el masivo de seguimiento o de malla, que ya trae su plantilla elegida en AdmisionGo, y el texto editado en el celular.
+    const yaElegido = directo || (soloTel && cola0.every((x) => x.origen === 'movil' && x.textoFinal));
+    const elegido = yaElegido ? { alto: null } : await preguntarRepaso(cola0);
     if (!elegido) return;
     if (elegido.telefonos) { const k = new Set(elegido.telefonos); cola0 = cola0.filter((x) => k.has(ultimos9(x.telefono))); if (!cola0.length) return log('WhatsApp pendientes', 'no marcaste ningún cliente'); for (const t of k) marcados.add(t); }
     const altoR = calcularAlto(elegido.alto);
@@ -1279,6 +1313,12 @@
         const bajaCola = await bajaEnPanel();
         if (bajaCola) { await anotarBaja(lead, bajaCola); log('no contactar', `${item.nombre} pidió la baja («${bajaCola}»): lo saco de la cola sin escribirle`); await sacarDeCola(item); await cerrarPanel(); continue; }
         paso('WhatsApp Web');
+        if (elegido.plantilla) {
+          // La plantilla que elegiste ahora manda: nada de lo que traía el cliente en la cola (plantilla, cotización, texto, adjunto).
+          lead.plantilla = elegido.plantilla; lead.promo = Boolean(elegido.promo);
+          for (const k of ['tipo', 'desc', 'validez', 'textoFinal', 'adjunto']) { delete lead[k]; delete item[k]; }
+          delete item.plantilla; delete item.promo;
+        }
         if (item.plantilla) lead.plantilla = item.plantilla; // la plantilla con que se encoló (masivo o celular)
         if (item.promo != null) lead.promo = item.promo; // y su promoción
         if (item.tipo) lead.tipo = item.tipo; // cotización: el PC la arma con el cotizador

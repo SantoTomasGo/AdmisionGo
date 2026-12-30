@@ -272,3 +272,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.276) «Solo adjuntos» nunca viene marcado; ficha y malla por defecto, y cada plantilla recuerda tu configuración (con opción de guardarla para todos los navegadores).
 - (Web 2.13.277) La nota del CRM dice «en trámite» hasta que marques la solicitud como elevada.
 - (Web 2.13.278) Los mensajes de continuidad nombran la carrera sin «– Plan Continuidad de Estudios».
+- (Extensión 3.0.186) «WhatsApp pendientes» exige elegir la plantilla; ya no usa la que traía cada cliente ni cotizaciones.
