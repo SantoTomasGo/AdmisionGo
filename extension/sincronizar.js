@@ -16,7 +16,9 @@ export const ARCHIVO = 'extension';
 const t9 = (t) => String(t ?? '').replace(/\D/g, '').slice(-9);
 const num = (v) => (typeof v === 'number' ? v : Date.parse(v) || 0);
 const hoyTxt = (ahora) => new Date(ahora).toLocaleDateString('sv-SE');
-export const huella = (v) => { const s = JSON.stringify(v ?? null); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return `${s.length}:${h}`; };
+// Huella sin depender del orden de los campos (si no, dos navegadores se reescriben lo mismo cada vuelta).
+const estable = (v) => (Array.isArray(v) ? v.map(estable) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, estable(v[k])])) : v);
+export const huella = (v) => { const s = JSON.stringify(estable(v ?? null)); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return `${s.length}:${h}`; };
 
 // tipo: cola (lista por teléfono con «hechos»), mapa (por clave, gana el más nuevo), historial (se suma todo),
 // objeto (gana el más nuevo por su fecha), ajuste (gana el último cambio), diario (contador sumado).
@@ -62,7 +64,9 @@ function unirCola(clave, loc = [], arc = [], hechos = {}, memo = {}, ahora, dato
     const y = porTel.get(k);
     if (!y) { porTel.set(k, x); continue; }
     const [viejo, nuevo] = num(x.fecha) >= num(y.fecha) ? [y, x] : [x, y];
-    porTel.set(k, { ...viejo, ...nuevo, intentos: Math.max(viejo.intentos || 0, nuevo.intentos || 0) });
+    const m = { ...viejo, ...nuevo };
+    if ('intentos' in viejo || 'intentos' in nuevo) m.intentos = Math.max(viejo.intentos || 0, nuevo.intentos || 0);
+    porTel.set(k, m);
   }
   // Salió de la cola de este navegador desde la última vuelta: queda «hecho» a esta hora.
   const ahoraLoc = new Set((Array.isArray(loc) ? loc : []).map((x) => t9(x?.telefono)));

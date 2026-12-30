@@ -48,8 +48,12 @@ export const ordenarPlantillas = (a, b) => {
 export function plantillaPara(plantillas, canal, tipo, plantillaId = '') {
   const de = (c) => plantillas.filter((p) => p.canal === c && p.categoria === tipo);
   const propias = de(canal);
-  const lista = propias.length ? propias : de(canal === 'whatsapp' ? 'outlook' : 'whatsapp');
-  return lista.find((p) => p.id === plantillaId) ?? lista.find((p) => p.owner) ?? lista.find((p) => p.favorita) ?? lista[0];
+  // Plantillas «solo si la eliges» (noPorDefecto, ej.: Masivo Jeannette): no reemplazan a las del otro canal ni
+  // pasan a ser la plantilla por defecto.
+  const lista = propias.every((p) => p.noPorDefecto)
+    ? [...propias, ...de(canal === 'whatsapp' ? 'outlook' : 'whatsapp').filter((p) => !propias.some((q) => q.nombre === p.nombre))]
+    : propias;
+  return lista.find((p) => p.id === plantillaId) ?? lista.find((p) => p.owner) ?? lista.find((p) => p.favorita) ?? lista.find((p) => !p.noPorDefecto) ?? lista[0];
 }
 
 // Sin firma pegada en Mi cuenta: firma institucional con los datos del ejecutivo y el banner de acreditación.
@@ -119,7 +123,10 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
   // El asunto nunca lleva un dato sin completar (29-12-2026: salió «¿sigues pensando en estudiar [carrera]?»).
   const asunto = asuntoTpl ? renderizar(asuntoTpl, ctx).replace(/\s+(?:de|sobre|en|para)?\s*\[[^\]]+\]/gi, '').replace(/\s+([?!,.])/g, '$1').trim() : '';
   const html = textoAHtml(texto).replace(/<p[^>]*>§FIRMA§<\/p>|§FIRMA§/, firmaHtml);
-  return { asunto, texto: texto.replace('§FIRMA§', ctx.firma), html, firma: firmaHtml, firmaTexto: canal === 'outlook' && texto.includes('§FIRMA§') ? ctx.firma : '', faltan, pide };
+  // Botón «Escríbeme por WhatsApp» del correo (Eduardo, 30-12-2026): mensaje del cliente al ejecutivo, ligado a este correo.
+  const wspTpl = tpl.wsp_cliente || 'Hola {{ejecutivo_nombre}}, recibí tu correo{{#si carrera}} sobre {{carrera}}{{/si}} y quiero más información para matricularme.';
+  const wspCliente = renderizar(wspTpl, ctx).replace(/\[[^\]]+\]/g, '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+  return { asunto, texto: texto.replace('§FIRMA§', ctx.firma), html, firma: firmaHtml, wspCliente, firmaTexto: canal === 'outlook' && texto.includes('§FIRMA§') ? ctx.firma : '', faltan, pide };
 }
 
 // Devuelve los datos que quedaron como «[campo]» sin completar (no toma enlaces [texto](url) ni casillas [ ] / [x]).

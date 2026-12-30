@@ -405,7 +405,8 @@ export default function Atender() {
   const mensajesRemarketing = useMemo(() => {
     const todos = plantillas.filter((p) => p.categoria === 'remarketing').sort(ordenarPlantillas);
     const propios = todos.filter((p) => p.canal === canal);
-    return propios.length ? propios : todos;
+    // Si las del canal son solo «para elegir» (Masivo Jeannette), se muestran junto a las del otro canal.
+    return propios.every((p) => p.noPorDefecto) ? [...propios, ...todos.filter((p) => p.canal !== canal && !propios.some((q) => q.nombre === p.nombre))] : propios;
   }, [plantillas, canal]);
   // La plantilla que realmente se usa es la que se marca en los botones.
   const plantillaActiva = tipo === 'propuesta'
@@ -419,7 +420,7 @@ export default function Atender() {
   const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera && editado === null ? 'elegir la carrera (paso 2)' : null;
   // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
   // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
-  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
+  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn || (plantillaActiva?.promo && campana?.porcentaje) ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   // Nunca dejar enviar un mensaje con "[carrera]" sin completar.
@@ -647,7 +648,7 @@ export default function Atender() {
     return h;
   };
   const cuerpoCorreo = () => (editado !== null ? textoComoHtml(editado) : soloAdjuntos && (adjFicha || adjMalla) ? textoComoHtml(sinFirmaTexto(texto)) : texto !== gen.texto ? cuerpoDesdeGen() : gen.html);
-  const correoDatos = () => ({ estilo: estiloCorreo, cuerpo: cuerpoCorreo(), firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion] });
+  const correoDatos = () => ({ estilo: estiloCorreo, cuerpo: cuerpoCorreo(), firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion], whatsapp: { telefono: perfil?.whatsapp || perfil?.telefono, texto: gen?.wspCliente || '' } });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
     const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: [adjMalla && malla, adjFicha && ficha?.blob && { nombre: `${fichaCarrera.nombre}.png`, blob: ficha.blob }].filter(Boolean) };

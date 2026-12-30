@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.177",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "La sincronización entre Edge y Chrome ya no reescribe «por tipificar» en cada vuelta cuando no cambió nada."
+      ]
+    },
+    {
       "version": "3.0.176",
       "fecha": "2026-12-30",
       "cambios": [

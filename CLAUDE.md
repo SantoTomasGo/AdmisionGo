@@ -98,6 +98,7 @@ Visual:
 
 WhatsApp:
 - Nunca wa.me ni api.whatsapp.com.
+- Excepción (decisión de Eduardo, 30-12-2026): el botón «Escríbeme por WhatsApp» de los correos es un enlace para que el cliente escriba al ejecutivo, con texto ya escrito; usa https://wa.me/. El envío de la extensión sigue sin wa.me.
 - Usar la pestaña existente de https://web.whatsapp.com/.
 - No abrir segunda pestaña si WhatsApp ya está abierto.
 - Buscar número con Nuevo chat (+), no con el buscador principal.

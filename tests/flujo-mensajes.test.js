@@ -24,8 +24,10 @@ describe('remarketing', () => {
   const rem = plantillas.filter((p) => p.categoria === 'remarketing');
   it('cada botón entrega un texto distinto en WhatsApp y en Outlook', () => {
     for (const canal of ['whatsapp', 'outlook']) {
-      const textos = rem.map((p) => generar({ ...base, tipo: 'remarketing', canal, extra: { plantilla_id: p.id } }).texto);
-      expect(new Set(textos).size).toBe(rem.length);
+      // Las del canal y, si falta alguna con ese nombre, la del otro canal (así se ofrecen en Atender).
+      const lista = rem.filter((p) => p.canal === canal || !rem.some((q) => q.canal === canal && q.nombre === p.nombre));
+      const textos = lista.map((p) => generar({ ...base, tipo: 'remarketing', canal, extra: { plantilla_id: p.id } }).texto);
+      expect(new Set(textos).size).toBe(lista.length);
     }
   });
   it('en Outlook lleva asunto y firma', () => {
