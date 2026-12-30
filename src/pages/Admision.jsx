@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import RespuestasCliente from '../components/RespuestasCliente.jsx';
 import ProyectoClaude from '../components/ProyectoClaude.jsx';
+import ContinuidadEstudios from '../components/ContinuidadEstudios.jsx';
 import { SECCIONES, CARRERAS, CalculoDescuento, Cuerpo, buscar, sinNumero, useAcciones, valoresDe } from '../components/GuiaAdmision.jsx';
 
 // Guía de Admisión Sede Online 2027 (Eduardo, 24-12-2026): consulta rápida mientras se atiende a un cliente.
@@ -34,6 +35,7 @@ export default function Admision() {
       </div>
 
       {!qn && <RespuestasCliente />}
+      {!qn && <ContinuidadEstudios />}
       {!qn && <ProyectoClaude />}
 
       {ficha && (
