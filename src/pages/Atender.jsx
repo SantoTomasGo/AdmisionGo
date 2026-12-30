@@ -497,6 +497,9 @@ export default function Atender() {
   // «💾 Guardar para masivos» (Eduardo, 30-12-2026): la configuración del masivo se guarda aquí, en AdmisionGo,
   // cuando te gusta un mensaje: su plantilla (por canal) y los medios marcados. «Iniciar masivo» del CRM la trae lista.
   const [masivoCfg, setMasivoCfg] = useState(null);
+  // WhatsApp Web en cola en los masivos (Eduardo, 30-12-2026: «¿por qué dejó de avisar las pausas?»: estaba en cola,
+  // el masivo no enviaba WhatsApp Web y por eso no había pausas). Ahora se ve y se cambia aquí; null = lo guardado.
+  const [colaWsp, setColaWsp] = useState(null);
   const pedirRecorrido = (accion, config) => new Promise((listo) => {
     if (!document.documentElement.dataset.admisionExt) return listo({ error: 'Necesitas la extensión de AdmisionGo activa.' });
     const id = `rec-${Date.now()}-${Math.random()}`;
@@ -1143,22 +1146,23 @@ export default function Atender() {
       <div className="at-acciones">
         {/* 29-12-2026 (Eduardo): la plantilla del WhatsApp del CRM no la maneja el ejecutivo: es un check aparte, no una pestaña. */}
         {!celular && params.get('auto') !== '1' && <label className="at-check at-crm" title="Después de tu envío, la extensión manda la plantilla del botón verde del CRM"><input type="checkbox" checked={medios.crm} onChange={() => alternarMedio('crm')} /> + WhatsApp del CRM</label>}
+        {!celular && params.get('auto') !== '1' && medios.web && <label className="at-check at-crm" title="Solo para masivos: marcado, el masivo no envía el WhatsApp Web (sin pausas anti-bloqueo) y lo deja en «WhatsApp pendientes» para después. Se guarda con «💾 Guardar configuración»."><input type="checkbox" checked={colaWsp ?? Boolean(masivoCfg?.wspCola)} onChange={(e) => setColaWsp(e.target.checked)} /> Masivo: WhatsApp Web en cola</label>}
         {/* Un solo botón para guardar configuraciones (Eduardo, 30-12-2026). Guarda la ficha y la malla de esta plantilla
             y, para los masivos, esta plantilla (en su pestaña), los medios marcados y la promoción. «Iniciar masivo» del CRM
             muestra esto tal cual, sin preguntar. «▶ Lanzar masivo» guarda y parte en el CRM con esta configuración. */}
         {!celular && params.get('auto') !== '1' && plantillaId && (() => {
           const clave = canal === 'outlook' ? 'plantillaCorreo' : 'plantillaWsp';
           const guardada = configDe(plantillaId, canal);
-          const ya = guardada.origen !== 'defecto' && guardada.ficha === conFicha && guardada.malla === conMalla && masivoCfg?.[clave] === plantillaId && Boolean(masivoCfg?.promo) === Boolean(promoOn) && Boolean(masivoCfg?.gWeb) === medios.web && Boolean(masivoCfg?.gCrm) === medios.crm && Boolean(masivoCfg?.gCorreo) === medios.correo;
-          const medTxt = [medios.web && 'WhatsApp Web', medios.crm && 'WhatsApp del CRM', medios.correo && 'correo'].filter(Boolean).join(' + ');
+          const ya = guardada.origen !== 'defecto' && guardada.ficha === conFicha && guardada.malla === conMalla && masivoCfg?.[clave] === plantillaId && Boolean(masivoCfg?.promo) === Boolean(promoOn) && Boolean(masivoCfg?.gWeb) === medios.web && Boolean(masivoCfg?.gCrm) === medios.crm && Boolean(masivoCfg?.gCorreo) === medios.correo && (colaWsp == null || Boolean(masivoCfg?.wspCola) === colaWsp);
+          const medTxt = [medios.web && ((colaWsp ?? Boolean(masivoCfg?.wspCola)) ? 'WhatsApp Web en cola (sin envío ni pausas)' : 'WhatsApp Web'), medios.crm && 'WhatsApp del CRM', medios.correo && 'correo'].filter(Boolean).join(' + ');
           const guardarTodo = async (silencioso = false) => {
             guardarLocal(plantillaId, canal, { ficha: conFicha, malla: conMalla });
             const r = await pedirRecorrido('leer-config');
             if (r.error) { if (!silencioso) avisar(`Ficha y malla guardadas. Los masivos no: ${r.error}`); return null; }
-            const c = { ...(r.config || {}), [clave]: plantillaId, promo: Boolean(promoOn), gWeb: medios.web, gCrm: medios.crm, gCorreo: medios.correo, ...(medios.web ? {} : { wspCola: false }) };
+            const c = { ...(r.config || {}), [clave]: plantillaId, promo: Boolean(promoOn), gWeb: medios.web, gCrm: medios.crm, gCorreo: medios.correo, wspCola: medios.web && (colaWsp ?? Boolean(r.config?.wspCola)) };
             const w = await pedirRecorrido('guardar', c);
             if (w.error) { avisar(w.error); return null; }
-            setMasivoCfg(c);
+            setMasivoCfg(c); setColaWsp(null);
             const otra = canal === 'outlook' ? (c.gWeb && !c.plantillaWsp ? ' Falta guardar la de WhatsApp: elígela en la pestaña WhatsApp y guarda.' : '') : (c.gCorreo && !c.plantillaCorreo ? ' Falta guardar la de correo: elígela en la pestaña Correo y guarda.' : '');
             if (!silencioso) avisar(`💾 Configuración guardada: «${plantillaActiva?.nombre}» para ${canal === 'outlook' ? 'correo' : 'WhatsApp'}, ${conFicha ? 'con' : 'sin'} ficha, ${conMalla ? 'con' : 'sin'} malla, ${promoOn ? 'con' : 'sin'} promoción; masivos con ${medTxt}.${otra}`);
             return c;

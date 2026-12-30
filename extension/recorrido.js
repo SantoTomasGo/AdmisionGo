@@ -817,7 +817,7 @@
       const ej = (p) => (p?.ejemplo ? `<div style="margin:4px 0 0;font-size:12px;color:#4b6b66;white-space:pre-wrap">${esc(String(p.ejemplo).replace(/\*/g, '').slice(0, 180))}…</div>` : '');
       v.innerHTML = `<h2 style="margin:0 0 2px;font:700 19px ${F}">Masivo con tu configuración de AdmisionGo</h2>
         <p style="margin:0 0 10px;color:#4b6b66;font-size:13px">Es lo que guardaste con «💾 Guardar configuración» en Enviar. Para cambiarlo, hazlo allá y vuelve a guardar.</p>
-        ${fila('Envíos', ninguno ? 'ninguno guardado' : [c.gWeb && (c.wspCola ? 'WhatsApp Web (queda en cola)' : 'WhatsApp Web'), c.gCrm && 'WhatsApp del CRM', c.gCorreo && 'correo'].filter(Boolean).join(' + '), !ninguno)}
+        ${fila('Envíos', ninguno ? 'ninguno guardado' : [c.gWeb && (c.wspCola ? 'WhatsApp Web EN COLA: no se envía ahora ni hace pausas; queda en «WhatsApp pendientes»' : 'WhatsApp Web, con pausas anti-bloqueo'), c.gCrm && 'WhatsApp del CRM', c.gCorreo && 'correo'].filter(Boolean).join(' + '), !ninguno)}
         ${c.gWeb ? fila('Plantilla WhatsApp', pW ? `«${esc(pW.nombre)}»${ej(pW)}` : 'sin guardar', Boolean(pW)) : ''}
         ${c.gCorreo ? fila('Plantilla correo', pC ? `«${esc(pC.nombre)}»` : 'sin guardar', Boolean(pC)) : ''}
         ${fila('Promoción', c.promo ? 'incluida, con su plazo' : 'no incluida')}
