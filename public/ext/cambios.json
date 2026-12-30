@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.190",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«Iniciar masivo» del CRM: la plantilla se elige siempre a mano; ya no viene la «última que usaste» ni la guardada, y no parte sin plantilla.",
+        "«Actualizar aplicación» ya no abre pestañas ni pregunta a Windows: si la versión nueva ya está bajada la activa; si no, llega sola en segundo plano."
+      ]
+    },
+    {
       "version": "3.0.189",
       "fecha": "2026-12-30",
       "cambios": [

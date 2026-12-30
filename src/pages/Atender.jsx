@@ -1,6 +1,6 @@
 /* global __VERSION_WEB__ */
 import { descuentoCampana, fechaCorta, guardarPromo } from '../lib/campana.js';
-import { configDe, guardarLocal, guardarGlobal } from '../lib/configPlantilla.js';
+import { configDe, guardarLocal } from '../lib/configPlantilla.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -71,6 +71,14 @@ const vistaWsp = (t) => escHtml(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replac
 
 // El CRM a veces trae la carrera como "Sin especificar": eso no es una carrera.
 const programaCrm = (v) => { const t = String(v ?? '').trim(); return /^(sin especificar|no especificad[ao]|no especifica|sin informaci[oó]n|sin carrera|n\/?a|ninguna?|-+|—|undefined|null)$/i.test(t) || /\[object/i.test(t) ? '' : t; };
+
+// La plantilla elegida a mano se recuerda por pestaña y tipo (Eduardo, 30-12-2026: «se cambia solo al botón de
+// comenzar matrícula, me aburre eso»): si la de la pantalla no sirve en esta pestaña o tipo, vuelve la que elegiste,
+// nunca una sugerida (la propia, la favorita o la primera de la lista).
+const CLAVE_ELEGIDAS = 'st-admision-plantilla-elegida';
+const leerElegidas = () => { try { return JSON.parse(localStorage.getItem(CLAVE_ELEGIDAS) || '{}') || {}; } catch { return {}; } };
+const elegidaDe = (canal, tipo) => { const m = leerElegidas(); return m[`${canal}|${tipo}`] || m[`*|${tipo}`] || ''; };
+const guardarElegida = (canal, tipo, id) => { try { const m = leerElegidas(); m[`${canal}|${tipo}`] = id; m[`*|${tipo}`] = id; localStorage.setItem(CLAVE_ELEGIDAS, JSON.stringify(m)); } catch { /* sin almacenamiento */ } };
 
 export default function Atender() {
   const { carreras, perfil, setPerfil, plantillas, avisar } = useApp();
@@ -287,6 +295,7 @@ export default function Atender() {
 
   function elegirPlantilla(p) {
     setPlantillaIdActiva(p.id);
+    guardarElegida(canal, p.categoria === 'cotizacion' ? 'propuesta' : p.categoria, p.id);
     // "Cotización" es la propuesta con valores: abre descuentos, totales y PDF.
     setTipo(p.categoria === 'cotizacion' ? 'propuesta' : p.categoria);
     setModo(p.categoria === 'remarketing' ? 'remarketing' : 'troncal');
@@ -309,7 +318,6 @@ export default function Atender() {
   const arrastrando = useRef(null);
   const [conFicha, setConFicha] = useState(false);
   const [conMalla, setConMalla] = useState(true);
-  const [preguntaGlobal, setPreguntaGlobal] = useState(false); // «¿guardar para todos los navegadores?»
   const [soloAdjuntos, setSoloAdjuntos] = useState(false); // envía solo la malla y/o la ficha con una línea corta
   const [outlookWeb, setOutlookWeb] = useState(() => leerAdjuntos().outlookWeb2 !== false); // por defecto activo (decisión de Eduardo, 22-12-2026)
   // Uno a uno semiautomático (lo elige el ejecutivo): el correo de Outlook web se envía solo y/o
@@ -332,12 +340,13 @@ export default function Atender() {
   // 2.1 (Eduardo, 28-12-2026): ficha y malla se eligen por separado en WhatsApp y en correo.
   // 30-12-2026 (Eduardo): cada plantilla recuerda su ficha y malla (lib/configPlantilla.js); por defecto ambas marcadas.
   // «Solo adjuntos» vuelve a desmarcarse con cada cliente y cada plantilla: es siempre manual, nunca por defecto.
-  useEffect(() => { const c = configDe(plantillaIdActiva, canal); setConFicha(c.ficha); setConMalla(c.malla); setSoloAdjuntos(false); setPreguntaGlobal(false); }, [tipo, canal, carreraId, plantillaIdActiva, params]);
+  useEffect(() => { const c = configDe(plantillaIdActiva, canal); setConFicha(c.ficha); setConMalla(c.malla); setSoloAdjuntos(false); }, [tipo, canal, carreraId, plantillaIdActiva, params]);
   // «Mandar la malla pendiente» (29-12-2026): llega con adjunto=malla y envía solo la malla con una línea corta.
   // Va con su propia marca (mallaPendiente), no con la casilla «Solo adjuntos», que nunca se marca sola.
   const mallaPendiente = params.get('adjunto') === 'malla';
   useEffect(() => { if (!mallaPendiente) return; setConFicha(false); setConMalla(true); }, [tipo, canal, carreraId, params, mallaPendiente]);
-  const cambiarConfig = (campo, v) => { if (campo === 'ficha') setConFicha(v); else setConMalla(v); guardarLocal(plantillaIdActiva, canal, { [campo]: v }); avisar('Preferencia guardada'); if (params.get('auto') !== '1') setPreguntaGlobal(true); };
+  // Un solo botón guarda (Eduardo, 30-12-2026): marcar o desmarcar ya no guarda solo ni pregunta por otros navegadores.
+  const cambiarConfig = (campo, v) => { if (campo === 'ficha') setConFicha(v); else setConMalla(v); };
   const soloEfectivo = soloAdjuntos || mallaPendiente;
   useEffect(() => {
     let vivo = true;
@@ -422,7 +431,7 @@ export default function Atender() {
   // La plantilla que realmente se usa es la que se marca en los botones.
   const plantillaActiva = tipo === 'propuesta'
     ? (() => { const l = mensajesCanal.filter((p) => ['propuesta', 'cotizacion'].includes(p.categoria)); return l.find((p) => p.id === plantillaIdActiva) ?? l[0]; })()
-    : plantillaPara(plantillas, canal, tipo, plantillaIdActiva);
+    : plantillaPara(plantillas, canal, tipo, plantillaIdActiva, elegidaDe(canal, tipo));
   const plantillaId = plantillaActiva?.id ?? '';
   // En remarketing basta el nombre de la carrera que trae el CRM, aunque no esté en el catálogo online.
   // Sin carrera, el remarketing igual sale si la plantilla no la nombra (p. ej. "Retomar contacto" sin carrera);
@@ -1002,7 +1011,6 @@ export default function Atender() {
       {carrera && <label className="at-check" title={malla?.nombre}><input type="checkbox" checked={conMalla && Boolean(malla)} disabled={!malla} onChange={(e) => cambiarConfig('malla', e.target.checked)} /> {malla ? 'Malla PDF' : 'Sin malla'}</label>}
       {((conFicha && fichaCarrera) || (conMalla && malla)) && <label className="at-check" title="Envía solo lo adjunto, con una línea corta que dice qué es (sin el mensaje de la plantilla)"><input type="checkbox" checked={soloAdjuntos} onChange={(e) => setSoloAdjuntos(e.target.checked)} /> Solo adjuntos</label>}
       {mallaPendiente && <span className="at-check" title="Masivo de malla pendiente: va solo la malla con una línea corta">Malla pendiente: solo la malla</span>}
-      {preguntaGlobal && <span className="at-pref-global" role="group">¿Desea guardar esta configuración para esta plantilla de mensaje en todos los navegadores? <button type="button" className="btn peq pri" onClick={() => { guardarGlobal(plantillaIdActiva, canal, { ficha: conFicha, malla: conMalla }); setPreguntaGlobal(false); avisar('Guardada para todos los navegadores'); }}>Sí, en todos</button> <button type="button" className="btn peq" onClick={() => setPreguntaGlobal(false)}>Solo aquí</button></span>}
       {(tieneSaludoInicial(textoBase) || (frasePres && editado === null)) && <span className="at-saludo-par" role="group" aria-label="Saludo y presentación">
         {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={!omitirSaludo} onChange={(e) => { const v = !e.target.checked; setSaludoManual(v); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: v, fecha: new Date().toISOString() })); }} /> Saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
         {frasePres && editado === null && <label className="at-check" title={`Inserta o quita «${frasePres.replace(/\*/g, '')}»`}><input type="checkbox" checked={presOn} onChange={(e) => { setPresManual(e.target.checked); const k = clavePresenta(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Presentación</label>}</span>}
@@ -1135,19 +1143,22 @@ export default function Atender() {
       <div className="at-acciones">
         {/* 29-12-2026 (Eduardo): la plantilla del WhatsApp del CRM no la maneja el ejecutivo: es un check aparte, no una pestaña. */}
         {!celular && params.get('auto') !== '1' && <label className="at-check at-crm" title="Después de tu envío, la extensión manda la plantilla del botón verde del CRM"><input type="checkbox" checked={medios.crm} onChange={() => alternarMedio('crm')} /> + WhatsApp del CRM</label>}
+        {/* Un solo botón para guardar configuraciones (Eduardo, 30-12-2026). Guarda en este navegador la ficha y la
+            malla de esta plantilla y los medios del masivo. La plantilla de los masivos no se guarda: se elige a mano. */}
         {!celular && params.get('auto') !== '1' && plantillaId && (() => {
-          const clave = canal === 'outlook' ? 'plantillaCorreo' : 'plantillaWsp';
-          const ya = masivoCfg?.[clave] === plantillaId && Boolean(masivoCfg?.gWeb) === medios.web && Boolean(masivoCfg?.gCrm) === medios.crm && Boolean(masivoCfg?.gCorreo) === medios.correo;
-          const guardarMasivo = async () => {
+          const guardada = configDe(plantillaId, canal);
+          const ya = guardada.origen !== 'defecto' && guardada.ficha === conFicha && guardada.malla === conMalla && Boolean(masivoCfg?.gWeb) === medios.web && Boolean(masivoCfg?.gCrm) === medios.crm && Boolean(masivoCfg?.gCorreo) === medios.correo;
+          const guardarTodo = async () => {
+            guardarLocal(plantillaId, canal, { ficha: conFicha, malla: conMalla });
             const r = await pedirRecorrido('leer-config');
-            if (r.error) return avisar(r.error);
-            const c = { ...(r.config || {}), [clave]: plantillaId, gWeb: medios.web, gCrm: medios.crm, gCorreo: medios.correo, ...(medios.web ? {} : { wspCola: false }) };
-            const w = await pedirRecorrido('guardar', c);
-            if (w.error) return avisar(w.error);
-            setMasivoCfg(c);
-            avisar(`💾 Guardado para tus masivos: «${plantillaActiva?.nombre}» en ${canal === 'outlook' ? 'correo' : 'WhatsApp Web'}, con ${[medios.web && 'WhatsApp Web', medios.crm && 'WhatsApp del CRM', medios.correo && 'correo'].filter(Boolean).join(' + ')}. «Iniciar masivo» en el CRM ya viene así.`);
+            if (!r.error) {
+              const c = { ...(r.config || {}), gWeb: medios.web, gCrm: medios.crm, gCorreo: medios.correo, ...(medios.web ? {} : { wspCola: false }) };
+              const w = await pedirRecorrido('guardar', c);
+              if (!w.error) setMasivoCfg(c);
+            }
+            avisar(`💾 Configuración guardada: «${plantillaActiva?.nombre}» ${conFicha ? 'con' : 'sin'} ficha y ${conMalla ? 'con' : 'sin'} malla; masivos con ${[medios.web && 'WhatsApp Web', medios.crm && 'WhatsApp del CRM', medios.correo && 'correo'].filter(Boolean).join(' + ')}.`);
           };
-          return <button type="button" className={`btn at-guardar-masivo${ya ? ' on' : ''}`} onClick={guardarMasivo} title={ya ? 'Esta plantilla y estos medios ya son los de tus masivos. Presiona otra vez para volver a guardarlos.' : `Guarda «${plantillaActiva?.nombre}» y los medios marcados (${[medios.web && 'WhatsApp Web', medios.crm && 'WhatsApp del CRM', medios.correo && 'correo'].filter(Boolean).join(', ')}) para que «Iniciar masivo» del CRM venga así`}>{ya ? '✓ Guardado para masivos' : '💾 Guardar para masivos'}</button>;
+          return <button type="button" className={`btn at-guardar-masivo${ya ? ' on' : ''}`} onClick={guardarTodo} title="Guarda la ficha y la malla de esta plantilla y los medios de tus masivos. Nada se guarda solo.">{ya ? '✓ Configuración guardada' : '💾 Guardar configuración'}</button>;
         })()}
         {canal === 'whatsapp'
           ? <><button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>

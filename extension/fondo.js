@@ -590,6 +590,7 @@ async function revisarVersion() {
   return { actual, publicada, enDisco };
 }
 // Pide a Windows (enlace admisionst:// del instalador) que baje la versión nueva y la activa al llegar.
+let ayudanteActivo = 0;
 async function actualizarConWindows({ forzar = false, responder = null } = {}) {
   const responde = (x) => { try { responder?.(x); } catch {} responder = null; };
   const activar = async (nueva) => {
@@ -603,7 +604,13 @@ async function actualizarConWindows({ forzar = false, responder = null } = {}) {
     if (yaEnDisco) return activar(yaEnDisco);
     const { actual, publicada } = await revisarVersion();
     if (!publicada || !mayorVersion(publicada, actual)) return responde({ alDia: true, version: actual });
+    // «Actualizar aplicación» ya no abre pestañas ni pregunta a Windows (Eduardo, 30-12-2026: «las actualizaciones se
+    // pusieron tontas»): el actualizador de Windows la baja solo en segundo plano y se activa sola sin atención.
+    return responde({ llega: true, version: actual, publicada });
   }
+  // Un solo ayudante a la vez: dos clics seguidos no abren dos pestañas.
+  if (ayudanteActivo && Date.now() - ayudanteActivo < 3 * 60000) return responde({ ok: true });
+  ayudanteActivo = Date.now();
   registrar({ t: Date.now(), pagina: 'flujo', stage: 'actualizando', detail: 'Windows está descargando la versión nueva' });
   let ayudante = null;
   // Se abre desde una página https propia: así Chrome/Edge ofrecen «Permitir siempre» y dejan de preguntar cada vez.

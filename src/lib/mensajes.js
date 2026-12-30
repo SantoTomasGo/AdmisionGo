@@ -45,7 +45,7 @@ export const ordenarPlantillas = (a, b) => {
 };
 
 // Plantilla que se usará. Si el canal no tiene mensajes de ese tipo, se toma la del otro canal.
-export function plantillaPara(plantillas, canal, tipo, plantillaId = '') {
+export function plantillaPara(plantillas, canal, tipo, plantillaId = '', elegida = '') {
   const de = (c) => plantillas.filter((p) => p.canal === c && p.categoria === tipo);
   const propias = de(canal);
   // Plantillas «solo si la eliges» (noPorDefecto, ej.: Masivo Jeannette): no reemplazan a las del otro canal ni
@@ -53,7 +53,7 @@ export function plantillaPara(plantillas, canal, tipo, plantillaId = '') {
   const lista = propias.every((p) => p.noPorDefecto)
     ? [...propias, ...de(canal === 'whatsapp' ? 'outlook' : 'whatsapp').filter((p) => !propias.some((q) => q.nombre === p.nombre))]
     : propias;
-  return lista.find((p) => p.id === plantillaId) ?? lista.find((p) => p.owner) ?? lista.find((p) => p.favorita) ?? lista.find((p) => !p.noPorDefecto) ?? lista[0];
+  return lista.find((p) => p.id === plantillaId) ?? (elegida ? lista.find((p) => p.id === elegida) : undefined) ?? lista.find((p) => p.owner) ?? lista.find((p) => p.favorita) ?? lista.find((p) => !p.noPorDefecto) ?? lista[0];
 }
 
 // Sin firma pegada en Mi cuenta: firma institucional con los datos del ejecutivo y el banner de acreditación.

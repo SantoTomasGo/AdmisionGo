@@ -811,8 +811,10 @@
       if (!sel.gWeb && !sel.gCrm && !sel.gCorreo) Object.assign(sel, { gWeb: true, gCorreo: true });
       const alto = { modo: '', horas: 3, hora: '18:00', leads: 20, ...(config.alto || {}) };
       // Plantilla siempre cambiable aquí, aunque ya se haya elegido antes (Eduardo, 29-12-2026: «me puedo arrepentir»).
-      const pl = { wsp: config.plantillaWsp || '', correo: config.plantillaCorreo || '' };
-      const fijas = { ...pl }; // lo guardado en AdmisionGo con «💾 Guardar para masivos»
+      // Plantilla siempre manual en los masivos (Eduardo, 30-12-2026: «se cambian los mensajes que selecciono; desde
+      // ahora toda selección será manual y se acaban las sugeridas»): parte vacía y sin «la última que usaste».
+      const pl = { wsp: '', correo: '' };
+      const fijas = { wsp: '', correo: '' };
       let lsPl = [];
       leer('admisiongoListaPlantillas', []).then((l) => { lsPl = Array.isArray(l) ? l : []; pintar(); });
       const PRESETS = [
@@ -849,7 +851,7 @@
         const todas = [...propias, ...prestadas];
         const op = (p) => `<option value="${esc(p.id)}"${pl[k] === p.id ? ' selected' : ''}>${esc(p.nombre)}${fijas[k] === p.id ? ' (guardada)' : ''}</option>`;
         const grupo = (t, l) => (l.length ? `<optgroup label="${t}">${l.map(op).join('')}</optgroup>` : '');
-        return `<option value="">La última que usaste en AdmisionGo${esc(vistaPl(canal) ? ` (${vistaPl(canal)})` : '')}</option>${grupo('Troncal', todas.filter((p) => p.categoria !== 'remarketing'))}${grupo('Remarketing', todas.filter((p) => p.categoria === 'remarketing'))}`;
+        return `<option value="">Elige una plantilla…</option>${grupo('Troncal', todas.filter((p) => p.categoria !== 'remarketing'))}${grupo('Remarketing', todas.filter((p) => p.categoria === 'remarketing'))}`;
       };
       // Vista previa del mensaje bajo cada plantilla (29-12-2026): así no se parte a ciegas.
       const vistaMsg = (k, canal) => {
@@ -904,10 +906,11 @@
       comenzar.onclick = () => {
         const r = { gWeb: sel.gWeb, wspCola: sel.gWeb && sel.wspCola, gCrm: sel.gCrm, gCorreo: sel.gCorreo, tipificar: true, cerrar: sel.cerrar };
         if (!r.gWeb && !r.gCrm && !r.gCorreo) { err.textContent = 'Elige al menos un envío: WhatsApp Web, WhatsApp del CRM o correo.'; return; }
+        if ((r.gWeb && !pl.wsp) || (r.gCorreo && !pl.correo)) { err.textContent = `Elige la plantilla de ${r.gWeb && !pl.wsp ? 'WhatsApp Web' : 'correo'}: en los masivos se elige siempre a mano.`; return; }
         if (alto.modo === 'hora' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(String(alto.hora))) { err.textContent = 'Escribe la hora de alto como HH:MM (24 h), por ejemplo 18:30.'; return; }
         fondo.remove();
         const nom = (id) => lsPl.find((p) => p.id === id)?.nombre || '';
-        listo({ ...r, promo: sel.promo, plantillaWsp: r.gWeb ? pl.wsp : (config.plantillaWsp || ''), plantillaCorreo: r.gCorreo ? pl.correo : (config.plantillaCorreo || ''), nombrePlWsp: nom(pl.wsp), nombrePlCorreo: nom(pl.correo), alto: { modo: alto.modo, horas: Number(alto.horas), hora: String(alto.hora), leads: Number(alto.leads) }, medio: [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+') });
+        listo({ ...r, promo: sel.promo, plantillaWsp: r.gWeb ? pl.wsp : '', plantillaCorreo: r.gCorreo ? pl.correo : '', nombrePlWsp: nom(pl.wsp), nombrePlCorreo: nom(pl.correo), alto: { modo: alto.modo, horas: Number(alto.horas), hora: String(alto.hora), leads: Number(alto.leads) }, medio: [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+') });
       };
     });
   }

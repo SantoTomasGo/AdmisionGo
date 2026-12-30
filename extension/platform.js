@@ -301,6 +301,7 @@
     avisar('Revisando extensión…');
     pedir({ tipo: 'st-actualizar', forzar: true }, (r) => {
       if (r?.alDia) return avisar(`Extensión ${r.version} al día`, true);
+      if (r?.llega) return avisar(`Extensión ${r.version}: la ${r.publicada} llega sola en segundo plano`, true);
       if (r?.error) return avisar(r.error, true);
       avisar(`Activando extensión ${r?.version || ''}…`, true);
     });

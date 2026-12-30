@@ -26,7 +26,7 @@ import GuiaFuentes from './pages/GuiaFuentes.jsx';
 import Bienvenida from './pages/Bienvenida.jsx';
 import { incorporarExternos } from './lib/registroExterno.js';
 import { renderizar, construirContexto } from './lib/plantillas.js';
-import { iniciarRegistroCompartido, sincronizarRegistro } from './lib/registroCompartido.js';
+import { iniciarRegistroCompartido } from './lib/registroCompartido.js';
 import { iniciarPreferencias } from './lib/preferencias.js';
 import logoAdmisionGo from './assets/logo-admisiongo.png';
 
@@ -101,21 +101,8 @@ function Plataforma() {
   const limpiarCacheAplicacion = useCallback(async () => {
     // Actualiza a la fuerza la extensión y la web. Solo elimina cachés técnicas del navegador:
     // no toca localStorage, IndexedDB ni ningún dato (historial, postulantes, perfiles).
-    // 0) Sincroniza Edge y Chrome (30-12-2026, Eduardo: «el mismo botón de actualizar debería sincronizar»). Ya no
-    //    corre sola cada 20-30 s, porque ponía lenta la navegación. Une sin borrar nada.
-    if (document.documentElement.dataset.admisionExt) {
-      setActualizando('Sincronizando navegadores…');
-      await Promise.all([
-        sincronizarRegistro().catch(() => {}),
-        new Promise((ok) => {
-          const id = `sx-${Date.now()}`;
-          const t = setTimeout(() => { window.removeEventListener('message', m); ok(); }, 90000);
-          function m(e) { if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.tipo !== 'sincronizar-ext-respuesta' || e.data.id !== id) return; clearTimeout(t); window.removeEventListener('message', m); ok(); }
-          window.addEventListener('message', m);
-          window.postMessage({ fuente: 'admision-st', tipo: 'sincronizar-ext', id }, '*');
-        }),
-      ]);
-    }
+    // 30-12-2026 (Eduardo: «la exportación de preferencias entre navegadores es un fiasco y pone lentos los
+    // navegadores»): ya no se sincroniza Edge con Chrome al actualizar. Cada navegador guarda lo suyo.
     // 1) Extensión: si está instalada, se le pide bajar y activar la última versión y se espera su respuesta.
     if (document.documentElement.dataset.admisionExt) {
       setActualizando('Actualizando extensión…');
