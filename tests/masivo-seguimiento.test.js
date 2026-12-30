@@ -6,7 +6,8 @@ describe('masivo de seguimiento (29-12-2026)', () => {
     const t = mensajeSeguimiento({ nombre: 'ANA Pérez', carrera_texto: 'Servicio Social' }, 'cotizado', { ejecutivo: 'Eduardo Pérez' });
     expect(t).toMatch(/^Hola Ana, soy \*Eduardo Pérez\*/);
     expect(t).toMatch(/cotización de \*Servicio Social\*/);
-    expect(t).toMatch(/Envíame por aquí/);
+    expect(t).toMatch(/asegurar tu cupo/);
+    expect(t).not.toMatch(/cédula/);
     expect(t).not.toMatch(/\p{Extended_Pictographic}/u);
   });
   it('salta repetidos, cerrados y contactados hace poco; si el cliente escribió, entra', () => {
@@ -54,7 +55,9 @@ describe('cierre según la etapa (29-12-2026)', () => {
   it('no exige documentos en primer contacto', () => {
     expect(avanzado('nuevo')).toBe(false);
     expect(avanzado('cotizado')).toBe(true);
-    expect(pedirDocumentos(null, { directo: false })).toMatch(/^Cuando decidas avanzar/);
-    expect(pedirDocumentos(null)).toMatch(/^Envíame por aquí/);
+    // 30-12-2026: ya no pide documentos; incentiva y cierra con la frase acordada.
+    expect(pedirDocumentos(null, { directo: false })).not.toMatch(/cédula/);
+    expect(pedirDocumentos(null)).not.toMatch(/cédula/);
+    expect(pedirDocumentos(null)).toMatch(/¿Comenzamos tu proceso de matrícula\? Te guío paso a paso\.$/);
   });
 });

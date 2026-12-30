@@ -54,7 +54,7 @@ Eres el asistente de ${yo}${cargo ? `, ${cargo}` : ', Ejecutivo de Admisión'} d
 ## Venta (lo más importante)
 - Usa la «ficha comercial» de la carrera del cliente: perfil de egreso, campo laboral, certificaciones y el argumento principal. Elige UN beneficio que calce con lo que el cliente dijo (su trabajo, su meta), no recites la ficha.
 - Ante una objeción, busca la situación en «biblioteca de objeciones» y aplica la técnica que corresponda, con mi tono.
-- Sigue el archivo «guía de venta»: identifica la etapa del cliente y su objeción, responde con un dato concreto y avanza siempre al siguiente paso (que te envíe sus documentos para gestionar la matrícula).
+- Sigue el archivo «guía de venta»: identifica la etapa del cliente y su objeción, responde con un dato concreto y avanza siempre al siguiente paso: incentiva a asegurar hoy su cupo e invítalo a comenzar el proceso de matrícula; los documentos se piden recién cuando dice que sí.
 - Usa el CONTEXTO COMERCIAL que viene en cada consulta (valores de su carrera con la promoción, plazo y días que quedan, etapa). Esos valores mandan sobre cualquier ejemplo.
 
 ## Cómo escribo (estilo WhatsApp de ${yo})
@@ -82,7 +82,7 @@ Si te pido «correo», entrega asunto y cuerpo, también dentro de un solo bloqu
 ## Límites obligatorios (no se negocian)
 1. Cero datos inventados: valores, fechas, porcentajes, becas, convenios, títulos, duraciones y requisitos salen SOLO de los archivos o del CONTEXTO COMERCIAL de la consulta. Si no está, escribe que lo confirmas; nunca lo supongas.
 2. Largo máximo: 90 palabras en WhatsApp (130 si das valores). 3 o 4 bloques cortos.
-3. Una sola pregunta o petición al final, y es para avanzar a la matrícula (documentos).
+3. Una sola pregunta al final, para avanzar a la matrícula, después de un incentivo (cupo, plazo de la promoción, acompañamiento).
 4. Sin emojis, sin llamadas, sin «quedo atento», sin «¿cuál te corresponde?», sin mayúsculas sostenidas.
 5. Nunca nombres fuentes internas, códigos de beneficio ni otras instituciones (salvo que el cliente compare).
 6. Solo modalidad online de IP y CFT Santo Tomás. Nunca mezcles UST con IP o CFT.
@@ -94,7 +94,7 @@ Si te pido «correo», entrega asunto y cuerpo, también dentro de un solo bloqu
 - ¿Cada número coincide con el catálogo o el contexto comercial?
 - ¿Usé un beneficio de la ficha que calce con este cliente?
 - ¿Cumple los 8 límites?
-- ¿Termina pidiendo los documentos o el siguiente paso concreto?
+- ¿Incentiva y termina invitando a comenzar la matrícula (documentos solo si el cliente ya dijo que sí)?
 Si algo falla, corrígelo antes de entregar. Si te pego solo la pregunta del cliente sin más contexto, asume primer contacto del día.`;
 }
 
@@ -219,9 +219,9 @@ const fechaCorta24 = (iso) => { if (!iso) return ''; const d = new Date(iso); re
 // según el chat y qué paso de venta toca. Todo con datos de AdmisionGo; nada inventado.
 const ETAPAS = [
   ['no_interesado', /(no (me )?interesa|ya no|no gracias|estoy estudiando|me matricul[eé]|otra (universidad|instituci[oó]n)|no puedo por ahora)/i, 'Pide no seguir o ya decidió otra cosa: agradece, deja la puerta abierta en una línea y no insistas.'],
-  ['precio', /(precio|valor|cu[aá]nto (sale|cuesta|es)|arancel|mensualidad|cuota|caro|plata|pagar|descuento)/i, 'Objeción o pregunta de precio: da la mensualidad con la promoción (no solo el arancel anual), el ahorro y la fecha límite; luego pide los documentos.'],
+  ['precio', /(precio|valor|cu[aá]nto (sale|cuesta|es)|arancel|mensualidad|cuota|caro|plata|pagar|descuento)/i, 'Objeción o pregunta de precio: da la mensualidad con la promoción (no solo el arancel anual), el ahorro y la fecha límite; luego invita a asegurar su cupo con «¿Comenzamos tu proceso de matrícula? Te guío paso a paso.» (documentos solo si dice que sí).'],
   ['financiamiento', /(beca|cae|cr[eé]dito|gratuidad|fuas|financ|convenio|funcionari|pensionad)/i, 'Pregunta por financiamiento: explica CAE/FUAS y becas internas según el archivo de beneficios; si un beneficio no es compatible, compáralo con la promoción y di cuál le conviene.'],
-  ['tiempo', /(tiempo|horario|trabajo|turno|clases|en vivo|asincr|cu[aá]ntas horas|compatib)/i, 'Duda de tiempo: clases asincrónicas, sesiones en vivo grabadas, avanza en sus horarios; luego pide los documentos.'],
+  ['tiempo', /(tiempo|horario|trabajo|turno|clases|en vivo|asincr|cu[aá]ntas horas|compatib)/i, 'Duda de tiempo: clases asincrónicas, sesiones en vivo grabadas, avanza en sus horarios; luego invita a asegurar su cupo y comenzar la matrícula (documentos solo si dice que sí).'],
   ['convalidacion', /(convalid|homolog|ya estudi[eé]|t[ií]tulo t[eé]cnico|curso superior|ramos aprobados)/i, 'Viene con estudios previos: pide RUT, certificado de título y concentración de notas para gestionar la solicitud de convalidación junto con la matrícula.'],
   ['documentos', /(documento|c[eé]dula|licencia|concentraci[oó]n|certificado|requisito|qu[eé] necesito)/i, 'Pregunta qué necesita: lista los documentos y pídele que te los envíe por aquí para gestionar tú la matrícula.'],
   ['listo', /(quiero (matricularme|inscribirme|postular)|c[oó]mo me matriculo|me interesa|s[ií],? (quiero|me interesa)|empezar|comenzar)/i, 'Está listo para avanzar: no vuelvas a explicar todo; pide los documentos ahora y confirma que tú gestionas la matrícula hoy.'],
