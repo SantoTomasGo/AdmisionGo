@@ -239,3 +239,5 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.251) En **Inicio** aparece la lámina **«WhatsApp Web pendientes · N»** cuando hay clientes en la cola de la extensión: dice cuánto lleva el más antiguo, cuántos superan 1 hora, y tiene «Ver lista» (Actividad) y «▶ Enviar todos».
 
 - (Web 2.13.252) «Remarketing · Retomar contacto» ya no habla de becas ni dice el mes en que dejó los datos (ese dato del CRM es el mes de inicio que le interesa). Cierra con «¿Me escribes por aquí para orientarte en tu proceso de matrícula y en el próximo inicio de clases?»; la promoción va antes de esa pregunta.
+
+- (Web 2.13.253) Plantilla **«Masivo Jeannette»** (WhatsApp y correo), para elegirla en «Iniciar masivo». Dice que aún tiene la posibilidad de estudiar online, a su ritmo y compatible con su trabajo, trae la promoción vigente con su plazo y cierra invitando a asegurar el cupo (si no sabemos la carrera, pide que responda con la que le interesa). No habla de becas, cupos limitados ni «pagar después»: no son condiciones nuestras.
