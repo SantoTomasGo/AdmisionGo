@@ -24,7 +24,8 @@ describe('trámite de matrícula', () => {
     expect(carpetaCliente(p)).toBe('12345678-K - Camila Rojas');
   });
   it('nota CRM y prompt sin inventar', () => {
-    expect(notaCrm(p, { via: 'continuidad', recibidos: { titulo: true } }, hoy)).toMatch(/Pendientes: CI/);
+    expect(notaCrm(p, { via: 'continuidad', recibidos: { titulo: true } }, hoy)).toMatch(/en trámite.*Pendientes: CI/);
+    expect(notaCrm(p, { via: 'continuidad', solicitud: 'x', recibidos: {} }, hoy)).toMatch(/elevada/);
     expect(promptIA('hola')).toMatch(/No inventes nada/);
   });
   it('lee de vuelta la respuesta de la IA', () => {

@@ -69,7 +69,7 @@ export function notaCrm(p = {}, t = {}, ahora) {
   const docs = documentosTramite(t, ahora);
   const r = docs.filter((x) => t.recibidos?.[x.id]).map((x) => x.corto);
   const f = docs.filter((x) => !t.recibidos?.[x.id]).map((x) => x.corto);
-  return [t.via === 'continuidad' ? `Solicitud de continuidad de estudios elevada${t.carrera ? ` (${t.carrera})` : ''}.` : `Trámite de matrícula en curso${t.carrera ? ` (${t.carrera})` : ''}.`,
+  return [t.via === 'continuidad' ? `${t.solicitud ? 'Solicitud de continuidad de estudios elevada' : 'Continuidad de estudios en trámite (reuniendo documentos)'}${t.carrera ? ` (${t.carrera})` : ''}.` : `Trámite de matrícula en curso${t.carrera ? ` (${t.carrera})` : ''}.`,
     t.tecnica ? `Título técnico: ${t.tecnica}${t.institucion ? `, ${t.institucion}` : ''}.` : '',
     `Documentos recibidos: ${r.join(', ') || 'ninguno'}.`, f.length ? `Pendientes: ${f.join(', ')}.` : 'Documentación completa.'].filter(Boolean).join(' ');
 }

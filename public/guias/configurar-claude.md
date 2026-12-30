@@ -270,3 +270,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.274) Admisión → «Continuidad de estudios»: pega el certificado de título, se llenan los datos y sale la respuesta al cliente y la solicitud interna en PDF.
 - (Web 2.13.275) Trámite de matrícula en la ficha del postulante (regular o continuidad): documentos, carpeta por RUT, WhatsApp de lo que falta y de trámite iniciado, registro en CRM y prompt para ChatGPT/Claude. En la guía, busca «continuidad».
 - (Web 2.13.276) «Solo adjuntos» nunca viene marcado; ficha y malla por defecto, y cada plantilla recuerda tu configuración (con opción de guardarla para todos los navegadores).
+- (Web 2.13.277) La nota del CRM dice «en trámite» hasta que marques la solicitud como elevada.
