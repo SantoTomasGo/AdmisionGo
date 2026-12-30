@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.196",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Celular: un solo navegador lo controla. Chrome queda elegido solo; en Edge el botón dice «📱 Celular en Chrome» y, si lo presionas, Edge pasa a ser el elegido. Antes Edge y Chrome ejecutaban las mismas órdenes y se pisaban el resumen.",
+        "Si el PC no logra leer las órdenes del celular, ahora queda anotado en el registro."
+      ]
+    },
+    {
       "version": "3.0.195",
       "fecha": "2026-12-30",
       "cambios": [

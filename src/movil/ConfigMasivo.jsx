@@ -30,6 +30,17 @@ export default function ConfigMasivo({ masivo, orden, volver, perfil = {} }) {
   // Al abrir la pantalla se pide al PC la lista y la configuración al día (sin que tengas que presionar nada).
   useEffect(() => { if (!hayPc || Date.now() - (masivo?.fecha || 0) > 5 * 60000) orden('resumen', {}, '', true); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const set = (k, v) => setC((x) => ({ ...x, [k]: v, ...(k === 'gWeb' && !v ? { wspCola: false } : {}) }));
+  // Mensajes guardados en el Chrome (Eduardo, 30-12-2026: «si selecciono mensaje Jeannette debería ofrecerme la
+  // configuración que seleccioné y mostrarme cuál es»). Cada «💾 Guardar configuración» de AdmisionGo deja la suya.
+  const presets = Object.values((hayPc && masivo.config?.presets) || {}).sort((a, b) => (b.fecha || 0) - (a.fecha || 0));
+  const [elegido, setElegido] = useState('');
+  const usar = (p) => {
+    setElegido(p.nombre);
+    setC((x) => ({ ...x, gWeb: !!p.gWeb, gCrm: !!p.gCrm, gCorreo: !!p.gCorreo, wspCola: !!p.gWeb && !!p.wspCola, promo: !!p.promo, plantillaWsp: p.gWeb ? p.plantillaWsp || '' : '', plantillaCorreo: p.gCorreo ? p.plantillaCorreo || '' : '' }));
+  };
+  const elegirWsp = (v) => { const p = presets.find((x) => x.plantillaWsp === v); if (p) usar(p); else { setElegido(''); set('plantillaWsp', v); } };
+  const pre = presets.find((p) => p.nombre === elegido);
+  const preIgual = pre && c.gWeb === !!pre.gWeb && c.gCrm === !!pre.gCrm && c.gCorreo === !!pre.gCorreo && !!c.wspCola === (!!pre.gWeb && !!pre.wspCola) && !!c.promo === !!pre.promo && c.plantillaWsp === (pre.gWeb ? pre.plantillaWsp || '' : '') && c.plantillaCorreo === (pre.gCorreo ? pre.plantillaCorreo || '' : '');
   const setAlto = (k, v) => setC((x) => ({ ...x, alto: { ...x.alto, [k]: v } }));
 
   // Sin respuesta del PC igual se configura y se parte: la orden lleva todos los parámetros.
@@ -67,9 +78,24 @@ export default function ConfigMasivo({ masivo, orden, volver, perfil = {} }) {
       <button className="mv-volver" onClick={volver}>← Hoy</button>
       <div className="mv-card mv-form">
         <h2>Configuración del masivo</h2>
-        {hayPc ? <p className="mv-suave">Guardada en el PC: {fechaHora(masivo.fecha)}{cambiada ? ' · ⚠ tienes cambios sin guardar' : ' · coincide con lo que ves'}</p>
+        {hayPc ? <p className="mv-suave">Guardada en el PC: {fechaHora(masivo.fecha)}{pre && preIgual ? ` · usando «${pre.nombre}» tal como lo guardaste` : cambiada ? ' · ⚠ tienes cambios sin guardar' : ' · coincide con lo que ves'}</p>
           : <p className="mv-alerta">Aún no llega la configuración del PC{masivo?.error ? ` (${masivo.error})` : ''}. Igual puedes elegir todo e iniciar: la orden viaja con estos parámetros y el PC la ejecuta en menos de 1 minuto.</p>}
         {m.corriendo && <p className="mv-alerta">El masivo está {m.pausado ? 'pausado' : 'trabajando'} ahora: los cambios se aplican al guardar.</p>}
+        <b>Mensajes guardados en el PC</b>
+        {!presets.length ? <p className="mv-suave">{hayPc ? 'Aún no hay mensajes guardados. En AdmisionGo › Enviar (en el Chrome de la oficina) elige el mensaje, marca los medios y presiona «💾 Guardar configuración»: aparece aquí con esa configuración.' : 'Aparecen cuando llega la configuración del PC.'}</p>
+          : <div className="mv-etapas">{presets.map((p) => <button key={p.nombre} className={elegido === p.nombre ? 'on' : ''} onClick={() => usar(p)}>{p.nombre}<small>{fechaHora(p.fecha)}</small></button>)}</div>}
+        {pre && (
+          <div className={preIgual ? 'mv-ok' : 'mv-alerta'}>
+            <b>Configuración guardada de «{pre.nombre}»</b>{!preIgual && ' · la cambiaste abajo'}
+            <ul className="mv-lista">
+              <li>Medios: {[pre.gWeb && (pre.wspCola ? 'WhatsApp Web EN COLA (no se envía ahora ni hace pausas)' : 'WhatsApp Web, con pausas anti-bloqueo'), pre.gCrm && 'WhatsApp del CRM', pre.gCorreo && 'correo'].filter(Boolean).join(' + ') || 'ninguno'}</li>
+              {pre.gWeb && <li>WhatsApp: «{nombrePl(pre.plantillaWsp) || 'sin guardar'}» · {pre.fichaWsp ? 'con' : 'sin'} ficha · {pre.mallaWsp ? 'con' : 'sin'} malla</li>}
+              {pre.gCorreo && <li>Correo: «{nombrePl(pre.plantillaCorreo) || 'sin guardar'}» · {pre.mallaCorreo ? 'con' : 'sin'} malla</li>}
+              <li>Promoción: {pre.promo ? 'incluida' : 'no'}</li>
+              <li>Siempre: tipificar en el CRM</li>
+            </ul>
+          </div>
+        )}
         <b>¿Qué gestiones hago en cada lead?</b>
         {GESTIONES.map(([k, t, ayuda]) => (
           <label key={k} className={`mv-chk ${k === 'wspCola' && !c.gWeb ? 'off' : ''}`}>
@@ -86,7 +112,7 @@ export default function ConfigMasivo({ masivo, orden, volver, perfil = {} }) {
         {c.alto.modo === 'horas' && <label>Detener después de (horas)<input type="number" min="0.5" step="0.5" inputMode="decimal" value={c.alto.horas} onChange={(e) => setAlto('horas', Number(e.target.value))} /></label>}
         {c.alto.modo === 'hora' && <label>Detener a las<input type="text" inputMode="numeric" placeholder="HH:MM (24 h)" maxLength={5} pattern="([01][0-9]|2[0-3]):[0-5][0-9]" value={c.alto.hora} onChange={(e) => { let v = e.target.value.replace(/[^0-9:]/g, ''); if (/^[0-9]{3,4}$/.test(v)) v = v.padStart(4, '0').replace(/(..)(..)/, '$1:$2'); setAlto('hora', v); }} /></label>}
 
-        {c.gWeb && <PlantillaObligatoria valor={c.plantillaWsp} cambiar={(v) => set('plantillaWsp', v)} promo={!!c.promo} cambiarPromo={(v) => set('promo', v)} perfil={perfil} />}
+        {c.gWeb && <PlantillaObligatoria valor={c.plantillaWsp} cambiar={elegirWsp} promo={!!c.promo} cambiarPromo={(v) => set('promo', v)} perfil={perfil} />}
         {c.gCorreo && <label>Plantilla de correo <span className="mv-coral">· obligatorio</span><select value={c.plantillaCorreo} onChange={(e) => set('plantillaCorreo', e.target.value)}>
           <option value="">Elige una plantilla…</option>
           {plCorreo.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
@@ -104,7 +130,7 @@ export default function ConfigMasivo({ masivo, orden, volver, perfil = {} }) {
         <ol className="mv-lista mv-quienes">{van.map((l, i) => <li key={l.telefono + i} className={i < total ? '' : 'fuera'}><b>{l.nombre}</b><small>{l.estado || 'sin estado'} · {String(l.telefono).slice(-9)}{i >= total ? ' · queda para después (alto o tope)' : ''}</small></li>)}</ol>
         {saltan.length > 0 && <details><summary>Se saltan {saltan.length} (y por qué)</summary><ul className="mv-lista">{saltan.map((l, i) => <li key={i}>{l.nombre}<small>{l.motivo}</small></li>)}</ul></details>}
         {hayLista && <p className="mv-suave">Lista de la página que el CRM tiene abierta en el PC ({m.pagina} leads en pantalla), leída {fechaHora(masivo.fecha)}.</p>}
-        <button className="mv-b" disabled={ninguna || faltaPl || (hayLista && (tarde || !total)) || m.corriendo} onClick={iniciar}>{faltaPl ? 'Elige la plantilla para iniciar' : '▶ Iniciar con esta configuración'}</button>
+        <button className="mv-b" disabled={ninguna || faltaPl || (hayLista && (tarde || !total)) || m.corriendo} onClick={iniciar}>{faltaPl ? 'Elige la plantilla para iniciar' : pre && preIgual ? `▶ Lanzar «${pre.nombre}» tal cual` : '▶ Iniciar con esta configuración'}</button>
         {/* Siempre a mano (Eduardo, 25-12-2026): aunque el celular aún no sepa si el PC partió, se puede pausar o detener. */}
         <div className="mv-botones">
           <button className="mv-b mv-mini" onClick={() => orden('pausar')}>⏸ Pausar</button>

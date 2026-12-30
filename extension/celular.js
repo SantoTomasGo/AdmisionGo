@@ -94,6 +94,54 @@ async function idArchivo(tk, nombre, crear) {
   if (l.files?.[0]?.id || !crear) return l.files?.[0]?.id || '';
   return (await api(tk, 'https://www.googleapis.com/drive/v3/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: nombre, parents: ['appDataFolder'] }) })).id;
 }
+// Un solo navegador controla el celular (Eduardo, 30-12-2026: «la app del celular solo debe controlar la extensión,
+// conectada solo al Chrome que usaré para los masivos»). Antes Edge y Chrome ejecutaban las mismas órdenes y se
+// pisaban el resumen: el celular mostraba lo del último que escribía y cada orden corría dos veces.
+// El dueño queda en admisiongo-movil-pc.json (Drive privado). Sin dueño, Chrome lo toma solo; Edge espera a que
+// lo elijas con «📱 Celular» en el menú de la extensión de ese navegador.
+const PC = 'admisiongo-movil-pc.json';
+const esEdge = () => /Edg\//.test(navigator.userAgent);
+const nombreNav = () => (esEdge() ? 'Edge' : 'Chrome');
+async function miId() {
+  const { admisiongoNavId: id } = await chrome.storage.local.get('admisiongoNavId');
+  if (id) return id;
+  const n = `${nombreNav()}-${crypto.randomUUID()}`;
+  await chrome.storage.local.set({ admisiongoNavId: n });
+  return n;
+}
+let cacheCtrl = { t: 0, v: null };
+async function controlador(tk) {
+  if (Date.now() - cacheCtrl.t < 60000) return cacheCtrl.v;
+  const id = await idArchivo(tk, PC, false);
+  const v = id ? await api(tk, `https://www.googleapis.com/drive/v3/files/${id}?alt=media`).catch(() => null) : null;
+  cacheCtrl = { t: Date.now(), v };
+  return v;
+}
+async function reclamar(tk) {
+  const v = { id: await miId(), nombre: nombreNav(), fecha: Date.now() };
+  const id = await idArchivo(tk, PC, true);
+  await api(tk, `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) });
+  cacheCtrl = { t: Date.now(), v };
+  // Las órdenes que ya estaban en el Drive no se repiten al cambiar de navegador.
+  const io = await idArchivo(tk, ORDENES, false).catch(() => '');
+  const d = io ? await api(tk, `https://www.googleapis.com/drive/v3/files/${io}?alt=media`).catch(() => ({})) : {};
+  const { admisiongoOrdenesHechas: h = [] } = await chrome.storage.local.get('admisiongoOrdenesHechas');
+  const ya = new Set(h.map((x) => x.id));
+  const viejas = (d.items || []).filter((o) => o?.id && !ya.has(o.id)).map((o) => ({ id: o.id, accion: o.accion, pedida: o.fecha, t: Date.now(), ok: false, msg: 'ya estaba antes de elegir este navegador: no se ejecuta' }));
+  if (viejas.length) await chrome.storage.local.set({ admisiongoOrdenesHechas: [...h, ...viejas].slice(-200) });
+  registrarLog('celular', `este navegador (${v.nombre}) quedó como el que controla el celular`);
+  return v;
+}
+async function soyControlador(tk) {
+  const yo = await miId();
+  let v = await controlador(tk);
+  if (!v?.id && !esEdge()) v = await reclamar(tk);
+  const soy = v?.id === yo;
+  const otro = soy ? '' : (v?.nombre || 'ninguno: elige este con «📱 Celular»');
+  const { admisiongoCelular: c = {} } = await chrome.storage.local.get('admisiongoCelular');
+  if ((c.otro || '') !== otro) await chrome.storage.local.set({ admisiongoCelular: { ...c, otro } });
+  return soy;
+}
 async function sincronizarMovil(tk) {
   const s = await chrome.storage.local.get(['admisiongoRespaldoMovil', 'admisiongoMovilSubido', 'admisiongoMovilVistos', 'admisiongoRegistroExterno']);
   let subidos = 0, traidos = 0;
@@ -134,6 +182,9 @@ export async function subirCelular(interactivo = false, forzar = false) {
   if (!interactivo && !c.conectado) await chrome.storage.local.set({ admisiongoCelular: { ...c, intento: Date.now() } });
   try {
     const tk = await token(interactivo);
+    // «📱 Celular» presionado en este navegador: queda como el que controla. Si no, solo trabaja el elegido.
+    if (interactivo) await reclamar(tk);
+    else if (!(await soyControlador(tk))) return { omitido: true, otro: true };
     // Horas siempre en 24 h aunque alguna fuente traiga «a. m./p. m.».
     const cuerpo = JSON.stringify(await armarResumen()).replace(/(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap])\.?\s*m\.?/gi, (_, h, m, ap) => `${String((Number(h) % 12) + (/p/i.test(ap) ? 12 : 0)).padStart(2, '0')}:${m}`);
     let id = c.archivo;
@@ -359,6 +410,7 @@ async function revisarOrdenes() {
   if (!c.conectado) return;
   try {
     const tk = await token(false);
+    if (!(await soyControlador(tk))) return;
     const id = await idArchivo(tk, ORDENES, false);
     if (!id) return;
     const d = await api(tk, `https://www.googleapis.com/drive/v3/files/${id}?alt=media`).catch(() => ({}));
@@ -374,8 +426,12 @@ async function revisarOrdenes() {
     }
     // Solo «actualizar resumen»: se sube al tiro. Con envíos: a los 20 s, para que se vea cómo partió.
     setTimeout(() => subirCelular(false), nuevas.every((o) => o.accion === 'resumen') ? 500 : 20000);
-  } catch { /* sin conexión: se reintenta al minuto */ }
+  } catch (e) {
+    // Antes el error quedaba escondido (30-12-2026): ahora se anota una vez cada 10 min para saber por qué no llegan.
+    if (Date.now() - errOrdenes > 600000) { errOrdenes = Date.now(); registrarLog('celular', `no pude leer las órdenes del celular: ${e.message}`); }
+  }
 }
+let errOrdenes = 0;
 chrome.alarms?.create('st-ordenes', { periodInMinutes: 1, delayInMinutes: 1 });
 chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-ordenes') revisarOrdenes(); });
 
@@ -388,7 +444,7 @@ chrome.runtime.onMessage.addListener((m, _s, respond) => {
       const { admisiongoCelular: c = {} } = await chrome.storage.local.get('admisiongoCelular');
       await chrome.storage.local.set({ admisiongoCelular: { ...c, cuenta: String(m.cuenta).trim(), intento: Date.now() } });
       const r = await subirCelular(false, true);
-      if (r.ok || m.soloSilencio) return r;
+      if (r.ok || r.otro || m.soloSilencio) return r;
     }
     return subirCelular(true);
   })().then(respond);
@@ -497,7 +553,7 @@ async function sincroniaTotal() {
   const { admisiongoCelular: c = {} } = await chrome.storage.local.get('admisiongoCelular');
   if (!c.conectado || sincronizando) return;
   sincronizando = true;
-  try { const tk = await token(false); await sincronizarMovil(tk); } catch { /* se reintenta al minuto */ } finally { sincronizando = false; }
+  try { const tk = await token(false); if (await soyControlador(tk)) await sincronizarMovil(tk); } catch { /* se reintenta al minuto */ } finally { sincronizando = false; }
 }
 chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-ordenes') sincroniaTotal(); });
 // Cambio en AdmisionGo o en lo que detecta la extensión → se sube a los 10 s (máximo una vez cada 20 s).

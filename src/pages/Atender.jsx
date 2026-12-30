@@ -1184,6 +1184,15 @@ export default function Atender() {
             const r = await pedirRecorrido('leer-config');
             if (r.error) { if (!silencioso) avisar(`Ficha y malla guardadas. Los masivos no: ${r.error}`); return null; }
             const c = { ...(r.config || {}), [clave]: plantillaId, promo: Boolean(promoOn), gWeb: medios.web, gCrm: medios.crm, gCorreo: medios.correo, wspCola: medios.web && (colaWsp ?? Boolean(r.config?.wspCola)) };
+            // Configuración por mensaje (Eduardo, 30-12-2026: «si selecciono mensaje Jeannette debería ofrecerme la configuración
+            // que seleccioné y mostrarme cuál es»): cada «Guardar» deja también la de este mensaje, que la app del celular
+            // muestra y ofrece para lanzar tal cual. Se guarda por nombre: la de WhatsApp y la de correo del mismo mensaje se juntan.
+            const nomPl = String(plantillaActiva?.nombre || plantillaId).trim();
+            const kPl = nomPl.toLowerCase();
+            const cfW = c.plantillaWsp ? configDe(c.plantillaWsp, 'whatsapp') : null;
+            const cfC = c.plantillaCorreo ? configDe(c.plantillaCorreo, 'outlook') : null;
+            c.presets = { ...(r.config?.presets || {}), [kPl]: { nombre: nomPl, fecha: Date.now(), gWeb: c.gWeb, gCrm: c.gCrm, gCorreo: c.gCorreo, wspCola: Boolean(c.wspCola), promo: c.promo,
+              plantillaWsp: c.plantillaWsp || '', plantillaCorreo: c.plantillaCorreo || '', fichaWsp: Boolean(cfW?.ficha), mallaWsp: Boolean(cfW?.malla), mallaCorreo: Boolean(cfC?.malla) } };
             const w = await pedirRecorrido('guardar', c);
             if (w.error) { avisar(w.error); return null; }
             setMasivoCfg(c); setColaWsp(null);

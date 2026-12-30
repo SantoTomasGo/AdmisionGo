@@ -55,6 +55,8 @@ export function Pendientes({ res, orden, volver, perfil, solo = '' }) {
   const [plantilla, setPlantilla] = useState('');
   const [promo, setPromo] = useState(false);
   const [alto, setAlto] = useState({ modo: 'hora', hora: '21:00', horas: 3, leads: 20 });
+  // Mensajes guardados en el PC (30-12-2026): elegir uno trae su plantilla de WhatsApp y su promoción.
+  const presets = Object.values(res?.masivo?.config?.presets || {}).filter((p) => p.plantillaWsp).sort((a, b) => (b.fecha || 0) - (a.fecha || 0));
   const marcar = (k) => setMarcados((s0) => { const n = new Set(s0); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   const falta = !plantilla ? 'Elige la plantilla' : !marcados.size ? 'Marca al menos un cliente' : '';
   const enviar = () => orden('cola-enviar', { telefonos: [...marcados], plantilla, promo, alto }, `¿Enviar ${marcados.size} WhatsApp pendientes desde el PC?\n\nTodos con la plantilla elegida${promo ? ', con la promoción' : ', sin promoción'}. El PC busca a cada uno en el CRM, envía con ritmo humano (tope diario) y tipifica.`);
@@ -69,7 +71,8 @@ export function Pendientes({ res, orden, volver, perfil, solo = '' }) {
           <ul className="mv-lista mv-marcar">{cola.map((x) => { const k = nueve(x.telefono); return (
             <li key={k}><label className="mv-chk"><input type="checkbox" checked={marcados.has(k)} onChange={() => marcar(k)} /><span><b>{x.nombre || k}</b><small>{k} · en cola desde {fechaHora(x.desde)}</small></span></label></li>
           ); })}</ul>
-          <PlantillaObligatoria valor={plantilla} cambiar={setPlantilla} promo={promo} cambiarPromo={setPromo} perfil={perfil} />
+          {presets.length > 0 && <><b>Mensajes guardados en el PC</b><div className="mv-etapas">{presets.map((p) => <button key={p.nombre} className={plantilla === p.plantillaWsp && promo === !!p.promo ? 'on' : ''} onClick={() => { setPlantilla(p.plantillaWsp); setPromo(!!p.promo); }}>{p.nombre}<small>{p.promo ? 'con' : 'sin'} promoción · {p.fichaWsp ? 'con' : 'sin'} ficha</small></button>)}</div></>}
+          <PlantillaObligatoria valor={plantilla} cambiar={(v) => { setPlantilla(v); const p = presets.find((x) => x.plantillaWsp === v); if (p) setPromo(!!p.promo); }} promo={promo} cambiarPromo={setPromo} perfil={perfil} />
           <Alto alto={alto} setAlto={setAlto} />
           <p className="mv-suave">Protecciones fijas: máximo 30 WhatsApp Web al día, 1 a 3 min al azar entre chats, bajas fuera y alto ante cualquier aviso. Cada uno queda tipificado.</p>
           <button className="mv-b wsp" disabled={Boolean(falta)} onClick={enviar}>{falta || `▶ Enviar a ${marcados.size} desde el PC`}</button>

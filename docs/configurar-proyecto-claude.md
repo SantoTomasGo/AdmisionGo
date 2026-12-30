@@ -287,3 +287,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.287) Guía 8.1 con la forma de vender de una compañera y 5 respuestas nuevas para el cliente.
 - (Extensión 3.0.195) Botón del celular con el estado real y la hora de la última sincronización.
 - (Web 2.13.288) Check de masivo en las pestañas WhatsApp Web y Correo de la pantalla del flujo.
+- (Web 2.13.289 / Extensión 3.0.196) Celular controla solo un navegador (Chrome) y muestra la configuración guardada de cada mensaje para lanzarlo tal cual.
