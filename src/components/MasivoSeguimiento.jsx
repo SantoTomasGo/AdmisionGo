@@ -82,6 +82,14 @@ export default function MasivoSeguimiento({ lista = [], ctx = 'todos', abiertoIn
           <div className="ms-pie">
             {!hayExt && <span className="ms-aviso">Necesitas la extensión instalada (Mi cuenta → Instalar la extensión) y la pestaña del CRM abierta.</span>}
             {estado && <span className="ms-estado">{estado}</span>}
+            {/* Sin nadie para enviar (Eduardo, 30-12-2026: «no soy adivino»): decir por qué y ofrecer la salida. */}
+            {!van.length && (
+              <span className="ms-aviso">
+                <b>No hay clientes para enviar.</b> {motivos.length ? `Se saltan: ${motivos.join(', ')}.` : 'Esta lista está vacía.'}
+                {saltados.reciente > 0 && !incluirRecientes && <> <button type="button" className="lnk" onClick={() => setIncluirRecientes(true)}>Incluir a los {saltados.reciente} ya contactados</button></>}
+                {!saltados.reciente && saltados.sinDato > 0 && ' Completa el teléfono en la ficha de cada uno para incluirlos.'}
+              </span>
+            )}
             <button type="button" className="btn pri" disabled={!elegidos.length || !hayExt} onClick={iniciar}>▶ Enviar y tipificar a {elegidos.length} clientes</button>
           </div>
         </div>
