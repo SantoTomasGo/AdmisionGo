@@ -288,3 +288,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Extensión 3.0.195) Botón del celular con el estado real y la hora de la última sincronización.
 - (Web 2.13.288) Check de masivo en las pestañas WhatsApp Web y Correo de la pantalla del flujo.
 - (Web 2.13.289 / Extensión 3.0.196) Celular controla solo un navegador (Chrome) y muestra la configuración guardada de cada mensaje para lanzarlo tal cual.
+- (Web 2.13.290 / Extensión 3.0.197) Celular: controles solo con masivo activo y mensajes guardados para lanzar desde Hoy.

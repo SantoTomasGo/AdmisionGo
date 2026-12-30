@@ -153,19 +153,27 @@ export function Seguimiento({ datos, orden, volver, perfil }) {
 export function Masivos({ res, datos, abrir, orden }) {
   const cola = res?.cola?.length || 0;
   const abiertos = (datos?.clientes || []).filter((c) => !['matriculado', 'descartado'].includes(c.estado)).length;
-  const corriendo = res?.recorriendo;
+  const corriendo = Boolean(res?.recorriendo || res?.activo || res?.masivo?.corriendo);
+  const activo = corriendo, pausado = Boolean(res?.masivo?.pausado);
+  // Mensajes guardados en el PC (30-12-2026): cada uno abre su configuración lista para lanzar.
+  const presets = Object.values(res?.masivo?.config?.presets || {}).sort((a, b) => (b.fecha || 0) - (a.fecha || 0));
   return (
     <div className="mv-card mv-masivos">
       <h2>Masivos</h2>
-      <p className="mv-suave">Los envía el PC de la oficina (Edge con el CRM y WhatsApp Web abiertos). En todos eliges la plantilla: no hay ninguna por defecto.</p>
+      <p className="mv-suave">Los envía el Chrome de la oficina (con el CRM y WhatsApp Web abiertos). Un mensaje guardado parte con la configuración que dejaste en AdmisionGo › Enviar.</p>
+      {presets.length > 0 && <><b>Lanzar un mensaje guardado</b>{presets.map((p) => <button key={p.nombre} className="mv-masivo" disabled={corriendo} onClick={() => abrir('crm', p.nombre)}><b>▶ {p.nombre}</b><span>{[p.gWeb && (p.wspCola ? 'WhatsApp Web en cola' : 'WhatsApp Web'), p.gCrm && 'WhatsApp CRM', p.gCorreo && 'correo'].filter(Boolean).join(' + ')} · {p.promo ? 'con' : 'sin'} promoción{corriendo ? ' · espera que termine el masivo en curso' : ''}</span></button>)}</>}
       <button className="mv-masivo" onClick={() => abrir('crm')}><b>📋 Masivo del CRM</b><span>Recorre la bandeja Remarketing: WhatsApp Web, WhatsApp del CRM y/o correo, y tipifica.</span></button>
       <button className="mv-masivo" onClick={() => abrir('pendientes')}><b>📨 WhatsApp pendientes · {cola}</b><span>{cola ? 'Los que quedaron en cola en el PC: eliges la plantilla y a quiénes.' : 'No hay nada en cola.'}</span></button>
       <button className="mv-masivo" onClick={() => abrir('seguimiento')}><b>🎯 Seguimiento por etapa</b><span>{abiertos} clientes en tu registro: Documentación, Cotizados, Atrasados, Para hoy…</span></button>
       <div className="mv-botones">
         <span className={`mv-estado ${corriendo ? '' : 'mv-suave'}`}><span className={`mv-punto ${corriendo ? 'on' : ''}`} />{corriendo ? 'Hay un masivo trabajando' : 'Ningún masivo trabajando'}</span>
-        <button className="mv-b mv-mini sec" onClick={() => orden('pausar')}>⏸ Pausar</button>
-        <button className="mv-b mv-mini sec" onClick={() => orden('seguir')}>▶ Seguir</button>
-        <button className="mv-b mv-mini alto" onClick={() => orden('detener', {}, '¿Detener el masivo o los pendientes en el PC?')}>⏹ Detener</button>
+{/* 30-12-2026 (Eduardo: «tiene activos botones como pausar siendo que no hay nada activo»): solo aparecen
+            cuando el PC tiene un masivo o pendientes trabajando; si no, se dice por qué no están. */}
+        {activo ? <>
+          {!pausado && <button className="mv-b mv-mini sec" onClick={() => orden('pausar')}>⏸ Pausar</button>}
+          {pausado && <button className="mv-b mv-mini sec" onClick={() => orden('seguir')}>▶ Seguir</button>}
+          <button className="mv-b mv-mini alto" onClick={() => orden('detener', {}, '¿Detener el masivo o los pendientes en el PC?')}>⏹ Detener</button>
+        </> : <span className="mv-suave">Pausar y detener aparecen cuando parte un masivo.</span>}
       </div>
     </div>
   );

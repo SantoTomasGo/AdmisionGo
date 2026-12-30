@@ -19,7 +19,7 @@ const horaCorta = (t) => new Date(t).toLocaleTimeString('es-CL', { hourCycle: 'h
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const soloElegibles = (c = { gWeb: true, cerrar: true }) => ({ gWeb: !!c.gWeb, wspCola: !!c.wspCola, gCrm: !!c.gCrm, gCorreo: !!c.gCorreo, cerrar: c.cerrar !== false, alto: { modo: '', horas: 3, hora: '18:00', leads: 20, ...(c.alto || {}) }, plantillaWsp: '', plantillaCorreo: '', promo: false });
 
-export default function ConfigMasivo({ masivo, orden, volver, perfil = {} }) {
+export default function ConfigMasivo({ masivo, orden, volver, perfil = {}, inicial = '' }) {
   const hayPc = Boolean(masivo && !masivo.error && masivo.config);
   const guardada = useMemo(() => soloElegibles(hayPc ? masivo.config : undefined), [hayPc, masivo?.config]); // eslint-disable-line react-hooks/exhaustive-deps
   // La plantilla y la promoción no se recuerdan (Eduardo, 30-12-2026): se eligen cada vez, sin ninguna por defecto.
@@ -39,6 +39,8 @@ export default function ConfigMasivo({ masivo, orden, volver, perfil = {} }) {
     setC((x) => ({ ...x, gWeb: !!p.gWeb, gCrm: !!p.gCrm, gCorreo: !!p.gCorreo, wspCola: !!p.gWeb && !!p.wspCola, promo: !!p.promo, plantillaWsp: p.gWeb ? p.plantillaWsp || '' : '', plantillaCorreo: p.gCorreo ? p.plantillaCorreo || '' : '' }));
   };
   const elegirWsp = (v) => { const p = presets.find((x) => x.plantillaWsp === v); if (p) usar(p); else { setElegido(''); set('plantillaWsp', v); } };
+  // Abierto desde «Lanzar un mensaje guardado» en Hoy: parte con ese mensaje elegido.
+  useEffect(() => { const p = inicial && presets.find((x) => x.nombre === inicial); if (p && elegido !== p.nombre) usar(p); }, [presets.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const pre = presets.find((p) => p.nombre === elegido);
   const preIgual = pre && c.gWeb === !!pre.gWeb && c.gCrm === !!pre.gCrm && c.gCorreo === !!pre.gCorreo && !!c.wspCola === (!!pre.gWeb && !!pre.wspCola) && !!c.promo === !!pre.promo && c.plantillaWsp === (pre.gWeb ? pre.plantillaWsp || '' : '') && c.plantillaCorreo === (pre.gCorreo ? pre.plantillaCorreo || '' : '');
   const setAlto = (k, v) => setC((x) => ({ ...x, alto: { ...x.alto, [k]: v } }));
@@ -133,9 +135,11 @@ export default function ConfigMasivo({ masivo, orden, volver, perfil = {} }) {
         <button className="mv-b" disabled={ninguna || faltaPl || (hayLista && (tarde || !total)) || m.corriendo} onClick={iniciar}>{faltaPl ? 'Elige la plantilla para iniciar' : pre && preIgual ? `▶ Lanzar «${pre.nombre}» tal cual` : '▶ Iniciar con esta configuración'}</button>
         {/* Siempre a mano (Eduardo, 25-12-2026): aunque el celular aún no sepa si el PC partió, se puede pausar o detener. */}
         <div className="mv-botones">
-          <button className="mv-b mv-mini" onClick={() => orden('pausar')}>⏸ Pausar</button>
-          <button className="mv-b mv-mini" onClick={() => orden('seguir')}>▶ Seguir</button>
-          <button className="mv-b mv-mini alto" onClick={() => orden('detener', {}, '¿Detener el masivo en el PC?')}>⏹ Detener</button>
+          {m.corriendo ? <>
+            {!m.pausado && <button className="mv-b mv-mini" onClick={() => orden('pausar')}>⏸ Pausar</button>}
+            {m.pausado && <button className="mv-b mv-mini" onClick={() => orden('seguir')}>▶ Seguir</button>}
+            <button className="mv-b mv-mini alto" onClick={() => orden('detener', {}, '¿Detener el masivo en el PC?')}>⏹ Detener</button>
+          </> : <span className="mv-suave">Pausar y detener aparecen cuando el masivo está trabajando.</span>}
         </div>
       </div>
     </>

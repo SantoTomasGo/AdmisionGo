@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.197",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "El resumen para el celular dice si hay un masivo o pendientes trabajando, para que el celular muestre Pausar y Detener solo entonces."
+      ]
+    },
+    {
       "version": "3.0.196",
       "fecha": "2026-12-30",
       "cambios": [
