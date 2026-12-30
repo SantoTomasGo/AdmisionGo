@@ -264,3 +264,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.267) Los correos invitan a escribir en vez de decir «Te adjunto la malla», y se ven bien en el celular.
 - (Web 2.13.268) Masivo de Postulantes: check para incluir también a los ya contactados en los últimos 3 días.
 - (Web 2.13.269) Masivo en 0 clientes: explica por qué y ofrece «Incluir a los N ya contactados».
+- (Web 2.13.270) Masivo de seguimiento: no pide documentos (solo en Documentación, en tono suave); cierra con «¿Comenzamos tu proceso de matrícula? Te guío paso a paso.».

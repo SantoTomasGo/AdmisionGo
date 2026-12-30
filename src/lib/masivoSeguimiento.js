@@ -7,7 +7,6 @@ import { arreglarCarrera } from './nombres.js';
 
 const primerNombre = (n) => { const x = String(n || '').trim().split(/\s+/)[0] || ''; return x ? x[0].toUpperCase() + x.slice(1).toLowerCase() : ''; };
 const nueve = (t) => String(t || '').replace(/\D/g, '').slice(-9);
-const DOCUMENTOS = 'tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media';
 
 // Contexto de cada filtro: cómo se abre el mensaje.
 export const CONTEXTOS = {
@@ -48,9 +47,12 @@ export function mensajeSeguimiento(p, ctx = 'todos', { ejecutivo = '', promo = t
   l[0] = `${l[0].replace(/\.$/, '')}: ${ap}`;
   if (v?.pct && v.cuota) l.push(`Hasta el *${v.hasta}* sigue la promoción de *${v.pct}% de descuento en el arancel*: quedarías en *${v.cuotas} cuotas de ${v.cuota}* aprox.${v.matricula ? `, más matrícula de ${v.matricula}` : ''}. Es con contrato firmado y pagado dentro del plazo${v.dias != null ? `; quedan ${v.dias} día${v.dias === 1 ? '' : 's'}` : ''}.`);
   else if (v?.pct) l.push(`Hasta el *${v.hasta}* sigue la promoción de *${v.pct}% de descuento en el arancel*, con contrato firmado y pagado dentro del plazo.`);
-  // Documentos solo si ya avanzó; si no, se invita a responder (29-12-2026).
-  const listo = ['documentacion', 'postulando', 'cotizado', 'interesado'].includes(ctx) || ['documentacion', 'postulando', 'cotizado', 'interesado'].includes(p.estado);
-  l.push(listo ? `¿Avanzamos con tu matrícula? Envíame por aquí ${DOCUMENTOS} y yo la gestiono.` : '¿Te interesa avanzar? Respóndeme y te explico los pasos para asegurar tu cupo. Todo el proceso es en línea y te acompaño en cada uno.');
+  // Sin pedir documentos de golpe (Eduardo, 30-12-2026: «muy agresivo»): se invita a conversar y se cierra con
+  // la frase acordada. Solo en Documentación (ya está en esa etapa) se recuerdan, en tono suave.
+  const enDocs = ctx === 'documentacion' || p.estado === 'documentacion';
+  l.push(enDocs
+    ? 'Cuando puedas, envíamelos por aquí y yo me encargo del resto. Si tienes alguna duda, cuéntame.'
+    : 'Si tienes dudas sobre la malla, los plazos o el inicio de clases, respóndeme por aquí y te ayudo.\n\n¿Comenzamos tu proceso de matrícula? Te guío paso a paso.');
   return l.join('\n\n');
 }
 
