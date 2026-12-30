@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.185",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "WhatsApp ya no junta todo el mensaje en un solo bloque cuando una línea empieza con «>» (WhatsApp la convierte en cita): se respetan los saltos de línea."
+      ]
+    },
+    {
       "version": "3.0.184",
       "fecha": "2026-12-30",
       "cambios": [

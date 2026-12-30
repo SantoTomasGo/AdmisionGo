@@ -23,7 +23,9 @@
   const label = (element) => `${element?.getAttribute?.('aria-label') || ''} ${element?.getAttribute?.('title') || ''} ${element?.innerText || ''} ${element?.getAttribute?.('data-testid') || ''} ${element?.getAttribute?.('data-icon') || ''}`.toLowerCase();
   const valueOf = (element) => element?.isContentEditable ? (element.innerText || '') : (element?.value || '');
   // El editor agrega sus propios saltos entre párrafos: se compara el contenido, no los espacios.
-  const comparableText = (value) => String(value ?? '').replace(/\r\n/g, '\n').replace(/[\u200b\ufeff]/g, '').replace(/\s+/g, ' ').trim();
+  // WhatsApp convierte «> » al inicio de línea en una cita y quita el «>» del texto (30-12-2026: por eso el pegado
+  // parecía distinto, caía al método de respaldo y se perdían los saltos de línea). Se ignora al comparar.
+  const comparableText = (value) => String(value ?? '').replace(/\r\n/g, '\n').replace(/[\u200b\ufeff]/g, '').replace(/(^|\n)[ \t]*>[ \t]?/g, '$1').replace(/\s+/g, ' ').trim();
   const textoUnico = (value) => {
     const text = String(value ?? '').replace(/\r\n/g, '\n');
     if (text.length % 2 === 0) {
@@ -116,6 +118,13 @@
       element.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt }));
       if (await wait(igual, 1500, 100)) return true;
       // 2) Si quedó a medias o repetido, se borra todo y se escribe una sola vez.
+      if (!await limpiarEditor(element)) return false;
+      element.focus();
+      // Pegado de nuevo con todo el editor seleccionado (insertLineBreak en el editor de WhatsApp perdía los saltos).
+      const sel = window.getSelection(); const rango = document.createRange(); rango.selectNodeContents(element); sel.removeAllRanges(); sel.addRange(rango);
+      const dt2 = new DataTransfer(); dt2.setData('text/plain', text);
+      element.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt2 }));
+      if (await wait(igual, 1500, 100)) return true;
       if (!await limpiarEditor(element)) return false;
       element.focus();
       text.split('\n').forEach((linea, i) => {
