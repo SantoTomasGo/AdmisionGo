@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.182",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "La promoción (35%) parte desactivada en todos los mensajes. En «Iniciar masivo» hay un check «Incluir promoción vigente» para activarla solo en ese masivo.",
+        "«Masivo Jeannette» con el texto nuevo (beca aprobada) y el botón de WhatsApp en el correo."
+      ]
+    },
+    {
       "version": "3.0.181",
       "fecha": "2026-12-30",
       "cambios": [

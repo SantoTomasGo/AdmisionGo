@@ -161,7 +161,7 @@
     const v = { whatsapp: localStorage.getItem('st-admision-vista-whatsapp'), outlook: localStorage.getItem('st-admision-vista-outlook') };
     const pls = localStorage.getItem('st-admision-plantillas');
     // «Incluir promoción» de AdmisionGo: el masivo lo anota en cada cliente en cola (30-12-2026).
-    const promo = localStorage.getItem('st-admision-promo-en-mensajes') !== '0';
+    const promo = localStorage.getItem('st-admision-promo-en-mensajes') === '1';
     if (promo !== promoPrevia) { promoPrevia = promo; chrome.storage.local.set({ admisiongoPromoMensajes: promo }).catch(() => {}); }
     if (pls && pls !== listaPrevia) { listaPrevia = pls; try { chrome.storage.local.set({ admisiongoListaPlantillas: JSON.parse(pls) }).catch(() => {}); } catch { /* lista inválida */ } }
     const firma = JSON.stringify(v);

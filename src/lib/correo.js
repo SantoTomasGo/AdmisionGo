@@ -42,7 +42,14 @@ export function botonWhatsapp(whatsapp) {
 
 export function htmlCorreo(datos) {
   // Va justo después del texto del mensaje, en todos los estilos (marca fija: antes buscaba el texto y fallaba).
-  return htmlCorreoBase(datos).replace('<!--st-wsp-->', botonWhatsapp(datos.whatsapp));
+  // Texto centrado (plantillas como «Masivo Jeannette», 30-12-2026): todo lo anterior a la firma; la firma queda igual.
+  let d = datos;
+  if (datos.centrado && datos.cuerpo) {
+    const corte = datos.firma ? datos.cuerpo.lastIndexOf(datos.firma) : -1;
+    const antes = corte >= 0 ? datos.cuerpo.slice(0, corte) : datos.cuerpo;
+    d = { ...datos, cuerpo: `<div style="text-align:center">${antes}</div>${corte >= 0 ? datos.cuerpo.slice(corte) : ''}` };
+  }
+  return htmlCorreoBase(d).replace('<!--st-wsp-->', botonWhatsapp(datos.whatsapp));
 }
 
 function htmlCorreoBase({ cuerpo, firma = '', logo, banner, carrera, institucion, malla = false, cabecera = null, estilo = ESTILO_CORREO_DEFECTO }) {
@@ -222,7 +229,7 @@ async function b64Blob(blob) {
   return btoa(s);
 }
 
-export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], estilo, whatsapp }) {
+export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], estilo, whatsapp, centrado }) {
   // Las imágenes van incrustadas: el HTML las referencia con el mismo CID de cada parte.
   const contenido = prepararImagenesHtml(htmlCorreo({
     cuerpo,
@@ -230,7 +237,7 @@ export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, in
     carrera,
     institucion,
     estilo,
-    whatsapp,
+    whatsapp, centrado,
     malla: adjuntos.some((a) => /pdf$/i.test(a?.nombre || '') || a?.blob?.type === 'application/pdf'),
     logo: logoBlob ? 'cid:logo@admision-st' : null,
     banner: bannerBlob ? 'cid:banner@admision-st' : null,
@@ -329,9 +336,9 @@ async function cabeceraCorreo(logoBlob) {
   for (let i = txt.length - 1; i >= 0; i--) { g.fillText(txt[i], x, H / 2); x -= g.measureText(txt[i]).width + 1.5 * esc; }
   return c.toDataURL('image/png');
 }
-export async function abrirEnOutlookWeb({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], nombre, telefono, estilo, whatsapp }) {
+export async function abrirEnOutlookWeb({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], nombre, telefono, estilo, whatsapp, centrado }) {
   if (!document.documentElement.dataset.admisionExt) return { ok: false, motivo: 'Para usar Outlook web necesitas la extensión de AdmisionGo activa.' };
-  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, estilo, whatsapp, malla: adjuntos.some((a) => /pdf$/i.test(a?.nombre || '') || a?.blob?.type === 'application/pdf'), logo: await imagenParaCorreo(logoBlob, '#004F45'), cabecera: await cabeceraCorreo(logoBlob).catch(() => null), banner: await imagenParaCorreo(bannerBlob) });
+  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, estilo, whatsapp, centrado, malla: adjuntos.some((a) => /pdf$/i.test(a?.nombre || '') || a?.blob?.type === 'application/pdf'), logo: await imagenParaCorreo(logoBlob, '#004F45'), cabecera: await cabeceraCorreo(logoBlob).catch(() => null), banner: await imagenParaCorreo(bannerBlob) });
   const adj = [];
   for (const a of adjuntos) if (a?.blob) adj.push({ nombre: a.nombre, tipo: a.blob.type || 'application/pdf', datos: (await aDataUrl(a.blob)).split(',')[1] });
   const id = `owa-${Date.now()}`;

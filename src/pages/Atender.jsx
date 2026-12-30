@@ -1,5 +1,5 @@
 /* global __VERSION_WEB__ */
-import { descuentoCampana, fechaCorta, promoGuardada, guardarPromo } from '../lib/campana.js';
+import { descuentoCampana, fechaCorta, guardarPromo } from '../lib/campana.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -377,7 +377,7 @@ export default function Atender() {
   // La casilla de la promoción se recuerda (Eduardo, 29-12-2026: «quité la casilla del 35% y la puso igual»).
   // ?promo=1/0: la promoción con que partió el masivo de ese cliente (WhatsApp pendientes, terminar flujo).
   const promoUrl = params.get('promo');
-  const promoOn = Boolean(campana?.porcentaje) && (cond.promo ?? (promoUrl !== null ? promoUrl === '1' : promoGuardada())) !== false;
+  const promoOn = Boolean(campana?.porcentaje) && (cond.promo ?? (promoUrl !== null ? promoUrl === '1' : false)) !== false; // 30-12-2026: la promoción parte siempre desactivada; se marca a mano
   // Activar la promoción limpia el % elegido a mano (en esta promo la cotización va en 0%); elegir otro % la desmarca.
   const ponerPromo = (v) => guardarPromo(v) || setCond((c) => ({ ...c, promo: v, ...(v ? { descArancel: String(campana?.porcentaje ?? '') } : Number(c.descArancel) === Number(campana?.porcentaje) ? { descArancel: '' } : {}) }));
   const descUrl = params.get('desc');
@@ -386,7 +386,7 @@ export default function Atender() {
     // El descuento que pidió AdmisionGo Móvil (desc=) manda; si no, la campaña vigente se propone sola.
     if (descUrl != null && descUrl !== '') setCond((c) => (c.descArancel === descUrl ? c : { ...c, descArancel: descUrl }));
     // Promoción marcada (Eduardo, 29-12-2026): la cotización lleva el descuento de la promoción en los números.
-    else if (campana && cond.promo !== false) setCond((c) => (c.descArancel ? c : { ...c, descArancel: String(campana.porcentaje) }));
+    else if (campana && cond.promo === true) setCond((c) => (c.descArancel ? c : { ...c, descArancel: String(campana.porcentaje) }));
   }, [carrera?.id, tipo, campana?.porcentaje, descUrl]); // eslint-disable-line react-hooks/exhaustive-deps
   const tipoInfo = TIPOS.find((t) => t.id === tipo);
   const tieneValores = (id) => Boolean(conValores?.has(id));
@@ -415,12 +415,6 @@ export default function Atender() {
     ? (() => { const l = mensajesCanal.filter((p) => ['propuesta', 'cotizacion'].includes(p.categoria)); return l.find((p) => p.id === plantillaIdActiva) ?? l[0]; })()
     : plantillaPara(plantillas, canal, tipo, plantillaIdActiva);
   const plantillaId = plantillaActiva?.id ?? '';
-  // Plantilla de promoción (p. ej. «Masivo Jeannette»): al elegirla se marca «Incluir promoción», y el ejecutivo puede
-  // desmarcarla (Eduardo, 30-12-2026: «desactivo el 35% y sale igual»). En el masivo automático siempre va.
-  const auto = params.get('auto') === '1';
-  useEffect(() => {
-    if (!auto && plantillaActiva?.promo && campana?.porcentaje) setCond((c) => ({ ...c, promo: true, descArancel: String(campana.porcentaje) }));
-  }, [plantillaId]); // eslint-disable-line react-hooks/exhaustive-deps
   // En remarketing basta el nombre de la carrera que trae el CRM, aunque no esté en el catálogo online.
   // Sin carrera, el remarketing igual sale si la plantilla no la nombra (p. ej. "Retomar contacto" sin carrera);
   // si la nombra, el bloqueo de más abajo pide elegirla.
@@ -428,7 +422,7 @@ export default function Atender() {
   const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera && editado === null ? 'elegir la carrera (paso 2)' : null;
   // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
   // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
-  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn || (auto && promoUrl !== '0' && plantillaActiva?.promo && campana?.porcentaje) ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
+  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   // Nunca dejar enviar un mensaje con "[carrera]" sin completar.
@@ -440,15 +434,17 @@ export default function Atender() {
   // lo saques tú; cotizaciones y becas van sin saludo; en lo demás manda el historial de 24 horas.
   const sinSaludoPorTipo = /propuesta|cotizaci|benef|beca/i.test(`${tipo} ${plantillaActiva?.categoria ?? ''} ${plantillaActiva?.nombre ?? ''}`);
   const conSaludoPorFlujo = params.get('auto') === '1' || params.get('flujo') === 'pendientes';
-  const omitirSaludo = saludoManual !== null ? saludoManual : sinSaludoPorTipo ? true : conSaludoPorFlujo ? false : saludoReciente;
+  // Correos: siempre con saludo y presentación por defecto (Eduardo, 30-12-2026); se pueden desmarcar.
+  const omitirSaludo = saludoManual !== null ? saludoManual : canal === 'outlook' ? false : sinSaludoPorTipo ? true : conSaludoPorFlujo ? false : saludoReciente;
   // Saludo y presentación por separado (29-12-2026). La presentación va por defecto con el saludo; cada una tiene su check.
-  const presOn = presManual !== null ? presManual : !omitirSaludo;
+  const presOn = presManual !== null ? presManual : canal === 'outlook' ? true : !omitirSaludo;
   const frasePres = perfil?.nombre ? (canal === 'whatsapp' ? `Soy *${perfil.nombre}*, de *Santo Tomás*.` : `Soy ${perfil.nombre}${perfil.cargo ? `, ${perfil.cargo}` : ''} de Santo Tomás.`) : '';
   const conSaludo = omitirSaludo ? quitarSaludo(textoBase) : textoBase;
   const textoSaludo = editado !== null || !frasePres ? conSaludo : presOn ? ponerPresentacion(conSaludo, frasePres) : quitarPresentacion(conSaludo);
   // Línea que dice qué se adjunta (2.1). Si editaste el texto, se respeta tal cual (sin agregar nada).
   const adjFicha = conFicha && Boolean(fichaCarrera), adjMalla = conMalla && Boolean(malla) && Boolean(carrera);
-  const queAdjunto = [adjFicha && (canal === 'outlook' ? 'la ficha de la carrera (imagen)' : ''), adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ');
+  // 30-12-2026 (Eduardo: «error grave»): el correo ya no dice «Te adjunto la ficha de la carrera (imagen)»; solo se nombra la malla.
+  const queAdjunto = [adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ');
   const nombreCarrera = carrera?.nombre || '';
   const lineaAdjunto = queAdjunto ? `Te adjunto ${queAdjunto}${nombreCarrera ? ` de *${nombreCarrera}*` : ''}.` : '';
   const textoConIconos = soloAdjuntos && (adjFicha || adjMalla)
@@ -668,7 +664,7 @@ export default function Atender() {
     return h;
   };
   const cuerpoCorreo = () => (editado !== null ? textoComoHtml(editado) : soloAdjuntos && (adjFicha || adjMalla) ? textoComoHtml(sinFirmaTexto(texto)) : texto !== gen.texto ? cuerpoDesdeGen() : gen.html);
-  const correoDatos = () => ({ estilo: estiloCorreo, cuerpo: cuerpoCorreo(), firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion], whatsapp: { telefono: perfil?.whatsapp || perfil?.telefono, texto: gen?.wspCliente || '' } });
+  const correoDatos = () => ({ estilo: estiloCorreo, cuerpo: cuerpoCorreo(), firma: editado !== null ? '' : gen.firma, carrera: carrera?.nombre, institucion: INSTITUCIONES[carrera?.institucion], whatsapp: { telefono: perfil?.whatsapp || perfil?.telefono, texto: gen?.wspCliente || '' }, centrado: editado === null && Boolean(plantillaActiva?.centrado) });
   async function abrirOutlook() {
     const asunto = gen.asunto || tipoInfo?.nombre || 'Admisión Santo Tomás';
     const datosCorreo = { ...correoDatos(), para: cli.email?.trim(), asunto, texto, logoBlob: logo?.blob, bannerBlob: bannerCorreo?.blob, adjuntos: [adjMalla && malla, adjFicha && ficha?.blob && { nombre: `${fichaCarrera.nombre}.png`, blob: ficha.blob }].filter(Boolean) };

@@ -14,7 +14,7 @@ const dia = (f) => new Date(f).toLocaleDateString('sv-SE');
 // cae entre sus fechas, manda sobre la del archivo. Fuera de fechas, los mensajes vuelven solos a la normalidad.
 // Si el ejecutivo quitó la promoción de los mensajes (casilla «Incluir promoción»), queda así hasta que la vuelva a marcar.
 const CLAVE_PROMO_ON = 'st-admision-promo-en-mensajes';
-export const promoGuardada = () => { try { return localStorage.getItem(CLAVE_PROMO_ON) !== '0'; } catch { return true; } };
+export const promoGuardada = () => { try { return localStorage.getItem(CLAVE_PROMO_ON) === '1'; } catch { return false; } }; // 30-12-2026: desactivada salvo que se marque
 export const guardarPromo = (v) => { try { localStorage.setItem(CLAVE_PROMO_ON, v ? '1' : '0'); } catch { /* sin almacenamiento */ } };
 export const CLAVE_PROMO = 'st-promo-propia';
 export function promoPropia() {
