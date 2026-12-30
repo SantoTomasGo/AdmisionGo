@@ -1,4 +1,10 @@
 import { describe, it, expect } from 'vitest';
+
+// Vitest corre en Node: localStorage de prueba en memoria.
+if (typeof globalThis.localStorage === 'undefined') {
+  const m = new Map();
+  globalThis.localStorage = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
+}
 import { configDe, guardarLocal, guardarGlobal, distintaDeGlobal, unirConfig, CLAVE_LOCAL, CLAVE_GLOBAL } from '../src/lib/configPlantilla.js';
 
 describe('configuración por plantilla', () => {
