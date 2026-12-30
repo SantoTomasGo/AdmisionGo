@@ -1,4 +1,5 @@
 import { pestanasCrm, hablarCrm } from './celular.js';
+import { iniciarSincronizacion, sincronizarAhora } from './sincronizar.js';
 const WSP = 'https://web.whatsapp.com/*';
 const workflows = new Map();
 
@@ -242,6 +243,8 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   }
   // «No contactar» (Eduardo, 23-12-2026): quien pidió la baja nunca vuelve a recibir mensajes de la extensión.
   if (m?.tipo === 'st-envio-ext') { anotarEnvioExt(m); return false; }
+  // Sincronizar ahora entre Edge y Chrome (30-12-2026).
+  if (m?.tipo === 'st-sincronizar') { sincronizarAhora().then((r) => respond?.(r)); return true; }
   // MÍMIR (fuente secundaria): ficha comercial de cada carrera Sede Online, para el contexto de IA de AdmisionGo.
   // Se lee el catálogo que trae la página (script id="catalog") y se guarda 24 h en este computador.
   if (m?.tipo === 'st-mimir') {
@@ -633,3 +636,6 @@ chrome.alarms?.onAlarm.addListener(async (a) => {
   setTimeout(() => chrome.runtime.reload(), 300);
 });
 revisarVersion();
+
+// Edge y Chrome con los mismos datos de la extensión (30-12-2026): se unen cada 30 s, nunca se borra nada.
+iniciarSincronizacion();

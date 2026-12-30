@@ -10,7 +10,11 @@ $json = New-Object System.Web.Script.Serialization.JavaScriptSerializer
 $json.MaxJsonLength = [int]::MaxValue
 $carpeta = Join-Path ([Environment]::GetFolderPath('MyDocuments')) ('Santo Tom' + [char]0xE1 + 's\AdmisionGo Datos')
 if ($env:ADMISIONST_REGISTRO_PRUEBA) { $carpeta = $env:ADMISIONST_REGISTRO_PRUEBA } # solo para pruebas
-$archivo = Join-Path $carpeta 'registro-compartido.json'
+$archivoWeb = Join-Path $carpeta 'registro-compartido.json'
+# 30-12-2026: la extension sincroniza su propia informacion (cola de WhatsApp, por tipificar, bajas, envios...)
+# en un segundo archivo. Solo se aceptan estos dos nombres.
+$archivoExt = Join-Path $carpeta 'extension-compartido.json'
+$archivo = $archivoWeb
 $entrada = [Console]::OpenStandardInput()
 $salida = [Console]::OpenStandardOutput()
 
@@ -36,6 +40,8 @@ while ($true) {
   if ($null -eq $m) { break }
   try {
     $op = [string]$m['op']
+    $archivo = if ([string]$m['archivo'] -eq 'extension') { $archivoExt } else { $archivoWeb }
+    $prefijo = if ($archivo -eq $archivoExt) { 'extension-' } else { 'registro-' }
     if ($op -eq 'info') {
       $largo = [long]0; if (Test-Path -LiteralPath $archivo) { $largo = [long](Get-Item -LiteralPath $archivo).Length }
       Enviar @{ ok = $true; rev = [string](Rev); archivo = [string]$archivo; largo = $largo }
@@ -49,7 +55,7 @@ while ($true) {
       $parte = $texto.Substring($desde, [Math]::Min($cuanto, $texto.Length - $desde))
       Enviar @{ ok = $true; rev = $rev; parte = $parte; fin = ($desde + $parte.Length -ge $texto.Length); total = $texto.Length }
     } elseif ($op -eq 'escribir') {
-      $mutex = New-Object Threading.Mutex($false, 'Local\AdmisionSTRegistroCompartido')
+      $mutex = New-Object Threading.Mutex($false, ('Local\AdmisionSTRegistroCompartido' + $(if ($archivo -eq $archivoExt) { 'Ext' } else { '' })))
       [void]$mutex.WaitOne(15000)
       try {
         $actual = Rev
@@ -61,7 +67,7 @@ while ($true) {
         if (Test-Path -LiteralPath $archivo) {
           $resp = Join-Path $carpeta 'respaldos'
           if (-not (Test-Path -LiteralPath $resp)) { [void](New-Item -ItemType Directory -Path $resp) }
-          $copia = Join-Path $resp ("registro-" + (Get-Date -Format 'yyyy-MM-dd') + ".json")
+          $copia = Join-Path $resp ($prefijo + (Get-Date -Format 'yyyy-MM-dd') + ".json")
           if (-not (Test-Path -LiteralPath $copia)) { Copy-Item -LiteralPath $archivo -Destination $copia }
         }
         $tmp = "$archivo.tmp"

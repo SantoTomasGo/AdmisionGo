@@ -243,3 +243,7 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.253) Plantilla **«Masivo Jeannette»** (WhatsApp y correo), para elegirla en «Iniciar masivo». Dice que aún tiene la posibilidad de estudiar online, a su ritmo y compatible con su trabajo, trae la promoción vigente con su plazo y cierra invitando a asegurar el cupo (si no sabemos la carrera, pide que responda con la que le interesa). No habla de becas, cupos limitados ni «pagar después»: no son condiciones nuestras.
 
 - (Web 2.13.254) En Inicio ya no aparece la lámina «Malla pendiente». No se borró ningún dato.
+
+- (Web 2.13.255) En «Enviar información», el cotizador ya no es una tarjeta grande: es el botón rectangular **«Cotizador»** en la barra de pestañas (junto a «Enviar todo»).
+
+- (Extensión 3.0.176) **Edge y Chrome sincronizados**: la cola de WhatsApp Web pendientes, «por tipificar», bajas (no contactar), clientes trabajados, envíos, bandejas, conversaciones, órdenes del celular, ajustes del masivo y el contador del día se unen cada 30 segundos en Documentos\Santo Tomás\AdmisionGo Datos\extension-compartido.json. Nunca se borra nada: lo de los dos navegadores se suma. Lo que ya se envió o tipificó en uno no se repite desde el otro, y el tope diario de WhatsApp Web cuenta los dos. Necesita el conector del instalador oficial (se actualiza solo).

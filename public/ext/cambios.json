@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.176",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Edge y Chrome ahora comparten todo: cola de WhatsApp Web, por tipificar, bajas, clientes trabajados, envíos, bandejas, conversaciones, órdenes del celular, ajustes y el contador del día. Se unen cada 30 segundos, sin borrar nada.",
+        "Lo que ya se envió o tipificó en un navegador no se repite desde el otro. El tope diario de WhatsApp Web suma los dos navegadores."
+      ]
+    },
+    {
       "version": "3.0.175",
       "fecha": "2026-12-29",
       "cambios": [

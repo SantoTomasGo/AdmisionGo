@@ -784,6 +784,14 @@ export default function Atender() {
   // «Enviar todo» manda por los dos canales: va arriba, junto a las pestañas, y se ve con cualquiera abierta.
   // Desde Correo primero cambia a WhatsApp (para armar ese mensaje) y sigue sola.
   const puedeTodoAmbos = !celular && Boolean(cli.email?.trim()) && Boolean(telefonoWhatsApp(cli.telefono));
+  const plantillaCotizar = mensajesCanal.find((p) => ['cotizacion', 'propuesta'].includes(p.categoria));
+  const abrirCotizador = () => { antesCotizar.current = plantillaActiva && !['propuesta', 'cotizacion'].includes(plantillaActiva.categoria) ? plantillaActiva : null; elegirPlantilla(plantillaCotizar); };
+  // Cotizador (Eduardo, 30-12-2026): un botón rectangular en el espacio libre de la barra de pestañas, no una tarjeta.
+  const botonCotizador = carrera && plantillaCotizar && tipo !== 'propuesta' && (
+    <button type="button" className="at-cotizar-btn" onClick={abrirCotizador} title={`Calcula mensualidad, matrícula y arancel de ${carrera.nombre}${campana ? ` (campaña vigente ${campana.porcentaje}%)` : ''}`}>
+      <Icono n="calculadora" t={15} /> Cotizador
+    </button>
+  );
   const botonTodo = puedeTodoAmbos && (
     <button type="button" className="at-enviar-todo" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} title="Envía por los dos canales: prepara el WhatsApp (ficha y texto) y después el correo por Outlook web, con malla"
       onClick={() => { if (canal === 'whatsapp') accion(enviarTodo)(); else { setTodoPendiente(true); setCanal('whatsapp'); } }}>
@@ -817,6 +825,7 @@ export default function Atender() {
           </div>
         );
       })}
+      {botonCotizador}
       {medios.web && medios.correo && botonTodo}
     </div>
   );
@@ -889,7 +898,6 @@ export default function Atender() {
 
   // Cotización: protagonista de la columna derecha (arriba de Remarketing). Con propuesta activa muestra
   // valores, descuentos y ahorro; si no, un acceso directo para cotizar la carrera elegida.
-  const plantillaCotizar = mensajesCanal.find((p) => ['cotizacion', 'propuesta'].includes(p.categoria));
   function cerrarCotizador() {
     const previa = antesCotizar.current && mensajesCanal.find((p) => p.id === antesCotizar.current.id);
     const p = previa ?? mensajesCanal.find((x) => !['propuesta', 'cotizacion'].includes(x.categoria) && x.categoria !== 'remarketing') ?? mensajesCanal.find((x) => !['propuesta', 'cotizacion'].includes(x.categoria));
@@ -934,13 +942,7 @@ export default function Atender() {
         <button type="button" onClick={() => lamina('descargar')}>Descargar</button>
       </div>}
     </section>
-  ) : plantillaCotizar && (
-    <div className="at-cotiza-ir">
-      <div className="at-cotiza-ir-cab"><Icono n="calculadora" t={18} /><b>Cotizador</b></div>
-      <p>Calcula mensualidad, matrícula y arancel de <b>{carrera.nombre}</b> con descuentos{campana ? ` (campaña vigente ${campana.porcentaje}%)` : ''}.</p>
-      <button type="button" className="btn pri" onClick={() => { antesCotizar.current = plantillaActiva && !['propuesta', 'cotizacion'].includes(plantillaActiva.categoria) ? plantillaActiva : null; elegirPlantilla(plantillaCotizar); }}>Abrir cotizador</button>
-    </div>
-  ));
+  ) : null);
   const preguntas = (gen?.pide ?? []).map((x) => (
     <section key={x.id} className="at-bloque">
       <h3>{x.label}</h3>
