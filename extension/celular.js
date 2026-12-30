@@ -192,9 +192,26 @@ export async function hablarCrm(msg, ms = 15000) {
   }
   throw Object.assign(ultimo || new Error('todas las pestañas del CRM están dormidas'), { tab: tabs[0] });
 }
+// El celular solo da la orden (Eduardo, 30-12-2026: «como no dejé la pestaña abierta no funciona»): si el CRM no
+// está abierto en el PC, la extensión lo abre (o lo despierta si está dormido), espera que cargue y sigue.
+async function asegurarCrm() {
+  let [tab] = await pestanasCrm();
+  if (tab && !tab.discarded) return tab;
+  if (tab?.discarded) { await chrome.tabs.reload(tab.id).catch(() => {}); }
+  else {
+    registrarLog('celular', 'orden del celular: el CRM no estaba abierto, lo abro');
+    const ventanas = await chrome.windows.getAll({ windowTypes: ['normal'] }).catch(() => []);
+    tab = ventanas.length ? await chrome.tabs.create({ url: 'https://www.crmstol.com/remarketing', active: false }).catch(() => null)
+      : (await chrome.windows.create({ url: 'https://www.crmstol.com/remarketing', focused: false }).catch(() => null))?.tabs?.[0];
+    if (!tab) return null;
+  }
+  for (let i = 0; i < 80; i++) { await new Promise((r) => setTimeout(r, 500)); const t = await chrome.tabs.get(tab.id).catch(() => null); if (t?.status === 'complete') break; }
+  await new Promise((r) => setTimeout(r, 6000)); // la lista de leads del CRM tarda en cargar
+  return chrome.tabs.get(tab.id).catch(() => null);
+}
 async function alCrm(accion, telefono = '', extra = {}, reintento = false) {
-  const [tab] = await pestanasCrm();
-  if (!tab) return { error: 'No hay pestaña del CRM abierta en el PC' };
+  const tab = await asegurarCrm();
+  if (!tab) return { error: 'No pude abrir el CRM en el PC (¿el navegador está cerrado?)' };
   if (accion === 'iniciar' || accion === 'iniciar-remoto' || accion === 'repaso-cola' || accion === 'revision' || accion === 'tipificar-movil') { await chrome.tabs.update(tab.id, { active: true }).catch(() => {}); if (tab.windowId != null) chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); }
   try { const { tab: t, r } = await hablarCrm({ tipo: 'st-recorrido', accion, telefono, ...extra }); if (t.id !== tab.id && /iniciar|repaso/.test(accion)) chrome.tabs.update(t.id, { active: true }).catch(() => {}); return r || { ok: true }; }
   catch (e) {
@@ -274,8 +291,8 @@ async function ejecutarOrden(o) {
     const { admisiongoNoContactar: nc = {} } = await chrome.storage.local.get('admisiongoNoContactar');
     if (Object.keys(nc).some((k) => k.replace(/\D/g, '').slice(-9) === t9)) return { error: 'ese cliente pidió la baja: no se le escribe' };
     if (await enviosEnCurso()) return { error: 'hay un masivo o un envío en curso: responde cuando termine (o detenlo)' };
-    const [tab] = await pestanasCrm();
-    if (!tab) return { error: 'no hay pestaña del CRM abierta en el PC' };
+    const tab = await asegurarCrm();
+    if (!tab) return { error: 'no pude abrir el CRM en el PC (¿el navegador está cerrado?)' };
     await chrome.tabs.update(tab.id, { url: `https://www.crmstol.com/flujo-outbound-sales-managers?wa=569${t9.slice(1)}&open=1`, active: true });
     for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 500)); const t = await chrome.tabs.get(tab.id).catch(() => null); if (t?.status === 'complete') break; }
     await new Promise((r) => setTimeout(r, 3000));
@@ -416,8 +433,15 @@ async function pestanaWsp() {
 }
 async function pedirBarrido(o = {}) {
   if (await enviosEnCurso()) return { error: 'hay un masivo o un envío en curso: el barrido parte cuando termine' };
-  const tab = await pestanaWsp();
-  if (!tab) return { error: 'WhatsApp Web no está abierto en el PC' };
+  let tab = await pestanaWsp();
+  // Sin WhatsApp abierto, el PC lo abre solo y espera que cargue (Eduardo, 30-12-2026).
+  if (!tab || tab.discarded) {
+    registrarLog('celular', 'orden del celular: WhatsApp Web no estaba listo, lo abro');
+    tab = tab ? (await chrome.tabs.reload(tab.id).catch(() => {}), tab) : await chrome.tabs.create({ url: 'https://web.whatsapp.com/', active: false }).catch(() => null);
+    if (!tab) return { error: 'no pude abrir WhatsApp Web en el PC' };
+    for (let i = 0; i < 40; i++) { await new Promise((r) => setTimeout(r, 1500)); const ok = await chrome.tabs.sendMessage(tab.id, { tipo: 'st-ping' }).then(() => true).catch(() => false); if (ok) break; }
+    await new Promise((r) => setTimeout(r, 15000)); // WhatsApp Web carga sus chats después de la página
+  }
   const r = await chrome.tabs.sendMessage(tab.id, { tipo: 'st-barrido', desde: o.desde || '2026-12-14', completo: o.completo !== false, max: Number(o.max) || 1500, etiquetarWsp: o.etiquetarWsp !== false }).catch((e) => ({ error: e.message }));
   if (r?.error) return { error: `WhatsApp Web no respondió: ${r.error}. Recarga esa pestaña cuando no haya envíos.` };
   registrarLog('celular', `barrido de WhatsApp Web iniciado desde ${o.desde || '2026-12-14'}`);
