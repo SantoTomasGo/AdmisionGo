@@ -51,8 +51,8 @@ export function mensajeSeguimiento(p, ctx = 'todos', { ejecutivo = '', promo = t
   // la frase acordada. Solo en Documentación (ya está en esa etapa) se recuerdan, en tono suave.
   const enDocs = ctx === 'documentacion' || p.estado === 'documentacion';
   l.push(enDocs
-    ? 'Cuando puedas, envíamelos por aquí y yo me encargo del resto. Si tienes alguna duda, cuéntame.'
-    : 'Si tienes dudas sobre la malla, los plazos o el inicio de clases, respóndeme por aquí y te ayudo.\n\n¿Comenzamos tu proceso de matrícula? Te guío paso a paso.');
+    ? 'Estás a un paso de asegurar tu cupo. Cuando puedas, envíamelos por aquí y yo me encargo del resto.'
+    : 'Todavía estás a tiempo de asegurar tu cupo para el próximo inicio de clases. La matrícula es 100% en línea y te acompaño en cada paso.\n\n¿Comenzamos tu proceso de matrícula? Te guío paso a paso.');
   return l.join('\n\n');
 }
 

@@ -108,6 +108,8 @@ export function requisitosMatricula(carrera = null, institucion = carrera?.insti
   return l;
 }
 
+// 30-12-2026 (Eduardo: «pides datos sensibles sin incentivar»): ya no se piden documentos en mensajes automáticos;
+// se incentiva a asegurar el cupo y se cierra con la frase acordada. Los documentos se piden cuando el cliente dice que sí.
 // Cierre según la etapa (Eduardo, 29-12-2026: «un correo de la nada pidiendo documentos sensibles se lee agresivo»).
 // Los documentos se piden directo solo cuando el cliente ya avanzó (interesado, cotizado, postulando, documentación).
 // En el primer contacto se informa qué se necesita, sin exigirlo, o se invita a responder para avanzar.
@@ -115,8 +117,9 @@ export const ETAPAS_AVANZADAS = ['interesado', 'cotizado', 'postulando', 'docume
 export const avanzado = (estado) => ETAPAS_AVANZADAS.includes(String(estado || '').toLowerCase());
 export function pedirDocumentos(carrera = null, { directo = true } = {}) {
   const extra = carrera?.continuidad_estudios ? ', y tu certificado de título técnico con su concentración de notas' : '';
-  if (!directo) return `Cuando decidas avanzar, la matrícula se hace en línea: solo necesitas tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media${extra}, y yo te acompaño en cada paso.`;
-  return `Envíame por aquí tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media${extra}, y yo gestiono tu matrícula.`;
+  void extra;
+  if (!directo) return 'La matrícula se hace 100% en línea y yo te acompaño en cada paso. ¿Comenzamos tu proceso de matrícula? Te guío paso a paso.';
+  return 'Asegura hoy tu cupo: la matrícula es 100% en línea y yo me encargo de gestionarla contigo. ¿Comenzamos tu proceso de matrícula? Te guío paso a paso.';
 }
 export const INVITAR_AVANZAR = '¿Te interesa avanzar? Respóndeme y te explico los pasos para asegurar tu cupo. Todo el proceso es en línea y te acompaño en cada uno.';
 

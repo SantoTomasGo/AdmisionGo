@@ -45,7 +45,7 @@ export function respuestaBeneficio(b, { promo = 0, hasta = '', carrera = '', nom
   if (c.gana === 'beneficio' && promo) l.push('', `Como es mayor que la promoción vigente, te conviene aplicar este beneficio${carrera ? ` en *${carrera}*` : ''}.`);
   if (c.gana === 'cascada') l.push('', `Además se puede sumar a la promoción vigente del *${promo}%*.`);
   if (b.documentos?.length && c.gana !== 'promo') l.push('', 'Para solicitarlo necesito:', ...b.documentos.map((d) => `• ${d}`));
-  l.push('', '¿Comenzamos tu proceso de matrícula? Envíame por aquí tu cédula de identidad, tu licencia y tu concentración de notas de enseñanza media, y yo gestiono tu matrícula.');
+  l.push('', 'Asegura hoy tu cupo con este beneficio: la matrícula es 100% en línea y yo me encargo de gestionarla contigo. ¿Comenzamos tu proceso de matrícula? Te guío paso a paso.');
   return l.join('\n');
 }
 
