@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.191",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«Iniciar masivo» del CRM ya no pide nada: muestra la configuración guardada en AdmisionGo (medios, plantillas, promoción) y solo deja ajustar cuándo parar. Si falta una plantilla, dice dónde guardarla.",
+        "Nuevo «▶ Lanzar masivo» en AdmisionGo › Enviar: guarda y parte el masivo en el CRM con esa configuración (abre el CRM si no está)."
+      ]
+    },
+    {
       "version": "3.0.190",
       "fecha": "2026-12-30",
       "cambios": [

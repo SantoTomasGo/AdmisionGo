@@ -239,7 +239,7 @@ export function alHistorial(item) {
 function registrarLog(pagina, detail) {
   chrome.storage.local.get('admisiongoLog').then(({ admisiongoLog: l = [] }) => chrome.storage.local.set({ admisiongoLog: [...l, { t: Date.now(), pagina, stage: 'celular', detail }].slice(-200) })).catch(() => {});
 }
-async function ejecutarOrden(o) {
+export async function ejecutarOrden(o) {
   if (ACCIONES_CRM[o.accion]) {
     if (o.accion === 'masivo-iniciar') {
       const v = await alCrm('vista');

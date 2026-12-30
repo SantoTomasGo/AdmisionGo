@@ -261,7 +261,7 @@
     if (accion === 'leer-config') return responder({ config: (await chrome.storage.local.get('admisiongoRecorridoConfig').catch(() => ({}))).admisiongoRecorridoConfig || null });
     if (config) await chrome.storage.local.set({ admisiongoRecorridoConfig: config }).catch(() => {});
     if (accion === 'guardar') return responder({ ok: true });
-    pedir({ tipo: 'st-recorrido', accion }, (r, err) => responder(r || { error: err || 'sin respuesta de la extensión' }));
+    pedir({ tipo: 'st-recorrido', accion, ...(accion === 'lanzar' ? { config } : {}) }, (r, err) => responder(r || { error: err || 'sin respuesta de la extensión' }));
   });
   // Pasar AdmisionGo a otro navegador (Eduardo, 29-12-2026: «no quiero hacer todo desde cero»): el respaldo de
   // Mi cuenta también lleva la configuración de la extensión. Solo ajustes y listas de trabajo; nunca claves ni enlaces

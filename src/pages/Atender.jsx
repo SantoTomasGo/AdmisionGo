@@ -1143,22 +1143,39 @@ export default function Atender() {
       <div className="at-acciones">
         {/* 29-12-2026 (Eduardo): la plantilla del WhatsApp del CRM no la maneja el ejecutivo: es un check aparte, no una pestaña. */}
         {!celular && params.get('auto') !== '1' && <label className="at-check at-crm" title="Después de tu envío, la extensión manda la plantilla del botón verde del CRM"><input type="checkbox" checked={medios.crm} onChange={() => alternarMedio('crm')} /> + WhatsApp del CRM</label>}
-        {/* Un solo botón para guardar configuraciones (Eduardo, 30-12-2026). Guarda en este navegador la ficha y la
-            malla de esta plantilla y los medios del masivo. La plantilla de los masivos no se guarda: se elige a mano. */}
+        {/* Un solo botón para guardar configuraciones (Eduardo, 30-12-2026). Guarda la ficha y la malla de esta plantilla
+            y, para los masivos, esta plantilla (en su pestaña), los medios marcados y la promoción. «Iniciar masivo» del CRM
+            muestra esto tal cual, sin preguntar. «▶ Lanzar masivo» guarda y parte en el CRM con esta configuración. */}
         {!celular && params.get('auto') !== '1' && plantillaId && (() => {
+          const clave = canal === 'outlook' ? 'plantillaCorreo' : 'plantillaWsp';
           const guardada = configDe(plantillaId, canal);
-          const ya = guardada.origen !== 'defecto' && guardada.ficha === conFicha && guardada.malla === conMalla && Boolean(masivoCfg?.gWeb) === medios.web && Boolean(masivoCfg?.gCrm) === medios.crm && Boolean(masivoCfg?.gCorreo) === medios.correo;
-          const guardarTodo = async () => {
+          const ya = guardada.origen !== 'defecto' && guardada.ficha === conFicha && guardada.malla === conMalla && masivoCfg?.[clave] === plantillaId && Boolean(masivoCfg?.promo) === Boolean(promoOn) && Boolean(masivoCfg?.gWeb) === medios.web && Boolean(masivoCfg?.gCrm) === medios.crm && Boolean(masivoCfg?.gCorreo) === medios.correo;
+          const medTxt = [medios.web && 'WhatsApp Web', medios.crm && 'WhatsApp del CRM', medios.correo && 'correo'].filter(Boolean).join(' + ');
+          const guardarTodo = async (silencioso = false) => {
             guardarLocal(plantillaId, canal, { ficha: conFicha, malla: conMalla });
             const r = await pedirRecorrido('leer-config');
-            if (!r.error) {
-              const c = { ...(r.config || {}), gWeb: medios.web, gCrm: medios.crm, gCorreo: medios.correo, ...(medios.web ? {} : { wspCola: false }) };
-              const w = await pedirRecorrido('guardar', c);
-              if (!w.error) setMasivoCfg(c);
-            }
-            avisar(`💾 Configuración guardada: «${plantillaActiva?.nombre}» ${conFicha ? 'con' : 'sin'} ficha y ${conMalla ? 'con' : 'sin'} malla; masivos con ${[medios.web && 'WhatsApp Web', medios.crm && 'WhatsApp del CRM', medios.correo && 'correo'].filter(Boolean).join(' + ')}.`);
+            if (r.error) { if (!silencioso) avisar(`Ficha y malla guardadas. Los masivos no: ${r.error}`); return null; }
+            const c = { ...(r.config || {}), [clave]: plantillaId, promo: Boolean(promoOn), gWeb: medios.web, gCrm: medios.crm, gCorreo: medios.correo, ...(medios.web ? {} : { wspCola: false }) };
+            const w = await pedirRecorrido('guardar', c);
+            if (w.error) { avisar(w.error); return null; }
+            setMasivoCfg(c);
+            const otra = canal === 'outlook' ? (c.gWeb && !c.plantillaWsp ? ' Falta guardar la de WhatsApp: elígela en la pestaña WhatsApp y guarda.' : '') : (c.gCorreo && !c.plantillaCorreo ? ' Falta guardar la de correo: elígela en la pestaña Correo y guarda.' : '');
+            if (!silencioso) avisar(`💾 Configuración guardada: «${plantillaActiva?.nombre}» para ${canal === 'outlook' ? 'correo' : 'WhatsApp'}, ${conFicha ? 'con' : 'sin'} ficha, ${conMalla ? 'con' : 'sin'} malla, ${promoOn ? 'con' : 'sin'} promoción; masivos con ${medTxt}.${otra}`);
+            return c;
           };
-          return <button type="button" className={`btn at-guardar-masivo${ya ? ' on' : ''}`} onClick={guardarTodo} title="Guarda la ficha y la malla de esta plantilla y los medios de tus masivos. Nada se guarda solo.">{ya ? '✓ Configuración guardada' : '💾 Guardar configuración'}</button>;
+          const lanzar = async () => {
+            const c = await guardarTodo(true);
+            if (!c) return;
+            const falta = [c.gWeb && !c.plantillaWsp && 'WhatsApp', c.gCorreo && !c.plantillaCorreo && 'correo'].filter(Boolean);
+            if (falta.length) return avisar(`Falta guardar la plantilla de ${falta.join(' y ')}: elígela en esa pestaña y presiona «💾 Guardar configuración».`);
+            if (!window.confirm(`¿Lanzar el masivo en el CRM con esta configuración?\n\n${medTxt}${c.plantillaWsp ? `\nWhatsApp: «${plantillas.find((p) => p.id === c.plantillaWsp)?.nombre || ''}»` : ''}${c.plantillaCorreo ? `\nCorreo: «${plantillas.find((p) => p.id === c.plantillaCorreo)?.nombre || ''}»` : ''}\n${c.promo ? 'Con' : 'Sin'} promoción. Se detiene ${c.alto?.modo === 'hora' ? `a las ${c.alto.hora}` : c.alto?.modo === 'leads' ? `después de ${c.alto.leads} clientes` : c.alto?.modo === 'horas' ? `después de ${c.alto.horas} h` : 'al terminar la bandeja'}.\n\nEl CRM recorre la bandeja Remarketing y tipifica cada cliente.`)) return;
+            const r = await pedirRecorrido('lanzar', c);
+            avisar(r.error ? `No partió: ${r.error}` : '▶ Masivo lanzado en el CRM con tu configuración.');
+          };
+          return <>
+            <button type="button" className={`btn at-guardar-masivo${ya ? ' on' : ''}`} onClick={() => guardarTodo()} title="Guarda la ficha y la malla de esta plantilla y, para tus masivos, esta plantilla, los medios marcados y la promoción. Nada se guarda solo.">{ya ? '✓ Configuración guardada' : '💾 Guardar configuración'}</button>
+            <button type="button" className="btn at-guardar-masivo" onClick={lanzar} title="Guarda esta configuración y parte el masivo en el CRM (bandeja Remarketing), sin más ventanas">▶ Lanzar masivo</button>
+          </>;
         })()}
         {canal === 'whatsapp'
           ? <><button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>

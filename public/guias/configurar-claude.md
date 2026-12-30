@@ -278,3 +278,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.281) La app móvil muestra su versión y avisa si está al día o si llegó una nueva.
 - (Extensión 3.0.189) Las órdenes del celular abren solas el CRM o WhatsApp Web en el PC si no estaban abiertos.
 - (Web 2.13.282 / Extensión 3.0.190) La plantilla elegida no cambia sola; masivos con plantilla a mano; un solo botón «Guardar configuración»; sin sincronía entre navegadores; «Actualizar aplicación» sin pestañas.
+- (Web 2.13.283 / Extensión 3.0.191) «Iniciar masivo» muestra lo guardado en AdmisionGo sin preguntar; botón «▶ Lanzar masivo» en Enviar.

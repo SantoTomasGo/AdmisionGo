@@ -794,7 +794,58 @@
     };
   }
 
-  // ---------- Ventana previa: qué gestiones hace este recorrido ----------
+  // ---------- «Iniciar masivo»: reflejo de lo guardado en AdmisionGo (Eduardo, 30-12-2026) ----------
+  // «Si en Enviar ya guardé una configuración, aquí no debería pedir nada: solo decir cuál es la configuración que se
+  // va a considerar para este masivo». Una sola ventana: qué se envía, con qué plantilla, promoción y cuándo para.
+  // Lo único que se toca aquí es el alto. Si falta la plantilla de un medio, no parte y dice dónde guardarla.
+  async function confirmarGuardada() {
+    config = { ...config, ...(await leer('admisiongoRecorridoConfig', {}).catch(() => ({})) || {}) }; // lo último guardado en AdmisionGo
+    const F = 'Roboto, Arial, sans-serif';
+    const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const lsPl = await leer('admisiongoListaPlantillas', []).then((l) => (Array.isArray(l) ? l : [])).catch(() => []);
+    const pl = (id) => lsPl.find((p) => p.id === id);
+    const c = { gWeb: Boolean(config.gWeb), wspCola: Boolean(config.wspCola), gCrm: Boolean(config.gCrm), gCorreo: Boolean(config.gCorreo), cerrar: config.cerrar !== false, promo: config.promo === true };
+    const pW = c.gWeb ? pl(config.plantillaWsp) : null, pC = c.gCorreo ? pl(config.plantillaCorreo) : null;
+    const faltan = [c.gWeb && !pW && 'WhatsApp Web', c.gCorreo && !pC && 'correo'].filter(Boolean);
+    const ninguno = !c.gWeb && !c.gCrm && !c.gCorreo;
+    return new Promise((listo) => {
+      const fondo = document.createElement('div');
+      Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: 2147483647, background: 'rgba(0,30,26,.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: `14px ${F}` });
+      const v = document.createElement('div');
+      Object.assign(v.style, { width: 'min(560px, 94vw)', maxHeight: '94vh', overflowY: 'auto', background: '#fff', color: '#00362F', borderRadius: '16px', padding: '20px 22px', boxShadow: '0 24px 70px #0007', borderTop: '6px solid #F26549' });
+      const fila = (t, val, ok = true) => `<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #E3EEEB"><b style="min-width:150px">${t}</b><span style="color:${ok ? '#00362F' : '#a3321c'}">${val}</span></div>`;
+      const ej = (p) => (p?.ejemplo ? `<div style="margin:4px 0 0;font-size:12px;color:#4b6b66;white-space:pre-wrap">${esc(String(p.ejemplo).replace(/\*/g, '').slice(0, 180))}…</div>` : '');
+      v.innerHTML = `<h2 style="margin:0 0 2px;font:700 19px ${F}">Masivo con tu configuración de AdmisionGo</h2>
+        <p style="margin:0 0 10px;color:#4b6b66;font-size:13px">Es lo que guardaste con «💾 Guardar configuración» en Enviar. Para cambiarlo, hazlo allá y vuelve a guardar.</p>
+        ${fila('Envíos', ninguno ? 'ninguno guardado' : [c.gWeb && (c.wspCola ? 'WhatsApp Web (queda en cola)' : 'WhatsApp Web'), c.gCrm && 'WhatsApp del CRM', c.gCorreo && 'correo'].filter(Boolean).join(' + '), !ninguno)}
+        ${c.gWeb ? fila('Plantilla WhatsApp', pW ? `«${esc(pW.nombre)}»${ej(pW)}` : 'sin guardar', Boolean(pW)) : ''}
+        ${c.gCorreo ? fila('Plantilla correo', pC ? `«${esc(pC.nombre)}»` : 'sin guardar', Boolean(pC)) : ''}
+        ${fila('Promoción', c.promo ? 'incluida, con su plazo' : 'no incluida')}
+        ${fila('Tipificar', 'siempre: Contactado + medio + nota')}
+        ${fila('Protecciones', 'tope diario, ritmo humano, salta bajas y trabajados')}`;
+      const valorAlto = seccionAlto(v, config.alto || { modo: 'hora', hora: '21:00' });
+      const err = document.createElement('div'); Object.assign(err.style, { color: '#a3321c', fontWeight: '700', margin: '10px 0 0', fontSize: '13px' });
+      if (ninguno || faltan.length) err.textContent = ninguno ? 'No hay envíos guardados: en AdmisionGo › Enviar marca los medios, elige la plantilla y presiona «💾 Guardar configuración».' : `Falta guardar la plantilla de ${faltan.join(' y ')}: en AdmisionGo › Enviar elígela en esa pestaña y presiona «💾 Guardar configuración».`;
+      const pie = document.createElement('div'); Object.assign(pie.style, { display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '14px' });
+      const b = (t, pri) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = t; Object.assign(x.style, { border: 0, borderRadius: '999px', padding: '11px 20px', font: `700 14px ${F}`, cursor: 'pointer', background: pri ? '#F26549' : '#E3EEEB', color: pri ? '#fff' : '#00362F' }); return x; };
+      const cancelar = b('Cancelar'), ir = b('Ir a AdmisionGo'), comenzar = b('▶ Comenzar masivo', true);
+      const bloqueado = ninguno || faltan.length > 0;
+      if (bloqueado) { comenzar.disabled = true; comenzar.style.opacity = '.5'; }
+      pie.append(cancelar, ...(bloqueado ? [ir] : []), comenzar); v.append(err, pie); fondo.append(v);
+      for (const t of ['pointerdown', 'mousedown', 'click', 'keydown', 'focusin']) fondo.addEventListener(t, (e) => e.stopPropagation());
+      document.documentElement.appendChild(fondo);
+      cancelar.onclick = () => { fondo.remove(); listo(null); };
+      ir.onclick = () => { fondo.remove(); listo(null); chrome.runtime.sendMessage({ tipo: 'st-ir', destino: 'admisiongo' }).catch?.(() => {}); };
+      comenzar.onclick = () => {
+        const alto = valorAlto();
+        if (alto.modo === 'hora' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(String(alto.hora))) { err.textContent = 'Escribe la hora de alto como HH:MM (24 h), por ejemplo 18:30.'; return; }
+        fondo.remove();
+        listo({ ...c, wspCola: c.gWeb && c.wspCola, tipificar: true, plantillaWsp: pW?.id || '', plantillaCorreo: pC?.id || '', nombrePlWsp: pW?.nombre || '', nombrePlCorreo: pC?.nombre || '', alto });
+      };
+    });
+  }
+
+  // ---------- Ventana previa: qué gestiones hace este recorrido (ya no se usa al iniciar: queda de respaldo) ----------
   function preguntarGestiones() {
     // Rediseño (Eduardo, 29-12-2026: «fea y poco práctica»): configuraciones listas arriba, flujo por cliente
     // en pasos con interruptores, alto en botones y un resumen claro antes de comenzar.
@@ -977,7 +1028,7 @@
     await limpiarBuscador(!remoto);
     if (!filas().length) { log('recorrido', 'abre la bandeja del CRM con la lista de leads (filtrada como quieras) y vuelve a presionar Iniciar'); return { error: 'el CRM no muestra la lista de leads' }; }
     // Desde el celular ya se eligió y se vio todo (gestiones, alto, plantillas y a quiénes): parte sin diálogos.
-    const elegido = remoto ? { ...config, ...remoto } : await preguntarGestiones();
+    const elegido = remoto ? { ...config, ...remoto } : await confirmarGuardada();
     if (!elegido) return log('recorrido', 'cancelado');
     if (remoto && !elegido.gWeb && !elegido.gCrm && !elegido.gCorreo) return { error: 'elige al menos un envío' };
     // La plantilla elegida en «Iniciar masivo» vale para este masivo; la fija se guarda en AdmisionGo (30-12-2026).

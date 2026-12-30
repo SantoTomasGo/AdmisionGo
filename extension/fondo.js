@@ -1,4 +1,4 @@
-import { pestanasCrm, hablarCrm } from './celular.js';
+import { pestanasCrm, hablarCrm, ejecutarOrden } from './celular.js';
 import { iniciarSincronizacion, sincronizarAhora, navegador } from './sincronizar.js';
 const WSP = 'https://web.whatsapp.com/*';
 const workflows = new Map();
@@ -437,6 +437,9 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   }
   if (m?.tipo === 'st-recorrido') {
     // AdmisionGo controla el recorrido que corre en la pestaña del CRM (vista previa, iniciar, pausar, detener).
+    // «▶ Lanzar masivo» (Eduardo, 30-12-2026): igual que la orden del celular: abre el CRM si hace falta y parte
+    // con la configuración guardada, sin ventanas.
+    if (m.accion === 'lanzar') { ejecutarOrden({ accion: 'masivo-iniciar', config: m.config || {} }).then((r) => respond(r), (e) => respond({ error: e.message })); return true; }
     (async () => {
       const [tab] = await pestanasCrm();
       if (!tab) return respond({ error: 'Abre el CRM en la bandeja de leads (filtrada como quieras) y vuelve a intentar.' });
