@@ -273,3 +273,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.277) La nota del CRM dice «en trámite» hasta que marques la solicitud como elevada.
 - (Web 2.13.278) Los mensajes de continuidad nombran la carrera sin «– Plan Continuidad de Estudios».
 - (Extensión 3.0.186) «WhatsApp pendientes» exige elegir la plantilla; ya no usa la que traía cada cliente ni cotizaciones.
+- (Web 2.13.279 / Extensión 3.0.187) Bandejas se leen en profundidad solas a las 07:00 y a las 21:00.

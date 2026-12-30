@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.187",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Lectura profunda automática de las bandejas (Outbound y Meta) todos los días a las 07:00 y a las 21:00. Solo lectura; si el PC estaba apagado se hace apenas se abre (hasta las 11:59 o las 23:59). Nunca durante un masivo ni mientras estás atendiendo."
+      ]
+    },
+    {
       "version": "3.0.186",
       "fecha": "2026-12-30",
       "cambios": [

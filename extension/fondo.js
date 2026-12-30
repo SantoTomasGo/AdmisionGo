@@ -1,5 +1,5 @@
 import { pestanasCrm, hablarCrm } from './celular.js';
-import { iniciarSincronizacion, sincronizarAhora } from './sincronizar.js';
+import { iniciarSincronizacion, sincronizarAhora, navegador } from './sincronizar.js';
 const WSP = 'https://web.whatsapp.com/*';
 const workflows = new Map();
 
@@ -640,6 +640,31 @@ chrome.alarms?.onAlarm.addListener(async (a) => {
   setTimeout(() => chrome.runtime.reload(), 300);
 });
 revisarVersion();
+
+// Lectura profunda programada de las bandejas (Eduardo, 30-12-2026): todos los días a las 07:00 y a las 21:00,
+// sin que nadie la pida, para no hacerla durante la jornada. Solo lectura. Si el PC o el navegador estaban apagados,
+// se hace apenas se abren dentro de la ventana de esa lectura (07:00–11:59 y 21:00–23:59). Nunca durante un masivo,
+// un envío en curso o mientras el ejecutivo está atendiendo (espera 3 minutos sin actividad y reintenta cada minuto).
+const LECTURAS = [{ id: 'manana', desde: 7, hasta: 12 }, { id: 'noche', desde: 21, hasta: 24 }];
+chrome.alarms?.create('st-bandejas-programada', { periodInMinutes: 1, delayInMinutes: 1 });
+chrome.alarms?.onAlarm.addListener(async (al) => {
+  if (al.name !== 'st-bandejas-programada') return;
+  const ahora = new Date(), h = ahora.getHours();
+  const turno = LECTURAS.find((x) => h >= x.desde && h < x.hasta);
+  if (!turno) return;
+  const clave = `${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, '0')}-${String(ahora.getDate()).padStart(2, '0')} ${turno.id}`;
+  const g = await chrome.storage.local.get(['admisiongoBandejaProgramada', 'admisiongoRecorriendo', 'admisiongoEnvioAuto', 'admisiongoBandejaPedido', 'admisiongoLog']).catch(() => ({}));
+  if (g.admisiongoBandejaProgramada?.hecha === clave) return;
+  if (g.admisiongoRecorriendo || (g.admisiongoEnvioAuto?.hasta || 0) > Date.now()) return; // masivo o envío en curso
+  if ((g.admisiongoBandejaPedido?.hasta || 0) > Date.now()) return; // ya hay una lectura andando
+  const ultima = (g.admisiongoLog || []).at(-1)?.t || 0;
+  if (Date.now() - ultima < 3 * 60000) return; // atendiendo: se reintenta en 1 minuto
+  // Con Edge y Chrome abiertos la hace uno solo: el que tiene el CRM abierto; si ninguno lo tiene, Edge.
+  if (!(await pestanasCrm().catch(() => [])).length && navegador() !== 'edge') return;
+  await chrome.storage.local.set({ admisiongoBandejaProgramada: { hecha: clave, t: Date.now() }, admisiongoBandejaPedido: { cola: ['outbound', 'meta'], modo: 'todo', programada: true, hasta: Date.now() + 45 * 60000, desde: null } });
+  registrar({ t: Date.now(), pagina: 'bandejas', stage: 'programada', detail: `lectura profunda automática de las ${turno.id === 'manana' ? '07:00' : '21:00'} (Outbound y Meta, solo lectura)` });
+  await chrome.tabs.create({ url: 'https://www.crmstol.com/flujo-outbound-sales-managers', active: true }).catch(() => {});
+});
 
 // Edge y Chrome con los mismos datos de la extensión (30-12-2026): se unen cada 30 s, nunca se borra nada.
 iniciarSincronizacion();
