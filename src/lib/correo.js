@@ -29,14 +29,26 @@ export const ESTILO_CORREO_DEFECTO = 'clasico';
 
 // Botón «Escríbeme por WhatsApp» (Eduardo, 30-12-2026): abre el chat con el ejecutivo que envía el correo, con un
 // mensaje ya escrito que tiene relación con este correo. Es un enlace para el cliente (no el envío de la extensión).
-export function botonWhatsapp(whatsapp) {
+export const URL_BOTON_WSP = 'https://santotomasgo.github.io/AdmisionGo/iconos/boton-whatsapp.png';
+let botonCache = null;
+// Imagen del botón como data URL, para incrustarla en el correo (desde la misma web o la copia local).
+export async function imagenBotonWhatsapp() {
+  if (botonCache) return botonCache;
+  for (const u of [typeof document !== 'undefined' ? new URL('iconos/boton-whatsapp.png', document.baseURI).href : '', URL_BOTON_WSP].filter(Boolean)) {
+    try { const r = await fetch(u); if (r.ok) { const b = await r.blob(); botonCache = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => ok(''); fr.readAsDataURL(b); }); if (botonCache) return botonCache; } } catch { /* sigue con la otra */ }
+  }
+  return '';
+}
+export function botonWhatsapp(whatsapp, imgIncrustada = '') {
   let d = String(whatsapp?.telefono || '').replace(/\D/g, '');
   if (d.length === 9) d = `56${d}`;
   if (d.length < 11) return '';
   const url = `https://wa.me/${d}${whatsapp.texto ? `?text=${encodeURIComponent(whatsapp.texto)}` : ''}`;
   // Botón con el diseño que eligió Eduardo (30-12-2026): imagen publicada (píldora verde, logo de WhatsApp,
   // «Escríbeme por WhatsApp» y flecha). Si el correo bloquea imágenes, se ve el texto alternativo como enlace.
-  const img = 'https://santotomasgo.github.io/AdmisionGo/iconos/boton-whatsapp.png';
+  // Va incrustada (data: → cid en el .eml, adjunto en línea en Outlook web): Outlook de escritorio bloquea las
+  // imágenes de internet y el botón no se veía (Eduardo, 30-12-2026). La URL publicada queda solo de respaldo.
+  const img = imgIncrustada || URL_BOTON_WSP;
   return `<tr><td align="center" style="padding:10px 40px 26px;text-align:center"><a href="${esc(url)}" target="_blank" style="display:inline-block;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-size:16px;font-weight:bold;color:#008272"><img src="${img}" width="300" height="78" alt="Escríbeme por WhatsApp" style="display:block;width:300px;max-width:100%;height:auto;border:0;margin:0 auto"></a></td></tr>`;
 }
 
@@ -49,7 +61,7 @@ export function htmlCorreo(datos) {
     const antes = corte >= 0 ? datos.cuerpo.slice(0, corte) : datos.cuerpo;
     d = { ...datos, cuerpo: `<div style="text-align:center">${antes}</div>${corte >= 0 ? datos.cuerpo.slice(corte) : ''}` };
   }
-  return htmlCorreoBase(d).replace('<!--st-wsp-->', botonWhatsapp(datos.whatsapp));
+  return htmlCorreoBase(d).replace('<!--st-wsp-->', botonWhatsapp(datos.whatsapp, datos.botonImg));
 }
 
 function htmlCorreoBase({ cuerpo, firma = '', logo, banner, carrera, institucion, malla = false, cabecera = null, estilo = ESTILO_CORREO_DEFECTO }) {
@@ -237,7 +249,7 @@ export async function armarEml({ para, asunto, texto, cuerpo, firma, carrera, in
     carrera,
     institucion,
     estilo,
-    whatsapp, centrado,
+    whatsapp, centrado, botonImg: whatsapp?.telefono ? await imagenBotonWhatsapp() : '',
     malla: adjuntos.some((a) => /pdf$/i.test(a?.nombre || '') || a?.blob?.type === 'application/pdf'),
     logo: logoBlob ? 'cid:logo@admision-st' : null,
     banner: bannerBlob ? 'cid:banner@admision-st' : null,
@@ -338,7 +350,7 @@ async function cabeceraCorreo(logoBlob) {
 }
 export async function abrirEnOutlookWeb({ para, asunto, texto, cuerpo, firma, carrera, institucion, logoBlob, bannerBlob, adjuntos = [], nombre, telefono, estilo, whatsapp, centrado }) {
   if (!document.documentElement.dataset.admisionExt) return { ok: false, motivo: 'Para usar Outlook web necesitas la extensión de AdmisionGo activa.' };
-  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, estilo, whatsapp, centrado, malla: adjuntos.some((a) => /pdf$/i.test(a?.nombre || '') || a?.blob?.type === 'application/pdf'), logo: await imagenParaCorreo(logoBlob, '#004F45'), cabecera: await cabeceraCorreo(logoBlob).catch(() => null), banner: await imagenParaCorreo(bannerBlob) });
+  const html = htmlCorreo({ cuerpo, firma, carrera, institucion, estilo, whatsapp, centrado, botonImg: whatsapp?.telefono ? await imagenBotonWhatsapp() : '', malla: adjuntos.some((a) => /pdf$/i.test(a?.nombre || '') || a?.blob?.type === 'application/pdf'), logo: await imagenParaCorreo(logoBlob, '#004F45'), cabecera: await cabeceraCorreo(logoBlob).catch(() => null), banner: await imagenParaCorreo(bannerBlob) });
   const adj = [];
   for (const a of adjuntos) if (a?.blob) adj.push({ nombre: a.nombre, tipo: a.blob.type || 'application/pdf', datos: (await aDataUrl(a.blob)).split(',')[1] });
   const id = `owa-${Date.now()}`;
