@@ -437,7 +437,7 @@ export default function Atender() {
   const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera && editado === null ? 'elegir la carrera (paso 2)' : null;
   // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
   // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
-  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
+  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn ? { campana } : {}), campanaBeca: campana }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   // Nunca dejar enviar un mensaje con "[carrera]" sin completar.
@@ -588,7 +588,7 @@ export default function Atender() {
   // «adjuntar documento» y se duplicaba). Solo existe la opción de adjuntar la malla en PDF.
   const cotizaEnPdf = false;
   const pdfCotizacion = async () => {
-    const blob = await componerCotizacion({ cliente: cli, carrera, valor, condiciones: { ...cond, ...(promoOn ? { campana } : {}) }, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, telefono: perfil?.whatsapp || perfil?.telefono, correo: perfil?.correo } });
+    const blob = await componerCotizacion({ cliente: cli, carrera, valor, condiciones: { ...cond, ...(promoOn ? { campana } : {}), campanaBeca: campana }, ejecutivo: { nombre: perfil?.nombre, cargo: perfil?.cargo, telefono: perfil?.whatsapp || perfil?.telefono, correo: perfil?.correo } });
     return { blob, nombre: nombrePdfCotizacion(carrera, cli) };
   };
   // 2.7 (Eduardo, 28-12-2026): lámina de cotización opcional, un solo diseño corporativo (Blanco editorial).

@@ -3,7 +3,6 @@ import { firmaInstitucional } from './firma.js';
 // postulante + carrera + tipo de mensaje. Lo usan la plataforma y la extensión.
 import { construirContexto, renderizar, textoAHtml, paraWhatsApp } from './plantillas.js';
 import { propuestaHtml, propuestaTexto, propuestaWhatsApp, ofertaCampana, detalleBeca } from './propuesta.js';
-import { descuentoCampana } from './campana.js';
 import { elegirValor, campos, DOCUMENTOS_BASE, DOCUMENTOS_CONTINUIDAD } from './plantillas.js';
 
 // Datos que solo el ejecutivo conoce: se piden en pantalla con nombres simples.
@@ -93,7 +92,8 @@ export function generar({ tipo, canal, postulante = {}, carrera = null, valores 
   const descReal = tipo === 'propuesta' || tpl?.categoria === 'cotizacion' ? condiciones?.descArancel || 0 : 0;
   const ctx = { ...base, oferta_campana: ofertaCampana(base.valor_usado, { ...(condiciones?.campana ? { campana: condiciones.campana } : {}), descArancel: descReal }, { negrita: canal === 'whatsapp' }) || null };
   // {{oferta_campana_beca}}: detalle de la beca del masivo, con o sin la casilla de promoción (30-12-2026).
-  if (cuerpoTpl.includes('oferta_campana_beca')) ctx.oferta_campana_beca = detalleBeca(base.valor_usado, condiciones?.campana || descuentoCampana(carrera?.nombre), { negrita: true }) || null;
+  // condiciones.campanaBeca la pasa Enviar siempre (sin importar campana.js: la extensión copia este archivo solo).
+  if (cuerpoTpl.includes('oferta_campana_beca')) ctx.oferta_campana_beca = detalleBeca(base.valor_usado, condiciones?.campana || condiciones?.campanaBeca, { negrita: true }) || null;
   for (const p of pide) {
     const v = Array.isArray(p.valor) ? p.valor.map((d) => `- ${d}`).join('\n') : String(p.valor ?? '').trim();
     ctx[p.id] = v || null;

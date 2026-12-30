@@ -295,3 +295,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.294 / Extensión 3.0.199) Saludo y presentación siempre marcados; los ya enviados salen de WhatsApp pendientes; Cotizador bajo la lista.
 - (Web 2.13.295) Plantilla «Respuesta: ¿cuál es la beca?» (WhatsApp y correo) y botón en la Guía; «Hola» cuando no se sabe el género.
 - (Web 2.13.296) Botón «Ya lo respondí · tipificar en CRM» tras copiar el correo.
+- (Web 2.13.297) Arreglo de publicación: mensajes.js sin importar campana.js.

@@ -48,7 +48,7 @@ if (!tpl) { console.error('No hay plantilla «' + o.plantilla + '» para ' + o.c
 const carrera = o.carrera ? { nombre: o.carrera, institucion: 'IP' } : null;
 const campana = o.promo && carrera ? descuentoCampana(carrera.nombre) : null;
 const perfil = { nombre: o.ejecutivo, cargo: 'Ejecutivo de Admisión Santo Tomás Sede OnLine', telefono: '+56900000000', whatsapp: '+56900000000' };
-const g = generar({ tipo: tpl.categoria || 'remarketing', canal: o.canal, postulante: { nombre: o.nombre, telefono: '+56927690949' }, carrera, valores: [], perfil, plantillas: lista, condiciones: campana ? { campana } : {}, extra: { plantilla_id: tpl.id } });
+const g = generar({ tipo: tpl.categoria || 'remarketing', canal: o.canal, postulante: { nombre: o.nombre, telefono: '+56927690949' }, carrera, valores: [], perfil, plantillas: lista, condiciones: { ...(campana ? { campana } : {}), campanaBeca: carrera ? descuentoCampana(carrera.nombre) : descuentoCampana('') }, extra: { plantilla_id: tpl.id } });
 // Igual que Atender: con malla, el correo lleva la invitación a escribir antes del botón (o de la firma).
 if (o.malla && o.canal === 'outlook') {
   const linea = invitaCorreo(carrera?.nombre || '');
