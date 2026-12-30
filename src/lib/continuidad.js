@@ -48,7 +48,36 @@ export function documentosContinuidad({ experiencia = false } = {}) {
 
 // Lee el texto pegado del certificado de título (o del correo) y propone los datos. Nada se inventa: lo que no
 // aparece queda vacío para completarlo a mano.
+// Líneas «Etiqueta: valor» (la respuesta de ChatGPT/Claude con el prompt de AdmisionGo, o el correo tipo).
+const ETIQUETAS = [
+  [/^nombre(?: del)? postulante$|^nombre$/i, 'nombre'], [/^rut$/i, 'rut'], [/^(correo|mail(?: de postulante)?|e-?mail)$/i, 'email'],
+  [/^(tel[eé]fono|fono(?: postulante)?|celular)$/i, 'telefono'], [/^carrera t[eé]cnica(?: titulado\(a\))?$/i, 'tecnica'],
+  [/^instituci[oó]n$/i, 'institucion'], [/^fecha de titulaci[oó]n$/i, 'fechaTitulo'], [/^(carrera de inter[eé]s|carrera postulaci[oó]n)$/i, 'carreraInteres'],
+  [/^(documentos(?: recibidos| entregados)?)$/i, 'documentos'],
+];
+const DOC_PALABRAS = [['ci', /c[eé]dula|\bci\b/i], ['lem', /licencia|\blem\b/i], ['nem', /notas de (la )?ense[nñ]anza media|\bnem\b/i], ['titulo', /certificado de t[ií]tulo|\bt[ií]tulo\b/i],
+  ['notas', /notas de la carrera|concentraci[oó]n de notas (de la )?carrera|notas carrera t[eé]cnica/i], ['contrato', /contrato|liquidaci/i], ['afp', /\bafp\b|cotizaciones/i]];
+export function documentosDeTexto(v = '') {
+  const r = {};
+  for (const parte of String(v).split(/[,;\n]+/)) for (const [id, re] of DOC_PALABRAS) if (re.test(parte)) { r[id] = true; break; }
+  return r;
+}
+function etiquetados(texto) {
+  const out = {};
+  for (const linea of String(texto).split(/\r?\n/)) {
+    const m = linea.replace(/^[\s*>•-]+/, '').replace(/\*\*/g, '').match(/^([^:]{2,40}):\s*(.*)$/);
+    if (!m || !m[2].trim()) continue;
+    const e = ETIQUETAS.find(([re]) => re.test(m[1].trim()));
+    if (e && !out[e[1]]) out[e[1]] = m[2].trim();
+  }
+  if (out.fechaTitulo) { const f = out.fechaTitulo.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/); out.fechaTitulo = f ? `${f[3]}-${f[2].padStart(2, '0')}-${f[1].padStart(2, '0')}` : /^\d{4}-\d{2}-\d{2}$/.test(out.fechaTitulo) ? out.fechaTitulo : ''; }
+  if (out.documentos) { out.recibidos = documentosDeTexto(out.documentos); delete out.documentos; }
+  if (out.telefono) out.telefono = out.telefono.replace(/[^\d+]/g, '');
+  return out;
+}
+
 export function extraerDatos(texto = '') {
+  const et = etiquetados(texto);
   const t = String(texto).replace(/\s+/g, ' ');
   const out = {};
   const rut = t.match(/\b(\d{1,2}\.?\d{3}\.?\d{3}-[\dkK])\b/);
@@ -65,6 +94,7 @@ export function extraerDatos(texto = '') {
   if (mail) out.email = mail[0];
   const fono = t.match(/(?:\+?56\s?)?9\s?\d{4}\s?\d{4}/);
   if (fono) out.telefono = fono[0].replace(/\s/g, '');
+  for (const [k, v] of Object.entries(et)) if (v && (typeof v !== 'string' || v.trim())) out[k] = v;
   return out;
 }
 

@@ -1050,3 +1050,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .ce-aviso.alerta { background: #FFF4F1; border-left: 4px solid #F26549; }
 .ce .ms-check { flex-direction: row; justify-content: flex-start; text-align: left; font-weight: 500; margin: 0; }
 .ce .ms-check input { flex: none; margin: 0; }
+.ce-avance { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.ce-avance span { padding: 4px 10px; border-radius: 999px; border: 1.5px solid #C9DDD7; font: 500 12.5px Roboto, sans-serif; color: #5C666F; background: #fff; }
+.ce-avance span.hecho { border-color: #008272; background: #EEF7F5; color: #00362F; }
+.ficha > .ce { margin-top: 16px; }

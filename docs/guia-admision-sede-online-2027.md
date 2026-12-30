@@ -64,6 +64,16 @@ Son 11 programas online del IP. Requisitos tomados de la ficha oficial de cada u
 - Documentos: licencia de enseñanza media (original Mineduc con número de registro); **certificado de título** (original o fotocopia legalizada, con nota de titulación); **concentración de notas del título técnico** (original o legalizada); cédula por ambos lados.
 - La admisión es **directa en Santo Tomás** y la aprueba el jefe o director de carrera.
 Lee los requisitos exactos de cada P/C en la sección 7: el área del título cambia según la carrera.
+### 4.1 Continuidad paso a paso (técnico titulado de otra institución)
+- **Quién puede:** quien tiene un **título técnico de nivel superior afín** a la carrera (por ejemplo, Técnico en Logística → Ingeniería en Logística P/C). Ingresa por el **Plan de Continuidad**: parte en **tercer año** y la carrera queda en **2 años (10 bimestres)**, 100% online.
+- **Título con 5 años o más:** debe acreditar **experiencia laboral en el área**. Admisión indicó (30-12-2026) que basta **1 año**, con **contrato de trabajo o liquidaciones de sueldo** donde se vean las funciones, más el **certificado de cotizaciones de AFP** del mismo período. **No se pide certificado de la jefatura.** La ficha de algunas carreras menciona experiencia en los últimos 3 años: si hay duda, confirma con Admisión antes de prometer.
+- **Documentos:** cédula por ambos lados; licencia de enseñanza media; concentración de notas de enseñanza media; certificado de título técnico; concentración de notas de la carrera técnica; y, si el título tiene 5 años o más, contrato o liquidaciones y certificado de AFP.
+- **Qué decirle al estudiante:** «Tengo una muy buena noticia: con tu título técnico puedes ingresar por Continuidad de Estudios, partes desde el tercer año y tu carrera queda en solo 2 años, 100% online. Para solicitar la aprobación necesito [documentos que faltan]. Con eso elevo tu solicitud y te confirmo apenas esté aprobada. ¿Comenzamos tu proceso de matrícula? Te guío paso a paso.»
+- **Paso 1 · Datos:** en AdmisionGo → Admisión → «Continuidad de estudios», pega el texto del certificado y los correos. Si viene desordenado, usa «Copiar con instrucciones para ChatGPT o Claude» y pega de vuelta la respuesta: se llenan nombre, RUT, carrera técnica, institución y fecha de titulación.
+- **Paso 2 · Documentos:** marca lo que ya envió. Si falta algo, manda el WhatsApp «lo que falta». Guarda los archivos en su carpeta (RUT - Nombre) con el botón de carpeta.
+- **Paso 3 · Solicitud:** con todo, copia la solicitud con formato o descarga el PDF y envíala al equipo de Admisión con los documentos adjuntos. Rectoría aprueba la continuidad.
+- **Paso 4 · CRM y cliente:** «Registrar en CRM» deja la nota y el lead «En Proceso» a tu nombre (así no te lo quitan). Envía el WhatsApp «ya comenzamos tu trámite».
+- **Paso 5 · Seguimiento:** en la ficha del postulante ves los documentos, la solicitud y el avance hasta la matrícula.
 
 ## 5. Matrícula, valores y beneficios
 ### 5.1 Matrícula

@@ -12,6 +12,7 @@ import { Trato } from './Atender.jsx';
 import { generoPostulante } from '../lib/nombres.js';
 import { primerNombre } from '../lib/formato.js';
 import BotonClaude from '../components/BotonClaude.jsx';
+import ContinuidadEstudios from '../components/ContinuidadEstudios.jsx';
 
 const CANAL = { whatsapp: 'WhatsApp', outlook: 'Correo', llamada: 'Llamada', nota: 'Nota', sistema: 'Registro' };
 const aLocal = (iso) => (iso ? new Date(new Date(iso).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) : '');
@@ -51,7 +52,8 @@ export default function Postulante() {
 
   async function guardar() {
     if (p.rut && !validarRut(p.rut)) return avisar('El RUT no es válido');
-    const g = await postulantes.guardar({ ...p, rut: p.rut ? normalizarRut(p.rut) : '', proximo_seguimiento: p.proximo_seguimiento ? new Date(`${p.proximo_seguimiento}T10:00`).toISOString() : null });
+    const fresco = await postulantes.uno(p.id).catch(() => null); // el trámite se guarda aparte: no pisarlo
+    const g = await postulantes.guardar({ ...p, ...(fresco ? { tramite: fresco.tramite } : {}), rut: p.rut ? normalizarRut(p.rut) : '', proximo_seguimiento: p.proximo_seguimiento ? new Date(`${p.proximo_seguimiento}T10:00`).toISOString() : null });
     const x = { ...g, proximo_seguimiento: aLocal(g.proximo_seguimiento) };
     setP({ ...x, carreras: p.carreras }); setOrig(JSON.stringify({ ...x, carreras: p.carreras }));
     avisar('Cambios guardados');
@@ -127,6 +129,7 @@ export default function Postulante() {
           ))}</ul> : <p className="suave">Todavía no hay gestiones.</p>}
         </section>
       </div>
+      <ContinuidadEstudios postulante={p} alGuardar={(g) => { setP((x) => ({ ...x, tramite: g.tramite, estado: g.estado })); setOrig((o) => { try { const j = JSON.parse(o); return JSON.stringify({ ...j, tramite: g.tramite, estado: g.estado }); } catch { return o; } }); interacciones.de(id).then(setHist); }} />
     </div>
   );
 }
