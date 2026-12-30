@@ -290,3 +290,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.289 / Extensión 3.0.196) Celular controla solo un navegador (Chrome) y muestra la configuración guardada de cada mensaje para lanzarlo tal cual.
 - (Web 2.13.290 / Extensión 3.0.197) Celular: controles solo con masivo activo y mensajes guardados para lanzar desde Hoy.
 - (Web 2.13.291) Fila de botones de Enviar ya no esconde «Enviar por WhatsApp».
+- (Web 2.13.292) Barra inferior de Enviar ordenada en dos filas y botones de copiar con nombre.

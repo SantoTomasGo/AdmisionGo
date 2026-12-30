@@ -504,3 +504,26 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 
 /* 30-12-2026 (Eduardo: «hay botones ocultos»): la fila de checks + Guardar + Lanzar + Enviar ya no se sale del recuadro; baja a otra línea. */
 .at-envio .at-acciones { flex: 1 1 100%; min-width: 0; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
+
+/* Barra inferior de Enviar en dos filas (30-12-2026). Arriba, masivos: banda clara y botones medianos.
+   Abajo, este cliente: herramientas de copiar con nombre a la izquierda y el envío grande a la derecha. */
+.at-envio .at-acciones { display: flex; flex-direction: column; align-items: stretch; gap: 8px; flex: 1 1 100%; min-width: 0; }
+.at-fila-masivo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 6px 10px; border-radius: 8px; background: #F1F7F5; border: 1px solid #DCEBE6; }
+.at-fila-masivo:empty { display: none; }
+.at-fila-masivo .at-check { margin: 0; font-size: 13px; }
+.at-fila-masivo .at-guardar-masivo:first-of-type { margin-left: auto; }
+.at-fila-masivo .btn { min-height: 32px; padding: 0 12px; font-size: 13.5px; }
+.at-fila-cliente { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.at-fila-cliente .at-copias { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.at-fila-cliente .at-responder, .at-fila-cliente .at-copias .btn { min-height: 40px; padding: 0 14px; font: 500 14px Roboto, sans-serif; border: 1.5px solid #B9D6CF; color: #004F45; background: #fff; display: inline-flex; align-items: center; gap: 6px; }
+.at-fila-cliente .at-responder:hover:not(:disabled), .at-fila-cliente .at-copias .btn:hover:not(:disabled) { border-color: #008272; background: #F1F7F5; }
+.at-fila-cliente .btn.pri.grande, .at-fila-cliente .btn.wsp.grande { order: 9; margin-left: auto; min-height: 46px; padding: 0 26px; font-size: 16px; }
+.at-fila-cliente .at-ya-envie { order: 8; }
+/* Ajuste a 1366 px: todo en una línea por fila. */
+.at-fila-masivo { gap: 6px 10px; padding: 5px 8px; }
+.at-fila-masivo .at-check { font-size: 12.5px; white-space: nowrap; }
+.at-fila-masivo .btn { padding: 0 10px; font-size: 13px; white-space: nowrap; }
+.at-copiar-txt { font: 500 13px 'Roboto Condensed', Roboto, sans-serif; color: #3f5a55; }
+.at-fila-cliente .at-responder, .at-fila-cliente .at-copias .btn { min-height: 38px; padding: 0 11px; font-size: 13.5px; white-space: nowrap; }
+.at-fila-cliente .at-copias { gap: 6px; }
+.at-fila-cliente .btn.pri.grande, .at-fila-cliente .btn.wsp.grande { min-height: 44px; padding: 0 22px; white-space: nowrap; }

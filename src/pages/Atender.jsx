@@ -1165,6 +1165,9 @@ export default function Atender() {
         </>}
       </div>}
       <div className="at-acciones">
+        {/* 30-12-2026 (Eduardo: «horrible… agranda esos 2 botones chicos y ponles nombres intuitivos»): dos filas claras.
+            Arriba lo de los masivos (más discreto); abajo lo de este cliente, con el botón de enviar como protagonista. */}
+        <div className="at-fila-masivo">
         {/* 29-12-2026 (Eduardo): la plantilla del WhatsApp del CRM no la maneja el ejecutivo: es un check aparte, no una pestaña. */}
         {!celular && params.get('auto') !== '1' && <label className="at-check at-crm" title="Después de tu envío, la extensión manda la plantilla del botón verde del CRM"><input type="checkbox" checked={medios.crm} onChange={() => alternarMedio('crm')} /> + WhatsApp del CRM</label>}
         {!celular && params.get('auto') !== '1' && medios.web && <label className="at-check at-crm" title="Solo para masivos: marcado, el masivo no envía el WhatsApp Web (sin pausas anti-bloqueo) y lo deja en «WhatsApp pendientes» para después. Se guarda con «💾 Guardar configuración»."><input type="checkbox" checked={colaWsp ?? Boolean(masivoCfg?.wspCola)} onChange={(e) => setColaWsp(e.target.checked)} /> Masivo: WhatsApp Web en cola</label>}
@@ -1214,12 +1217,16 @@ export default function Atender() {
             <button type="button" className="btn at-guardar-masivo" onClick={lanzar} title="Guarda esta configuración y parte el masivo en el CRM (bandeja Remarketing), sin más ventanas">▶ Lanzar masivo</button>
           </>;
         })()}
+        </div>
+        <div className="at-fila-cliente">
         {canal === 'whatsapp'
           ? <><button type="button" className="btn wsp grande" disabled={ocupado || Boolean(falta) || faltaTelefono || Boolean(bloqueo)} onClick={accion(enviarWsp)}><Icono n="whatsapp" /> {celular ? 'Compartir en WhatsApp' : ocupado ? 'Preparando…' : 'Enviar por WhatsApp'}</button></>
           : <button type="button" className="btn pri grande" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(abrirOutlook)}><Icono n="correo" /> Abrir en Outlook</button>}
-        {canal === 'outlook' && !celular && <button type="button" className="btn grande at-responder" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarRespuesta)} title="Igual a la vista previa (banner, tabla y negritas), para responder o pegar en Outlook y Outlook web"><Icono n="copiar" /> Copiar con formato</button>}
+        {canal === 'outlook' && !celular && <span className="at-copiar-txt">Copiar:</span>}
+        {canal === 'outlook' && !celular && <button type="button" className="btn grande at-responder" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarRespuesta)} title="Igual a la vista previa (banner, tabla y negritas), para responder o pegar en Outlook y Outlook web"><Icono n="copiar" t={16} /> Con formato</button>}
         {canal === 'outlook' && !celular && porTipificar && <button type="button" className="btn pri at-ya-envie" disabled={ocupado} onClick={accion(async () => { setPorTipificar(false); await tipificarCorreo(); })} title="Registra el correo y lo tipifica en el CRM">✓ Ya lo envié · tipificar</button>}
-        {canal === 'outlook' && !celular && <span className="at-copias"><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoImagen)} title="Copiar como imagen: la vista previa del correo en PNG" aria-label="Copiar como imagen">🖼</button><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoTexto)} title="Texto limpio sin asteriscos, con el banner y la ficha como imágenes si el programa las acepta" aria-label="Copiar como texto">📝</button></span>}
+        {canal === 'outlook' && !celular && <span className="at-copias"><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoImagen)} title="Copia la vista previa del correo como una sola imagen, para pegarla donde no se aceptan correos con formato"><Icono n="copiar" t={16} /> Como imagen</button><button type="button" className="btn" disabled={ocupado || Boolean(falta) || Boolean(bloqueo)} onClick={accion(copiarComoTexto)} title="Copia solo el texto, sin asteriscos ni formato, por si el programa no acepta el formato"><Icono n="documento" t={16} /> Texto simple</button></span>}
+        </div>
       </div>
     </footer>
   );
