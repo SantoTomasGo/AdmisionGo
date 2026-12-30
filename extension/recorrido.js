@@ -1216,9 +1216,28 @@
   const ultimos9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
   async function encolarWsp(lead) {
     const cola = await leer('admisiongoColaWsp', []);
+    // No vuelve a la cola quien ya recibió WhatsApp en las últimas 24 horas (30-12-2026).
+    const envios = await leer('admisiongoEnviosExt', []);
+    if ((Array.isArray(envios) ? envios : []).some((e) => e?.medio === 'whatsapp' && ultimos9(e.tel) === ultimos9(lead.telefono) && Date.now() - (Number(e.fecha) || 0) < 864e5)) {
+      log('WhatsApp pendientes', `${lead.nombre || 'cliente'}: ya tiene WhatsApp de las últimas 24 horas, no lo dejo en cola`);
+      return cola.length;
+    }
     if (!cola.some((x) => ultimos9(x.telefono) === ultimos9(lead.telefono))) cola.push({ nombre: lead.nombre, telefono: lead.telefono, email: lead.email || '', carrera: lead.carrera || '', fecha: Date.now(), intentos: 0, ...(plMasivo?.plantillaWsp || config.plantillaWsp ? { plantilla: plMasivo?.plantillaWsp || config.plantillaWsp } : {}), ...(plMasivo?.promo != null ? { promo: plMasivo.promo } : {}) }); // queda con la plantilla y la promoción de ese masivo
     await guardar('admisiongoColaWsp', cola);
     return cola.length;
+  }
+  // Saca de la cola a quien ya recibió un WhatsApp después de entrar (envío registrado en admisiongoEnviosExt).
+  async function limpiarColaEnviados() {
+    const [cola, envios] = await Promise.all([leer('admisiongoColaWsp', []), leer('admisiongoEnviosExt', [])]);
+    const ult = {};
+    for (const e of Array.isArray(envios) ? envios : []) if (e?.medio === 'whatsapp') ult[ultimos9(e.tel)] = Math.max(ult[ultimos9(e.tel)] || 0, Number(e.fecha) || 0);
+    const fuera = (Array.isArray(cola) ? cola : []).filter((x) => (ult[ultimos9(x.telefono)] || 0) > (Number(x.fecha) || 0));
+    if (fuera.length) {
+      const k = new Set(fuera.map((x) => ultimos9(x.telefono)));
+      await guardar('admisiongoColaWsp', cola.filter((x) => !k.has(ultimos9(x.telefono))));
+      log('WhatsApp pendientes', `${fuera.length} cliente(s) fuera de la cola: ya tenían WhatsApp enviado (${fuera.map((x) => x.nombre).filter(Boolean).slice(0, 5).join(', ')})`);
+    }
+    return fuera.length;
   }
   async function sacarDeCola(item) {
     const cola = await leer('admisiongoColaWsp', []);
@@ -1337,6 +1356,7 @@
     if (corriendo) return;
     const marcados = new Set((telefonos || []).map(ultimos9).filter(Boolean));
     const vale = (x) => (!soloTel || ultimos9(x.telefono) === ultimos9(soloTel)) && (!marcados.size || marcados.has(ultimos9(x.telefono)));
+    await limpiarColaEnviados().catch(() => 0);
     let cola0 = (await leer('admisiongoColaWsp', [])).filter(vale);
     if (!cola0.length) return log('WhatsApp pendientes', soloTel ? 'ese cliente ya no está en la cola' : 'no hay WhatsApp en cola');
     // Desde AdmisionGo (masivo de seguimiento) ya viene configurado: parte sin preguntar.

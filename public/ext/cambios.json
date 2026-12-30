@@ -2,6 +2,15 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.199",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Todo WhatsApp que sale (lo envíe la extensión o lo presiones tú) saca a ese cliente de «WhatsApp pendientes» al tiro.",
+        "Al abrir WhatsApp pendientes se limpian los que ya tenían WhatsApp enviado después de entrar a la cola.",
+        "El masivo no deja en cola a quien ya recibió WhatsApp en las últimas 24 horas."
+      ]
+    },
+    {
       "version": "3.0.198",
       "fecha": "2026-12-30",
       "cambios": [

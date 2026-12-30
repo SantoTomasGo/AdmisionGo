@@ -527,3 +527,8 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 .at-fila-cliente .at-responder, .at-fila-cliente .at-copias .btn { min-height: 38px; padding: 0 11px; font-size: 13.5px; white-space: nowrap; }
 .at-fila-cliente .at-copias { gap: 6px; }
 .at-fila-cliente .btn.pri.grande, .at-fila-cliente .btn.wsp.grande { min-height: 44px; padding: 0 22px; white-space: nowrap; }
+/* Cotizador bajo la lista de mensajes (30-12-2026). */
+.at-cotizar-zona { margin: 10px 8px 4px; padding-top: 10px; border-top: 1px solid #DCEBE6; }
+.at-cotizar-zona .at-cotizar-btn { width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1.5px solid #008272; border-radius: 8px; background: #fff; color: #004F45; font: 600 14px Roboto, sans-serif; cursor: pointer; }
+.at-cotizar-zona .at-cotizar-btn:hover { background: #004F45; border-color: #004F45; color: #fff; }
+.at-cotizar-zona .at-cotizar-btn:focus-visible { outline: 2px solid #009C88; outline-offset: 2px; }

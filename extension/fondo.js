@@ -549,6 +549,13 @@ async function anotarEnvioExt({ telefono, medio, plantilla = '' }) {
   if (k.length !== 9) return;
   const { admisiongoEnviosExt: l = [] } = await chrome.storage.local.get('admisiongoEnviosExt').catch(() => ({}));
   await chrome.storage.local.set({ admisiongoEnviosExt: [...l, { tel: k, medio, plantilla, fecha: Date.now() }].slice(-3000) }).catch(() => {});
+  // 30-12-2026 (Eduardo: «aparecen varios WhatsApp pendientes y sí les había enviado»): todo WhatsApp que sale
+  // (lo envíe la extensión o lo presiones tú) saca a ese cliente de «WhatsApp pendientes» al tiro, en este navegador.
+  if (medio === 'whatsapp') {
+    const { admisiongoColaWsp: c = [] } = await chrome.storage.local.get('admisiongoColaWsp').catch(() => ({}));
+    const resto = (Array.isArray(c) ? c : []).filter((x) => String(x?.telefono || '').replace(/\D/g, '').slice(-9) !== k);
+    if (resto.length !== c.length) await chrome.storage.local.set({ admisiongoColaWsp: resto }).catch(() => {});
+  }
 }
 async function anotarTrabajado({ telefono, email }) {
   const { admisiongoTrabajados: t = {} } = await chrome.storage.local.get('admisiongoTrabajados').catch(() => ({}));

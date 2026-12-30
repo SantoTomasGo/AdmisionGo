@@ -55,10 +55,6 @@ const leerConfiguracionCanal = (canal) => {
 const leerAdjuntos = () => { try { return { ficha: true, malla: true, ...JSON.parse(localStorage.getItem('st-admision-adjuntos') || '{}') }; } catch { return { ficha: true, malla: true }; } };
 const guardarAdjunto = (k, v) => localStorage.setItem('st-admision-adjuntos', JSON.stringify({ ...leerAdjuntos(), [k]: v }));
 // "Quitar saludo inicial" se recuerda por contacto durante 24 horas (después vuelve el saludo).
-const claveSaludo = (c) => { const k = String(c?.telefono || '').replace(/\D/g, '').slice(-9) || String(c?.email || '').trim().toLowerCase(); return k ? `st-admision-saludo-${k}` : ''; };
-const clavePresenta = (c) => { const k = claveSaludo(c); return k ? k.replace('saludo', 'presenta') : ''; };
-const leerPresenta = (c) => { try { const m = JSON.parse(localStorage.getItem(clavePresenta(c)) || 'null'); return m && dentroDeUltimas24Horas(m.fecha) ? m.valor : null; } catch { return null; } };
-const leerSaludo = (c) => { try { const m = JSON.parse(localStorage.getItem(claveSaludo(c)) || 'null'); return m && dentroDeUltimas24Horas(m.fecha) ? m.valor : null; } catch { return null; } };
 // promo sin valor: parte desactivada (Eduardo, 30-12-2026); ?promo=1 la trae marcada solo si el masivo la eligió.
 const SIN_CONDICIONES = { descArancel: '', descMatricula: '', validez: 24 };
 const tipoDeUrl = (params) => {
@@ -209,8 +205,9 @@ export default function Atender() {
   useEffect(() => {
     let vivo = true;
     setSaludoReciente(false);
-    setSaludoManual(leerSaludo(cli));
-    setPresManual(leerPresenta(cli));
+    // Cada cliente parte con saludo y presentación marcados: ya no se recuerda lo desmarcado (30-12-2026).
+    setSaludoManual(null);
+    setPresManual(null);
     const buscar = async () => {
       const ids = post?.id
         ? [post.id]
@@ -453,9 +450,13 @@ export default function Atender() {
   const sinSaludoPorTipo = /propuesta|cotizaci|benef|beca/i.test(`${tipo} ${plantillaActiva?.categoria ?? ''} ${plantillaActiva?.nombre ?? ''}`);
   const conSaludoPorFlujo = params.get('auto') === '1' || params.get('flujo') === 'pendientes';
   // Correos: siempre con saludo y presentación por defecto (Eduardo, 30-12-2026); se pueden desmarcar.
-  const omitirSaludo = saludoManual !== null ? saludoManual : canal === 'outlook' ? false : sinSaludoPorTipo ? true : conSaludoPorFlujo ? false : saludoReciente;
+  // REGLA (Eduardo, 30-12-2026: «jamás debías quitar la presentación o el saludo de manera predeterminada»):
+  // saludo y presentación parten SIEMPRE marcados, en todo canal, plantilla y flujo. Ya no los quitan ni el contacto
+  // de las últimas 24 horas, ni las cotizaciones/becas, ni lo que desmarcaste con otro cliente. Solo tu check, en esta pantalla.
+  void sinSaludoPorTipo; void conSaludoPorFlujo;
+  const omitirSaludo = saludoManual !== null ? saludoManual : false;
   // Saludo y presentación por separado (29-12-2026). La presentación va por defecto con el saludo; cada una tiene su check.
-  const presOn = presManual !== null ? presManual : canal === 'outlook' ? true : !omitirSaludo;
+  const presOn = presManual !== null ? presManual : true;
   const frasePres = perfil?.nombre ? (canal === 'whatsapp' ? `Soy *${perfil.nombre}*, de *Santo Tomás*.` : `Soy ${perfil.nombre}${perfil.cargo ? `, ${perfil.cargo}` : ''} de Santo Tomás.`) : '';
   const conSaludo = omitirSaludo ? quitarSaludo(textoBase) : textoBase;
   const textoSaludo = editado !== null || !frasePres ? conSaludo : presOn ? ponerPresentacion(conSaludo, frasePres) : quitarPresentacion(conSaludo);
@@ -868,7 +869,6 @@ export default function Atender() {
           </div>
         );
       })}
-      {botonCotizador}
       {medios.web && medios.correo && botonTodo}
     </div>
   );
@@ -1036,8 +1036,8 @@ export default function Atender() {
       {((conFicha && fichaCarrera) || (conMalla && malla)) && <label className="at-check" title="Envía solo lo adjunto, con una línea corta que dice qué es (sin el mensaje de la plantilla)"><input type="checkbox" checked={soloAdjuntos} onChange={(e) => setSoloAdjuntos(e.target.checked)} /> Solo adjuntos</label>}
       {mallaPendiente && <span className="at-check" title="Masivo de malla pendiente: va solo la malla con una línea corta">Malla pendiente: solo la malla</span>}
       {(tieneSaludoInicial(textoBase) || (frasePres && editado === null)) && <span className="at-saludo-par" role="group" aria-label="Saludo y presentación">
-        {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto con saludo en las últimas 24 horas' : 'Se recuerda para este contacto durante 24 horas'}><input type="checkbox" checked={!omitirSaludo} onChange={(e) => { const v = !e.target.checked; setSaludoManual(v); const k = claveSaludo(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: v, fecha: new Date().toISOString() })); }} /> Saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
-        {frasePres && editado === null && <label className="at-check" title={`Inserta o quita «${frasePres.replace(/\*/g, '')}»`}><input type="checkbox" checked={presOn} onChange={(e) => { setPresManual(e.target.checked); const k = clavePresenta(cli); if (k) localStorage.setItem(k, JSON.stringify({ valor: e.target.checked, fecha: new Date().toISOString() })); }} /> Presentación</label>}</span>}
+        {tieneSaludoInicial(textoBase) && <label className="at-check" title={saludoReciente ? 'Ya hubo contacto en las últimas 24 horas. Igual va marcado: desmárcalo tú si no quieres saludar.' : 'Siempre parte marcado. Desmarcarlo vale solo para este envío.'}><input type="checkbox" checked={!omitirSaludo} onChange={(e) => setSaludoManual(!e.target.checked)} /> Saludo{saludoReciente && <small>contacto &lt; 24 h</small>}</label>}
+        {frasePres && editado === null && <label className="at-check" title={`Inserta o quita «${frasePres.replace(/\*/g, '')}»`}><input type="checkbox" checked={presOn} onChange={(e) => setPresManual(e.target.checked)} /> Presentación</label>}</span>}
       {canal === 'whatsapp' && medios.web && !celular && params.get('auto') !== '1' && <label className="at-check" title="La extensión presiona Enviar en WhatsApp Web. Después siempre se tipifica en el CRM."><input type="checkbox" checked={flujo.wspAuto} onChange={(e) => cambiarFlujo('wspAuto', e.target.checked)} /> Enviar solo</label>}
       <button type="button" className="at-reiniciar solo-icono" aria-label="Configuración recomendada" title="Vuelve a la configuración recomendada de WhatsApp y correo (no toca postulantes ni firma). Para respaldar la tuya: Mi cuenta." onClick={async () => { if (!confirm('¿Volver a la configuración recomendada de WhatsApp y correo?')) return; try { await usarRecomendadas(); setTimeout(() => location.reload(), 500); } catch (e) { avisar(e.message); } }}><Icono n="actualizar" t={14} /></button>
     </div>
@@ -1246,7 +1246,8 @@ export default function Atender() {
       <header className={`at-cliente${params.get('flujo') === 'bandeja' || params.get('desde') === 'crm' ? ' con-volver' : ''}`}>{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}{botonNuevo}{params.get('desde') === 'crm' && <button type="button" className="btn at-volver-bandeja" onClick={() => window.postMessage({ fuente: 'admision-st', tipo: 'ir-crm' }, '*')} title="Vuelve a la pestaña del CRM. Lo que guardaste con «💾 Guardar configuración» ya lo usa «WhatsApp pendientes».">← Volver al CRM</button>}{params.get('flujo') === 'bandeja' && <button type="button" className="btn at-volver-bandeja" onClick={() => nav('/bandejas')} title="Vuelves al mismo lugar de la lista, con este cliente destacado">← Bandejas</button>}</header>
       {filaCompartidos}
       {colTroncal}
-      <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{preguntas}</aside>
+      {/* 30-12-2026 (Eduardo: «arriba no tiene nada que ver con las pestañas de medios»): el Cotizador va bajo la lista de mensajes. */}
+      <aside className="at-col at-lado">{cotizacion}{grupo('Remarketing', 'remarketing', mensajesRemarketing)}{botonCotizador && <div className="at-cotizar-zona">{botonCotizador}</div>}{preguntas}</aside>
       <section className="at-centro">{barraHerramientas}{flujoUnoUI}{invitaIA}{avisoPromo}{vistaPrevia}{barraEnvio}</section>
       <PanelGuia carrera={carrera} campana={campana} />
     </div>
