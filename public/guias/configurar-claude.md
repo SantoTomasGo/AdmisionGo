@@ -266,3 +266,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.269) Masivo en 0 clientes: explica por qué y ofrece «Incluir a los N ya contactados».
 - (Web 2.13.270) Masivo de seguimiento: no pide documentos (solo en Documentación, en tono suave); cierra con «¿Comenzamos tu proceso de matrícula? Te guío paso a paso.».
 - (Web 2.13.271) Ningún mensaje automático pide cédula, licencia ni notas: primero incentiva a asegurar el cupo y cierra con «¿Comenzamos tu proceso de matrícula? Te guío paso a paso.». Los documentos se piden cuando el cliente dice que sí.
+- (Web 2.13.273) Técnicas de objeciones integradas: método en la biblioteca del Proyecto de Claude y 5 respuestas nuevas (Está caro, Lo voy a pensar, Mándame información, Tengo que consultarlo, Ya me matriculé). Vuelve a cargar los archivos del Proyecto de Claude.

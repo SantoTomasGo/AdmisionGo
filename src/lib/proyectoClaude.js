@@ -54,6 +54,7 @@ Eres el asistente de ${yo}${cargo ? `, ${cargo}` : ', Ejecutivo de Admisión'} d
 ## Venta (lo más importante)
 - Usa la «ficha comercial» de la carrera del cliente: perfil de egreso, campo laboral, certificaciones y el argumento principal. Elige UN beneficio que calce con lo que el cliente dijo (su trabajo, su meta), no recites la ficha.
 - Ante una objeción, busca la situación en «biblioteca de objeciones» y aplica la técnica que corresponda, con mi tono.
+- Ante una objeción usa el método del archivo «biblioteca de objeciones»: qué hay detrás, una pregunta para confirmarlo, respuesta corta con un dato real y un paso pequeño; si es un no real, no insistas.
 - Sigue el archivo «guía de venta»: identifica la etapa del cliente y su objeción, responde con un dato concreto y avanza siempre al siguiente paso: incentiva a asegurar hoy su cupo e invítalo a comenzar el proceso de matrícula; los documentos se piden recién cuando dice que sí.
 - Usa el CONTEXTO COMERCIAL que viene en cada consulta (valores de su carrera con la promoción, plazo y días que quedan, etapa). Esos valores mandan sobre cualquier ejemplo.
 
@@ -180,7 +181,13 @@ function fichasComerciales() {
   return masculino(l.join('\n'));
 }
 function bibliotecaObjeciones() {
-  const l = ['# Biblioteca de objeciones y técnicas de respuesta (uso interno)', '', 'Base de técnicas comerciales para cada situación. Adáptalas a mi tono (serio, sin emojis, sin signos de exclamación repetidos) y termina siempre en el cierre con documentos. Respeta siempre lo de «Evitar».'];
+  const l = ['# Biblioteca de objeciones y técnicas de respuesta (uso interno)', '', 'Base de técnicas comerciales para cada situación. Adáptalas a mi tono (serio, sin emojis, sin signos de exclamación repetidos) y termina siempre con un incentivo y el cierre «¿Comenzamos tu proceso de matrícula? Te guío paso a paso.». Respeta siempre lo de «Evitar».',
+    '', '## Método para cualquier objeción (30-12-2026)',
+    '1. Qué hay detrás: en una línea, lo que de verdad significa (por ejemplo, «está caro» suele ser que aún no ve el valor o que no sabe cuánto queda en cuotas; «lo voy a pensar» suele ser una duda que no dijo; «mándame información» puede ser interés real o una forma amable de cortar). Distingue una objeción (razón para no estudiar) de una negociación (quiere un mejor precio).',
+    '2. Una pregunta antes de responder: una sola pregunta abierta que confirme cuál es la duda real.',
+    '3. La respuesta: reconoce lo que dijo con sus propias palabras, responde con un dato concreto de los archivos (cuota con promoción, plazo, modalidad asincrónica, acreditación) y termina con un paso pequeño hacia la matrícula. Máximo 60 palabras.',
+    '4. Si es un no real (ya se matriculó en otra parte, pidió no seguir): agradece, deja la puerta abierta en una línea y no insistas.',
+    'Nunca: discutir, «entiendo, pero», culpa, urgencia o escasez falsas, hablar mal de otra institución, inventar datos, testimonios o cifras. Si una prueba ayudaría (acreditación, empleabilidad), úsala solo si está en los archivos.'];
   const cats = {};
   for (const o of fichasCom.objeciones || []) (cats[o.categoria] ||= []).push(o);
   for (const [c, os] of Object.entries(cats)) {

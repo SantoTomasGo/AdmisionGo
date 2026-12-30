@@ -72,6 +72,32 @@ export function respuestasCliente({ ejecutivo = '' } = {}) {
       id: 'paes', t: 'PAES / puntaje', fuente: 'Guía 8 (oficial)',
       texto: 'No necesitas *PAES ni puntaje*. El IP y el CFT Santo Tomás no los exigen. ¿Comenzamos tu proceso de matrícula? Te guío paso a paso.',
     },
+    // Objeciones (30-12-2026, método de los plugins de objeciones): reconocer, preguntar la duda real, dato y paso pequeño.
+    {
+      id: 'caro', t: 'Está caro', fuente: 'Método de objeciones · valores reales en el cotizador',
+      texto: [
+        'Te entiendo, es una decisión importante. Para ayudarte bien: ¿lo que más te complica es el valor total o el monto de la cuota mensual?',
+        '',
+        ...(of ? [of, ''] : []),
+        'Si me dices cuánto te acomoda pagar al mes, reviso contigo la mejor opción de cuotas y los beneficios a los que puedas acceder. ¿Comenzamos tu proceso de matrícula? Te guío paso a paso.',
+      ].join('\n'),
+    },
+    {
+      id: 'pensar', t: 'Lo voy a pensar', fuente: 'Método de objeciones',
+      texto: 'Claro, tómate tu tiempo. Para que lo pienses con toda la información: ¿hay algo que no te haya quedado claro, como la malla, los valores o cómo son las clases online? Así te resuelvo esa duda ahora.' + (of ? `\n\n${of}` : ''),
+    },
+    {
+      id: 'info', t: 'Mándame información', fuente: 'Método de objeciones',
+      texto: 'Con gusto. Para enviarte lo que de verdad te sirve: ¿qué te interesa revisar primero, la malla de la carrera, los valores con la promoción o cómo funcionan las clases online?',
+    },
+    {
+      id: 'consultar', t: 'Tengo que consultarlo', fuente: 'Método de objeciones',
+      texto: 'Me parece muy bien que lo converses. Si te sirve, te envío un resumen con la carrera, la duración y los valores para que lo revisen juntos. ¿Con quién lo vas a conversar, para incluir lo que más le importe?',
+    },
+    {
+      id: 'otra', t: 'Ya me matriculé en otra parte', fuente: 'Método de objeciones (un no real: no insistir)',
+      texto: 'Muchas gracias por contarme y te deseo mucho éxito en tus estudios. Si en algún momento quieres revisar otra alternativa online, aquí quedo atento.',
+    },
     {
       id: 'tiempo', t: 'Trabajo / poco tiempo', fuente: 'Guía 8 (secundaria)',
       texto: 'La modalidad online está pensada para quienes trabajan. Las clases son *asincrónicas*: avanzas en tus horarios. Las sesiones en vivo son optativas y *quedan grabadas*. Lo importante es reservar tu tiempo y cumplir las fechas. ¿Comenzamos tu proceso de matrícula? Te guío paso a paso.',
