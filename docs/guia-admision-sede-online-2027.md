@@ -537,6 +537,29 @@ Basadas en la sección Modalidad Online de MÍMIR. Acompañan la decisión **sin
 - **«¿Necesito PAES?»**: no; el IP y el CFT no exigen PAES ni puntaje (oficial).
 - **«Tengo un título técnico»**: revisa si hay un Plan de Continuidad del área y la antigüedad del título (5 años, o 3 años de experiencia).
 
+### 8.1 Cómo vende una compañera con buenos resultados (chat real de Admisión Online, 28 al 30-12-2026)
+Fuente **secundaria**: conversación de una ejecutiva de la Sede Online que terminó en matrícula pagada en tres días. Se toma **la forma de conversar y el orden del proceso**; los valores y porcentajes de ese chat **no** se usan (los valores vigentes están en el cotizador y la campaña). Sin datos del cliente.
+**El orden que usa (un paso por mensaje y una pregunta corta al final de cada uno):**
+1. **Saludo y motivo**: se presenta con nombre y Sede Online, cuenta que comenzó la Admisión 2027 con beneficios por tiempo limitado y pregunta en qué puede ayudar.
+2. **Confirma la carrera** antes de explicar nada.
+3. **Modalidad**: 100% online y principalmente asincrónica; sin horarios fijos; aula virtual 24/7 desde cualquier dispositivo; compatible con trabajo y familia; recomienda **2 a 3 horas diarias** de estudio. Cierra con **«¿Te acomoda?»**.
+4. **Cómo se organiza**: 5 bimestres de 8 semanas con 1 semana de descanso entre periodos; 2 a 3 asignaturas por bimestre; 2 clases en vivo por asignatura (**semana 2**: bienvenida y planificación; **semana 5**: dudas y preparación de la evaluación final), que **quedan grabadas**.
+5. **Aula virtual y acompañamiento**: material, videos, evaluaciones, actividades, foros, calendario y recursos de refuerzo; docentes especialistas, tutor(a) de acompañamiento, **SOFIA 24/7** y **Mesa de Ayuda Tecnológica**.
+6. **Pide permiso para pasar a valores**: «Ahora que ya vimos la modalidad, te envío los valores y la malla. ¿Deseas continuar?». Recién con el sí, envía arancel, cuotas, beneficios y la tabla de mensualidad con la fecha del primer pago.
+7. **Urgencia real**: los beneficios tienen plazo y cupos; invita a revisar y a enviar documentos.
+8. **Documentos**: cédula por ambos lados y licencia de enseñanza media.
+9. **Datos para el perfil**: nombre completo, dirección y comuna, ciudad, etnia, estado civil, correo actualizado y si presenta alguna discapacidad.
+10. **Explica el proceso**: ella crea el perfil, aplica el descuento y envía las credenciales; el cliente **firma** y **paga** desde su usuario.
+11. **Paso a paso** (Autoservicio Santo Tomás): **Paso 1, firma**: entrar al enlace, «Continuar», verificar datos y carrera, código que llega al correo y firmar. **Paso 2, pago**: Alumnos → Cuentas de alumnos y Pago en línea → «Cuota de matrícula» → «Calcular para pagar» → «Pago en línea» → Webpay. Pide que le avise al firmar y al pagar para validar.
+12. **Bienvenida al pagar**: inicio de clases, revisar el contrato firmado en el correo, el tutor(a) lo contactará, activar credenciales pasadas **24 horas** (o recuperarlas en recuperatuclave.santotomas.cl), la carga de asignaturas la gestiona el tutor(a); contacto de tutoría tutores.sedeonline@santotomas.cl · 600 085 0404 · (2) 2380 5188.
+**Lo que más le resultó:**
+- **Microconfirmaciones** («¿Te acomoda?», «¿Deseas continuar?») antes de cada bloque: el cliente va diciendo que sí.
+- **Valores después de la modalidad**, nunca de entrada.
+- Ante una duda de montos, **aclara qué se paga ahora y qué después** (matrícula hoy; mensualidades desde el primer pago), con calma: «tranquila, no te preocupes».
+- **Acompaña cada paso** y pide aviso para validar; al día siguiente retoma con saludo y el paso pendiente.
+- **Objeción «en redes decía matrícula gratis»**: pide ver la publicación, lo averigua y responde con el dato: según lo informado a la compañera, ese beneficio era de carreras **presenciales** y de la Universidad, no de la Sede Online. Luego vuelve al beneficio online vigente y pregunta si continúa. Confirmar con Admisión si vuelve a aparecer.
+**En AdmisionGo**: lo de arriba quedó en los botones «Cómo es estudiar online», «Matrícula gratis en redes», «Datos para matricular», «Paso a paso firma y pago» y «Matrícula lista (bienvenida)». Sin emojis (regla de Eduardo) y con el cierre de matrícula.
+
 ## 9. Autoevaluación
 1. ¿Qué documentos pide la admisión regular? → Cédula o pasaporte, licencia y concentración de notas de enseñanza media.
 2. ¿Qué pasa si el título técnico tiene 7 años en un P/C? → Debe acreditar 3 años de experiencia laboral en el área.
@@ -553,4 +576,5 @@ Basadas en la sección Modalidad Online de MÍMIR. Acompañan la decisión **sin
 - Comunicado interno al equipo de Admisión, 29-12-2026 (oficial): 35% en arancel con contrato firmado y pagado al 4 de enero de 2027; cotización y matrícula en 0% en sistema.
 - Correo tipo de Admisión Online, 16-12-2026 (secundario): fechas de inicio y pago.
 - MÍMIR (no oficial, uso interno), consultado el 24-12-2026: cotizador, Modalidad Online, BECODE, Vida estudiantil DAE, Gestión Académica y Mercado laboral de cada carrera.
+- Chat real de una ejecutiva de la Sede Online, 28 al 30-12-2026 (secundario): forma de conversar, orden del proceso de matrícula, paso a paso del Autoservicio y bienvenida. Sin datos del cliente.
 - Pendiente: CNED/INDICES como fuente oficial de aranceles, aún no integrada.

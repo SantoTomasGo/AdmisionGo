@@ -284,3 +284,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.285) Ficha «Región»: título más contenido y foto más alta; la persona se ve completa.
 - (Web 2.13.286) Botón «⚙ Configuración del masivo» en la pantalla que abre el flujo.
 - (Extensión 3.0.194) «⚙ Configurar masivo» lleva a AdmisionGo › Enviar.
+- (Web 2.13.287) Guía 8.1 con la forma de vender de una compañera y 5 respuestas nuevas para el cliente.
