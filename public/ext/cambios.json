@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.183",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "La cápsula muestra siempre qué está haciendo y cuánto lleva: «MASIVO · WHATSAPP PENDIENTES · 3 de 41», con barra de avance, el cliente en curso y la hora de término. También con la cápsula minimizada.",
+        "Cada masivo lleva su nombre: el de la plantilla elegida (Masivo · Primer contacto, Masivo · Cotización…), Masivo · WhatsApp pendientes o el filtro de Seguimiento (Masivo · Cotizados, Masivo · Me escribieron…). Al terminar queda «Terminado · … N de N» un minuto."
+      ]
+    },
+    {
       "version": "3.0.182",
       "fecha": "2026-12-30",
       "cambios": [

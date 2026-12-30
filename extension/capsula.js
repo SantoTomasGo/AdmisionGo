@@ -36,7 +36,7 @@
     const caja = document.createElement('aside');
     caja.dataset.admisiongoCapsula = pagina;
     caja.innerHTML = '<div data-cab><b></b><span data-acc><button type="button" data-tam title="Letra más chica o normal">Aa</button><button type="button" data-ver title="Ver el registro de todo el flujo">Registro</button><button type="button" data-min title="Minimizar o abrir"></button></span></div>'
-      + '<div data-cuerpo><div data-texto></div><div data-zona></div><ol data-log></ol><button type="button" data-copiar>Copiar log</button></div>';
+      + '<div data-prog></div><div data-cuerpo><div data-texto></div><div data-zona></div><ol data-log></ol><button type="button" data-copiar>Copiar log</button></div>';
     Object.assign(caja.style, { position: 'fixed', left: '14px', bottom: '14px', zIndex: '2147483647', width: '290px', padding: '8px 10px', borderRadius: '10px', background: VERDE, color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 20px #0004', userSelect: 'none' });
     const $ = (s) => caja.querySelector(s);
     $('[data-cab] b').textContent = `AdmisionGo ${version}`;
@@ -50,6 +50,27 @@
     Object.assign(caja.style, lugarFijo());
     // Avance en un espacio fijo de 2 líneas (Eduardo, 29-12-2026: la cápsula no debe cambiar de alto en pleno flujo).
     $('[data-texto]').style.cssText = 'margin-top:6px;padding:5px 7px;line-height:1.35;height:2.7em;box-sizing:content-box;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600;background:rgba(0,0,0,.18);border-radius:6px'
+    // Conteo del flujo en curso (Eduardo, 30-12-2026): título de lo que hace y «N de total», siempre a la vista,
+    // también con la cápsula minimizada. Lo publica recorrido.js en admisiongoEstadoFlujo.
+    const prog = $('[data-prog]');
+    prog.style.cssText = 'display:none;margin-top:6px;padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.14)';
+    let finProg = null;
+    const pintarProg = (e) => {
+      clearTimeout(finProg);
+      const activo = e && e.proceso && (e.corriendo || e.flujoUno);
+      const reciente = e && e.proceso && e.n && Date.now() - (e.t || 0) < 60000;
+      if (!activo && !reciente) { prog.style.display = 'none'; return; }
+      const n = Number(e.n) || 0, total = Math.max(Number(e.total) || 0, n);
+      const pct = total ? Math.round((n / total) * 100) : 0;
+      const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      prog.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><b style="font:700 11px Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">${esc(activo ? e.proceso : `Terminado · ${e.proceso}`)}</b><b style="font:700 15px Arial,sans-serif;white-space:nowrap">${n}${total ? ` de ${total}` : ''}</b></div>`
+        + (total ? `<div style="height:6px;margin:5px 0 4px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden"><div style="height:100%;width:${pct}%;background:#F26549"></div></div>` : '')
+        + (activo && e.lead ? `<div style="font:11px Arial,sans-serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(e.lead)}${e.pausado ? ' · en pausa' : ''}${e.eta ? ` · termina ${new Date(e.eta).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}` : ''}</div>` : '');
+      prog.style.display = 'block';
+      if (!activo) finProg = setTimeout(() => { prog.style.display = 'none'; }, Math.max(1000, 60000 - (Date.now() - (e.t || 0))));
+    };
+    chrome.storage.local.get('admisiongoEstadoFlujo').then((r) => pintarProg(r.admisiongoEstadoFlujo)).catch(() => {});
+    chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoEstadoFlujo) pintarProg(c.admisiongoEstadoFlujo.newValue); });
     const zona = $('[data-zona]');
     zona.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
     const lista = $('[data-log]');

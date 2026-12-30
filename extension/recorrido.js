@@ -48,7 +48,8 @@
 
   let config = { ...DEFECTO };
   let corriendo = false;
-  let plMasivo = null; // plantillas elegidas para el masivo en curso («solo hoy»); la guardada queda intacta
+  let plMasivo = null;
+  let tituloMasivo = 'Masivo'; // plantillas elegidas para el masivo en curso («solo hoy»); la guardada queda intacta
   let flujoUnoEnCurso = false; // declarado arriba: mostrarControles() lo lee al cargar
   let pausado = false;
   let detener = false;
@@ -939,7 +940,7 @@
     try {
       await chrome.runtime.sendMessage({ tipo: 'st-enfocar' }).catch(() => {});
       log('flujo uno a uno', `${lead.nombre}: ${envio.medio === 'correo' ? 'correo' : 'WhatsApp'} enviado; sigo con lo que marcaste`);
-      publicarEstado({ proceso: 'Uno a uno', lead: lead.nombre, n: 1, paso: 'pasos marcados después del envío' });
+      publicarEstado({ proceso: 'Uno a uno', lead: lead.nombre, n: 1, total: 1, paso: 'pasos marcados después del envío' });
       await pausa(1200);
       if (!detener && f.wspCrm && envio.medio !== 'correo-crm') await porWhatsAppCrm(lead);
       if (!detener && f.correo && envio.medio !== 'correo' && lead.email) await porCorreo(lead);
@@ -980,12 +981,15 @@
     const resto = { ...elegido }; const pW = resto.plantillaWsp, pC = resto.plantillaCorreo; for (const k of ['plantillaWsp', 'plantillaCorreo', 'nombrePlWsp', 'nombrePlCorreo', 'promo']) delete resto[k];
     plMasivo = { plantillaWsp: pW ?? config.plantillaWsp ?? '', plantillaCorreo: pC ?? config.plantillaCorreo ?? '', promo: typeof elegido.promo === 'boolean' ? elegido.promo : await leer('admisiongoPromoMensajes', false) };
     config = { ...config, ...resto };
+    // Título del masivo en la cápsula (Eduardo, 30-12-2026): «Masivo · Primer contacto», «Masivo · Cotización»…
+    tituloMasivo = `Masivo · ${elegido.nombrePlWsp || elegido.nombrePlCorreo || 'base del CRM'}`;
     guardar('admisiongoRecorridoConfig', config);
     const base0 = plan().filter((x) => x.va).length;
     let proy = await proyectar(config, calcularAlto(config.alto), calcularAlto(config.alto).leads || calcularAlto(config.alto).fin ? 0 : base0);
     if (!calcularAlto(config.alto).leads && !calcularAlto(config.alto).fin) proy.nota = ' en esta página (si hay más páginas, sigue con ellas)' + proy.nota;
     if (remoto) { log('proyección', `Masivo (desde el celular): ${textoProy(proy)}`); if (proy.tarde && !elegido.aceptarTarde) { log('recorrido', 'no partí: terminaría después de las 21:00; pon un alto en el celular'); return { error: `terminaría cerca de las ${horaCorta(proy.fin)} (después de las 21:00): pon un alto` }; } }
     else if (!await avisarProyeccion(proy, 'Masivo')) return log('recorrido', 'cancelado: proyección muy tarde');
+    estadoExtra = { proceso: tituloMasivo, n: 0, total: proy.total || 0, lead: '', eta: 0 };
     corriendo = true; pausado = false; detener = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
     caja.style.display = 'none';
     const hechos = new Set();
@@ -1019,7 +1023,7 @@
         n += 1; res.leads = n;
         const deT = proy.total ? ` de ${Math.max(proy.total, n)}` : '';
         const eta = etaViva(res.inicio, n, Math.max(proy.total, n), proy.por);
-        const paso = (t) => { log(`lead ${n}${deT} · ${lead.nombre}`, `${t}${eta ? ` · término estimado ${horaCorta(eta)}` : ''}`); publicarEstado({ proceso: 'Masivo', lead: lead.nombre, n, total: proy.total ? Math.max(proy.total, n) : 0, eta, paso: t }); };
+        const paso = (t) => { log(`lead ${n}${deT} · ${lead.nombre}`, `${t}${eta ? ` · término estimado ${horaCorta(eta)}` : ''}`); publicarEstado({ proceso: tituloMasivo, lead: lead.nombre, n, total: proy.total ? Math.max(proy.total, n) : 0, eta, paso: t }); };
         let contactado = false;
         actual = { lead: copiaLead(lead), desde: Date.now(), hecho: {}, contactado: false, cfg: { gWeb: config.gWeb, wspCola: config.wspCola, gCrm: config.gCrm, gCorreo: config.gCorreo, cerrar: config.cerrar, ...(plMasivo || {}) } };
         enCurso = actual;
@@ -1111,7 +1115,7 @@
     const { lead, cfg, hecho } = a;
     // Termina con la misma plantilla y promoción con que partió ese masivo (Eduardo, 30-12-2026).
     const plAntes = plMasivo; if (cfg.plantillaWsp != null || cfg.plantillaCorreo != null) plMasivo = { plantillaWsp: cfg.plantillaWsp || '', plantillaCorreo: cfg.plantillaCorreo || '', promo: cfg.promo };
-    const paso = (t) => { log(`terminando · ${lead.nombre}`, t); publicarEstado({ proceso: 'Terminar flujo', lead: lead.nombre, n: 1, paso: t }); };
+    const paso = (t) => { log(`terminando · ${lead.nombre}`, t); publicarEstado({ proceso: 'Terminar flujo', lead: lead.nombre, n: 1, total: 1, paso: t }); };
     try {
       // ¿Alcanzó a salir algo justo antes de detener? Entonces no se repite (nunca dos mensajes iguales).
       const e = await leer('admisiongoUltimoEnvio', null);
@@ -1232,7 +1236,7 @@
   // telefonos: solo los marcados en AdmisionGo (Actividad o Bandejas).
   const textoCarreraLead = (l) => (typeof l?.carrera === 'string' ? l.carrera : l?.carrera?.nombre || '').trim();
   async function repasoCola(soloTel = '', telefonos = [], { directo = false, titulo = '' } = {}) {
-    const nombreProc = titulo ? `Masivo de seguimiento · ${titulo}` : 'WhatsApp pendientes';
+    const nombreProc = titulo ? `Masivo · ${titulo}` : 'Masivo · WhatsApp pendientes';
     if (corriendo) return;
     const marcados = new Set((telefonos || []).map(ultimos9).filter(Boolean));
     const vale = (x) => (!soloTel || ultimos9(x.telefono) === ultimos9(soloTel)) && (!marcados.size || marcados.has(ultimos9(x.telefono)));
@@ -1246,6 +1250,7 @@
     const proy = await proyectar({ gWeb: true }, altoR, altoR.leads || altoR.fin ? cola0.length : cola0.length);
     if (!soloTel && !await avisarProyeccion(proy, nombreProc)) return log(nombreProc, 'cancelado: proyección muy tarde');
     const inicioR = Date.now();
+    estadoExtra = { proceso: nombreProc, n: 0, total: cola0.length, lead: '', eta: 0 };
     corriendo = true; pausado = false; detener = false; mostrarControles(); guardar('admisiongoRecorriendo', true);
     caja.style.display = 'none';
     let n = 0;
