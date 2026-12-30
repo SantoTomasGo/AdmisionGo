@@ -190,6 +190,7 @@ Si aparece Cannot find native binding de Rolldown/Oxlint, es problema nativo del
 1. Revisar git status y git diff.
 2. Cambiar versiones en package.json/package-lock.json y, si corresponde, extension/manifest.json.
 3. Ejecutar tests/lint/build disponibles.
+   Si el cambio se ve (correo, WhatsApp, plantilla, botón, pantalla) o cambia un valor por defecto, usar antes la skill revisar-antes-de-publicar (.claude/skills/): arma el mensaje real con scripts/vista-correo.mjs y se revisa con captura en el navegador.
 4. Ejecutar git diff --check.
 5. Crear commit descriptivo en español.
 6. Push a main.
