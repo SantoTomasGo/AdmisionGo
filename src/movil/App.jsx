@@ -4,6 +4,7 @@ import { conectar, conectadoAntes, leer, tieneToken } from './drive.js';
 import { locales, registrar, sincronizar } from './registros.js';
 import { NOMBRE_ORDEN, pedir, pedidas } from './ordenes.js';
 import ConfigMasivo from './ConfigMasivo.jsx';
+import { Masivos, Pendientes, Seguimiento } from './Masivos.jsx';
 import { catalogo, plantillas as plApi } from '../lib/datos.js';
 import { generar, ordenarPlantillas } from '../lib/mensajes.js';
 import { esOnline } from '../lib/carreras.js';
@@ -101,21 +102,16 @@ function textoConfig(m) {
   return `${g} · ${alto} · irá a ${van} de esta página${c.gWeb ? ` · plantilla «${m.mensajes?.whatsapp?.plantilla || 'recordada'}»` : ''}`;
 }
 
-function Control({ res, orden, aviso, abrirMasivo }) {
+function Control({ res, orden, aviso }) {
   const resultados = [...(res?.ordenes || [])].reverse();
   const hechas = new Set(resultados.map((r) => r.id));
   const esperando = pedidas().filter((p) => !hechas.has(p.id) && Date.now() - new Date(p.fecha).getTime() < 30 * 60000);
   return (
     <div className="mv-card mv-control">
-      <h2>Control del PC de la oficina</h2>
+      <h2>Órdenes al PC de la oficina</h2>
       {res?.masivo?.config && <p className="mv-config"><b>Configuración guardada en el PC:</b> {textoConfig(res.masivo)}</p>}
       <p className="mv-suave">El PC debe estar prendido con Edge, el CRM y WhatsApp Web abiertos. Rigen las mismas protecciones: tope diario, ritmo humano, bajas y alto ante avisos.</p>
       <div className="mv-botones">
-        <button className="mv-b" onClick={abrirMasivo}>⚙ Masivo: configurar, ver a quiénes e iniciar</button>
-        <button className="mv-b sec" onClick={() => orden('pausar')}>⏸ Pausar</button>
-        <button className="mv-b sec" onClick={() => orden('seguir')}>▶ Seguir</button>
-        <button className="mv-b alto" onClick={() => orden('detener', {}, '¿Detener el masivo o los pendientes en el PC?')}>⏹ Detener</button>
-        <button className="mv-b wsp" disabled={!res?.cola?.length} onClick={() => orden('cola-enviar', {}, `¿Enviar los ${res?.cola?.length || 0} WhatsApp pendientes desde el PC? Busca cada cliente en el CRM, envía por WhatsApp Web y tipifica.`)}>💬 Enviar pendientes ({res?.cola?.length || 0})</button>
         <button className="mv-b sec" onClick={() => orden('bandejas-leer')}>📥 Leer bandejas</button>
         <button className="mv-b sec" onClick={() => orden('resumen')}>↻ Actualizar resumen</button>
       </div>
@@ -293,8 +289,9 @@ function Hoy({ res, datos, recargar, orden, aviso, atender, abrirMasivo, ir }) {
           <button onClick={() => ir('clientes', 'bajas')}><b>{res.bajas}</b><span>Pidieron baja ›</span></button>
         </div>
       </div>
+      <Masivos res={res} datos={datos} abrir={abrirMasivo} orden={orden} />
       <BarridoGeneral res={res} orden={orden} />
-      <Control res={res} orden={orden} aviso={aviso} abrirMasivo={abrirMasivo} />
+      <Control res={res} orden={orden} aviso={aviso} />
       <Revision res={res} orden={orden} />
       <Bitacora />
       {Object.entries(res.bandejas || {}).map(([origen, b]) => {
@@ -311,7 +308,7 @@ function Hoy({ res, datos, recargar, orden, aviso, atender, abrirMasivo, ir }) {
           </div>
         );
       })}
-      {res.cola?.length > 0 && <div className="mv-card" id="mv-cola"><h2>WhatsApp en cola · {res.cola.length}</h2><ul className="mv-lista">{res.cola.map((x, i) => <li key={i}><b>{x.nombre}</b> <Tel t={x.telefono} /><small>en cola desde {fechaHora(x.desde)}</small><button className="mv-mini" onClick={() => orden('cola-enviar', { telefono: nueve(x.telefono), nombre: x.nombre })}>Enviar ahora desde el PC</button></li>)}</ul></div>}
+      {res.cola?.length > 0 && <div className="mv-card" id="mv-cola"><h2>WhatsApp en cola · {res.cola.length}</h2><ul className="mv-lista">{res.cola.map((x, i) => <li key={i}><b>{x.nombre}</b> <Tel t={x.telefono} /><small>en cola desde {fechaHora(x.desde)}</small><button className="mv-mini" onClick={() => abrirMasivo('pendientes', x.telefono)}>Elegir plantilla y enviar</button></li>)}</ul></div>}
       {res.porTipificar?.length > 0 && <div className="mv-card" id="mv-portip"><h2>Por tipificar · {res.porTipificar.length}</h2><ul className="mv-lista">{res.porTipificar.map((x, i) => <li key={i}><b>{x.nombre}</b> <Tel t={x.telefono} /><small>{fechaHora(x.fecha)}</small></li>)}</ul></div>}
       <div className="mv-card"><details><summary>Registro del masivo (últimos {res.log?.length || 0})</summary><ul className="mv-lista">{[...(res.log || [])].reverse().map((e, i) => <li key={i}>{e.s}<small>{e.d} · {fechaHora(e.t)}</small></li>)}</ul></details></div>
     </>
@@ -570,7 +567,8 @@ export default function App() {
   const [cargando, setCargando] = useState(false);
   const [rev, setRev] = useState(0);
   const [sync, setSync] = useState('');
-  const [masivoAbierto, setMasivoAbierto] = useState(false);
+  const [masivoAbierto, setMasivoAbierto] = useState(''); // '' | 'crm' | 'pendientes' | 'seguimiento'
+  const [masivoSolo, setMasivoSolo] = useState('');
   const [filtroCli, setFiltroCli] = useState('hoy');
   const [desde, setDesde] = useState('clientes'); // pestaña desde donde se abrió la ficha
 
@@ -629,7 +627,7 @@ export default function App() {
           </div>
         ) : cliente ? <Cliente cli={cliente} desde={{ hoy: 'Hoy', mensajes: 'Mensajes', clientes: 'Clientes' }[desde] || 'Volver'} volver={() => { setCliente(null); setTab(desde); }} atender={irAtender} alRegistrar={alRegistrar} orden={orden} />
         : tab === 'mensajes' ? <><Mensajes res={res} orden={orden} datos={datos} atender={irAtender} abrir={abrirCliente} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Conversaciones res={res} datos={datos} orden={orden} abrir={abrirCliente} /></>
-        : tab === 'hoy' ? (masivoAbierto ? <><ConfigMasivo masivo={res?.masivo} orden={orden} volver={() => setMasivoAbierto(false)} perfil={datos?.perfil || {}} />{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Bitacora /></> : <Hoy res={res} datos={datos} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} abrirMasivo={() => setMasivoAbierto(true)} ir={ir} />)
+        : tab === 'hoy' ? (masivoAbierto ? <>{masivoAbierto === 'pendientes' ? <Pendientes key={masivoSolo} res={res} orden={orden} volver={() => setMasivoAbierto('')} perfil={datos?.perfil || {}} solo={masivoSolo} /> : masivoAbierto === 'seguimiento' ? <Seguimiento datos={datos} orden={orden} volver={() => setMasivoAbierto('')} perfil={datos?.perfil || {}} /> : <ConfigMasivo masivo={res?.masivo} orden={orden} volver={() => setMasivoAbierto('')} perfil={datos?.perfil || {}} />}{avisoOrden && <p className="mv-ok">{avisoOrden}</p>}<Bitacora /></> : <Hoy res={res} datos={datos} recargar={cargar} orden={orden} aviso={avisoOrden} atender={irAtender} abrirMasivo={(t, solo = '') => { setMasivoSolo(solo); setMasivoAbierto(t || 'crm'); window.scrollTo(0, 0); }} ir={ir} />)
           : tab === 'clientes' ? <Clientes datos={datos} res={res} abrir={abrirCliente} rev={rev} filtro={filtroCli} setFiltro={setFiltroCli} />
             : tab === 'atender' ? <Atender inicial={aAtender} perfil={datos?.perfil || {}} alRegistrar={alRegistrar} orden={orden} aviso={avisoOrden} />
               : <div className="mv-guia"><Admision /></div>}

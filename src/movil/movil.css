@@ -183,3 +183,20 @@ html, body { line-height: 1.6; }
 .mv-check { flex-direction: row !important; align-items: flex-start; gap: 10px !important; font-weight: 400 !important; font-size: 14.5px !important; line-height: 1.5; }
 .mv-check input { width: 22px; height: 22px; min-height: 0 !important; margin-top: 1px; }
 .mv-top .mv-sinc { font-size: 11.5px; opacity: .9; line-height: 1.4; }
+
+/* Masivos en Hoy (30-12-2026): los mismos del PC, con la plantilla elegida a mano. */
+.mv-masivos .mv-masivo { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; padding: 12px 14px; margin: 0 0 8px; border: 1px solid #c9dad5; border-left: 4px solid #009C88; border-radius: 12px; background: #f5f9f8; color: #00362F; font: inherit; }
+.mv-masivos .mv-masivo b { font: 600 16px 'Roboto Condensed', sans-serif; color: #004F45; }
+.mv-masivos .mv-masivo span { font-size: 13px; color: #4b5d59; }
+.mv-masivos .mv-botones { align-items: center; }
+.mv-coral { color: #F26549; }
+.mv-obligatoria { margin: 10px 0; padding: 10px 12px; border: 2px solid #F26549; border-radius: 12px; background: #fff8f5; }
+.mv-obligatoria select { width: 100%; min-height: 44px; margin: 6px 0; font-size: 15px; }
+.mv-etapas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.mv-etapas button { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border: 1px solid #c9dad5; border-radius: 10px; background: #f5f9f8; color: #00362F; font-size: 13px; }
+.mv-etapas button small { font: 600 16px 'Roboto Condensed', sans-serif; color: #008272; }
+.mv-etapas button.on { background: #004F45; border-color: #004F45; color: #fff; }
+.mv-etapas button.on small { color: #fff; }
+.mv-etapas button:disabled { opacity: .4; }
+.mv-marcar { max-height: 260px; overflow-y: auto; }
+.mv-marcar li { padding: 0; }

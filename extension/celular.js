@@ -232,7 +232,10 @@ async function ejecutarOrden(o) {
       if (r?.error && /no responde/.test(r.error) && o.config) return { ok: true, msg: 'el CRM pasó a la vista Remarketing y parte solo con tu configuración' };
       return r?.error ? r : { ok: true, msg: `masivo iniciado (${v?.leads?.length ?? '?'} clientes en la página, ${v?.wspHoy ?? 0} WhatsApp hechos hoy)` };
     }
-    const r = await alCrm(ACCIONES_CRM[o.accion], o.telefono || '');
+    // WhatsApp pendientes desde el celular (30-12-2026): viaja la plantilla elegida (obligatoria), la promoción, a quiénes y el alto.
+    const extra = o.accion === 'cola-enviar' ? { telefonos: Array.isArray(o.telefonos) ? o.telefonos : [], plantilla: String(o.plantilla || ''), promo: Boolean(o.promo), alto: o.alto || null } : {};
+    if (o.accion === 'cola-enviar' && !extra.plantilla) return { error: 'falta elegir la plantilla: actualiza AdmisionGo Móvil y elígela antes de enviar' };
+    const r = await alCrm(ACCIONES_CRM[o.accion], o.telefono || '', extra);
     return r?.error ? r : { ok: true, msg: o.accion === 'cola-enviar' ? (o.telefono ? 'enviando ese pendiente' : 'enviando la cola de pendientes') : 'listo' };
   }
   if (o.accion === 'revision-completa') {
@@ -292,6 +295,20 @@ async function ejecutarOrden(o) {
     const r = await alCrm('repaso-cola', t9);
     registrarTramo(t9, o.nombre || '', '', '', { yaTipificado: true });
     return r?.error ? { ok: true, msg: `quedó en la cola de WhatsApp pendientes (${r.error})` } : { ok: true, msg: 'buscando en el CRM, enviando por WhatsApp Web y tipificando' };
+  }
+  // Masivo de seguimiento desde el celular (30-12-2026): igual que el de Postulantes en el PC. Cada cliente trae su
+  // mensaje ya armado; entra a la cola reemplazando lo anterior y el PC lo envía, tipifica y deja nota.
+  if (o.accion === 'masivo-seguimiento') {
+    const t9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
+    const { admisiongoNoContactar: nc = {}, admisiongoColaWsp: cola0 = [] } = await chrome.storage.local.get(['admisiongoNoContactar', 'admisiongoColaWsp']);
+    const bajas = new Set(Object.keys(nc).map(t9));
+    const items = (Array.isArray(o.items) ? o.items : []).filter((x) => t9(x.telefono).length === 9 && !bajas.has(t9(x.telefono)) && String(x.textoFinal || '').trim()).slice(0, 60);
+    if (!items.length) return { error: 'ningún cliente para enviar (sin teléfono, sin mensaje o pidieron la baja)' };
+    const k = new Set(items.map((x) => t9(x.telefono)));
+    const cola = [...(Array.isArray(cola0) ? cola0 : []).filter((x) => !k.has(t9(x.telefono))), ...items.map((x) => ({ nombre: String(x.nombre || ''), telefono: t9(x.telefono), email: String(x.email || ''), carrera: String(x.carrera || ''), textoFinal: String(x.textoFinal), textoCorreo: String(x.textoFinal), medio: 'web', origen: 'seguimiento', fecha: Date.now(), intentos: 0 }))];
+    await chrome.storage.local.set({ admisiongoColaWsp: cola });
+    const r = await alCrm('repaso-cola', '', { telefonos: [...k], directo: true, titulo: String(o.titulo || 'Seguimiento') });
+    return r?.error ? { ok: true, msg: `${items.length} quedaron en WhatsApp pendientes (${r.error})` } : { ok: true, msg: `masivo de seguimiento: ${items.length} clientes, el PC los envía y tipifica` };
   }
   if (o.accion === 'bandejas-leer') {
     const { admisiongoRecorriendo } = await chrome.storage.local.get('admisiongoRecorriendo');

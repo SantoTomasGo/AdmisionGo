@@ -37,7 +37,7 @@
       if (m.accion === 'nota-movil') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: la nota queda para después.' }); notaMovil({ nombre: m.nombre || '', telefono: m.telefono || '' }, m.texto || '').then((ok) => chrome.storage.local.set({ admisiongoNotaMovilResultado: { telefono: m.telefono, ok, t: Date.now() } })).catch(() => {}); return responder({ ok: true }); }
       if (m.accion === 'tipificar-movil') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); tipificarMovil({ nombre: m.nombre || '', telefono: m.telefono || '' }, m.texto || ''); return responder({ ok: true }); }
       if (m.accion === 'finalizar-lead') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); finalizarLead({ nombre: m.nombre || '', telefono: m.telefono || '' }, m).then((r) => chrome.storage.local.set({ admisiongoFinalizarResultado: { telefono: m.telefono, nombre: m.nombre || '', ...r, t: Date.now() } })).catch(() => {}); return responder({ ok: true }); }
-      if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || '', m.telefonos || [], { directo: Boolean(m.directo), titulo: m.titulo || '' }); return responder({ ok: true }); }
+      if (m.accion === 'repaso-cola') { if (corriendo || flujoUnoEnCurso) return responder({ error: 'Hay un masivo o un flujo en curso en el CRM: espera que termine.' }); repasoCola(m.telefono || '', m.telefonos || [], { directo: Boolean(m.directo), titulo: m.titulo || '', plantilla: String(m.plantilla || ''), promo: Boolean(m.promo), alto: m.alto && typeof m.alto === 'object' ? m.alto : null }); return responder({ ok: true }); }
       if (m.accion === 'revision') { const desde = Number(m.desde) || Date.now() - 7 * 86400000; if (revisando || corriendo || flujoUnoEnCurso) return responder({ error: 'hay un masivo, flujo o revisión en curso' }); revisionCompleta(desde); return responder({ ok: true, msg: 'revisión completa iniciada' }); }
       if (m.accion === 'detener') { if (corriendo || flujoUnoEnCurso) parar('detenido desde el menú de la extensión'); return responder({ ok: true }); }
       return responder({ error: 'acción desconocida' });
@@ -71,7 +71,7 @@
 
   const aplicarConfig = (c) => { config = { ...DEFECTO, ...c, ...FIJO }; };
   // Solo las opciones que el ejecutivo puede elegir (las protecciones FIJAS nunca vienen de afuera).
-  const limpiarRemota = (c = {}) => { const r = {}; for (const k of ['gWeb', 'wspCola', 'gCrm', 'gCorreo', 'cerrar']) if (k in c) r[k] = Boolean(c[k]); if (!r.gWeb && 'gWeb' in r) r.wspCola = false; if (c.alto && typeof c.alto === 'object') r.alto = { modo: ['', 'horas', 'hora', 'leads'].includes(c.alto.modo) ? c.alto.modo : '', horas: Number(c.alto.horas) || 3, hora: /^\d{1,2}:\d{2}$/.test(c.alto.hora || '') ? c.alto.hora : '18:00', leads: Math.max(1, Number(c.alto.leads) || 20) }; for (const k of ['plantillaWsp', 'plantillaCorreo']) if (k in c) r[k] = String(c[k] || ''); if ('aceptarTarde' in c) r.aceptarTarde = Boolean(c.aceptarTarde); r.medio = [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+'); return r; };
+  const limpiarRemota = (c = {}) => { const r = {}; for (const k of ['gWeb', 'wspCola', 'gCrm', 'gCorreo', 'cerrar']) if (k in c) r[k] = Boolean(c[k]); if (!r.gWeb && 'gWeb' in r) r.wspCola = false; if (c.alto && typeof c.alto === 'object') r.alto = { modo: ['', 'horas', 'hora', 'leads'].includes(c.alto.modo) ? c.alto.modo : '', horas: Number(c.alto.horas) || 3, hora: /^\d{1,2}:\d{2}$/.test(c.alto.hora || '') ? c.alto.hora : '18:00', leads: Math.max(1, Number(c.alto.leads) || 20) }; for (const k of ['plantillaWsp', 'plantillaCorreo']) if (k in c) r[k] = String(c[k] || ''); if ('aceptarTarde' in c) r.aceptarTarde = Boolean(c.aceptarTarde); if (typeof c.promo === 'boolean') r.promo = c.promo; r.medio = [r.gWeb && 'web', r.gCrm && 'crm', r.gCorreo && 'correo'].filter(Boolean).join('+'); return r; };
   leer('admisiongoRecorridoConfig', DEFECTO).then(aplicarConfig);
   // Si se cambia desde AdmisionGo (o en otra pestaña), la cápsula y el recorrido en curso lo toman al tiro.
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoRecorridoConfig?.newValue) aplicarConfig(c.admisiongoRecorridoConfig.newValue); });
@@ -1266,7 +1266,7 @@
   // soloTel: enviar solo ese pendiente (botón «Enviar» de Actividad en AdmisionGo), sin preguntar el alto.
   // telefonos: solo los marcados en AdmisionGo (Actividad o Bandejas).
   const textoCarreraLead = (l) => (typeof l?.carrera === 'string' ? l.carrera : l?.carrera?.nombre || '').trim();
-  async function repasoCola(soloTel = '', telefonos = [], { directo = false, titulo = '' } = {}) {
+  async function repasoCola(soloTel = '', telefonos = [], { directo = false, titulo = '', plantilla = '', promo = false, alto: altoCel = null } = {}) {
     const nombreProc = titulo ? `Masivo · ${titulo}` : 'Masivo · WhatsApp pendientes';
     if (corriendo) return;
     const marcados = new Set((telefonos || []).map(ultimos9).filter(Boolean));
@@ -1277,7 +1277,8 @@
     // Siempre se elige la plantilla (30-12-2026), también con «Enviar» de un solo cliente en Actividad. Solo no pregunta
     // el masivo de seguimiento o de malla, que ya trae su plantilla elegida en AdmisionGo, y el texto editado en el celular.
     const yaElegido = directo || (soloTel && cola0.every((x) => x.origen === 'movil' && x.textoFinal));
-    const elegido = yaElegido ? { alto: null } : await preguntarRepaso(cola0);
+    // Plantilla ya elegida en AdmisionGo Móvil (30-12-2026): parte con ella, su promoción y su alto, sin diálogo.
+    const elegido = plantilla ? { alto: altoCel, plantilla, promo } : yaElegido ? { alto: null } : await preguntarRepaso(cola0);
     if (!elegido) return;
     if (elegido.telefonos) { const k = new Set(elegido.telefonos); cola0 = cola0.filter((x) => k.has(ultimos9(x.telefono))); if (!cola0.length) return log('WhatsApp pendientes', 'no marcaste ningún cliente'); for (const t of k) marcados.add(t); }
     const altoR = calcularAlto(elegido.alto);

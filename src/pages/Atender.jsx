@@ -17,7 +17,7 @@ import { componerCotizacion, nombrePdfCotizacion } from '../lib/cotizacionPdf.js
 import { calcular } from '../lib/propuesta.js';
 import { elegirValor, avisoValor, duracionTexto } from '../lib/plantillas.js';
 import { DESC } from '../lib/descuentos.js';
-import { htmlCorreo, armarEml, abrirEnOutlook, abrirEnOutlookWeb, nombreEml, logoPng, ESTILOS_CORREO, ESTILO_CORREO_DEFECTO } from '../lib/correo.js';
+import { htmlCorreo, imagenBotonWhatsapp, armarEml, abrirEnOutlook, abrirEnOutlookWeb, nombreEml, logoPng, ESTILOS_CORREO, ESTILO_CORREO_DEFECTO } from '../lib/correo.js';
 import { componerBannerCorreo, BANNERS } from '../lib/bannerCorreo.js';
 import { usarRecomendadas } from '../lib/preferencias.js';
 
@@ -694,7 +694,11 @@ export default function Atender() {
   // Responder un correo que te escribió el postulante (Eduardo, 29-12-2026): copia el cuerpo con formato y la firma,
   // sin asunto ni destinatario, para pegarlo con Ctrl+V en «Responder» de Outlook o de Outlook web.
   // El portapapeles lleva HTML (Outlook lo pega con formato) y texto plano (para cualquier otro programa).
-  const htmlVista = (logoUrl = logo?.url) => htmlCorreo({ ...correoDatos(), logo: logoUrl, banner: bannerCorreo?.url, malla: conMalla && Boolean(malla) });
+  // Botón «Escríbeme por WhatsApp» en la vista previa (Eduardo, 30-12-2026: «no se ve el botón»): la imagen va
+  // incrustada, igual que en el correo real, y no depende de que el navegador alcance la web publicada.
+  const [botonImg, setBotonImg] = useState('');
+  useEffect(() => { imagenBotonWhatsapp().then((b) => b && setBotonImg(b)).catch(() => {}); }, []);
+  const htmlVista = (logoUrl = logo?.url) => htmlCorreo({ ...correoDatos(), logo: logoUrl, banner: bannerCorreo?.url, malla: conMalla && Boolean(malla), botonImg });
   const tipificarCorreo = async () => {
     if (params.get('auto') !== '1') window.postMessage({ fuente: 'admision-st', tipo: 'correo-enviado', nombre: cli.nombre, telefono: cli.telefono, email: cli.email, texto }, '*');
     await registrar('outlook');
