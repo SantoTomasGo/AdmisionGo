@@ -39,15 +39,8 @@ export function botonWhatsapp(whatsapp) {
 }
 
 export function htmlCorreo(datos) {
-  const html = htmlCorreoBase(datos);
-  const boton = botonWhatsapp(datos.whatsapp);
-  if (!boton) return html;
-  // Va justo después del texto del mensaje, en todos los estilos.
-  const corte = datos.firma ? datos.cuerpo.lastIndexOf(datos.firma) : -1;
-  const texto = corte >= 0 ? datos.cuerpo.slice(0, corte) : datos.cuerpo;
-  const i = texto ? html.indexOf(texto) : -1;
-  const fin = i >= 0 ? html.indexOf('</td></tr>', i + texto.length) : -1;
-  return fin >= 0 ? html.slice(0, fin + 10) + '\n' + boton + html.slice(fin + 10) : html;
+  // Va justo después del texto del mensaje, en todos los estilos (marca fija: antes buscaba el texto y fallaba).
+  return htmlCorreoBase(datos).replace('<!--st-wsp-->', botonWhatsapp(datos.whatsapp));
 }
 
 function htmlCorreoBase({ cuerpo, firma = '', logo, banner, carrera, institucion, malla = false, cabecera = null, estilo = ESTILO_CORREO_DEFECTO }) {
@@ -76,6 +69,7 @@ ${cabecera ? `<tr><td style="padding:0;line-height:0"><img src="${cabecera}" wid
 </tr></table></td></tr>`}
 ${bannerHtml}
 <tr><td style="padding:32px 40px 16px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
+<!--st-wsp-->
 ${adjunto}
 ${firma ? (/data-firma="institucional"/.test(firma) ? `<tr><td style="padding:20px 40px 32px">${firma}</td></tr>` : `<tr><td style="padding:16px 40px 32px;${F};font-size:14px;line-height:1.5;color:#1F2A28"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:3px solid #F26549;padding-left:14px">${firma}</td></tr></table></td></tr>`) : '<tr><td style="padding:0 0 24px"></td></tr>'}
 <tr><td bgcolor="#F5F8F7" style="background:#F5F8F7;padding:18px 40px;border-top:1px solid #E1EAE7;${F};font-size:12px;line-height:1.5;color:#6B7773">Recibes este correo porque conversaste con tu ejecutivo de admisión de Santo Tomás. Responde a este mismo correo para continuar tu proceso.</td></tr>
@@ -111,6 +105,7 @@ ${filas}
 ${imgBanner ? `<tr><td style="padding:0;line-height:0">${imgBanner}</td></tr>` : ''}
 ${carrera ? `<tr><td bgcolor="#E3F1EE" style="background:#E3F1EE;padding:22px 40px 24px;border-bottom:5px solid #F26549"><div style="${F};font-size:11px;letter-spacing:2px;font-weight:bold;color:#F26549">TU CARRERA</div><div style="${T};font-size:28px;line-height:1.15;font-weight:bold;color:#004F45;margin-top:4px">${esc(String(carrera).toLocaleUpperCase('es-CL'))}</div>${institucion ? `<div style="${F};font-size:14px;color:#008272;margin-top:4px">${esc(institucion)}</div>` : ''}</td></tr>` : ''}
 <tr><td style="padding:30px 40px 14px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
+<!--st-wsp-->
 ${llamado}
 ${adjunto('#D7E3DF')}
 ${firmaHtml('#F26549')}
@@ -122,6 +117,7 @@ ${pie('#F5F8F7', '#4A5753')}`, 'border-radius:12px;overflow:hidden');
 <tr><td style="padding:0;line-height:0;font-size:0"><div style="height:4px;background:#F26549"></div></td></tr>
 ${carrera ? `<tr><td style="padding:30px 48px 0;${F};font-size:12px;letter-spacing:1.5px;font-weight:bold;color:#008272">SOBRE ${esc(String(carrera).toUpperCase())}</td></tr>` : ''}
 <tr><td style="padding:14px 48px 18px;${F};font-size:16px;line-height:1.7;color:#22302D">${texto}</td></tr>
+<!--st-wsp-->
 ${adjunto('#E1EAE7')}
 ${firmaHtml('#004F45')}
 ${pie('#FFFFFF', '#8A9592')}`, 'border:1px solid #E1EAE7');
@@ -133,6 +129,7 @@ ${pie('#FFFFFF', '#8A9592')}`, 'border:1px solid #E1EAE7');
 ${imgBanner ? `<tr><td style="padding:0;line-height:0">${imgBanner}</td></tr>` : ''}
 ${carrera ? `<tr><td align="center" style="padding:30px 48px 6px;text-align:center"><div style="height:1px;width:60px;background:${VERDE};margin:0 auto 16px"></div>${titulo}</td></tr>` : ''}
 <tr><td style="padding:22px 56px 14px;${F};font-size:15px;line-height:1.75;color:#24302E">${texto}</td></tr>
+<!--st-wsp-->
 ${adjunto('#E1EAE7')}
 ${firmaHtml('#004F45')}
 <tr><td style="padding:0 56px"><div style="height:1px;background:#E1EAE7"></div></td></tr>
@@ -144,6 +141,7 @@ ${pie('#FFFFFF', '#8A9592')}`, 'border:1px solid #E6ECEA');
 ${imgBanner ? `<tr><td style="padding:22px 28px 0;line-height:0"><img src="${banner}" width="584" alt="${esc(alt)}" style="display:block;width:584px;max-width:100%;height:auto;border:0;border-radius:14px"></td></tr>` : ''}
 ${carrera ? `<tr><td style="padding:24px 36px 0">${titulo}</td></tr>` : ''}
 <tr><td style="padding:18px 36px 10px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
+<!--st-wsp-->
 <tr><td align="left" style="padding:4px 36px 22px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${VERDE}" style="background:${VERDE};border-radius:10px;padding:13px 24px;${F};font-size:14px;font-weight:bold;color:#FFFFFF">Responde este correo y te asesoro</td></tr></table></td></tr>
 ${adjunto('#DCE6E3')}
 ${firmaHtml('#008272')}
@@ -155,6 +153,7 @@ ${pie('#F5F8F7', '#6B7773')}`, 'border-radius:16px;overflow:hidden;box-shadow:0 
 ${carrera ? `<tr><td bgcolor="#F1F6F4" style="background:#F1F6F4;padding:18px 40px;border-left:6px solid ${VERDE}"><div style="${F};font-size:11px;letter-spacing:2px;font-weight:bold;color:#008272">ADMISIÓN 2027</div>${titulo}</td></tr>` : ''}
 ${imgBanner ? `<tr><td style="padding:0;line-height:0">${imgBanner}</td></tr>` : ''}
 <tr><td style="padding:28px 40px 12px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
+<!--st-wsp-->
 <tr><td style="padding:4px 40px 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#E6F2EF" style="background:#E6F2EF;border-radius:8px;padding:16px 20px;${F};font-size:14px;line-height:1.5;color:#00362F"><b>¿Conversamos?</b> Responde este correo y te ayudo a avanzar con tu postulación.</td></tr></table></td></tr>
 ${adjunto('#D7E3DF')}
 ${firmaHtml('#004F45')}
@@ -166,6 +165,7 @@ ${pie('#F5F8F7', '#4A5753')}`, 'border-radius:8px;overflow:hidden');
 <tr><td style="padding:0 52px;line-height:0;font-size:0"><div style="height:3px;background:${VERDE};margin-top:6px"></div><div style="height:1px;background:${VERDE};margin-top:3px"></div></td></tr>
 ${carrera ? `<tr><td style="padding:26px 52px 0">${titulo}</td></tr>` : ''}
 <tr><td style="padding:18px 52px 16px;${F};font-size:15px;line-height:1.75;color:#22302D">${texto}</td></tr>
+<!--st-wsp-->
 ${adjunto('#E1EAE7')}
 ${firmaHtml('#004F45')}
 <tr><td style="padding:0 52px"><div style="height:1px;background:${VERDE};opacity:.4"></div></td></tr>
@@ -175,6 +175,7 @@ ${pie('#FFFFFF', '#7A8683')}`, 'border:1px solid #DDE5E2');
   return envolver('#FFFFFF', `${cabeceraVerde('14px 40px', 120)}
 ${imgBanner ? `<tr><td style="padding:24px 40px 0;line-height:0"><img src="${banner}" width="560" alt="${esc(alt)}" style="display:block;width:560px;max-width:100%;height:auto;border:0;border-radius:10px"></td></tr>` : ''}
 <tr><td style="padding:26px 40px 14px;${F};font-size:15px;line-height:1.6;color:#1F2A28">${texto}</td></tr>
+<!--st-wsp-->
 ${adjunto('#E6ECEA')}
 ${firmaHtml('#009C88')}
 <tr><td style="padding:0 40px"><div style="height:1px;background:#E1EAE7"></div></td></tr>

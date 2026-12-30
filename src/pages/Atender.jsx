@@ -413,6 +413,12 @@ export default function Atender() {
     ? (() => { const l = mensajesCanal.filter((p) => ['propuesta', 'cotizacion'].includes(p.categoria)); return l.find((p) => p.id === plantillaIdActiva) ?? l[0]; })()
     : plantillaPara(plantillas, canal, tipo, plantillaIdActiva);
   const plantillaId = plantillaActiva?.id ?? '';
+  // Plantilla de promoción (p. ej. «Masivo Jeannette»): al elegirla se marca «Incluir promoción», y el ejecutivo puede
+  // desmarcarla (Eduardo, 30-12-2026: «desactivo el 35% y sale igual»). En el masivo automático siempre va.
+  const auto = params.get('auto') === '1';
+  useEffect(() => {
+    if (!auto && plantillaActiva?.promo && campana?.porcentaje) setCond((c) => ({ ...c, promo: true, descArancel: String(campana.porcentaje) }));
+  }, [plantillaId]); // eslint-disable-line react-hooks/exhaustive-deps
   // En remarketing basta el nombre de la carrera que trae el CRM, aunque no esté en el catálogo online.
   // Sin carrera, el remarketing igual sale si la plantilla no la nombra (p. ej. "Retomar contacto" sin carrera);
   // si la nombra, el bloqueo de más abajo pide elegirla.
@@ -420,7 +426,7 @@ export default function Atender() {
   const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera && editado === null ? 'elegir la carrera (paso 2)' : null;
   // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
   // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
-  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn || (plantillaActiva?.promo && campana?.porcentaje) ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
+  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn || (auto && plantillaActiva?.promo && campana?.porcentaje) ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   // Nunca dejar enviar un mensaje con "[carrera]" sin completar.
@@ -1099,6 +1105,7 @@ export default function Atender() {
     <footer className="at-envio">
       {carreraCrm && !carrera && carreras.length > 0 && conValores && <p className="at-aviso">El CRM indica «{carreraCrm}» y no hay una coincidencia segura en el catálogo online. Elige la carrera para incluir ficha, valores y malla.</p>}
       {aviso && <p className="at-aviso">{aviso}</p>}
+      {canal === 'outlook' && String(perfil?.whatsapp || perfil?.telefono || '').replace(/\D/g, '').length < 9 && <p className="at-aviso">Para que el correo lleve el botón «Escríbeme por WhatsApp», escribe tu WhatsApp en <Link to="/mi-cuenta">Mi cuenta</Link> (Teléfono o WhatsApp).</p>}
       {envio && canal === 'whatsapp' && <p role="status" className={`at-aviso ${envio.ok === false ? 'error' : 'ok'}`}>{envio.ok === false ? 'WhatsApp: ' : ''}{envio.motivo}</p>}
       {listo && <div className="at-aviso ok"><span>Guardado en <Link to={`/postulantes/${listo.post.id}`}>{listo.post.nombre}</Link>. ¿Cuándo lo vuelves a contactar?</span>
         {[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} type="button" onClick={accion(() => proximo(d))}>{t}</button>)}</div>}
