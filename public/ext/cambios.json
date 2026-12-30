@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.179",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "La sincronización entre Edge y Chrome es mucho más liviana: ya no abre el conector de Windows cada 30 segundos. Lo que cambias se comparte a los pocos segundos, y lo del otro navegador se trae cada 3 minutos."
+      ]
+    },
+    {
       "version": "3.0.178",
       "fecha": "2026-12-30",
       "cambios": [

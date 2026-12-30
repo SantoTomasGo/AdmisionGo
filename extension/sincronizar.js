@@ -207,7 +207,11 @@ async function leerArchivo(pedir) {
 }
 
 let corriendo = false;
-export async function sincronizarAhora() {
+// 30-12-2026 (Eduardo: «la navegación se puso pesada»): cada vuelta abría el conector de Windows (PowerShell) y,
+// como el log cambia siempre, leía y escribía el archivo completo. Ahora el log no cuenta como cambio y, si nada
+// cambió aquí, solo se consulta el archivo cada 3 minutos (para traer lo del otro navegador).
+const CADA_REVISION = 3 * 60000;
+export async function sincronizarAhora(forzar = false) {
   if (corriendo) return null;
   corriendo = true;
   const nav = navegador();
@@ -215,13 +219,14 @@ export async function sincronizarAhora() {
   try {
     const s = await chrome.storage.local.get([...CLAVES, MEMO, 'admisiongoLog']);
     const memo = s[MEMO] || {};
-    const hLocal = huella([...CLAVES, 'admisiongoLog'].map((k) => s[k]));
+    const hLocal = huella(CLAVES.map((k) => s[k]));
+    if (!forzar && hLocal === memo.local && Date.now() - (memo.revisado || 0) < CADA_REVISION) return { ok: true, cambios: [], sinRevisar: true };
     con = conectar();
     const info = await con.pedir({ op: 'info' });
     if (!info.ok) throw new Error(info.sinConector ? 'falta el conector: ejecuta el instalador oficial' : info.motivo);
     // Un conector antiguo no conoce el archivo de la extensión y respondería con el de la web: nunca se toca ese.
     if (!/extension-compartido\.json$/i.test(String(info.archivo || ''))) throw new Error('el conector es antiguo: se actualiza solo con el actualizador');
-    if (info.rev && info.rev === memo.rev && hLocal === memo.local) { await chrome.storage.local.set({ [ESTADO]: { ok: true, fecha: Date.now(), nav, cambios: [] } }); return { ok: true, cambios: [] }; }
+    if (info.rev && info.rev === memo.rev && hLocal === memo.local) { await chrome.storage.local.set({ [MEMO]: { ...memo, revisado: Date.now() }, [ESTADO]: { ok: true, fecha: Date.now(), nav, cambios: [] } }); return { ok: true, cambios: [] }; }
     for (let intento = 0; intento < 3; intento++) {
       const { texto, rev } = await leerArchivo(con.pedir);
       if (texto && !texto.trim().startsWith('{')) throw new Error('el archivo común no es válido: no lo toco');
@@ -244,8 +249,8 @@ export async function sincronizarAhora() {
         else if (idsDe(k, ahora[k])) memoNuevo.vistos[k] = idsDe(k, ahora[k]);
       }
       const final = { ...s, ...poner };
-      memoNuevo.rev = revFinal;
-      memoNuevo.local = Object.keys(poner).length === Object.keys(r.poner).length ? huella([...CLAVES, 'admisiongoLog'].map((k) => final[k])) : '';
+      memoNuevo.rev = revFinal; memoNuevo.revisado = Date.now();
+      memoNuevo.local = Object.keys(poner).length === Object.keys(r.poner).length ? huella(CLAVES.map((k) => final[k])) : '';
       await chrome.storage.local.set({ ...poner, [MEMO]: memoNuevo, [ESTADO]: { ok: true, fecha: Date.now(), nav, cambios: Object.keys(poner) } });
       return { ok: true, cambios: Object.keys(poner) };
     }
@@ -257,7 +262,13 @@ export async function sincronizarAhora() {
 }
 
 export function iniciarSincronizacion() {
-  chrome.alarms?.create('st-sincronizar', { periodInMinutes: 0.5 });
+  chrome.alarms?.create('st-sincronizar', { periodInMinutes: 1 });
   chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-sincronizar') sincronizarAhora(); });
+  // Un cambio de verdad aquí (envío, tipificación, baja) se comparte a los pocos segundos, sin esperar la vuelta.
+  let espera = null;
+  chrome.storage.onChanged?.addListener((c, area) => {
+    if (area !== 'local' || !CLAVES.some((k) => k in c)) return;
+    clearTimeout(espera); espera = setTimeout(() => sincronizarAhora(), 8000);
+  });
   setTimeout(sincronizarAhora, 3000);
 }
