@@ -58,7 +58,8 @@ const claveSaludo = (c) => { const k = String(c?.telefono || '').replace(/\D/g, 
 const clavePresenta = (c) => { const k = claveSaludo(c); return k ? k.replace('saludo', 'presenta') : ''; };
 const leerPresenta = (c) => { try { const m = JSON.parse(localStorage.getItem(clavePresenta(c)) || 'null'); return m && dentroDeUltimas24Horas(m.fecha) ? m.valor : null; } catch { return null; } };
 const leerSaludo = (c) => { try { const m = JSON.parse(localStorage.getItem(claveSaludo(c)) || 'null'); return m && dentroDeUltimas24Horas(m.fecha) ? m.valor : null; } catch { return null; } };
-const SIN_CONDICIONES = { descArancel: '', descMatricula: '', validez: 24, promo: true };
+// promo sin valor: parte desactivada (Eduardo, 30-12-2026); ?promo=1 la trae marcada solo si el masivo la eligió.
+const SIN_CONDICIONES = { descArancel: '', descMatricula: '', validez: 24 };
 const tipoDeUrl = (params) => {
   const t = params.get('remarketing') === '1' ? 'remarketing' : params.get('tipo');
   return t === 'cotizacion' ? 'propuesta' : t;
@@ -452,6 +453,7 @@ export default function Atender() {
       ? `Hola ${primerNombre(cli.nombre) || ''}:`.replace(' :', ':') + `\n\nTe adjunto ${[adjFicha && 'la ficha', adjMalla && 'la malla curricular en PDF'].filter(Boolean).join(' y ')}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma.${gen?.firmaTexto ? `\n\n${gen.firmaTexto}` : ''}`
       : `${adjFicha && !adjMalla ? 'Te dejo la ficha' : adjMalla && !adjFicha ? 'Te dejo la malla curricular en PDF' : 'Te dejo la ficha y la malla curricular en PDF'}${nombreCarrera ? ` de *${nombreCarrera}*` : ''} para que la revises con calma.`)
     : editado !== null || !lineaAdjunto || textoSaludo.includes('Te adjunto ') ? textoSaludo
+      : /\n\n[^\n]*bot[oó]n de WhatsApp/.test(textoSaludo) ? textoSaludo.replace(/\n\n([^\n]*bot[oó]n de WhatsApp)/, `\n\n${lineaAdjunto}\n\n$1`)
       : gen?.firmaTexto && textoSaludo.includes(gen.firmaTexto) ? textoSaludo.replace(gen.firmaTexto, `${lineaAdjunto}\n\n${gen.firmaTexto}`) : `${textoSaludo}\n\n${lineaAdjunto}`;
 
   // Sin emojis en nada de lo que lee el cliente (Eduardo, 29-12-2026); si lo editas a mano, se respeta tal cual.
@@ -657,7 +659,8 @@ export default function Atender() {
     }
     if (lineaAdjunto && texto.includes(lineaAdjunto) && !h.includes('Te adjunto')) {
       const p = textoAHtmlRico(lineaAdjunto).replace(/^<div[^>]*>|<\/div>$/g, '');
-      const i = gen.firma ? h.lastIndexOf(gen.firma) : -1;
+      const ib = h.search(/<p[^>]*>(?:(?!<\/p>)[\s\S])*bot[oó]n de WhatsApp/);
+      const i = ib >= 0 ? ib : gen.firma ? h.lastIndexOf(gen.firma) : -1;
       h = i >= 0 ? h.slice(0, i) + p + h.slice(i) : h.replace(/<\/div>\s*$/, `${p}</div>`);
       if (h === gen.html) h += p;
     }

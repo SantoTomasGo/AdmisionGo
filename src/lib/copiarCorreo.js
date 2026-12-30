@@ -33,6 +33,7 @@ export function textoAHtmlRico(t) {
     if (ls.length && ls.every((l) => /^\s*[•\-–]\s+[^:]{2,40}:\s+\S/.test(l))) {
       return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #DCE6DD;margin:0 0 12px;min-width:420px">${ls.map((l) => { const [, a, v] = l.match(/^\s*[•\-–]\s+([^:]+):\s+(.*)$/); return `<tr><td style="${td};color:#5C666F">${neg(esc(a))}</td><td style="${td};font-weight:bold">${neg(esc(v))}</td></tr>`; }).join('')}</table>`;
     }
+    if (ls.length && ls.every((l) => /^\s*>\s?/.test(l))) return `<div style="margin:6px 0 16px;padding:14px 18px;border:2px solid #008272;border-radius:10px;background:#EEF7F5;text-align:center;color:#00362F">${ls.map((l) => neg(esc(l.replace(/^\s*>\s?/, '')))).join('<br>')}</div>`;
     if (ls.length && ls.every((l) => /^\s*[•\-–]\s+/.test(l))) return `<ul style="margin:0 0 12px 18px;padding:0">${ls.map((l) => `<li style="margin:0 0 3px">${neg(esc(l.replace(/^\s*[•\-–]\s+/, '')))}</li>`).join('')}</ul>`;
     return `<p style="margin:0 0 10px">${ls.map((l) => neg(esc(l))).join('<br>')}</p>`;
   }).join('');

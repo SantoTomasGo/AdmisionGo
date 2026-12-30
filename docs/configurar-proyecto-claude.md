@@ -258,3 +258,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.262) El botón «Escríbeme por WhatsApp» del correo usa el diseño que eligió Eduardo (píldora verde con el logo de WhatsApp y flecha).
 - (Web 2.13.263) La promoción parte desactivada; el correo trae saludo y presentación; no se escribe «Te adjunto la ficha de la carrera (imagen)». «Masivo Jeannette»: beca aprobada, la explica el ejecutivo con la beca vigente.
 - (Web 2.13.264) En Seguimiento, el filtro «Me escribieron» junta a todos los que alguna vez escribieron; su masivo los retoma con un mensaje sugerido o uno propio.
+- (Web 2.13.265) La promoción 35% ya no viene marcada; el correo «Masivo Jeannette» tiene un recuadro con la beca y el botón de WhatsApp limpio.

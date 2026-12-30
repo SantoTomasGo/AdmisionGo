@@ -198,6 +198,10 @@ export function textoAHtml(texto, { firmaHtml } = {}) {
   const bloques = String(texto).split(/\n{2,}/);
   const html = bloques.map((b) => {
     const lineas = b.split('\n');
+    // Bloque destacado del correo (30-12-2026): líneas que empiezan con «> » van en un recuadro verde.
+    if (lineas.length && lineas.every((l) => /^\s*>\s?/.test(l))) {
+      return `<div style="margin:6px 0 16px;padding:14px 18px;border:2px solid #008272;border-radius:10px;background:#EEF7F5;text-align:center;color:#00362F">${lineas.map((l) => negrita(enlaces(esc(l.replace(/^\s*>\s?/, ''))))).join('<br>')}</div>`;
+    }
     if (lineas.every((l) => /^\s*[-•]\s+/.test(l))) {
       return `<ul style="margin:0 0 12px 18px;padding:0">${lineas.map((l) => `<li>${negrita(enlaces(esc(l.replace(/^\s*[-•]\s+/, ''))))}</li>`).join('')}</ul>`;
     }
