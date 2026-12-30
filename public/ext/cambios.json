@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.193",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Cápsula unificada: el mismo lugar, tamaño y estado en el CRM, WhatsApp, AdmisionGo y ahora también Outlook. Si la mueves en una pestaña, queda igual en las otras.",
+        "Durante un masivo la cápsula es la misma en todas las pestañas: avance (N de total), reloj de la pausa anti-bloqueo y botones Pausar/Seguir, Siguiente y Detener. Los botones propios de cada página se ocultan mientras corre (quedan Tipificar e Ir a)."
+      ]
+    },
+    {
       "version": "3.0.192",
       "fecha": "2026-12-30",
       "cambios": [

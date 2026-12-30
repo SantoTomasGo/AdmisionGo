@@ -279,6 +279,7 @@
     }
     setCapsule('listo para confirmar', faltaMedio ? `elige ${medio} en Tipo (marcado en coral) y presiona "Agendar y cambiar estado"` : 'revisa y presiona "Agendar y cambiar estado"');
     const b = botonCapsula('Confirmar en CRM', () => { b.remove(); if (confirmar?.isConnected) { clic(confirmar); setCapsule('confirmando', 'esperando al CRM'); } else setCapsule('error', 'el popup ya se cerró'); }, true);
+    b.dataset.siempre = '1';
     // Monitorea el cierre del popup y el nuevo estado del lead.
     // En el recorrido no se espera 10 min: si tras los reintentos sigue abierto, el recorrido decide (ver recorrido.js).
     const cerrado = await esperar(() => !dialogo.isConnected || !visible(dialogo), globalThis.AdmisionGoCrm?.autoConfirmar ? 45000 : 10 * 60000, 400);

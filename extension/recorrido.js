@@ -160,6 +160,8 @@
   // Detener presionado en otra página (WhatsApp, AdmisionGo, Outlook): aquí también se corta.
   chrome.storage.onChanged.addListener((c, area) => {
     if (area === 'local' && c.admisiongoDetenerTodo?.newValue && (corriendo || flujoUnoEnCurso) && !detener) parar('detenido desde otra página');
+    if (area === 'local' && c.admisiongoPausaPedida?.newValue && corriendo && !detener) alternarPausa();
+    if (area === 'local' && c.admisiongoSiguientePedido?.newValue && corriendo && siguiente) { const s = siguiente; siguiente = null; s('saltar'); }
   });
 
   // Espera una señal o que el ejecutivo presione "Siguiente". Respeta la pausa.
@@ -168,9 +170,17 @@
   // Tarjeta grande en pantalla durante las esperas: reloj, barra de avance y una frase que tranquiliza.
   let relojChico = false;
   leer('admisiongoRelojChico', false).then((v) => { relojChico = Boolean(v); }).catch(() => {});
+  // El reloj de las esperas vive ahora dentro de la cápsula, igual en todas las páginas (30-12-2026): aquí solo
+  // se publica una vez por espera en admisiongoEspera; cada cápsula cuenta hacia atrás por su cuenta.
+  let esperaPub = null;
   function pantallaEspera(titulo, restante = 0, total = 1, detalle = '') {
-    let d = document.getElementById('admisiongo-espera');
-    if (!titulo) { d?.remove(); return; }
+    document.getElementById('admisiongo-espera')?.remove();
+    if (!titulo) { if (esperaPub) { esperaPub = null; chrome.storage.local.remove('admisiongoEspera').catch(() => {}); } return; }
+    const fin = Date.now() + restante;
+    if (!esperaPub || esperaPub.titulo !== titulo || Math.abs(esperaPub.fin - fin) > 3000) { esperaPub = { titulo, fin, total, detalle }; guardar('admisiongoEspera', esperaPub); }
+    return;
+    // eslint-disable-next-line no-unreachable
+    let d = null;
     if (!d) {
       d = document.createElement('div'); d.id = 'admisiongo-espera';
       d.innerHTML = '<style>#admisiongo-espera{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2147483646;width:min(300px,90vw);background:#004F45;color:#fff;border-radius:12px;padding:9px 13px 11px;box-shadow:0 12px 32px rgba(0,0,0,.28);font-family:Roboto,Arial,sans-serif;border-bottom:4px solid #F26549}#admisiongo-espera .t{font:600 11.5px/1.3 Roboto,Arial,sans-serif;letter-spacing:.3px;opacity:.92;display:flex;align-items:center;gap:8px}#admisiongo-espera .t i{width:9px;height:9px;border-radius:50%;background:#F26549;animation:agLatido 1.2s ease-in-out infinite}#admisiongo-espera .r{font:700 24px/1.1 "Oswald","Roboto Condensed",Arial,sans-serif;margin:3px 0 6px}#admisiongo-espera .b{height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}#admisiongo-espera .b span{display:block;height:100%;background:#F26549;border-radius:9px;transition:width 1s linear}#admisiongo-espera .d{font-size:11px;opacity:.85;margin-top:6px;line-height:1.35}#admisiongo-espera .x{position:absolute;top:8px;right:10px;border:0;border-radius:6px;background:rgba(255,255,255,.16);color:#fff;font:700 11px Arial;padding:3px 7px;cursor:pointer}#admisiongo-espera.chico{width:auto;min-width:170px;padding:6px 12px 8px;border-radius:999px;top:10px}#admisiongo-espera.chico .t span,#admisiongo-espera.chico .d{display:none}#admisiongo-espera.chico .t{position:absolute;left:12px;top:12px}#admisiongo-espera.chico .r{font-size:17px;margin:0 30px 4px 18px}#admisiongo-espera.chico .b{height:4px}#admisiongo-espera.chico .x{top:6px;right:8px}@keyframes agLatido{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}</style><div class="t"><i></i><span></span></div><div class="r"></div><div class="b"><span></span></div><div class="d"></div><button type="button" class="x" title="Reloj compacto / grande"></button>';

@@ -8,7 +8,9 @@
   const buscar = (sels) => { for (const s of sels) { const e = Array.from(document.querySelectorAll(s)).find(visible); if (e) return e; } return null; };
   const esperar = async (fn, ms = 15000) => { const fin = Date.now() + ms; while (Date.now() < fin) { const r = fn(); if (r) return r; await pausa(300); } return null; };
   // Aviso flotante simple (Outlook no tiene la cápsula): verde AdmisionGo, se va solo.
+  const cap = globalThis.AdmisionGoCapsula?.crear('owa');
   const avisar = (etapa, detalle) => {
+    if (cap) return cap.estado(etapa, detalle);
     let d = document.getElementById('admisiongo-aviso');
     if (!d) { d = document.createElement('div'); d.id = 'admisiongo-aviso'; Object.assign(d.style, { position: 'fixed', left: '18px', bottom: '18px', zIndex: 2147483647, maxWidth: '360px', padding: '10px 14px', borderRadius: '10px', background: '#004F45', color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 6px 20px #0005' }); document.documentElement.appendChild(d); }
     d.textContent = `AdmisionGo · ${etapa}: ${detalle}`; clearTimeout(d._t); d._t = setTimeout(() => d.remove(), 20000);

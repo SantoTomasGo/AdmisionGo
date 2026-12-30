@@ -36,7 +36,7 @@
     const caja = document.createElement('aside');
     caja.dataset.admisiongoCapsula = pagina;
     caja.innerHTML = '<div data-cab><b></b><span data-acc><button type="button" data-tam title="Letra más chica o normal">Aa</button><button type="button" data-ver title="Ver el registro de todo el flujo">Registro</button><button type="button" data-min title="Minimizar o abrir"></button></span></div>'
-      + '<div data-prog></div><div data-cuerpo><div data-texto></div><div data-zona></div><ol data-log></ol><button type="button" data-copiar>Copiar log</button></div>';
+      + '<div data-prog></div><div data-masivo></div><div data-cuerpo><div data-texto></div><div data-zona></div><ol data-log></ol><button type="button" data-copiar>Copiar log</button></div>';
     Object.assign(caja.style, { position: 'fixed', left: '14px', bottom: '14px', zIndex: '2147483647', width: '290px', padding: '8px 10px', borderRadius: '10px', background: VERDE, color: '#fff', font: '13px Arial,sans-serif', boxShadow: '0 5px 20px #0004', userSelect: 'none' });
     const $ = (s) => caja.querySelector(s);
     $('[data-cab] b').textContent = `AdmisionGo ${version}`;
@@ -45,8 +45,11 @@
     const chico = { border: '1px solid rgba(255,255,255,.35)', borderRadius: '5px', padding: '0 7px', background: 'transparent', color: '#fff', font: '700 11px Arial', lineHeight: '18px', cursor: 'pointer' };
     Object.assign($('[data-ver]').style, chico); Object.assign($('[data-min]').style, chico); Object.assign($('[data-tam]').style, chico);
     // Clave del lugar: la página; en AdmisionGo, además, la sección.
-    const claveLugar = () => (pagina === 'plataforma' ? `plataforma:${seccionWeb()}` : pagina);
-    const lugarFijo = () => (pagina === 'plataforma' ? LUGAR_WEB[seccionWeb()] : null) || LUGAR[pagina] || LUGAR.crm;
+    // Cápsula unificada (Eduardo, 30-12-2026: «que se mantenga consistente siempre, independiente de que cambie de
+    // pestaña; en un masivo debe ser la misma»): un solo lugar para todas las páginas y secciones, mismo tamaño y
+    // estado. Lo que se arrastra en una pestaña se ve igual en las otras.
+    const claveLugar = () => 'todas';
+    const lugarFijo = () => LUGAR.crm;
     Object.assign(caja.style, lugarFijo());
     // Avance en un espacio fijo de 2 líneas (Eduardo, 29-12-2026: la cápsula no debe cambiar de alto en pleno flujo).
     $('[data-texto]').style.cssText = 'margin-top:6px;padding:5px 7px;line-height:1.35;height:2.7em;box-sizing:content-box;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600;background:rgba(0,0,0,.18);border-radius:6px'
@@ -69,8 +72,43 @@
       prog.style.display = 'block';
       if (!activo) finProg = setTimeout(() => { prog.style.display = 'none'; }, Math.max(1000, 60000 - (Date.now() - (e.t || 0))));
     };
-    chrome.storage.local.get('admisiongoEstadoFlujo').then((r) => pintarProg(r.admisiongoEstadoFlujo)).catch(() => {});
-    chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoEstadoFlujo) pintarProg(c.admisiongoEstadoFlujo.newValue); });
+    // Masivo en curso: el mismo bloque en todas las páginas (reloj de la pausa anti-bloqueo y controles). Mientras
+    // corre se ocultan los botones propios de cada página (salvo Tipificar, avisos que piden acción e «Ir a»).
+    const est = document.createElement('style');
+    est.textContent = '[data-admisiongo-capsula][data-enmasivo="1"] [data-zona] > :not([data-ir]):not([data-grupo="Tipificar"]):not([data-siempre]){display:none !important}';
+    caja.append(est);
+    const masivo = $('[data-masivo]');
+    masivo.style.cssText = 'display:none;margin-top:6px';
+    let flujoAct = null, espera = null;
+    const relojTxt = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    const bM = (t, fn, fondo = 'rgba(255,255,255,.14)') => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; Object.assign(b.style, { border: 0, borderRadius: '6px', padding: '6px 4px', cursor: 'pointer', font: '700 11.5px Arial,sans-serif', background: fondo, color: '#fff' }); b.addEventListener('mousedown', (e) => e.preventDefault()); b.addEventListener('click', (e) => { e.stopPropagation(); fn(); }); return b; };
+    const relojM = document.createElement('div');
+    relojM.style.cssText = 'display:none;padding:6px 8px;border-radius:7px;background:rgba(0,0,0,.22);margin-bottom:6px';
+    const filaM = document.createElement('div'); filaM.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px';
+    const bPausa = bM('⏸ Pausar', () => chrome.storage.local.set({ admisiongoPausaPedida: Date.now() }).catch(() => {}));
+    const bSig = bM('Siguiente ⏭', () => chrome.storage.local.set({ admisiongoSiguientePedido: Date.now() }).catch(() => {}));
+    const bDet = bM('⏹ Detener', () => { chrome.storage.local.set({ admisiongoDetenerTodo: Date.now() }).catch(() => {}); chrome.storage.local.remove(['admisiongoEnvioAuto', 'admisiongoCorreoAuto', 'admisiongoFlujoUno']).catch(() => {}); }, '#8b1e2d');
+    filaM.append(bPausa, bSig, bDet); masivo.append(relojM, filaM);
+    const pintarMasivo = () => {
+      const en = Boolean(flujoAct?.corriendo);
+      caja.dataset.enmasivo = en ? '1' : '0';
+      masivo.style.display = en ? 'block' : 'none';
+      bPausa.textContent = flujoAct?.pausado ? '▶ Seguir' : '⏸ Pausar';
+      bPausa.style.background = flujoAct?.pausado ? '#F26549' : 'rgba(255,255,255,.14)';
+      const quedan = espera ? espera.fin - Date.now() : 0;
+      if (en && espera && quedan > 0) {
+        const pct = Math.min(100, Math.max(0, 100 - (quedan / Math.max(1, espera.total)) * 100));
+        relojM.innerHTML = `<div style="display:flex;justify-content:space-between;gap:6px;font:700 11.5px Arial,sans-serif"><span>⏳ ${String(espera.titulo).replace(/</g, '&lt;')}</span><b style="font:700 15px Arial,sans-serif">${relojTxt(quedan)}</b></div><div style="height:5px;margin:5px 0 3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden"><div style="height:100%;width:${pct}%;background:#9fe3d6"></div></div><div style="font:11px Arial,sans-serif;opacity:.85">${String(espera.detalle || 'Espera a propósito para cuidar tu WhatsApp: sigue trabajando.').replace(/</g, '&lt;')}</div>`;
+        relojM.style.display = 'block';
+      } else relojM.style.display = 'none';
+    };
+    setInterval(() => { if (espera) pintarMasivo(); }, 1000);
+    chrome.storage.local.get(['admisiongoEstadoFlujo', 'admisiongoEspera']).then((r) => { if (flujoAct === null) { pintarProg(r.admisiongoEstadoFlujo); flujoAct = r.admisiongoEstadoFlujo || null; } if (espera === null) espera = r.admisiongoEspera || null; pintarMasivo(); }).catch(() => {});
+    chrome.storage.onChanged.addListener((c, area) => {
+      if (area !== 'local') return;
+      if (c.admisiongoEstadoFlujo) { pintarProg(c.admisiongoEstadoFlujo.newValue); flujoAct = c.admisiongoEstadoFlujo.newValue || null; pintarMasivo(); }
+      if (c.admisiongoEspera) { espera = c.admisiongoEspera.newValue || null; pintarMasivo(); }
+    });
     const zona = $('[data-zona]');
     zona.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
     const lista = $('[data-log]');
@@ -164,7 +202,7 @@
     addEventListener('resize', () => ubicar());
 
     // En «Enviar» abrir o minimizar es solo para esa vez: no cambia la preferencia de las otras secciones.
-    $('[data-min]').onclick = (e) => { e.stopPropagation(); plegar(caja.dataset.min !== '1'); if (!(pagina === 'plataforma' && MINIMIZADA_EN.has(seccionWeb()))) guardar(); };
+    $('[data-min]').onclick = (e) => { e.stopPropagation(); plegar(caja.dataset.min !== '1'); guardar(); };
     $('[data-tam]').onclick = (e) => { e.stopPropagation(); compactar(caja.dataset.compacta !== '1'); guardar(); };
     $('[data-ver]').onclick = (e) => { e.stopPropagation(); verLog = !verLog; if (verLog) plegar(false); pintar(); };
     copiar.onclick = async (e) => {
@@ -175,7 +213,7 @@
     };
     // Arrastre: ver más arriba (se recuerda el lugar por página).
 
-    const NOMBRES = { plataforma: 'web', crm: 'CRM', whatsapp: 'WhatsApp', flujo: 'flujo' };
+    const NOMBRES = { plataforma: 'web', crm: 'CRM', whatsapp: 'WhatsApp', owa: 'Outlook', flujo: 'flujo' };
     const linea = (x) => `${new Date(x.t).toLocaleTimeString('es-CL', { hourCycle: 'h23' })} [${NOMBRES[x.pagina] ?? x.pagina}] ${x.detail ? `${x.stage}: ${x.detail}` : x.stage}`;
     function pintar() {
       const ultima = entradas.at(-1);
@@ -213,7 +251,8 @@
       const t = document.createElement('div'); t.textContent = nombre;
       t.style.cssText = 'font:700 10px Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.75';
       const cuerpo = document.createElement('div'); cuerpo.style.cssText = nombre === 'Ir a' ? 'display:grid;grid-template-columns:repeat(4,1fr);gap:4px' : 'display:grid;grid-template-columns:1fr 1fr;gap:5px';
-      if (nombre === 'Ir a') g.style.order = '99'; // siempre al final
+      g.dataset.grupo = nombre;
+      if (nombre === 'Ir a') { g.style.order = '99'; g.dataset.ir = '1'; } // siempre al final
       g.append(t, cuerpo); zona.appendChild(g); grupos.set(nombre, { g, cuerpo });
       return cuerpo;
     };
@@ -246,7 +285,8 @@
     // Mientras corre el recorrido, en las otras páginas (WhatsApp, AdmisionGo) también hay «Detener todo».
     let botonDetener = null;
     const revisarRecorrido = (si) => {
-      if (pagina === 'crm') return;
+      botonDetener?.remove(); botonDetener = null; return; // ahora en el bloque común del masivo
+      // eslint-disable-next-line no-unreachable
       if (!si) { botonDetener?.remove(); botonDetener = null; return; }
       if (!botonDetener) {
         botonDetener = boton('⏹ Detener todo', () => { chrome.storage.local.set({ admisiongoDetenerTodo: Date.now(), admisiongoRecorriendo: false }).catch(() => {}); chrome.storage.local.remove(['admisiongoEnvioAuto', 'admisiongoCorreoAuto', 'admisiongoFlujoUno']).catch(() => {}); estado('recorrido detenido', 'detenido por ti desde esta página'); });
@@ -273,8 +313,7 @@
     // AdmisionGo es una sola página con secciones (#/...): al cambiar de sección cambia el lugar y, en «Enviar»,
     // parte minimizada (sin tocar la preferencia general; el «+» la abre).
     let lugares = {};
-    const seccionMin = () => { if (pagina === 'plataforma') plegar(MINIMIZADA_EN.has(seccionWeb()) ? true : Boolean(pos?.min)); };
-    if (pagina === 'plataforma') addEventListener('hashchange', () => { lugar = lugares[claveLugar()] ?? null; seccionMin(); ubicar(); });
+    const seccionMin = () => {};
     chrome.storage.local.get([CLAVE_POS, CLAVE_LOG, CLAVE_LUGAR]).then((r) => { lugares = r[CLAVE_LUGAR] || {}; lugar = lugares[claveLugar()] ?? null; ubicar(); aplicar(r[CLAVE_POS]); seccionMin(); const l = r[CLAVE_LOG] ?? []; if (l.length >= entradas.length) entradas = l; pintar(); }).catch(() => pintar());
     chrome.storage.onChanged.addListener((cambios, area) => {
       if (area !== 'local') return;
