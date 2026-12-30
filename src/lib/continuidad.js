@@ -9,6 +9,8 @@
 // Aquí no hay datos de postulantes: todo se llena en el navegador del ejecutivo.
 
 export const ANIOS_SIN_EXPERIENCIA = 5;
+// «Ingeniería en Logística P/C» o «Ingeniería en Logística – Plan Continuidad de Estudios» → «Ingeniería en Logística».
+export const sinPlan = (c) => String(c || '').replace(/\s*(?:P\/C|[–-]\s*Plan (?:de )?Continuidad.*)$/i, '').trim();
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
@@ -144,7 +146,7 @@ export function respuestaCliente(d = {}, { recibidos = {}, oferta = '', ejecutiv
   const nom = String(d.nombre || '').trim().split(/\s+/)[0] || '';
   const exp = necesitaExperiencia(d.fechaTitulo, ahora);
   const faltan = documentosContinuidad({ experiencia: exp }).filter((x) => !recibidos[x.id]);
-  const carrera = d.carrera ? `*${d.carrera.replace(/\s*P\/C$/i, '')}*` : 'la ingeniería de tu área';
+  const carrera = d.carrera ? `*${sinPlan(d.carrera)}*` : 'la ingeniería de tu área';
   const l = [`Hola${nom ? ` ${nom}` : ''}:`, '',
     `Tengo una muy buena noticia: con tu título de ${d.tecnica ? `*${d.tecnica}*` : 'técnico de nivel superior'} puedes ingresar por *Continuidad de Estudios* a ${carrera} en modalidad *100% online*.`, '',
     '> Partes desde el *tercer año*: tu carrera queda en solo *2 años (10 bimestres)*.'];

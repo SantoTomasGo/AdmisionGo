@@ -29,6 +29,8 @@ describe('continuidad de estudios', () => {
     expect(r).toMatch(/tercer año/);
     expect(r).toMatch(/no necesitas un certificado de tu jefatura/);
     expect(r).not.toMatch(/P\/C/);
+    const r2 = respuestaCliente({ carrera: 'Ingeniería en Logística – Plan Continuidad de Estudios' }, { ahora: hoy });
+    expect(r2).toMatch(/a \*Ingeniería en Logística\* en modalidad/);
     expect(r).toMatch(/¿Comenzamos tu proceso de matrícula\? Te guío paso a paso\.$/);
   });
 });

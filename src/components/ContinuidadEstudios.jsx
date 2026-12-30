@@ -7,7 +7,7 @@ import { tramoVigente, fechaCorta, enCampana } from '../lib/campana.js';
 import { postulantes, interacciones } from '../lib/datos.js';
 import { telefonoWhatsApp } from '../lib/formato.js';
 import { enviarWhatsApp, hayExtension } from '../lib/whatsapp.js';
-import { extraerDatos, necesitaExperiencia, aniosDesde, solicitudHtml, solicitudTexto, respuestaCliente, nombrePdfSolicitud, ANIOS_SIN_EXPERIENCIA } from '../lib/continuidad.js';
+import { sinPlan, extraerDatos, necesitaExperiencia, aniosDesde, solicitudHtml, solicitudTexto, respuestaCliente, nombrePdfSolicitud, ANIOS_SIN_EXPERIENCIA } from '../lib/continuidad.js';
 import { pdfSolicitudContinuidad } from '../lib/continuidadPdf.js';
 import { VIAS, documentosTramite, faltantes, avance, carpetaCliente, mensajeFaltan, mensajeIniciado, notaCrm, promptIA } from '../lib/tramite.js';
 import { carpetasDisponibles, carpetaDelCliente, nombreBase } from '../lib/carpetas.js';
@@ -44,7 +44,7 @@ export default function ContinuidadEstudios({ postulante = null, alGuardar = nul
 
   const asesor = perfil?.nombre || '';
   const cont = t.via === 'continuidad';
-  const opciones = useMemo(() => (carreras || []).filter((c) => (cont ? (c.continuidad_estudios || /P\/C/i.test(c.nombre || '')) : !/P\/C/i.test(c.nombre || '')) && (!c.modalidades || c.modalidades.includes('Online')))
+  const opciones = useMemo(() => (carreras || []).filter((c) => (cont ? (c.continuidad_estudios || /P\/C|Plan (de )?Continuidad/i.test(c.nombre || '')) : !/P\/C|Plan (de )?Continuidad/i.test(c.nombre || '')) && (!c.modalidades || c.modalidades.includes('Online')))
     .map((c) => c.nombre).filter((v, i, a) => a.indexOf(v) === i).sort(), [carreras, cont]);
   const exp = cont && necesitaExperiencia(t.fechaTitulo);
   const anios = aniosDesde(t.fechaTitulo);
@@ -52,7 +52,7 @@ export default function ContinuidadEstudios({ postulante = null, alGuardar = nul
   const falta = faltantes(t);
   const av = avance(t, postulante?.estado || '');
   const tv = tramoVigente();
-  const hayPromo = !!tv && !!t.carrera && enCampana(t.carrera.replace(/\s*P\/C$/i, ''));
+  const hayPromo = !!tv && !!t.carrera && enCampana(sinPlan(t.carrera));
   const oferta = promo && hayPromo ? (tv.mensaje_cliente || `Hoy tenemos *${tv.porcentaje}% de descuento en el arancel* (hasta el ${fechaCorta(tv.hasta)}).`) : '';
   const datos = { ...d, ...t, asesor };
   const opts = { recibidos: t.recibidos || {} };

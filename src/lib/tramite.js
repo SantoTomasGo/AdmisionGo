@@ -1,7 +1,7 @@
 // Trámite de matrícula guardado en la ficha del postulante (Eduardo, 30-12-2026): vía (regular o continuidad),
 // documentos que ha ido enviando, carpeta en Documentos, solicitud elevada y registro en el CRM. Así, al entrar a su
 // ficha se ve en qué va. Queda solo en este navegador, como el resto de los postulantes.
-import { documentosContinuidad, necesitaExperiencia } from './continuidad.js';
+import { documentosContinuidad, necesitaExperiencia, sinPlan } from './continuidad.js';
 
 export const VIAS = { regular: 'Vía regular', continuidad: 'Continuidad de estudios' };
 
@@ -41,7 +41,7 @@ export function carpetaCliente(p = {}) {
 }
 
 const primer = (n) => String(n || '').trim().split(/\s+/)[0] || '';
-const sinPC = (c) => String(c || '').replace(/\s*P\/C$/i, '');
+const sinPC = (c) => sinPlan(c);
 
 // WhatsApp con lo que falta (amable, con incentivo; sin presionar).
 export function mensajeFaltan(p = {}, t = {}, ahora) {
