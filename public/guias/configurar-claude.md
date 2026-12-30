@@ -255,3 +255,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.259) Los WhatsApp pendientes de un masivo salen con la misma plantilla y promoción con que partió ese masivo; no hay que acordarse de qué se le mandó a ese grupo. Lo mismo al usar «Terminar flujo».
 - (Web 2.13.260) El botón «Escríbeme por WhatsApp» del correo va centrado y con el verde y el ícono de WhatsApp. En un navegador o PC nuevo, la ventana «Bienvenido» ofrece «Importar configuración»: eliges el respaldo que bajaste con «Exportar todo» en Mi cuenta y trae todo sin borrar nada.
 - (Web 2.13.261) Edge y Chrome se sincronizan solo al presionar «Actualizar aplicación» (ya no corre sola, por la lentitud). Las carreras con tildes mal escritas desde el CRM se muestran bien. El botón de WhatsApp del correo se ve como el oficial.
+- (Web 2.13.262) El botón «Escríbeme por WhatsApp» del correo usa el diseño que eligió Eduardo (píldora verde con el logo de WhatsApp y flecha).

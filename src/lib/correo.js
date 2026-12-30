@@ -34,11 +34,10 @@ export function botonWhatsapp(whatsapp) {
   if (d.length === 9) d = `56${d}`;
   if (d.length < 11) return '';
   const url = `https://wa.me/${d}${whatsapp.texto ? `?text=${encodeURIComponent(whatsapp.texto)}` : ''}`;
-  // Centrado y con el verde y el ícono de WhatsApp, para que se reconozca al tiro (Eduardo, 30-12-2026).
-  // El ícono es un PNG publicado (los correos no muestran SVG); si el correo bloquea imágenes, queda el texto.
-  const icono = 'https://santotomasgo.github.io/AdmisionGo/iconos/whatsapp-blanco.png';
-  const FW = "font-family:Helvetica,Arial,sans-serif"; // como el botón oficial «Chat on WhatsApp»
-  return `<tr><td align="center" style="padding:10px 40px 26px;text-align:center"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;width:auto"><tr><td bgcolor="#25D366" style="background:#25D366;border-radius:8px"><a href="${esc(url)}" target="_blank" style="display:inline-block;padding:13px 26px 13px 20px;${FW};font-size:17px;line-height:26px;font-weight:bold;color:#FFFFFF;text-decoration:none;letter-spacing:.2px"><img src="${icono}" width="26" height="26" alt="" style="display:inline-block;width:26px;height:26px;border:0;vertical-align:middle;margin:-3px 12px 0 0">Escríbeme por WhatsApp</a></td></tr></table></td></tr>`;
+  // Botón con el diseño que eligió Eduardo (30-12-2026): imagen publicada (píldora verde, logo de WhatsApp,
+  // «Escríbeme por WhatsApp» y flecha). Si el correo bloquea imágenes, se ve el texto alternativo como enlace.
+  const img = 'https://santotomasgo.github.io/AdmisionGo/iconos/boton-whatsapp.png';
+  return `<tr><td align="center" style="padding:10px 40px 26px;text-align:center"><a href="${esc(url)}" target="_blank" style="display:inline-block;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-size:16px;font-weight:bold;color:#008272"><img src="${img}" width="300" height="78" alt="Escríbeme por WhatsApp" style="display:block;width:300px;max-width:100%;height:auto;border:0;margin:0 auto"></a></td></tr>`;
 }
 
 export function htmlCorreo(datos) {
