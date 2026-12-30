@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Icono from './Icono.jsx';
+import { arreglarCarrera } from '../lib/nombres.js';
 
 // WhatsApp pendientes (cola de la extensión), igual en Actividad y en Bandejas (Eduardo, 28-12-2026).
 // Solo WhatsApp Web, con saludo: el WhatsApp del CRM y el correo ya se mandaron en el masivo.
@@ -43,7 +44,7 @@ export default function ColaWsp({ siempre = false }) {
       {aviso && <p className="act-cola-aviso">{aviso}</p>}
       <ul>{cola.map((x) => { const k = t9(x.telefono); return <li key={x.telefono}>
         <label className="act-cola-check"><input type="checkbox" checked={sel.has(k)} onChange={() => marcar(k)} /></label>
-        <div><b>{x.nombre || x.telefono}</b><span>{[x.carrera && typeof x.carrera === 'string' ? x.carrera : '', x.telefono, x.fecha && `en cola desde ${fecha(x.fecha)}`, x.intentos ? '1 intento fallido' : ''].filter(Boolean).join(' · ')}</span></div>
+        <div><b>{x.nombre || x.telefono}</b><span>{[x.carrera && typeof x.carrera === 'string' ? arreglarCarrera(x.carrera) : '', x.telefono, x.fecha && `en cola desde ${fecha(x.fecha)}`, x.intentos ? '1 intento fallido' : ''].filter(Boolean).join(' · ')}</span></div>
         <button type="button" className="btn" onClick={() => enviar([x])}><Icono n="enviar" t={15} /> Enviar</button>
         <button type="button" className="btn act-cola-x" title="Quitar de la cola (ya le escribiste)" onClick={() => quitar([x])}>✕</button>
       </li>; })}</ul>

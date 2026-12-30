@@ -6,7 +6,7 @@
 import { exportarCompartido, importarRespaldo } from './datos-local.js';
 
 const CLAVE = 'stsync-registro'; // fuera de los prefijos del respaldo: no viaja entre navegadores
-let estado = { activo: false, texto: 'Registro compartido: conectando…', ultima: null, error: null };
+let estado = { activo: false, manual: true, texto: 'Sin sincronizar todavía', ultima: null, error: null };
 const oyentes = new Set();
 const avisar = (e) => { estado = { ...estado, ...e }; for (const f of oyentes) f(estado); };
 export const estadoRegistro = () => estado;
@@ -41,6 +41,7 @@ async function leerTodo() {
 }
 
 let corriendo = false;
+export async function sincronizarRegistro() { await vuelta(); return estado; }
 async function vuelta() {
   if (corriendo || !document.documentElement.dataset.admisionExt) {
     if (!document.documentElement.dataset.admisionExt) avisar({ activo: false, texto: 'Registro compartido: necesita la extensión' });
@@ -79,8 +80,6 @@ async function vuelta() {
 let iniciado = false;
 export function iniciarRegistroCompartido() {
   if (iniciado) return; iniciado = true;
-  setTimeout(vuelta, 4000);
-  setInterval(vuelta, 20000);
-  // Al volver a la pestaña se sincroniza de inmediato.
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') vuelta(); });
+  // 30-12-2026 (Eduardo: «se volvió inavegable por lo lento»): ya no corre solo cada 20 s (armaba todo el registro
+  // en la página y llamaba al conector de Windows). Se sincroniza solo con el botón «⟳ Sincronizar navegadores».
 }

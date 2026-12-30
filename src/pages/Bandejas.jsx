@@ -14,6 +14,7 @@ import { enviarWhatsApp, verConversacionWsp } from '../lib/whatsapp.js';
 import ColaWsp from '../components/ColaWsp.jsx';
 import { coincideTelefono } from '../lib/formato.js';
 import BotonClaude from '../components/BotonClaude.jsx';
+import { arreglarCarrera } from '../lib/nombres.js';
 
 // Bandejas del CRM (Eduardo, 23-12-2026): Outbound y Meta en un solo lugar, 100% leídas del CRM por la
 // extensión. Muestra a quién atender, qué plantillas recibió cada cliente (cuándo y quién las mandó),
@@ -197,7 +198,7 @@ export default function Bandejas() {
         <div className="bj-cab">
           <div>
             <b>{l.nombre || l.telefono}</b>
-            <span className="bj-meta">{[l.telefono, l.carrera, l.origen === 'meta' ? 'Meta' : 'Outbound', `columna «${l.columna}»`].filter(Boolean).join(' · ')}</span>
+            <span className="bj-meta">{[l.telefono, arreglarCarrera(l.carrera), l.origen === 'meta' ? 'Meta' : 'Outbound', `columna «${l.columna}»`].filter(Boolean).join(' · ')}</span>
           </div>
           <span className="bj-prio">{l.noTrabajar ? `⛔ No trabajar · ${p?.[1]}` : p?.[1]}</span>
         </div>

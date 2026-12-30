@@ -27,7 +27,7 @@ export default function Version() {
           ? <span className="atrasada" title="Se instala sola en segundo plano y se activa cuando no estés atendiendo. No tienes que hacer nada.">Extensión {ext} · llega la {publicada}</span>
           : <span className="ok">Extensión {ext} ✓</span>)
         : <a href="ext/" target="_blank" rel="noreferrer" className="atrasada">Instalar extensión</a>}
-      {ext && registro && <span className={registro.activo ? 'ok' : 'atrasada'} title={registro.error ? `${registro.texto} (${registro.error})` : 'Edge y Chrome suman sus registros en un archivo común de tu carpeta Documentos. Nunca se borra nada.'}>{registro.activo ? 'Registro compartido ✓' : 'Registro solo en este navegador'}</span>}
+      {ext && registro && <span className={registro.activo ? 'ok' : 'atrasada'} title={registro.error ? `${registro.texto} (${registro.error})` : 'Edge y Chrome se unen al presionar «Actualizar aplicación» (archivo común en tu carpeta Documentos). Nunca se borra nada. No corre sola, para que la página no se ponga lenta.'}>{registro.activo ? `Sincronizado ${new Date(registro.ultima).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })} ✓` : registro.error ? 'Sincronización con aviso' : 'Sincroniza con «Actualizar aplicación»'}</span>}
       <a href="ext/instalar-admision.bat" className="instalador" onClick={(e) => { e.preventDefault(); descargarInstalador().then((ok) => { if (!ok) window.open('ext/', '_blank'); }); }} title="Baja el instalador oficial: instala o repara la extensión (Edge y Chrome), el registro compartido y el acceso directo AdmisionGo">Instalador oficial</a>
     </div>
   );

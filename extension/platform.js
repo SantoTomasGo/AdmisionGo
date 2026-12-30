@@ -246,6 +246,12 @@
     const { id, ...m } = event.data;
     chrome.runtime.sendMessage({ ...m, tipo: 'st-barrido-auto' }).then((r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'barrido-auto-respuesta', id, ...(r || {}) }, '*')).catch((e) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'barrido-auto-respuesta', id, error: e.message }, '*'));
   });
+  // «⟳ Sincronizar navegadores» (solo a mano, 30-12-2026): une la configuración de la extensión con el otro navegador.
+  window.addEventListener('message', (event) => {
+    if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'sincronizar-ext') return;
+    const { id } = event.data;
+    pedir({ tipo: 'st-sincronizar' }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'sincronizar-ext-respuesta', id, ...(r || { ok: false, motivo: err || 'la extensión no respondió' }) }, '*'));
+  });
   // Recorrido de la base controlado desde AdmisionGo.
   window.addEventListener('message', async (event) => {
     if (event.source !== window || event.data?.fuente !== 'admision-st' || event.data.tipo !== 'recorrido') return;

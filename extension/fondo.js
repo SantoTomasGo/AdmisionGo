@@ -154,7 +154,10 @@ function aSitio(url) {
 }
 const baseValida = (u) => typeof u === 'string' && (u.startsWith(BASE_PAGES) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u));
 // La carrera puede venir del CRM como objeto: nunca debe llegar «[object Object]» al mensaje (Eduardo, 28-12-2026).
-const textoCarrera = (v) => { const t = typeof v === 'string' ? v : v && typeof v === 'object' ? v.nombre || v.label || v.texto || v.name || '' : ''; return /\[object|^undefined$|^null$/i.test(String(t)) ? '' : String(t).trim(); };
+// Mayúscula después de cada tilde («TéCnico En EducacióN») o todo en mayúsculas desde el CRM: se escribe bien (30-12-2026).
+const CONECTORES = new Set(['en', 'de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'o', 'u', 'para', 'con', 'a', 'al', 'por']);
+const arreglarCarrera = (texto) => { const t = String(texto ?? '').trim().replace(/\s+/g, ' '); if (!t || !(/\p{Ll}\p{Lu}/u.test(t) || /^\p{Ll}/u.test(t) || (t === t.toLocaleUpperCase('es-CL') && /\p{L}{4}/u.test(t)) || /(^| )(En|De|Del|La|Las|Los|Y|Para|Con) /.test(t))) return t; return t.toLocaleLowerCase('es-CL').split(' ').map((p, i) => (i > 0 && CONECTORES.has(p) ? p : p.replace(/\p{L}/u, (c) => c.toLocaleUpperCase('es-CL')))).join(' '); };
+const textoCarrera = (v) => { const t = typeof v === 'string' ? v : v && typeof v === 'object' ? v.nombre || v.label || v.texto || v.name || '' : ''; return /\[object|^undefined$|^null$/i.test(String(t)) ? '' : arreglarCarrera(String(t).trim()); };
 function urlAdmisionGo(lead) {
   const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: textoCarrera(lead.carrera), mes_interes: lead.mes_interes || '', anio_interes: lead.anio_interes || '', tipo: 'seguimiento', canal: lead.canal || 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
   // Recorrido de la base: plantilla elegida y preparación automática (sin enviar).
@@ -245,7 +248,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   // «No contactar» (Eduardo, 23-12-2026): quien pidió la baja nunca vuelve a recibir mensajes de la extensión.
   if (m?.tipo === 'st-envio-ext') { anotarEnvioExt(m); return false; }
   // Sincronizar ahora entre Edge y Chrome (30-12-2026).
-  if (m?.tipo === 'st-sincronizar') { sincronizarAhora().then((r) => respond?.(r)); return true; }
+  if (m?.tipo === 'st-sincronizar') { sincronizarAhora(true).then((r) => respond?.(r)); return true; }
   // MÍMIR (fuente secundaria): ficha comercial de cada carrera Sede Online, para el contexto de IA de AdmisionGo.
   // Se lee el catálogo que trae la página (script id="catalog") y se guarda 24 h en este computador.
   if (m?.tipo === 'st-mimir') {

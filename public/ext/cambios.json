@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.181",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "La sincronización entre Edge y Chrome ya no corre sola: se hace al presionar «Actualizar aplicación» en AdmisionGo. Así la navegación no se pone lenta.",
+        "Los nombres de carrera que llegan del CRM con mayúsculas después de las tildes («TéCnico En EducacióN») ahora se escriben bien."
+      ]
+    },
+    {
       "version": "3.0.180",
       "fecha": "2026-12-30",
       "cambios": [

@@ -262,6 +262,9 @@ export async function sincronizarAhora(forzar = false) {
 }
 
 export function iniciarSincronizacion() {
+  // 30-12-2026: sincronización solo a mano (botón «⟳ Sincronizar navegadores» de AdmisionGo). Se apaga la alarma.
+  chrome.alarms?.clear('st-sincronizar');
+  if (globalThis.__stSyncManual !== false) return;
   chrome.alarms?.create('st-sincronizar', { periodInMinutes: 1 });
   chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-sincronizar') sincronizarAhora(); });
   // Un cambio de verdad aquí (envío, tipificación, baja) se comparte a los pocos segundos, sin esperar la vuelta.
