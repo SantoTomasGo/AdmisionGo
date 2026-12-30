@@ -257,3 +257,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.261) Edge y Chrome se sincronizan solo al presionar «Actualizar aplicación» (ya no corre sola, por la lentitud). Las carreras con tildes mal escritas desde el CRM se muestran bien. El botón de WhatsApp del correo se ve como el oficial.
 - (Web 2.13.262) El botón «Escríbeme por WhatsApp» del correo usa el diseño que eligió Eduardo (píldora verde con el logo de WhatsApp y flecha).
 - (Web 2.13.263) La promoción parte desactivada; el correo trae saludo y presentación; no se escribe «Te adjunto la ficha de la carrera (imagen)». «Masivo Jeannette»: beca aprobada, la explica el ejecutivo con la beca vigente.
+- (Web 2.13.264) En Seguimiento, el filtro «Me escribieron» junta a todos los que alguna vez escribieron; su masivo los retoma con un mensaje sugerido o uno propio.

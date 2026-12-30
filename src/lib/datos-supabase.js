@@ -53,6 +53,7 @@ export const interacciones = {
   de: (postulanteId) => q(supabase.from('interacciones').select('*').eq('postulante_id', postulanteId).order('created_at', { ascending: false })),
   recientes: () => q(supabase.from('interacciones').select('*, postulantes(nombre)').order('created_at', { ascending: false }).limit(15)),
   conteos: async () => { const l = await q(supabase.from('interacciones').select('postulante_id').limit(5000)); const m = {}; for (const i of l) m[i.postulante_id] = (m[i.postulante_id] ?? 0) + 1; return m; },
+  escribieron: async () => { const l = await q(supabase.from('interacciones').select('postulante_id, asunto, created_at').order('created_at', { ascending: false }).limit(5000)); const m = {}; for (const i of l) if (/cliente escribi|te escribi|respondi[oó] el cliente|mensaje del cliente/i.test(i.asunto || '')) m[i.postulante_id] ??= i.created_at; return m; },
   ultimas: async () => { const l = await q(supabase.from('interacciones').select('id, postulante_id, canal, tipo, asunto, created_at').order('created_at', { ascending: false }).limit(2000)); const m = {}; for (const i of l) m[i.postulante_id] ??= i; return m; },
   registrar: (i) => q(supabase.from('interacciones').insert(i).select().single()),
   todas: async () => (await q(supabase.from('interacciones').select('*, postulantes(id, nombre, telefono, email)').order('created_at', { ascending: false }).limit(3000))).map((i) => ({ ...i, postulante: i.postulantes ?? null })),

@@ -288,6 +288,8 @@ export const interacciones = {
   recientes: () => r([...cargar().interacciones].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 15).map((i) => ({ ...i, postulantes: nombreDe(i.postulante_id) }))),
   // Última gestión de cada postulante (para la planilla de seguimiento).
   conteos: () => { const m = {}; for (const i of cargar().interacciones) m[i.postulante_id] = (m[i.postulante_id] ?? 0) + 1; return r(m); },
+  // Clientes que alguna vez te escribieron: fecha de su último mensaje (filtro «Me escribieron», 30-12-2026).
+  escribieron: () => { const m = {}; for (const i of cargar().interacciones) if (i.entrante || /cliente escribi|te escribi|respondi[oó] el cliente|mensaje del cliente/i.test(i.asunto || '')) { if (!m[i.postulante_id] || i.created_at > m[i.postulante_id]) m[i.postulante_id] = i.created_at; } return r(m); },
   ultimas: () => { const m = {}; for (const i of cargar().interacciones) if (!m[i.postulante_id] || i.created_at > m[i.postulante_id].created_at) m[i.postulante_id] = i; return r(m); },
   registrar: (i) => { const x = upsert('interacciones', i, { owner: 'local' }); avisarCambio(); return x; },
   // Todas las gestiones con el nombre del postulante (vista «Actividad»).

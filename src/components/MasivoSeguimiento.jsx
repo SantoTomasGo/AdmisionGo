@@ -17,6 +17,9 @@ export default function MasivoSeguimiento({ lista = [], ctx = 'todos', abiertoIn
   const [max, setMax] = useState(30);
   const [estado, setEstado] = useState('');
   const [ejemplo, setEjemplo] = useState(0);
+  // Mensaje propio (Eduardo, 30-12-2026): si lo escribes, va ese a todos, con {nombre} y {carrera} de cada uno.
+  const [propio, setPropio] = useState('');
+  const [usarPropio, setUsarPropio] = useState(false);
   useEffect(() => { setAbierto(abiertoInicial); }, [abiertoInicial, ctx]);
   const titulo = (CONTEXTOS[ctx] || CONTEXTOS.todos).titulo;
   const [rev, setRev] = useState(0);
@@ -31,10 +34,16 @@ export default function MasivoSeguimiento({ lista = [], ctx = 'todos', abiertoIn
     window.addEventListener('message', m); return () => window.removeEventListener('message', m);
   }, []);
   if (!lista.length || ctx === 'todos') return null;
+  const textoPara = (p) => {
+    if (!usarPropio || !propio.trim()) return mensajeSeguimiento(p, ctx, { ejecutivo, promo: promoGuardada() });
+    const nom = String(p.nombre || '').trim().split(/\s+/)[0] || '';
+    const car = p.carreras?.nombre || p.carrera_texto || 'la carrera que te interesa';
+    return propio.replace(/\{nombre\}/gi, nom ? nom[0].toUpperCase() + nom.slice(1).toLowerCase() : '').replace(/\{carrera\}/gi, car).replace(/ +,/g, ',');
+  };
   const iniciar = () => {
     if (!elegidos.length) return;
     if (!window.confirm(`Masivo de seguimiento · ${titulo}\n\n${elegidos.length} clientes por ${MEDIOS.find(([m]) => m === medio)[1]}. La extensión busca a cada uno en el CRM, envía su mensaje y lo tipifica.\n\n¿Comenzar?`)) return;
-    const items = elegidos.map((p) => { const t = mensajeSeguimiento(p, ctx, { ejecutivo, promo: promoGuardada() }); return { nombre: p.nombre, telefono: p.telefono, email: p.email || '', carrera: p.carreras?.nombre || p.carrera_texto || '', textoFinal: t, textoCorreo: t, medio, origen: 'seguimiento' }; });
+    const items = elegidos.map((p) => { const t = textoPara(p); return { nombre: p.nombre, telefono: p.telefono, email: p.email || '', carrera: p.carreras?.nombre || p.carrera_texto || '', textoFinal: t, textoCorreo: t, medio, origen: 'seguimiento' }; });
     window.postMessage({ fuente: 'admision-st', tipo: 'cola-wsp-agregar', items, reemplazar: true }, '*');
     marcarEnviados(items.map((x) => x.telefono)); setRev((n) => n + 1); // no se repiten en otro filtro
     setTimeout(() => window.postMessage({ fuente: 'admision-st', tipo: 'cola-wsp-enviar', telefonos: items.map((x) => x.telefono), directo: true, titulo }, '*'), 600);
@@ -44,8 +53,8 @@ export default function MasivoSeguimiento({ lista = [], ctx = 'todos', abiertoIn
   return (
     <section className={`ms ${abierto ? 'on' : ''}`}>
       <div className="ms-cab">
-        <div><b>Masivo de seguimiento · {titulo}</b><span>{van.length} de {lista.length} clientes van{motivos.length ? ` · se saltan: ${motivos.join(', ')}` : ''}</span></div>
-        <button type="button" className="btn pri" onClick={() => setAbierto(!abierto)}>{abierto ? 'Ocultar' : '▶ Gestionar este filtro en masivo'}</button>
+        <div><b>Masivo · {titulo}</b><span>{van.length} de {lista.length} clientes van{motivos.length ? ` · se saltan: ${motivos.join(', ')}` : ''}</span></div>
+        <button type="button" className="btn pri" onClick={() => setAbierto(!abierto)}>{abierto ? 'Cerrar' : `Escribir a estos ${van.length} clientes`}</button>
       </div>
       {abierto && (
         <div className="ms-cuerpo">
@@ -54,17 +63,23 @@ export default function MasivoSeguimiento({ lista = [], ctx = 'todos', abiertoIn
             <label><small>Cuántos clientes</small><input type="number" min="1" max={van.length || 1} value={max} onChange={(e) => setMax(e.target.value)} /></label>
             <div className="ms-nota">WhatsApp Web: máximo 30 por día, ritmo humano y alto ante cualquier aviso. Siempre se tipifica cada cliente en el CRM.</div>
           </div>
+          <div className="ms-msg">
+            <small>Mensaje</small>
+            <div className="ms-seg"><button type="button" className={!usarPropio ? 'on' : ''} onClick={() => setUsarPropio(false)}>Usar el mensaje sugerido</button><button type="button" className={usarPropio ? 'on' : ''} onClick={() => setUsarPropio(true)}>Escribir mi propio mensaje</button></div>
+            {usarPropio && <textarea rows={5} value={propio} onChange={(e) => setPropio(e.target.value)} placeholder={'Hola {nombre}, soy ' + (ejecutivo || 'tu ejecutivo') + ', de *Santo Tomás*. Te escribo por {carrera}…'} />}
+            {usarPropio && <small className="suave">Escribe {'{nombre}'} y {'{carrera}'}: se cambian por los de cada cliente. Usa *texto* para negrita.</small>}
+          </div>
           {muestra && (
             <div className="ms-ej">
-              <div className="ms-ej-cab"><small>Mensaje para <b>{muestra.nombre}</b> ({muestra.carreras?.nombre || muestra.carrera_texto || 'sin carrera'})</small><button type="button" className="lnk" onClick={() => setEjemplo((n) => n + 1)}>Ver otro ejemplo</button></div>
-              <div className="at-burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(mensajeSeguimiento(muestra, ctx, { ejecutivo, promo: promoGuardada() })) }} />
-              <small className="suave">Cada cliente recibe su mensaje con su nombre, su carrera, los valores con la promoción vigente y el plazo.</small>
+              <div className="ms-ej-cab"><small>Mensaje para <b>{muestra.nombre}</b> ({muestra.carreras?.nombre || muestra.carrera_texto || 'sin carrera'})</small><button type="button" className="lnk" onClick={() => setEjemplo((n) => n + 1)}>Ver el de otro cliente</button></div>
+              <div className="at-burbuja" dangerouslySetInnerHTML={{ __html: vistaWsp(textoPara(muestra)) }} />
+              <small className="suave">{usarPropio ? 'Así le llega a este cliente. Revisa otro para confirmar.' : 'Cada cliente recibe su mensaje con su nombre y su carrera.'}</small>
             </div>
           )}
           <div className="ms-pie">
             {!hayExt && <span className="ms-aviso">Necesitas la extensión instalada (Mi cuenta → Instalar la extensión) y la pestaña del CRM abierta.</span>}
             {estado && <span className="ms-estado">{estado}</span>}
-            <button type="button" className="btn pri" disabled={!elegidos.length || !hayExt} onClick={iniciar}>▶ Iniciar masivo de seguimiento ({elegidos.length})</button>
+            <button type="button" className="btn pri" disabled={!elegidos.length || !hayExt} onClick={iniciar}>▶ Enviar y tipificar a {elegidos.length} clientes</button>
           </div>
         </div>
       )}

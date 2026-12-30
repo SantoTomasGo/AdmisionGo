@@ -20,6 +20,7 @@ const AGENDA = [
   ['semana', 'Próximos 7 días'],
   ['sin_fecha', 'Sin fecha'],
   ['duplicado', 'Duplicados'],
+  ['escribio', 'Me escribieron'],
 ];
 const ORDEN = [
   ['agenda', 'Próximo contacto'],
@@ -33,7 +34,7 @@ export default function Postulantes() {
   const { avisar } = useApp();
   const [params, setParams] = useSearchParams();
   const [lista, setLista] = useState(null);
-  const [ultimas, setUltimas] = useState({});
+  const [ultimas, setUltimas] = useState({}); const [escribieron, setEscribieron] = useState({});
   const [conteos, setConteos] = useState({});
   const [abierto, setAbierto] = useState(null); // postulante con el historial desplegado
   const [q, setQ] = useState('');
@@ -43,7 +44,7 @@ export default function Postulantes() {
   const orden = params.get('orden') ?? 'agenda';
   const fijar = (k, v) => { const n = new URLSearchParams(params); if (v) n.set(k, v); else n.delete(k); setParams(n, { replace: true }); };
 
-  const cargar = () => Promise.all([postulantes.lista(), interacciones.ultimas(), interacciones.conteos()]).then(([l, u, c]) => { setLista(l); setUltimas(u); setConteos(c); });
+  const cargar = () => Promise.all([postulantes.lista(), interacciones.ultimas(), interacciones.conteos(), interacciones.escribieron?.() ?? {}]).then(([l, u, c, e]) => { setLista(l); setUltimas(u); setConteos(c); setEscribieron(e || {}); });
   useEffect(() => { cargar(); }, []);
 
   // Duplicados: mismo teléfono (últimos 9 dígitos), RUT o correo en más de una fila.
@@ -63,10 +64,10 @@ export default function Postulantes() {
     }
     return d;
   }, [lista]);
-  const filas = useMemo(() => (lista ?? []).map((p) => ({ ...p, ultima: ultimas[p.id] ?? null, urg: urgencia(p), dup: duplicados[p.id] ?? null })), [lista, ultimas, duplicados]);
+  const filas = useMemo(() => (lista ?? []).map((p) => ({ ...p, ultima: ultimas[p.id] ?? null, urg: urgencia(p), dup: duplicados[p.id] ?? null, escribio: escribieron[p.id] ?? null })), [lista, ultimas, duplicados, escribieron]);
   const cuenta = useMemo(() => {
     const c = { todos: filas.length };
-    for (const p of filas) { c[p.urg] = (c[p.urg] ?? 0) + 1; if (p.dup) c.duplicado = (c.duplicado ?? 0) + 1; c[`e:${p.estado ?? 'nuevo'}`] = (c[`e:${p.estado ?? 'nuevo'}`] ?? 0) + 1; }
+    for (const p of filas) { c[p.urg] = (c[p.urg] ?? 0) + 1; if (p.dup) c.duplicado = (c.duplicado ?? 0) + 1; if (p.escribio) c.escribio = (c.escribio ?? 0) + 1; c[`e:${p.estado ?? 'nuevo'}`] = (c[`e:${p.estado ?? 'nuevo'}`] ?? 0) + 1; }
     c.semana = (c.semana ?? 0) + (c.hoy ?? 0);
     return c;
   }, [filas]);
@@ -74,7 +75,7 @@ export default function Postulantes() {
   const filtrados = useMemo(() => {
     const n = normalizarTexto(q).trim();
     const d = busquedaTelefono(q) || n.replace(/\D/g, '');
-    const ok = filas.filter((p) => (agenda === 'todos' || p.urg === agenda || (agenda === 'semana' && p.urg === 'hoy') || (agenda === 'duplicado' && p.dup))
+    const ok = filas.filter((p) => (agenda === 'todos' || p.urg === agenda || (agenda === 'semana' && p.urg === 'hoy') || (agenda === 'duplicado' && p.dup) || (agenda === 'escribio' && p.escribio))
       && (!etapa || (p.estado ?? 'nuevo') === etapa)
       && (!inst || p.carreras?.institucion === inst)
       && (!n || normalizarTexto(`${p.nombre} ${p.email ?? ''} ${p.carreras?.nombre ?? ''} ${p.observaciones ?? ''} ${p.ultima?.asunto ?? ''}`).includes(n) || (d.length > 3 && `${p.rut ?? ''}${p.telefono ?? ''}`.replace(/\D/g, '').includes(d))));

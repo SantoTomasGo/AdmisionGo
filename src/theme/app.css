@@ -1033,3 +1033,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .mp-lista label { display: flex; gap: 8px; align-items: center; font-size: 13.5px; cursor: pointer; }
 .mp-lista span { color: #4b6b66; font-size: 12.5px; }
 .aw-botones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Masivo: elegir mensaje sugerido o propio (30-12-2026) */
+.ms-msg { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.ms-msg textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--borde, #cfd8d6); border-radius: 8px; resize: vertical; }

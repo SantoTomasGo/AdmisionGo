@@ -22,6 +22,7 @@ export const CONTEXTOS = {
   hoy: { titulo: 'Para hoy', apertura: (c) => `te escribo como quedamos, por ${c}.` },
   semana: { titulo: 'Próximos 7 días', apertura: (c) => `te escribo para seguir con tu postulación a ${c}.` },
   sin_fecha: { titulo: 'Sin fecha', apertura: (c) => `retomo tu consulta por ${c}.` },
+  escribio: { titulo: 'Me escribieron', apertura: (c) => `hace un tiempo me escribiste consultando por ${c} y quiero retomar tu consulta.` },
   todos: { titulo: 'Todos', apertura: (c) => `te escribo por ${c}.` },
 };
 // El contexto de la etapa manda sobre el de la agenda (es más específico).
@@ -34,6 +35,10 @@ export function mensajeSeguimiento(p, ctx = 'todos', { ejecutivo = '', promo = t
   const v = v0 && !promo ? { ...v0, pct: 0 } : v0;
   const yo = ejecutivo ? `soy *${ejecutivo}*, ejecutivo de Admisión de *Santo Tomás Online*` : 'te escribe Admisión de *Santo Tomás Online*';
   const l = [`Hola${nom ? ` ${nom}` : ''}, ${yo}.`];
+  if (!carrera && ctx === 'escribio') {
+    l.push(`Hace un tiempo me escribiste consultando por estudiar online. ¿Sigues con esa idea? Cuéntame qué carrera te interesa y te envío sus valores${promo ? ' con la promoción vigente' : ''}.`);
+    return l.join('\n\n');
+  }
   if (!carrera) {
     l.push(`¿Sigues interesado en estudiar una carrera online? Cuéntame cuál te interesa y te envío sus valores${promo ? ' con la promoción vigente' : ''}.`);
     return l.join('\n\n');
@@ -96,6 +101,7 @@ export function planSeguimiento(filas = []) {
     { id: 'interesado', etapa: 'interesado', titulo: 'Interesados', motivo: 'Mostraron interés: dales los valores con promoción.', n: n((p) => p.estado === 'interesado') },
     { id: 'hoy', agenda: 'hoy', titulo: 'Para hoy', motivo: 'Les prometiste contacto hoy.', n: n((p) => p.urg === 'hoy') },
     { id: 'vencido', agenda: 'vencido', titulo: 'Atrasados', motivo: 'Se te pasó la fecha: reitera antes de que se enfríen.', n: n((p) => p.urg === 'vencido') },
+    { id: 'escribio', agenda: 'escribio', titulo: 'Me escribieron', motivo: 'Alguna vez te escribieron: ya conversaron contigo, retómalos.', n: n((p) => Boolean(p.escribio)) },
     { id: 'sin_respuesta', etapa: 'sin_respuesta', titulo: 'No contesta', motivo: 'Un último intento por otro medio (correo).', n: n((p) => p.estado === 'sin_respuesta' && urg(p)) },
   ].filter((x) => x.n > 0);
 }
