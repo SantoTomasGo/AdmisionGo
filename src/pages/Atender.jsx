@@ -872,12 +872,33 @@ export default function Atender() {
       {medios.web && medios.correo && botonTodo}
     </div>
   );
+  // 30-12-2026 (Eduardo: «antes esos tenían un check»): en la pantalla que abre el CRM / el flujo del masivo
+  // (auto=1) las pestañas vuelven a tener su check, que mete o saca ese medio de la configuración del masivo.
+  // Se guarda al tiro en la extensión y vale para el próximo «Iniciar masivo» (el que ya corre no cambia).
+  const autoPc = !celular && params.get('auto') === '1';
+  const alternarMasivo = async (k) => {
+    const r = await pedirRecorrido('leer-config');
+    if (r.error) return avisar(r.error);
+    const base = r.config || {};
+    const c = { ...base, [k]: !base[k] };
+    if (!c.gWeb && !c.gCorreo && !c.gCrm) return avisar('El masivo necesita al menos un medio: deja marcado WhatsApp Web o correo.');
+    if (!c.gWeb) c.wspCola = false;
+    const w = await pedirRecorrido('guardar', c);
+    if (w.error) return avisar(w.error);
+    setMasivoCfg(c);
+    avisar(`Masivo: ${k === 'gWeb' ? 'WhatsApp Web' : 'correo'} ${c[k] ? 'incluido' : 'quitado'}. Vale para el próximo «Iniciar masivo».`);
+  };
+  const checkMasivo = (k, t) => autoPc && (
+    <input type="checkbox" className="at-canal-check" checked={Boolean(masivoCfg?.[k])} disabled={!masivoCfg}
+      aria-label={`Incluir ${t} en el masivo`} title={masivoCfg ? `Marcado: el masivo envía por ${t}. Desmarcado: no lo usa.` : 'Leyendo la configuración del masivo desde la extensión…'}
+      onClick={(e) => e.stopPropagation()} onChange={() => alternarMasivo(k)} />
+  );
   const canales = (celular || params.get('auto') === '1') && (
     // Nivel 1 (23-12-2026, Eduardo): dos categorías grandes, WhatsApp y Correo. Las opciones de cada una van debajo.
     // Desde el 29-12-2026 solo aparecen los medios elegidos en el paso 1.
     <div className="at-canales-principal" role="tablist" aria-label="Canal de envío">
-      {(medios.web || celular || params.get('auto') === '1') && <button type="button" role="tab" aria-selected={canal === 'whatsapp'} className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}><Icono n="whatsapp" t={19} /> WhatsApp Web</button>}
-      {(medios.correo || celular || params.get('auto') === '1') && <button type="button" role="tab" aria-selected={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}><Icono n="correo" t={19} /> Correo</button>}
+      {(medios.web || celular || params.get('auto') === '1') && <button type="button" role="tab" aria-selected={canal === 'whatsapp'} className={canal === 'whatsapp' ? 'on' : ''} onClick={() => setCanal('whatsapp')}>{checkMasivo('gWeb', 'WhatsApp Web')}<Icono n="whatsapp" t={19} /> WhatsApp Web</button>}
+      {(medios.correo || celular || params.get('auto') === '1') && <button type="button" role="tab" aria-selected={canal === 'outlook'} className={canal === 'outlook' ? 'on' : ''} onClick={() => setCanal('outlook')}>{checkMasivo('gCorreo', 'correo')}<Icono n="correo" t={19} /> Correo</button>}
       {medios.web && medios.correo && botonTodo}
     </div>
   );

@@ -497,3 +497,7 @@ div.at-aviso button { padding: 3px 10px; border: 1px solid var(--marca-acento); 
 /* «💾 Guardar para masivos» junto a Enviar (30-12-2026). */
 .at-guardar-masivo { border: 1px solid #008272; color: #004F45; background: #fff; font-weight: 600; }
 .at-guardar-masivo.on { background: #E3F1EE; border-color: #009C88; color: #00594e; }
+
+/* Check del masivo en las pestañas de la pantalla auto (30-12-2026) */
+.at-canales-principal .at-canal-check { margin: 0 2px 0 0; width: 16px; height: 16px; accent-color: #004F45; cursor: pointer; }
+.at-canales-principal button.on .at-canal-check { accent-color: #fff; }
