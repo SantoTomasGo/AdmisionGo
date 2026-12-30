@@ -70,7 +70,8 @@ const ENTRANTE = /cliente escribi|te escribi|respondi[oó] el cliente|mensaje de
 // Quiénes entran: con teléfono (y correo si es por correo), sin baja, sin etapa cerrada, sin repetir, y sin
 // contacto tuyo en los últimos días (si el cliente te escribió, sí entra: hay que responderle).
 // Devuelve la lista y cuántos se saltan por cada motivo.
-export function candidatos(lista = [], { medio = 'web', noContactar = {}, dias = DIAS_SIN_REPETIR, ahora = Date.now() } = {}) {
+// incluirRecientes (Eduardo, 30-12-2026): el ejecutivo puede decidir volver a escribir a los ya contactados.
+export function candidatos(lista = [], { medio = 'web', noContactar = {}, dias = DIAS_SIN_REPETIR, ahora = Date.now(), incluirRecientes = false } = {}) {
   const vistos = new Set(); const env = enviadosSeguimiento();
   const saltados = { cerrado: 0, baja: 0, sinDato: 0, repetido: 0, reciente: 0 };
   const lim = ahora - dias * 86400000;
@@ -83,7 +84,7 @@ export function candidatos(lista = [], { medio = 'web', noContactar = {}, dias =
     if (vistos.has(t)) { saltados.repetido += 1; return false; }
     vistos.add(t);
     const u = p.ultima; const fu = u?.created_at ? +new Date(u.created_at) : 0;
-    if ((env[t] && env[t] > lim) || (fu > lim && !ENTRANTE.test(u.asunto || ''))) { saltados.reciente += 1; return false; }
+    if (((env[t] && env[t] > lim) || (fu > lim && !ENTRANTE.test(u.asunto || ''))) && !incluirRecientes) { saltados.reciente += 1; return false; }
     return true;
   });
   return { van, saltados };

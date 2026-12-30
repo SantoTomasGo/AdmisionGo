@@ -23,7 +23,9 @@ export default function MasivoSeguimiento({ lista = [], ctx = 'todos', abiertoIn
   useEffect(() => { setAbierto(abiertoInicial); }, [abiertoInicial, ctx]);
   const titulo = (CONTEXTOS[ctx] || CONTEXTOS.todos).titulo;
   const [rev, setRev] = useState(0);
-  const { van, saltados } = useMemo(() => candidatos(lista, { medio }), [lista, medio, rev]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Por defecto se saltan los contactados en los últimos días; el ejecutivo puede incluirlos (30-12-2026).
+  const [incluirRecientes, setIncluirRecientes] = useState(false);
+  const { van, saltados } = useMemo(() => candidatos(lista, { medio, incluirRecientes }), [lista, medio, rev, incluirRecientes]); // eslint-disable-line react-hooks/exhaustive-deps
   const motivos = [saltados.reciente && `${saltados.reciente} ya contactados en los últimos ${DIAS_SIN_REPETIR} días`, saltados.repetido && `${saltados.repetido} repetidos`, saltados.sinDato && `${saltados.sinDato} sin ${medio === 'correo' ? 'teléfono o correo' : 'teléfono'}`, saltados.baja && `${saltados.baja} pidieron la baja`, saltados.cerrado && `${saltados.cerrado} cerrados`].filter(Boolean);
   const elegidos = van.slice(0, Math.max(1, Number(max) || 1));
   const ejecutivo = perfil?.nombre || '';
@@ -61,6 +63,7 @@ export default function MasivoSeguimiento({ lista = [], ctx = 'todos', abiertoIn
           <div className="ms-opc">
             <div><small>Medio</small><div className="ms-seg">{MEDIOS.map(([m, t]) => <button key={m} type="button" className={medio === m ? 'on' : ''} onClick={() => setMedio(m)}>{t}</button>)}</div></div>
             <label><small>Cuántos clientes</small><input type="number" min="1" max={van.length || 1} value={max} onChange={(e) => setMax(e.target.value)} /></label>
+            {(saltados.reciente > 0 || incluirRecientes) && <label className="ms-check"><input type="checkbox" checked={incluirRecientes} onChange={(e) => setIncluirRecientes(e.target.checked)} /> Incluir también a los ya contactados en los últimos {DIAS_SIN_REPETIR} días{saltados.reciente ? ` (${saltados.reciente})` : ''}</label>}
             <div className="ms-nota">WhatsApp Web: máximo 30 por día, ritmo humano y alto ante cualquier aviso. Siempre se tipifica cada cliente en el CRM.</div>
           </div>
           <div className="ms-msg">

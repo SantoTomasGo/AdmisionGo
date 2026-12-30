@@ -262,3 +262,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Extensión 3.0.183) La cápsula muestra el nombre del masivo y el conteo «3 de 41» con barra de avance.
 - (Web 2.13.266) El botón de WhatsApp del correo va incrustado: se ve también en el Outlook de escritorio.
 - (Web 2.13.267) Los correos invitan a escribir en vez de decir «Te adjunto la malla», y se ven bien en el celular.
+- (Web 2.13.268) Masivo de Postulantes: check para incluir también a los ya contactados en los últimos 3 días.
