@@ -159,6 +159,7 @@ function urlAdmisionGo(lead) {
   const query = new URLSearchParams({ nombre: lead.nombre || '', telefono: lead.telefono || '', email: lead.email || '', programa: textoCarrera(lead.carrera), mes_interes: lead.mes_interes || '', anio_interes: lead.anio_interes || '', tipo: 'seguimiento', canal: lead.canal || 'whatsapp', remarketing: '1', flujo: lead.flujo || '' });
   // Recorrido de la base: plantilla elegida y preparación automática (sin enviar).
   if (lead.plantilla) query.set('plantilla', lead.plantilla);
+  if (lead.promo != null) query.set('promo', lead.promo ? '1' : '0'); // la promoción con que partió ese masivo
   if (lead.auto) query.set('auto', '1');
   // Cotización pedida desde AdmisionGo Móvil: se arma como propuesta (cotizador) con el descuento elegido.
   if (lead.tipo) { query.set('tipo', lead.tipo); query.delete('remarketing'); }

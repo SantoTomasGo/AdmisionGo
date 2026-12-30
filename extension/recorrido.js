@@ -361,7 +361,7 @@
     const desde = Date.now();
     // Autoriza a whatsapp.js a presionar Enviar solo para este número y por 4 minutos.
     await guardar('admisiongoEnvioAuto', { telefono: lead.telefono, hasta: Date.now() + 4 * 60000 });
-    abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true, ...((plMasivo || config).plantillaWsp && !lead.plantilla && !lead.adjunto ? { plantilla: (plMasivo || config).plantillaWsp } : {}) });
+    abrirAdmisionGo({ ...lead, canal: 'whatsapp', auto: true, ...((plMasivo || config).plantillaWsp && !lead.plantilla && !lead.adjunto ? { plantilla: (plMasivo || config).plantillaWsp } : {}), ...(lead.promo == null && plMasivo?.promo != null ? { promo: plMasivo.promo } : {}) });
     log('WhatsApp Web', `${lead.nombre}: preparando y enviando…`);
     const sinWsp = async () => { const s = await leer('admisiongoSinWhatsApp', null); return s && s.fecha >= desde && s.telefono.slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? 'sinwsp' : false; };
     const noPudo = async () => { const f = await leer('admisiongoAutoFalla', null); return f && f.fecha >= desde && String(f.telefono || '').replace(/\D/g, '').slice(-9) === String(lead.telefono).replace(/\D/g, '').slice(-9) ? { falla: f.motivo } : false; };
@@ -382,7 +382,7 @@
     const desde = Date.now();
     // Con Outlook web activo en AdmisionGo, owa.js envía solo a este destinatario (5 minutos).
     await guardar('admisiongoCorreoAuto', { email: lead.email, hasta: Date.now() + 5 * 60000 });
-    abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true, owa: true, ...((plMasivo || config).plantillaCorreo ? { plantilla: (plMasivo || config).plantillaCorreo } : {}) });
+    abrirAdmisionGo({ ...lead, canal: 'outlook', auto: true, owa: true, ...((plMasivo || config).plantillaCorreo ? { plantilla: (plMasivo || config).plantillaCorreo } : {}), ...(lead.promo == null && plMasivo?.promo != null ? { promo: plMasivo.promo } : {}) });
     log('correo', `${lead.nombre}: preparando el correo (Outlook web lo envía solo; en Outlook de escritorio, preséntalo tú)`);
     const noPudo = async () => { const f = await leer('admisiongoAutoFalla', null); return f && f.fecha >= desde && f.email && String(f.email).toLowerCase() === String(lead.email).toLowerCase() ? { falla: f.motivo } : false; };
     const r = await esperarO(async () => (await noPudo()) || envioNuevo(desde, 'correo', false)(), 5 * 60000, `correo de ${lead.nombre}`);
@@ -977,7 +977,7 @@
     if (remoto && !elegido.gWeb && !elegido.gCrm && !elegido.gCorreo) return { error: 'elige al menos un envío' };
     // La plantilla elegida en «Iniciar masivo» vale para este masivo; la fija se guarda en AdmisionGo (30-12-2026).
     const resto = { ...elegido }; const pW = resto.plantillaWsp, pC = resto.plantillaCorreo; for (const k of ['plantillaWsp', 'plantillaCorreo', 'nombrePlWsp', 'nombrePlCorreo']) delete resto[k];
-    plMasivo = { plantillaWsp: pW ?? config.plantillaWsp ?? '', plantillaCorreo: pC ?? config.plantillaCorreo ?? '' };
+    plMasivo = { plantillaWsp: pW ?? config.plantillaWsp ?? '', plantillaCorreo: pC ?? config.plantillaCorreo ?? '', promo: await leer('admisiongoPromoMensajes', true) };
     config = { ...config, ...resto };
     guardar('admisiongoRecorridoConfig', config);
     const base0 = plan().filter((x) => x.va).length;
@@ -1020,7 +1020,7 @@
         const eta = etaViva(res.inicio, n, Math.max(proy.total, n), proy.por);
         const paso = (t) => { log(`lead ${n}${deT} · ${lead.nombre}`, `${t}${eta ? ` · término estimado ${horaCorta(eta)}` : ''}`); publicarEstado({ proceso: 'Masivo', lead: lead.nombre, n, total: proy.total ? Math.max(proy.total, n) : 0, eta, paso: t }); };
         let contactado = false;
-        actual = { lead: copiaLead(lead), desde: Date.now(), hecho: {}, contactado: false, cfg: { gWeb: config.gWeb, wspCola: config.wspCola, gCrm: config.gCrm, gCorreo: config.gCorreo, cerrar: config.cerrar } };
+        actual = { lead: copiaLead(lead), desde: Date.now(), hecho: {}, contactado: false, cfg: { gWeb: config.gWeb, wspCola: config.wspCola, gCrm: config.gCrm, gCorreo: config.gCorreo, cerrar: config.cerrar, ...(plMasivo || {}) } };
         enCurso = actual;
         if (config.gWeb && config.wspCola) { const nc = await encolarWsp(lead); res.cola += 1; paso(`WhatsApp Web en cola para después (${nc} pendientes)`); await pausa(800); }
         else if (config.gWeb) { paso('WhatsApp Web'); const ok = await porWhatsAppWeb(lead); if (ok) res.web += 1; if (lead.sinWhatsApp) res.sinWsp += 1; contactado = ok || contactado; }
@@ -1108,6 +1108,8 @@
     const a = pendienteFlujo; if (!a || corriendo || flujoUnoEnCurso) { if (corriendo) log('error', 'el masivo sigue cortando su último paso: vuelve a presionar «Terminar flujo» en unos segundos'); return; }
     pendienteFlujo = null; flujoUnoEnCurso = true; detener = false; mostrarControles();
     const { lead, cfg, hecho } = a;
+    // Termina con la misma plantilla y promoción con que partió ese masivo (Eduardo, 30-12-2026).
+    const plAntes = plMasivo; if (cfg.plantillaWsp != null || cfg.plantillaCorreo != null) plMasivo = { plantillaWsp: cfg.plantillaWsp || '', plantillaCorreo: cfg.plantillaCorreo || '', promo: cfg.promo };
     const paso = (t) => { log(`terminando · ${lead.nombre}`, t); publicarEstado({ proceso: 'Terminar flujo', lead: lead.nombre, n: 1, paso: t }); };
     try {
       // ¿Alcanzó a salir algo justo antes de detener? Entonces no se repite (nunca dos mensajes iguales).
@@ -1131,7 +1133,7 @@
     } catch (err) {
       pendienteFlujo = a; log('error', `terminar flujo: ${err.message}`);
     } finally {
-      flujoUnoEnCurso = false; estadoExtra = {}; ponerPendiente(pendienteFlujo);
+      flujoUnoEnCurso = false; estadoExtra = {}; ponerPendiente(pendienteFlujo); plMasivo = plAntes;
     }
   }
 
@@ -1139,7 +1141,7 @@
   const ultimos9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
   async function encolarWsp(lead) {
     const cola = await leer('admisiongoColaWsp', []);
-    if (!cola.some((x) => ultimos9(x.telefono) === ultimos9(lead.telefono))) cola.push({ nombre: lead.nombre, telefono: lead.telefono, email: lead.email || '', carrera: lead.carrera || '', fecha: Date.now(), intentos: 0 });
+    if (!cola.some((x) => ultimos9(x.telefono) === ultimos9(lead.telefono))) cola.push({ nombre: lead.nombre, telefono: lead.telefono, email: lead.email || '', carrera: lead.carrera || '', fecha: Date.now(), intentos: 0, ...(plMasivo?.plantillaWsp || config.plantillaWsp ? { plantilla: plMasivo?.plantillaWsp || config.plantillaWsp } : {}), ...(plMasivo?.promo != null ? { promo: plMasivo.promo } : {}) }); // queda con la plantilla y la promoción de ese masivo
     await guardar('admisiongoColaWsp', cola);
     return cola.length;
   }
@@ -1271,7 +1273,8 @@
         const bajaCola = await bajaEnPanel();
         if (bajaCola) { await anotarBaja(lead, bajaCola); log('no contactar', `${item.nombre} pidió la baja («${bajaCola}»): lo saco de la cola sin escribirle`); await sacarDeCola(item); await cerrarPanel(); continue; }
         paso('WhatsApp Web');
-        if (item.plantilla) lead.plantilla = item.plantilla; // pedido desde AdmisionGo Móvil con su plantilla
+        if (item.plantilla) lead.plantilla = item.plantilla; // la plantilla con que se encoló (masivo o celular)
+        if (item.promo != null) lead.promo = item.promo; // y su promoción
         if (item.tipo) lead.tipo = item.tipo; // cotización: el PC la arma con el cotizador
         if (item.desc != null) lead.desc = item.desc;
         if (item.validez != null) lead.validez = item.validez; // 0 = sin caducidad

@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.180",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Los WhatsApp Web que un masivo deja en cola guardan la plantilla y la promoción de ese masivo. Al enviarlos después salen igual que los demás de ese grupo, aunque entretanto hayas cambiado la plantilla.",
+        "«Terminar flujo» completa al cliente a medias con la misma plantilla y promoción con que partió el masivo."
+      ]
+    },
+    {
       "version": "3.0.179",
       "fecha": "2026-12-30",
       "cambios": [

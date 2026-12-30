@@ -375,7 +375,9 @@ export default function Atender() {
   const campana = descuentoCampana(carrera?.nombre);
   // Promoción vigente (Eduardo, 29-12-2026): botón destacado que la incluye en el mensaje con su contexto y plazo.
   // La casilla de la promoción se recuerda (Eduardo, 29-12-2026: «quité la casilla del 35% y la puso igual»).
-  const promoOn = Boolean(campana?.porcentaje) && (cond.promo ?? promoGuardada()) !== false;
+  // ?promo=1/0: la promoción con que partió el masivo de ese cliente (WhatsApp pendientes, terminar flujo).
+  const promoUrl = params.get('promo');
+  const promoOn = Boolean(campana?.porcentaje) && (cond.promo ?? (promoUrl !== null ? promoUrl === '1' : promoGuardada())) !== false;
   // Activar la promoción limpia el % elegido a mano (en esta promo la cotización va en 0%); elegir otro % la desmarca.
   const ponerPromo = (v) => guardarPromo(v) || setCond((c) => ({ ...c, promo: v, ...(v ? { descArancel: String(campana?.porcentaje ?? '') } : Number(c.descArancel) === Number(campana?.porcentaje) ? { descArancel: '' } : {}) }));
   const descUrl = params.get('desc');
@@ -426,7 +428,7 @@ export default function Atender() {
   const falta = !cli.nombre.trim() ? 'el nombre del postulante (paso 1)' : faltaCarrera && editado === null ? 'elegir la carrera (paso 2)' : null;
   // Las plantillas deben salir completas y limpias. La frase libre solo corresponde
   // a propuestas; en los mensajes categorizados nunca se antepone texto heredado.
-  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn || (auto && plantillaActiva?.promo && campana?.porcentaje) ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
+  const gen = falta ? null : generar({ tipo, canal, postulante, carrera, valores, perfil, plantillas, condiciones: { ...cond, ...(promoOn || (auto && promoUrl !== '0' && plantillaActiva?.promo && campana?.porcentaje) ? { campana } : {}) }, mensaje: tipo === 'propuesta' ? frase : '', extra: { ...extra, plantilla_id: plantillaId } });
   const vacio = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
   const pendientes = (gen?.pide ?? []).filter((x) => !x.opcional && vacio(x.valor));
   // Nunca dejar enviar un mensaje con "[carrera]" sin completar.

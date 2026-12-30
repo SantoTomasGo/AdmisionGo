@@ -155,11 +155,14 @@
   });
   // Mensaje recordado por canal (Atender lo deja en localStorage): se copia a la extensión para que el CRM
   // muestre antes de cada masivo qué les llegará a los clientes (23-12-2026).
-  let vistaPrevia = ''; let listaPrevia = '';
+  let vistaPrevia = ''; let listaPrevia = ''; let promoPrevia = null;
   const copiarVista = () => {
     if (!vigente()) return;
     const v = { whatsapp: localStorage.getItem('st-admision-vista-whatsapp'), outlook: localStorage.getItem('st-admision-vista-outlook') };
     const pls = localStorage.getItem('st-admision-plantillas');
+    // «Incluir promoción» de AdmisionGo: el masivo lo anota en cada cliente en cola (30-12-2026).
+    const promo = localStorage.getItem('st-admision-promo-en-mensajes') !== '0';
+    if (promo !== promoPrevia) { promoPrevia = promo; chrome.storage.local.set({ admisiongoPromoMensajes: promo }).catch(() => {}); }
     if (pls && pls !== listaPrevia) { listaPrevia = pls; try { chrome.storage.local.set({ admisiongoListaPlantillas: JSON.parse(pls) }).catch(() => {}); } catch { /* lista inválida */ } }
     const firma = JSON.stringify(v);
     if (firma === vistaPrevia) return;
