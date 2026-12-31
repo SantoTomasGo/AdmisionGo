@@ -940,7 +940,8 @@
   let detenerResp = false;
   // soloEscribieron (31-12-2026, «responder a todos los que me escribieron, menos a los que les hablé hoy»): solo chats
   // donde el cliente escribió último y a los que no les escribiste hoy.
-  async function recorridoRespuestas({ max = 30, dias = 30, sinRespuestaDias = 2, origen = 'pc', soloEscribieron = false } = {}) {
+  const TOPE_ENVIO_SOLO = 30;
+  async function recorridoRespuestas({ max = 30, dias = 30, sinRespuestaDias = 2, origen = 'pc', soloEscribieron = false, enviarSolo = false } = {}) {
     if (respondiendo) return { error: 'ya hay un recorrido de respuestas en curso' };
     if (barriendo) return { error: 'hay un barrido en curso: el recorrido parte cuando termine' };
     if (await enEnvio()) return { error: 'hay un envío o un masivo en curso: el recorrido espera' };
@@ -950,7 +951,7 @@
     const inicio = Date.now();
     const limite = new Date(Date.now() - dias * 864e5);
     const items = []; const hechos = new Set();
-    const cuenta = () => ({ preparados: items.filter((i) => i.accion === 'preparado').length, bajas: items.filter((i) => i.clasificacion === 'baja').length, interesados: items.filter((i) => i.clasificacion === 'interesado').length, noInteresados: items.filter((i) => i.clasificacion === 'no interesado').length, sinRespuesta: items.filter((i) => i.clasificacion === 'sin respuesta').length, saltados: items.filter((i) => i.accion === 'saltado').length });
+    const cuenta = () => ({ preparados: items.filter((i) => i.accion === 'preparado').length, bajas: items.filter((i) => i.clasificacion === 'baja').length, interesados: items.filter((i) => i.clasificacion === 'interesado').length, noInteresados: items.filter((i) => i.clasificacion === 'no interesado').length, sinRespuesta: items.filter((i) => i.clasificacion === 'sin respuesta').length, saltados: items.filter((i) => i.accion === 'saltado').length, enviados: items.filter((i) => i.accion === 'enviado').length });
     const estado = (e, extra = {}) => chrome.storage.local.set({ admisiongoRecorridoResp: { estado: e, origen, inicio, fecha: Date.now(), max, ...cuenta(), items: items.slice(-200), ...extra } }).catch(() => {});
     await estado('respondiendo');
     show('✍ recorrido de respuestas', 'dejo escritas las respuestas; no envío nada');
@@ -1015,6 +1016,34 @@
           const r = await responderConIA({ categoria, silencioso: true }).catch((e) => ({ ok: false, motivo: e.message }));
           const clas = r.baja ? 'baja' : r.clasificacion || (respondioAlgunaVez ? 'interesado' : 'sin respuesta');
           items.push({ ...base, accion: r.ok ? 'preparado' : 'saltado', clasificacion: categoria && !r.baja ? (respondioAlgunaVez ? 'esperando' : 'sin respuesta') : clas, intencion: r.intencion || '', motor: r.motor || '', motivo: r.ok ? '' : r.motivo || '', avisos: r.avisos || [] });
+          // «Enviar solo» (Eduardo, 31-12-2026: «Sí, actívalo»): solo a quien escribió, con respuesta completa y sin avisos,
+          // interesado (nunca baja ni no interesado), con tope diario compartido con el masivo (30) y alto ante avisos.
+          if (enviarSolo && soloEscribieron && r.ok && !categoria && clas === 'interesado' && !(r.avisos || []).length) {
+            const hoyD = new Date().toLocaleDateString('sv-SE');
+            const { admisiongoWspDiario: dd = {} } = await chrome.storage.local.get('admisiongoWspDiario').catch(() => ({}));
+            const nHoy = dd.fecha === hoyD ? dd.n || 0 : 0;
+            const dialogos = Array.from(document.querySelectorAll('[role="dialog"], [data-animate-modal-popup="true"]')).map((e) => e.innerText || '').join(' ');
+            if (nHoy >= TOPE_ENVIO_SOLO) { items.at(-1).motivo = `quedó preparado: llegaste al tope de ${TOPE_ENVIO_SOLO} WhatsApp de hoy`; enviarSolo = false; }
+            else if (AVISO.test(dialogos)) { fin = true; motivo = 'WhatsApp muestra un aviso: dejé de enviar y no sigo'; items.at(-1).motivo = 'quedó preparado: WhatsApp muestra un aviso'; break; }
+            else {
+              await new Promise((res) => setTimeout(res, 3000 + Math.random() * 4000));
+              const okChat = mismoChat(d.titulo) && !bajaEnChat();
+              const bEnv = okChat ? botonEnviar() : null;
+              const cajaEnv = messageBox();
+              if (bEnv && cajaEnv && valueOf(cajaEnv).trim()) {
+                const textoEnv = valueOf(cajaEnv).trim();
+                bEnv.click();
+                const salio = await wait(() => { const b = messageBox(); return b && !valueOf(b).trim(); }, 8000, 300);
+                if (salio) {
+                  await chrome.storage.local.set({ admisiongoWspDiario: { ...(dd.fecha === hoyD ? dd : {}), fecha: hoyD, n: nHoy + 1, ultimo: Date.now() } }).catch(() => {});
+                  items.at(-1).accion = 'enviado';
+                  chrome.runtime.sendMessage({ tipo: 'st-wsp-respondido', telefono: dig, titulo: d.titulo, texto: textoEnv, ia: true, auto: true }).catch(() => {});
+                  show('✓ enviado solo', `${d.titulo}: anotado en AdmisionGo · se tipifica en el CRM`);
+                  await new Promise((res) => setTimeout(res, 20000 + Math.random() * 40000)); // pausa larga después de enviar
+                } else items.at(-1).motivo = 'quedó preparado: WhatsApp no confirmó el envío';
+              } else items.at(-1).motivo = 'quedó preparado: no encontré el botón Enviar';
+            }
+          }
           if (items.length % 3 === 0) await estado('respondiendo');
           show('✍ recorrido de respuestas', `${cuenta().preparados} respuestas listas para revisar`);
           await new Promise((res) => setTimeout(res, 4000 + Math.random() * 5000)); // ritmo humano

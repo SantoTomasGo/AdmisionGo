@@ -435,7 +435,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
         const tab = await platformTab().catch(() => null);
         if (!tab) return;
         const [base, hash = ''] = String(tab.url || '').split('#');
-        if (/^\/atender/.test(hash)) return;
+        if (/^\/atender/.test(hash) || m.auto) return; // envío automático: no se cambia de pestaña
         if (!/^\/whatsapp(\?.*)?$/.test(hash)) await chrome.tabs.update(tab.id, { url: `${base}#/whatsapp` }).catch(() => {});
         await mostrarTab(tab);
       }, 2500);

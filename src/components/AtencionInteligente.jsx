@@ -28,7 +28,7 @@ export default function AtencionInteligente() {
   }, []);
   if (!hayExtension()) return null;
   const corriendo = st?.estado === 'respondiendo' && Date.now() - (st.fecha || 0) < 10 * 60000;
-  const lanzar = async (soloEscribieron = false) => { avisar('Orden enviada al PC…'); const r = await pedir({ ahora: true, max: cfg?.max, sinRespuestaDias: cfg?.sinRespuestaDias, soloEscribieron }); avisar(r.error || r.msg || 'Recorrido iniciado.'); };
+  const lanzar = async (soloEscribieron = false) => { avisar('Orden enviada al PC…'); const r = await pedir({ ahora: true, max: cfg?.max, sinRespuestaDias: cfg?.sinRespuestaDias, soloEscribieron, enviarSolo: soloEscribieron && Boolean(cfg?.enviarSolo) }); avisar(r.error || r.msg || 'Recorrido iniciado.'); };
   const detener = async () => { const r = await pedir({ detener: true }); avisar(r.error || r.msg || 'Deteniendo.'); };
   const guardar = async (n) => { setCfg(n); const r = await pedir({ ...n }); avisar(r.error || r.msg); if (r.config) setCfg(r.config); };
   const items = st?.items || [];
@@ -52,7 +52,7 @@ export default function AtencionInteligente() {
         <p className={`ai-estado${corriendo ? ' vivo' : ''}`}>
           {corriendo ? 'En curso' : st.estado === 'error' ? 'Se detuvo con error' : 'Último recorrido'}
           {` · ${st.origen === 'celular' ? 'lanzado desde el celular' : st.origen === 'automático' ? 'programado' : 'lanzado desde el PC'} · ${hora(st.inicio)}${st.fin ? `–${hora(st.fin)}` : ''}`}
-          {` · ${st.preparados || 0} respuestas escritas · ${st.interesados || 0} interesados · ${st.noInteresados || 0} no interesados · ${st.bajas || 0} bajas · ${st.saltados || 0} saltados`}
+          {` · ${st.enviados ? `${st.enviados} enviadas solas · ` : ''}${st.preparados || 0} respuestas escritas · ${st.interesados || 0} interesados · ${st.noInteresados || 0} no interesados · ${st.bajas || 0} bajas · ${st.saltados || 0} saltados`}
           {st.motivo ? ` · ${st.motivo}` : ''}
         </p>
       )}
@@ -77,6 +77,7 @@ export default function AtencionInteligente() {
           <label>seguimiento si no contesta en <select value={cfg.sinRespuestaDias} onChange={(e) => guardar({ ...cfg, sinRespuestaDias: Number(e.target.value) })}>{[1, 2, 3, 5, 7].map((m) => <option key={m} value={m}>{m} {m === 1 ? 'día' : 'días'}</option>)}</select></label>
         </div>
       )}
+      <label className="ai-solo"><input type="checkbox" checked={Boolean(cfg?.enviarSolo)} onChange={(e) => guardar({ ...cfg, enviarSolo: e.target.checked, soloEscribieron: e.target.checked || Boolean(cfg?.soloEscribieron) })} /> <b>Enviar solo</b> en «Responder a los que me escribieron» y en el programado: AdmisionGo presiona Enviar cuando la respuesta está completa y el cliente está interesado. Máximo 30 WhatsApp al día (suma con el masivo); pausa larga entre envíos; se detiene si WhatsApp muestra un aviso. Lo dudoso queda preparado para ti.</label>
       <p className="ai-nota">Necesita el PC encendido con WhatsApp Web y AdmisionGo abiertos. Se pausa sola si estás usando WhatsApp o hay un masivo.</p>
     </section>
   );

@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.227",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Opción «Enviar solo» en la Atención inteligente (apagada por defecto): AdmisionGo presiona Enviar a los clientes que te escribieron, solo si la respuesta está completa y el cliente está interesado. Tope de 30 WhatsApp al día sumado al masivo, pausa larga entre envíos, alto ante avisos de WhatsApp, y queda anotado y se tipifica. Lo dudoso queda preparado."
+      ]
+    },
+    {
       "version": "3.0.226",
       "fecha": "2026-12-31",
       "cambios": [

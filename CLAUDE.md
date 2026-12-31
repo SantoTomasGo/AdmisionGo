@@ -14,6 +14,7 @@ Retoma SantoTomasGo/AdmisionGo leyendo este documento completo antes de modifica
 - No uses git reset --hard ni borres cambios sin autorización.
 - WhatsApp debe quedar preparado para revisión; nunca enviar automáticamente.
 - Excepción (decisión explícita de Eduardo, 22-12-2026): el recorrido automático de la bandeja del CRM sí presiona Enviar en WhatsApp Web y en la plantilla del WhatsApp del CRM, con ritmo humano, límite diario (sugerido 30), pausas largas y alto inmediato ante avisos. En «Enviar información» (uno a uno) el ejecutivo sigue presionando Enviar.
+- Excepción (decisión de Eduardo, 31-12-2026: «Sí, actívalo»): la Atención inteligente WhatsApp tiene la opción «Enviar solo», apagada por defecto. Presiona Enviar solo a clientes que escribieron último, no contactados hoy, interesados, con respuesta completa y sin avisos; tope 30 al día sumado al masivo, pausa larga y alto ante avisos. Sin la opción, sigue dejando todo preparado.
 - Uno a uno (decisión de Eduardo, 22-12-2026, actualizada): en «Flujo después de enviar» todo viene marcado por defecto, incluso «Enviar el WhatsApp solo» (la extensión presiona Enviar) y el correo por Outlook web. Tipificar es obligatorio siempre: después de cada envío (uno a uno o recorrido) la extensión vuelve al CRM, busca y abre el lead si no está a la vista, y lo tipifica.
 
 ## 1. Identidad y estado actual

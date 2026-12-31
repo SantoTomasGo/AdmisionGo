@@ -727,7 +727,7 @@ async function lanzarRespuestas(origen = 'pc', o = {}) {
   if (!tab) return { error: 'WhatsApp Web no está abierto en el PC' };
   if (tab.discarded) { await chrome.tabs.reload(tab.id).catch(() => {}); for (let i = 0; i < 40; i++) { await new Promise((r) => setTimeout(r, 1500)); if (await chrome.tabs.sendMessage(tab.id, { tipo: 'st-ping' }).then(() => true).catch(() => false)) break; } await new Promise((r) => setTimeout(r, 15000)); tab = await pestanaWsp(); }
   const { [RESP]: a = {} } = await chrome.storage.local.get(RESP);
-  const r = await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido-respuestas', origen, max: Number(o.max || a.max) || 30, sinRespuestaDias: Number(o.sinRespuestaDias || a.sinRespuestaDias) || 2, dias: 30, soloEscribieron: Boolean(o.soloEscribieron) }).catch((e) => ({ error: `WhatsApp Web no respondió (${e.message})` }));
+  const r = await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido-respuestas', origen, max: Number(o.max || a.max) || 30, sinRespuestaDias: Number(o.sinRespuestaDias || a.sinRespuestaDias) || 2, dias: 30, soloEscribieron: Boolean(o.soloEscribieron ?? (origen === 'automático' ? a.soloEscribieron : false)), enviarSolo: Boolean(o.enviarSolo ?? ((origen === 'automático' ? a.soloEscribieron : o.soloEscribieron) ? a.enviarSolo : false)) }).catch((e) => ({ error: `WhatsApp Web no respondió (${e.message})` }));
   if (!r?.error) await chrome.storage.local.set({ [RESP]: { ...a, ultimo: Date.now() } });
   registrarLog('celular', `recorrido de respuestas (${origen}): ${r?.error || 'iniciado'}`);
   return r?.error ? r : { ok: true, msg: 'recorrido de respuestas iniciado en el PC: deja las respuestas escritas, sin enviar' };
@@ -740,7 +740,7 @@ async function detenerRespuestas() {
 async function configurarRespuestas(o = {}) {
   const { [RESP]: a = {} } = await chrome.storage.local.get(RESP);
   const hora = (x, d) => (/^\d{1,2}:\d{2}$/.test(String(x || '')) ? x : d);
-  const n = { ...a, activo: o.activo !== false, desde: hora(o.desde, a.desde || '09:00'), hasta: hora(o.hasta, a.hasta || '21:00'), cadaMin: Math.max(60, Number(o.cadaMin) || a.cadaMin || 120), max: Math.min(60, Math.max(5, Number(o.max) || a.max || 30)), sinRespuestaDias: Math.max(1, Number(o.sinRespuestaDias) || a.sinRespuestaDias || 2) };
+  const n = { ...a, ...(o.enviarSolo !== undefined ? { enviarSolo: Boolean(o.enviarSolo) } : {}), ...(o.soloEscribieron !== undefined ? { soloEscribieron: Boolean(o.soloEscribieron) } : {}), activo: o.activo !== false, desde: hora(o.desde, a.desde || '09:00'), hasta: hora(o.hasta, a.hasta || '21:00'), cadaMin: Math.max(60, Number(o.cadaMin) || a.cadaMin || 120), max: Math.min(60, Math.max(5, Number(o.max) || a.max || 30)), sinRespuestaDias: Math.max(1, Number(o.sinRespuestaDias) || a.sinRespuestaDias || 2) };
   await chrome.storage.local.set({ [RESP]: n });
   setTimeout(() => subirCelular(false), 3000);
   return { ok: true, config: n, msg: n.activo ? `atención inteligente cada ${Math.round(n.cadaMin / 60 * 10) / 10} h, de ${n.desde} a ${n.hasta}, hasta ${n.max} respuestas por vuelta` : 'atención inteligente automática apagada' };
