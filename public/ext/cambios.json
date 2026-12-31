@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.202",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Por responder»: ya no muestra chats de WhatsApp Web donde el último mensaje es tuyo (WhatsApp Business marca «Leído/Entregado/Enviado» sin el ícono de siempre).",
+        "La lista también descarta tu presentación, la malla en PDF y lo que la extensión envió después de que el cliente escribió."
+      ]
+    },
+    {
       "version": "3.0.201",
       "fecha": "2026-12-31",
       "cambios": [

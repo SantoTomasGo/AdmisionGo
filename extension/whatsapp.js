@@ -681,7 +681,9 @@
       const dig = soloDigitos(titulo);
       if (!/^\+?[\d\s()-]{8,}$/.test(titulo) || dig.length < 9) continue; // solo números sin guardar (clientes)
       const nuestro = f.querySelector('[data-icon="msg-dblcheck"], [data-icon="msg-check"], [data-icon="status-dblcheck"], [data-icon="status-check"], [data-icon="msg-time"], [data-icon*="dblcheck"]');
-      if (nuestro || f.querySelector('[data-icon*="check"], [data-icon^="status-"], [data-icon="msg-time"]')) continue; // el último mensaje lo enviamos nosotros
+      if (nuestro || f.querySelector('[data-icon*="check"], [data-icon^="status-"], [data-icon="msg-time"], [data-icon*="tick"], [data-icon*="clock"]')) continue; // el último mensaje lo enviamos nosotros
+      // 31-12-2026: WhatsApp Business marca el estado con aria-label («Leído», «Entregado», «Enviado»), no siempre con data-icon.
+      if (Array.from(f.querySelectorAll('[aria-label]')).some((e) => /^\s*(le[ií]do|entregado|enviado|pendiente|read|delivered|sent|pending)\s*$/i.test(e.getAttribute('aria-label') || ''))) continue;
       const vista = (spans[1]?.getAttribute('title') || spans.at(-1)?.getAttribute('title') || '').trim();
       if (/^(tú|tu|you)\s*:/i.test(vista) || /^(tú|tu|you)\s*:/i.test((f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean)[2] || '')) continue;
       const textos = (f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);

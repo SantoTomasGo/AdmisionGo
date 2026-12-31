@@ -299,3 +299,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.298) Historial de la ficha: la etiqueta WhatsApp es «Ver chat» y abre la conversación en WhatsApp Web.
 - (Web 2.13.299 / Ext 3.0.200) Historial de Postulantes: panel «Ver en el medio original» (WhatsApp Web, ficha en el CRM, correos en Outlook web).
 - (Web 2.13.300 / Ext 3.0.201) Inicio: lista «Por responder» (WhatsApp Web, WhatsApp del CRM, «Nuevo mensaje» del CRM y correos de Outlook sin responder).
+- (Web 2.13.301 / Ext 3.0.202) «Por responder» ya no muestra chats donde el último mensaje es tuyo.

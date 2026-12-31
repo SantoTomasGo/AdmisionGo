@@ -128,8 +128,8 @@
   chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {});
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && 'admisiongoBandejas' in c) publicarBandejas(c.admisiongoBandejas.newValue); });
   // «Por responder» en Inicio (31-12-2026): WhatsApp Web, revisión del CRM, «Nuevo mensaje» del CRM y Outlook.
-  const CLAVES_PR = ['admisiongoRespuestasWsp', 'admisiongoRespuestasCrm', 'admisiongoCrmNuevos', 'admisiongoCorreosPorResponder', 'admisiongoNoContactar'];
-  const publicarPorResponder = () => chrome.storage.local.get(CLAVES_PR).then((r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'por-responder', wsp: r.admisiongoRespuestasWsp || null, crm: r.admisiongoRespuestasCrm || null, crmNuevos: r.admisiongoCrmNuevos || null, correos: r.admisiongoCorreosPorResponder || null, noContactar: r.admisiongoNoContactar || {} }, '*')).catch(() => {});
+  const CLAVES_PR = ['admisiongoRespuestasWsp', 'admisiongoRespuestasCrm', 'admisiongoCrmNuevos', 'admisiongoCorreosPorResponder', 'admisiongoNoContactar', 'admisiongoEnviosExt'];
+  const publicarPorResponder = () => chrome.storage.local.get(CLAVES_PR).then((r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'por-responder', wsp: r.admisiongoRespuestasWsp || null, crm: r.admisiongoRespuestasCrm || null, crmNuevos: r.admisiongoCrmNuevos || null, correos: r.admisiongoCorreosPorResponder || null, noContactar: r.admisiongoNoContactar || {}, envios: (r.admisiongoEnviosExt || []).slice(-600).map((x) => [x.tel, x.fecha]) }, '*')).catch(() => {});
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && CLAVES_PR.some((k) => k in c)) publicarPorResponder(); });
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st') return;

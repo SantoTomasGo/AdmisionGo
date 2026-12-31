@@ -69,7 +69,17 @@ export default function PorResponder({ lista = [] }) {
       if (!g.email && x.email) g.email = x.email;
       grupos.set(clave, g);
     };
-    for (const l of datos.wsp?.leads || []) sumar({ canal: 'wsp', tel: t9(l.telefono), nombre: l.titulo, texto: l.texto || '' });
+    // Último mensaje nuestro aunque WhatsApp no muestre los checks: presentación, malla/ficha enviada o envío de la extensión.
+    const enviado = new Map();
+    for (const [tel, f] of datos.envios || []) if (tel && f > (enviado.get(tel) || 0)) enviado.set(tel, f);
+    const esNuestro = (texto) => /\bsoy\s+\S+(\s+\S+)?,?\s+(ejecutiv[oa]\s+)?de\s+(admisi[oó]n\s+)?santo\s+tom[aá]s/i.test(texto) || /^(malla|ficha)\b.*\.pdf\b/i.test(texto.trim());
+    for (const l of datos.wsp?.leads || []) {
+      const tel = t9(l.telefono);
+      if (esNuestro(l.texto || '')) continue;
+      const kv = `wsp|${tel}|${(l.texto || '').slice(0, 60)}`;
+      if (!l.noLeidos && enviado.get(tel) >= (visto[kv] || ahora)) continue; // le escribiste después de que llegó
+      sumar({ canal: 'wsp', tel, nombre: l.titulo, texto: l.texto || '' });
+    }
     for (const l of datos.crm?.leads || []) if (!l.respondido) sumar({ canal: 'crm', tel: t9(l.telefono), nombre: l.nombre, texto: l.texto || '', fecha: l.leido && l.dias != null ? Math.round(l.leido - l.dias * 864e5) : 0 });
     for (const l of datos.crmNuevos?.leads || []) sumar({ canal: 'nuevo', tel: t9(l.telefono), email: l.email, nombre: l.nombre, texto: '' });
     for (const c of datos.correos?.correos || []) {
