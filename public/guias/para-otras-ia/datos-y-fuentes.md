@@ -16,3 +16,11 @@ Reglas de uso:
 - Si dos archivos no coinciden, gana el oficial; si ninguno es oficial, decir que se confirma.
 - Un dato fuera de vigencia (fecha pasada) no se ofrece.
 - El arancel oficial de CNED todavía no está integrado: cualquier valor es referencial hasta confirmarlo.
+
+## Homologación, convalidación y continuidad (equipo de Admisión, 31-12-2026)
+
+- Homologación: cambio de carrera dentro de la misma institución.
+- Convalidación: cambio de carrera de una institución a otra.
+- Continuidad: continuar estudios según las carreras del perfil de egreso.
+- Titulado de Santo Tomás: se trata como continuidad, pero depende del año en que sacó el título y de que la carrera esté aprobada para esa continuidad.
+- Se piden certificado de título, concentración de notas y cédula de identidad; Admisión los envía al área para su revisión. No prometer la continuidad antes de esa revisión.

@@ -338,3 +338,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.326 / Ext 3.0.230) Pestaña WhatsApp: flujos por contexto del CRM y «Atender solo, desde el más antiguo».
 - (Ext 3.0.231) Si la red bloquea la página publicada, la extensión usa sola la copia local.
 - (Ext 3.0.232) Tope de WhatsApp Web de hoy a pedido, solo ese día.
+- (Web 2.13.327) Homologación = cambio de carrera en la misma institución; convalidación = desde otra institución; continuidad = seguir según el perfil de egreso (depende del año del título; pedir título, notas y cédula y enviarlos a revisión).

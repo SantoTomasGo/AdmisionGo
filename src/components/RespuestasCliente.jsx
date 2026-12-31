@@ -235,6 +235,34 @@ export function respuestasCliente({ ejecutivo = '' } = {}) {
       ].join('\n'),
     },
     {
+      // Equipo de Admisión, 31-12-2026: titulado de Santo Tomás que quiere seguir estudiando.
+      id: 'continuidad', t: 'Continuidad (titulado en Santo Tomás)', fuente: 'Equipo de Admisión, 31-12-2026',
+      texto: [
+        'Como te titulaste en Santo Tomás, en tu caso correspondería una *continuidad de estudios*.',
+        '',
+        'Eso depende del *año en que obtuviste tu título* y de que tu carrera esté aprobada para esa continuidad. Para revisarlo necesito:',
+        '• Tu *certificado de título*',
+        '• Tu *concentración de notas*',
+        '• Tu *cédula de identidad* por ambos lados',
+        '',
+        'Envíamelos por aquí y yo gestiono la revisión de tu caso con el área correspondiente.',
+      ].join('\n'),
+    },
+    {
+      id: 'diferencias-continuidad', interno: true, t: 'Homologación, convalidación y continuidad (interno)', fuente: 'Equipo de Admisión, 31-12-2026',
+      texto: [
+        'Homologación: cambio de carrera dentro de la misma institución.',
+        'Convalidación: cambio de carrera de una institución a otra.',
+        'Continuidad: continuar estudios según las carreras del perfil de egreso.',
+        '',
+        'Si es continuidad:',
+        '1. Revisa que la carrera esté como «aprobada» para esa continuidad.',
+        '2. Depende del año en que el cliente sacó el título con Santo Tomás.',
+        '3. Pide certificado de título, concentración de notas, cédula de identidad, etc.',
+        '4. Envía los documentos a Víctor para que los revise el área correspondiente.',
+      ].join('\n'),
+    },
+    {
       id: 'solicitud-convalidacion', interno: true, t: 'Solicitud interna (homologación)', fuente: 'Formato informado por Admisión el 29-12-2026',
       texto: [
         'Nombre Postulante: ',
