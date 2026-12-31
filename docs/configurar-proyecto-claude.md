@@ -336,3 +336,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.324 / Ext 3.0.228) «Tipificar en CRM» de la cápsula siempre tipifica; «Enviar solo» desde el celular.
 - (Web 2.13.325 / Ext 3.0.229) Cápsula: «Atender solo, desde el más antiguo» con reloj en cada pausa.
 - (Web 2.13.326 / Ext 3.0.230) Pestaña WhatsApp: flujos por contexto del CRM y «Atender solo, desde el más antiguo».
+- (Ext 3.0.231) Si la red bloquea la página publicada, la extensión usa sola la copia local.

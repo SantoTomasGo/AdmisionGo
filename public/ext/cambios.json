@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.231",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Si la red bloquea la página publicada (github-pages), la extensión usa sola la copia local de AdmisionGo y el masivo sigue. Vuelve sola a la publicada cuando la red la deja pasar."
+      ]
+    },
+    {
       "version": "3.0.230",
       "fecha": "2026-12-31",
       "cambios": [

@@ -149,6 +149,23 @@ chrome.storage.onChanged.addListener((c, area) => {
   if (esLocal(c.admisiongoBaseLocal?.newValue)) baseLocal = c.admisiongoBaseLocal.newValue;
 });
 const baseActual = () => (sitio === 'local' ? baseLocal : BASE_PAGES);
+// Cambio solo a la copia local (31-12-2026: la red de la oficina bloqueó github-pages y el masivo quedó esperando
+// a una página «Application Blocked»). Cada 2 min revisa la publicada; si no responde JSON y la local sí, usa la local.
+// Si el cambio fue automático, vuelve sola a la publicada cuando la red la deja pasar.
+async function revisarSitio() {
+  const prueba = async (u) => { try { const r = await fetch(`${u}version-web.json?t=${Date.now()}`, { cache: 'no-store' }); const t = await r.text(); return r.ok && /^\s*\{/.test(t); } catch { return false; } };
+  const { admisiongoSitio: actual, admisiongoSitioAuto: auto } = await chrome.storage.local.get(['admisiongoSitio', 'admisiongoSitioAuto']).catch(() => ({}));
+  const pub = await prueba(BASE_PAGES);
+  if (!pub && actual !== 'local' && await prueba(baseLocal)) {
+    await chrome.storage.local.set({ admisiongoSitio: 'local', admisiongoSitioAuto: true });
+    registrar({ t: Date.now(), pagina: 'flujo', stage: 'copia local', detail: 'la red bloquea la página publicada: uso la copia local (localhost) hasta que vuelva' });
+  } else if (pub && actual === 'local' && auto) {
+    await chrome.storage.local.set({ admisiongoSitio: 'publicada', admisiongoSitioAuto: false });
+    registrar({ t: Date.now(), pagina: 'flujo', stage: 'página publicada', detail: 'la red volvió a dejar pasar la página publicada: la uso de nuevo' });
+  }
+}
+setTimeout(() => revisarSitio().catch(() => {}), 4000);
+setInterval(() => revisarSitio().catch(() => {}), 120000);
 // Pasa cualquier enlace de AdmisionGo (publicado o local) a la dirección elegida.
 function aSitio(url) {
   let resto = null;
