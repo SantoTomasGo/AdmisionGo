@@ -299,7 +299,10 @@ export async function ejecutarOrden(o) {
       const v = await alCrm('vista');
       if (v?.error) return v;
       if (v?.corriendo && !v.pausado) return { ok: true, msg: 'el masivo ya estaba trabajando' };
-      const r = o.config ? await alCrm('iniciar-remoto', '', { config: o.config }) : await alCrm('iniciar');
+      // 31-12-2026: desde el celular no hay nadie frente al PC para presionar «Comenzar masivo»: sin configuración
+      // propia se usa la guardada en AdmisionGo y el masivo parte sin la ventana de confirmación.
+      const guardada = o.config || (await chrome.storage.local.get('admisiongoRecorridoConfig').catch(() => ({}))).admisiongoRecorridoConfig || null;
+      const r = guardada ? await alCrm('iniciar-remoto', '', { config: guardada }) : await alCrm('iniciar');
       if (r?.error && /no responde/.test(r.error) && o.config) return { ok: true, msg: 'el CRM pasó a la vista Remarketing y parte solo con tu configuración' };
       return r?.error ? r : { ok: true, msg: `masivo iniciado (${v?.leads?.length ?? '?'} clientes en la página, ${v?.wspHoy ?? 0} WhatsApp hechos hoy)` };
     }

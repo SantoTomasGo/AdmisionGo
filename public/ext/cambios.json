@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.214",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Lanzar masivo» desde el celular parte solo con la configuración guardada en AdmisionGo, sin quedar esperando la ventana «Comenzar masivo» en el PC."
+      ]
+    },
+    {
       "version": "3.0.213",
       "fecha": "2026-12-31",
       "cambios": [
