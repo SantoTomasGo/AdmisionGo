@@ -753,7 +753,8 @@
   const tituloChat = () => (document.querySelector('#main header span[title]')?.getAttribute('title') || document.querySelector('#main header')?.innerText.split('\n')[0] || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
   // Mismo chat (31-12-2026): se compara por número cuando hay; el encabezado cambia solo («en línea», «escribiendo…»).
   const claveChat = (t) => { const d = digits(t).slice(-9); return d.length === 9 ? d : String(t || '').toLowerCase().replace(/\s+/g, ' ').trim(); };
-  const mismoChat = (antes) => claveChat(tituloChat()) === claveChat(antes);
+  // Si antes había número, basta con que el encabezado completo lo siga mostrando (el span con «title» a veces es otro).
+  const mismoChat = (antes) => { const k = claveChat(antes); if (/^\d{9}$/.test(k)) return digits(document.querySelector('#main header')?.innerText || '').includes(k) || claveChat(tituloChat()) === k; return claveChat(tituloChat()) === k; };
   async function responderConIA({ categoria = '', silencioso = false, soloTexto = false } = {}) {
     const box = messageBox();
     if (!box) return { ok: false, motivo: 'Abre primero el chat del cliente.' };

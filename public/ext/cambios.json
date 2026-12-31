@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.218",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Responder con IA» reconoce el chat por el número que muestra el encabezado completo: ya no se corta con «Cambiaste de chat» estando en el mismo cliente."
+      ]
+    },
+    {
       "version": "3.0.217",
       "fecha": "2026-12-31",
       "cambios": [
