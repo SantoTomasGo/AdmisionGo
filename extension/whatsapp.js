@@ -970,7 +970,13 @@
     const f = firmaChat();
     if (!f.clave || f.clave === vrFirma.clave) return;
     vrFirma = f;
-    if (!f.ultimaOut || (await enEnvio()) || respondiendo) return;
+    if (!f.ultimaOut || respondiendo) return;
+    // Solo se ignoran los masivos y el texto que preparó «Enviar información» (ya tienen su propio registro).
+    // Abrir el chat desde AdmisionGo (Por responder, ver conversación) sí cuenta: antes eso lo bloqueaba (31-12-2026).
+    const s0 = await chrome.storage.local.get(['admisiongoRecorriendo', 'admisiongoEnvioAuto']).catch(() => ({}));
+    if (s0.admisiongoRecorriendo || (s0.admisiongoEnvioAuto && s0.admisiongoEnvioAuto.hasta > Date.now())) return;
+    const prep = ordenActual ? String(solicitudTexto.get(ordenActual) || '').replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+    if (prep && f.texto.replace(/\s+/g, ' ').trim().startsWith(prep)) return;
     const ia = vrIA.tel === tel.slice(-9) && Date.now() - vrIA.t < 30 * 60000;
     chrome.runtime.sendMessage({ tipo: 'st-wsp-respondido', telefono: tel, titulo, texto: f.texto, ia }).catch(() => {});
     show('✓ respuesta enviada', 'anotada en AdmisionGo · se tipifica en el CRM dentro de 1 hora', '#073b35');

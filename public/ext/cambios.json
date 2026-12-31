@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.207",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Corregido: si abrías el chat desde AdmisionGo (Por responder o ver conversación), la extensión no detectaba tu respuesta. Ahora la detecta, la anota, te devuelve a Inicio con el cliente en neón y tipifica a la hora."
+      ]
+    },
+    {
       "version": "3.0.206",
       "fecha": "2026-12-31",
       "cambios": [

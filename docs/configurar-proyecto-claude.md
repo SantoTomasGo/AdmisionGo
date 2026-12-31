@@ -306,3 +306,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.304 / Ext 3.0.205) Inicio: «Atención inteligente WhatsApp» (recorre los chats y deja las respuestas escritas, sin enviar; programable). Botón «Responder con IA» con colores de WhatsApp y movible.
 - (Web 2.13.305) Postulantes e Inicio ya no se rearman solos cuando llegan registros de la extensión: los datos se actualizan sin perder lo que estabas haciendo.
 - (Web 2.13.306 / Ext 3.0.206) «Responder con IA»: pizarra editable; al enviar se anota al tiro, se tipifica una vez por hora y vuelves a Inicio con el cliente en neón en «Atendidos hoy».
+- (Ext 3.0.207) La respuesta enviada se detecta también cuando abriste el chat desde AdmisionGo.
