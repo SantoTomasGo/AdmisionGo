@@ -334,6 +334,16 @@
   }
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoCrmBuscar?.newValue) setTimeout(() => verLeadPedido().catch(() => {}), 800); });
   setTimeout(() => verLeadPedido().catch(() => {}), 2500);
+  // «Por responder» (31-12-2026): anota los leads de la tabla visible con «💬 Nuevo mensaje». Solo lectura.
+  let firmaNuevos = '';
+  setInterval(() => {
+    if (corriendo || location.pathname.replace(/\/+$/, '') !== '/remarketing') return;
+    const leads = filas().filter((tr) => /Nuevo mensaje/i.test(textoDe(tr))).map((tr) => { const d = datosFila(tr); return { nombre: d.nombre.split(/\n|💬|✓/)[0].trim(), telefono: d.telefono, email: (textoDe(tr).match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [''])[0].toLowerCase() }; });
+    const firma = JSON.stringify(leads);
+    if (firma === firmaNuevos) return;
+    firmaNuevos = firma;
+    guardar('admisiongoCrmNuevos', { fecha: Date.now(), leads });
+  }, 90000);
 
   // ---------- Cuidado del WhatsApp Web ----------
   // Ritmo variable: cada día un perfil nuevo al azar (velocidad, tope diario y cada cuántos mensajes viene la

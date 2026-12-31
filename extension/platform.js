@@ -127,8 +127,13 @@
   const publicarEnviosExt = () => chrome.storage.local.get('admisiongoEnviosExt').then((r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'envios-ext', lista: r.admisiongoEnviosExt || [] }, '*')).catch(() => {});
   chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {});
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && 'admisiongoBandejas' in c) publicarBandejas(c.admisiongoBandejas.newValue); });
+  // «Por responder» en Inicio (31-12-2026): WhatsApp Web, revisión del CRM, «Nuevo mensaje» del CRM y Outlook.
+  const CLAVES_PR = ['admisiongoRespuestasWsp', 'admisiongoRespuestasCrm', 'admisiongoCrmNuevos', 'admisiongoCorreosPorResponder', 'admisiongoNoContactar'];
+  const publicarPorResponder = () => chrome.storage.local.get(CLAVES_PR).then((r) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'por-responder', wsp: r.admisiongoRespuestasWsp || null, crm: r.admisiongoRespuestasCrm || null, crmNuevos: r.admisiongoCrmNuevos || null, correos: r.admisiongoCorreosPorResponder || null, noContactar: r.admisiongoNoContactar || {} }, '*')).catch(() => {});
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && CLAVES_PR.some((k) => k in c)) publicarPorResponder(); });
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st') return;
+    if (event.data.tipo === 'por-responder-pedir') publicarPorResponder();
     if (event.data.tipo === 'bandejas-pedir') { chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {}); publicarNoContactar(); publicarEnviosExt(); }
     if (event.data.tipo === 'crm-buscar') chrome.storage.local.set({ admisiongoCrmBuscar: { telefono: event.data.telefono || '', nombre: event.data.nombre || '', email: event.data.email || '', origen: event.data.origen || '', hasta: Date.now() + 2 * 60000 } }).then(() => { if (event.data.origen === 'remarketing') pedir({ tipo: 'st-ir', destino: 'crm' }); }).catch(() => {});
     // «Ver correos» (31-12-2026): Outlook web al frente con la búsqueda del correo del cliente.

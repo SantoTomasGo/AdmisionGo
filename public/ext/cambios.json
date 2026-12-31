@@ -2,6 +2,15 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.201",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Lista «Por responder» en Inicio: junta a los clientes que te escribieron por WhatsApp Web, WhatsApp del CRM y correo, del que lleva más tiempo esperando al más nuevo.",
+        "Outlook web: lee la bandeja de entrada (solo lectura) y anota las respuestas de clientes que aún no tienen «Respondido».",
+        "CRM Remarketing: anota los leads de la tabla con «💬 Nuevo mensaje» (solo lectura)."
+      ]
+    },
+    {
       "version": "3.0.200",
       "fecha": "2026-12-31",
       "cambios": [

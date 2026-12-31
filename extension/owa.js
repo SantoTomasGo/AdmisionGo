@@ -211,4 +211,37 @@
     cola = cola.then(() => { if (detenidoEn >= llegada) throw new Error('detenido por ti'); m.llegada = llegada; return redactar(m); }).then(responder, (e) => { avisar('error', e.message); responder({ ok: false, motivo: e.message }); });
     return true;
   });
+  // «Por responder» (Eduardo, 31-12-2026): lee la bandeja de entrada (solo lectura) y guarda los correos de
+  // remitentes externos que aún no tienen «Respondido». AdmisionGo › Inicio los junta con WhatsApp y el CRM.
+  function leerBandejaOwa() {
+    if (!/\/mail\/?(inbox)?(\/|$)/i.test(location.pathname) || /sentitems|drafts|deleteditems|junkemail/i.test(location.pathname)) return null;
+    const MES = (t) => { const m = String(t || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/); return m ? new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5]).getTime() : 0; };
+    const fuera = /santotomas\.cl$|microsoft|atomchat|no-?reply|noreply|notific|mailer-daemon|postmaster/i;
+    const out = [];
+    for (const o of Array.from(document.querySelectorAll('[role="option"]'))) {
+      const label = (o.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+      const remit = Array.from(o.querySelectorAll('span[title]')).find((s) => /@/.test(s.getAttribute('title')));
+      if (!remit) continue;
+      const email = remit.getAttribute('title').trim().toLowerCase();
+      if (fuera.test(email)) continue;
+      const nombre = (remit.textContent || '').trim();
+      const hora = Array.from(o.querySelectorAll('span[title]')).find((s) => /\d{1,2}\/\d{1,2}\/\d{4}/.test(s.getAttribute('title')));
+      let resto = nombre && label.includes(nombre) ? label.slice(label.indexOf(nombre) + nombre.length).trim() : label;
+      const tHora = (hora?.textContent || '').trim();
+      const asunto = (tHora && resto.includes(tHora) ? resto.slice(0, resto.indexOf(tHora)) : resto).trim().slice(0, 160);
+      out.push({ email, nombre, asunto, fecha: MES(hora?.getAttribute('title')) || Date.now(), respondido: /Respondido/i.test(nombre && label.includes(nombre) ? label.slice(0, label.indexOf(nombre)) : ''), noLeido: /^No leído/i.test(label) });
+    }
+    return out;
+  }
+  let firmaOwa = '';
+  setInterval(() => {
+    try {
+      const l = leerBandejaOwa();
+      if (!l) return;
+      const firma = JSON.stringify(l.map((x) => [x.email, x.fecha, x.respondido]));
+      if (firma === firmaOwa) return;
+      firmaOwa = firma;
+      chrome.storage.local.set({ admisiongoCorreosPorResponder: { fecha: Date.now(), correos: l } }).catch(() => {});
+    } catch { /* la bandeja aún no carga */ }
+  }, 60000);
 })();

@@ -168,3 +168,28 @@
 .ini-barrido button.on { background: #004F45; border-color: #004F45; color: #fff; }
 .ini-barrido small { flex-basis: 100%; color: #00594e; }
 .nov-ojo { color: #8a3b22; font-weight: 700; }
+/* Por responder (31-12-2026): clientes que escribieron y esperan respuesta */
+.pr { margin-bottom: 18px; border-left: 4px solid #F26549; }
+.pr-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+.pr-cab h2 { margin: 0; display: flex; align-items: center; gap: 10px; }
+.pr-cab p { margin: 4px 0 0; font-size: 13px; color: #5d6f6b; }
+.pr-n { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 999px; background: #F26549; color: #fff; font: 700 15px Roboto, sans-serif; }
+.pr-act { font-size: 12px; color: #6b7d79; white-space: nowrap; }
+.pr-vacio { display: flex; align-items: center; gap: 8px; margin: 6px 0; color: #4b6b66; font-size: 14px; }
+.pr-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pr-lista li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 18px; padding: 12px 4px; border-top: 1px solid #E8EFED; }
+.pr-quien { min-width: 0; }
+.pr-quien b { font: 600 15px Roboto, sans-serif; color: #00362F; }
+.pr-quien p { margin: 4px 0 0; font-size: 13px; color: #4b5d59; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-canales { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 10px; vertical-align: middle; }
+.pr-canal { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; font: 600 12px Roboto, sans-serif; cursor: pointer; }
+.pr-wsp { background: #e3f5ea; color: #1f7a4d; border-color: #b9e2c8; }
+.pr-crm { background: #E6F1EE; color: #004F45; border-color: #C9DDD7; }
+.pr-mail { background: #e6f0fb; color: #1f5fa8; border-color: #c4d9f2; }
+.pr-canal:hover, .pr-canal:focus-visible { filter: brightness(.95); outline: 2px solid #008272; outline-offset: 1px; }
+.pr-espera { text-align: right; font-size: 11px; color: #6b7d79; line-height: 1.2; }
+.pr-espera b { font: 700 16px Oswald, sans-serif; color: #00362F; }
+.pr-tarde .pr-espera b { color: #F26549; }
+.pr-acc { display: flex; gap: 6px; }
+.pr-mas { margin-top: 8px; }
+@media (max-width: 760px) { .pr-lista li { grid-template-columns: 1fr auto; } .pr-acc { grid-column: 1 / -1; } .pr-canales { margin: 4px 0 0; display: flex; } }
