@@ -35,11 +35,15 @@ chrome.runtime.onInstalled.addListener(async () => {
 
 // Registro único del flujo (lo muestran todas las cápsulas). Se escribe en orden, uno a la vez.
 let colaLog = Promise.resolve();
+const RUIDO_LOG = new Set(['CRM detectado', 'CRM mapeado', 'bandejas', 'registro actualizado']);
 function registrar(entrada) {
   colaLog = colaLog.then(async () => {
-    const { admisiongoLog: l = [] } = await chrome.storage.local.get('admisiongoLog');
+    let { admisiongoLog: l = [] } = await chrome.storage.local.get('admisiongoLog');
+    // 31-12-2026: la lectura de bandejas escribía 3 líneas por lead y borraba todo lo demás del registro.
+    // Las líneas repetitivas se resumen: queda solo la última de cada tipo de los últimos 3 minutos.
+    if (RUIDO_LOG.has(entrada.stage)) l = l.filter((e) => !(e.stage === entrada.stage && entrada.t - e.t < 180000));
     l.push(entrada);
-    await chrome.storage.local.set({ admisiongoLog: l.slice(-200) });
+    await chrome.storage.local.set({ admisiongoLog: l.slice(-300) });
   }).catch(() => {});
 }
 

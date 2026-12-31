@@ -2,6 +2,15 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.228",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Tipificar en CRM» de la cápsula de WhatsApp ya no se queda callado: si solo enviaste la ficha (sin texto legible) igual tipifica, y el botón muestra «✓ Enviado al CRM» o el problema.",
+        "El registro ya no se llena con la lectura de bandejas: esas líneas se resumen y caben más avisos.",
+        "«Enviar solo» también se activa desde la app del celular."
+      ]
+    },
+    {
       "version": "3.0.227",
       "fecha": "2026-12-31",
       "cambios": [

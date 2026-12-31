@@ -61,3 +61,5 @@
 .cr-hist small { font-size: 13px; color: #4B625D; }
 .cr-origen { padding: 1px 8px; border-radius: 999px; background: #E6ECEA; font: 600 12px 'Roboto Condensed', sans-serif; }
 .cr-origen.cel { background: #004F45; color: #fff; }
+.cr-solo { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 12px; background: #FFF1EC; border-left: 5px solid #F26549; font-size: 15px; line-height: 1.4; }
+.cr-solo input { width: 22px; height: 22px; flex: none; margin-top: 2px; }

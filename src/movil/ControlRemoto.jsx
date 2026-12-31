@@ -142,7 +142,8 @@ function Atencion({ res, enviar, enCurso }) {
         <Cifra n={n('saltados')} t="Saltados" />
       </div>
       <div className="cr-botones">
-        {!trabajando && <button className="cr-b principal" disabled={ocupado} onClick={() => enviar('respuestas', { max: p.max, sinRespuestaDias: p.sinRespuestaDias, soloEscribieron: true })}>Responder a los que me escribieron</button>}
+        {!trabajando && <label className="cr-check cr-solo"><input type="checkbox" checked={Boolean(a.enviarSolo)} disabled={ocupado} onChange={(e) => enviar('respuestas-auto', { ...p, enviarSolo: e.target.checked, soloEscribieron: e.target.checked || Boolean(a.soloEscribieron) })} /> <span><b>Enviar solo</b>: AdmisionGo presiona Enviar a los que te escribieron, si la respuesta está completa y el cliente está interesado. Máximo 30 al día sumado al masivo, con pausas largas; se detiene si WhatsApp avisa algo.</span></label>}
+        {!trabajando && <button className="cr-b principal" disabled={ocupado} onClick={() => enviar('respuestas', { max: p.max, sinRespuestaDias: p.sinRespuestaDias, soloEscribieron: true, enviarSolo: Boolean(a.enviarSolo) })}>{a.enviarSolo ? 'Atender solo a los que me escribieron' : 'Responder a los que me escribieron'}</button>}
         {!trabajando && <button className="cr-b" disabled={ocupado} onClick={() => enviar('respuestas', { max: p.max, sinRespuestaDias: p.sinRespuestaDias })}>Recorrer todo</button>}
         {trabajando && <button className="cr-b peligro" disabled={ocupado} onClick={() => enviar('respuestas-detener')}>Detener</button>}
       </div>

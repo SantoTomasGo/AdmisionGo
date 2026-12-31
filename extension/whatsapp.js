@@ -885,14 +885,16 @@
   flot.insertBefore(filaClas, infoIA);
   btnTip.addEventListener('click', async () => {
     const titulo = tituloChat(); const tel = digits(titulo).slice(-9);
-    if (tel.length !== 9) { infoIA.textContent = 'Abre el chat de un cliente (número sin guardar).'; return; }
+    const avisoBtn = (t, ms = 5000) => { btnTip.textContent = t; setTimeout(() => { btnTip.textContent = 'Tipificar en CRM'; }, ms); };
+    if (tel.length !== 9) { infoIA.textContent = 'Abre el chat de un cliente (número sin guardar): no sé a quién tipificar.'; avisoBtn('Sin número: abre un chat de cliente'); return; }
     const hoy = new Date().toDateString();
     const hh = (f) => new Date(f).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     const textos = leerMensajes(60).filter((m) => m.dir === 'out' && m.fecha && new Date(m.fecha).toDateString() === hoy).map((m) => `${hh(m.fecha)} ${m.texto.slice(0, 400)}`).slice(-12);
-    if (!textos.length) { infoIA.textContent = 'Hoy aún no le escribiste en este chat: no hay nada que tipificar.'; return; }
+    // 31-12-2026 («ese botón no hace nada»): con solo ficha/foto no hay texto legible; igual se tipifica (tipificar siempre).
+    if (!textos.length) textos.push('Contacto por WhatsApp Web (ficha o mensaje sin texto legible).');
     btnTip.disabled = true; btnTip.textContent = 'Tipificando…';
     const r = await chrome.runtime.sendMessage({ tipo: 'st-tipificar-ahora', telefono: tel, textos }).catch((e) => ({ error: e.message }));
-    btnTip.disabled = false; btnTip.textContent = 'Tipificar en CRM';
+    btnTip.disabled = false; avisoBtn(r?.error ? 'No se pudo: mira el aviso' : '✓ Enviado al CRM', 6000);
     infoIA.textContent = r?.error ? `No se pudo tipificar: ${r.error}` : `Tipificando en el CRM con ${textos.length} ${textos.length === 1 ? 'mensaje' : 'mensajes'} de hoy. Ya no se repetirá a la hora.`;
   });
 
