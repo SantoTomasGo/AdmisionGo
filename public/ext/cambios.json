@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.209",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Lista de chats de WhatsApp Web con marcas: coral «Por responder» cuando el último mensaje es del cliente, y verde «✓ Trabajado hh:mm» cuando ya le escribiste hoy.",
+        "Botón «Tipificar en CRM» en la cápsula de WhatsApp: tipifica al tiro con lo que le escribiste hoy a ese cliente, sin esperar la hora."
+      ]
+    },
+    {
       "version": "3.0.208",
       "fecha": "2026-12-31",
       "cambios": [

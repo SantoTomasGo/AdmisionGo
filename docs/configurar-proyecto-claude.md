@@ -311,3 +311,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.308 / Ext 3.0.208) Arreglado el texto de la ficha que se perdía; en Enviar, opción de preparar el mismo mensaje para el otro número del cliente.
 - (Web 2.13.309) Enviar: número alternativo bajo Teléfono, «Confirmar correo nuevo» y todo cambio de datos queda en el historial del cliente.
 - (Web 2.13.310) Número alternativo alineado con el principal.
+- (Ext 3.0.209) WhatsApp Web: marcas «Por responder» y «✓ Trabajado» en la lista de chats, y botón «Tipificar en CRM» en la cápsula.

@@ -833,6 +833,25 @@
     infoIA.textContent = 'Listo en el chat: revisa y presiona Enviar. Al enviarlo se anota en AdmisionGo y se tipifica en el CRM a la hora.';
   });
   flot.append(asa, fila, piz, infoIA);
+  // «Tipificar en CRM» (31-12-2026): tipifica al tiro lo que le escribiste hoy a este cliente (sin esperar la hora).
+  const btnTip = document.createElement('button');
+  btnTip.type = 'button'; btnTip.textContent = 'Tipificar en CRM';
+  btnTip.title = 'Tipifica ahora en el CRM (Contactado + nota) con lo que le escribiste hoy a este cliente';
+  btnTip.style.cssText = 'border:1px solid #D9FDD3;border-radius:20px;padding:7px 12px;background:transparent;color:#FFFFFF;font:600 14px "Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap';
+  fila.appendChild(btnTip);
+  btnTip.addEventListener('click', async () => {
+    const titulo = tituloChat(); const tel = digits(titulo).slice(-9);
+    if (tel.length !== 9) { infoIA.textContent = 'Abre el chat de un cliente (número sin guardar).'; return; }
+    const hoy = new Date().toDateString();
+    const hh = (f) => new Date(f).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const textos = leerMensajes(60).filter((m) => m.dir === 'out' && m.fecha && new Date(m.fecha).toDateString() === hoy).map((m) => `${hh(m.fecha)} ${m.texto.slice(0, 400)}`).slice(-12);
+    if (!textos.length) { infoIA.textContent = 'Hoy aún no le escribiste en este chat: no hay nada que tipificar.'; return; }
+    btnTip.disabled = true; btnTip.textContent = 'Tipificando…';
+    const r = await chrome.runtime.sendMessage({ tipo: 'st-tipificar-ahora', telefono: tel, textos }).catch((e) => ({ error: e.message }));
+    btnTip.disabled = false; btnTip.textContent = 'Tipificar en CRM';
+    infoIA.textContent = r?.error ? `No se pudo tipificar: ${r.error}` : `Tipificando en el CRM con ${textos.length} ${textos.length === 1 ? 'mensaje' : 'mensajes'} de hoy. Ya no se repetirá a la hora.`;
+  });
+
   document.documentElement.appendChild(flot);
   // Posición: la que dejaste al arrastrar (se recuerda); si no, arriba a la derecha del chat, bajo su encabezado.
   let posIA = null;
@@ -982,4 +1001,39 @@
     chrome.runtime.sendMessage({ tipo: 'st-wsp-respondido', telefono: tel, titulo, texto: f.texto, ia }).catch(() => {});
     show('✓ respuesta enviada', 'anotada en AdmisionGo · se tipifica en el CRM dentro de 1 hora', '#073b35');
   }, 1500);
+  // ---------- Marcas en la lista de chats (Eduardo, 31-12-2026: «a veces me pierdo en el listado») ----------
+  // Coral «Por responder»: el último mensaje es del cliente. Verde «✓ Trabajado hh:mm»: le escribiste hoy
+  // (respuesta detectada o envío de la extensión). Solo en chats de clientes (números sin guardar).
+  let trabajadosHoy = new Map();
+  const cargarTrabajados = () => chrome.storage.local.get(['admisiongoAtendidos', 'admisiongoEnviosExt']).then((r) => {
+    const hoy = new Date().toDateString(); const m = new Map();
+    for (const x of r.admisiongoEnviosExt || []) if (x?.tel && new Date(x.fecha).toDateString() === hoy) m.set(x.tel, Math.max(m.get(x.tel) || 0, x.fecha));
+    for (const x of r.admisiongoAtendidos || []) if (x?.tel && new Date(x.fecha).toDateString() === hoy) m.set(x.tel, Math.max(m.get(x.tel) || 0, x.fecha));
+    trabajadosHoy = m;
+  }).catch(() => {});
+  cargarTrabajados();
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && ('admisiongoAtendidos' in c || 'admisiongoEnviosExt' in c)) cargarTrabajados(); });
+  const ultimoEsNuestro = (f) => Boolean(f.querySelector('[data-icon*="check"], [data-icon^="status-"], [data-icon="msg-time"], [data-icon*="tick"], [data-icon*="clock"]'))
+    || Array.from(f.querySelectorAll('[aria-label]')).some((e) => /^\s*(le[ií]do|entregado|enviado|pendiente|read|delivered|sent|pending)\s*$/i.test(e.getAttribute('aria-label') || ''));
+  setInterval(() => {
+    for (const f of document.querySelectorAll('#pane-side [role="listitem"], #pane-side [role="row"]')) {
+      const spans = f.querySelectorAll('span[title]');
+      const titulo = (spans[0]?.getAttribute('title') || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
+      const dig = digits(titulo);
+      let tipo = '';
+      if (/^\+?[\d\s()-]{8,}$/.test(titulo) && dig.length >= 9) {
+        if (!ultimoEsNuestro(f) && !/^borrador/i.test((f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean)[2] || '')) tipo = 'pendiente';
+        else if (trabajadosHoy.has(dig.slice(-9))) tipo = 'trabajado';
+      }
+      let b = f.querySelector(':scope .admisiongo-marca');
+      if (!tipo) { if (b) b.remove(); if (f.dataset.agMarca) { f.style.boxShadow = ''; delete f.dataset.agMarca; } continue; }
+      const hora = trabajadosHoy.get(dig.slice(-9));
+      const texto = tipo === 'pendiente' ? 'Por responder' : `✓ Trabajado ${new Date(hora).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}`;
+      const color = tipo === 'pendiente' ? '#F26549' : '#00A884';
+      if (!b) { b = document.createElement('span'); b.className = 'admisiongo-marca'; f.appendChild(b); }
+      if (b.textContent !== texto) b.textContent = texto;
+      b.style.cssText = `position:absolute;right:30px;bottom:9px;z-index:2;padding:1px 8px;border-radius:999px;background:${color};color:#fff;font:700 11px "Segoe UI",Roboto,Arial,sans-serif;pointer-events:none;box-shadow:0 0 0 2px #fff`;
+      f.style.boxShadow = `inset 4px 0 0 ${color}`; f.dataset.agMarca = tipo;
+    }
+  }, 2000);
 })();

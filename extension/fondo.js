@@ -381,6 +381,20 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
   // Respuesta tuya en el chat de un cliente (whatsapp.js, vigía de respuestas, 31-12-2026):
   // 1) historial de AdmisionGo al tiro, 2) sale de «Por responder», 3) tipificación agrupada: una por hora
   // de conversación (admisiongoTipifHora, alarma st-tipif-hora), 4) vuelves al listado con el cliente destacado.
+  // Botón «Tipificar en CRM» de la cápsula de WhatsApp: tipifica ahora y saca a ese cliente de la espera de 1 hora.
+  if (m?.tipo === 'st-tipificar-ahora') {
+    (async () => {
+      const t9 = String(m.telefono || '').replace(/\D/g, '').slice(-9);
+      const { admisiongoTipifHora: th = {} } = await chrome.storage.local.get('admisiongoTipifHora').catch(() => ({}));
+      const textos = (m.textos || []).length ? m.textos : th[t9]?.textos || [];
+      const texto = `Conversación por WhatsApp Web (${textos.length} ${textos.length === 1 ? 'mensaje' : 'mensajes'} de hoy):\n${textos.join('\n')}`;
+      const r = await ejecutarOrden({ accion: 'tipificar-crm', telefono: t9, texto }).catch((e) => ({ error: e.message }));
+      if (!r?.error) { delete th[t9]; await chrome.storage.local.set({ admisiongoTipifHora: th }).catch(() => {}); }
+      registrar({ t: Date.now(), pagina: 'crm', stage: 'tipificar desde WhatsApp', detail: `+56${t9}: ${r?.error || r?.msg || 'tipificando'}` });
+      respond?.(r?.error ? r : { ok: true, msg: r?.msg || 'tipificando' });
+    })();
+    return true;
+  }
   if (m?.tipo === 'st-wsp-respondido') {
     (async () => {
       const t9 = String(m.telefono || '').replace(/\D/g, '').slice(-9);
