@@ -878,9 +878,9 @@
   );
   // 31-12-2026: después de clasificar, volver al listado «Por responder» de AdmisionGo (Inicio) sin buscar la pestaña.
   const btnVolver = document.createElement('button'); btnVolver.type = 'button'; btnVolver.textContent = 'Volver al listado de AdmisionGo';
-  btnVolver.title = 'Abre Inicio de AdmisionGo (Por responder) en la pestaña que ya tienes';
+  btnVolver.title = 'Abre la pestaña WhatsApp de AdmisionGo (Por responder) en la pestaña que ya tienes';
   btnVolver.style.cssText = 'border:0;border-radius:20px;padding:5px 12px;background:#F26549;color:#FFFFFF;font:700 13px "Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap';
-  btnVolver.addEventListener('click', () => { chrome.runtime.sendMessage({ tipo: 'st-ir', destino: 'admisiongo', ruta: '/' }).catch(() => {}); });
+  btnVolver.addEventListener('click', () => { chrome.runtime.sendMessage({ tipo: 'st-ir', destino: 'admisiongo', ruta: '/whatsapp' }).catch(() => {}); });
   filaClas.append(btnVolver);
   flot.insertBefore(filaClas, infoIA);
   btnTip.addEventListener('click', async () => {

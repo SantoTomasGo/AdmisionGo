@@ -430,13 +430,13 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
       const atendidos = [{ tel: t9, titulo: m.titulo || '', fecha: ahora, ia: !!m.ia }, ...at.filter((x) => x.tel !== t9 && new Date(x.fecha).toDateString() === hoy)].slice(0, 80);
       await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, item].slice(-500), admisiongoTipifHora: th, admisiongoAtendidos: atendidos }).catch(() => {});
       registrar({ t: ahora, pagina: 'whatsapp', stage: 'respuesta enviada', detail: `+56${t9}: anotada en el historial; tipificación en el CRM a las ${new Date(g.desde + 3600000).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}` });
-      // Volver al listado: AdmisionGo pasa a Inicio con el cliente destacado (no si estás escribiendo en «Enviar»).
+      // Volver al listado: AdmisionGo pasa a la pestaña WhatsApp (31-12-2026; antes Inicio) con el cliente destacado (no si estás escribiendo en «Enviar»).
       setTimeout(async () => {
         const tab = await platformTab().catch(() => null);
         if (!tab) return;
         const [base, hash = ''] = String(tab.url || '').split('#');
         if (/^\/atender/.test(hash)) return;
-        if (!/^\/?(\?.*)?$/.test(hash)) await chrome.tabs.update(tab.id, { url: `${base}#/` }).catch(() => {});
+        if (!/^\/whatsapp(\?.*)?$/.test(hash)) await chrome.tabs.update(tab.id, { url: `${base}#/whatsapp` }).catch(() => {});
         await mostrarTab(tab);
       }, 2500);
     })();

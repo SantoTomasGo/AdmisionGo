@@ -9,8 +9,6 @@ import { ETAPAS, ETAPA, urgencia } from '../lib/seguimiento.js';
 import '../theme/inicio.css';
 import PlanSeguimiento from '../components/PlanSeguimiento.jsx';
 import AvisoColaWsp from '../components/AvisoColaWsp.jsx';
-import PorResponder from '../components/PorResponder.jsx';
-import AtencionInteligente from '../components/AtencionInteligente.jsx';
 
 // Inicio: el día del ejecutivo de un vistazo. Todo sale de lo registrado en este equipo
 // (postulantes, próximo contacto y gestiones); no hay cifras ni textos de ejemplo.
@@ -338,8 +336,8 @@ export default function Inicio() {
         <Buscador lista={lista} carreras={carreras} />
       </section>
       <Novedad />
-      <PorResponder lista={lista} />
-      <AtencionInteligente />
+      {/* «Por responder» y «Atención inteligente» se movieron a la pestaña WhatsApp (Eduardo, 31-12-2026: «Sí, sácalas»). */}
+      <Link to="/whatsapp" className="ini-ir-wsp"><Icono n="whatsapp" t={18} /> Por responder y atención inteligente están en la pestaña <b>WhatsApp</b></Link>
       <Kpis k={k} />
       <AvisoColaWsp />
       {/* Lámina «Malla pendiente» quitada a pedido de Eduardo (30-12-2026). Los datos siguen guardados. */}
