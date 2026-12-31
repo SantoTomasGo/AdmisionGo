@@ -35,6 +35,8 @@ import { capitalizar, generoPostulante } from '../lib/nombres.js';
 import { dentroDeUltimas24Horas, quitarSaludo, tieneSaludoInicial, tienePresentacion, quitarPresentacion, ponerPresentacion } from '../lib/saludos.js';
 import { enDias } from '../lib/seguimiento.js';
 
+// Número chileno sin espacios (+569XXXXXXXX); si no calza, se deja como está.
+const telLimpio = (v) => { const d = String(v ?? '').replace(/\D/g, ''); return (d.length === 9 && d.startsWith('9')) || (d.length === 11 && d.startsWith('569')) ? `+56${d.slice(-9)}` : String(v ?? ''); };
 const NUEVO = { nombre: '', telefono: '', telefono2: '', email: '', rut: '', genero: '', mes_interes: '', anio_interes: '' };
 // Sin cliente real cargado, la pantalla muestra siempre un cliente de ejemplo con el número de prueba de Eduardo
 // (autorizado por él, 23-12-2026), para que cada ejecutivo vea y configure el flujo completo.
@@ -378,7 +380,7 @@ export default function Atender() {
   function elegirPost(p) {
     nuevoCliente(); setVerTel2(false);
     setPost(p);
-    setCli({ ...NUEVO, nombre: p.nombre ?? '', telefono: p.telefono ?? '', telefono2: p.telefono2 ?? '', email: p.email ?? '', rut: p.rut ?? '', genero: p.genero ?? '' });
+    setCli({ ...NUEVO, nombre: p.nombre ?? '', telefono: p.telefono ?? '', telefono2: telLimpio(p.telefono2 ?? ''), email: p.email ?? '', rut: p.rut ?? '', genero: p.genero ?? '' });
     setCarreraId(p.carrera_id || null); // nunca arrastrar la carrera del cliente anterior
     setBuscaP('');
   }
@@ -534,14 +536,16 @@ export default function Atender() {
       const dup = await postulantes.buscarDuplicado({ rut: cli.rut, email: cli.email, telefono: cli.telefono });
       p = dup[0] ? await postulantes.uno(dup[0].id) : null;
     }
-    const base = { nombre: capitalizar(cli.nombre), telefono: cli.telefono, ...(cli.telefono2 ? { telefono2: cli.telefono2 } : {}), email: cli.email, rut: cli.rut ? normalizarRut(cli.rut) : '', ...(cli.genero ? { genero: cli.genero } : {}) };
+    const base = { nombre: capitalizar(cli.nombre), telefono: cli.telefono, ...(cli.telefono2 ? { telefono2: telLimpio(cli.telefono2) } : {}), email: cli.email, rut: cli.rut ? normalizarRut(cli.rut) : '', ...(cli.genero ? { genero: cli.genero } : {}) };
     if (carrera) Object.assign(base, { carrera_id: carrera.id, institucion: carrera.institucion, modalidad: carrera.modalidades?.[0] ?? '' });
     const avanza = tipo === 'propuesta' ? 'cotizado' : 'contactado';
     // Ningún contacto queda sin próximo paso: si no tenía una fecha futura, se agenda para el día hábil siguiente.
     const agenda = (q) => (medio !== 'sistema' && !(q?.proximo_seguimiento && new Date(q.proximo_seguimiento) > new Date()) ? { proximo_seguimiento: enDias(1) } : {});
+    const cambiosEnvio = cambiosDatos(p, base);
     p = p
       ? await postulantes.guardar({ ...p, ...base, ...agenda(p), estado: ['nuevo', 'contactado'].includes(p.estado) || !p.estado ? avanza : p.estado })
       : await postulantes.guardar({ ...base, ...agenda(null), estado: avanza, origen: 'Plataforma' });
+    await anotarCambios(p.id, cambiosEnvio);
     if (tipo === 'propuesta' && carrera) {
       const item = { carrera, aviso: avisoValor(valor), valor: valor && k ? { ...valor, matricula: k.matriculaFinal, arancel_anual: k.arancelFinal } : valor,
         descuento: k && (k.da || k.dm) ? { arancel: k.da, matricula: k.dm, arancel_original: k.arancel, matricula_original: k.matricula } : null };
@@ -798,9 +802,15 @@ export default function Atender() {
       </div>}
     </div>
   );
-  const campoTelefono = <div className="at-campo at-tel"><label htmlFor="at-tel">Teléfono{!verTel2 && !cli.telefono2 && <button type="button" className="at-mas-tel" onClick={() => setVerTel2(true)} title="Guarda otro número del mismo cliente">+ Otro número</button>}</label><input id="at-tel" value={cli.telefono} onFocus={(e) => { if (esEjemplo(cli)) e.target.select(); }} onChange={(e) => setCli(esEjemplo(cli) ? { ...NUEVO, telefono: e.target.value } : { ...cli, telefono: e.target.value })} onPaste={(e) => { const t = e.clipboardData?.getData('text') || ''; const d = busquedaTelefono(t); if (d.length === 9) { e.preventDefault(); setCli(esEjemplo(cli) ? { ...NUEVO, telefono: d } : { ...cli, telefono: d }); } }} placeholder="WhatsApp" inputMode="tel" />
+  const campoTelefono = <div className="at-campo at-tel"><label htmlFor="at-tel">Teléfono{!verTel2 && !cli.telefono2 && <button type="button" className="at-mas-tel" onClick={() => setVerTel2(true)} title="Guarda un número alternativo del mismo cliente">+ Agregar otro número</button>}</label><input id="at-tel" value={cli.telefono} onFocus={(e) => { if (esEjemplo(cli)) e.target.select(); }} onChange={(e) => setCli(esEjemplo(cli) ? { ...NUEVO, telefono: e.target.value } : { ...cli, telefono: e.target.value })} onPaste={(e) => { const t = e.clipboardData?.getData('text') || ''; const d = busquedaTelefono(t); if (d.length === 9) { e.preventDefault(); setCli(esEjemplo(cli) ? { ...NUEVO, telefono: d } : { ...cli, telefono: d }); } }} placeholder="WhatsApp" inputMode="tel" />
+    {(verTel2 || cli.telefono2) && <div className="at-tel2">
+      <input aria-label="Número alternativo" value={cli.telefono2 || ''} placeholder="Número alternativo" inputMode="tel" onChange={(e) => { const v = e.target.value; const d = v.replace(/\D/g, ''); const ok = (d.length === 9 && d.startsWith('9')) || (d.length === 11 && d.startsWith('569')); setCli({ ...cli, telefono2: ok ? `+56${d.slice(-9)}` : v }); }} onPaste={(e) => { const d = busquedaTelefono(e.clipboardData?.getData('text') || ''); if (d.length === 9) { e.preventDefault(); setCli({ ...cli, telefono2: `+56${d}` }); } }} onBlur={() => { const d = String(cli.telefono2 || '').replace(/\D/g, ''); if (d.length === 9 || (d.length === 11 && d.startsWith('56'))) setCli({ ...cli, telefono2: `+56${d.slice(-9)}` }); }} />
+      <span className="at-tel2-acc"><button type="button" disabled={!String(cli.telefono2 || '').replace(/\D/g, '')} onClick={() => setCli({ ...cli, telefono: cli.telefono2, telefono2: cli.telefono })} title="WhatsApp se envía a este número; el otro queda guardado como alternativo">Hacer principal</button><button type="button" onClick={() => { setCli({ ...cli, telefono2: '' }); setVerTel2(false); }}>Quitar</button></span>
+    </div>}
   </div>;
-  const campoCorreo = <div className="at-campo at-mail"><label htmlFor="at-mail">Correo</label><input id="at-mail" value={cli.email} onChange={(e) => setCli({ ...cli, email: e.target.value })} placeholder="Opcional para WhatsApp" type="email" /></div>;
+  const campoCorreo = <div className="at-campo at-mail"><label htmlFor="at-mail">Correo</label><input id="at-mail" value={cli.email} onChange={(e) => setCli({ ...cli, email: e.target.value })} placeholder="Opcional para WhatsApp" type="email" />
+    {post && cli.email.trim() && cli.email.trim().toLowerCase() !== String(post.email || '').trim().toLowerCase() && <div className="at-confirmar"><span>Antes: {post.email || '(sin correo)'}</span><button type="button" onClick={guardarDatos} title="Guarda el correo corregido y lo deja anotado en el historial del cliente">Confirmar correo nuevo</button></div>}
+  </div>;
   const trato = generoPostulante(cli) ?? 'n';
   const campoTrato = (
     <div className="at-campo at-trato"><span className="at-rotulo">Trato</span>
@@ -826,27 +836,31 @@ export default function Atender() {
     </div>
   );
   // Guardar datos del cliente en el registro interno sin enviar nada (31-12-2026).
+  // Todo cambio de datos queda en el historial del cliente (31-12-2026: «debe quedar un historial siempre»).
+  function cambiosDatos(p, base) {
+    if (!p) return [];
+    const tel = (x) => String(x ?? '').replace(/\D/g, '').slice(-9);
+    const txt = (x) => String(x ?? '').trim().toLowerCase();
+    return [['nombre', 'Nombre', txt], ['telefono', 'Teléfono', tel], ['telefono2', 'Número alternativo', tel], ['email', 'Correo', txt], ['rut', 'RUT', txt]]
+      .filter(([k, , n]) => base[k] !== undefined && n(p[k]) !== n(base[k]))
+      .map(([k, t]) => `${t}: ${p[k] || '(vacío)'} → ${base[k] || '(vacío)'}`);
+  }
+  const anotarCambios = (id, lineas) => (lineas.length ? interacciones.registrar({ postulante_id: id, canal: 'sistema', asunto: 'Datos del cliente actualizados', contenido: lineas.join('\n') }).catch(() => {}) : null);
   async function guardarDatos() {
     if (esEjemplo(cli)) { avisar('Escribe primero los datos del cliente.'); return; }
     if (!cli.nombre.trim() && !telefonoWhatsApp(cli.telefono) && !cli.email.trim()) { avisar('Falta el nombre, el teléfono o el correo.'); return; }
     if (cli.rut && !validarRut(cli.rut)) { avisar('El RUT no es válido'); return; }
     let p = post;
     if (!p) { const dup = await postulantes.buscarDuplicado({ rut: cli.rut, email: cli.email, telefono: cli.telefono }); p = dup[0] ? await postulantes.uno(dup[0].id) : null; }
-    const base = { nombre: capitalizar(cli.nombre), telefono: cli.telefono, telefono2: cli.telefono2 || '', email: cli.email, rut: cli.rut ? normalizarRut(cli.rut) : '', ...(cli.genero ? { genero: cli.genero } : {}) };
+    const base = { nombre: capitalizar(cli.nombre), telefono: cli.telefono, telefono2: telLimpio(cli.telefono2 || ''), email: cli.email, rut: cli.rut ? normalizarRut(cli.rut) : '', ...(cli.genero ? { genero: cli.genero } : {}) };
     if (carrera) Object.assign(base, { carrera_id: carrera.id, institucion: carrera.institucion, modalidad: carrera.modalidades?.[0] ?? '' });
+    const cambios = cambiosDatos(p, base);
+    if (p && !cambios.length && !(carrera && carrera.id !== p.carrera_id)) { avisar('No hay cambios que guardar.'); return; }
     const g = p ? await postulantes.guardar({ ...p, ...base }) : await postulantes.guardar({ ...base, estado: 'nuevo', origen: 'Plataforma' });
+    await anotarCambios(g.id, cambios);
     setPost(g);
     avisar(p ? 'Datos del cliente actualizados en tu registro.' : 'Cliente guardado en tu registro.');
   }
-  const filaTel2 = (verTel2 || cli.telefono2) && (
-    <div className="at-tel2">
-      <label htmlFor="at-tel2">Otro número</label>
-      <input id="at-tel2" value={cli.telefono2 || ''} onChange={(e) => setCli({ ...cli, telefono2: e.target.value })} placeholder="+569…" inputMode="tel" />
-      <button type="button" disabled={!String(cli.telefono2 || '').replace(/\D/g, '')} onClick={() => setCli({ ...cli, telefono: cli.telefono2, telefono2: cli.telefono })} title="WhatsApp se envía a este número; el otro queda guardado como adicional">Usar como principal</button>
-      <button type="button" onClick={() => { setCli({ ...cli, telefono2: '' }); setVerTel2(false); }}>Quitar</button>
-      <span>Se guarda con «Guardar datos» o al registrar un envío.</span>
-    </div>
-  );
   const botonGuardar = <button type="button" className="at-nuevo at-guardar-datos" onClick={guardarDatos} title="Guarda nombre, teléfonos, correo, trato y carrera en tu registro, sin enviar nada"><Icono n="guardar" t={16} /> Guardar datos</button>;
   const botonNuevo = <button type="button" className="at-nuevo" onClick={limpiar} title="Limpia la pantalla para atender a otra persona"><Icono n="mas" t={16} /> Nuevo</button>;
 
@@ -1270,7 +1284,7 @@ export default function Atender() {
         </span>
       </div>}
       {params.get('auto') !== '1' && slotBarra && createPortal(<BuscadorEnviar lista={lista} elegir={elegirPost} />, slotBarra)}
-      <header className={`at-cliente${params.get('flujo') === 'bandeja' || params.get('desde') === 'crm' ? ' con-volver' : ''}`}>{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}<div className="at-botones-cli">{botonGuardar}{botonNuevo}</div>{filaTel2}{params.get('desde') === 'crm' && <button type="button" className="btn at-volver-bandeja" onClick={() => window.postMessage({ fuente: 'admision-st', tipo: 'ir-crm' }, '*')} title="Vuelve a la pestaña del CRM. Lo que guardaste con «💾 Guardar configuración» ya lo usa «WhatsApp pendientes».">← Volver al CRM</button>}{params.get('flujo') === 'bandeja' && <button type="button" className="btn at-volver-bandeja" onClick={() => nav('/bandejas')} title="Vuelves al mismo lugar de la lista, con este cliente destacado">← Bandejas</button>}</header>
+      <header className={`at-cliente${params.get('flujo') === 'bandeja' || params.get('desde') === 'crm' ? ' con-volver' : ''}`}>{campoNombre}{campoTelefono}{campoCorreo}{campoTrato}{campoCarrera}<div className="at-botones-cli">{botonGuardar}{botonNuevo}</div>{params.get('desde') === 'crm' && <button type="button" className="btn at-volver-bandeja" onClick={() => window.postMessage({ fuente: 'admision-st', tipo: 'ir-crm' }, '*')} title="Vuelve a la pestaña del CRM. Lo que guardaste con «💾 Guardar configuración» ya lo usa «WhatsApp pendientes».">← Volver al CRM</button>}{params.get('flujo') === 'bandeja' && <button type="button" className="btn at-volver-bandeja" onClick={() => nav('/bandejas')} title="Vuelves al mismo lugar de la lista, con este cliente destacado">← Bandejas</button>}</header>
       {filaCompartidos}
       {colTroncal}
       {/* 30-12-2026 (Eduardo: «arriba no tiene nada que ver con las pestañas de medios»): el Cotizador va bajo la lista de mensajes. */}
