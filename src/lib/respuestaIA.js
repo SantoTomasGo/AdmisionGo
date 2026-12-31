@@ -163,7 +163,16 @@ export async function respuestaClaude({ mensajes = [], postulante = {}, carrera 
 }
 
 // Una sola entrada: intenta Claude (si está configurado) y siempre tiene el modo gratis de respaldo.
-export async function armarRespuesta(args) {
+// Red de seguridad (31-12-2026, «Gracias por responder» a quien no respondió): un mensaje marcado como del cliente
+// que trae nuestra presentación («Soy Eduardo Pérez, de Santo Tomás») o la firma del ejecutivo es nuestro.
+export function corregirDireccion(mensajes = [], perfil = {}) {
+  const nom = plano(String(perfil?.nombre || '').trim());
+  const re = /\bsoy\s+[a-z]+(\s+[a-z]+)?,?\s+(ejecutiv[oa]\s+de\s+admision\s+)?de\s+santo\s+tomas\b/;
+  return mensajes.map((m) => { if (m.dir !== 'in') return m; const t = plano(m.texto || ''); return re.test(t) || (nom.length > 5 && t.includes(nom)) ? { ...m, dir: 'out' } : m; });
+}
+
+export async function armarRespuesta(args0) {
+  const args = { ...args0, mensajes: corregirDireccion(args0.mensajes, args0.perfil) };
   const base = respuestaGratis(args);
   if (base.clasificacion === 'baja' || args.soloGratis || args.forzarCategoria) return { ...base, fuente: 'plantilla' };
   if (!claudeConfig()?.clave) return { ...base, fuente: 'plantilla' };
