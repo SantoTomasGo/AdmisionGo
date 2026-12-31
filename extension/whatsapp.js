@@ -1013,17 +1013,31 @@
   }).catch(() => {});
   cargarTrabajados();
   chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && ('admisiongoAtendidos' in c || 'admisiongoEnviosExt' in c)) cargarTrabajados(); });
-  const ultimoEsNuestro = (f) => Boolean(f.querySelector('[data-icon*="check"], [data-icon^="status-"], [data-icon="msg-time"], [data-icon*="tick"], [data-icon*="clock"]'))
-    || Array.from(f.querySelectorAll('[aria-label]')).some((e) => /^\s*(le[ií]do|entregado|enviado|pendiente|read|delivered|sent|pending)\s*$/i.test(e.getAttribute('aria-label') || ''));
+  // 31-12-2026: en el WhatsApp de Eduardo los ✓✓ no siempre traen data-icon; se miran también los títulos de los svg
+  // y los aria-label. Si en la pantalla no se reconoce NINGÚN ✓ (cambió WhatsApp), solo se marca «Por responder»
+  // lo que tiene burbuja de no leídos, para no marcar todo en coral por error.
+  const RE_TICK = /(check|tick|dblcheck|msg-time|status-|clock|le[ií]do|entregado|enviado|pendiente|\bread\b|delivered|\bsent\b|pending)/i;
+  const ultimoEsNuestro = (f) => Boolean(f.querySelector('[data-icon*="check"], [data-icon^="status-"], [data-icon="msg-time"], [data-icon*="tick"], [data-icon*="clock"], [data-testid*="check"], [data-testid*="status"]'))
+    || Array.from(f.querySelectorAll('[aria-label]')).some((e) => /^\s*(le[ií]do|entregado|enviado|pendiente|read|delivered|sent|pending)\s*$/i.test(e.getAttribute('aria-label') || ''))
+    || Array.from(f.querySelectorAll('svg title, svg')).some((e) => RE_TICK.test(e.tagName === 'title' ? e.textContent || '' : `${e.getAttribute('data-icon') || ''} ${e.getAttribute('aria-label') || ''}`));
+  const noLeidosFila = (f) => Number((f.querySelector('[aria-label*="no leído"], [aria-label*="unread"], [aria-label*="sin leer"]')?.textContent || '').replace(/\D/g, '')) || 0;
   setInterval(() => {
-    for (const f of document.querySelectorAll('#pane-side [role="listitem"], #pane-side [role="row"]')) {
+    const filas = Array.from(document.querySelectorAll('#pane-side [role="listitem"], #pane-side [role="row"]'));
+    const detectorOk = filas.some((f) => ultimoEsNuestro(f));
+    for (const f of filas) {
       const spans = f.querySelectorAll('span[title]');
       const titulo = (spans[0]?.getAttribute('title') || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
       const dig = digits(titulo);
       let tipo = '';
-      if (/^\+?[\d\s()-]{8,}$/.test(titulo) && dig.length >= 9) {
-        if (!ultimoEsNuestro(f) && !/^borrador/i.test((f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean)[2] || '')) tipo = 'pendiente';
-        else if (trabajadosHoy.has(dig.slice(-9))) tipo = 'trabajado';
+      const lineas = (f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);
+      if (/^\+?[\d\s()-]{8,}$/.test(titulo) && dig.length >= 9 && !/\((t[uú]|you)\)/i.test(lineas.slice(0, 2).join(' '))) {
+        const nl = noLeidosFila(f);
+        const nuestro = ultimoEsNuestro(f);
+        const hoy = trabajadosHoy.has(dig.slice(-9));
+        // Trabajado hoy y sin mensajes nuevos del cliente → nunca «Por responder».
+        if (nl > 0) tipo = 'pendiente';
+        else if (hoy) tipo = 'trabajado';
+        else if (detectorOk && !nuestro && !lineas.some((x) => /^borrador/i.test(x))) tipo = 'pendiente';
       }
       let b = f.querySelector(':scope .admisiongo-marca');
       if (!tipo) { if (b) b.remove(); if (f.dataset.agMarca) { f.style.boxShadow = ''; delete f.dataset.agMarca; } continue; }

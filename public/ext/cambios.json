@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.210",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Marcas de la lista de chats corregidas: un chat trabajado hoy sin mensajes nuevos del cliente nunca aparece como «Por responder»; si WhatsApp no muestra los ✓ de forma reconocible, solo se marca en coral lo que tiene mensajes sin leer."
+      ]
+    },
+    {
       "version": "3.0.209",
       "fecha": "2026-12-31",
       "cambios": [
