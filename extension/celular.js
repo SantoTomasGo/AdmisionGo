@@ -71,6 +71,7 @@ async function armarResumen() {
     respuestasWsp: s.admisiongoRespuestasWsp ? { fecha: s.admisiongoRespuestasWsp.fecha, leads: (s.admisiongoRespuestasWsp.leads || []).slice(0, 40).map((l) => ({ ...l, texto: corto(l.texto, 300) })) } : null,
     masivo: await vistaMasivo(),
     barridoAuto: (await chrome.storage.local.get('admisiongoBarridoAuto')).admisiongoBarridoAuto || null,
+    ...(await chrome.storage.local.get(['admisiongoRespAuto', 'admisiongoRecorridoResp', 'admisiongoHistorialFlujos']).then((x) => ({ respAuto: x.admisiongoRespAuto || null, recorridoResp: x.admisiongoRecorridoResp ? { ...x.admisiongoRecorridoResp, items: (x.admisiongoRecorridoResp.items || []).slice(-60) } : null, historialFlujos: (x.admisiongoHistorialFlujos || []).slice(-40) })).catch(() => ({}))),
     tramos: await chrome.storage.local.get('admisiongoTramosCrm').then((x) => Object.entries(x.admisiongoTramosCrm || {}).map(([k, v]) => ({ telefono: k.split('|')[0], nombre: v.nombre || '', tramo: v.tramo, tipificado: !!v.tipificado, pendientes: (v.pendientes || []).length, ultimo: v.ultimo || 0 }))).catch(() => []),
     sincronia: await chrome.storage.local.get(['admisiongoRegistroSubido', 'admisiongoRegistroPc', 'admisiongoRegistroNube', 'admisiongoRegistroExterno']).then((x) => ({ subido: x.admisiongoRegistroSubido || 0, pc: x.admisiongoRegistroPc?.fecha || 0, registro: (x.admisiongoRegistroNube || []).length, porIncorporar: (x.admisiongoRegistroExterno || []).length })).catch(() => null),
     barrido: s.admisiongoBarrido || null,
@@ -393,6 +394,9 @@ export async function ejecutarOrden(o) {
   if (o.accion === 'barrido') return pedirBarrido(o);
   if (o.accion === 'barrido-general') return barridoGeneral('pedido desde el celular');
   if (o.accion === 'barrido-auto') return configurarBarridoAuto(o);
+  if (o.accion === 'respuestas') return lanzarRespuestas('celular', o);
+  if (o.accion === 'respuestas-detener') return detenerRespuestas();
+  if (o.accion === 'respuestas-auto') return configurarRespuestas(o);
   if (o.accion === 'tipificar-crm') {
     // Registrar desde el celular: el PC abre el lead en el CRM, lo tipifica (Contactado + agenda) y deja la nota.
     const t9 = String(o.telefono || '').replace(/\D/g, '').slice(-9);
@@ -667,5 +671,53 @@ async function configurarBarridoAuto(o) {
 chrome.runtime.onMessage.addListener((m, _s, responder) => {
   if (m?.tipo !== 'st-barrido-auto') return false;
   (m.ahora ? barridoGeneral('pedido desde AdmisionGo') : m.leer ? chrome.storage.local.get(AUTO).then((x) => ({ ok: true, config: x[AUTO] || {} })) : configurarBarridoAuto(m)).then(responder).catch((e) => responder({ error: e.message }));
+  return true;
+});
+
+// ---------- Recorrido de respuestas programado (Eduardo, 31-12-2026) ----------
+// «Atención inteligente WhatsApp»: el PC recorre los chats y deja escritas las respuestas (nunca envía).
+// Se lanza desde Inicio, desde el celular o solo, en el horario que elijas.
+const RESP = 'admisiongoRespAuto';
+async function lanzarRespuestas(origen = 'pc', o = {}) {
+  if (await enviosEnCurso()) return { error: 'hay un masivo o un envío en curso: el recorrido de respuestas parte cuando termine' };
+  let tab = await pestanaWsp();
+  if (!tab) return { error: 'WhatsApp Web no está abierto en el PC' };
+  if (tab.discarded) { await chrome.tabs.reload(tab.id).catch(() => {}); for (let i = 0; i < 40; i++) { await new Promise((r) => setTimeout(r, 1500)); if (await chrome.tabs.sendMessage(tab.id, { tipo: 'st-ping' }).then(() => true).catch(() => false)) break; } await new Promise((r) => setTimeout(r, 15000)); tab = await pestanaWsp(); }
+  const { [RESP]: a = {} } = await chrome.storage.local.get(RESP);
+  const r = await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido-respuestas', origen, max: Number(o.max || a.max) || 30, sinRespuestaDias: Number(o.sinRespuestaDias || a.sinRespuestaDias) || 2, dias: 30 }).catch((e) => ({ error: `WhatsApp Web no respondió (${e.message})` }));
+  if (!r?.error) await chrome.storage.local.set({ [RESP]: { ...a, ultimo: Date.now() } });
+  registrarLog('celular', `recorrido de respuestas (${origen}): ${r?.error || 'iniciado'}`);
+  return r?.error ? r : { ok: true, msg: 'recorrido de respuestas iniciado en el PC: deja las respuestas escritas, sin enviar' };
+}
+async function detenerRespuestas() {
+  const tab = await pestanaWsp();
+  if (!tab) return { error: 'WhatsApp Web no está abierto en el PC' };
+  return chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido-respuestas-detener' }).catch((e) => ({ error: e.message }));
+}
+async function configurarRespuestas(o = {}) {
+  const { [RESP]: a = {} } = await chrome.storage.local.get(RESP);
+  const hora = (x, d) => (/^\d{1,2}:\d{2}$/.test(String(x || '')) ? x : d);
+  const n = { ...a, activo: o.activo !== false, desde: hora(o.desde, a.desde || '09:00'), hasta: hora(o.hasta, a.hasta || '21:00'), cadaMin: Math.max(60, Number(o.cadaMin) || a.cadaMin || 120), max: Math.min(60, Math.max(5, Number(o.max) || a.max || 30)), sinRespuestaDias: Math.max(1, Number(o.sinRespuestaDias) || a.sinRespuestaDias || 2) };
+  await chrome.storage.local.set({ [RESP]: n });
+  setTimeout(() => subirCelular(false), 3000);
+  return { ok: true, config: n, msg: n.activo ? `atención inteligente cada ${Math.round(n.cadaMin / 60 * 10) / 10} h, de ${n.desde} a ${n.hasta}, hasta ${n.max} respuestas por vuelta` : 'atención inteligente automática apagada' };
+}
+chrome.alarms?.onAlarm.addListener(async (al) => {
+  if (al.name !== 'st-ordenes') return;
+  const { [RESP]: a = {} } = await chrome.storage.local.get(RESP);
+  if (!a.activo) return;
+  const min = (t) => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+  const d = new Date(); const ahora = d.getHours() * 60 + d.getMinutes();
+  if (ahora < min(a.desde || '09:00') || ahora >= min(a.hasta || '21:00')) return;
+  if (Date.now() - (a.ultimo || 0) < Math.max(60, Number(a.cadaMin) || 120) * 60000) return;
+  const { admisiongoRecorridoResp: e } = await chrome.storage.local.get('admisiongoRecorridoResp');
+  if (e?.estado === 'respondiendo' && Date.now() - (e.fecha || 0) < 10 * 60000) return;
+  lanzarRespuestas('automático').catch(() => {});
+});
+// AdmisionGo del PC (platform.js → st-respuestas): leer, configurar, lanzar ahora o detener.
+chrome.runtime.onMessage.addListener((m, _s, responder) => {
+  if (m?.tipo !== 'st-respuestas') return false;
+  const p = m.ahora ? lanzarRespuestas('pc', m) : m.detener ? detenerRespuestas() : m.leer ? chrome.storage.local.get([RESP, 'admisiongoRecorridoResp', 'admisiongoHistorialFlujos']).then((x) => ({ ok: true, config: x[RESP] || {}, estado: x.admisiongoRecorridoResp || null, historial: x.admisiongoHistorialFlujos || [] })) : configurarRespuestas(m);
+  p.then(responder).catch((e) => responder({ error: e.message }));
   return true;
 });

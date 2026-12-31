@@ -2,6 +2,15 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.205",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Botón «Responder con IA» rediseñado: colores e ícono de WhatsApp, letra blanca y más grande, arriba del chat para no tapar la conversación. Se arrastra y recuerda dónde lo dejaste (doble clic en su barra lo devuelve).",
+        "Atención inteligente WhatsApp: recorre tus chats de clientes y deja escrita la respuesta de cada uno (nunca envía). A quien no contestó en los días que elijas le deja un seguimiento. Clasifica: interesado, no interesado, baja, nunca respondió.",
+        "Se lanza desde Inicio, desde el celular o solo, en el horario que programes. Se pausa si estás usando WhatsApp o hay un masivo."
+      ]
+    },
+    {
       "version": "3.0.204",
       "fecha": "2026-12-31",
       "cambios": [

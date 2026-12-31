@@ -193,3 +193,17 @@
 .pr-acc { display: flex; gap: 6px; }
 .pr-mas { margin-top: 8px; }
 @media (max-width: 760px) { .pr-lista li { grid-template-columns: 1fr auto; } .pr-acc { grid-column: 1 / -1; } .pr-canales { margin: 4px 0 0; display: flex; } }
+/* Atención inteligente WhatsApp (31-12-2026) */
+.ai { margin-bottom: 18px; border-left: 4px solid #008272; }
+.ai-acc { display: flex; gap: 6px; }
+.ai-estado { margin: 4px 0 6px; font-size: 13px; color: #33504b; }
+.ai-estado.vivo { color: #008272; font-weight: 600; }
+.ai-items { margin: 8px 0; padding-left: 18px; font-size: 13px; color: #33504b; max-height: 260px; overflow: auto; }
+.ai-items li { padding: 3px 0; }
+.ai-clase { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #E6F1EE; color: #004F45; font-size: 11px; font-weight: 600; }
+.ai-clase.baja, .ai-clase.no-interesado { background: #fde8e3; color: #a8361e; }
+.ai-prog { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #E8EFED; font-size: 13px; color: #33504b; }
+.ai-prog label { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; }
+.ai-prog input[type=time], .ai-prog select { padding: 3px 6px; border: 1px solid #C9DDD7; border-radius: 6px; font: inherit; }
+.ai-sw { font-weight: 600; color: #004F45; }
+.ai-nota { margin: 8px 0 0; font-size: 12px; color: #6b7d79; }

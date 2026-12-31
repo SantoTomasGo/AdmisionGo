@@ -595,6 +595,7 @@
   }
   async function barrido({ desde, completo = false, max = 600, etiquetarWsp = false } = {}) {
     if (barriendo) return { error: 'ya hay un barrido en curso' };
+    if (respondiendo) return { error: 'hay un recorrido de respuestas en curso: el barrido espera' };
     if (await enEnvio()) return { error: 'hay un envío o un masivo en curso: el barrido espera' };
     const pane = document.querySelector('#pane-side');
     if (!pane) return { error: 'WhatsApp Web no muestra la lista de chats' };
@@ -777,24 +778,45 @@
   globalThis.__admisionGoResponderIA = responderConIA;
   const flot = document.createElement('div');
   flot.id = 'admisiongo-ia-flotante';
-  flot.style.cssText = 'position:fixed;z-index:9999;display:none;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;background:#004F45;color:#fff;font:600 12px Roboto,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,54,47,.35)';
+  // Colores de WhatsApp, letra grande y clara; arriba del chat (no tapa la conversación) y se puede arrastrar.
+  flot.style.cssText = 'position:fixed;z-index:9999;display:none;flex-direction:column;gap:6px;padding:8px 10px 10px;border-radius:14px;background:#005C4B;color:#FFFFFF;font:500 14px "Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 20px rgba(11,20,26,.35);max-width:380px;user-select:none';
+  const asa = document.createElement('div');
+  asa.title = 'Arrástrame para moverme';
+  asa.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:move;font:700 13px "Segoe UI",Roboto,Arial,sans-serif;color:#D9FDD3';
+  asa.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 0 0 20.5 3.5zM8.5 7.5c.3-.6.6-.6 1-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.4-.2.6-.1l1.9.8c.3.1.4.3.4.5v.6c0 .4 0 .7-.6 1-1.4.8-3.6.3-5.6-1.7s-2.5-4.2-1.4-5.7z"/></svg><span>AdmisionGo · Responder con IA</span><span style="margin-left:auto;opacity:.7;letter-spacing:2px">⋮⋮</span>';
+  const fila = document.createElement('div');
+  fila.style.cssText = 'display:flex;align-items:center;gap:8px';
   const btnIA = document.createElement('button');
   btnIA.type = 'button';
-  btnIA.textContent = 'Responder con IA';
+  btnIA.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 0 0 20.5 3.5zM8.5 7.5c.3-.6.6-.6 1-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.4-.2.6-.1l1.9.8c.3.1.4.3.4.5v.6c0 .4 0 .7-.6 1-1.4.8-3.6.3-5.6-1.7s-2.5-4.2-1.4-5.7z"/></svg>Responder con IA';
   btnIA.title = 'Lee esta conversación y el historial de AdmisionGo, y deja escrita la respuesta. No envía: tú presionas Enviar.';
-  btnIA.style.cssText = 'border:0;border-radius:8px;padding:6px 12px;background:#F26549;color:#fff;font:700 12px Roboto,Arial,sans-serif;cursor:pointer';
+  btnIA.style.cssText = 'border:0;border-radius:20px;padding:8px 16px;background:#00A884;color:#FFFFFF;font:700 14px "Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap';
   const selIA = document.createElement('select');
   selIA.title = 'Cambia el tipo de respuesta';
-  selIA.style.cssText = 'border:0;border-radius:8px;padding:5px;font:12px Roboto,Arial,sans-serif;max-width:170px;color:#00362F';
+  selIA.style.cssText = 'border:1px solid #00A884;border-radius:20px;padding:7px 10px;font:500 14px "Segoe UI",Roboto,Arial,sans-serif;background:#FFFFFF;color:#111B21;max-width:200px;cursor:pointer';
   for (const [v, t] of TIPOS_IA) { const o = document.createElement('option'); o.value = v; o.textContent = t; selIA.appendChild(o); }
-  const infoIA = document.createElement('span');
-  infoIA.style.cssText = 'max-width:320px;font-weight:400;line-height:1.25';
-  flot.append(btnIA, selIA, infoIA);
+  const infoIA = document.createElement('div');
+  infoIA.style.cssText = 'font:400 13px "Segoe UI",Roboto,Arial,sans-serif;line-height:1.35;color:#FFFFFF';
+  fila.append(btnIA, selIA);
+  flot.append(asa, fila, infoIA);
   document.documentElement.appendChild(flot);
+  // Posición: la que dejaste al arrastrar (se recuerda); si no, arriba a la derecha del chat, bajo su encabezado.
+  let posIA = null;
+  chrome.storage.local.get('admisiongoPosIA').then((r) => { posIA = r.admisiongoPosIA || null; }).catch(() => {});
+  let arrastre = null;
+  asa.addEventListener('mousedown', (e) => { const r = flot.getBoundingClientRect(); arrastre = { dx: e.clientX - r.left, dy: e.clientY - r.top }; e.preventDefault(); });
+  document.addEventListener('mousemove', (e) => {
+    if (!arrastre) return;
+    const x = Math.min(window.innerWidth - flot.offsetWidth - 4, Math.max(4, e.clientX - arrastre.dx));
+    const y = Math.min(window.innerHeight - flot.offsetHeight - 4, Math.max(4, e.clientY - arrastre.dy));
+    posIA = { x, y }; flot.style.left = `${x}px`; flot.style.top = `${y}px`; flot.style.right = 'auto';
+  });
+  document.addEventListener('mouseup', () => { if (arrastre) { arrastre = null; chrome.storage.local.set({ admisiongoPosIA: posIA }).catch(() => {}); } });
+  asa.addEventListener('dblclick', () => { posIA = null; chrome.storage.local.remove('admisiongoPosIA').catch(() => {}); });
   btnIA.addEventListener('click', async () => {
-    btnIA.disabled = true; btnIA.textContent = 'Armando…'; infoIA.textContent = 'leyendo la conversación y el historial…';
+    btnIA.dataset.html = btnIA.innerHTML; btnIA.disabled = true; btnIA.textContent = 'Armando…'; infoIA.textContent = 'leyendo la conversación y el historial…';
     const r = await responderConIA({ categoria: selIA.value }).catch((e) => ({ ok: false, motivo: e.message }));
-    btnIA.disabled = false; btnIA.textContent = 'Responder con IA';
+    btnIA.disabled = false; btnIA.innerHTML = btnIA.dataset.html;
     infoIA.textContent = r.ok ? `${r.intencion}${r.plantilla && r.motor !== 'claude' ? ` · ${r.plantilla}` : ''} · ${r.motor === 'claude' ? 'Claude' : 'plantilla'}${r.avisos?.length ? ` · ${r.avisos.join(' ')}` : ''}. Revisa y presiona Enviar.` : r.motivo;
     show(r.ok ? 'respuesta con IA preparada' : 'responder con IA', infoIA.textContent, r.ok ? '#073b35' : '#8b1e2d');
   });
@@ -802,11 +824,99 @@
   setInterval(() => {
     const footer = document.querySelector('#main footer');
     if (!footer || !visible(footer)) { flot.style.display = 'none'; return; }
-    const rc = footer.getBoundingClientRect();
     flot.style.display = 'flex';
-    flot.style.right = `${Math.max(8, window.innerWidth - rc.right + 12)}px`;
-    flot.style.top = `${Math.max(60, rc.top - flot.offsetHeight - 10)}px`;
+    if (arrastre) return;
+    if (posIA) { flot.style.left = `${Math.min(window.innerWidth - flot.offsetWidth - 4, posIA.x)}px`; flot.style.top = `${Math.min(window.innerHeight - flot.offsetHeight - 4, posIA.y)}px`; flot.style.right = 'auto'; }
+    else { const hd = document.querySelector('#main header')?.getBoundingClientRect(); const m = document.querySelector('#main')?.getBoundingClientRect(); if (hd && m) { flot.style.left = 'auto'; flot.style.right = `${Math.max(8, window.innerWidth - m.right + 16)}px`; flot.style.top = `${hd.bottom + 10}px`; } }
     const t = tituloChat();
     if (t !== ultimoChat) { ultimoChat = t; infoIA.textContent = ''; selIA.value = ''; }
   }, 700);
+  // ---------- Recorrido de respuestas (Eduardo, 31-12-2026) ----------
+  // Recorre los chats de clientes (números sin guardar), y en cada uno deja escrita la respuesta con IA:
+  //  - el cliente escribió y espera respuesta → respuesta según lo que pidió;
+  //  - le escribimos y no contestó en N días → seguimiento (si alguna vez respondió) o retomar contacto (si nunca).
+  // NUNCA presiona Enviar: WhatsApp guarda cada texto como borrador en su chat y el ejecutivo lo revisa y envía.
+  // Clasifica a cada cliente (interesado, no interesado, baja, sin respuesta) y deja el resumen del flujo.
+  let respondiendo = false;
+  let detenerResp = false;
+  async function recorridoRespuestas({ max = 30, dias = 30, sinRespuestaDias = 2, origen = 'pc' } = {}) {
+    if (respondiendo) return { error: 'ya hay un recorrido de respuestas en curso' };
+    if (barriendo) return { error: 'hay un barrido en curso: el recorrido parte cuando termine' };
+    if (await enEnvio()) return { error: 'hay un envío o un masivo en curso: el recorrido espera' };
+    const pane = document.querySelector('#pane-side');
+    if (!pane) return { error: 'WhatsApp Web no muestra la lista de chats' };
+    respondiendo = true; detenerResp = false;
+    const inicio = Date.now();
+    const limite = new Date(Date.now() - dias * 864e5);
+    const items = []; const hechos = new Set();
+    const cuenta = () => ({ preparados: items.filter((i) => i.accion === 'preparado').length, bajas: items.filter((i) => i.clasificacion === 'baja').length, interesados: items.filter((i) => i.clasificacion === 'interesado').length, noInteresados: items.filter((i) => i.clasificacion === 'no interesado').length, sinRespuesta: items.filter((i) => i.clasificacion === 'sin respuesta').length, saltados: items.filter((i) => i.accion === 'saltado').length });
+    const estado = (e, extra = {}) => chrome.storage.local.set({ admisiongoRecorridoResp: { estado: e, origen, inicio, fecha: Date.now(), max, ...cuenta(), items: items.slice(-200), ...extra } }).catch(() => {});
+    await estado('respondiendo');
+    show('✍ recorrido de respuestas', 'dejo escritas las respuestas; no envío nada');
+    let fin = false; let motivo = '';
+    try {
+      pane.scrollTop = 0; await new Promise((r) => setTimeout(r, 800));
+      for (let vuelta = 0; vuelta < 200 && !fin; vuelta += 1) {
+        let nuevas = 0;
+        for (const f of filasLista()) {
+          if (detenerResp) { fin = true; motivo = 'detenido por ti'; break; }
+          if (cuenta().preparados >= max) { fin = true; motivo = `llegué al máximo de ${max} respuestas`; break; }
+          const d = datosFilaChat(f);
+          if (!d.titulo || hechos.has(d.clave)) continue;
+          hechos.add(d.clave); nuevas += 1;
+          const fijado = Boolean(f.querySelector('[data-icon^="pinned"], [aria-label*="fijado" i], [aria-label*="pinned" i]'));
+          if (d.fecha && d.fecha < limite) { if (fijado) continue; fin = true; break; }
+          const dig = d.titulo.replace(/\D/g, '');
+          if (!/^\+?[\d\s()-]{8,}$/.test(d.titulo) || dig.length < 9) continue; // solo clientes (números sin guardar)
+          if (await enEnvio()) { fin = true; motivo = 'llegó un envío: sigo en el próximo recorrido'; break; }
+          if (Date.now() - usoHumano < 60000) { fin = true; motivo = 'estás usando WhatsApp Web: sigo en el próximo recorrido'; break; }
+          f.scrollIntoView({ block: 'center' });
+          const objetivo = f.querySelector('[role="gridcell"], [tabindex]') || f;
+          const ev = { bubbles: true, cancelable: true, view: window };
+          objetivo.dispatchEvent(new MouseEvent('mousedown', ev)); objetivo.dispatchEvent(new MouseEvent('mouseup', ev)); objetivo.click();
+          await wait(() => comparable(header()).includes(comparable(d.titulo).slice(0, 12)) && document.querySelector('#main [data-pre-plain-text]'), 6000, 200);
+          await new Promise((r) => setTimeout(r, 800));
+          const msgs = leerMensajes(60);
+          const base = { telefono: dig.slice(-9), titulo: d.titulo, hora: Date.now() };
+          const box = messageBox();
+          if (box && valueOf(box).trim()) { items.push({ ...base, accion: 'saltado', motivo: 'ya tenía un texto escrito' }); continue; }
+          const ult = msgs.at(-1);
+          const respondioAlgunaVez = msgs.some((m) => m.dir === 'in');
+          let categoria = '';
+          if (!ult) { items.push({ ...base, accion: 'saltado', motivo: 'no pude leer el chat' }); continue; }
+          if (ult.dir === 'out') {
+            const hace = ult.fecha ? Date.now() - Date.parse(ult.fecha) : 0;
+            if (hace < sinRespuestaDias * 864e5) { items.push({ ...base, accion: 'saltado', clasificacion: respondioAlgunaVez ? 'esperando' : 'sin respuesta', motivo: `le escribiste hace menos de ${sinRespuestaDias} días` }); continue; }
+            categoria = respondioAlgunaVez ? 'seguimiento' : 'remarketing|retomar';
+          }
+          const r = await responderConIA({ categoria, silencioso: true }).catch((e) => ({ ok: false, motivo: e.message }));
+          const clas = r.baja ? 'baja' : r.clasificacion || (respondioAlgunaVez ? 'interesado' : 'sin respuesta');
+          items.push({ ...base, accion: r.ok ? 'preparado' : 'saltado', clasificacion: categoria && !r.baja ? (respondioAlgunaVez ? 'esperando' : 'sin respuesta') : clas, intencion: r.intencion || '', motor: r.motor || '', motivo: r.ok ? '' : r.motivo || '', avisos: r.avisos || [] });
+          if (items.length % 3 === 0) await estado('respondiendo');
+          show('✍ recorrido de respuestas', `${cuenta().preparados} respuestas listas para revisar`);
+          await new Promise((res) => setTimeout(res, 4000 + Math.random() * 5000)); // ritmo humano
+        }
+        if (fin) break;
+        const antes = pane.scrollTop;
+        pane.scrollTop += pane.clientHeight * 0.8;
+        await new Promise((r) => setTimeout(r, 1200));
+        if (pane.scrollTop === antes && !nuevas) break;
+      }
+      const res = { ...cuenta(), motivo };
+      await estado('listo', { fin: Date.now(), motivo });
+      // Historial de flujos (AdmisionGo lo muestra con su tarjeta final).
+      const { admisiongoHistorialFlujos: h = [] } = await chrome.storage.local.get('admisiongoHistorialFlujos').catch(() => ({}));
+      await chrome.storage.local.set({ admisiongoHistorialFlujos: [...h, { id: `resp-${inicio}`, flujo: 'respuestas', nombre: 'Atención inteligente WhatsApp', origen, inicio, fin: Date.now(), ...res }].slice(-200) }).catch(() => {});
+      show('✓ recorrido de respuestas listo', `${res.preparados} respuestas escritas para revisar · ${res.bajas} bajas · ${res.saltados} saltados${motivo ? ` · ${motivo}` : ''}`);
+      return { ok: true, ...res };
+    } catch (e) {
+      await estado('error', { motivo: e.message, fin: Date.now() });
+      return { error: e.message };
+    } finally { respondiendo = false; if (document.querySelector('#pane-side')) document.querySelector('#pane-side').scrollTop = 0; }
+  }
+  chrome.runtime.onMessage.addListener((m, _s, responder) => {
+    if (m?.tipo === 'st-recorrido-respuestas') { recorridoRespuestas(m).catch(() => {}); responder({ ok: true, msg: 'recorrido de respuestas iniciado' }); return false; }
+    if (m?.tipo === 'st-recorrido-respuestas-detener') { detenerResp = true; responder({ ok: true, msg: respondiendo ? 'deteniendo el recorrido de respuestas' : 'no había un recorrido en curso' }); return false; }
+    return false;
+  });
 })();
