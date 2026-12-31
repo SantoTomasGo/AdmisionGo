@@ -378,6 +378,37 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return true;
   }
+  // Respuesta tuya en el chat de un cliente (whatsapp.js, vigía de respuestas, 31-12-2026):
+  // 1) historial de AdmisionGo al tiro, 2) sale de «Por responder», 3) tipificación agrupada: una por hora
+  // de conversación (admisiongoTipifHora, alarma st-tipif-hora), 4) vuelves al listado con el cliente destacado.
+  if (m?.tipo === 'st-wsp-respondido') {
+    (async () => {
+      const t9 = String(m.telefono || '').replace(/\D/g, '').slice(-9);
+      if (t9.length !== 9) return;
+      const ahora = Date.now(); const iso = new Date(ahora).toISOString();
+      await anotarEnvioExt({ telefono: t9, medio: 'whatsapp' });
+      const { admisiongoRegistroExterno: cola = [], admisiongoTipifHora: th = {}, admisiongoAtendidos: at = [] } = await chrome.storage.local.get(['admisiongoRegistroExterno', 'admisiongoTipifHora', 'admisiongoAtendidos']).catch(() => ({}));
+      const texto = String(m.texto || '').slice(0, 1500);
+      const item = { id: `wspresp|${t9}|${ahora}`, canal: 'whatsapp', nombre: '', telefono: `56${t9}`, email: '', asunto: m.ia ? 'Respuesta por WhatsApp Web (con IA)' : 'Respuesta por WhatsApp Web', contenido: texto, fecha: iso };
+      const g = th[t9] || { desde: ahora, textos: [] };
+      g.hasta = ahora; g.textos = [...g.textos, `${new Date(ahora).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })} ${texto.slice(0, 400)}`].slice(-12);
+      th[t9] = g;
+      const hoy = new Date().toDateString();
+      const atendidos = [{ tel: t9, titulo: m.titulo || '', fecha: ahora, ia: !!m.ia }, ...at.filter((x) => x.tel !== t9 && new Date(x.fecha).toDateString() === hoy)].slice(0, 80);
+      await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, item].slice(-500), admisiongoTipifHora: th, admisiongoAtendidos: atendidos }).catch(() => {});
+      registrar({ t: ahora, pagina: 'whatsapp', stage: 'respuesta enviada', detail: `+56${t9}: anotada en el historial; tipificación en el CRM a las ${new Date(g.desde + 3600000).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}` });
+      // Volver al listado: AdmisionGo pasa a Inicio con el cliente destacado (no si estás escribiendo en «Enviar»).
+      setTimeout(async () => {
+        const tab = await platformTab().catch(() => null);
+        if (!tab) return;
+        const [base, hash = ''] = String(tab.url || '').split('#');
+        if (/^\/atender/.test(hash)) return;
+        if (!/^\/?(\?.*)?$/.test(hash)) await chrome.tabs.update(tab.id, { url: `${base}#/` }).catch(() => {});
+        await mostrarTab(tab);
+      }, 2500);
+    })();
+    return false;
+  }
   // El número no tiene WhatsApp: aviso para el recorrido y anotación en el registro personal.
   if (m?.tipo === 'st-sin-whatsapp') {
     (async () => {
@@ -710,3 +741,21 @@ chrome.alarms?.onAlarm.addListener(async (al) => {
 
 // Edge y Chrome con los mismos datos de la extensión (30-12-2026): se unen cada 30 s, nunca se borra nada.
 iniciarSincronizacion();
+
+// Tipificación agrupada de las respuestas por WhatsApp Web (31-12-2026): una por cliente cada hora de conversación.
+chrome.alarms.create('st-tipif-hora', { periodInMinutes: 1, delayInMinutes: 1 });
+chrome.alarms.onAlarm.addListener(async (al) => {
+  if (al.name !== 'st-tipif-hora') return;
+  const { admisiongoTipifHora: th = {} } = await chrome.storage.local.get('admisiongoTipifHora').catch(() => ({}));
+  const listos = Object.entries(th).filter(([, g]) => Date.now() - g.desde >= 3600000);
+  if (!listos.length) return;
+  const [t9, g] = listos[0]; // de a uno por minuto: el CRM trabaja un lead a la vez
+  const hh = (t) => new Date(t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const texto = `Conversación por WhatsApp Web (${hh(g.desde)}–${hh(g.hasta)}, ${g.textos.length} ${g.textos.length === 1 ? 'mensaje' : 'mensajes'}):\n${g.textos.join('\n')}`;
+  const r = await ejecutarOrden({ accion: 'tipificar-crm', telefono: t9, texto }).catch((e) => ({ error: e.message }));
+  if (r?.error && /masivo|envío en curso/.test(r.error)) return; // se reintenta al minuto siguiente
+  const { admisiongoTipifHora: ahora = {} } = await chrome.storage.local.get('admisiongoTipifHora').catch(() => ({}));
+  if (ahora[t9]?.desde === g.desde) delete ahora[t9];
+  await chrome.storage.local.set({ admisiongoTipifHora: ahora }).catch(() => {});
+  registrar({ t: Date.now(), pagina: 'crm', stage: 'tipificación por hora', detail: `+56${t9}: ${r?.error || r?.msg || 'tipificado'}` });
+});

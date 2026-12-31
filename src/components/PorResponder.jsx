@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { interacciones } from '../lib/datos.js';
 import { verConversacionWsp, hayExtension } from '../lib/whatsapp.js';
@@ -91,10 +91,17 @@ export default function PorResponder({ lista = [] }) {
     return [...grupos.values()]
       .map((g) => ({ ...g, canales: [...g.canales], fecha: Number.isFinite(g.fecha) ? g.fecha : ahora }))
       // Ya le respondiste desde AdmisionGo después de su mensaje, o lo marcaste «Listo»: sale de la lista.
+      .filter((g) => !(datos.atendidos || []).some((a) => a.tel && a.tel === g.tel && a.fecha >= g.ultima))
       .filter((g) => { const u = g.p && ultimas[g.p.id]; const salio = u && !u.entrante && !/cliente escribi/i.test(u.asunto || '') && Date.parse(u.created_at) > g.ultima; return !salio && !(listo[g.clave] >= g.ultima); })
       .sort((a, b) => a.fecha - b.fecha);
   }, [datos, lista, ultimas, listo]);
 
+  // Atendidos hoy (31-12-2026): el último queda destacado en neón para saber dónde quedaste.
+  const atendidos = datos?.atendidos || [];
+  const ultimo = atendidos[0];
+  const refUltimo = useRef(null);
+  const ultimoFresco = ultimo && Date.now() - ultimo.fecha < 10 * 60000;
+  useEffect(() => { if (ultimoFresco) refUltimo.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, [ultimo?.tel, ultimo?.fecha]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!hayExtension()) return null;
   const marcarListo = (g) => { const n = { ...listo, [g.clave]: Date.now() }; setListo(n); try { localStorage.setItem(CLAVE_LISTO, JSON.stringify(n)); } catch { /* sin almacenamiento */ } };
   const ver = async (g, canal) => {
@@ -136,6 +143,21 @@ export default function PorResponder({ lista = [] }) {
             </li>
           ))}
         </ol>
+      )}
+      {atendidos.length > 0 && (
+        <div className="pr-atendidos">
+          <h3>Atendidos hoy <span>{atendidos.length}</span></h3>
+          <ol>
+            {atendidos.slice(0, verTodos ? 80 : 6).map((a, i) => (
+              <li key={a.tel} ref={i === 0 ? refUltimo : null} className={i === 0 ? 'pr-neon' : ''}>
+                <Icono n="check" t={14} />
+                <b>{((a) => { const p = lista.find((x) => t9(x.telefono) === a.tel); return p?.nombre || (a.titulo && !/^\+?[\d\s()-]+$/.test(a.titulo) ? a.titulo : `+56 ${a.tel}`); })(a)}</b>
+                <span>{i === 0 ? 'Último atendido · ' : ''}respondido a las {new Date(a.fecha).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}{a.ia ? ' con IA' : ''} · se tipifica en el CRM a la hora</span>
+                <button type="button" className="pr-canal pr-wsp" onClick={() => ver({ tel: a.tel }, 'wsp')} title="Volver a su chat en WhatsApp Web"><Icono n="whatsapp" t={13} />Abrir chat</button>
+              </li>
+            ))}
+          </ol>
+        </div>
       )}
       {filas.length > 8 && <button type="button" className="lnk pr-mas" onClick={() => setVerTodos((v) => !v)}>{verTodos ? 'Ver menos' : `Ver los ${filas.length}`}</button>}
     </section>

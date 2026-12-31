@@ -751,7 +751,7 @@
   // plantillas o con Claude si está configurado). La deja escrita en el chat: el ejecutivo revisa y presiona Enviar.
   const TIPOS_IA = [['', 'Automática (según lo que escribió)'], ['remarketing|beca', 'Beca'], ['cotizacion', 'Valores'], ['beneficios', 'Financiamiento'], ['remarketing|requisitos', 'Requisitos'], ['remarketing|matricula', 'Comenzar matrícula'], ['remarketing|trabajar', 'Modalidad y horarios'], ['presentacion_carrera', 'Info de la carrera'], ['seguimiento', 'Seguimiento'], ['remarketing|retomar', 'Retomar contacto'], ['consultas', 'Responder consulta']];
   const tituloChat = () => (document.querySelector('#main header span[title]')?.getAttribute('title') || document.querySelector('#main header')?.innerText.split('\n')[0] || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
-  async function responderConIA({ categoria = '', silencioso = false } = {}) {
+  async function responderConIA({ categoria = '', silencioso = false, soloTexto = false } = {}) {
     const box = messageBox();
     if (!box) return { ok: false, motivo: 'Abre primero el chat del cliente.' };
     const titulo = tituloChat();
@@ -766,20 +766,18 @@
     if (r.clasificacion === 'baja') { if (tel) chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: tel, frase: 'pidió la baja (detectado al responder con IA)', origen: 'whatsapp' }).catch(() => {}); return { ...r, ok: false, baja: true, motivo: 'Pidió la baja: no se le responde. Queda en «No contactar».' }; }
     if (!r.texto) return { ...r, ok: false, motivo: (r.avisos || []).join(' ') || 'No hay respuesta para este chat.' };
     if (tituloChat() !== titulo) return { ok: false, motivo: 'Cambiaste de chat mientras se armaba la respuesta: no la escribí.' };
+    if (soloTexto) return { ...r, titulo, telefono: tel }; // la cápsula la muestra en la pizarra para editarla
     if (!await write(box, r.texto)) return { ok: false, motivo: 'No pude escribir en el chat.' };
     if (!silencioso) destacarEnviar();
-    // Al presionar Enviar se tipifica como siempre (detección del envío).
-    const id = `ia-${Date.now()}`;
-    solicitudTexto.set(id, r.texto);
-    chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'whatsapp', preparado: true, id, telefono: tel, texto: r.texto }).catch(() => {});
-    vigilarEnvio({ id, telefono: tel, texto: r.texto }, salientes());
+    // Al presionar Enviar lo detecta el vigía de respuestas (abajo): historial al tiro y tipificación agrupada por hora.
+    vrIA = { tel: tel.slice(-9), t: Date.now() };
     return r;
   }
   globalThis.__admisionGoResponderIA = responderConIA;
   const flot = document.createElement('div');
   flot.id = 'admisiongo-ia-flotante';
   // Colores de WhatsApp, letra grande y clara; arriba del chat (no tapa la conversación) y se puede arrastrar.
-  flot.style.cssText = 'position:fixed;z-index:9999;display:none;flex-direction:column;gap:6px;padding:8px 10px 10px;border-radius:14px;background:#005C4B;color:#FFFFFF;font:500 14px "Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 20px rgba(11,20,26,.35);max-width:380px;user-select:none';
+  flot.style.cssText = 'position:fixed;z-index:9999;display:none;flex-direction:column;gap:6px;padding:8px 10px 10px;border-radius:14px;background:#005C4B;color:#FFFFFF;font:500 14px "Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 20px rgba(11,20,26,.35);max-width:480px;user-select:none';
   const asa = document.createElement('div');
   asa.title = 'Arrástrame para moverme';
   asa.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:move;font:700 13px "Segoe UI",Roboto,Arial,sans-serif;color:#D9FDD3';
@@ -798,7 +796,43 @@
   const infoIA = document.createElement('div');
   infoIA.style.cssText = 'font:400 13px "Segoe UI",Roboto,Arial,sans-serif;line-height:1.35;color:#FFFFFF';
   fila.append(btnIA, selIA);
-  flot.append(asa, fila, infoIA);
+  // Pizarra (31-12-2026): el texto para el cliente en grande, editable, antes de pasarlo al chat.
+  const piz = document.createElement('div');
+  piz.style.cssText = 'display:none;flex-direction:column;gap:8px';
+  const pizTxt = document.createElement('textarea');
+  pizTxt.spellcheck = true;
+  pizTxt.style.cssText = 'width:440px;max-width:calc(100vw - 60px);min-height:190px;max-height:55vh;resize:vertical;box-sizing:border-box;padding:12px 14px;border:0;border-radius:10px;background:#FFFFFF;color:#111B21;font:400 16px/1.45 "Segoe UI",Roboto,Arial,sans-serif;user-select:text;outline:2px solid #25D366';
+  const pizFila = document.createElement('div');
+  pizFila.style.cssText = 'display:flex;gap:8px;align-items:center';
+  const pizOk = document.createElement('button'); pizOk.type = 'button'; pizOk.textContent = 'Pasar al chat';
+  pizOk.title = 'Escribe este texto en el chat. Tú presionas Enviar; al enviarlo se anota y se tipifica.';
+  pizOk.style.cssText = btnIA.style.cssText;
+  const pizNo = document.createElement('button'); pizNo.type = 'button'; pizNo.textContent = 'Descartar';
+  pizNo.style.cssText = 'border:1px solid #D9FDD3;border-radius:20px;padding:7px 14px;background:transparent;color:#FFFFFF;font:600 14px "Segoe UI",Roboto,Arial,sans-serif;cursor:pointer';
+  const pizCuenta = document.createElement('span'); pizCuenta.style.cssText = 'margin-left:auto;font:400 12px "Segoe UI",Roboto,Arial,sans-serif;color:#D9FDD3';
+  pizFila.append(pizOk, pizNo, pizCuenta);
+  piz.append(pizTxt, pizFila);
+  let pizChat = '';
+  const contar = () => { const n = pizTxt.value.trim().split(/\s+/).filter(Boolean).length; pizCuenta.textContent = `${n} palabras`; };
+  pizTxt.addEventListener('input', contar);
+  // Que WhatsApp no se lleve las teclas (manda lo que escribes a su caja de mensaje).
+  for (const ev of ['keydown', 'keyup', 'keypress', 'paste', 'beforeinput']) pizTxt.addEventListener(ev, (e) => e.stopPropagation());
+  const cerrarPiz = () => { piz.style.display = 'none'; pizTxt.value = ''; pizChat = ''; };
+  pizNo.addEventListener('click', () => { cerrarPiz(); infoIA.textContent = 'Descartado: no se escribió nada.'; });
+  pizOk.addEventListener('click', async () => {
+    const texto = pizTxt.value.trim();
+    if (!texto) { infoIA.textContent = 'La pizarra está vacía.'; return; }
+    if (tituloChat() !== pizChat) { infoIA.textContent = 'Cambiaste de chat: vuelve al chat de este cliente o descarta el texto.'; return; }
+    const box = messageBox();
+    if (!box) { infoIA.textContent = 'No encuentro la caja de mensaje del chat.'; return; }
+    if (valueOf(box).trim()) { infoIA.textContent = 'El chat ya tiene un texto escrito: bórralo o envíalo antes.'; return; }
+    if (!await write(box, texto)) { infoIA.textContent = 'No pude escribir en el chat.'; return; }
+    vrIA = { tel: digits(pizChat).slice(-9), t: Date.now() };
+    destacarEnviar();
+    cerrarPiz();
+    infoIA.textContent = 'Listo en el chat: revisa y presiona Enviar. Al enviarlo se anota en AdmisionGo y se tipifica en el CRM a la hora.';
+  });
+  flot.append(asa, fila, piz, infoIA);
   document.documentElement.appendChild(flot);
   // Posición: la que dejaste al arrastrar (se recuerda); si no, arriba a la derecha del chat, bajo su encabezado.
   let posIA = null;
@@ -815,9 +849,10 @@
   asa.addEventListener('dblclick', () => { posIA = null; chrome.storage.local.remove('admisiongoPosIA').catch(() => {}); });
   btnIA.addEventListener('click', async () => {
     btnIA.dataset.html = btnIA.innerHTML; btnIA.disabled = true; btnIA.textContent = 'Armando…'; infoIA.textContent = 'leyendo la conversación y el historial…';
-    const r = await responderConIA({ categoria: selIA.value }).catch((e) => ({ ok: false, motivo: e.message }));
+    const r = await responderConIA({ categoria: selIA.value, soloTexto: true }).catch((e) => ({ ok: false, motivo: e.message }));
     btnIA.disabled = false; btnIA.innerHTML = btnIA.dataset.html;
-    infoIA.textContent = r.ok ? `${r.intencion}${r.plantilla && r.motor !== 'claude' ? ` · ${r.plantilla}` : ''} · ${r.motor === 'claude' ? 'Claude' : 'plantilla'}${r.avisos?.length ? ` · ${r.avisos.join(' ')}` : ''}. Revisa y presiona Enviar.` : r.motivo;
+    if (r.ok) { pizTxt.value = r.texto; pizChat = r.titulo; piz.style.display = 'flex'; contar(); pizTxt.focus(); }
+    infoIA.textContent = r.ok ? `${r.intencion}${r.plantilla && r.motor !== 'claude' ? ` · ${r.plantilla}` : ''} · ${r.motor === 'claude' ? 'Claude' : 'plantilla'}${r.avisos?.length ? ` · ${r.avisos.join(' ')}` : ''}. Edítalo si quieres y presiona «Pasar al chat».` : r.motivo;
     show(r.ok ? 'respuesta con IA preparada' : 'responder con IA', infoIA.textContent, r.ok ? '#073b35' : '#8b1e2d');
   });
   let ultimoChat = '';
@@ -829,7 +864,7 @@
     if (posIA) { flot.style.left = `${Math.min(window.innerWidth - flot.offsetWidth - 4, posIA.x)}px`; flot.style.top = `${Math.min(window.innerHeight - flot.offsetHeight - 4, posIA.y)}px`; flot.style.right = 'auto'; }
     else { const hd = document.querySelector('#main header')?.getBoundingClientRect(); const m = document.querySelector('#main')?.getBoundingClientRect(); if (hd && m) { flot.style.left = 'auto'; flot.style.right = `${Math.max(8, window.innerWidth - m.right + 16)}px`; flot.style.top = `${hd.bottom + 10}px`; } }
     const t = tituloChat();
-    if (t !== ultimoChat) { ultimoChat = t; infoIA.textContent = ''; selIA.value = ''; }
+    if (t !== ultimoChat) { ultimoChat = t; infoIA.textContent = ''; selIA.value = ''; if (pizChat && pizChat !== t) cerrarPiz(); }
   }, 700);
   // ---------- Recorrido de respuestas (Eduardo, 31-12-2026) ----------
   // Recorre los chats de clientes (números sin guardar), y en cada uno deja escrita la respuesta con IA:
@@ -919,4 +954,25 @@
     if (m?.tipo === 'st-recorrido-respuestas-detener') { detenerResp = true; responder({ ok: true, msg: respondiendo ? 'deteniendo el recorrido de respuestas' : 'no había un recorrido en curso' }); return false; }
     return false;
   });
+  // ---------- Respuesta enviada a un cliente (Eduardo, 31-12-2026) ----------
+  // Apenas sale un mensaje tuyo en el chat de un cliente (número sin guardar), con o sin «Responder con IA»:
+  // se anota en el historial al tiro, sale de «Por responder», se tipifica en el CRM una vez por hora de
+  // conversación (no a cada mensaje) y vuelves al listado con ese cliente destacado.
+  // No cuenta los envíos de masivos (tienen su propio registro) ni lo que cargue WhatsApp al subir en el chat.
+  let vrTitulo = ''; let vrFirma = null; let vrIA = { tel: '', t: 0 };
+  const firmaChat = () => { const m = leerMensajes(8); const outs = m.filter((x) => x.dir === 'out'); const u = m.at(-1); return { ultimaOut: u?.dir === 'out', clave: outs.length ? `${outs.at(-1).fecha}|${outs.at(-1).texto}` : '', texto: outs.at(-1)?.texto || '' }; };
+  setInterval(async () => {
+    if (!document.querySelector('#main')) { vrTitulo = ''; return; }
+    const titulo = tituloChat();
+    const tel = digits(titulo);
+    if (titulo !== vrTitulo) { vrTitulo = titulo; vrFirma = null; setTimeout(() => { if (tituloChat() === titulo) vrFirma = firmaChat(); }, 1500); return; }
+    if (!vrFirma || tel.length < 9 || !/^\+?[\d\s()-]{8,}$/.test(titulo)) return;
+    const f = firmaChat();
+    if (!f.clave || f.clave === vrFirma.clave) return;
+    vrFirma = f;
+    if (!f.ultimaOut || (await enEnvio()) || respondiendo) return;
+    const ia = vrIA.tel === tel.slice(-9) && Date.now() - vrIA.t < 30 * 60000;
+    chrome.runtime.sendMessage({ tipo: 'st-wsp-respondido', telefono: tel, titulo, texto: f.texto, ia }).catch(() => {});
+    show('✓ respuesta enviada', 'anotada en AdmisionGo · se tipifica en el CRM dentro de 1 hora', '#073b35');
+  }, 1500);
 })();

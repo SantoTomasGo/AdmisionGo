@@ -2,6 +2,16 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.206",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Responder con IA» muestra el texto en una pizarra blanca grande: lo editas y presionas «Pasar al chat». Después tú presionas Enviar.",
+        "Apenas envías una respuesta a un cliente (con o sin IA) queda anotada en AdmisionGo y sale de «Por responder».",
+        "La tipificación en el CRM se hace una vez por hora de conversación, con todos los mensajes de esa hora en la nota (no a cada mensaje).",
+        "Al enviar vuelves a Inicio: «Atendidos hoy» muestra al último cliente destacado en verde neón (no te mueve si estás en «Enviar información»)."
+      ]
+    },
+    {
       "version": "3.0.205",
       "fecha": "2026-12-31",
       "cambios": [
