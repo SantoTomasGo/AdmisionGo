@@ -159,7 +159,7 @@ async function revisarSitio() {
   if (!pub && actual !== 'local' && await prueba(baseLocal)) {
     await chrome.storage.local.set({ admisiongoSitio: 'local', admisiongoSitioAuto: true });
     registrar({ t: Date.now(), pagina: 'flujo', stage: 'copia local', detail: 'la red bloquea la página publicada: uso la copia local (localhost) hasta que vuelva' });
-  } else if (pub && actual === 'local' && auto) {
+  } else if (false && pub && actual === 'local' && auto) { // 31-12-2026: el service worker alcanza Pages aunque la red bloquee la página; no volver sola
     await chrome.storage.local.set({ admisiongoSitio: 'publicada', admisiongoSitioAuto: false });
     registrar({ t: Date.now(), pagina: 'flujo', stage: 'página publicada', detail: 'la red volvió a dejar pasar la página publicada: la uso de nuevo' });
   }

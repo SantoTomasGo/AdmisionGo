@@ -340,3 +340,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Ext 3.0.232) Tope de WhatsApp Web de hoy a pedido, solo ese día.
 - (Web 2.13.327) Homologación = cambio de carrera en la misma institución; convalidación = desde otra institución; continuidad = seguir según el perfil de egreso (depende del año del título; pedir título, notas y cédula y enviarlos a revisión).
 - 2.13.328 (31-12-2026): botón «Ya quiere matricularse (proceso + 35%)» en la Guía de Admisión, con documentos, firma en línea, pago y 35% hasta el 4-01.
+- Ext 3.0.233 (31-12-2026): el masivo ya no vuelve sola a la página publicada cuando la red la bloquea.

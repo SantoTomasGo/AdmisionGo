@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.233",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "El masivo se queda en la copia local cuando la red de la oficina bloquea la página publicada: ya no vuelve sola a la publicada."
+      ]
+    },
+    {
       "version": "3.0.232",
       "fecha": "2026-12-31",
       "cambios": [
