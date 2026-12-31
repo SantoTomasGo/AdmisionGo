@@ -61,7 +61,10 @@ export default function PuenteIA() {
         const h = await historialParaClaude({ telefono, postulanteId: p?.id || '', leidos: mensajes }).catch(() => ({ mensajes }));
         const carrera = (p?.carrera_id && cs.find((c) => c.id === p.carrera_id)) || carreraDelChat(h.mensajes || mensajes, cs) || null;
         const valores = carrera ? await catalogo.valores(carrera.id).catch(() => []) : [];
-        const postulante = p || { nombre: /^\+?[\d\s()-]+$/.test(titulo || '') ? '' : titulo || '', telefono };
+        // Sin ficha: el nombre sale del saludo que ya le mandamos («Hola Agustín», «Estimada Camila»); nunca una letra suelta.
+        const delSaludo = (h.mensajes || mensajes).filter((m) => m.dir === 'out').map((m) => String(m.texto || '').match(/^(?:hola|estimad[oa]|buen(?:os|as)\s+\S+)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,})/i)?.[1]).find(Boolean) || '';
+        const tituloNombre = /^\+?[\d\s()-]+$/.test(titulo || '') || String(titulo || '').trim().length < 3 ? '' : titulo;
+        const postulante = p || { nombre: delSaludo || tituloNombre || '', telefono };
         const r = await armarRespuesta({ mensajes: h.mensajes || mensajes, postulante, carrera, valores, perfil: pf, plantillas: pl, forzarCategoria: categoria, forzarSub: sub });
         if (p && r.texto) interacciones.registrar({ postulante_id: p.id, canal: 'nota', tipo: 'nota', asunto: `Respuesta con IA preparada en WhatsApp Web (${r.intencion?.nombre || ''})`, contenido: `${r.fuente === 'claude' ? 'Claude' : `Plantilla «${r.plantilla?.nombre || ''}»`} · clasificación: ${r.clasificacion}` }).catch(() => {});
         responder({ ok: true, texto: r.texto, intencion: r.intencion?.nombre || '', clasificacion: r.clasificacion, plantilla: r.plantilla?.nombre || '', motor: r.fuente, avisos: r.avisos || [], nombre: p?.nombre || postulante.nombre || '', registrado: Boolean(p), carrera: carrera?.nombre || '', mensajes: (h.mensajes || []).length });

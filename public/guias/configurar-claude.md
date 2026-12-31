@@ -322,3 +322,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Ext 3.0.216) Marcas de chats con tres colores: Responder, Trabajado hoy y Último envío.
 - (Web 2.13.315 / Ext 3.0.217) Botones Trabajar mañana / No trabajar en WhatsApp; IA ya no se bloquea si solo pediste la carrera.
 - (Ext 3.0.218) Responder con IA ya no se corta con «Cambiaste de chat».
+- (Web 2.13.316 / Ext 3.0.219) IA: nombre correcto, reconoce tus mensajes con foto, respeta «no le interesa» y responde aunque no sepa la carrera.

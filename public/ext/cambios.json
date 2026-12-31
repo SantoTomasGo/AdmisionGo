@@ -2,6 +2,16 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.219",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "El nombre del cliente ya no sale como una letra («Hola E»): se salta la inicial del círculo del contacto y, si no hay ficha, se usa el nombre del saludo que ya le mandaste.",
+        "Tus mensajes con foto se reconocen como tuyos (tics y lado derecho), así la IA responde lo que escribió el cliente.",
+        "Si el cliente dice que no le interesa («mi hijo no estudiará…»), no se prepara nada y el chat queda «No trabajar».",
+        "Sin carrera conocida, la IA usa una respuesta que le pregunta qué quiere estudiar, en vez de decir «falta carrera»."
+      ]
+    },
+    {
       "version": "3.0.218",
       "fecha": "2026-12-31",
       "cambios": [

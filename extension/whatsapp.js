@@ -545,7 +545,12 @@
     const pre = a24(e.getAttribute('data-pre-plain-text') || '');
     const m = pre.match(/\[(\d{1,2}:\d{2})[^,]*,\s*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})\]/);
     const fecha = m ? new Date(Number(m[4].length === 2 ? `20${m[4]}` : m[4]), Number(m[3]) - 1, Number(m[2]), Number(m[1].split(':')[0]), Number(m[1].split(':')[1])).toISOString() : null;
-    const dir = e.closest('.message-out, [data-id^="true_"]') ? 'out' : 'in';
+    // Dirección (31-12-2026: los mensajes con foto salían como del cliente): clase, data-id, tics (solo los tiene lo nuestro) o lado derecho.
+    const burbuja = e.closest('[data-id]') || e;
+    const idM = burbuja.getAttribute?.('data-id') || '';
+    const main = document.querySelector('#main')?.getBoundingClientRect();
+    const r = e.getBoundingClientRect();
+    const dir = e.closest('.message-out') || /(^|_)true_/.test(idM) || burbuja.querySelector?.('[data-icon^="msg-dblcheck"],[data-icon^="msg-check"],[data-icon="msg-time"]') ? 'out' : e.closest('.message-in') || /(^|_)false_/.test(idM) ? 'in' : main && r.width && r.left - main.left > main.width / 2 - 40 ? 'out' : 'in';
     const texto = (e.querySelector('.selectable-text, [data-testid="selectable-text"]')?.innerText || e.innerText || '').trim();
     return { dir, fecha, texto: texto.slice(0, 500) };
   }).filter((x) => x.texto);
@@ -750,7 +755,8 @@
   // Lee la conversación abierta, AdmisionGo junta el historial completo y arma la respuesta (gratis con las
   // plantillas o con Claude si está configurado). La deja escrita en el chat: el ejecutivo revisa y presiona Enviar.
   const TIPOS_IA = [['', 'Automática (según lo que escribió)'], ['remarketing|beca', 'Beca'], ['cotizacion', 'Valores'], ['beneficios', 'Financiamiento'], ['remarketing|requisitos', 'Requisitos'], ['remarketing|matricula', 'Comenzar matrícula'], ['remarketing|trabajar', 'Modalidad y horarios'], ['presentacion_carrera', 'Info de la carrera'], ['seguimiento', 'Seguimiento'], ['remarketing|retomar', 'Retomar contacto'], ['consultas', 'Responder consulta']];
-  const tituloChat = () => (document.querySelector('#main header span[title]')?.getAttribute('title') || document.querySelector('#main header')?.innerText.split('\n')[0] || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
+  // 31-12-2026: sin foto, el círculo del contacto muestra una letra («E») y se leía como nombre: se salta todo texto de 1-2 letras.
+  const tituloChat = () => { const h = document.querySelector('#main header'); if (!h) return ''; const limpio = (t) => String(t || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim(); const cands = [...Array.from(h.querySelectorAll('span[title]')).map((e) => e.getAttribute('title')), ...(h.innerText || '').split('\n')].map(limpio).filter((t) => t.length > 2); return cands.find((t) => digits(t).length >= 8) || cands[0] || ''; };
   // Mismo chat (31-12-2026): se compara por número cuando hay; el encabezado cambia solo («en línea», «escribiendo…»).
   const claveChat = (t) => { const d = digits(t).slice(-9); return d.length === 9 ? d : String(t || '').toLowerCase().replace(/\s+/g, ' ').trim(); };
   // Si antes había número, basta con que el encabezado completo lo siga mostrando (el span con «title» a veces es otro).
@@ -767,6 +773,8 @@
     const [cat, sub] = categoria.split('|');
     const r = await chrome.runtime.sendMessage({ tipo: 'st-ia-pedir', telefono: tel, titulo, mensajes, categoria: cat || '', sub: sub || '' }).catch((e) => ({ ok: false, motivo: e.message }));
     if (!r?.ok) return r || { ok: false, motivo: 'Sin respuesta de AdmisionGo.' };
+    // No le interesa (31-12-2026, «Mi hijo no estudiará ingeniería»): no se insiste; el chat queda «No trabajar» (se quita con «Quitar marca»).
+    if (r.clasificacion === 'no interesado' && !categoria) { if (tel) chrome.runtime.sendMessage({ tipo: 'st-clasificar-chat', telefono: tel, estado: 'no' }).catch(() => {}); return { ...r, ok: false, motivo: 'Dijo que no le interesa: no le preparé nada y lo marqué «No trabajar». Si quieres ofrecerle otra carrera, elige el tipo de respuesta y vuelve a presionar.' }; }
     if (r.clasificacion === 'baja') { if (tel) chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: tel, frase: 'pidió la baja (detectado al responder con IA)', origen: 'whatsapp' }).catch(() => {}); return { ...r, ok: false, baja: true, motivo: 'Pidió la baja: no se le responde. Queda en «No contactar».' }; }
     if (!r.texto) return { ...r, ok: false, motivo: (r.avisos || []).join(' ') || 'No hay respuesta para este chat.' };
     if (!mismoChat(titulo)) return { ok: false, motivo: 'Cambiaste de chat mientras se armaba la respuesta: no la escribí.' };

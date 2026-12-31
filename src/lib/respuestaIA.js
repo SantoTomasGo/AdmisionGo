@@ -13,7 +13,7 @@ const plano = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u
 // Qué quiere el cliente, de lo más importante a lo más general. Cada intención usa una plantilla existente.
 export const INTENCIONES = [
   { id: 'baja', nombre: 'Pidió la baja', re: /(dar(me)? de baja|no me (escriban|contacten|manden)|deja(r)? de (escribir|enviar)|borr(en|ar) mi (numero|dato)|stop\b|no molest)/, clase: 'baja' },
-  { id: 'no_interesa', nombre: 'No le interesa', re: /(no (me )?interesa|no gracias|ya (estoy estudiando|estudio|me matricule)|otra (universidad|institucion)|no por ahora|no puedo por ahora|mas adelante|el proximo ano)/, clase: 'no interesado', categoria: 'objeciones' },
+  { id: 'no_interesa', nombre: 'No le interesa', re: /(no (me |le |nos )?interesa|no (va a |vamos a |voy a )?estudiar|no estudiara|no quiere estudiar|no gracias|ya (estoy estudiando|estudio|me matricule)|otra (universidad|institucion)|no por ahora|no puedo por ahora|mas adelante|el proximo ano)/, clase: 'no interesado', categoria: 'objeciones' },
   { id: 'beca', nombre: 'Pregunta por la beca', re: /(beca|descuento|rebaja|promocion|oferta)/, clase: 'interesado', nombre_plantilla: /respuesta: ¿cu[aá]l es la beca/i, categoria: 'remarketing' },
   { id: 'valores', nombre: 'Pregunta valores', re: /(precio|valor|cuanto (sale|cuesta|es|vale)|arancel|mensualidad|cuota|matricula cuesta|costo)/, clase: 'interesado', categoria: 'cotizacion', nombre_plantilla: /env[ií]o de cotizaci[oó]n/i, necesitaCarrera: true },
   { id: 'financiamiento', nombre: 'Pregunta financiamiento', re: /(financ|\bcae\b|credito|gratuidad|pagar en cuotas|forma de pago)/, clase: 'interesado', categoria: 'beneficios' },
@@ -70,11 +70,21 @@ export function respuestaGratis({ mensajes = [], postulante = {}, carrera = null
   if (intencion.necesitaCarrera && !carrera) { avisos.push('No sé la carrera: respondo como consulta general.'); elegida = INTENCIONES.find((i) => i.id === 'consulta'); }
   // Sin valores oficiales cargados no se cotiza: se responde con la beca vigente (que sí tiene sus datos).
   if (elegida.id === 'valores' && !valores.length) { avisos.push('No hay valores oficiales cargados para esta carrera: respondo con la beca.'); elegida = INTENCIONES.find((i) => i.id === 'beca'); }
-  const tpl = elegirPlantilla(plantillas, elegida);
+  let tpl = elegirPlantilla(plantillas, elegida);
   if (!tpl) return { texto: '', intencion, clasificacion: intencion.clase, avisos: [...avisos, `No hay una plantilla de WhatsApp para «${elegida.nombre}».`] };
   const pregunta = porResponder(mensajes).map((m) => m.texto).join(' ').slice(0, 200);
   const campana = descuentoCampana(carrera?.nombre);
-  const gen = generar({ tipo: tpl.categoria, canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: { campanaBeca: campana }, extra: { plantilla_id: tpl.id, consulta: '', objeciones: '' } });
+  const armar = (t) => generar({ tipo: t.categoria, canal: 'whatsapp', postulante, carrera, valores, perfil, plantillas, condiciones: { campanaBeca: campana }, extra: { plantilla_id: t.id, consulta: '', objeciones: '' } });
+  let gen = armar(tpl);
+  // Sin carrera conocida (31-12-2026): una plantilla que necesita la carrera se cambia por una que no la pide
+  // (primer contacto sin carrera o responder consulta), en vez de dejar al ejecutivo sin respuesta.
+  if (!carrera && /\[[^\]]*carrera/i.test(gen.texto || '')) {
+    const wsp = plantillas.filter((p) => p.canal === 'whatsapp');
+    for (const alt of [wsp.find((p) => p.categoria === 'primer_contacto_general'), wsp.find((p) => p.categoria === 'consultas')].filter(Boolean)) {
+      const g = armar(alt);
+      if (g.texto && !/\[[^\]]*carrera/i.test(g.texto)) { tpl = alt; gen = g; avisos.push('No sé su carrera: usé una respuesta que se la pregunta.'); break; }
+    }
+  }
   let texto = gen.texto || '';
   const enCurso = conversacionEnCurso(mensajes);
   if (enCurso) {
