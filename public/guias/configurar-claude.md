@@ -316,3 +316,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Ext 3.0.210) Marcas de chats corregidas: lo trabajado hoy no sale como «Por responder».
 - (Web 2.13.312 / Ext 3.0.211) App del celular: ahora es solo el control remoto del masivo y de la atención inteligente, con confirmación «PC recibió» e historial de flujos.
 - (Web 2.13.313 / Ext 3.0.212) Las marcas «✓ Trabajado» de WhatsApp Web se cruzan con todo el historial de AdmisionGo.
+- (Web 2.13.314 / Ext 3.0.213) Atención inteligente desde el celular ya no se corta al partir.

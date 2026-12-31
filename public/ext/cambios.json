@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.213",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "La atención inteligente lanzada desde el celular ya no se corta al partir porque alguien tocó WhatsApp Web en el último minuto: solo se detiene si usas WhatsApp Web después de que partió, y dice a qué hora."
+      ]
+    },
+    {
       "version": "3.0.212",
       "fecha": "2026-12-31",
       "cambios": [

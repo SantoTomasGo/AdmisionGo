@@ -924,7 +924,9 @@
           const dig = d.titulo.replace(/\D/g, '');
           if (!/^\+?[\d\s()-]{8,}$/.test(d.titulo) || dig.length < 9) continue; // solo clientes (números sin guardar)
           if (await enEnvio()) { fin = true; motivo = 'llegó un envío: sigo en el próximo recorrido'; break; }
-          if (Date.now() - usoHumano < 60000) { fin = true; motivo = 'estás usando WhatsApp Web: sigo en el próximo recorrido'; break; }
+          // 31-12-2026: antes se cortaba al tiro si alguien había tocado WhatsApp en el último minuto (la orden del celular
+          // no hacía nada). Ahora solo se detiene si usas WhatsApp Web DESPUÉS de que el recorrido partió.
+          if (usoHumano > inicio + 1500 && Date.now() - usoHumano < 20000) { fin = true; motivo = `lo detuve porque usaste WhatsApp Web en el PC a las ${new Date(usoHumano).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}; vuelve a lanzarlo cuando lo sueltes`; break; }
           f.scrollIntoView({ block: 'center' });
           const objetivo = f.querySelector('[role="gridcell"], [tabindex]') || f;
           const ev = { bubbles: true, cancelable: true, view: window };

@@ -132,6 +132,7 @@ function Atencion({ res, enviar, enCurso }) {
       <header><h2>Atención inteligente WhatsApp</h2><Estado tipo={estado[0]}>{estado[1]}</Estado></header>
       <p className="cr-que">Recorre los chats de WhatsApp Web y deja cada respuesta escrita. Tú la revisas y presionas Enviar.</p>
       {r && <p className="cr-config">{trabajando ? 'En curso' : 'Última vuelta'}: {dia(r.inicio)} {hora(r.inicio)}{r.estado !== 'respondiendo' ? `–${hora(r.fecha)}` : ''} · lanzada desde {r.origen === 'celular' ? 'el celular' : r.origen === 'programado' ? 'el programa' : 'el PC'}</p>}
+      {r?.motivo && !trabajando && <p className="cr-aviso">Por qué terminó: {r.motivo}</p>}
       <div className="cr-cifras">
         <Cifra n={n('preparados')} t="Respuestas listas" />
         <Cifra n={n('interesados')} t="Interesados" />
