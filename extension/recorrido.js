@@ -89,6 +89,8 @@
   const bSig = botonCapsula('Siguiente ⏭', () => { if (siguiente) { const s = siguiente; siguiente = null; s('saltar'); } }, { grupo: 'Recorrido y masivo' });
   const bStop = botonCapsula('⏹ Detener', () => parar('detenido por ti'), { grupo: 'Recorrido y masivo' });
   let altoActual = () => 0;
+  const bProg = botonCapsula('🗓 Programar masivo', () => ventanaProgramar(), { grupo: 'Recorrido y masivo' });
+  bProg.title = 'Deja masivos programados: día, hora de inicio y hora de término. Parten solos con la configuración guardada (el CRM debe quedar abierto).';
   const bAlto = botonCapsula('⏱ Alto', () => cambiarAlto(altoActual()), { grupo: 'Recorrido y masivo' });
   bAlto.title = 'Programa cuándo se detiene solo el recorrido (horas, hora fija o cantidad de leads)';
   // WhatsApp Web en cola (decisión de Eduardo, 23-12-2026): de día se hace todo lo demás y el WhatsApp Web
@@ -818,6 +820,50 @@
     });
   }
   // Durante la ejecución: ventana chica para cambiar o quitar el alto.
+  // Masivos programados (31-12-2026): lista en chrome.storage; los lanza fondo.js a la hora indicada.
+  async function ventanaProgramar() {
+    document.getElementById('ag-prog')?.remove();
+    const leer = async () => (await chrome.storage.local.get('admisiongoMasivosProgramados').catch(() => ({}))).admisiongoMasivosProgramados || [];
+    const fondo = document.createElement('div'); fondo.id = 'ag-prog';
+    Object.assign(fondo.style, { position: 'fixed', inset: 0, background: 'rgba(0,54,47,.45)', zIndex: 2147483647, display: 'flex', alignItems: 'center', justifyContent: 'center' });
+    const v = document.createElement('div');
+    Object.assign(v.style, { background: '#fff', color: '#00362F', borderRadius: '14px', padding: '20px 22px', width: '430px', maxWidth: '92vw', font: '14px Roboto, Arial, sans-serif', boxShadow: '0 12px 40px rgba(0,0,0,.25)' });
+    fondo.appendChild(v); document.body.appendChild(fondo);
+    fondo.onclick = (e) => { if (e.target === fondo) fondo.remove(); };
+    const hoy = new Date(); const manana = new Date(hoy.getTime() + 86400000).toLocaleDateString('sv-SE');
+    const dia = (f) => new Date(f + 'T12:00:00').toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+    const pintar = async () => {
+      const lista = (await leer()).slice().sort((a, b) => (a.fecha + a.desde).localeCompare(b.fecha + b.desde));
+      const filas = lista.length ? lista.map((p, i) => `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #E3EEEB"><span style="flex:1">${dia(p.fecha)}, de ${p.desde} a ${p.hasta}${p.hecho ? ' · <b>ya partió</b>' : ''}${p.ultimoError ? ' · <span style="color:#a3321c">' + p.ultimoError + '</span>' : ''}</span><button data-q="${i}" style="border:0;background:#E3EEEB;border-radius:999px;padding:5px 10px;cursor:pointer">Quitar</button></div>`).join('') : '<div style="color:#5b6f6b;padding:6px 0">No hay masivos programados.</div>';
+      v.innerHTML = `<div style="font:700 20px Oswald, Arial;margin-bottom:4px">Programar masivo</div>
+        <div style="color:#5b6f6b;margin-bottom:12px">Parte solo con la configuración guardada en AdmisionGo y se detiene a la hora de término. Deja el CRM abierto en este navegador.</div>
+        ${filas}
+        <div style="display:flex;gap:8px;align-items:end;margin-top:14px;flex-wrap:wrap">
+          <label>Día<br><input id="ag-pf" type="date" value="${manana}" style="padding:6px"></label>
+          <label>Desde<br><input id="ag-pd" type="time" value="12:00" style="padding:6px"></label>
+          <label>Hasta<br><input id="ag-ph" type="time" value="18:00" style="padding:6px"></label>
+        </div>
+        <div id="ag-perr" style="color:#a3321c;font-weight:700;margin-top:8px"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px">
+          <button id="ag-pc" style="border:0;border-radius:999px;padding:10px 18px;background:#E3EEEB;color:#00362F;font-weight:700;cursor:pointer">Cerrar</button>
+          <button id="ag-pa" style="border:0;border-radius:999px;padding:10px 18px;background:#F26549;color:#fff;font-weight:700;cursor:pointer">Agregar</button>
+        </div>`;
+      v.querySelectorAll('[data-q]').forEach((b) => { b.onclick = async () => { const p = lista[Number(b.dataset.q)]; const l = await leer(); await chrome.storage.local.set({ admisiongoMasivosProgramados: l.filter((x) => !(x.fecha === p.fecha && x.desde === p.desde)) }); log('masivo programado', `quitado: ${p.fecha} de ${p.desde} a ${p.hasta}`); pintar(); }; });
+      v.querySelector('#ag-pc').onclick = () => fondo.remove();
+      v.querySelector('#ag-pa').onclick = async () => {
+        const fecha = v.querySelector('#ag-pf').value, desde = v.querySelector('#ag-pd').value, hasta = v.querySelector('#ag-ph').value;
+        const err = v.querySelector('#ag-perr');
+        if (!fecha || !desde || !hasta) { err.textContent = 'Completa el día y las dos horas.'; return; }
+        if (hasta <= desde) { err.textContent = 'La hora de término debe ser después de la de inicio.'; return; }
+        const l = await leer();
+        await chrome.storage.local.set({ admisiongoMasivosProgramados: [...l.filter((x) => !(x.fecha === fecha && x.desde === desde)), { fecha, desde, hasta, hecho: false }] });
+        log('masivo programado', `${fecha} de ${desde} a ${hasta}`);
+        pintar();
+      };
+    };
+    pintar();
+  }
+
   function cambiarAlto(hechos) {
     const fondo = document.createElement('div');
     Object.assign(fondo.style, { position: 'fixed', inset: '0', zIndex: 2147483647, background: 'rgba(0,30,26,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '14px Arial,sans-serif' });

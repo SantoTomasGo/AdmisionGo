@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.235",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Botón «🗓 Programar masivo» en la cápsula del CRM: eliges día, hora de inicio y de término; puedes dejar varios programados y quitarlos."
+      ]
+    },
+    {
       "version": "3.0.234",
       "fecha": "2026-12-31",
       "cambios": [

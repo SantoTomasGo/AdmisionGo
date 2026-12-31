@@ -342,3 +342,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - 2.13.328 (31-12-2026): botón «Ya quiere matricularse (proceso + 35%)» en la Guía de Admisión, con documentos, firma en línea, pago y 35% hasta el 4-01.
 - Ext 3.0.233 (31-12-2026): el masivo ya no vuelve sola a la página publicada cuando la red la bloquea.
 - Ext 3.0.234 (31-12-2026): masivo programado (fecha, desde, hasta) con la configuración guardada.
+- Ext 3.0.235 (31-12-2026): botón «Programar masivo» en la cápsula, con varios masivos programados.
