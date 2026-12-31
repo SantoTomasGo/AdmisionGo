@@ -1030,10 +1030,20 @@
   const ultimoEsNuestro = (f) => Boolean(f.querySelector('[data-icon*="check"], [data-icon^="status-"], [data-icon="msg-time"], [data-icon*="tick"], [data-icon*="clock"], [data-testid*="check"], [data-testid*="status"]'))
     || Array.from(f.querySelectorAll('[aria-label]')).some((e) => /^\s*(le[ií]do|entregado|enviado|pendiente|read|delivered|sent|pending)\s*$/i.test(e.getAttribute('aria-label') || ''))
     || Array.from(f.querySelectorAll('svg title, svg')).some((e) => RE_TICK.test(e.tagName === 'title' ? e.textContent || '' : `${e.getAttribute('data-icon') || ''} ${e.getAttribute('aria-label') || ''}`));
+  // Diagnóstico (31-12-2026): una vez por carga deja en el registro cómo dibuja WhatsApp los íconos de las filas
+  // (solo atributos, sin textos de mensajes), para reconocer los ✓✓ de esta versión de WhatsApp.
+  let diagListo = false;
+  const diagnosticarLista = (filas, ok) => {
+    if (diagListo || filas.length < 5) return; diagListo = true;
+    const filasD = filas.slice(0, 8).map((f) => Array.from(f.querySelectorAll('[data-icon],[data-testid],[aria-label],svg')).map((e) => [e.tagName.toLowerCase(), e.getAttribute('data-icon') || '', e.getAttribute('data-testid') || '', (e.getAttribute('aria-label') || '').slice(0, 30), e.tagName === 'svg' ? (e.querySelector('title')?.textContent || '').slice(0, 30) : '', e.getAttribute('viewBox') || ''].filter(Boolean).join(':')).slice(0, 14).join(' | '));
+    chrome.storage.local.set({ admisiongoDiagLista: { t: Date.now(), detectorOk: ok, filas: filasD } }).catch(() => {});
+    chrome.runtime.sendMessage({ tipo: 'st-log', entrada: { t: Date.now(), pagina: 'whatsapp', stage: 'diagnóstico lista', detail: `✓ reconocidos: ${ok ? 'sí' : 'no'}` } }).catch(() => {});
+  };
   const noLeidosFila = (f) => Number((f.querySelector('[aria-label*="no leído"], [aria-label*="unread"], [aria-label*="sin leer"]')?.textContent || '').replace(/\D/g, '')) || 0;
   setInterval(() => {
     const filas = Array.from(document.querySelectorAll('#pane-side [role="listitem"], #pane-side [role="row"]'));
     const detectorOk = filas.some((f) => ultimoEsNuestro(f));
+    diagnosticarLista(filas, detectorOk);
     for (const f of filas) {
       const spans = f.querySelectorAll('span[title]');
       const titulo = (spans[0]?.getAttribute('title') || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
@@ -1056,12 +1066,14 @@
       if (!tipo) { if (b) b.remove(); if (f.dataset.agMarca) { f.style.boxShadow = ''; delete f.dataset.agMarca; } continue; }
       const hora = trabajadosHoy.get(dig.slice(-9));
       const esHoyM = hora && new Date(hora).toDateString() === new Date().toDateString();
-      const texto = tipo === 'pendiente' ? 'Por responder' : `✓ Trabajado ${esHoyM ? new Date(hora).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : new Date(hora).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' })}`;
-      const color = tipo === 'pendiente' ? '#F26549' : '#00A884';
+      const texto = tipo === 'pendiente' ? 'Responder' : !esHoyM ? `Último envío ${new Date(hora).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' })}` : `✓ Trabajado ${esHoyM ? new Date(hora).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : new Date(hora).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' })}`;
+      // 31-12-2026 («se ven todos iguales»): verde solo lo trabajado HOY; lo anterior en gris (no pide acción ahora).
+      const viejo = tipo === 'trabajado' && !esHoyM;
+      const color = tipo === 'pendiente' ? '#F26549' : viejo ? '#8A9A97' : '#00A884';
       if (!b) { b = document.createElement('span'); b.className = 'admisiongo-marca'; f.appendChild(b); }
       if (b.textContent !== texto) b.textContent = texto;
       b.style.cssText = `position:absolute;right:30px;bottom:9px;z-index:2;padding:1px 8px;border-radius:999px;background:${color};color:#fff;font:700 11px "Segoe UI",Roboto,Arial,sans-serif;pointer-events:none;box-shadow:0 0 0 2px #fff`;
-      f.style.boxShadow = `inset 4px 0 0 ${color}`; f.dataset.agMarca = tipo;
+      f.style.boxShadow = viejo ? '' : `inset ${tipo === 'pendiente' ? 6 : 4}px 0 0 ${color}`; f.dataset.agMarca = tipo;
     }
   }, 2000);
 })();

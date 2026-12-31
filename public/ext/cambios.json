@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.216",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Marcas de la lista de chats más claras: coral «Responder» (cliente escribió último), verde «✓ Trabajado hh:mm» solo lo de hoy y gris «Último envío dd-mm» lo anterior."
+      ]
+    },
+    {
       "version": "3.0.215",
       "fecha": "2026-12-31",
       "cambios": [
