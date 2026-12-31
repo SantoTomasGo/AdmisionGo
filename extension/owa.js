@@ -190,6 +190,19 @@
   const recientes = new Map();
   chrome.runtime.onMessage.addListener((m, _s, responder) => {
     if (m?.tipo === 'st-owa-ping') { responder({ listo: true }); return false; }
+    // «Ver correos» (31-12-2026): escribe el correo del cliente en el buscador de Outlook y busca. Solo lectura.
+    if (m?.tipo === 'st-owa-buscar') {
+      const caja = document.getElementById('topSearchInput') || document.querySelector('input[role="combobox"][aria-label*="Busque"], input[aria-label*="Search"]');
+      if (!caja) { responder({ ok: false, motivo: 'sin buscador' }); return false; }
+      (async () => {
+        caja.focus(); caja.click(); await new Promise((r) => setTimeout(r, 400));
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(caja, String(m.q || ''));
+        caja.dispatchEvent(new Event('input', { bubbles: true })); await new Promise((r) => setTimeout(r, 700));
+        caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+        responder({ ok: true });
+      })();
+      return true;
+    }
     if (m?.tipo !== 'st-owa-redactar') return false;
     const clave = `${String(m.para || '').trim().toLowerCase()}|${String(m.asunto || '').trim()}`;
     if (Date.now() - (recientes.get(clave) || 0) < 3 * 60000) { responder({ ok: true, duplicado: true }); return false; }

@@ -130,7 +130,9 @@
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st') return;
     if (event.data.tipo === 'bandejas-pedir') { chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {}); publicarNoContactar(); publicarEnviosExt(); }
-    if (event.data.tipo === 'crm-buscar') chrome.storage.local.set({ admisiongoCrmBuscar: { telefono: event.data.telefono || '', nombre: event.data.nombre || '', origen: event.data.origen || '', hasta: Date.now() + 2 * 60000 } });
+    if (event.data.tipo === 'crm-buscar') chrome.storage.local.set({ admisiongoCrmBuscar: { telefono: event.data.telefono || '', nombre: event.data.nombre || '', email: event.data.email || '', origen: event.data.origen || '', hasta: Date.now() + 2 * 60000 } }).then(() => { if (event.data.origen === 'remarketing') pedir({ tipo: 'st-ir', destino: 'crm' }); }).catch(() => {});
+    // «Ver correos» (31-12-2026): Outlook web al frente con la búsqueda del correo del cliente.
+    if (event.data.tipo === 'outlook-buscar') pedir({ tipo: 'st-owa-buscar', q: event.data.q || '' }, () => {});
     if (event.data.tipo === 'bandejas-control') chrome.storage.local.set({ admisiongoBandejaControl: event.data.accion === 'seguir' ? '' : event.data.accion });
     if (event.data.tipo === 'crm-finalizar') pedir({ tipo: 'st-crm-finalizar', telefono: event.data.telefono, nombre: event.data.nombre, estado: event.data.estado, motivo: event.data.motivo, nota: event.data.nota }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'crm-finalizar', paso: 'enviado', ...(r || { ok: false, motivo: err || 'La extensión no respondió' }) }, '*'));
     if (event.data.tipo === 'abrir-claude') pedir({ tipo: 'st-abrir-claude', url: event.data.url }, () => {});

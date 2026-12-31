@@ -468,6 +468,18 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })().catch((e) => respond?.({ ok: false, motivo: e.message }));
     return true;
   }
+  // «Ver correos» desde Postulantes (31-12-2026): Outlook web al frente y su buscador con el correo del cliente.
+  if (m?.tipo === 'st-owa-buscar') {
+    (async () => {
+      const URLS = ['https://outlook.cloud.microsoft/*', 'https://outlook.office.com/*', 'https://outlook.office365.com/*'];
+      let [tab] = await chrome.tabs.query({ url: URLS });
+      if (!tab) tab = await chrome.tabs.create({ url: 'https://outlook.cloud.microsoft/mail/', active: true }); else await mostrarTab(tab);
+      let r = null;
+      for (let i = 0; i < 40 && !r?.ok; i++) { r = await chrome.tabs.sendMessage(tab.id, { tipo: 'st-owa-buscar', q: m.q }).catch(() => null); if (!r?.ok) await new Promise((x) => setTimeout(x, 500)); }
+      respond?.(r || { ok: false, motivo: 'Outlook web no respondió' });
+    })().catch((e) => respond?.({ ok: false, motivo: e.message }));
+    return true;
+  }
   if (m?.tipo === 'st-ir-owa') {
     (async () => {
       const [tab] = await chrome.tabs.query({ url: ['https://outlook.cloud.microsoft/*', 'https://outlook.office.com/*', 'https://outlook.office365.com/*'] });

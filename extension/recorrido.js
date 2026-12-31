@@ -322,6 +322,19 @@
     return p ? leadDelPanel(p) : null;
   }
 
+  // «Ver en el CRM» desde AdmisionGo › Postulantes (Eduardo, 31-12-2026): busca al cliente por teléfono o correo
+  // en Remarketing y abre su ficha. Solo lectura. No actúa si hay un masivo corriendo.
+  async function verLeadPedido() {
+    const { admisiongoCrmBuscar: b } = await chrome.storage.local.get('admisiongoCrmBuscar').catch(() => ({}));
+    if (!b || b.origen !== 'remarketing' || b.hasta < Date.now() || corriendo) return;
+    if (location.pathname.replace(/\/+$/, '') !== '/remarketing') return;
+    await chrome.storage.local.remove('admisiongoCrmBuscar').catch(() => {});
+    const f = await buscarEnCrm({ telefono: b.telefono, email: b.email, nombre: b.nombre });
+    if (f) await abrirLead(f); else setCapsule?.('aviso', `no encontré a ${b.nombre || b.telefono} en Remarketing`);
+  }
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.admisiongoCrmBuscar?.newValue) setTimeout(() => verLeadPedido().catch(() => {}), 800); });
+  setTimeout(() => verLeadPedido().catch(() => {}), 2500);
+
   // ---------- Cuidado del WhatsApp Web ----------
   // Ritmo variable: cada día un perfil nuevo al azar (velocidad, tope diario y cada cuántos mensajes viene la
   // pausa larga), así nunca se repite el mismo patrón día a día ni semana a semana.

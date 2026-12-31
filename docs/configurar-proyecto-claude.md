@@ -297,3 +297,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.296) Botón «Ya lo respondí · tipificar en CRM» tras copiar el correo.
 - (Web 2.13.297) Arreglo de publicación: mensajes.js sin importar campana.js.
 - (Web 2.13.298) Historial de la ficha: la etiqueta WhatsApp es «Ver chat» y abre la conversación en WhatsApp Web.
+- (Web 2.13.299 / Ext 3.0.200) Historial de Postulantes: panel «Ver en el medio original» (WhatsApp Web, ficha en el CRM, correos en Outlook web).

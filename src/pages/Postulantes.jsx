@@ -5,7 +5,8 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { postulantes, interacciones } from '../lib/datos.js';
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
-import { normalizarTexto, fecha, fechaHora, busquedaTelefono } from '../lib/formato.js';
+import { normalizarTexto, fecha, fechaHora, busquedaTelefono, telefonoWhatsApp } from '../lib/formato.js';
+import { verConversacionWsp, hayExtension } from '../lib/whatsapp.js';
 import { formatearRut } from '../lib/rut.js';
 import MasivoSeguimiento from '../components/MasivoSeguimiento.jsx';
 import { contextoDe } from '../lib/masivoSeguimiento.js';
@@ -192,7 +193,7 @@ export default function Postulantes() {
                     <td className="col-acc"><button className="btn peq" onClick={() => nav(`/atender?p=${p.id}`)}><Icono n="enviar" t={14} /> Enviar</button></td>
                   </tr>
                   <tr className="hist-fila" aria-hidden={!abiertoAqui}><td colSpan={7}>
-                    <div className={`hist-caja${abiertoAqui ? ' on' : ''}`}><div className="hist-in">{abiertoAqui && <Historial pid={p.id} total={total} />}</div></div>
+                    <div className={`hist-caja${abiertoAqui ? ' on' : ''}`}><div className="hist-in">{abiertoAqui && <Historial p={p} total={total} />}</div></div>
                   </td></tr>
                   </Fragment>
                 );
@@ -210,7 +211,8 @@ export default function Postulantes() {
 // Medio de la última gestión: WhatsApp (verde) o correo Outlook (azul), para ver de un vistazo cómo se contactó.
 const CANALES = { whatsapp_crm: ['whatsapp', 'WhatsApp del CRM', 'wspcrm'], whatsapp: ['whatsapp', 'WhatsApp Web', 'wsp'], outlook: ['correo', 'Correo (Outlook)', 'mail'], correo: ['correo', 'Correo (Outlook)', 'mail'], llamada: ['telefono', 'Llamada', 'tel'] };
 // Historial cronológico de gestiones del postulante (más reciente arriba), con extensión y retracción.
-function Historial({ pid, total }) {
+function Historial({ p, total }) {
+  const pid = p.id;
   const [items, setItems] = useState(null);
   useEffect(() => { interacciones.de(pid).then(setItems).catch(() => setItems([])); }, [pid]);
   if (!items) return <p className="hist-cargando">Cargando historial…</p>;
@@ -219,8 +221,34 @@ function Historial({ pid, total }) {
   return (
     <div className="hist">
       <div className="hist-cab"><b>Historial de gestiones</b><span>{total} en total</span></div>
-      <div className="hist-conv"><Conversacion items={conv} /></div>
+      <div className="hist-cuerpo">
+        <div className="hist-conv"><Conversacion items={conv} /></div>
+        <MediosOriginales p={p} />
+      </div>
     </div>
+  );
+}
+
+// «Ver en el medio original» (Eduardo, 31-12-2026): junto al historial, botones para abrir la conversación real
+// en WhatsApp Web, la ficha del lead en el CRM y los correos en Outlook web. Usan las pestañas que ya están
+// abiertas, no escriben ni envían nada.
+function MediosOriginales({ p }) {
+  const { avisar } = useApp();
+  const ext = hayExtension();
+  const tel = telefonoWhatsApp(p.telefono);
+  const correo = String(p.email || '').trim();
+  const sinExt = 'Necesitas la extensión de AdmisionGo en este navegador.';
+  const verWsp = async () => avisar((await verConversacionWsp(p.telefono)).motivo || 'Conversación abierta en WhatsApp Web.');
+  const verCrm = () => { window.postMessage({ fuente: 'admision-st', tipo: 'crm-buscar', origen: 'remarketing', telefono: p.telefono || '', email: correo, nombre: p.nombre || '' }, '*'); avisar('Abriendo su ficha en el CRM (Remarketing).'); };
+  const verCorreo = () => { window.postMessage({ fuente: 'admision-st', tipo: 'outlook-buscar', q: correo }, '*'); avisar('Buscando sus correos en Outlook web.'); };
+  return (
+    <aside className="hist-medios" aria-label="Ver en el medio original">
+      <b>Ver en el medio original</b>
+      <p>Abre la conversación real en la pestaña que ya tienes abierta. No escribe ni envía nada.</p>
+      <button type="button" className="hm-btn hm-wsp" disabled={!ext || !tel} onClick={verWsp}><Icono n="whatsapp" t={18} /><span>Ver chat en WhatsApp Web<small>{!ext ? sinExt : tel ? p.telefono : 'Falta un teléfono válido'}</small></span></button>
+      <button type="button" className="hm-btn hm-crm" disabled={!ext || (!tel && !correo)} onClick={verCrm}><Icono n="documento" t={18} /><span>Ver ficha en el CRM<small>{!ext ? sinExt : tel || correo ? 'Remarketing: busca y abre su lead' : 'Falta teléfono o correo'}</small></span></button>
+      <button type="button" className="hm-btn hm-mail" disabled={!ext || !correo} onClick={verCorreo}><Icono n="correo" t={18} /><span>Ver correos en Outlook web<small>{!ext ? sinExt : correo || 'Falta el correo'}</small></span></button>
+    </aside>
   );
 }
 

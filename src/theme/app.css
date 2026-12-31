@@ -1058,3 +1058,18 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 /* Etiqueta WhatsApp del historial que abre el chat (31-12-2026) */
 .canal-abrir { border: 1px solid #b9e2c8; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; }
 .canal-abrir:hover, .canal-abrir:focus-visible { background: #1f7a4d; color: #fff !important; outline: none; }
+/* Historial de Postulantes: medios originales a la derecha (31-12-2026) */
+.hist-cuerpo { display: flex; gap: 28px; align-items: flex-start; }
+.hist-cuerpo .hist-conv { flex: 1 1 auto; min-width: 0; }
+.hist-medios { flex: 0 0 300px; position: sticky; top: 90px; display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #F6F9F8; border: 1px solid #DCE8E4; border-radius: 12px; }
+.hist-medios > b { font: 600 13px 'Roboto Condensed', Roboto, sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #00362F; }
+.hist-medios > p { margin: 0 0 4px; font-size: 12px; color: #5d6f6b; line-height: 1.4; }
+.hm-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border: 1px solid #C9DDD7; border-left-width: 4px; border-radius: 10px; background: #fff; color: #00362F; font: 600 14px Roboto, sans-serif; text-align: left; cursor: pointer; transition: background .15s, border-color .15s; }
+.hm-btn span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hm-btn small { font: 400 12px Roboto, sans-serif; color: #6b7d79; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-wsp { border-left-color: #25A35A; } .hm-wsp svg { color: #1f7a4d; }
+.hm-crm { border-left-color: #004F45; } .hm-crm svg { color: #004F45; }
+.hm-mail { border-left-color: #1f5fa8; } .hm-mail svg { color: #1f5fa8; }
+.hm-btn:hover:not(:disabled), .hm-btn:focus-visible { background: #EAF4F1; border-color: #008272; outline: none; }
+.hm-btn:disabled { cursor: not-allowed; opacity: .6; }
+@media (max-width: 1000px) { .hist-cuerpo { flex-direction: column; } .hist-medios { position: static; flex-basis: auto; width: 100%; } }
