@@ -75,6 +75,12 @@ while ($true) {
         if (Test-Path -LiteralPath $archivo) { [IO.File]::Replace($tmp, $archivo, [NullString]::Value) } else { [IO.File]::Move($tmp, $archivo) }
         Enviar @{ ok = $true; rev = (Rev) }
       } finally { $mutex.ReleaseMutex(); $mutex.Dispose() }
+    } elseif ($op -eq 'actualizar') {
+      # «Actualizar aplicación» en AdmisionGo (31-12-2026): corre el actualizador de Windows al tiro, oculto, sin esperar la tarea de 30 min.
+      $act = Join-Path (Split-Path -Parent $PSScriptRoot) 'actualizar-admision.bat'
+      if (-not (Test-Path -LiteralPath $act)) { Enviar @{ ok = $false; motivo = 'no encuentro el actualizador; vuelve a ejecutar instalar-admision.bat' }; continue }
+      Start-Process -FilePath 'cmd.exe' -ArgumentList ('/c ""' + $act + '" /silencioso"') -WindowStyle Hidden
+      Enviar @{ ok = $true; iniciado = $true }
     } else {
       Enviar @{ ok = $false; motivo = "operacion desconocida: $op" }
     }

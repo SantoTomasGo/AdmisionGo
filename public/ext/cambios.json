@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.215",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Actualizar aplicación» en AdmisionGo baja la extensión nueva al tiro: le pide a Windows que corra el actualizador oculto (sin pestañas) y la activa apenas llega, sin esperar la revisión de cada 30 minutos."
+      ]
+    },
+    {
       "version": "3.0.214",
       "fecha": "2026-12-31",
       "cambios": [

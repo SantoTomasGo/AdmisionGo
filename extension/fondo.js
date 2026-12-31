@@ -684,8 +684,17 @@ async function actualizarConWindows({ forzar = false, responder = null } = {}) {
     if (yaEnDisco) return activar(yaEnDisco);
     const { actual, publicada } = await revisarVersion();
     if (!publicada || !mayorVersion(publicada, actual)) return responde({ alDia: true, version: actual });
-    // «Actualizar aplicación» ya no abre pestañas ni pregunta a Windows (Eduardo, 30-12-2026: «las actualizaciones se
-    // pusieron tontas»): el actualizador de Windows la baja solo en segundo plano y se activa sola sin atención.
+    // 31-12-2026 («el actualizador de la página debe lanzar inmediatamente la actualización de la extensión»): se pide
+    // al conector de Windows (registro-host) que corra el actualizador al tiro, oculto, sin pestañas; se espera hasta
+    // 3 min a que la versión nueva quede en la carpeta y se activa. Si el conector no responde, llega sola en segundo plano.
+    const lanzado = await new Promise((ok) => { try { chrome.runtime.sendNativeMessage('cl.admisionst.registro', { op: 'actualizar' }, (r) => { void chrome.runtime.lastError; ok(Boolean(r?.ok)); }); } catch { ok(false); } });
+    registrar({ t: Date.now(), pagina: 'flujo', stage: 'actualizando', detail: lanzado ? `bajando la extensión ${publicada} ahora` : `la ${publicada} llega sola en segundo plano (el conector de Windows no respondió)` });
+    if (!lanzado) return responde({ llega: true, version: actual, publicada });
+    for (let i = 0; i < 90; i++) {
+      await new Promise((r) => setTimeout(r, 2000));
+      const nueva = await versionEnDisco();
+      if (nueva) return activar(nueva);
+    }
     return responde({ llega: true, version: actual, publicada });
   }
   // Un solo ayudante a la vez: dos clics seguidos no abren dos pestañas.

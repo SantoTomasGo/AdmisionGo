@@ -318,3 +318,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.313 / Ext 3.0.212) Las marcas «✓ Trabajado» de WhatsApp Web se cruzan con todo el historial de AdmisionGo.
 - (Web 2.13.314 / Ext 3.0.213) Atención inteligente desde el celular ya no se corta al partir.
 - (Ext 3.0.214) «Lanzar masivo» desde el celular parte sin ventana de confirmación en el PC.
+- (Ext 3.0.215) «Actualizar aplicación» baja e instala la extensión nueva al tiro.
