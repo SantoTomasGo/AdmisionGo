@@ -299,7 +299,7 @@
   }
 
   const preview = () => document.querySelector('[role="dialog"] img,[role="dialog"] video,[data-testid*="preview"],[data-testid*="media"]');
-  const captionBox = () => Array.from(document.querySelectorAll('textarea,[contenteditable="true"]')).find((e) => visible(e) && !e.closest('#main footer') && !/buscar|search/i.test(label(e)));
+  const captionBox = () => Array.from(document.querySelectorAll('textarea,[contenteditable="true"]')).find((e) => visible(e) && !e.closest('#main footer') && !e.closest('#admisiongo-ia-flotante') && !/buscar|search/i.test(label(e)));
   // Una ficha o malla anterior sin enviar (vista previa abierta) se descarta: manda la orden nueva.
   async function cerrarVistaPrevia(id) {
     for (let intento = 0; intento < 3 && preview() && captionBox(); intento++) {
@@ -858,7 +858,8 @@
   let ultimoChat = '';
   setInterval(() => {
     const footer = document.querySelector('#main footer');
-    if (!footer || !visible(footer)) { flot.style.display = 'none'; return; }
+    // Oculta mientras se prepara una ficha o malla (31-12-2026: la pizarra se cruzaba con el texto de la ficha).
+    if (!footer || !visible(footer) || (ordenActual && enCurso.size)) { flot.style.display = 'none'; return; }
     flot.style.display = 'flex';
     if (arrastre) return;
     if (posIA) { flot.style.left = `${Math.min(window.innerWidth - flot.offsetWidth - 4, posIA.x)}px`; flot.style.top = `${Math.min(window.innerHeight - flot.offsetHeight - 4, posIA.y)}px`; flot.style.right = 'auto'; }

@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.208",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Corregido: al enviar desde «Enviar información» con la ficha, el texto fallaba («No pude escribir el texto en la ficha») y se perdía el formato. La pizarra de «Responder con IA» se cruzaba con el campo de texto de la ficha. Ahora la cápsula se oculta mientras se prepara un envío y nunca se confunde con la ficha."
+      ]
+    },
+    {
       "version": "3.0.207",
       "fecha": "2026-12-31",
       "cambios": [

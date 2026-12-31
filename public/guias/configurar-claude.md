@@ -308,3 +308,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.306 / Ext 3.0.206) «Responder con IA»: pizarra editable; al enviar se anota al tiro, se tipifica una vez por hora y vuelves a Inicio con el cliente en neón en «Atendidos hoy».
 - (Ext 3.0.207) La respuesta enviada se detecta también cuando abriste el chat desde AdmisionGo.
 - (Web 2.13.307) Enviar: «+ Otro número» para un teléfono adicional y «Guardar datos» para editar y guardar el cliente sin enviar.
+- (Web 2.13.308 / Ext 3.0.208) Arreglado el texto de la ficha que se perdía; en Enviar, opción de preparar el mismo mensaje para el otro número del cliente.

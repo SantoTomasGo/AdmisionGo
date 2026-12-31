@@ -605,7 +605,7 @@ export default function Atender() {
       avisar(accion === 'copiar' ? 'Tu navegador no deja copiar imágenes: la descargué.' : 'Lámina descargada.');
     } catch (e) { avisar(`No pude armar la lámina: ${e.message}`); }
   }
-  async function enviarWsp(turno) {
+  async function enviarWsp(turno, numero = cli.telefono) {
     avisarFlujo();
     if (celular && cotizaEnPdf) {
       const p = await pdfCotizacion().catch(() => null);
@@ -620,7 +620,7 @@ export default function Atender() {
       const documento = { datos: await blobABase64(p.blob), tipo: 'application/pdf', nombre: p.nombre, conTexto: true };
       if (turno !== cliente.current) return;
       setEnvio({ ok: null, motivo: 'Abriendo el chat en tu WhatsApp…' });
-      const r = await enviarWhatsApp(cli.telefono, texto, null, documento);
+      const r = await enviarWhatsApp(numero, texto, null, documento);
       if (turno === cliente.current) setEnvio(r);
       avisar(r.motivo);
       if (r.ok || r.sinExtension) await registrar('whatsapp');
@@ -644,7 +644,7 @@ export default function Atender() {
     const documento = mallaEnvio ? { datos: await blobABase64(mallaEnvio.blob), tipo: 'application/pdf', nombre: mallaEnvio.nombre, ...(soloEfectivo && !imagen ? { conTexto: true } : {}) } : null;
     if (turno !== cliente.current) return;
     setEnvio({ ok: null, motivo: 'Abriendo el chat en tu WhatsApp…' });
-    const r = await enviarWhatsApp(cli.telefono, texto, imagen, documento);
+    const r = await enviarWhatsApp(numero, texto, imagen, documento);
     if (turno === cliente.current) setEnvio(r);
     avisar(r.motivo);
     // Si WhatsApp falló no hubo contacto: no se anota en el historial ni se quita el saludo al reintentar.
@@ -1178,6 +1178,8 @@ export default function Atender() {
       {aviso && <p className="at-aviso">{aviso}</p>}
       {canal === 'outlook' && String(perfil?.whatsapp || perfil?.telefono || '').replace(/\D/g, '').length < 9 && <p className="at-aviso">Para que el correo lleve el botón «Escríbeme por WhatsApp», escribe tu WhatsApp en <Link to="/mi-cuenta">Mi cuenta</Link> (Teléfono o WhatsApp).</p>}
       {envio && canal === 'whatsapp' && <p role="status" className={`at-aviso ${envio.ok === false ? 'error' : 'ok'}`}>{envio.ok === false ? 'WhatsApp: ' : ''}{envio.motivo}</p>}
+      {/* Cliente con dos números (31-12-2026): después de enviar al principal, el mismo mensaje al otro. */}
+      {canal === 'whatsapp' && !celular && envio?.ok && telefonoWhatsApp(cli.telefono2 || '') && <p className="at-aviso ok at-otro-num">Este cliente tiene otro número. Cuando hayas enviado este, <button type="button" className="btn peq" onClick={() => enviarWsp(cliente.current, cli.telefono2)}><Icono n="whatsapp" t={14} /> Preparar también para {cli.telefono2}</button></p>}
       {listo && <div className="at-aviso ok"><span>Guardado en <Link to={`/postulantes/${listo.post.id}`}>{listo.post.nombre}</Link>. ¿Cuándo lo vuelves a contactar?</span>
         {[['Mañana', 1], ['En 3 días', 3], ['En una semana', 7]].map(([t, d]) => <button key={d} type="button" onClick={accion(() => proximo(d))}>{t}</button>)}</div>}
       {herramientas}
