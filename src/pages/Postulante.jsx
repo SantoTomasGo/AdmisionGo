@@ -6,7 +6,7 @@ import Icono from '../components/Icono.jsx';
 import SelectorCarrera from '../components/SelectorCarrera.jsx';
 import { ESTADOS_POSTULANTE, fechaHora, telefonoWhatsApp } from '../lib/formato.js';
 import { validarRut, normalizarRut } from '../lib/rut.js';
-import { enviarWhatsApp, hayExtension } from '../lib/whatsapp.js';
+import { enviarWhatsApp, hayExtension, verConversacionWsp } from '../lib/whatsapp.js';
 import { RESULTADOS_CRM, resultadoCrm } from '../lib/resultadosCrm.js';
 import { Trato } from './Atender.jsx';
 import { generoPostulante } from '../lib/nombres.js';
@@ -125,7 +125,10 @@ export default function Postulante() {
           <h2 className="mt">Historial</h2>
           {props.length > 0 && <div className="props">{props.map((x) => <button key={x.id} className="btn peq" onClick={() => nav(`/propuesta/${x.id}`)}><Icono n="documento" t={14} /> {x.titulo}</button>)}</div>}
           {hist.length ? <ul className="historial">{hist.map((h) => (
-            <li key={h.id}><span className={`canal ${h.canal}`}>{CANAL[h.canal] ?? h.canal}</span><div><b>{h.asunto ?? ''}</b><p>{limpio(h.contenido).slice(0, 220)}</p><span className="suave peq">{fechaHora(h.created_at)}</span></div></li>
+            <li key={h.id}>{h.canal === 'whatsapp' && telefonoWhatsApp(p.telefono)
+              // Eduardo (31-12-2026): la etiqueta WhatsApp abre la conversación en la pestaña de WhatsApp Web, sin escribir nada.
+              ? <button type="button" className="canal whatsapp canal-abrir" title="Abrir esta conversación en WhatsApp Web (no escribe nada)" onClick={async () => avisar((await verConversacionWsp(p.telefono)).motivo || 'Conversación abierta en WhatsApp Web.')}><Icono n="whatsapp" t={12} /> Ver chat</button>
+              : <span className={`canal ${h.canal}`}>{CANAL[h.canal] ?? h.canal}</span>}<div><b>{h.asunto ?? ''}</b><p>{limpio(h.contenido).slice(0, 220)}</p><span className="suave peq">{fechaHora(h.created_at)}</span></div></li>
           ))}</ul> : <p className="suave">Todavía no hay gestiones.</p>}
         </section>
       </div>

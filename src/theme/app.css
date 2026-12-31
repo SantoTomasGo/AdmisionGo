@@ -1055,3 +1055,6 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .ce-avance span.hecho { border-color: #008272; background: #EEF7F5; color: #00362F; }
 .ficha > .ce { margin-top: 16px; }
 .at-pref-global { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; background: #EEF7F5; border: 1px solid #009C88; color: #00362F; font: 500 13px Roboto, sans-serif; }
+/* Etiqueta WhatsApp del historial que abre el chat (31-12-2026) */
+.canal-abrir { border: 1px solid #b9e2c8; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; }
+.canal-abrir:hover, .canal-abrir:focus-visible { background: #1f7a4d; color: #fff !important; outline: none; }
