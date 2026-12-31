@@ -148,9 +148,10 @@ function Plataforma() {
   const ctx = { perfil, setPerfil, carreras, recargarCatalogo, plantillas, recargarPlantillas, avisar, esEditor: perfil?.rol === 'editor' };
   // Lo registrado desde la extensión aparece sin recargar, solo en pantallas de consulta
   // (inicio y planilla): nunca mientras se escribe un mensaje o se editan datos de un postulante.
-  const [rev, setRev] = useState(0);
   useEffect(() => {
-    const f = () => { const h = window.location.hash.split('?')[0]; if (['', '#', '#/', '#/postulantes'].includes(h) && !document.activeElement?.matches('input, textarea, select, [contenteditable]')) setRev((r) => r + 1); };
+    // 31-12-2026 (Eduardo: «se recarga sola y me hace perder lo que estoy haciendo»): antes se rearmaba la página
+    // entera (key={rev}). Ahora cada pantalla vuelve a leer sus datos con «st-refrescar» y conserva filtros y lo abierto.
+    const f = () => window.dispatchEvent(new Event('st-refrescar'));
     window.addEventListener('st-datos-externos', f);
     // Envíos por el WhatsApp del CRM detectados por la extensión: se anotan en el registro personal.
     const m = async (e) => {
@@ -221,7 +222,7 @@ function Plataforma() {
           </div>
         </div>
       </header>
-      <main className="pagina" key={rev}>
+      <main className="pagina">
         {!perfil.nombre ? <Bienvenida /> : (
           <Routes>
             <Route path="/" element={<Inicio />} />

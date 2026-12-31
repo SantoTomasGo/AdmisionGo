@@ -304,3 +304,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.303 / Ext 3.0.203) WhatsApp Web: botón «Responder con IA» (gratis con plantillas; Claude opcional con clave en Mi cuenta). Deja la respuesta escrita; tú envías.
 - (Ext 3.0.204) Tipificar ya no se traba si el lead ya estaba Contactado: deja la nota y termina solo.
 - (Web 2.13.304 / Ext 3.0.205) Inicio: «Atención inteligente WhatsApp» (recorre los chats y deja las respuestas escritas, sin enviar; programable). Botón «Responder con IA» con colores de WhatsApp y movible.
+- (Web 2.13.305) Postulantes e Inicio ya no se rearman solos cuando llegan registros de la extensión: los datos se actualizan sin perder lo que estabas haciendo.

@@ -46,7 +46,7 @@ export default function Postulantes() {
   const fijar = (k, v) => { const n = new URLSearchParams(params); if (v) n.set(k, v); else n.delete(k); setParams(n, { replace: true }); };
 
   const cargar = () => Promise.all([postulantes.lista(), interacciones.ultimas(), interacciones.conteos(), interacciones.escribieron?.() ?? {}]).then(([l, u, c, e]) => { setLista(l); setUltimas(u); setConteos(c); setEscribieron(e || {}); });
-  useEffect(() => { cargar(); }, []);
+  useEffect(() => { cargar(); const f = () => cargar(); window.addEventListener('st-refrescar', f); return () => window.removeEventListener('st-refrescar', f); }, []);
 
   // Duplicados: mismo teléfono (últimos 9 dígitos), RUT o correo en más de una fila.
   const duplicados = useMemo(() => {

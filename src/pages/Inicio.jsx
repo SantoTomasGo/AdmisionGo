@@ -307,7 +307,7 @@ export default function Inicio() {
   const { perfil, carreras } = useApp();
   const [lista, setLista] = useState([]);
   const [mov, setMov] = useState([]);
-  useEffect(() => { postulantes.lista().then(setLista); interacciones.recientes().then(setMov); }, []);
+  useEffect(() => { const f = () => { postulantes.lista().then(setLista); interacciones.recientes().then(setMov); }; f(); window.addEventListener('st-refrescar', f); return () => window.removeEventListener('st-refrescar', f); }, []);
 
   const { k, pend, proximo } = useMemo(() => {
     const k = { vencido: 0, hoy: 0, semana: 0, activos: 0 };
