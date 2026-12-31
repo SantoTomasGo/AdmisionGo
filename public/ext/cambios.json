@@ -2,6 +2,15 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.229",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Botón «Atender solo, desde el más antiguo» en la cápsula de WhatsApp Web: baja al final de la lista y, de abajo hacia arriba, responde con IA a los que te escribieron, revisa que no tenga avisos, la pasa al chat y la envía. Lo dudoso queda preparado.",
+        "Reloj visible en cada pausa («⏱ 1 min 12 s · pausa para que WhatsApp no te bloquee»), con el mismo ritmo mínimo y máximo del masivo; tope de 30 al día con el masivo.",
+        "«Responder a los que me escribieron» también parte por el más antiguo."
+      ]
+    },
+    {
       "version": "3.0.228",
       "fecha": "2026-12-31",
       "cambios": [

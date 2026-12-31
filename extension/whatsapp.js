@@ -849,6 +849,22 @@
     infoIA.textContent = 'Listo en el chat: revisa y presiona Enviar. Al enviarlo se anota en AdmisionGo y se tipifica en el CRM a la hora.';
   });
   flot.append(asa, fila, piz, infoIA);
+  // «Atender solo desde el más antiguo» (Eduardo, 31-12-2026): baja al final de la lista, y de abajo hacia arriba
+  // responde con IA a los que te escribieron, revisa que no tenga avisos, la pasa al chat y la envía, con pausas y reloj.
+  const btnSolo = document.createElement('button');
+  btnSolo.type = 'button'; btnSolo.textContent = 'Atender solo, desde el más antiguo';
+  btnSolo.title = 'Solo a quienes te escribieron y no les hablaste hoy. Envía solo si la respuesta está completa e interesado; lo dudoso queda preparado. Máximo 30 al día con el masivo; pausas con reloj.';
+  btnSolo.style.cssText = 'border:0;border-radius:20px;padding:7px 12px;background:#F26549;color:#FFFFFF;font:700 14px "Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap';
+  btnSolo.addEventListener('click', async () => {
+    if (respondiendo) { detenerResp = true; btnSolo.textContent = 'Deteniendo…'; return; }
+    const { admisiongoRespAuto: cfg = {} } = await chrome.storage.local.get('admisiongoRespAuto').catch(() => ({}));
+    btnSolo.textContent = 'Detener atención'; infoIA.textContent = 'Atendiendo solo desde el más antiguo. Puedes mirar; si usas WhatsApp, espera a que lo sueltes.';
+    chrome.runtime.sendMessage({ tipo: 'st-log', entrada: { t: Date.now(), pagina: 'whatsapp', stage: 'atender solo', detail: 'lanzado desde la cápsula (desde el más antiguo, con envío)' } }).catch(() => {});
+    const r = await recorridoRespuestas({ origen: 'pc', soloEscribieron: true, enviarSolo: true, desdeAbajo: true, max: Number(cfg.max) || 30, sinRespuestaDias: Number(cfg.sinRespuestaDias) || 2 }).catch((e) => ({ error: e.message }));
+    btnSolo.textContent = 'Atender solo, desde el más antiguo';
+    if (r?.error) infoIA.textContent = `No partió: ${r.error}`;
+  });
+  fila.appendChild(btnSolo);
   // «Tipificar en CRM» (31-12-2026): tipifica al tiro lo que le escribiste hoy a este cliente (sin esperar la hora).
   const btnTip = document.createElement('button');
   btnTip.type = 'button'; btnTip.textContent = 'Tipificar en CRM';
@@ -943,7 +959,48 @@
   // soloEscribieron (31-12-2026, «responder a todos los que me escribieron, menos a los que les hablé hoy»): solo chats
   // donde el cliente escribió último y a los que no les escribiste hoy.
   const TOPE_ENVIO_SOLO = 30;
-  async function recorridoRespuestas({ max = 30, dias = 30, sinRespuestaDias = 2, origen = 'pc', soloEscribieron = false, enviarSolo = false } = {}) {
+  // Reloj visible en cada pausa (Eduardo, 31-12-2026: «debe aparecer el reloj y el aviso… para que no nos dé la ansiedad»).
+  async function esperaVisible(ms, titulo, por = 'pausa para que WhatsApp no te bloquee') {
+    const finE = Date.now() + ms;
+    while (Date.now() < finE && !detenerResp) {
+      const r = Math.ceil((finE - Date.now()) / 1000);
+      show(titulo, `⏱ ${r >= 60 ? `${Math.floor(r / 60)} min ${r % 60} s` : `${r} s`} · ${por}`);
+      await new Promise((res) => setTimeout(res, 1000));
+    }
+  }
+  // Orden «desde el más antiguo»: baja hasta el final de la lista (o hasta el límite de días) y anota los chats de clientes;
+  // después los atiende de abajo hacia arriba, así el que lleva más tiempo esperando va primero.
+  async function armarColaDesdeAbajo(pane, limite) {
+    const cola = []; const vistos = new Set();
+    show('⬇ bajando al final de la lista', 'busco al cliente que lleva más tiempo esperando');
+    for (let i = 0; i < 300 && !detenerResp; i += 1) {
+      let corte = false;
+      for (const f of filasLista()) {
+        const d = datosFilaChat(f);
+        if (!d.titulo || vistos.has(d.titulo)) continue;
+        vistos.add(d.titulo);
+        const fijado = Boolean(f.querySelector('[data-icon^="pinned"], [aria-label*="fijado" i], [aria-label*="pinned" i]'));
+        if (d.fecha && d.fecha < limite) { if (fijado) continue; corte = true; break; }
+        if (!/^\+?[\d\s()-]{8,}$/.test(d.titulo) || d.titulo.replace(/\D/g, '').length < 9) continue;
+        cola.push(d.titulo);
+      }
+      const antes = pane.scrollTop;
+      pane.scrollTop += pane.clientHeight * 0.8;
+      await new Promise((r) => setTimeout(r, 700));
+      if (corte || pane.scrollTop === antes) break;
+    }
+    return cola;
+  }
+  async function filaPorTitulo(pane, titulo) {
+    for (let i = 0; i < 80; i += 1) {
+      const f = filasLista().find((x) => datosFilaChat(x).titulo === titulo);
+      if (f) return f;
+      if (pane.scrollTop <= 0) { if (i > 0 && i < 40) { pane.scrollTop = pane.scrollHeight; i = 40; } else return null; } else pane.scrollTop -= pane.clientHeight * 0.8;
+      await new Promise((r) => setTimeout(r, 450));
+    }
+    return null;
+  }
+  async function recorridoRespuestas({ max = 30, dias = 30, sinRespuestaDias = 2, origen = 'pc', soloEscribieron = false, enviarSolo = false, desdeAbajo = soloEscribieron } = {}) {
     if (respondiendo) return { error: 'ya hay un recorrido de respuestas en curso' };
     if (barriendo) return { error: 'hay un barrido en curso: el recorrido parte cuando termine' };
     if (await enEnvio()) return { error: 'hay un envío o un masivo en curso: el recorrido espera' };
@@ -960,16 +1017,20 @@
     let fin = false; let motivo = '';
     try {
       pane.scrollTop = 0; await new Promise((r) => setTimeout(r, 800));
-      for (let vuelta = 0; vuelta < 200 && !fin; vuelta += 1) {
+      const cola = desdeAbajo ? await armarColaDesdeAbajo(pane, limite) : [];
+      if (desdeAbajo) show('⬆ atiendo desde el más antiguo', `${cola.length} chats de clientes en la lista`);
+      for (let vuelta = 0; vuelta < (desdeAbajo ? 1500 : 200) && !fin; vuelta += 1) {
         let nuevas = 0;
-        for (const f of filasLista()) {
+        let lote = filasLista();
+        if (desdeAbajo) { if (!cola.length) break; const fl = await filaPorTitulo(pane, cola.pop()); lote = fl ? [fl] : []; }
+        for (const f of lote) {
           if (detenerResp) { fin = true; motivo = 'detenido por ti'; break; }
           if (cuenta().preparados >= max) { fin = true; motivo = `llegué al máximo de ${max} respuestas`; break; }
           const d = datosFilaChat(f);
           if (!d.titulo || hechos.has(d.clave)) continue;
           hechos.add(d.clave); nuevas += 1;
           const fijado = Boolean(f.querySelector('[data-icon^="pinned"], [aria-label*="fijado" i], [aria-label*="pinned" i]'));
-          if (d.fecha && d.fecha < limite) { if (fijado) continue; fin = true; break; }
+          if (!desdeAbajo && d.fecha && d.fecha < limite) { if (fijado) continue; fin = true; break; }
           const dig = d.titulo.replace(/\D/g, '');
           if (!/^\+?[\d\s()-]{8,}$/.test(d.titulo) || dig.length < 9) continue; // solo clientes (números sin guardar)
           if (await enEnvio()) { fin = true; motivo = 'llegó un envío: sigo en el próximo recorrido'; break; }
@@ -1028,7 +1089,7 @@
             if (nHoy >= TOPE_ENVIO_SOLO) { items.at(-1).motivo = `quedó preparado: llegaste al tope de ${TOPE_ENVIO_SOLO} WhatsApp de hoy`; enviarSolo = false; }
             else if (AVISO.test(dialogos)) { fin = true; motivo = 'WhatsApp muestra un aviso: dejé de enviar y no sigo'; items.at(-1).motivo = 'quedó preparado: WhatsApp muestra un aviso'; break; }
             else {
-              await new Promise((res) => setTimeout(res, 3000 + Math.random() * 4000));
+              await esperaVisible(3000 + Math.random() * 4000, '⏳ reviso la respuesta antes de enviar', 'verifico que no tenga avisos');
               const okChat = mismoChat(d.titulo) && !bajaEnChat();
               const bEnv = okChat ? botonEnviar() : null;
               const cajaEnv = messageBox();
@@ -1041,7 +1102,10 @@
                   items.at(-1).accion = 'enviado';
                   chrome.runtime.sendMessage({ tipo: 'st-wsp-respondido', telefono: dig, titulo: d.titulo, texto: textoEnv, ia: true, auto: true }).catch(() => {});
                   show('✓ enviado solo', `${d.titulo}: anotado en AdmisionGo · se tipifica en el CRM`);
-                  await new Promise((res) => setTimeout(res, 20000 + Math.random() * 40000)); // pausa larga después de enviar
+                  // Pausa con el mismo ritmo del masivo de AdmisionGo (mín./máx. de la configuración; 60-120 s si no hay).
+                  const { admisiongoRecorridoConfig: rc = {} } = await chrome.storage.local.get('admisiongoRecorridoConfig').catch(() => ({}));
+                  const pMin = Math.max(30, Number(rc.min) || 60); const pMax = Math.max(pMin, Number(rc.max) || 120);
+                  await esperaVisible((pMin + Math.random() * (pMax - pMin)) * 1000, `⏳ pausa humana · ${nHoy + 1} de ${TOPE_ENVIO_SOLO} hoy`);
                 } else items.at(-1).motivo = 'quedó preparado: WhatsApp no confirmó el envío';
               } else items.at(-1).motivo = 'quedó preparado: no encontré el botón Enviar';
             }
@@ -1051,6 +1115,7 @@
           await new Promise((res) => setTimeout(res, 4000 + Math.random() * 5000)); // ritmo humano
         }
         if (fin) break;
+        if (desdeAbajo) continue;
         const antes = pane.scrollTop;
         pane.scrollTop += pane.clientHeight * 0.8;
         await new Promise((r) => setTimeout(r, 1200));

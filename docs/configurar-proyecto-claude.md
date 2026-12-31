@@ -334,3 +334,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.322 / Ext 3.0.226) «Responder a los que me escribieron»: solo a quienes te escribieron y no les hablaste hoy.
 - (Web 2.13.323 / Ext 3.0.227) Opción «Enviar solo» en la Atención inteligente, apagada por defecto, con tope de 30 al día.
 - (Web 2.13.324 / Ext 3.0.228) «Tipificar en CRM» de la cápsula siempre tipifica; «Enviar solo» desde el celular.
+- (Web 2.13.325 / Ext 3.0.229) Cápsula: «Atender solo, desde el más antiguo» con reloj en cada pausa.
