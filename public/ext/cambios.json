@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.217",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Botones «Trabajar mañana», «No trabajar» y «Quitar marca» en la cápsula de WhatsApp: la lista los muestra en azul («Mañana»), morado («Trabajar hoy» cuando llega el día) y apagado («No trabajar»). Se guardan en el archivo común de Documentos, así no se pierden al reinstalar, y quedan en el historial del cliente.",
+        "«Responder con IA» ya no dice «Cambiaste de chat» sin haber cambiado: compara el número del chat."
+      ]
+    },
+    {
       "version": "3.0.216",
       "fecha": "2026-12-31",
       "cambios": [

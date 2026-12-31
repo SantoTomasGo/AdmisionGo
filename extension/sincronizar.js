@@ -27,6 +27,7 @@ export const REGLAS = {
   admisiongoPorTipificar: { tipo: 'cola' },
   admisiongoNoContactar: { tipo: 'mapa' },
   admisiongoTrabajados: { tipo: 'mapa' },
+  admisiongoClasifChats: { tipo: 'mapa' }, // «Trabajar mañana» / «No trabajar» (31-12-2026)
   admisiongoConversaciones: { tipo: 'mapa' },
   admisiongoBandejas: { tipo: 'mapa' },
   admisiongoBandejasRespaldo: { tipo: 'mapa' },

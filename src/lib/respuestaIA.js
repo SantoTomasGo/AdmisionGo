@@ -86,6 +86,9 @@ export function respuestaGratis({ mensajes = [], postulante = {}, carrera = null
   if (texto.includes(CIERRE)) { const i = texto.lastIndexOf(CIERRE); texto = texto.slice(0, i).replace(/¿Comenzamos tu proceso de matr[ií]cula\?\s*/g, '') + texto.slice(i); }
   // Sin nombre guardado se saluda sin nombre («Hola:»), nunca con «[primer nombre]».
   texto = texto.replace(/[ \t]*\[primer nombre\]/gi, '').replace(/[ \t]*\[nombre\]/gi, '');
+  // Solo cuenta si un mensaje nuestro NOMBRA una carrera («Técnico en …», «Ingeniería en …»); pedir «indícame tu carrera»
+  // no es nombrarla (31-12-2026: bloqueaba el seguimiento a quien nunca dijo su carrera).
+  const NOMBRA_CARRERA = /\b(t[eé]cnico(\s+de\s+nivel\s+superior)?\s+en|ingenier[ií]a\s+(en|de)|licenciatura\s+en|contador\s+(p[uú]blico|auditor)|carrera\s+de\s+[A-ZÁÉÍÓÚ])/i;
   // Regla (Eduardo, 31-12-2026): un mensaje ambiguo o con datos sin completar nunca se deja preparado.
   const faltan = [...new Set([...texto.matchAll(/\[([^\]\n]{2,40})\]/g)].map((m) => m[1]))];
   if (faltan.length) {
@@ -94,7 +97,7 @@ export function respuestaGratis({ mensajes = [], postulante = {}, carrera = null
       : `No lo dejé preparado: falta ${faltan.join(', ')}. Complétalo en la ficha del cliente.`);
     return { texto: '', intencion, clasificacion: intencion.clase, plantilla: { id: tpl.id, nombre: tpl.nombre }, saludo: !enCurso, avisos, incompleto: true };
   }
-  if (!carrera && /qu[eé] carrera te interesa/i.test(texto) && mensajes.some((m) => m.dir === 'out' && /carrera/i.test(m.texto || ''))) {
+  if (!carrera && /qu[eé] carrera te interesa/i.test(texto) && mensajes.some((m) => m.dir === 'out' && NOMBRA_CARRERA.test(m.texto || ''))) {
     avisos.push('No lo dejé preparado: ya le hablaste de una carrera y no la encontré en el catálogo. Guarda la carrera en la ficha del cliente.');
     return { texto: '', intencion, clasificacion: intencion.clase, plantilla: { id: tpl.id, nombre: tpl.nombre }, saludo: !enCurso, avisos, incompleto: true };
   }

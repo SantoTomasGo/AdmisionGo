@@ -751,6 +751,9 @@
   // plantillas o con Claude si está configurado). La deja escrita en el chat: el ejecutivo revisa y presiona Enviar.
   const TIPOS_IA = [['', 'Automática (según lo que escribió)'], ['remarketing|beca', 'Beca'], ['cotizacion', 'Valores'], ['beneficios', 'Financiamiento'], ['remarketing|requisitos', 'Requisitos'], ['remarketing|matricula', 'Comenzar matrícula'], ['remarketing|trabajar', 'Modalidad y horarios'], ['presentacion_carrera', 'Info de la carrera'], ['seguimiento', 'Seguimiento'], ['remarketing|retomar', 'Retomar contacto'], ['consultas', 'Responder consulta']];
   const tituloChat = () => (document.querySelector('#main header span[title]')?.getAttribute('title') || document.querySelector('#main header')?.innerText.split('\n')[0] || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
+  // Mismo chat (31-12-2026): se compara por número cuando hay; el encabezado cambia solo («en línea», «escribiendo…»).
+  const claveChat = (t) => { const d = digits(t).slice(-9); return d.length === 9 ? d : String(t || '').toLowerCase().replace(/\s+/g, ' ').trim(); };
+  const mismoChat = (antes) => claveChat(tituloChat()) === claveChat(antes);
   async function responderConIA({ categoria = '', silencioso = false, soloTexto = false } = {}) {
     const box = messageBox();
     if (!box) return { ok: false, motivo: 'Abre primero el chat del cliente.' };
@@ -765,7 +768,7 @@
     if (!r?.ok) return r || { ok: false, motivo: 'Sin respuesta de AdmisionGo.' };
     if (r.clasificacion === 'baja') { if (tel) chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: tel, frase: 'pidió la baja (detectado al responder con IA)', origen: 'whatsapp' }).catch(() => {}); return { ...r, ok: false, baja: true, motivo: 'Pidió la baja: no se le responde. Queda en «No contactar».' }; }
     if (!r.texto) return { ...r, ok: false, motivo: (r.avisos || []).join(' ') || 'No hay respuesta para este chat.' };
-    if (tituloChat() !== titulo) return { ok: false, motivo: 'Cambiaste de chat mientras se armaba la respuesta: no la escribí.' };
+    if (!mismoChat(titulo)) return { ok: false, motivo: 'Cambiaste de chat mientras se armaba la respuesta: no la escribí.' };
     if (soloTexto) return { ...r, titulo, telefono: tel }; // la cápsula la muestra en la pizarra para editarla
     if (!await write(box, r.texto)) return { ok: false, motivo: 'No pude escribir en el chat.' };
     if (!silencioso) destacarEnviar();
@@ -822,7 +825,7 @@
   pizOk.addEventListener('click', async () => {
     const texto = pizTxt.value.trim();
     if (!texto) { infoIA.textContent = 'La pizarra está vacía.'; return; }
-    if (tituloChat() !== pizChat) { infoIA.textContent = 'Cambiaste de chat: vuelve al chat de este cliente o descarta el texto.'; return; }
+    if (!mismoChat(pizChat)) { infoIA.textContent = 'Cambiaste de chat: vuelve al chat de este cliente o descarta el texto.'; return; }
     const box = messageBox();
     if (!box) { infoIA.textContent = 'No encuentro la caja de mensaje del chat.'; return; }
     if (valueOf(box).trim()) { infoIA.textContent = 'El chat ya tiene un texto escrito: bórralo o envíalo antes.'; return; }
@@ -839,6 +842,27 @@
   btnTip.title = 'Tipifica ahora en el CRM (Contactado + nota) con lo que le escribiste hoy a este cliente';
   btnTip.style.cssText = 'border:1px solid #D9FDD3;border-radius:20px;padding:7px 12px;background:transparent;color:#FFFFFF;font:600 14px "Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap';
   fila.appendChild(btnTip);
+  // «Trabajar mañana» / «No trabajar» (31-12-2026): clasificación a mano de cada chat. Queda en el archivo común de
+  // Documentos (sobrevive a reinstalar), en el registro de la extensión y en el historial del cliente en AdmisionGo.
+  const filaClas = document.createElement('div');
+  filaClas.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:6px';
+  const btnClas = (texto, estado, titulo) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = texto; b.title = titulo;
+    b.style.cssText = 'border:1px solid #D9FDD3;border-radius:20px;padding:5px 11px;background:transparent;color:#FFFFFF;font:600 13px "Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap';
+    b.addEventListener('click', async () => {
+      const tel = digits(tituloChat()).slice(-9);
+      if (tel.length !== 9) { infoIA.textContent = 'Abre el chat de un cliente (número sin guardar).'; return; }
+      const r = await chrome.runtime.sendMessage({ tipo: 'st-clasificar-chat', telefono: tel, estado }).catch((e) => ({ error: e.message }));
+      infoIA.textContent = r?.error ? `No se pudo guardar: ${r.error}` : r?.msg || 'Guardado.';
+    });
+    return b;
+  };
+  filaClas.append(
+    btnClas('Trabajar mañana', 'manana', 'Lo deja marcado para mañana en la lista de chats'),
+    btnClas('No trabajar', 'no', 'Lo deja apagado en la lista (si el cliente te escribe, vuelve a salir «Responder»)'),
+    btnClas('Quitar marca', 'ninguna', 'Borra la clasificación de este chat'),
+  );
+  flot.insertBefore(filaClas, infoIA);
   btnTip.addEventListener('click', async () => {
     const titulo = tituloChat(); const tel = digits(titulo).slice(-9);
     if (tel.length !== 9) { infoIA.textContent = 'Abre el chat de un cliente (número sin guardar).'; return; }
@@ -1011,7 +1035,9 @@
   let trabajadosHoy = new Map();
   let textosNuestros = new Map();
   const limpiarTxt = (t) => String(t || '').replace(/[*_~]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-  const cargarTrabajados = () => chrome.storage.local.get(['admisiongoAtendidos', 'admisiongoEnviosExt', 'admisiongoTrabajadosWeb']).then((r) => {
+  let clasif = {};
+  const cargarTrabajados = () => chrome.storage.local.get(['admisiongoAtendidos', 'admisiongoEnviosExt', 'admisiongoTrabajadosWeb', 'admisiongoClasifChats']).then((r) => {
+    clasif = r.admisiongoClasifChats || {};
     const desde = Date.now() - 30 * 86400000; const m = new Map(); const tx = new Map();
     const poner = (tel, fecha, texto) => { const t = String(tel || '').replace(/\D/g, '').slice(-9); const f = typeof fecha === 'number' ? fecha : Date.parse(fecha || ''); if (t.length !== 9 || !(f > desde)) return; m.set(t, Math.max(m.get(t) || 0, f)); if (texto) tx.set(t, [...(tx.get(t) || []), limpiarTxt(texto).slice(0, 80)].slice(-6)); };
     for (const x of r.admisiongoEnviosExt || []) poner(x?.tel, x?.fecha);
@@ -1022,7 +1048,7 @@
   // ¿La vista previa de la fila es un mensaje nuestro? (cuando WhatsApp no deja leer los ✓).
   const vistaNuestra = (tel, vista) => { const v = limpiarTxt(vista).slice(0, 40); return v.length >= 12 && (textosNuestros.get(tel) || []).some((t) => t.startsWith(v) || v.startsWith(t.slice(0, 40)) || t.includes(v)); };
   cargarTrabajados();
-  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && ('admisiongoAtendidos' in c || 'admisiongoEnviosExt' in c || 'admisiongoTrabajadosWeb' in c)) cargarTrabajados(); });
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && ('admisiongoAtendidos' in c || 'admisiongoEnviosExt' in c || 'admisiongoTrabajadosWeb' in c || 'admisiongoClasifChats' in c)) cargarTrabajados(); });
   // 31-12-2026: en el WhatsApp de Eduardo los ✓✓ no siempre traen data-icon; se miran también los títulos de los svg
   // y los aria-label. Si en la pantalla no se reconoce NINGÚN ✓ (cambió WhatsApp), solo se marca «Por responder»
   // lo que tiene burbuja de no leídos, para no marcar todo en coral por error.
@@ -1061,19 +1087,24 @@
         else if (hoy && (nuestro || !detectorOk)) tipo = 'trabajado';
         else if (detectorOk && !nuestro && !lineas.some((x) => /^borrador/i.test(x))) tipo = 'pendiente';
         else if (hoy) tipo = 'trabajado';
+        // Clasificación a mano: manda salvo que el cliente tenga mensajes sin leer.
+        const k = clasif[t9];
+        if (nl === 0 && k?.estado === 'no') tipo = 'no';
+        else if (nl === 0 && k?.estado === 'manana') tipo = k.dia && new Date().toLocaleDateString('sv-SE') >= k.dia ? 'agendado' : 'manana';
       }
       let b = f.querySelector(':scope .admisiongo-marca');
-      if (!tipo) { if (b) b.remove(); if (f.dataset.agMarca) { f.style.boxShadow = ''; delete f.dataset.agMarca; } continue; }
+      if (!tipo) { if (b) b.remove(); if (f.dataset.agMarca) { f.style.boxShadow = ''; f.style.opacity = ''; delete f.dataset.agMarca; } continue; }
       const hora = trabajadosHoy.get(dig.slice(-9));
       const esHoyM = hora && new Date(hora).toDateString() === new Date().toDateString();
-      const texto = tipo === 'pendiente' ? 'Responder' : !esHoyM ? `Último envío ${new Date(hora).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' })}` : `✓ Trabajado ${esHoyM ? new Date(hora).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : new Date(hora).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' })}`;
+      const texto = tipo === 'no' ? 'No trabajar' : tipo === 'manana' ? 'Mañana' : tipo === 'agendado' ? 'Trabajar hoy' : tipo === 'pendiente' ? 'Responder' : !esHoyM ? `Último envío ${new Date(hora).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' })}` : `✓ Trabajado ${esHoyM ? new Date(hora).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : new Date(hora).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' })}`;
       // 31-12-2026 («se ven todos iguales»): verde solo lo trabajado HOY; lo anterior en gris (no pide acción ahora).
-      const viejo = tipo === 'trabajado' && !esHoyM;
-      const color = tipo === 'pendiente' ? '#F26549' : viejo ? '#8A9A97' : '#00A884';
+      const viejo = (tipo === 'trabajado' && !esHoyM) || tipo === 'no';
+      const color = tipo === 'agendado' ? '#7B3FC4' : tipo === 'manana' ? '#2F6FB5' : tipo === 'pendiente' ? '#F26549' : viejo ? '#8A9A97' : '#00A884';
       if (!b) { b = document.createElement('span'); b.className = 'admisiongo-marca'; f.appendChild(b); }
       if (b.textContent !== texto) b.textContent = texto;
       b.style.cssText = `position:absolute;right:30px;bottom:9px;z-index:2;padding:1px 8px;border-radius:999px;background:${color};color:#fff;font:700 11px "Segoe UI",Roboto,Arial,sans-serif;pointer-events:none;box-shadow:0 0 0 2px #fff`;
-      f.style.boxShadow = viejo ? '' : `inset ${tipo === 'pendiente' ? 6 : 4}px 0 0 ${color}`; f.dataset.agMarca = tipo;
+      f.style.boxShadow = viejo ? '' : `inset ${tipo === 'pendiente' || tipo === 'agendado' ? 6 : 4}px 0 0 ${color}`; f.dataset.agMarca = tipo;
+      f.style.opacity = tipo === 'no' ? '0.55' : '';
     }
   }, 2000);
 })();

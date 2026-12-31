@@ -395,6 +395,24 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return true;
   }
+  // Clasificación a mano de un chat de WhatsApp Web: «Trabajar mañana», «No trabajar» o quitarla.
+  if (m?.tipo === 'st-clasificar-chat') {
+    (async () => {
+      const t9 = String(m.telefono || '').replace(/\D/g, '').slice(-9);
+      if (t9.length !== 9) return respond({ error: 'número no válido' });
+      const manana = new Date(Date.now() + 86400000).toLocaleDateString('sv-SE');
+      const NOM = { manana: 'Trabajar mañana', no: 'No trabajar', ninguna: 'Sin clasificar' };
+      const estado = NOM[m.estado] ? m.estado : 'ninguna';
+      const { admisiongoClasifChats: c = {}, admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get(['admisiongoClasifChats', 'admisiongoRegistroExterno']).catch(() => ({}));
+      c[t9] = { estado, fecha: Date.now(), ...(estado === 'manana' ? { dia: manana } : {}) };
+      const ahora = new Date().toISOString();
+      const item = { id: `clasif|${t9}|${ahora}`, canal: 'otro', telefono: `56${t9}`, asunto: `WhatsApp Web: ${NOM[estado]}`, contenido: estado === 'manana' ? `Clasificado para trabajar el ${manana.split('-').reverse().join('-')}.` : estado === 'no' ? 'Clasificado como «No trabajar» en WhatsApp Web.' : 'Se quitó la clasificación del chat.', fecha: ahora };
+      await chrome.storage.local.set({ admisiongoClasifChats: c, admisiongoRegistroExterno: [...cola, item].slice(-500) });
+      registrar({ t: Date.now(), pagina: 'whatsapp', stage: 'clasificado', detail: `+56${t9}: ${NOM[estado]}` });
+      respond({ ok: true, msg: estado === 'manana' ? 'Marcado para mañana. Mañana saldrá destacado en la lista.' : estado === 'no' ? 'Marcado «No trabajar»: queda apagado en la lista.' : 'Marca quitada.' });
+    })();
+    return true;
+  }
   if (m?.tipo === 'st-wsp-respondido') {
     (async () => {
       const t9 = String(m.telefono || '').replace(/\D/g, '').slice(-9);
