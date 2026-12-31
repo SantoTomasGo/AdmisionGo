@@ -331,3 +331,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.319 / Ext 3.0.224) Mano 👉 en el chat que atiende la atención inteligente; pausa en vez de cortarse.
 - (Web 2.13.320 / Ext 3.0.225) Por responder y Atención inteligente viven solo en la pestaña WhatsApp.
 - (Web 2.13.321) Historial de flujos con tarjeta PNG en la pestaña WhatsApp; carpeta docs/para-otras-ia para ChatGPT, Gemini o Copilot.
+- (Web 2.13.322 / Ext 3.0.226) «Responder a los que me escribieron»: solo a quienes te escribieron y no les hablaste hoy.

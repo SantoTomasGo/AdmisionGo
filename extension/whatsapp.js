@@ -938,7 +938,9 @@
   // Clasifica a cada cliente (interesado, no interesado, baja, sin respuesta) y deja el resumen del flujo.
   let respondiendo = false;
   let detenerResp = false;
-  async function recorridoRespuestas({ max = 30, dias = 30, sinRespuestaDias = 2, origen = 'pc' } = {}) {
+  // soloEscribieron (31-12-2026, «responder a todos los que me escribieron, menos a los que les hablé hoy»): solo chats
+  // donde el cliente escribió último y a los que no les escribiste hoy.
+  async function recorridoRespuestas({ max = 30, dias = 30, sinRespuestaDias = 2, origen = 'pc', soloEscribieron = false } = {}) {
     if (respondiendo) return { error: 'ya hay un recorrido de respuestas en curso' };
     if (barriendo) return { error: 'hay un barrido en curso: el recorrido parte cuando termine' };
     if (await enEnvio()) return { error: 'hay un envío o un masivo en curso: el recorrido espera' };
@@ -998,6 +1000,13 @@
           const respondioAlgunaVez = msgs.some((m) => m.dir === 'in');
           let categoria = '';
           if (!ult) { items.push({ ...base, accion: 'saltado', motivo: 'no pude leer el chat' }); continue; }
+          if (soloEscribieron) {
+            const hoyTxt = new Date().toDateString();
+            if (ult.dir === 'out') { items.push({ ...base, accion: 'saltado', clasificacion: respondioAlgunaVez ? 'esperando' : 'sin respuesta', motivo: 'el último mensaje es tuyo' }); continue; }
+            if (msgs.some((m) => m.dir === 'out' && m.fecha && new Date(m.fecha).toDateString() === hoyTxt)) { items.push({ ...base, accion: 'saltado', motivo: 'ya le escribiste hoy' }); continue; }
+            const th = trabajadosHoy.get(dig.slice(-9));
+            if (th && new Date(th).toDateString() === hoyTxt) { items.push({ ...base, accion: 'saltado', motivo: 'ya le escribiste hoy (historial de AdmisionGo)' }); continue; }
+          }
           if (ult.dir === 'out') {
             const hace = ult.fecha ? Date.now() - Date.parse(ult.fecha) : 0;
             if (hace < sinRespuestaDias * 864e5) { items.push({ ...base, accion: 'saltado', clasificacion: respondioAlgunaVez ? 'esperando' : 'sin respuesta', motivo: `le escribiste hace menos de ${sinRespuestaDias} días` }); continue; }

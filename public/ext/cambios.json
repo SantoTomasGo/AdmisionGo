@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.226",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Atención inteligente con dos modos: «Responder a los que me escribieron» (solo chats donde el cliente escribió último, se salta a quienes ya les escribiste hoy) y «Recorrer todo» (también deja seguimiento a los que no contestan). También desde el celular."
+      ]
+    },
+    {
       "version": "3.0.225",
       "fecha": "2026-12-31",
       "cambios": [

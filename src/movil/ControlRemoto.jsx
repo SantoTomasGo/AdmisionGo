@@ -142,7 +142,8 @@ function Atencion({ res, enviar, enCurso }) {
         <Cifra n={n('saltados')} t="Saltados" />
       </div>
       <div className="cr-botones">
-        {!trabajando && <button className="cr-b principal" disabled={ocupado} onClick={() => enviar('respuestas', { max: p.max, sinRespuestaDias: p.sinRespuestaDias })}>Recorrer ahora</button>}
+        {!trabajando && <button className="cr-b principal" disabled={ocupado} onClick={() => enviar('respuestas', { max: p.max, sinRespuestaDias: p.sinRespuestaDias, soloEscribieron: true })}>Responder a los que me escribieron</button>}
+        {!trabajando && <button className="cr-b" disabled={ocupado} onClick={() => enviar('respuestas', { max: p.max, sinRespuestaDias: p.sinRespuestaDias })}>Recorrer todo</button>}
         {trabajando && <button className="cr-b peligro" disabled={ocupado} onClick={() => enviar('respuestas-detener')}>Detener</button>}
       </div>
       <details className="cr-prog" open={Boolean(prog)}>

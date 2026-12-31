@@ -727,7 +727,7 @@ async function lanzarRespuestas(origen = 'pc', o = {}) {
   if (!tab) return { error: 'WhatsApp Web no está abierto en el PC' };
   if (tab.discarded) { await chrome.tabs.reload(tab.id).catch(() => {}); for (let i = 0; i < 40; i++) { await new Promise((r) => setTimeout(r, 1500)); if (await chrome.tabs.sendMessage(tab.id, { tipo: 'st-ping' }).then(() => true).catch(() => false)) break; } await new Promise((r) => setTimeout(r, 15000)); tab = await pestanaWsp(); }
   const { [RESP]: a = {} } = await chrome.storage.local.get(RESP);
-  const r = await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido-respuestas', origen, max: Number(o.max || a.max) || 30, sinRespuestaDias: Number(o.sinRespuestaDias || a.sinRespuestaDias) || 2, dias: 30 }).catch((e) => ({ error: `WhatsApp Web no respondió (${e.message})` }));
+  const r = await chrome.tabs.sendMessage(tab.id, { tipo: 'st-recorrido-respuestas', origen, max: Number(o.max || a.max) || 30, sinRespuestaDias: Number(o.sinRespuestaDias || a.sinRespuestaDias) || 2, dias: 30, soloEscribieron: Boolean(o.soloEscribieron) }).catch((e) => ({ error: `WhatsApp Web no respondió (${e.message})` }));
   if (!r?.error) await chrome.storage.local.set({ [RESP]: { ...a, ultimo: Date.now() } });
   registrarLog('celular', `recorrido de respuestas (${origen}): ${r?.error || 'iniciado'}`);
   return r?.error ? r : { ok: true, msg: 'recorrido de respuestas iniciado en el PC: deja las respuestas escritas, sin enviar' };
