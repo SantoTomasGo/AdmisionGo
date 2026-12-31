@@ -84,8 +84,20 @@ export function respuestaGratis({ mensajes = [], postulante = {}, carrera = null
   // Una sola pregunta de cierre: la plantilla y la campaña a veces la traen dos veces.
   const CIERRE = '¿Comenzamos tu proceso de matrícula? Te guío paso a paso.';
   if (texto.includes(CIERRE)) { const i = texto.lastIndexOf(CIERRE); texto = texto.slice(0, i).replace(/¿Comenzamos tu proceso de matr[ií]cula\?\s*/g, '') + texto.slice(i); }
-  if (/\[respuesta\]/i.test(texto) || gen.faltan?.includes('respuesta')) avisos.push(`Pregunta que la plantilla no sabe responder («${pregunta.slice(0, 80)}»): escribe tú la respuesta donde dice [respuesta], o activa Claude en Mi cuenta.`);
-  else if (gen.faltan?.length) avisos.push(`Falta completar: ${gen.faltan.join(', ')}.`);
+  // Sin nombre guardado se saluda sin nombre («Hola:»), nunca con «[primer nombre]».
+  texto = texto.replace(/[ \t]*\[primer nombre\]/gi, '').replace(/[ \t]*\[nombre\]/gi, '');
+  // Regla (Eduardo, 31-12-2026): un mensaje ambiguo o con datos sin completar nunca se deja preparado.
+  const faltan = [...new Set([...texto.matchAll(/\[([^\]\n]{2,40})\]/g)].map((m) => m[1]))];
+  if (faltan.length) {
+    avisos.push(faltan.includes('respuesta')
+      ? `No lo dejé preparado: la plantilla no sabe responder «${pregunta.slice(0, 80)}». Escríbelo tú o activa Claude en Mi cuenta.`
+      : `No lo dejé preparado: falta ${faltan.join(', ')}. Complétalo en la ficha del cliente.`);
+    return { texto: '', intencion, clasificacion: intencion.clase, plantilla: { id: tpl.id, nombre: tpl.nombre }, saludo: !enCurso, avisos, incompleto: true };
+  }
+  if (!carrera && /qu[eé] carrera te interesa/i.test(texto) && mensajes.some((m) => m.dir === 'out' && /carrera/i.test(m.texto || ''))) {
+    avisos.push('No lo dejé preparado: ya le hablaste de una carrera y no la encontré en el catálogo. Guarda la carrera en la ficha del cliente.');
+    return { texto: '', intencion, clasificacion: intencion.clase, plantilla: { id: tpl.id, nombre: tpl.nombre }, saludo: !enCurso, avisos, incompleto: true };
+  }
   return { texto: texto.trim(), intencion, clasificacion: intencion.clase, plantilla: { id: tpl.id, nombre: tpl.nombre }, saludo: !enCurso, avisos };
 }
 
@@ -103,18 +115,26 @@ Reglas:
 - Si ya conversaron en las últimas 24 horas, NO saludes ni te presentes de nuevo: continúa la conversación.
 - No pidas cédula, licencia ni notas.
 - Nunca menciones fuentes internas.
+- Usa siempre los datos cruzados: si ya se sabe la carrera, nombra la carrera; nunca preguntes algo que ya está en DATOS o en la conversación. Nada ambiguo ni genérico.
+- Nunca dejes textos entre corchetes ni datos por completar. Si falta un dato imprescindible, responde solo: FALTA <qué dato>.
 - Si pidió la baja o no quiere que le escriban, responde solo: BAJA.
 Devuelve únicamente el texto del mensaje.`;
 
-export async function respuestaClaude({ mensajes = [], postulante = {}, carrera = null, perfil = {}, base = null }) {
+const pesos = (n) => (Number(n) > 0 ? `${Math.round(Number(n)).toLocaleString('es-CL')}` : '');
+export async function respuestaClaude({ mensajes = [], postulante = {}, carrera = null, valores = [], perfil = {}, base = null }) {
   const cfg = claudeConfig();
   if (!cfg?.clave) return null;
   // Se cuidan los tokens: solo los últimos 16 mensajes (recortados) y los datos de la carrera en pocas líneas.
   const conv = mensajes.slice(-16).map((m) => `${m.dir === 'in' ? 'Cliente' : m.dir === 'out' ? 'Ejecutivo' : 'Registro'}${m.fecha ? ` (${String(m.fecha).slice(0, 16).replace('T', ' ')})` : ''}: ${String(m.texto || '').replace(/\s+/g, ' ').slice(0, 400)}`).join('\n');
+  // Siempre toda la información cruzada (Eduardo, 31-12-2026): cliente, carrera, valores, beca vigente y plazos.
+  const v = valores.find((x) => x.anio === 2027) || valores[0];
+  const camp = descuentoCampana(carrera?.nombre);
   const datos = [
     `Ejecutivo: ${perfil?.nombre || ''}`,
-    `Cliente: ${String(postulante?.nombre || '').split(' ')[0] || 'sin nombre'}`,
-    carrera ? `Carrera: ${carrera.nombre}${carrera.titulo ? ` · Título: ${carrera.titulo}` : ''}${carrera.duracion ? ` · Duración: ${carrera.duracion}` : ''}` : 'Carrera: no se sabe aún',
+    `Cliente: ${postulante?.nombre || 'sin nombre (saluda sin nombre)'}${postulante?.estado ? ` · Estado en el seguimiento: ${postulante.estado}` : ''}${postulante?.trato ? ` · Trato: ${postulante.trato}` : ''}`,
+    carrera ? `Carrera de interés: ${carrera.nombre}${carrera.institucion ? ` · ${carrera.institucion}` : ''} · Online${carrera.titulo ? ` · Título: ${carrera.titulo}` : ''}${carrera.duracion ? ` · Duración: ${carrera.duracion}` : ''}` : 'Carrera de interés: no se sabe aún (pregúntala)',
+    v ? `Valores ${v.anio || ''} sin descuento: matrícula ${pesos(v.matricula)} · arancel anual ${pesos(v.arancel_anual)}${v.cuotas ? ` · ${v.cuotas} cuotas` : ''}` : '',
+    camp ? `Beca/promoción vigente: ${camp.porcentaje}% de descuento en el arancel${camp.hasta ? ` · contrato firmado y pagado a más tardar el ${camp.hasta}` : ''}${camp.condicion ? ` · Condición: ${camp.condicion}` : ''}` : 'Beca/promoción vigente: ninguna (no ofrezcas descuentos)',
     base?.texto ? `Respuesta base aprobada (úsala como fuente de datos; no agregues datos que no estén aquí):\n${base.texto}` : '',
     `Conversación en curso (últimas 24 h): ${conversacionEnCurso(mensajes) ? 'sí' : 'no'}`,
   ].filter(Boolean).join('\n');
@@ -137,6 +157,8 @@ export async function armarRespuesta(args) {
   try {
     const t = await respuestaClaude({ ...args, base });
     if (/^\s*BAJA\s*$/i.test(t || '')) return { ...base, texto: '', clasificacion: 'baja', fuente: 'claude', avisos: ['Claude detectó que pidió la baja.'] };
+    const falta = /^\s*FALTA\b(.*)/i.exec(t || '');
+    if (falta || /\[[^\]\n]{2,40}\]/.test(t || '')) return { ...base, texto: '', fuente: 'claude', incompleto: true, avisos: [...base.avisos, `No lo dejé preparado: falta${falta ? falta[1] : ' completar datos'}.`] };
     if (t) return { ...base, texto: t, fuente: 'claude' };
   } catch (e) { base.avisos.push(`${e.message} Usé la plantilla.`); }
   return { ...base, fuente: 'plantilla' };

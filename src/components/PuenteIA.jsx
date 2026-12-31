@@ -8,6 +8,17 @@ import { useApp } from './comunes.jsx';
 // junta el historial completo del cliente, arma la respuesta (gratis con plantillas o con Claude) y la devuelve
 // para que la extensión la deje escrita en el chat. Nunca envía nada.
 const t9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
+ const plano = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// Si el cliente no tiene carrera guardada, se busca la carrera que ya se le mencionó en el chat (la ficha, la cotización).
+// Se toma el nombre más largo que aparezca, prefiriendo la versión online. Así la respuesta nunca pregunta lo que ya se dijo.
+function carreraDelChat(mensajes, carreras) {
+  const txt = plano(mensajes.map((m) => m.texto).join('\n'));
+  const hits = carreras.filter((c) => c?.nombre && c.nombre.length > 6 && txt.includes(plano(c.nombre)));
+  if (!hits.length) return null;
+  const largo = Math.max(...hits.map((c) => c.nombre.length));
+  const top = hits.filter((c) => c.nombre.length === largo);
+  return top.find((c) => /online/i.test(`${c.modalidad || ''} ${c.sede || ''}`)) || top[0];
+}
 
 export default function PuenteIA() {
   const { perfil, carreras, plantillas } = useApp();
@@ -21,10 +32,11 @@ export default function PuenteIA() {
       try {
         const { perfil: pf, carreras: cs, plantillas: pl } = ref.current;
         const lista = await postulantes.lista().catch(() => []);
-        const p = lista.find((x) => t9(x.telefono) === t9(telefono) && t9(telefono).length === 9) || null;
-        const carrera = (p?.carrera_id && cs.find((c) => c.id === p.carrera_id)) || null;
-        const valores = carrera ? await catalogo.valores(carrera.id).catch(() => []) : [];
+        // 31-12-2026: también por el número alternativo (antes no encontraba a la clienta y salía «[primer nombre]»).
+        const p = t9(telefono).length === 9 ? lista.find((x) => t9(x.telefono) === t9(telefono)) || lista.find((x) => t9(x.telefono2) === t9(telefono)) || null : null;
         const h = await historialParaClaude({ telefono, postulanteId: p?.id || '', leidos: mensajes }).catch(() => ({ mensajes }));
+        const carrera = (p?.carrera_id && cs.find((c) => c.id === p.carrera_id)) || carreraDelChat(h.mensajes || mensajes, cs) || null;
+        const valores = carrera ? await catalogo.valores(carrera.id).catch(() => []) : [];
         const postulante = p || { nombre: /^\+?[\d\s()-]+$/.test(titulo || '') ? '' : titulo || '', telefono };
         const r = await armarRespuesta({ mensajes: h.mensajes || mensajes, postulante, carrera, valores, perfil: pf, plantillas: pl, forzarCategoria: categoria, forzarSub: sub });
         if (p && r.texto) interacciones.registrar({ postulante_id: p.id, canal: 'nota', tipo: 'nota', asunto: `Respuesta con IA preparada en WhatsApp Web (${r.intencion?.nombre || ''})`, contenido: `${r.fuente === 'claude' ? 'Claude' : `Plantilla «${r.plantilla?.nombre || ''}»`} · clasificación: ${r.clasificacion}` }).catch(() => {});
