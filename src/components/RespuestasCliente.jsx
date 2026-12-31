@@ -175,6 +175,22 @@ export function respuestasCliente({ ejecutivo = '' } = {}) {
       ].join('\n'),
     },
     {
+      // Atención real del 31-12-2026: cliente que ya quiere matricularse. Proceso completo + 35% con tono humano.
+      id: 'quiere-matricularse', t: 'Ya quiere matricularse (proceso + 35%)', fuente: 'Atenciones de Eduardo, 31-12-2026 · descuento: comunicado interno de campaña',
+      texto: [
+        'Qué bueno que quieras dar este paso. Te cuento cómo es el proceso para que tengas todo claro:',
+        '',
+        '1. Me envías por aquí tu *cédula de identidad* por ambos lados, tu *licencia de enseñanza media* y tu *concentración de notas de enseñanza media*.',
+        '2. Con eso ingreso tu matrícula en el sistema.',
+        '3. Te llega a tu correo un *contrato para firmar en línea*, desde el celular o el computador.',
+        '4. Pagas la matrícula y quedas inscrito.',
+        '',
+        'Ahora lo importante: hasta el *lunes 4 de enero* tienes *35% de descuento en el arancel* si firmas y pagas tu contrato. Es una buena oportunidad, así que te recomiendo no dejarlo para después.',
+        '',
+        '¿Comenzamos tu proceso de matrícula? Te guío paso a paso.',
+      ].join('\n'),
+    },
+    {
       id: 'paes', t: 'PAES / puntaje', fuente: 'Guía 8 (oficial)',
       texto: 'No necesitas *PAES ni puntaje*. El IP y el CFT Santo Tomás no los exigen. ¿Comenzamos tu proceso de matrícula? Te guío paso a paso.',
     },
