@@ -307,3 +307,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.305) Postulantes e Inicio ya no se rearman solos cuando llegan registros de la extensión: los datos se actualizan sin perder lo que estabas haciendo.
 - (Web 2.13.306 / Ext 3.0.206) «Responder con IA»: pizarra editable; al enviar se anota al tiro, se tipifica una vez por hora y vuelves a Inicio con el cliente en neón en «Atendidos hoy».
 - (Ext 3.0.207) La respuesta enviada se detecta también cuando abriste el chat desde AdmisionGo.
+- (Web 2.13.307) Enviar: «+ Otro número» para un teléfono adicional y «Guardar datos» para editar y guardar el cliente sin enviar.

@@ -79,7 +79,7 @@ export default function Postulantes() {
     const ok = filas.filter((p) => (agenda === 'todos' || p.urg === agenda || (agenda === 'semana' && p.urg === 'hoy') || (agenda === 'duplicado' && p.dup) || (agenda === 'escribio' && p.escribio))
       && (!etapa || (p.estado ?? 'nuevo') === etapa)
       && (!inst || p.carreras?.institucion === inst)
-      && (!n || normalizarTexto(`${p.nombre} ${p.email ?? ''} ${p.carreras?.nombre ?? ''} ${p.observaciones ?? ''} ${p.ultima?.asunto ?? ''}`).includes(n) || (d.length > 3 && `${p.rut ?? ''}${p.telefono ?? ''}`.replace(/\D/g, '').includes(d))));
+      && (!n || normalizarTexto(`${p.nombre} ${p.email ?? ''} ${p.carreras?.nombre ?? ''} ${p.observaciones ?? ''} ${p.ultima?.asunto ?? ''}`).includes(n) || (d.length > 3 && `${p.rut ?? ''}${p.telefono ?? ''} ${p.telefono2 ?? ''}`.replace(/\D/g, '').includes(d))));
     const prio = { vencido: 0, hoy: 1, semana: 2, futuro: 3, sin_fecha: 4, cerrado: 5 };
     const cmp = {
       agenda: (a, b) => prio[a.urg] - prio[b.urg] || String(a.proximo_seguimiento ?? '').localeCompare(String(b.proximo_seguimiento ?? '')),

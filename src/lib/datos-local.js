@@ -273,7 +273,7 @@ export const postulantes = {
     const nueve = (x) => String(x ?? '').replace(/\D/g, '').slice(-9); // +56 9…, 569… y 9… son el mismo número
     const t = nueve(telefono);
     if (!rr && !e && !t) return r([]);
-    return r(cargar().postulantes.filter((p) => p.id !== id && ((rr && p.rut === rr) || (e && p.email?.toLowerCase() === e) || (t.length === 9 && nueve(p.telefono) === t)))
+    return r(cargar().postulantes.filter((p) => p.id !== id && ((rr && p.rut === rr) || (e && p.email?.toLowerCase() === e) || (t.length === 9 && (nueve(p.telefono) === t || nueve(p.telefono2) === t))))
       .map(({ id: i, nombre, rut: ru, email: em, telefono: te }) => ({ id: i, nombre, rut: ru, email: em, telefono: te })));
   },
   guardar: (p) => {

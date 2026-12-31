@@ -44,6 +44,7 @@ export const postulantes = {
     const fila = { ...p, rut: normalizarRut(p.rut), ...(p.nombre ? { nombre: capitalizar(p.nombre) } : {}) };
     delete fila.carreras;
     for (const k of Object.keys(fila)) if (fila[k] === '') fila[k] = null;
+    if (fila.telefono2 == null) delete fila.telefono2; // columna solo en el registro local
     return q(fila.id ? supabase.from('postulantes').update(fila).eq('id', fila.id).select().single() : supabase.from('postulantes').insert(fila).select().single());
   },
   borrar: (id) => q(supabase.from('postulantes').delete().eq('id', id)),

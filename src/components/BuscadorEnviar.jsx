@@ -16,7 +16,7 @@ export default function BuscadorEnviar({ lista = [], elegir, textoElegir = 'Carg
   const res = useMemo(() => {
     const t = q.trim();
     if (t.length < 2) return [];
-    if (busquedaTelefono(t)) return lista.filter((p) => coincideTelefono(t, p.telefono) || (soloRut(t).length > 6 && soloRut(p.rut).includes(soloRut(t)))).slice(0, 8);
+    if (busquedaTelefono(t)) return lista.filter((p) => coincideTelefono(t, p.telefono, p.telefono2) || (soloRut(t).length > 6 && soloRut(p.rut).includes(soloRut(t)))).slice(0, 8);
     if (t.includes('@')) return lista.filter((p) => String(p.email ?? '').toLowerCase().includes(t.toLowerCase())).slice(0, 8);
     return lista.map((p) => ({ p, s: buscar(t, p.nombre, p.email, p.rut, p.carreras?.nombre, p.carrera_texto, p.observaciones) }))
       .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 8).map((x) => x.p);
