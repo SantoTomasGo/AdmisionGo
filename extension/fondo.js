@@ -595,6 +595,18 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     abrirEml(m.nombre, m.eml).then(respond, () => respond({}));
     return true;
   }
+  // «Pegar respuesta de la IA»: el portapapeles se lee en un documento oculto de la extensión (WhatsApp lo bloquea).
+  if (m?.tipo === 'st-leer-portapapeles') {
+    (async () => {
+      try {
+        const hay = await chrome.runtime.getContexts?.({ contextTypes: ['OFFSCREEN_DOCUMENT'] }).catch(() => []);
+        if (!hay?.length) await chrome.offscreen.createDocument({ url: 'portapapeles.html', reasons: ['CLIPBOARD'], justification: 'Pegar en WhatsApp la respuesta copiada' }).catch(() => {});
+        const r = await chrome.runtime.sendMessage({ tipo: 'st-portapapeles-off' });
+        respond(r || { ok: false });
+      } catch (e) { respond({ ok: false, error: e.message }); }
+    })();
+    return true;
+  }
   if (m?.tipo === 'st-actualizar') {
     if (!m.forzar) { actualizarConWindows(); respond?.({ ok: true }); return false; }
     // Forzado desde el botón de la web: responde cuando la versión nueva está lista, justo antes de activarla.

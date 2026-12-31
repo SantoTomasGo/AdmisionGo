@@ -736,7 +736,7 @@
     .replace(/^#{1,6}\s*/gm, '').replace(/^\s*[-•]\s+/gm, '• ').replace(/\n{3,}/g, '\n\n').trim();
   cap.boton('📋 Pegar respuesta de la IA', async () => {
     let texto = '';
-    try { texto = formatoIA(await navigator.clipboard.readText()); } catch { show('error', 'el navegador no dejó leer lo copiado: pega con Ctrl+V', '#8b1e2d'); return; }
+    try { const r = await chrome.runtime.sendMessage({ tipo: 'st-leer-portapapeles' }); if (!r?.ok) throw new Error(r?.error || ''); texto = formatoIA(r.texto); } catch { show('error', 'el navegador no dejó leer lo copiado: pega con Ctrl+V', '#8b1e2d'); return; }
     if (!texto) { show('error', 'no hay nada copiado: copia primero la respuesta de la IA', '#8b1e2d'); return; }
     const box = messageBox();
     if (!box) { show('error', 'abre primero el chat del cliente', '#8b1e2d'); return; }

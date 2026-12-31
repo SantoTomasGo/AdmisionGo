@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.220",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Pegar respuesta de la IA» lee lo copiado desde la extensión: WhatsApp Web bloqueaba leer el portapapeles y salía error en chrome://extensions."
+      ]
+    },
+    {
       "version": "3.0.219",
       "fecha": "2026-12-31",
       "cambios": [
