@@ -692,6 +692,10 @@
       if (Array.from(f.querySelectorAll('[aria-label]')).some((e) => /^\s*(le[ií]do|entregado|enviado|pendiente|read|delivered|sent|pending)\s*$/i.test(e.getAttribute('aria-label') || ''))) continue;
       const vista = (spans[1]?.getAttribute('title') || spans.at(-1)?.getAttribute('title') || '').trim();
       if (/^(tú|tu|you)\s*:/i.test(vista) || /^(tú|tu|you)\s*:/i.test((f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean)[2] || '')) continue;
+      // 31-12-2026 («Por responder» mostraba mis propios mensajes): se cruza con el detector de las marcas, con lo que
+      // enviamos (historial de AdmisionGo y de la extensión) y con nuestra presentación.
+      try { if (ultimoEsNuestro(f) || vistaNuestra(dig.slice(-9), vista)) continue; } catch { /* aún no carga */ }
+      if (/\bsoy\s+\S+(\s+\S+)?,?\s+(ejecutiv\S*\s+de\s+admisi\S*\s+)?de\s+santo\s+tom/i.test(vista)) continue;
       const textos = (f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);
       const hora = textos.find((x) => /^(\d{1,2}:\d{2}|ayer|hoy|lunes|martes|miércoles|jueves|viernes|sábado|domingo|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})/i.test(x)) || '';
       const noLeidos = Number((f.querySelector('[aria-label*="no leído"], [aria-label*="unread"]')?.textContent || '').replace(/\D/g, '')) || 0;

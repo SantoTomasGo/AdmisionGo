@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.222",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Por responder» en Inicio ya no muestra chats donde el último mensaje es tuyo: se cruza con los tics, con lo que enviaste desde AdmisionGo y con tu presentación."
+      ]
+    },
+    {
       "version": "3.0.221",
       "fecha": "2026-12-31",
       "cambios": [
