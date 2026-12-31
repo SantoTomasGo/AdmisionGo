@@ -15,6 +15,7 @@ import Postulante from './pages/Postulante.jsx';
 import Recorrido from './pages/Recorrido.jsx';
 import Actividad from './pages/Actividad.jsx';
 import Bandejas from './pages/Bandejas.jsx';
+import WhatsApp from './pages/WhatsApp.jsx';
 import Guia from './pages/Guia.jsx';
 import Admision from './pages/Admision.jsx';
 import { ControlLectura } from './components/GuiaAdmision.jsx';
@@ -62,6 +63,7 @@ export default function App() {
 const MENU = [
   ['/', 'inicio', 'Inicio', 'Inicio'],
   ['/atender', 'enviar', 'Enviar', 'Enviar información'],
+  ['/whatsapp', 'whatsapp', 'WhatsApp', 'WhatsApp Web: por responder, atendidos hoy y atención automática'],
   ['/postulantes', 'personas', 'Postulantes', 'Postulantes'],
   ['/actividad', 'tendencia', 'Actividad', 'Actividad'],
   ['/bandejas', 'bandeja', 'Bandejas', 'Bandejas del CRM (Outbound y Meta)'],
@@ -232,6 +234,7 @@ function Plataforma() {
             <Route path="/recorrido" element={<Recorrido />} />
             <Route path="/actividad" element={<Actividad />} />
             <Route path="/bandejas" element={<Bandejas />} />
+            <Route path="/whatsapp" element={<WhatsApp />} />
             <Route path="/guia" element={<Guia />} />
             <Route path="/admision" element={<Admision />} />
             <Route path="/carreras" element={<Catalogo />} />

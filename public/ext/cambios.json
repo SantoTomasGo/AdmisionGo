@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.223",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Botón «Volver al listado de AdmisionGo» en la cápsula de WhatsApp: después de clasificar un chat te lleva a Inicio (Por responder) en la pestaña que ya tienes."
+      ]
+    },
+    {
       "version": "3.0.222",
       "fecha": "2026-12-31",
       "cambios": [

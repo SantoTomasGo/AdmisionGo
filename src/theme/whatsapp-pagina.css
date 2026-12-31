@@ -1,0 +1,10 @@
+/* Pestaña WhatsApp (31-12-2026) */
+.wsp-pag { gap: 20px; }
+.wsp-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center; padding: 24px 28px; border-radius: 18px; background: linear-gradient(115deg, #00362F 0%, #004F45 60%, #008272 100%); color: #fff; }
+.wsp-cab h1 { margin: 0 0 6px; font-family: Oswald, 'Roboto Condensed', sans-serif; font-weight: 600; font-size: 30px; color: #fff; }
+.wsp-cab p { margin: 0; color: rgba(255, 255, 255, .82); max-width: 60ch; }
+.wsp-marcas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 6px 18px; font-size: 13px; color: rgba(255, 255, 255, .88); }
+.wsp-marcas li { display: flex; align-items: center; gap: 8px; }
+.wsp-marcas span { display: inline-block; min-width: 118px; text-align: center; padding: 2px 9px; border-radius: 999px; color: #fff; font: 700 11px 'Roboto Condensed', Roboto, sans-serif; }
+@media (max-width: 900px) { .wsp-cab { grid-template-columns: 1fr; } .wsp-marcas { grid-template-columns: 1fr; } }
+.wsp-sin { margin: 0; padding: 16px 20px; border-radius: 14px; background: #fff; border-left: 5px solid #F26549; color: #00362F; }
