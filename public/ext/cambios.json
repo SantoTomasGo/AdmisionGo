@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.221",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Responder con IA» usa cualquier AdmisionGo abierto (la web publicada o la copia local): ya no pide «Abre AdmisionGo» teniéndolo abierto."
+      ]
+    },
+    {
       "version": "3.0.220",
       "fecha": "2026-12-31",
       "cambios": [
