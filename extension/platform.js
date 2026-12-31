@@ -145,6 +145,8 @@
   window.addEventListener('message', (event) => {
     if (!vigente() || event.source !== window || event.data?.fuente !== 'admision-st') return;
     if (event.data.tipo === 'por-responder-pedir') publicarPorResponder();
+    // Historial de AdmisionGo para las marcas de la lista de chats de WhatsApp Web (31-12-2026).
+    if (event.data.tipo === 'trabajados' && event.data.m && typeof event.data.m === 'object') chrome.storage.local.set({ admisiongoTrabajadosWeb: { fecha: Date.now(), m: event.data.m } }).catch(() => {});
     if (event.data.tipo === 'respuestas') pedir({ ...event.data, tipo: 'st-respuestas', fuente: undefined }, (r, err) => window.postMessage({ fuente: 'admision-st-ext', tipo: 'respuestas-resultado', pid: event.data.pid, ...(r || { error: err || 'sin respuesta de la extensión' }) }, '*'));
     if (event.data.tipo === 'bandejas-pedir') { chrome.storage.local.get('admisiongoBandejas').then((r) => publicarBandejas(r.admisiongoBandejas)).catch(() => {}); publicarNoContactar(); publicarEnviosExt(); }
     if (event.data.tipo === 'crm-buscar') chrome.storage.local.set({ admisiongoCrmBuscar: { telefono: event.data.telefono || '', nombre: event.data.nombre || '', email: event.data.email || '', origen: event.data.origen || '', hasta: Date.now() + 2 * 60000 } }).then(() => { if (event.data.origen === 'remarketing') pedir({ tipo: 'st-ir', destino: 'crm' }); }).catch(() => {});

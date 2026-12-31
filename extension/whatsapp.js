@@ -1004,15 +1004,23 @@
   // ---------- Marcas en la lista de chats (Eduardo, 31-12-2026: «a veces me pierdo en el listado») ----------
   // Coral «Por responder»: el último mensaje es del cliente. Verde «✓ Trabajado hh:mm»: le escribiste hoy
   // (respuesta detectada o envío de la extensión). Solo en chats de clientes (números sin guardar).
+  // Cruzado con todo el ecosistema (31-12-2026): envíos de la extensión, respuestas detectadas y el historial de
+  // AdmisionGo (admisiongoTrabajadosWeb, que la plataforma publica con cada gestión por WhatsApp de los últimos 30 días).
   let trabajadosHoy = new Map();
-  const cargarTrabajados = () => chrome.storage.local.get(['admisiongoAtendidos', 'admisiongoEnviosExt']).then((r) => {
-    const hoy = new Date().toDateString(); const m = new Map();
-    for (const x of r.admisiongoEnviosExt || []) if (x?.tel && new Date(x.fecha).toDateString() === hoy) m.set(x.tel, Math.max(m.get(x.tel) || 0, x.fecha));
-    for (const x of r.admisiongoAtendidos || []) if (x?.tel && new Date(x.fecha).toDateString() === hoy) m.set(x.tel, Math.max(m.get(x.tel) || 0, x.fecha));
-    trabajadosHoy = m;
+  let textosNuestros = new Map();
+  const limpiarTxt = (t) => String(t || '').replace(/[*_~]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const cargarTrabajados = () => chrome.storage.local.get(['admisiongoAtendidos', 'admisiongoEnviosExt', 'admisiongoTrabajadosWeb']).then((r) => {
+    const desde = Date.now() - 30 * 86400000; const m = new Map(); const tx = new Map();
+    const poner = (tel, fecha, texto) => { const t = String(tel || '').replace(/\D/g, '').slice(-9); const f = typeof fecha === 'number' ? fecha : Date.parse(fecha || ''); if (t.length !== 9 || !(f > desde)) return; m.set(t, Math.max(m.get(t) || 0, f)); if (texto) tx.set(t, [...(tx.get(t) || []), limpiarTxt(texto).slice(0, 80)].slice(-6)); };
+    for (const x of r.admisiongoEnviosExt || []) poner(x?.tel, x?.fecha);
+    for (const x of r.admisiongoAtendidos || []) poner(x?.tel, x?.fecha, x?.texto);
+    for (const [t, v] of Object.entries(r.admisiongoTrabajadosWeb?.m || {})) { poner(t, v.f); for (const x of v.x || []) poner(t, v.f, x); }
+    trabajadosHoy = m; textosNuestros = tx;
   }).catch(() => {});
+  // ¿La vista previa de la fila es un mensaje nuestro? (cuando WhatsApp no deja leer los ✓).
+  const vistaNuestra = (tel, vista) => { const v = limpiarTxt(vista).slice(0, 40); return v.length >= 12 && (textosNuestros.get(tel) || []).some((t) => t.startsWith(v) || v.startsWith(t.slice(0, 40)) || t.includes(v)); };
   cargarTrabajados();
-  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && ('admisiongoAtendidos' in c || 'admisiongoEnviosExt' in c)) cargarTrabajados(); });
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && ('admisiongoAtendidos' in c || 'admisiongoEnviosExt' in c || 'admisiongoTrabajadosWeb' in c)) cargarTrabajados(); });
   // 31-12-2026: en el WhatsApp de Eduardo los ✓✓ no siempre traen data-icon; se miran también los títulos de los svg
   // y los aria-label. Si en la pantalla no se reconoce NINGÚN ✓ (cambió WhatsApp), solo se marca «Por responder»
   // lo que tiene burbuja de no leídos, para no marcar todo en coral por error.
@@ -1032,17 +1040,21 @@
       const lineas = (f.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean);
       if (/^\+?[\d\s()-]{8,}$/.test(titulo) && dig.length >= 9 && !/\((t[uú]|you)\)/i.test(lineas.slice(0, 2).join(' '))) {
         const nl = noLeidosFila(f);
-        const nuestro = ultimoEsNuestro(f);
-        const hoy = trabajadosHoy.has(dig.slice(-9));
-        // Trabajado hoy y sin mensajes nuevos del cliente → nunca «Por responder».
+        const t9 = dig.slice(-9);
+        const vista = (spans[1]?.getAttribute('title') || lineas[2] || '').trim();
+        const nuestro = ultimoEsNuestro(f) || vistaNuestra(t9, vista);
+        const hoy = trabajadosHoy.has(t9);
+        // Trabajado (AdmisionGo, extensión o respuesta detectada) y sin mensajes nuevos del cliente → nunca «Por responder».
         if (nl > 0) tipo = 'pendiente';
-        else if (hoy) tipo = 'trabajado';
+        else if (hoy && (nuestro || !detectorOk)) tipo = 'trabajado';
         else if (detectorOk && !nuestro && !lineas.some((x) => /^borrador/i.test(x))) tipo = 'pendiente';
+        else if (hoy) tipo = 'trabajado';
       }
       let b = f.querySelector(':scope .admisiongo-marca');
       if (!tipo) { if (b) b.remove(); if (f.dataset.agMarca) { f.style.boxShadow = ''; delete f.dataset.agMarca; } continue; }
       const hora = trabajadosHoy.get(dig.slice(-9));
-      const texto = tipo === 'pendiente' ? 'Por responder' : `✓ Trabajado ${new Date(hora).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}`;
+      const esHoyM = hora && new Date(hora).toDateString() === new Date().toDateString();
+      const texto = tipo === 'pendiente' ? 'Por responder' : `✓ Trabajado ${esHoyM ? new Date(hora).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : new Date(hora).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit' })}`;
       const color = tipo === 'pendiente' ? '#F26549' : '#00A884';
       if (!b) { b = document.createElement('span'); b.className = 'admisiongo-marca'; f.appendChild(b); }
       if (b.textContent !== texto) b.textContent = texto;

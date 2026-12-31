@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.212",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Marcas «✓ Trabajado» cruzadas con todo el historial de AdmisionGo (últimos 30 días, número principal y alternativo): aparecen también los chats atendidos antes de la actualización, con la hora si fue hoy o la fecha si fue antes."
+      ]
+    },
+    {
       "version": "3.0.211",
       "fecha": "2026-12-31",
       "cambios": [

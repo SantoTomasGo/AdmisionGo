@@ -24,6 +24,30 @@ export default function PuenteIA() {
   const { perfil, carreras, plantillas } = useApp();
   const ref = useRef({ perfil, carreras, plantillas });
   ref.current = { perfil, carreras, plantillas };
+  // Marcas «✓ Trabajado» en WhatsApp Web cruzadas con el historial de AdmisionGo (31-12-2026): cada minuto y con
+  // cada cambio se publica, por teléfono (principal y alternativo), la última gestión por WhatsApp de los últimos 30 días.
+  useEffect(() => {
+    const publicar = async () => {
+      const desde = new Date(Date.now() - 30 * 86400000).toISOString();
+      const lista = await (interacciones.todas?.() || Promise.resolve([])).catch(() => []);
+      const m = {};
+      for (const i of lista) {
+        if (!i.created_at || i.created_at < desde || i.entrante || i.canal !== 'whatsapp') continue;
+        for (const tel of [i.postulante?.telefono, i.postulante?.telefono2]) {
+          const t = t9(tel); if (t.length !== 9) continue;
+          const f = Date.parse(i.created_at);
+          const x = m[t] || (m[t] = { f: 0, x: [] });
+          if (f > x.f) x.f = f;
+          if (x.x.length < 4 && i.contenido) x.x.push(String(i.contenido).replace(/\s+/g, ' ').slice(0, 90));
+        }
+      }
+      window.postMessage({ fuente: 'admision-st', tipo: 'trabajados', m }, '*');
+    };
+    publicar(); setTimeout(publicar, 5000); // la extensión puede cargar después que la página
+    const t = setInterval(publicar, 60000);
+    window.addEventListener('st-refrescar', publicar);
+    return () => { clearInterval(t); window.removeEventListener('st-refrescar', publicar); };
+  }, []);
   useEffect(() => {
     const oir = async (e) => {
       if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.tipo !== 'ia-pedido') return;
