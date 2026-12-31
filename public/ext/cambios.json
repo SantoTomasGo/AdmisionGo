@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.204",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Tipificar en CRM ya no se traba cuando el lead ya estaba «Contactado»: deja la gestión en «Notas» del lead, la anota en AdmisionGo y termina solo, sin pedirte que cambies el estado."
+      ]
+    },
+    {
       "version": "3.0.203",
       "fecha": "2026-12-31",
       "cambios": [

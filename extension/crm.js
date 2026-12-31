@@ -403,6 +403,19 @@
       if (!agendar) {
         // Repaso de pendientes (sin nadie mirando): no espera 5 minutos; recorrido.js deja la nota en «Notas».
         if (globalThis.AdmisionGoCrm?.sinEsperar) throw new Error('el CRM no abrió «Agendar próxima llamada» (el lead ya estaba Contactado)');
+        // 31-12-2026 (Eduardo: «ya estaba en Contactado, pero se traba; imagina que no estoy en la oficina»): si el lead
+        // ya está Contactado, el CRM no abre «Agendar» al elegir el mismo estado. No se espera a nadie: la gestión queda
+        // en «Notas» del lead, en AdmisionGo, y se da por tipificado.
+        const yaContactado = /^Contactado$/i.test(lead.estado || '') || /\bContactado\b/.test(textoDe(actual || dialog).slice(0, 200));
+        if (yaContactado || !globalThis.AdmisionGoCrm?.esperarEstado) {
+          const ok = await agregarNotaPanel(envio.texto);
+          if (!ok) throw new Error('el lead ya estaba Contactado y no pude dejar la nota en «Notas»; pégala tú');
+          setCapsule('tipificado', `ya estaba Contactado: dejé la gestión (${envio.medio === 'correo' ? 'Correo' : 'WhatsApp'}) en «Notas» del lead`);
+          chrome.storage.local.set({ admisiongoUltimoEnvio: { ...envio, hecho: true } }).catch(() => {});
+          anotarTipificacion(envio, envio.medio === 'correo' ? 'Correo' : 'WhatsApp');
+          envioPendiente = null; botonTipificar?.remove(); botonTipificar = null;
+          return;
+        }
         setCapsule('falta un paso', 'cambia tú el estado a Contactado; yo completo el popup');
         agendar = await esperar(dialogoAgendar, 5 * 60000, 300);
         if (!agendar) throw new Error('no apareció el popup "Agendar próxima llamada"');
