@@ -817,6 +817,23 @@ chrome.alarms?.onAlarm.addListener(async (al) => {
 // Edge y Chrome con los mismos datos de la extensión (30-12-2026): se unen cada 30 s, nunca se borra nada.
 iniciarSincronizacion();
 
+// Masivo programado (31-12-2026, pedido de Eduardo): parte solo a la hora «desde» del día indicado, con la
+// configuración guardada en AdmisionGo y alto a la hora «hasta». Una sola vez por programación.
+chrome.alarms.create('st-masivo-programado', { periodInMinutes: 1, delayInMinutes: 1 });
+chrome.alarms.onAlarm.addListener(async (al) => {
+  if (al.name !== 'st-masivo-programado') return;
+  const { admisiongoMasivoProgramado: p, admisiongoRecorriendo: rec, admisiongoRecorridoConfig: cfg } = await chrome.storage.local.get(['admisiongoMasivoProgramado', 'admisiongoRecorriendo', 'admisiongoRecorridoConfig']).catch(() => ({}));
+  if (!p || p.hecho || rec) return;
+  const d = new Date(); const hoyTxt = d.toLocaleDateString('sv-SE');
+  const min = (t) => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+  const ahora = d.getHours() * 60 + d.getMinutes();
+  if (hoyTxt !== p.fecha || ahora < min(p.desde) || ahora >= min(p.hasta)) return;
+  await chrome.storage.local.set({ admisiongoMasivoProgramado: { ...p, hecho: Date.now() } });
+  const r = await ejecutarOrden({ accion: 'masivo-iniciar', config: { ...(cfg || {}), alto: { modo: 'hora', hora: p.hasta } } }).catch((e) => ({ error: e.message }));
+  if (r?.error) await chrome.storage.local.set({ admisiongoMasivoProgramado: { ...p, hecho: false, ultimoError: r.error } });
+  registrar({ t: Date.now(), pagina: 'crm', stage: 'masivo programado', detail: r?.error ? `no pude partir (${r.error}); reintento en 1 minuto` : `partió solo: ${p.desde} a ${p.hasta}` });
+});
+
 // Tipificación agrupada de las respuestas por WhatsApp Web (31-12-2026): una por cliente cada hora de conversación.
 chrome.alarms.create('st-tipif-hora', { periodInMinutes: 1, delayInMinutes: 1 });
 chrome.alarms.onAlarm.addListener(async (al) => {

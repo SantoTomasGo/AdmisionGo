@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.234",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Masivo programado: parte solo el día y la hora indicados, con la configuración guardada, y se detiene a la hora de término."
+      ]
+    },
+    {
       "version": "3.0.233",
       "fecha": "2026-12-31",
       "cambios": [
