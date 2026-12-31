@@ -314,3 +314,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Ext 3.0.209) WhatsApp Web: marcas «Por responder» y «✓ Trabajado» en la lista de chats, y botón «Tipificar en CRM» en la cápsula.
 - (Web 2.13.311) Responder con IA nunca deja un mensaje con datos sin completar ni ambiguo: cruza cliente, carrera, valores y beca; si falta algo, avisa y no lo prepara.
 - (Ext 3.0.210) Marcas de chats corregidas: lo trabajado hoy no sale como «Por responder».
+- (Web 2.13.312 / Ext 3.0.211) App del celular: ahora es solo el control remoto del masivo y de la atención inteligente, con confirmación «PC recibió» e historial de flujos.

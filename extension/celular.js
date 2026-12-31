@@ -71,7 +71,7 @@ async function armarResumen() {
     respuestasWsp: s.admisiongoRespuestasWsp ? { fecha: s.admisiongoRespuestasWsp.fecha, leads: (s.admisiongoRespuestasWsp.leads || []).slice(0, 40).map((l) => ({ ...l, texto: corto(l.texto, 300) })) } : null,
     masivo: await vistaMasivo(),
     barridoAuto: (await chrome.storage.local.get('admisiongoBarridoAuto')).admisiongoBarridoAuto || null,
-    ...(await chrome.storage.local.get(['admisiongoRespAuto', 'admisiongoRecorridoResp', 'admisiongoHistorialFlujos']).then((x) => ({ respAuto: x.admisiongoRespAuto || null, recorridoResp: x.admisiongoRecorridoResp ? { ...x.admisiongoRecorridoResp, items: (x.admisiongoRecorridoResp.items || []).slice(-60) } : null, historialFlujos: (x.admisiongoHistorialFlujos || []).slice(-40) })).catch(() => ({}))),
+    ...(await chrome.storage.local.get(['admisiongoRespAuto', 'admisiongoRecorridoResp', 'admisiongoHistorialFlujos', 'admisiongoUltimoResumen', 'admisiongoCelular']).then((x) => ({ respAuto: x.admisiongoRespAuto || null, recorridoResp: x.admisiongoRecorridoResp ? { ...x.admisiongoRecorridoResp, items: (x.admisiongoRecorridoResp.items || []).slice(-60) } : null, historialFlujos: (x.admisiongoHistorialFlujos || []).slice(-40), ultimoResumen: x.admisiongoUltimoResumen || null })).catch(() => ({}))),
     tramos: await chrome.storage.local.get('admisiongoTramosCrm').then((x) => Object.entries(x.admisiongoTramosCrm || {}).map(([k, v]) => ({ telefono: k.split('|')[0], nombre: v.nombre || '', tramo: v.tramo, tipificado: !!v.tipificado, pendientes: (v.pendientes || []).length, ultimo: v.ultimo || 0 }))).catch(() => []),
     sincronia: await chrome.storage.local.get(['admisiongoRegistroSubido', 'admisiongoRegistroPc', 'admisiongoRegistroNube', 'admisiongoRegistroExterno']).then((x) => ({ subido: x.admisiongoRegistroSubido || 0, pc: x.admisiongoRegistroPc?.fecha || 0, registro: (x.admisiongoRegistroNube || []).length, porIncorporar: (x.admisiongoRegistroExterno || []).length })).catch(() => null),
     barrido: s.admisiongoBarrido || null,
@@ -410,6 +410,11 @@ export async function ejecutarOrden(o) {
   return { error: 'orden desconocida' };
 }
 async function revisarOrdenes() {
+  if (revisandoOrdenes) return;
+  revisandoOrdenes = true;
+  try { await revisarOrdenes1(); } finally { revisandoOrdenes = false; }
+}
+async function revisarOrdenes1() {
   const { admisiongoCelular: c = {}, admisiongoOrdenesHechas: hechas = [] } = await chrome.storage.local.get(['admisiongoCelular', 'admisiongoOrdenesHechas']);
   if (!c.conectado) return;
   try {
@@ -421,10 +426,13 @@ async function revisarOrdenes() {
     const ya = new Set(hechas.map((h) => h.id));
     const nuevas = (d.items || []).filter((o) => o?.id && !ya.has(o.id) && Date.now() - new Date(o.fecha).getTime() < 30 * 60000);
     if (!nuevas.length) return;
+    await escribirAcuse(tk, nuevas.map((o) => ({ id: o.id, accion: o.accion, recibida: Date.now(), estado: 'recibida' })));
     const lista = [...hechas];
     for (const o of nuevas) {
+      if (o.accion === 'masivo-iniciar') await chrome.storage.local.set({ admisiongoOrigenMasivo: { origen: 'celular', t: Date.now() } });
       const r = await ejecutarOrden(o).catch((e) => ({ error: e.message }));
       lista.push({ id: o.id, accion: o.accion, nombre: o.nombre || '', pedida: o.fecha, t: Date.now(), ok: !r?.error, msg: r?.error || r?.msg || 'listo' });
+      await escribirAcuse(tk, [{ id: o.id, estado: r?.error ? 'error' : 'hecha', t: Date.now(), ok: !r?.error, msg: r?.error || r?.msg || 'listo' }]);
       await chrome.storage.local.set({ admisiongoOrdenesHechas: lista.slice(-200) });
       chrome.storage.local.get('admisiongoLog').then(({ admisiongoLog: l = [] }) => chrome.storage.local.set({ admisiongoLog: [...l, { t: Date.now(), pagina: 'celular', stage: 'orden del celular', detail: `${o.accion}${o.nombre ? ` · ${o.nombre}` : ''}: ${r?.error || r?.msg || 'listo'}` }].slice(-200) })).catch(() => {});
     }
@@ -436,6 +444,38 @@ async function revisarOrdenes() {
   }
 }
 let errOrdenes = 0;
+// ---------- Acuse inmediato al celular (31-12-2026: «que me indique que el PC está recibiendo la orden recién») ----------
+// Apenas el PC lee una orden escribe admisiongo-movil-acuse.json («recibida»), y al terminar la actualiza con el
+// resultado. El celular lo mira cada 5 s mientras espera. Las órdenes se revisan cada 30 s.
+const ACUSE = 'admisiongo-movil-acuse.json';
+async function escribirAcuse(tk, cambios) {
+  try {
+    const id = await idArchivo(tk, ACUSE, true);
+    const prev = await api(tk, `https://www.googleapis.com/drive/v3/files/${id}?alt=media`).catch(() => ({}));
+    const items = new Map((prev?.items || []).map((x) => [x.id, x]));
+    for (const c of cambios) items.set(c.id, { ...(items.get(c.id) || {}), ...c });
+    const lista = [...items.values()].sort((a, b) => (a.recibida || 0) - (b.recibida || 0)).slice(-40);
+    await api(tk, `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fecha: Date.now(), items: lista }) });
+  } catch { /* el acuse es una ayuda: el resultado igual llega en el resumen */ }
+}
+let revisandoOrdenes = false;
+chrome.alarms?.create('st-ordenes-rapido', { periodInMinutes: 0.5, delayInMinutes: 0.5 });
+chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-ordenes-rapido') revisarOrdenes(); });
+
+// Historial de flujos: cada masivo que termina queda guardado (con origen celular o PC) junto a la atención inteligente.
+chrome.storage.onChanged.addListener(async (c, area) => {
+  if (area !== 'local' || !c.admisiongoUltimoResumen?.newValue) return;
+  const r = c.admisiongoUltimoResumen.newValue;
+  const { admisiongoHistorialFlujos: h = [], admisiongoOrigenMasivo: o = null } = await chrome.storage.local.get(['admisiongoHistorialFlujos', 'admisiongoOrigenMasivo']);
+  const id = `masivo-${r.inicio || Date.now()}`;
+  if (h.some((x) => x.id === id)) return;
+  const origen = o && Math.abs((r.inicio || 0) - o.t) < 15 * 60000 ? o.origen : 'pc';
+  const item = { id, flujo: 'masivo', nombre: 'Masivo de flujo CRM', origen, inicio: r.inicio || 0, fin: r.fin || Date.now(), motivo: r.motivo || r.razon || '',
+    leads: r.leads || 0, web: r.web || 0, cola: r.cola || 0, crm: r.crm || 0, correo: r.correo || 0, tip: r.tip || 0, sinWsp: r.sinWsp || 0 };
+  await chrome.storage.local.set({ admisiongoHistorialFlujos: [...h, item].slice(-100) });
+  setTimeout(() => subirCelular(false), 2000);
+});
+
 chrome.alarms?.create('st-ordenes', { periodInMinutes: 1, delayInMinutes: 1 });
 chrome.alarms?.onAlarm.addListener((a) => { if (a.name === 'st-ordenes') revisarOrdenes(); });
 

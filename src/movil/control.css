@@ -1,0 +1,63 @@
+/* AdmisionGo Control (31-12-2026): control remoto de los dos flujos. Paleta y fuentes de la marca. */
+.cr { min-height: 100vh; background: #EEF3F1; font-family: Roboto, system-ui, sans-serif; color: #12302B; }
+.cr-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #004F45; color: #fff; border-bottom: 4px solid #F26549; }
+.cr-top img { width: 46px; height: 46px; border-radius: 10px; }
+.cr-top > div { flex: 1; min-width: 0; }
+.cr-top h1 { margin: 0; font: 600 24px/1.1 Oswald, sans-serif; letter-spacing: .3px; }
+.cr-versiones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; font: 500 13px 'Roboto Condensed', sans-serif; }
+.cr-versiones span, .cr-versiones button { padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; border: 0; font: inherit; }
+.cr-versiones .vieja, .cr-versiones button { background: #F26549; }
+.cr-recargar { width: 48px; height: 48px; border: 0; border-radius: 12px; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; }
+.cr-main { display: flex; flex-direction: column; gap: 12px; padding: 12px; max-width: 640px; margin: 0 auto; }
+.cr-card, .cr-pc { background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 1px 2px rgba(0,54,47,.08); }
+.cr-card h2 { margin: 0; font: 600 21px/1.2 Oswald, sans-serif; color: #00362F; }
+.cr-card h3 { margin: 0 0 8px; font: 600 17px Oswald, sans-serif; color: #00362F; }
+.cr-flujo > header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cr-que { margin: 6px 0 10px; color: #4B625D; font-size: 15px; }
+.cr-estado { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 600 14px 'Roboto Condensed', sans-serif; background: #E6ECEA; color: #4B625D; }
+.cr-estado i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.cr-estado.verde { background: #DDF3EE; color: #008272; }
+.cr-estado.verde i { animation: cr-pulso 1.6s infinite; }
+.cr-estado.amarillo { background: #FFF2D6; color: #9A6A00; }
+.cr-estado.azul { background: #E1EEFB; color: #24609C; }
+.cr-estado.rojo { background: #FDE5DF; color: #C43E22; }
+@keyframes cr-pulso { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .cr-estado.verde i { animation: none; } }
+.cr-pc.mal { border: 2px solid #F26549; }
+.cr-pc p { margin: 6px 0 0; font-size: 15px; }
+.cr-paso-pc { padding: 10px; border-radius: 10px; background: #FDE5DF; color: #7A2414; }
+.cr-cifras { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.cr-cifra { padding: 10px; border-radius: 10px; background: #F2F6F5; }
+.cr-cifra b { display: block; font: 600 30px/1 Oswald, sans-serif; color: #004F45; }
+.cr-cifra span { font-size: 14px; color: #4B625D; }
+.cr-cifra.alerta b { color: #F26549; }
+.cr-config, .cr-paso, .cr-ultimo { margin: 10px 0 0; font-size: 14px; color: #31504A; }
+.cr-paso { padding: 8px 10px; border-left: 4px solid #009C88; background: #F2F6F5; border-radius: 6px; }
+.cr-paso small { color: #6B7D79; }
+.cr-botones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.cr-b { flex: 1; min-height: 52px; padding: 10px 16px; border: 2px solid #004F45; border-radius: 12px; background: #fff; color: #004F45; font: 600 18px 'Roboto Condensed', sans-serif; }
+.cr-b.principal { background: #004F45; color: #fff; }
+.cr-b.peligro { border-color: #C43E22; color: #C43E22; }
+.cr-b:active:not(:disabled) { transform: scale(.98); }
+.cr-b:disabled { opacity: .45; }
+.cr-b:focus-visible, .cr-recargar:focus-visible { outline: 3px solid #F26549; outline-offset: 2px; }
+.cr-nota { margin: 8px 0 0; font-size: 13px; color: #6B7D79; }
+.cr-aviso { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: #FDE5DF; color: #7A2414; font-size: 14px; }
+.cr-ordenes ul, .cr-hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cr-ordenes li { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 8px; background: #F2F6F5; border-left: 4px solid #9fb3ae; font-size: 14px; }
+.cr-ordenes li.enviada, .cr-ordenes li.enviando { border-color: #E8A200; }
+.cr-ordenes li.recibida { border-color: #009C88; background: #E6F5F1; }
+.cr-ordenes li.hecha { border-color: #004F45; }
+.cr-ordenes li.error { border-color: #C43E22; background: #FDE5DF; }
+.cr-prog { margin-top: 12px; border-top: 1px solid #E1E8E6; padding-top: 10px; }
+.cr-prog summary { font: 600 16px 'Roboto Condensed', sans-serif; color: #004F45; cursor: pointer; }
+.cr-check { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 16px; }
+.cr-check input { width: 22px; height: 22px; }
+.cr-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.cr-campos label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: #4B625D; }
+.cr-campos input, .cr-campos select { min-height: 44px; padding: 6px 8px; border: 1px solid #C9D6D3; border-radius: 8px; font: 16px Roboto, sans-serif; background: #fff; }
+.cr-hist li { padding: 8px 10px; border-radius: 8px; background: #F2F6F5; display: flex; flex-direction: column; gap: 2px; }
+.cr-hist li > div { display: flex; justify-content: space-between; gap: 8px; }
+.cr-hist small { font-size: 13px; color: #4B625D; }
+.cr-origen { padding: 1px 8px; border-radius: 999px; background: #E6ECEA; font: 600 12px 'Roboto Condensed', sans-serif; }
+.cr-origen.cel { background: #004F45; color: #fff; }

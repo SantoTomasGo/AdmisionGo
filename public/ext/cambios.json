@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.211",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "El PC confirma al celular apenas recibe una orden («PC recibió») y después el resultado; las órdenes se revisan cada 30 s.",
+        "Cada masivo que termina queda en el historial de flujos, marcado si lo lanzaste desde el celular o el PC."
+      ]
+    },
+    {
       "version": "3.0.210",
       "fecha": "2026-12-31",
       "cambios": [
