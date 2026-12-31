@@ -356,12 +356,19 @@
     }
     return r;
   }
+  // Tope de hoy a pedido (Eduardo, 31-12-2026: «no te preocupes por el tope diario, necesito el masivo hasta las 7 de la
+  // tarde»): admisiongoTopeHoy {fecha, limite} reemplaza el tope del día solo ese día. Pausas largas y alto ante avisos siguen.
+  async function limiteHoy() {
+    const r = await ritmoDelDia().catch(() => ({ limite: config.limite }));
+    const t = await leer('admisiongoTopeHoy', null);
+    return t && t.fecha === hoy() && Number(t.limite) > 0 ? Number(t.limite) : Math.min(config.limite, r.limite);
+  }
   async function turnoWhatsApp() {
     const d = await leer('admisiongoWspDiario', {});
     const cont = d.fecha === hoy() ? d : { fecha: hoy(), n: 0, ultimo: 0 };
     const r = await ritmoDelDia();
-    const limite = Math.min(config.limite, r.limite);
-    if (cont.n >= limite) return { ok: false, motivo: `llegaste al tope de hoy (${limite} WhatsApp Web; cada día cambia entre 24 y 30)` };
+    const limite = await limiteHoy();
+    if (cont.n >= limite) return { ok: false, motivo: `llegaste al tope de hoy (${limite} WhatsApp Web)` };
     const larga = cont.n > 0 && cont.n >= (cont.proximaLarga ?? r.largaEn);
     let esperaS;
     if (larga) esperaS = azar(360, 720);
@@ -755,8 +762,8 @@
     return Math.round(s);
   }
   async function wspQuedanHoy() {
-    const d = await leer('admisiongoWspDiario', {}); const r = await ritmoDelDia().catch(() => ({ limite: config.limite }));
-    return Math.max(0, Math.min(config.limite, r.limite) - (d.fecha === hoy() ? d.n || 0 : 0));
+    const d = await leer('admisiongoWspDiario', {});
+    return Math.max(0, (await limiteHoy()) - (d.fecha === hoy() ? d.n || 0 : 0));
   }
   // total: clientes que se trabajarán (si se sabe); por: s/cliente. Devuelve total, hora de término y aviso.
   async function proyectar(g, a, base) {

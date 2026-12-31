@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.232",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Tope de WhatsApp Web de hoy a pedido: reemplaza el tope del día solo ese día (las pausas largas y el alto ante avisos siguen)."
+      ]
+    },
+    {
       "version": "3.0.231",
       "fecha": "2026-12-31",
       "cambios": [
