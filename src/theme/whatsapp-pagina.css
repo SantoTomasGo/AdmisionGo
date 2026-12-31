@@ -8,3 +8,20 @@
 .wsp-marcas span { display: inline-block; min-width: 118px; text-align: center; padding: 2px 9px; border-radius: 999px; color: #fff; font: 700 11px 'Roboto Condensed', Roboto, sans-serif; }
 @media (max-width: 900px) { .wsp-cab { grid-template-columns: 1fr; } .wsp-marcas { grid-template-columns: 1fr; } }
 .wsp-sin { margin: 0; padding: 16px 20px; border-radius: 14px; background: #fff; border-left: 5px solid #F26549; color: #00362F; }
+/* Historial de flujos */
+.hf-vacio { margin: 8px 0 0; color: #33504b; }
+.hf-tarjeta { margin-top: 10px; padding: 18px 20px; border-radius: 14px; background: linear-gradient(115deg, #00362F, #004F45 60%, #008272); color: #fff; border-bottom: 6px solid #F26549; }
+.hf-tit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, .85); }
+.hf-tit b { font-family: Oswald, 'Roboto Condensed', sans-serif; font-size: 22px; font-weight: 600; color: #fff; }
+.hf-origen { display: inline-block; padding: 1px 10px; border-radius: 999px; font: 700 12px 'Roboto Condensed', Roboto, sans-serif; color: #fff; }
+.hf-origen.cel { background: #F26549; }
+.hf-origen.pc { background: #009C88; }
+.hf-cifras { list-style: none; margin: 14px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.hf-cifras li { padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, .1); font-size: 13px; display: flex; flex-direction: column; }
+.hf-cifras b { font-family: Oswald, 'Roboto Condensed', sans-serif; font-size: 30px; font-weight: 600; }
+.hf-motivo { margin: 0 0 10px; font-size: 13px; color: rgba(255, 255, 255, .85); }
+.hf-tarjeta .btn { background: #fff; color: #00362F; }
+.hf-lista { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hf-lista li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #F4F8F7; font-size: 14px; color: #00362F; }
+.hf-mini { color: #33504b; font-size: 13px; }
+.hf-lista .lnk { margin-left: auto; }
