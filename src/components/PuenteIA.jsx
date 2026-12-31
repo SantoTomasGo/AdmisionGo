@@ -1,0 +1,38 @@
+import { useEffect, useRef } from 'react';
+import { postulantes, catalogo, interacciones } from '../lib/datos.js';
+import { historialParaClaude } from '../lib/historialClaude.js';
+import { armarRespuesta } from '../lib/respuestaIA.js';
+import { useApp } from './comunes.jsx';
+
+// Puente «Responder con IA» (31-12-2026): la extensión manda lo leído en el chat de WhatsApp Web; AdmisionGo
+// junta el historial completo del cliente, arma la respuesta (gratis con plantillas o con Claude) y la devuelve
+// para que la extensión la deje escrita en el chat. Nunca envía nada.
+const t9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
+
+export default function PuenteIA() {
+  const { perfil, carreras, plantillas } = useApp();
+  const ref = useRef({ perfil, carreras, plantillas });
+  ref.current = { perfil, carreras, plantillas };
+  useEffect(() => {
+    const oir = async (e) => {
+      if (e.source !== window || e.data?.fuente !== 'admision-st-ext' || e.data.tipo !== 'ia-pedido') return;
+      const { id, telefono, titulo, mensajes = [], categoria = '', sub = '' } = e.data;
+      const responder = (r) => window.postMessage({ ...r, fuente: 'admision-st', tipo: 'ia-respuesta', id }, '*');
+      try {
+        const { perfil: pf, carreras: cs, plantillas: pl } = ref.current;
+        const lista = await postulantes.lista().catch(() => []);
+        const p = lista.find((x) => t9(x.telefono) === t9(telefono) && t9(telefono).length === 9) || null;
+        const carrera = (p?.carrera_id && cs.find((c) => c.id === p.carrera_id)) || null;
+        const valores = carrera ? await catalogo.valores(carrera.id).catch(() => []) : [];
+        const h = await historialParaClaude({ telefono, postulanteId: p?.id || '', leidos: mensajes }).catch(() => ({ mensajes }));
+        const postulante = p || { nombre: /^\+?[\d\s()-]+$/.test(titulo || '') ? '' : titulo || '', telefono };
+        const r = await armarRespuesta({ mensajes: h.mensajes || mensajes, postulante, carrera, valores, perfil: pf, plantillas: pl, forzarCategoria: categoria, forzarSub: sub });
+        if (p && r.texto) interacciones.registrar({ postulante_id: p.id, canal: 'nota', tipo: 'nota', asunto: `Respuesta con IA preparada en WhatsApp Web (${r.intencion?.nombre || ''})`, contenido: `${r.fuente === 'claude' ? 'Claude' : `Plantilla «${r.plantilla?.nombre || ''}»`} · clasificación: ${r.clasificacion}` }).catch(() => {});
+        responder({ ok: true, texto: r.texto, intencion: r.intencion?.nombre || '', clasificacion: r.clasificacion, plantilla: r.plantilla?.nombre || '', motor: r.fuente, avisos: r.avisos || [], nombre: p?.nombre || postulante.nombre || '', registrado: Boolean(p), carrera: carrera?.nombre || '', mensajes: (h.mensajes || []).length });
+      } catch (err) { responder({ ok: false, motivo: err.message }); }
+    };
+    window.addEventListener('message', oir);
+    return () => window.removeEventListener('message', oir);
+  }, []);
+  return null;
+}

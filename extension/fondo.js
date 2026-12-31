@@ -267,6 +267,16 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => { // listener princ
     })();
     return true;
   }
+  // «Responder con IA» (31-12-2026): WhatsApp Web → AdmisionGo (arma la respuesta) → WhatsApp Web (la escribe).
+  if (m?.tipo === 'st-ia-pedir') {
+    (async () => {
+      const tab = await platformTab();
+      if (!tab?.id) return respond?.({ ok: false, motivo: 'Abre AdmisionGo en este navegador: ahí se arma la respuesta con el historial del cliente.' });
+      const r = await chrome.tabs.sendMessage(tab.id, { ...m, tipo: 'st-ia-pedido', id: Math.random().toString(36).slice(2) }).catch((e) => ({ ok: false, motivo: `AdmisionGo no contestó (${e.message}). Recarga la pestaña de AdmisionGo.` }));
+      respond?.(r || { ok: false, motivo: 'AdmisionGo no contestó.' });
+    })();
+    return true;
+  }
   if (m?.tipo === 'st-no-contactar') {
     (async () => {
       const { admisiongoNoContactar: l = {} } = await chrome.storage.local.get('admisiongoNoContactar').catch(() => ({}));

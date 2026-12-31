@@ -62,6 +62,16 @@
       chrome.runtime.sendMessage(mensaje, (result) => { const error = chrome.runtime.lastError; responder(result, error?.message); });
     } catch { setStatus('error', SIN_CONEXION); responder(null, SIN_CONEXION); }
   }
+  // «Responder con IA» (31-12-2026): WhatsApp Web pide la respuesta; la arma la página (historial + plantillas o Claude).
+  chrome.runtime.onMessage.addListener((message, _s, responder) => {
+    if (message?.tipo !== 'st-ia-pedido' || !vigente()) return false;
+    const id = message.id;
+    const fin = setTimeout(() => { window.removeEventListener('message', oir); responder({ ok: false, motivo: 'AdmisionGo no respondió a tiempo.' }); }, 45000);
+    function oir(e) { if (e.source !== window || e.data?.fuente !== 'admision-st' || e.data.tipo !== 'ia-respuesta' || e.data.id !== id) return; clearTimeout(fin); window.removeEventListener('message', oir); const { fuente, tipo, ...r } = e.data; responder(r); }
+    window.addEventListener('message', oir);
+    window.postMessage({ fuente: 'admision-st-ext', tipo: 'ia-pedido', id, telefono: message.telefono, titulo: message.titulo, mensajes: message.mensajes || [], categoria: message.categoria || '', sub: message.sub || '' }, '*');
+    return true;
+  });
   chrome.runtime.onMessage.addListener((message) => {
     if (message?.tipo !== 'st-stage') return;
     workflowId = message.id || workflowId;

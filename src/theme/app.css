@@ -1073,3 +1073,8 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .hm-btn:hover:not(:disabled), .hm-btn:focus-visible { background: #EAF4F1; border-color: #008272; outline: none; }
 .hm-btn:disabled { cursor: not-allowed; opacity: .6; }
 @media (max-width: 1000px) { .hist-cuerpo { flex-direction: column; } .hist-medios { position: static; flex-basis: auto; width: 100%; } }
+/* Claude para Responder con IA (Mi cuenta) */
+.panel .fila-form { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0; }
+.panel .fila-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; min-width: 240px; }
+.panel .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.panel .ayuda { font-size: 13px; color: #4b5d59; }

@@ -2,6 +2,16 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.203",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "WhatsApp Web: botón flotante «Responder con IA» sobre cada chat. Lee la conversación y el historial de AdmisionGo, elige la respuesta según lo que escribió el cliente y la deja escrita: tú presionas Enviar.",
+        "Puedes cambiar el tipo de respuesta (beca, valores, requisitos, matrícula, modalidad, seguimiento…).",
+        "No saluda ni se presenta si ya conversaron en las últimas 24 horas. Si el cliente pidió la baja, no responde y lo deja en «No contactar».",
+        "Gratis con tus plantillas; con Claude si pegas tu clave de la API en Mi cuenta."
+      ]
+    },
+    {
       "version": "3.0.202",
       "fecha": "2026-12-31",
       "cambios": [

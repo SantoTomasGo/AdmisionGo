@@ -28,6 +28,7 @@ import { incorporarExternos } from './lib/registroExterno.js';
 import { renderizar, construirContexto } from './lib/plantillas.js';
 import { iniciarRegistroCompartido } from './lib/registroCompartido.js';
 import { iniciarPreferencias } from './lib/preferencias.js';
+import PuenteIA from './components/PuenteIA.jsx';
 import logoAdmisionGo from './assets/logo-admisiongo.png';
 
 const PLANTILLA_PRIMER_CONTACTO_SIN_CARRERA = {
@@ -204,6 +205,7 @@ function Plataforma() {
 
   return (
     <AppCtx.Provider value={ctx}>
+      <PuenteIA />
       <header className="barra no-print">
         <div className="barra-in">
           <NavLink to="/" className="marca" aria-label="AdmisiónGo!"><img src={logoAdmisionGo} alt="AdmisiónGo!" /></NavLink>

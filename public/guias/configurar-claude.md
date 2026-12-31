@@ -301,3 +301,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.300 / Ext 3.0.201) Inicio: lista «Por responder» (WhatsApp Web, WhatsApp del CRM, «Nuevo mensaje» del CRM y correos de Outlook sin responder).
 - (Web 2.13.301 / Ext 3.0.202) «Por responder» ya no muestra chats donde el último mensaje es tuyo.
 - (Web 2.13.302) Correos sin la cápsula «Responde este correo y te asesoro».
+- (Web 2.13.303 / Ext 3.0.203) WhatsApp Web: botón «Responder con IA» (gratis con plantillas; Claude opcional con clave en Mi cuenta). Deja la respuesta escrita; tú envías.

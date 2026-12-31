@@ -745,4 +745,68 @@
     const item = { id: `ia|${tel || titulo}|${Date.now()}`, canal: 'whatsapp', nombre: tel ? '' : titulo, telefono: tel, asunto: 'Respuesta de IA preparada en WhatsApp Web', contenido: texto.slice(0, 1500), fecha: ahora };
     try { const { admisiongoRegistroExterno: cola = [] } = await chrome.storage.local.get('admisiongoRegistroExterno'); await chrome.storage.local.set({ admisiongoRegistroExterno: [...cola, item].slice(-500) }); } catch { /* sin conexión */ }
   }, { grupo: 'Responder con IA' });
+  // ---------- Responder con IA, botón flotante sobre el chat (Eduardo, 31-12-2026) ----------
+  // Lee la conversación abierta, AdmisionGo junta el historial completo y arma la respuesta (gratis con las
+  // plantillas o con Claude si está configurado). La deja escrita en el chat: el ejecutivo revisa y presiona Enviar.
+  const TIPOS_IA = [['', 'Automática (según lo que escribió)'], ['remarketing|beca', 'Beca'], ['cotizacion', 'Valores'], ['beneficios', 'Financiamiento'], ['remarketing|requisitos', 'Requisitos'], ['remarketing|matricula', 'Comenzar matrícula'], ['remarketing|trabajar', 'Modalidad y horarios'], ['presentacion_carrera', 'Info de la carrera'], ['seguimiento', 'Seguimiento'], ['remarketing|retomar', 'Retomar contacto'], ['consultas', 'Responder consulta']];
+  const tituloChat = () => (document.querySelector('#main header span[title]')?.getAttribute('title') || document.querySelector('#main header')?.innerText.split('\n')[0] || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
+  async function responderConIA({ categoria = '', silencioso = false } = {}) {
+    const box = messageBox();
+    if (!box) return { ok: false, motivo: 'Abre primero el chat del cliente.' };
+    const titulo = tituloChat();
+    const tel = digits(titulo).length >= 8 ? digits(titulo) : '';
+    const baja = bajaEnChat();
+    if (baja) { if (tel) chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: tel, frase: baja, origen: 'whatsapp' }).catch(() => {}); return { ok: false, baja: true, motivo: `Pidió la baja («${baja}»): no se le responde. Queda en «No contactar».` }; }
+    if (valueOf(box).trim()) return { ok: false, motivo: 'El chat ya tiene un texto escrito: bórralo o envíalo antes.' };
+    const mensajes = leerMensajes(60);
+    const [cat, sub] = categoria.split('|');
+    const r = await chrome.runtime.sendMessage({ tipo: 'st-ia-pedir', telefono: tel, titulo, mensajes, categoria: cat || '', sub: sub || '' }).catch((e) => ({ ok: false, motivo: e.message }));
+    if (!r?.ok) return r || { ok: false, motivo: 'Sin respuesta de AdmisionGo.' };
+    if (r.clasificacion === 'baja') { if (tel) chrome.runtime.sendMessage({ tipo: 'st-no-contactar', telefono: tel, frase: 'pidió la baja (detectado al responder con IA)', origen: 'whatsapp' }).catch(() => {}); return { ...r, ok: false, baja: true, motivo: 'Pidió la baja: no se le responde. Queda en «No contactar».' }; }
+    if (!r.texto) return { ...r, ok: false, motivo: (r.avisos || []).join(' ') || 'No hay respuesta para este chat.' };
+    if (tituloChat() !== titulo) return { ok: false, motivo: 'Cambiaste de chat mientras se armaba la respuesta: no la escribí.' };
+    if (!await write(box, r.texto)) return { ok: false, motivo: 'No pude escribir en el chat.' };
+    if (!silencioso) destacarEnviar();
+    // Al presionar Enviar se tipifica como siempre (detección del envío).
+    const id = `ia-${Date.now()}`;
+    solicitudTexto.set(id, r.texto);
+    chrome.runtime.sendMessage({ tipo: 'st-enviado', medio: 'whatsapp', preparado: true, id, telefono: tel, texto: r.texto }).catch(() => {});
+    vigilarEnvio({ id, telefono: tel, texto: r.texto }, salientes());
+    return r;
+  }
+  globalThis.__admisionGoResponderIA = responderConIA;
+  const flot = document.createElement('div');
+  flot.id = 'admisiongo-ia-flotante';
+  flot.style.cssText = 'position:fixed;z-index:9999;display:none;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;background:#004F45;color:#fff;font:600 12px Roboto,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,54,47,.35)';
+  const btnIA = document.createElement('button');
+  btnIA.type = 'button';
+  btnIA.textContent = 'Responder con IA';
+  btnIA.title = 'Lee esta conversación y el historial de AdmisionGo, y deja escrita la respuesta. No envía: tú presionas Enviar.';
+  btnIA.style.cssText = 'border:0;border-radius:8px;padding:6px 12px;background:#F26549;color:#fff;font:700 12px Roboto,Arial,sans-serif;cursor:pointer';
+  const selIA = document.createElement('select');
+  selIA.title = 'Cambia el tipo de respuesta';
+  selIA.style.cssText = 'border:0;border-radius:8px;padding:5px;font:12px Roboto,Arial,sans-serif;max-width:170px;color:#00362F';
+  for (const [v, t] of TIPOS_IA) { const o = document.createElement('option'); o.value = v; o.textContent = t; selIA.appendChild(o); }
+  const infoIA = document.createElement('span');
+  infoIA.style.cssText = 'max-width:320px;font-weight:400;line-height:1.25';
+  flot.append(btnIA, selIA, infoIA);
+  document.documentElement.appendChild(flot);
+  btnIA.addEventListener('click', async () => {
+    btnIA.disabled = true; btnIA.textContent = 'Armando…'; infoIA.textContent = 'leyendo la conversación y el historial…';
+    const r = await responderConIA({ categoria: selIA.value }).catch((e) => ({ ok: false, motivo: e.message }));
+    btnIA.disabled = false; btnIA.textContent = 'Responder con IA';
+    infoIA.textContent = r.ok ? `${r.intencion}${r.plantilla && r.motor !== 'claude' ? ` · ${r.plantilla}` : ''} · ${r.motor === 'claude' ? 'Claude' : 'plantilla'}${r.avisos?.length ? ` · ${r.avisos.join(' ')}` : ''}. Revisa y presiona Enviar.` : r.motivo;
+    show(r.ok ? 'respuesta con IA preparada' : 'responder con IA', infoIA.textContent, r.ok ? '#073b35' : '#8b1e2d');
+  });
+  let ultimoChat = '';
+  setInterval(() => {
+    const footer = document.querySelector('#main footer');
+    if (!footer || !visible(footer)) { flot.style.display = 'none'; return; }
+    const rc = footer.getBoundingClientRect();
+    flot.style.display = 'flex';
+    flot.style.right = `${Math.max(8, window.innerWidth - rc.right + 12)}px`;
+    flot.style.top = `${Math.max(60, rc.top - flot.offsetHeight - 10)}px`;
+    const t = tituloChat();
+    if (t !== ultimoChat) { ultimoChat = t; infoIA.textContent = ''; selIA.value = ''; }
+  }, 700);
 })();

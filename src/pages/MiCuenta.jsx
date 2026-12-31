@@ -6,6 +6,7 @@ import { descargarRespaldo, restaurarRespaldo } from '../lib/respaldoCompleto.js
 import { useApp } from '../components/comunes.jsx';
 import Icono from '../components/Icono.jsx';
 import CuentasClaude from '../components/CuentasClaude.jsx';
+import ClaudeAPI from '../components/ClaudeAPI.jsx';
 import InstalarExtension from '../components/InstalarExtension.jsx';
 import { exportarPreferencias, aplicarPreferencias, usarRecomendadas, mantenerPropias, origenPreferencias } from '../lib/preferencias.js';
 
@@ -89,6 +90,7 @@ export default function MiCuenta() {
         </div>
       </section>
       <CuentasClaude />
+      <ClaudeAPI />
       {modoLocal && (
         <section className="panel">
           <h2>Estilo y preferencias de WhatsApp y correo</h2>
