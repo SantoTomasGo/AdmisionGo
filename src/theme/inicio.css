@@ -198,6 +198,10 @@
 .ai-acc { display: flex; gap: 6px; }
 .ai-estado { margin: 4px 0 6px; font-size: 13px; color: #33504b; }
 .ai-estado.vivo { color: #008272; font-weight: 600; }
+.ai-dedo { display: flex; align-items: center; gap: 10px; margin: 6px 0; padding: 10px 14px; border-radius: 12px; background: #E6F5F2; border-left: 5px solid #F26549; color: #00362F; font-size: 15px; }
+.ai-dedo span { font-size: 26px; animation: ai-dedo 1.2s ease-in-out infinite; }
+@keyframes ai-dedo { 50% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .ai-dedo span { animation: none; } }
 .ai-items { margin: 8px 0; padding-left: 18px; font-size: 13px; color: #33504b; max-height: 260px; overflow: auto; }
 .ai-items li { padding: 3px 0; }
 .ai-clase { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #E6F1EE; color: #004F45; font-size: 11px; font-weight: 600; }

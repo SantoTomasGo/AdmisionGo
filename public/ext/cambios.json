@@ -2,6 +2,14 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.224",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Atención inteligente: una mano 👉 marca en la lista de WhatsApp Web el chat que se está atendiendo, y AdmisionGo muestra «Atendiendo ahora» con el número.",
+        "Si usas WhatsApp Web durante el recorrido, ya no se corta: queda en pausa y sigue solo cuando lo sueltas (se detiene si lo usas más de 10 minutos)."
+      ]
+    },
+    {
       "version": "3.0.223",
       "fecha": "2026-12-31",
       "cambios": [

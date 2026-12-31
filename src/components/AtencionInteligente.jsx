@@ -53,6 +53,9 @@ export default function AtencionInteligente() {
           {st.motivo ? ` · ${st.motivo}` : ''}
         </p>
       )}
+      {corriendo && st.actual && (
+        <p className="ai-dedo" aria-live="polite"><span aria-hidden="true">👉</span> Atendiendo ahora en WhatsApp Web: <b>{st.actual.titulo || `+56 ${st.actual.telefono}`}</b> desde las {hora(st.actual.desde)}</p>
+      )}
       {items.length > 0 && <button type="button" className="lnk" onClick={() => setVerItems((v) => !v)}>{verItems ? 'Ocultar detalle' : `Ver los ${items.length} chats revisados`}</button>}
       {verItems && (
         <ol className="ai-items">

@@ -328,3 +328,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - (Web 2.13.317) La IA ya no dice «Gracias por responder» si el cliente no respondió.
 - (Ext 3.0.222) «Por responder» ya no lista chats donde tú escribiste último.
 - (Web 2.13.318 / Ext 3.0.223) Pestaña WhatsApp en AdmisionGo y botón «Volver al listado» en la cápsula.
+- (Web 2.13.319 / Ext 3.0.224) Mano 👉 en el chat que atiende la atención inteligente; pausa en vez de cortarse.

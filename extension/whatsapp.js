@@ -970,7 +970,20 @@
           if (await enEnvio()) { fin = true; motivo = 'llegó un envío: sigo en el próximo recorrido'; break; }
           // 31-12-2026: antes se cortaba al tiro si alguien había tocado WhatsApp en el último minuto (la orden del celular
           // no hacía nada). Ahora solo se detiene si usas WhatsApp Web DESPUÉS de que el recorrido partió.
-          if (usoHumano > inicio + 1500 && Date.now() - usoHumano < 20000) { fin = true; motivo = `lo detuve porque usaste WhatsApp Web en el PC a las ${new Date(usoHumano).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })}; vuelve a lanzarlo cuando lo sueltes`; break; }
+          // 31-12-2026 (se cortaba al lanzarlo desde el PC): si usas WhatsApp Web, el recorrido ESPERA a que lo sueltes
+          // (20 s sin tocarlo) y sigue solo; se detiene solo si lo sigues usando más de 10 minutos.
+          if (usoHumano > inicio + 1500 && Date.now() - usoHumano < 20000) {
+            show('✍ recorrido en pausa', 'estás usando WhatsApp Web: sigo apenas lo sueltes');
+            await estado('respondiendo', { motivo: 'en pausa: estás usando WhatsApp Web' });
+            const t0 = Date.now();
+            while (Date.now() - usoHumano < 20000 && Date.now() - t0 < 10 * 60000 && !detenerResp) await new Promise((r) => setTimeout(r, 2000));
+            if (detenerResp) { fin = true; motivo = 'detenido por ti'; break; }
+            if (Date.now() - usoHumano < 20000) { fin = true; motivo = `lo detuve porque seguiste usando WhatsApp Web 10 minutos (desde las ${new Date(t0).toLocaleTimeString('es-CL', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' })})`; break; }
+          }
+          // Dedo (31-12-2026): marca en la lista el chat que se está atendiendo y lo avisa a AdmisionGo.
+          document.querySelectorAll('.admisiongo-dedo').forEach((x) => x.remove());
+          { const dedo = document.createElement('span'); dedo.className = 'admisiongo-dedo'; dedo.textContent = '👉'; dedo.title = 'AdmisionGo está atendiendo este chat'; dedo.style.cssText = 'position:absolute;left:-2px;top:50%;transform:translateY(-50%);z-index:3;font-size:26px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))'; if (getComputedStyle(f).position === 'static') f.style.position = 'relative'; f.appendChild(dedo); }
+          await estado('respondiendo', { actual: { titulo: d.titulo, telefono: dig.slice(-9), desde: Date.now() } });
           f.scrollIntoView({ block: 'center' });
           const objetivo = f.querySelector('[role="gridcell"], [tabindex]') || f;
           const ev = { bubbles: true, cancelable: true, view: window };
@@ -1013,7 +1026,7 @@
     } catch (e) {
       await estado('error', { motivo: e.message, fin: Date.now() });
       return { error: e.message };
-    } finally { respondiendo = false; if (document.querySelector('#pane-side')) document.querySelector('#pane-side').scrollTop = 0; }
+    } finally { respondiendo = false; document.querySelectorAll('.admisiongo-dedo').forEach((x) => x.remove()); if (document.querySelector('#pane-side')) document.querySelector('#pane-side').scrollTop = 0; }
   }
   chrome.runtime.onMessage.addListener((m, _s, responder) => {
     if (m?.tipo === 'st-recorrido-respuestas') { recorridoRespuestas(m).catch(() => {}); responder({ ok: true, msg: 'recorrido de respuestas iniciado' }); return false; }
