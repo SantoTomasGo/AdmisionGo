@@ -28,7 +28,7 @@ export default function AtencionInteligente() {
   }, []);
   if (!hayExtension()) return null;
   const corriendo = st?.estado === 'respondiendo' && Date.now() - (st.fecha || 0) < 10 * 60000;
-  const lanzar = async (soloEscribieron = false) => { avisar('Orden enviada al PC…'); const r = await pedir({ ahora: true, max: cfg?.max, sinRespuestaDias: cfg?.sinRespuestaDias, soloEscribieron, enviarSolo: soloEscribieron && Boolean(cfg?.enviarSolo) }); avisar(r.error || r.msg || 'Recorrido iniciado.'); };
+  const lanzar = async (soloEscribieron = false, forzarEnvio = false) => { avisar('Orden enviada al PC…'); const r = await pedir({ ahora: true, max: cfg?.max, sinRespuestaDias: cfg?.sinRespuestaDias, soloEscribieron, desdeAbajo: soloEscribieron, enviarSolo: soloEscribieron && (forzarEnvio || Boolean(cfg?.enviarSolo)) }); avisar(r.error || r.msg || 'Recorrido iniciado.'); };
   const detener = async () => { const r = await pedir({ detener: true }); avisar(r.error || r.msg || 'Deteniendo.'); };
   const guardar = async (n) => { setCfg(n); const r = await pedir({ ...n }); avisar(r.error || r.msg); if (r.config) setCfg(r.config); };
   const items = st?.items || [];
@@ -43,6 +43,7 @@ export default function AtencionInteligente() {
           {corriendo
             ? <button type="button" className="btn peq" onClick={detener}><Icono n="alerta" t={14} /> Detener</button>
             : <>
+              <button type="button" className="btn pri peq ai-solo-btn" onClick={() => lanzar(true, true)} title="Baja al final de la lista de WhatsApp Web y, del más antiguo al más nuevo, responde con IA a los que te escribieron, revisa que no tenga avisos y envía. Lo dudoso queda preparado. Máximo 30 al día con el masivo; reloj en cada pausa."><Icono n="whatsapp" t={14} /> Atender solo, desde el más antiguo</button>
               <button type="button" className="btn pri peq" onClick={() => lanzar(true)} title="Solo los chats donde el cliente escribió último; se salta a quienes ya les escribiste hoy"><Icono n="whatsapp" t={14} /> Responder a los que me escribieron</button>
               <button type="button" className="btn peq" onClick={() => lanzar(false)} title="Todos los chats: responde a los que escribieron y deja seguimiento a los que no contestan"><Icono n="enviar" t={14} /> Recorrer todo</button>
             </>}

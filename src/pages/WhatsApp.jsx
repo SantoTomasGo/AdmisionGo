@@ -4,6 +4,7 @@ import PorResponder from '../components/PorResponder.jsx';
 import AtencionInteligente from '../components/AtencionInteligente.jsx';
 import { hayExtension } from '../lib/whatsapp.js';
 import HistorialFlujos from '../components/HistorialFlujos.jsx';
+import FlujosContexto from '../components/FlujosContexto.jsx';
 import '../theme/inicio.css';
 import '../theme/whatsapp-pagina.css';
 
@@ -36,6 +37,7 @@ export default function WhatsApp() {
       {!hayExtension() && <p className="wsp-sin">Esta pestaña necesita la extensión AdmisionGo y WhatsApp Web abierto en este navegador. Instálala desde el botón «Instalar extensión» de arriba y abre web.whatsapp.com.</p>}
       <PorResponder lista={lista} />
       <AtencionInteligente />
+      <FlujosContexto />
       <HistorialFlujos />
     </div>
   );

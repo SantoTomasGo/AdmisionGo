@@ -34,7 +34,8 @@ export default function Bandejas() {
   const [enviosExt, setEnviosExt] = useState([]);
   const [historial, setHistorial] = useState({});
   const [origen, setOrigen] = useState('');
-  const [filtro, setFiltro] = useState('');
+  // ?filtro= desde la pestaña WhatsApp (Flujos por contexto).
+  const [filtro, setFiltro] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] || '').get('filtro') || '');
   const [q, setQ] = useState('');
   const [abierto, setAbierto] = useState({});
   const [aviso, setAviso] = useState('');

@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.230",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "La orden «Atender solo, desde el más antiguo» también llega desde la pestaña WhatsApp de AdmisionGo y desde el celular."
+      ]
+    },
+    {
       "version": "3.0.229",
       "fecha": "2026-12-31",
       "cambios": [
