@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.237",
+      "fecha": "2027-01-01",
+      "cambios": [
+        "El masivo restaura la ventana de AdmisionGo si está minimizada: la página ya no queda dormida y el WhatsApp Web sale a tiempo."
+      ]
+    },
+    {
       "version": "3.0.236",
       "fecha": "2027-01-01",
       "cambios": [

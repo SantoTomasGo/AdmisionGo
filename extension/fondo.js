@@ -68,8 +68,9 @@ async function abrirOReutilizarAdmisionGo(url) {
   const tab = await platformTab();
   url = aSitio(url);
   if (tab?.id != null) {
-    await chrome.tabs.update(tab.id, { url, active: true });
-    if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
+    await chrome.tabs.update(tab.id, { url, active: true, autoDiscardable: false }).catch(() => chrome.tabs.update(tab.id, { url, active: true }));
+    // 01-01-2027: con la ventana minimizada la página quedaba dormida y el WhatsApp del masivo salía 4 min tarde (o nunca).
+    await mostrarTab(tab);
     return tab;
   }
   return chrome.tabs.create({ url, active: true });

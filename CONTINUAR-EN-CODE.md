@@ -963,3 +963,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Ext 3.0.236 (01-01-2027): el masivo no enviaba WhatsApp Web (la apertura para enviar se tomaba como doble clic); corregido.
 - Web 2.13.329 (01-01-2027): respuestas «La beca, puntualmente» y «Documentos para matricularse» en la guía de WhatsApp.
 - Web 2.13.330 (01-01-2027): el WhatsApp del masivo no partía (el portapapeles quedaba colgado sin un clic); ahora espera máximo 1,5 s.
+- Ext 3.0.237 (01-01-2027): AdmisionGo se restaura si la ventana está minimizada (el WhatsApp del masivo salía 4 min tarde).
