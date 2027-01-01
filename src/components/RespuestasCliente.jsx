@@ -33,6 +33,28 @@ export function respuestasCliente({ ejecutivo = '' } = {}) {
       ].join('\n'),
     }] : []),
     {
+      // 01-01-2027 (Eduardo): respuesta fija para quien pregunta por la beca del masivo, sirve con cualquier carrera.
+      id: 'beca-asegurar', t: 'La beca, puntualmente (35% hasta el lunes 4)', fuente: 'Pedido de Eduardo, 01-01-2027 · descuento: comunicado interno de campaña',
+      texto: [
+        'Te explico puntualmente: la beca tiene relación a asegurar tu matrícula antes del día lunes 4 de enero. Si firmas y pagas tu contrato hasta esa fecha, obtienes un *35% de descuento en el arancel* de tu carrera online.',
+        '',
+        'Para dejarla reservada, envíame por aquí tu *cédula de identidad* por ambos lados, tu *licencia de enseñanza media* y tu *concentración de notas de enseñanza media*. Con eso ingreso tu matrícula y te llega al correo el contrato para firmar en línea.',
+        '',
+        '¿Comenzamos tu proceso de matrícula? Te guío paso a paso.',
+      ].join('\n'),
+    },
+    {
+      // 01-01-2027 (Eduardo): documentos para iniciar la matrícula.
+      id: 'documentos-matricula', t: 'Documentos para matricularse', fuente: 'Atenciones de Eduardo, 31-12-2026 y 01-01-2027',
+      texto: [
+        'Para iniciar tu matrícula necesito que me envíes por aquí tres documentos: tu *cédula de identidad* por ambos lados (o pasaporte), tu *licencia de enseñanza media* y tu *concentración de notas de enseñanza media*.',
+        '',
+        'Con eso ingreso tu matrícula en el sistema y te llega al correo el contrato para firmar en línea, desde el celular o el computador. Recuerda que el 35% de descuento en el arancel vale si firmas y pagas hasta el lunes 4 de enero.',
+        '',
+        '¿Comenzamos tu proceso de matrícula? Te guío paso a paso.',
+      ].join('\n'),
+    },
+    {
       id: 'becas', t: 'Becas', fuente: 'Guía 5.2 (oficial) · 5.3 y 5.5 (secundaria: confirmar antes de prometer %)',
       texto: [
         'Te cuento cómo funcionan los beneficios en la *modalidad online*:',

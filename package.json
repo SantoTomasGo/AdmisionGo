@@ -1,7 +1,7 @@
 {
   "name": "santo-tomas-admision",
   "private": true,
-  "version": "2.13.328",
+  "version": "2.13.329",
   "type": "module",
   "scripts": {
     "dev": "vite",

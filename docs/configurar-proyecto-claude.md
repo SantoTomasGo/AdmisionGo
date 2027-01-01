@@ -344,3 +344,4 @@ Al cliente nunca se le manda el formato: se usa la respuesta «Convalidación / 
 - Ext 3.0.234 (31-12-2026): masivo programado (fecha, desde, hasta) con la configuración guardada.
 - Ext 3.0.235 (31-12-2026): botón «Programar masivo» en la cápsula, con varios masivos programados.
 - Ext 3.0.236 (01-01-2027): el masivo no enviaba WhatsApp Web (la apertura para enviar se tomaba como doble clic); corregido.
+- Web 2.13.329 (01-01-2027): respuestas «La beca, puntualmente» y «Documentos para matricularse» en la guía de WhatsApp.
