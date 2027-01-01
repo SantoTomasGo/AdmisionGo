@@ -1,0 +1,932 @@
+{
+  "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
+  "versiones": [
+    {
+      "version": "3.0.237",
+      "fecha": "2027-01-01",
+      "cambios": [
+        "El masivo restaura la ventana de AdmisionGo si está minimizada: la página ya no queda dormida y el WhatsApp Web sale a tiempo."
+      ]
+    },
+    {
+      "version": "3.0.236",
+      "fecha": "2027-01-01",
+      "cambios": [
+        "El masivo vuelve a enviar el WhatsApp Web: la segunda apertura de AdmisionGo (la que envía) ya no se confunde con un doble clic."
+      ]
+    },
+    {
+      "version": "3.0.235",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Botón «🗓 Programar masivo» en la cápsula del CRM: eliges día, hora de inicio y de término; puedes dejar varios programados y quitarlos."
+      ]
+    },
+    {
+      "version": "3.0.234",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Masivo programado: parte solo el día y la hora indicados, con la configuración guardada, y se detiene a la hora de término."
+      ]
+    },
+    {
+      "version": "3.0.233",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "El masivo se queda en la copia local cuando la red de la oficina bloquea la página publicada: ya no vuelve sola a la publicada."
+      ]
+    },
+    {
+      "version": "3.0.232",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Tope de WhatsApp Web de hoy a pedido: reemplaza el tope del día solo ese día (las pausas largas y el alto ante avisos siguen)."
+      ]
+    },
+    {
+      "version": "3.0.231",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Si la red bloquea la página publicada (github-pages), la extensión usa sola la copia local de AdmisionGo y el masivo sigue. Vuelve sola a la publicada cuando la red la deja pasar."
+      ]
+    },
+    {
+      "version": "3.0.230",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "La orden «Atender solo, desde el más antiguo» también llega desde la pestaña WhatsApp de AdmisionGo y desde el celular."
+      ]
+    },
+    {
+      "version": "3.0.229",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Botón «Atender solo, desde el más antiguo» en la cápsula de WhatsApp Web: baja al final de la lista y, de abajo hacia arriba, responde con IA a los que te escribieron, revisa que no tenga avisos, la pasa al chat y la envía. Lo dudoso queda preparado.",
+        "Reloj visible en cada pausa («⏱ 1 min 12 s · pausa para que WhatsApp no te bloquee»), con el mismo ritmo mínimo y máximo del masivo; tope de 30 al día con el masivo.",
+        "«Responder a los que me escribieron» también parte por el más antiguo."
+      ]
+    },
+    {
+      "version": "3.0.228",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Tipificar en CRM» de la cápsula de WhatsApp ya no se queda callado: si solo enviaste la ficha (sin texto legible) igual tipifica, y el botón muestra «✓ Enviado al CRM» o el problema.",
+        "El registro ya no se llena con la lectura de bandejas: esas líneas se resumen y caben más avisos.",
+        "«Enviar solo» también se activa desde la app del celular."
+      ]
+    },
+    {
+      "version": "3.0.227",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Opción «Enviar solo» en la Atención inteligente (apagada por defecto): AdmisionGo presiona Enviar a los clientes que te escribieron, solo si la respuesta está completa y el cliente está interesado. Tope de 30 WhatsApp al día sumado al masivo, pausa larga entre envíos, alto ante avisos de WhatsApp, y queda anotado y se tipifica. Lo dudoso queda preparado."
+      ]
+    },
+    {
+      "version": "3.0.226",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Atención inteligente con dos modos: «Responder a los que me escribieron» (solo chats donde el cliente escribió último, se salta a quienes ya les escribiste hoy) y «Recorrer todo» (también deja seguimiento a los que no contestan). También desde el celular."
+      ]
+    },
+    {
+      "version": "3.0.225",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Después de responder un chat y con «Volver al listado de AdmisionGo», la extensión te lleva a la pestaña WhatsApp de AdmisionGo (antes Inicio)."
+      ]
+    },
+    {
+      "version": "3.0.224",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Atención inteligente: una mano 👉 marca en la lista de WhatsApp Web el chat que se está atendiendo, y AdmisionGo muestra «Atendiendo ahora» con el número.",
+        "Si usas WhatsApp Web durante el recorrido, ya no se corta: queda en pausa y sigue solo cuando lo sueltas (se detiene si lo usas más de 10 minutos)."
+      ]
+    },
+    {
+      "version": "3.0.223",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Botón «Volver al listado de AdmisionGo» en la cápsula de WhatsApp: después de clasificar un chat te lleva a Inicio (Por responder) en la pestaña que ya tienes."
+      ]
+    },
+    {
+      "version": "3.0.222",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Por responder» en Inicio ya no muestra chats donde el último mensaje es tuyo: se cruza con los tics, con lo que enviaste desde AdmisionGo y con tu presentación."
+      ]
+    },
+    {
+      "version": "3.0.221",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Responder con IA» usa cualquier AdmisionGo abierto (la web publicada o la copia local): ya no pide «Abre AdmisionGo» teniéndolo abierto."
+      ]
+    },
+    {
+      "version": "3.0.220",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Pegar respuesta de la IA» lee lo copiado desde la extensión: WhatsApp Web bloqueaba leer el portapapeles y salía error en chrome://extensions."
+      ]
+    },
+    {
+      "version": "3.0.219",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "El nombre del cliente ya no sale como una letra («Hola E»): se salta la inicial del círculo del contacto y, si no hay ficha, se usa el nombre del saludo que ya le mandaste.",
+        "Tus mensajes con foto se reconocen como tuyos (tics y lado derecho), así la IA responde lo que escribió el cliente.",
+        "Si el cliente dice que no le interesa («mi hijo no estudiará…»), no se prepara nada y el chat queda «No trabajar».",
+        "Sin carrera conocida, la IA usa una respuesta que le pregunta qué quiere estudiar, en vez de decir «falta carrera»."
+      ]
+    },
+    {
+      "version": "3.0.218",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Responder con IA» reconoce el chat por el número que muestra el encabezado completo: ya no se corta con «Cambiaste de chat» estando en el mismo cliente."
+      ]
+    },
+    {
+      "version": "3.0.217",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Botones «Trabajar mañana», «No trabajar» y «Quitar marca» en la cápsula de WhatsApp: la lista los muestra en azul («Mañana»), morado («Trabajar hoy» cuando llega el día) y apagado («No trabajar»). Se guardan en el archivo común de Documentos, así no se pierden al reinstalar, y quedan en el historial del cliente.",
+        "«Responder con IA» ya no dice «Cambiaste de chat» sin haber cambiado: compara el número del chat."
+      ]
+    },
+    {
+      "version": "3.0.216",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Marcas de la lista de chats más claras: coral «Responder» (cliente escribió último), verde «✓ Trabajado hh:mm» solo lo de hoy y gris «Último envío dd-mm» lo anterior."
+      ]
+    },
+    {
+      "version": "3.0.215",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Actualizar aplicación» en AdmisionGo baja la extensión nueva al tiro: le pide a Windows que corra el actualizador oculto (sin pestañas) y la activa apenas llega, sin esperar la revisión de cada 30 minutos."
+      ]
+    },
+    {
+      "version": "3.0.214",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Lanzar masivo» desde el celular parte solo con la configuración guardada en AdmisionGo, sin quedar esperando la ventana «Comenzar masivo» en el PC."
+      ]
+    },
+    {
+      "version": "3.0.213",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "La atención inteligente lanzada desde el celular ya no se corta al partir porque alguien tocó WhatsApp Web en el último minuto: solo se detiene si usas WhatsApp Web después de que partió, y dice a qué hora."
+      ]
+    },
+    {
+      "version": "3.0.212",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Marcas «✓ Trabajado» cruzadas con todo el historial de AdmisionGo (últimos 30 días, número principal y alternativo): aparecen también los chats atendidos antes de la actualización, con la hora si fue hoy o la fecha si fue antes."
+      ]
+    },
+    {
+      "version": "3.0.211",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "El PC confirma al celular apenas recibe una orden («PC recibió») y después el resultado; las órdenes se revisan cada 30 s.",
+        "Cada masivo que termina queda en el historial de flujos, marcado si lo lanzaste desde el celular o el PC."
+      ]
+    },
+    {
+      "version": "3.0.210",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Marcas de la lista de chats corregidas: un chat trabajado hoy sin mensajes nuevos del cliente nunca aparece como «Por responder»; si WhatsApp no muestra los ✓ de forma reconocible, solo se marca en coral lo que tiene mensajes sin leer."
+      ]
+    },
+    {
+      "version": "3.0.209",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Lista de chats de WhatsApp Web con marcas: coral «Por responder» cuando el último mensaje es del cliente, y verde «✓ Trabajado hh:mm» cuando ya le escribiste hoy.",
+        "Botón «Tipificar en CRM» en la cápsula de WhatsApp: tipifica al tiro con lo que le escribiste hoy a ese cliente, sin esperar la hora."
+      ]
+    },
+    {
+      "version": "3.0.208",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Corregido: al enviar desde «Enviar información» con la ficha, el texto fallaba («No pude escribir el texto en la ficha») y se perdía el formato. La pizarra de «Responder con IA» se cruzaba con el campo de texto de la ficha. Ahora la cápsula se oculta mientras se prepara un envío y nunca se confunde con la ficha."
+      ]
+    },
+    {
+      "version": "3.0.207",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Corregido: si abrías el chat desde AdmisionGo (Por responder o ver conversación), la extensión no detectaba tu respuesta. Ahora la detecta, la anota, te devuelve a Inicio con el cliente en neón y tipifica a la hora."
+      ]
+    },
+    {
+      "version": "3.0.206",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Responder con IA» muestra el texto en una pizarra blanca grande: lo editas y presionas «Pasar al chat». Después tú presionas Enviar.",
+        "Apenas envías una respuesta a un cliente (con o sin IA) queda anotada en AdmisionGo y sale de «Por responder».",
+        "La tipificación en el CRM se hace una vez por hora de conversación, con todos los mensajes de esa hora en la nota (no a cada mensaje).",
+        "Al enviar vuelves a Inicio: «Atendidos hoy» muestra al último cliente destacado en verde neón (no te mueve si estás en «Enviar información»)."
+      ]
+    },
+    {
+      "version": "3.0.205",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Botón «Responder con IA» rediseñado: colores e ícono de WhatsApp, letra blanca y más grande, arriba del chat para no tapar la conversación. Se arrastra y recuerda dónde lo dejaste (doble clic en su barra lo devuelve).",
+        "Atención inteligente WhatsApp: recorre tus chats de clientes y deja escrita la respuesta de cada uno (nunca envía). A quien no contestó en los días que elijas le deja un seguimiento. Clasifica: interesado, no interesado, baja, nunca respondió.",
+        "Se lanza desde Inicio, desde el celular o solo, en el horario que programes. Se pausa si estás usando WhatsApp o hay un masivo."
+      ]
+    },
+    {
+      "version": "3.0.204",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Tipificar en CRM ya no se traba cuando el lead ya estaba «Contactado»: deja la gestión en «Notas» del lead, la anota en AdmisionGo y termina solo, sin pedirte que cambies el estado."
+      ]
+    },
+    {
+      "version": "3.0.203",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "WhatsApp Web: botón flotante «Responder con IA» sobre cada chat. Lee la conversación y el historial de AdmisionGo, elige la respuesta según lo que escribió el cliente y la deja escrita: tú presionas Enviar.",
+        "Puedes cambiar el tipo de respuesta (beca, valores, requisitos, matrícula, modalidad, seguimiento…).",
+        "No saluda ni se presenta si ya conversaron en las últimas 24 horas. Si el cliente pidió la baja, no responde y lo deja en «No contactar».",
+        "Gratis con tus plantillas; con Claude si pegas tu clave de la API en Mi cuenta."
+      ]
+    },
+    {
+      "version": "3.0.202",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "«Por responder»: ya no muestra chats de WhatsApp Web donde el último mensaje es tuyo (WhatsApp Business marca «Leído/Entregado/Enviado» sin el ícono de siempre).",
+        "La lista también descarta tu presentación, la malla en PDF y lo que la extensión envió después de que el cliente escribió."
+      ]
+    },
+    {
+      "version": "3.0.201",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Lista «Por responder» en Inicio: junta a los clientes que te escribieron por WhatsApp Web, WhatsApp del CRM y correo, del que lleva más tiempo esperando al más nuevo.",
+        "Outlook web: lee la bandeja de entrada (solo lectura) y anota las respuestas de clientes que aún no tienen «Respondido».",
+        "CRM Remarketing: anota los leads de la tabla con «💬 Nuevo mensaje» (solo lectura)."
+      ]
+    },
+    {
+      "version": "3.0.200",
+      "fecha": "2026-12-31",
+      "cambios": [
+        "Postulantes › historial: «Ver ficha en el CRM» busca al cliente en Remarketing y abre su lead (solo lectura; no actúa si hay un masivo corriendo).",
+        "«Ver correos en Outlook web» pone Outlook al frente y busca los correos del cliente."
+      ]
+    },
+    {
+      "version": "3.0.199",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Todo WhatsApp que sale (lo envíe la extensión o lo presiones tú) saca a ese cliente de «WhatsApp pendientes» al tiro.",
+        "Al abrir WhatsApp pendientes se limpian los que ya tenían WhatsApp enviado después de entrar a la cola.",
+        "El masivo no deja en cola a quien ya recibió WhatsApp en las últimas 24 horas."
+      ]
+    },
+    {
+      "version": "3.0.198",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«WhatsApp pendientes» del CRM ya no deja elegir la plantilla: muestra la guardada en AdmisionGo › Enviar (con o sin promoción) y el botón «Cambiar en AdmisionGo › Enviar», que cierra el cuadro y te lleva a Enviar.",
+        "«Configurar masivo» y «Ir a AdmisionGo» abren Enviar con el botón «← Volver al CRM»."
+      ]
+    },
+    {
+      "version": "3.0.197",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "El resumen para el celular dice si hay un masivo o pendientes trabajando, para que el celular muestre Pausar y Detener solo entonces."
+      ]
+    },
+    {
+      "version": "3.0.196",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Celular: un solo navegador lo controla. Chrome queda elegido solo; en Edge el botón dice «📱 Celular en Chrome» y, si lo presionas, Edge pasa a ser el elegido. Antes Edge y Chrome ejecutaban las mismas órdenes y se pisaban el resumen.",
+        "Si el PC no logra leer las órdenes del celular, ahora queda anotado en el registro."
+      ]
+    },
+    {
+      "version": "3.0.195",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Celular: el botón ya no queda en «Reconectar» para siempre. Muestra «Celular ✓» con la hora de la última sincronización (cada 10 min) y solo pide reconectar si lleva más de 30 min sin sincronizar."
+      ]
+    },
+    {
+      "version": "3.0.194",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«⚙ Configurar masivo» de la cápsula del CRM ya no muestra el texto de protecciones: abre AdmisionGo › Enviar, donde marcas medios, plantilla, promoción y «WhatsApp Web en cola», y guardas."
+      ]
+    },
+    {
+      "version": "3.0.193",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Cápsula unificada: el mismo lugar, tamaño y estado en el CRM, WhatsApp, AdmisionGo y ahora también Outlook. Si la mueves en una pestaña, queda igual en las otras.",
+        "Durante un masivo la cápsula es la misma en todas las pestañas: avance (N de total), reloj de la pausa anti-bloqueo y botones Pausar/Seguir, Siguiente y Detener. Los botones propios de cada página se ocultan mientras corre (quedan Tipificar e Ir a)."
+      ]
+    },
+    {
+      "version": "3.0.192",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«Iniciar masivo» dice claro si el WhatsApp Web va EN COLA (no se envía ni hace pausas) o se envía con pausas anti-bloqueo."
+      ]
+    },
+    {
+      "version": "3.0.191",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«Iniciar masivo» del CRM ya no pide nada: muestra la configuración guardada en AdmisionGo (medios, plantillas, promoción) y solo deja ajustar cuándo parar. Si falta una plantilla, dice dónde guardarla.",
+        "Nuevo «▶ Lanzar masivo» en AdmisionGo › Enviar: guarda y parte el masivo en el CRM con esa configuración (abre el CRM si no está)."
+      ]
+    },
+    {
+      "version": "3.0.190",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«Iniciar masivo» del CRM: la plantilla se elige siempre a mano; ya no viene la «última que usaste» ni la guardada, y no parte sin plantilla.",
+        "«Actualizar aplicación» ya no abre pestañas ni pregunta a Windows: si la versión nueva ya está bajada la activa; si no, llega sola en segundo plano."
+      ]
+    },
+    {
+      "version": "3.0.189",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Las órdenes del celular ya no fallan si el CRM o WhatsApp Web no están abiertos: el PC abre la pestaña (o la despierta si está dormida), espera que cargue y cumple la orden."
+      ]
+    },
+    {
+      "version": "3.0.188",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "WhatsApp pendientes desde el celular: viaja la plantilla elegida (obligatoria), la promoción y el alto; el PC parte sin diálogo.",
+        "Masivo de seguimiento por etapa desde el celular: el PC recibe cada mensaje, lo envía y tipifica.",
+        "Masivo del CRM desde el celular respeta la promoción elegida (desmarcada por defecto)."
+      ]
+    },
+    {
+      "version": "3.0.187",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Lectura profunda automática de las bandejas (Outbound y Meta) todos los días a las 07:00 y a las 21:00. Solo lectura; si el PC estaba apagado se hace apenas se abre (hasta las 11:59 o las 23:59). Nunca durante un masivo ni mientras estás atendiendo."
+      ]
+    },
+    {
+      "version": "3.0.186",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«WhatsApp pendientes» pide elegir la plantilla antes de comenzar (obligatorio, sin plantilla por defecto). Ya no usa la plantilla ni la cotización con que cada cliente quedó en cola. La promoción viene desmarcada.",
+        "Al dejar un lead «En Proceso» desde AdmisionGo, si el CRM pide agendar el seguimiento, la extensión espera a que lo confirmes en vez de rendirse."
+      ]
+    },
+    {
+      "version": "3.0.185",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "WhatsApp ya no junta todo el mensaje en un solo bloque cuando una línea empieza con «>» (WhatsApp la convierte en cita): se respetan los saltos de línea."
+      ]
+    },
+    {
+      "version": "3.0.184",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«Solo adjuntos» ya no queda marcado en ningún masivo: solo el masivo de «malla pendiente» envía solo la malla; en los demás, nunca."
+      ]
+    },
+    {
+      "version": "3.0.183",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "La cápsula muestra siempre qué está haciendo y cuánto lleva: «MASIVO · WHATSAPP PENDIENTES · 3 de 41», con barra de avance, el cliente en curso y la hora de término. También con la cápsula minimizada.",
+        "Cada masivo lleva su nombre: el de la plantilla elegida (Masivo · Primer contacto, Masivo · Cotización…), Masivo · WhatsApp pendientes o el filtro de Seguimiento (Masivo · Cotizados, Masivo · Me escribieron…). Al terminar queda «Terminado · … N de N» un minuto."
+      ]
+    },
+    {
+      "version": "3.0.182",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "La promoción (35%) parte desactivada en todos los mensajes. En «Iniciar masivo» hay un check «Incluir promoción vigente» para activarla solo en ese masivo.",
+        "«Masivo Jeannette» con el texto nuevo (beca aprobada) y el botón de WhatsApp en el correo."
+      ]
+    },
+    {
+      "version": "3.0.181",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "La sincronización entre Edge y Chrome ya no corre sola: se hace al presionar «Actualizar aplicación» en AdmisionGo. Así la navegación no se pone lenta.",
+        "Los nombres de carrera que llegan del CRM con mayúsculas después de las tildes («TéCnico En EducacióN») ahora se escriben bien."
+      ]
+    },
+    {
+      "version": "3.0.180",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Los WhatsApp Web que un masivo deja en cola guardan la plantilla y la promoción de ese masivo. Al enviarlos después salen igual que los demás de ese grupo, aunque entretanto hayas cambiado la plantilla.",
+        "«Terminar flujo» completa al cliente a medias con la misma plantilla y promoción con que partió el masivo."
+      ]
+    },
+    {
+      "version": "3.0.179",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "La sincronización entre Edge y Chrome es mucho más liviana: ya no abre el conector de Windows cada 30 segundos. Lo que cambias se comparte a los pocos segundos, y lo del otro navegador se trae cada 3 minutos."
+      ]
+    },
+    {
+      "version": "3.0.178",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "«Iniciar masivo» es ahora una sola ventana: eliges flujo, plantilla (ordenada en Troncal y Remarketing, con vista previa) y alto, y presionas Comenzar. Ya no aparece la segunda ventana «Esto les llegará» ni la cuenta 3-2-1.",
+        "La plantilla fija de cada canal se guarda en AdmisionGo con «💾 Guardar para masivos». Elegir otra en «Iniciar masivo» vale solo para ese masivo y no cambia la guardada."
+      ]
+    },
+    {
+      "version": "3.0.177",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "La sincronización entre Edge y Chrome ya no reescribe «por tipificar» en cada vuelta cuando no cambió nada."
+      ]
+    },
+    {
+      "version": "3.0.176",
+      "fecha": "2026-12-30",
+      "cambios": [
+        "Edge y Chrome ahora comparten todo: cola de WhatsApp Web, por tipificar, bajas, clientes trabajados, envíos, bandejas, conversaciones, órdenes del celular, ajustes y el contador del día. Se unen cada 30 segundos, sin borrar nada.",
+        "Lo que ya se envió o tipificó en un navegador no se repite desde el otro. El tope diario de WhatsApp Web suma los dos navegadores."
+      ]
+    },
+    {
+      "version": "3.0.175",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Iniciar masivo: bajo cada plantilla se ve cómo es el mensaje (WhatsApp en burbuja verde, correo en blanco) antes de partir."
+      ]
+    },
+    {
+      "version": "3.0.174",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Malla pendiente: el envío lleva solo la línea corta y la malla, sin el texto ni la plantilla de un envío anterior.",
+        "Un cliente que vuelve a la cola toma el pedido nuevo entero."
+      ]
+    },
+    {
+      "version": "3.0.173",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "«Malla pendiente» en Inicio: manda solo la malla PDF, en masivo, a quienes recibieron «Te adjunto la malla» sin el archivo. La extensión busca a cada uno en el CRM, envía una línea corta con la malla y tipifica."
+      ]
+    },
+    {
+      "version": "3.0.172",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "En el envío automático (masivo y «Enviar el WhatsApp solo»), si el mensaje lleva la malla, la extensión la adjunta y la envía justo después del texto, con pausa humana. Antes quedaba solo el botón «Preparar malla PDF»."
+      ]
+    },
+    {
+      "version": "3.0.171",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "«Exportar todo» de Mi cuenta también lleva la configuración de la extensión (masivo, plantillas fijas, bajas, cola, cápsula); «Importar todo» la carga en otro navegador sin borrar lo que ya hay. Las bajas siempre se suman."
+      ]
+    },
+    {
+      "version": "3.0.170",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Botón 💾 para guardar para siempre la plantilla de WhatsApp Web y la de correo de los masivos: en «Iniciar masivo», al lado de cada plantilla, y en el aviso «Masivo en pausa» de Enviar. Igual se puede cambiar cuando quieras."
+      ]
+    },
+    {
+      "version": "3.0.169",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "«Iniciar masivo» tiene el paso «Plantilla del mensaje»: eliges la plantilla de WhatsApp Web y la de correo ahí mismo, y puedes cambiarla cada vez, aunque ya la hayas elegido antes."
+      ]
+    },
+    {
+      "version": "3.0.168",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Actualizar ya no pregunta cada vez en Chrome/Edge: se abre una página de AdmisionGo y, la primera vez, marcas «Permitir siempre» y presionas Abrir."
+      ]
+    },
+    {
+      "version": "3.0.167",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Masivo de seguimiento desde Postulantes: recorre la lista del filtro (atrasados, cotizados, interesados…) buscando a cada cliente en el CRM, envía su mensaje por WhatsApp Web, correo o ambos y lo tipifica. La cápsula muestra «Masivo de seguimiento · filtro», el cliente, el paso y el término estimado."
+      ]
+    },
+    {
+      "version": "3.0.166",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Nuevo cuadro «Iniciar masivo»: 6 configuraciones listas (Completo, WhatsApp Web + correo, Oficina, Solo WhatsApp Web, Solo correo, Solo WhatsApp del CRM), flujo por cliente con interruptores, alto en botones (sin alto, por tiempo, a una hora, por cantidad) y resumen de lo que hará."
+      ]
+    },
+    {
+      "version": "3.0.165",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Al detener el masivo: aviso inmediato «Masivo detenido» con el cliente que quedó a medias y el botón «⏯ Terminar flujo de …» (tipifica y cierra su ficha) o «Dejar así». Ya no quedan visibles Pausar/Siguiente después de detener."
+      ]
+    },
+    {
+      "version": "3.0.164",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Nombres claros en la cápsula: «⚙ Configurar masivo» (solo abre las opciones, no envía) y «▶ Iniciar masivo» (parte el envío)."
+      ]
+    },
+    {
+      "version": "3.0.163",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Cápsula ordenada: el avance ocupa siempre 2 líneas (ya no cambia de alto), botones en grilla pareja y grupo «Ir a» (AdmisionGo, CRM, WhatsApp, Outlook).",
+        "«Preguntar a la IA» envía el historial completo: WhatsApp de todos tus números, correos enviados y registros del CRM, sin duplicar y en orden."
+      ]
+    },
+    {
+      "version": "3.0.162",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "«Tipificar en CRM» desde la ficha del postulante: eliges el resultado y la extensión busca el lead, deja la nota, cambia el estado con su motivo y finaliza la conversación si sigue abierta."
+      ]
+    },
+    {
+      "version": "3.0.161",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "«Preguntar a la IA» lee el chat de WhatsApp en segundo plano (no cambia de pestaña) y abre Claude altiro con la consulta copiada."
+      ]
+    },
+    {
+      "version": "3.0.160",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Mensajes al cliente sin emojis (tono serio) y cierre pidiendo documentos para gestionar la matrícula."
+      ]
+    },
+    {
+      "version": "3.0.159",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Botón ✉ en la cápsula: lleva a Outlook web (usa la pestaña abierta; si no hay, la abre)."
+      ]
+    },
+    {
+      "version": "3.0.158",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "«Preguntar a Claude»: la extensión abre el chat del cliente en WhatsApp Web y lee la conversación (sin escribir nada) para pasarla completa a tu Proyecto de Claude."
+      ]
+    },
+    {
+      "version": "3.0.157",
+      "fecha": "2026-12-29",
+      "cambios": [
+        "Campaña 35% en arancel (contrato firmado y pagado al 4 de enero): la cotización queda en 0% y la oferta va escrita aparte en el mensaje al cliente, con el arancel que quedaría.",
+        "Aviso interno: matrícula y cotización con 0% en sistema; el 35% se pide después del pago de la matrícula.",
+        "Nueva plantilla «Oferta de campaña» para WhatsApp y correo.",
+        "Enviar: primero eliges por dónde (WhatsApp Web, WhatsApp del CRM, Correo) y aparecen solo esas opciones.",
+        "Correo: botón «Copiar para responder» para pegar en Responder de Outlook u Outlook web."
+      ]
+    },
+    {
+      "version": "3.0.156",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Vigencia de la cotización: 24 h hábiles, 48 h hábiles o «Sin caducidad» (no menciona plazos). También en el celular.",
+        "Ficha y malla se eligen por separado en WhatsApp y en correo; el mensaje dice qué se adjunta. Nuevo «Solo adjuntos» para mandar solo la malla y/o la ficha con una línea corta.",
+        "Enviar: botones ↶ Deshacer y ↷ Rehacer para el texto.",
+        "Correo con una sola firma: la de AdmisionGo; Outlook web ya no deja la suya. El «Sin saludo» y los adjuntos ahora también se reflejan en el correo.",
+        "Celular: vista previa del WhatsApp siempre abierta antes de iniciar el masivo.",
+        "Cotizador: «Lámina de cotización» única (copiar imagen o descargar)."
+      ]
+    },
+    {
+      "version": "3.0.155",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Nunca más «[object Object]»: si el CRM no trae la carrera como texto, va el mensaje genérico que pregunta qué carrera le interesa.",
+        "WhatsApp pendientes: solo WhatsApp Web y siempre con saludo (salvo que lo saques). En Actividad, Bandejas y el cuadro del CRM puedes marcar, «Seleccionar todo», quitar de la cola (✕) y enviar solo los marcados.",
+        "Bandejas: al tocar una categoría baja a ese filtro con sus acciones. Nuevo «💬 Ver conversación en WhatsApp Web».",
+        "Cotización: ya no se adjunta en PDF; va solo el texto (la malla PDF sigue opcional). Masivos con saludo por defecto; cotización y becas sin saludo.",
+        "Uno a uno: si el lead ya estaba Contactado, igual se tipifica o queda la nota del envío. La ficha del lead se cierra sola.",
+        "Enviar: el botón de WhatsApp ya no tapa los botones. Inicio: el barrido ya no queda tapado."
+      ]
+    },
+    {
+      "version": "3.0.154",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Tipificación por tramos (mañana, tarde, noche): lo primero que haces con un cliente en el tramo se tipifica en el CRM al tiro; el resto de una conversación fluida (tus respuestas y lo que te escribe) queda como una sola nota-resumen cuando se calma 15 min. Las respuestas desde el celular ahora siempre quedan en el CRM.",
+        "Barrido general automático: botón en Hoy (celular) e Inicio (AdmisionGo) para que el PC revise cada 30, 60 o 120 min, de 8:00 a 22:00, WhatsApp Web, el CRM y las bandejas, en segundo plano y solo leyendo. También «Barrer todo ahora»."
+      ]
+    },
+    {
+      "version": "3.0.153",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Corrección: tus propios mensajes (por ejemplo la cotización en PDF, que WhatsApp muestra sin ✓) ya no se registran ni se muestran como «el cliente escribió».",
+        "El historial y los avisos del celular ocultan esos registros repetidos; la conversación real la trae el barrido de WhatsApp Web."
+      ]
+    },
+    {
+      "version": "3.0.152",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Registro único en tu Drive: todas las gestiones de AdmisionGo del PC, de la extensión (CRM, WhatsApp Web, barrido, tipificaciones) y del celular quedan en un solo archivo, mezcladas sin duplicar y sin borrar nunca nada.",
+        "Sincronía cada minuto: el PC sube los cambios a los pocos segundos de ocurrir y el celular revisa cada minuto (y al volver a abrirlo), bajando solo lo que cambió.",
+        "El celular muestra el historial completo de cada cliente desde ese registro (antes solo las últimas 60 gestiones) y en la cabecera indica cuántas gestiones hay en la nube y si está al día."
+      ]
+    },
+    {
+      "version": "3.0.151",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Historial como conversación: WhatsApp Web con los colores de WhatsApp (fondo beige, burbuja verde la tuya y blanca la del cliente), WhatsApp del CRM igual pero en gris, y tipificaciones y notas del CRM con los colores del CRM. En el celular y en Seguimiento.",
+        "Celular: líneas más altas y texto más grande para leer mejor.",
+        "Registrar en el celular: al elegir el resultado se arma solo el texto de la tipificación (resultado, canal, carrera, próximo contacto y el último mensaje enviado), editable. Con «Tipificar también en el CRM» el PC abre el lead, lo deja Contactado con agenda y guarda esa nota."
+      ]
+    },
+    {
+      "version": "3.0.150",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Todas las horas en formato 24 horas en AdmisionGo, el celular, la extensión y la cápsula: nunca AM/PM.",
+        "Las horas leídas de WhatsApp Web se convierten a 24 h aunque el equipo muestre «p. m.».",
+        "«Detener a las» del masivo se escribe como HH:MM en 24 h (antes dependía del reloj del equipo)."
+      ]
+    },
+    {
+      "version": "3.0.149",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Barrido de WhatsApp Web: el PC lee tus conversaciones (solo lectura) y les pone etiquetas de colores: Por responder, Interesado, Valores / becas, Matrícula / documentos, Pide llamada, Sin respuesta, No interesado, Pidió la baja.",
+        "Cada 45 min revisa solo los chats que cambiaron (no abre los que tienes sin leer ni interrumpe si estás usando WhatsApp). Desde el celular puedes pedir el barrido completo desde el 14-12-2026.",
+        "Si en WhatsApp Business existen etiquetas con esos mismos nombres, el PC también las marca allá (solo agrega, nunca quita).",
+        "Celular: nueva pestaña Mensajes, cifras de Hoy que llevan a su lista (contactados hoy, te escribieron, contactar hoy, bajas), filtros por chips y la ficha vuelve a la pestaña de donde la abriste."
+      ]
+    },
+    {
+      "version": "3.0.148",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Cotización por WhatsApp: ya no va la ficha de imagen; va la cotización en PDF (valores, descuento, vigencia en horas hábiles, requisitos y tus datos) con el mensaje como texto del adjunto.",
+        "Historial completo en AdmisionGo y en el celular: notas que quedan en el CRM, respuestas enviadas desde el celular y mensajes que te escriben los clientes contactados."
+      ]
+    },
+    {
+      "version": "3.0.147",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Registro obligatorio en el CRM: después de cada envío desde el celular o de WhatsApp pendientes, el PC revisa que el texto enviado quede en las Notas del lead y, si falta, lo agrega con fecha y hora."
+      ]
+    },
+    {
+      "version": "3.0.146",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Lo que editas en AdmisionGo Móvil es exactamente lo que el PC envía al cliente (con la ficha).",
+        "Vigencia de la cotización siempre en horas hábiles (24 o 48), sin contar sábados, domingos ni feriados.",
+        "Cotización: inicio del mensaje más natural.",
+        "Guía: títulos siempre en masculino genérico."
+      ]
+    },
+    {
+      "version": "3.0.145",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Celular: si la red del PC no deja bajar la clave pública de Google, la extensión usa la guardada; así el PC sigue sincronizando y recibiendo las órdenes del celular."
+      ]
+    },
+    {
+      "version": "3.0.144",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Cotización desde el celular: el PC la arma en AdmisionGo igual que en el escritorio (cotizador con el descuento elegido, ficha con valores y mensaje), la envía por WhatsApp Web y tipifica.",
+        "En 🔔 cada cliente que escribió tiene «🧾 Enviar cotización», que abre Atender con sus datos y la plantilla de cotización."
+      ]
+    },
+    {
+      "version": "3.0.143",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "WhatsApp Web: cada minuto revisa la lista de chats (sin abrir nada) y anota los números cuyo último mensaje lo escribió el cliente; el aviso sube al celular en menos de 2 minutos.",
+        "Responder por WhatsApp Web desde el celular: el PC abre el chat en la misma pestaña, escribe tu respuesta y la envía (solo ese número, por 4 minutos)."
+      ]
+    },
+    {
+      "version": "3.0.142",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Revisión completa desde el celular: el PC abre a cada cliente trabajado desde una fecha y lee si escribió por el WhatsApp interno del CRM (solo lectura).",
+        "Responder desde el celular: el PC abre el chat del cliente en Flujo Outbound, escribe tu respuesta y la envía; si la ventana de 24 h está cerrada no envía y avisa."
+      ]
+    },
+    {
+      "version": "3.0.141",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "El resumen para el celular incluye la versión de la extensión del PC (se ve arriba en AdmisionGo Móvil)."
+      ]
+    },
+    {
+      "version": "3.0.140",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Masivo: después de limpiar el buscador espera a que el CRM traiga la bandeja completa (hasta 45 s) antes de elegir a quiénes enviar. Antes leía la lista vieja de 1 lead y terminaba con 0 trabajados."
+      ]
+    },
+    {
+      "version": "3.0.139",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Al actualizarse, la extensión recarga la pestaña del CRM (si no hay masivo en curso) en vez de reinyectar los scripts: así el CRM sigue contestando las órdenes del celular."
+      ]
+    },
+    {
+      "version": "3.0.138",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "El CRM contesta las órdenes del celular apenas carga, aunque falle algo de la cápsula, y el error dice exactamente qué pasó."
+      ]
+    },
+    {
+      "version": "3.0.137",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Si hay más de una pestaña del CRM abierta (una dormida u otra ventana), la extensión prueba con cada una hasta que conteste, en vez de quedarse con la primera."
+      ]
+    },
+    {
+      "version": "3.0.136",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Masivo: antes de partir limpia el buscador del CRM si quedó con el número del último WhatsApp pendiente (la bandeja mostraba solo ese lead). Al terminar los pendientes también lo limpia. Si algo falla en el CRM, el celular recibe el error exacto."
+      ]
+    },
+    {
+      "version": "3.0.135",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Si el CRM no responde al celular (pestaña con el script anterior), la extensión lo recarga una vez (como F5) cuando no hay ningún envío en curso, y reintenta. «Actualizar resumen» desde el celular se sube al tiro."
+      ]
+    },
+    {
+      "version": "3.0.134",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Masivo desde el celular: la extensión manda al celular la configuración guardada, la lista de a quiénes irá (y quiénes se saltan y por qué) y el mensaje que les llegará; desde el celular se cambia la configuración (gestiones, alto, plantillas) y se parte con ella sin diálogos en el PC. No parte si terminaría después de las 21:00."
+      ]
+    },
+    {
+      "version": "3.0.133",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Control desde el celular: AdmisionGo Móvil puede iniciar, pausar, seguir o detener el masivo, enviar los WhatsApp pendientes (todos o uno), enviar un WhatsApp a un cliente desde el PC (busca en el CRM, envía por WhatsApp Web y tipifica) y leer las bandejas. La extensión revisa las órdenes cada minuto."
+      ]
+    },
+    {
+      "version": "3.0.132",
+      "fecha": "2026-12-24",
+      "cambios": [
+        "AdmisionGo Móvil: la extensión guarda en tu Drive privado una copia de tus clientes con su historial (día y hora) y trae al PC las gestiones que registres desde el celular."
+      ]
+    },
+    {
+      "version": "3.0.131",
+      "fecha": "2026-12-24",
+      "cambios": [
+        "AdmisionGo Celular muestra cuándo fue el último mensaje de cada cliente de la bandeja y la fecha completa (día y hora) en todos los registros."
+      ]
+    },
+    {
+      "version": "3.0.130",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "AdmisionGo Celular recuerda tu cuenta de Google solo en este PC, para conectarse sin el selector de cuentas cuando Edge tiene varias sesiones abiertas."
+      ]
+    },
+    {
+      "version": "3.0.129",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "AdmisionGo Celular se conecta solo: si ya diste permiso desde el celular, la extensión obtiene acceso en silencio, sin presionar «📱 Celular»."
+      ]
+    },
+    {
+      "version": "3.0.128",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Nuevo botón «📱 Celular»: conecta tu Google Drive una vez y la extensión guarda sola, cada 10 min, un resumen privado (masivo, cola de WhatsApp, por tipificar, bajas y bandejas) para verlo en la app AdmisionGo Celular."
+      ]
+    },
+    {
+      "version": "3.0.127",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Masivo y WhatsApp pendientes: antes de escribirle a cada cliente espera a que cargue su conversación y revisa si pidió la baja (también el botón «Darme de baja» de la plantilla). Antes se revisaba demasiado pronto y se escapaban bajas recientes.",
+        "Tipificar en el recorrido: si el CRM no acepta el agendamiento, lee el error, acorta la nota y reintenta; ya no espera 10 minutos.",
+        "Si aun así no se puede tipificar, espera 3 min por si lo haces tú, lo deja en «📋 Por tipificar» y sigue con el siguiente cliente (el recorrido ya no se queda parado).",
+        "La extensión ya no se actualiza sola mientras hay un recorrido, masivo o repaso en marcha."
+      ]
+    },
+    {
+      "version": "3.0.126",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Bandejas: ahora lee TODAS las tarjetas de cada columna. Antes, si el CRM no dibujaba la lista al bajar, quedaban fuera muchas (p. ej. 7 de 37).",
+        "Compara lo leído con el contador de cada columna; si faltan, da otra vuelta y, si aún faltan, conserva esos clientes de la lectura anterior y lo avisa en el registro.",
+        "Espera a que cargue la bandeja correcta antes de leer (evita lecturas vacías al pasar de Outbound a Meta)."
+      ]
+    },
+    {
+      "version": "3.0.125",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Tipificar desde las bandejas (Flujo Outbound / Meta): como esa ficha no tiene «Estado», la extensión pasa sola a Remarketing, busca al cliente, abre su ficha y tipifica Contactado.",
+        "Si la ficha del CRM estaba cerrada o era de otra persona, la busca y la abre antes de tipificar."
+      ]
+    },
+    {
+      "version": "3.0.124",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Cápsula ordenada por grupos: «Bandeja y respuestas», «Recorrido y masivo», «Ficha del lead», «Tipificar» y «Responder con IA».",
+        "WhatsApp Web: botón «📋 Pegar respuesta de la IA». Toma lo copiado, pasa la negrita doble a simple, separa los bloques y lo deja en el chat abierto. No envía: tú presionas Enviar. Queda en el registro.",
+        "Lee el aviso «Ventana de mensajería de Meta cerrada» de las tarjetas de Meta."
+      ]
+    },
+    {
+      "version": "3.0.123",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Corrección: una lectura de bandeja ya no puede dejar Bandejas vacía. Si el CRM muestra 0 tarjetas, tiene el buscador con algo escrito o menos de la mitad de los clientes, se conserva la lectura anterior.",
+        "Antes de leer, se limpia el buscador del CRM.",
+        "«Abrir en el CRM» ya no escribe en el buscador de la pestaña que está leyendo la bandeja.",
+        "Se guarda un respaldo de la lectura anterior antes de reemplazarla."
+      ]
+    },
+    {
+      "version": "3.0.122",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "El aviso de actualización muestra este registro con los cambios y correcciones de cada versión nueva antes de actualizar."
+      ]
+    },
+    {
+      "version": "3.0.121",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Bandejas: «Abrir en el CRM ↗» en cada tarjeta. Abre la bandeja del CRM, busca al cliente por teléfono (o nombre) y abre su ficha. Solo lectura."
+      ]
+    },
+    {
+      "version": "3.0.120",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Bandejas: «Actualizar rápido» abre solo las tarjetas nuevas o que cambiaron, más las con movimiento en 48 h. La primera lectura del día es completa.",
+        "Si detienes una lectura, no se pierde lo leído antes."
+      ]
+    },
+    {
+      "version": "3.0.119",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "No contactar: quien pidió la baja queda bloqueado en WhatsApp, recorrido y masivo.",
+        "Lectura de bandejas con Pausar y Detener y registro en vivo.",
+        "Contexto para IA con la ficha de MÍMIR."
+      ]
+    },
+    {
+      "version": "3.0.118",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Lector de las bandejas Outbound y Meta del CRM para AdmisionGo → Bandejas."
+      ]
+    }
+  ]
+}
