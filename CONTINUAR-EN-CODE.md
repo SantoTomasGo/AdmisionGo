@@ -962,3 +962,4 @@ Pedido de Eduardo: control propio en AdmisionGo de sus bandejas «Flujo Outbound
 - Ext 3.0.235 (31-12-2026): botón «Programar masivo» en la cápsula, con varios masivos programados.
 - Ext 3.0.236 (01-01-2027): el masivo no enviaba WhatsApp Web (la apertura para enviar se tomaba como doble clic); corregido.
 - Web 2.13.329 (01-01-2027): respuestas «La beca, puntualmente» y «Documentos para matricularse» en la guía de WhatsApp.
+- Web 2.13.330 (01-01-2027): el WhatsApp del masivo no partía (el portapapeles quedaba colgado sin un clic); ahora espera máximo 1,5 s.
