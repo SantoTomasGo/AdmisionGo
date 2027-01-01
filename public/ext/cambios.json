@@ -2,6 +2,13 @@
   "_nota": "Registro de cambios de la extensión. Se muestra en el aviso de actualización (popup). Agregar una entrada por versión, la más nueva primero.",
   "versiones": [
     {
+      "version": "3.0.236",
+      "fecha": "2027-01-01",
+      "cambios": [
+        "El masivo vuelve a enviar el WhatsApp Web: la segunda apertura de AdmisionGo (la que envía) ya no se confunde con un doble clic."
+      ]
+    },
+    {
       "version": "3.0.235",
       "fecha": "2026-12-31",
       "cambios": [

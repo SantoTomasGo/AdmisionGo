@@ -42,7 +42,8 @@
   const visible = (e) => e.getClientRects().length > 0;
   const panel = () => Array.from(document.querySelectorAll('[role="dialog"], [aria-modal="true"]')).filter((d) => visible(d) && !/Agendar pr[oó]xima llamada/i.test(textoDe(d.querySelector('h2')) || '')).at(-1) ?? null;
   const leadDelPanel = (dialog) => (dialog ? leer(dialog.innerText || '', dialog.querySelector('h2')?.textContent) : null);
-  const claveDe = (lead) => `${lead.nombre}|${lead.telefono}|${lead.email}|${lead.carrera}`;
+  // 01-01-2027: canal y auto en la clave; el masivo abre al mismo lead para verlo y luego para enviar, y el segundo se perdía como doble clic.
+  const claveDe = (lead) => `${lead.nombre}|${lead.telefono}|${lead.email}|${lead.carrera}|${lead.canal || ""}|${lead.auto ? 1 : 0}|${lead.owa ? 1 : 0}`;
 
   let ultimo = { clave: '', hora: 0 };
   function abrirAdmisionGo(lead) {
